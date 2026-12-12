@@ -722,7 +722,7 @@ pub fn rank_label(rank: i64) -> String {
 
 // UNIMPLEMENTED: function new_deck: return type annotation has no Rust equivalent in v1 (core/game/highlow/highlow.py:27:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct HighLowGame {
     pub rng: __XlateRandom,
     pub deck: Option<Value>,
@@ -734,6 +734,18 @@ pub struct HighLowGame {
     pub last_outcome: Option<String>,
 }
 impl HighLowGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            rng: __XlateRandom::new_seeded(0),
+            deck: None,
+            current: None,
+            streak: 0i64,
+            finished: false,
+            cleared: false,
+            last_drawn: None,
+            last_outcome: None,
+        }
+    }
     pub fn new(rng: __XlateRandom) -> Self {
         let mut __this = Self {
             rng: __XlateRandom::new_seeded(0),

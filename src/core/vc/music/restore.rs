@@ -1337,7 +1337,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct RestoreMixin {}
 impl RestoreMixin {
     pub fn __xlate_placeholder() -> Self {
@@ -1359,7 +1359,9 @@ impl RestoreMixin {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    crate::core::vc::voice_restore::get_store().maybe_flush();
+                    crate::core::vc::voice_restore::get_store()
+                        .__base
+                        .maybe_flush();
                     None
                 }));
             match __try_res_0 {
@@ -1604,7 +1606,7 @@ impl RestoreMixin {
                         format!("{}", guild_id),
                         self._serialize_music_state(guild_id),
                     );
-                    store.maybe_flush();
+                    store.__base.maybe_flush();
                     None
                 }));
             match __try_res_4 {
@@ -1660,7 +1662,7 @@ impl RestoreMixin {
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     let mut store = crate::core::vc::voice_restore::get_store();
                     store.set_entry("music".to_string(), format!("{}", guild_id), { None });
-                    store.maybe_flush();
+                    store.__base.maybe_flush();
                     None
                 }));
             match __try_res_8 {

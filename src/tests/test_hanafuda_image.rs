@@ -5326,6 +5326,11 @@ pub struct HanafudaRenderTest {
     pub __base: __XlateTestCase,
 }
 impl HanafudaRenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5595,6 +5600,11 @@ pub struct HanafudaComposeTest {
     pub __base: __XlateTestCase,
 }
 impl HanafudaComposeTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5751,12 +5761,18 @@ impl HanafudaComposeTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Member {
     pub display_name: Option<Value>,
     pub mention: String,
 }
 impl _Member {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            display_name: None,
+            mention: String::new(),
+        }
+    }
     pub fn new(name: Value) -> Self {
         let mut __this = Self {
             display_name: None,
@@ -5785,6 +5801,11 @@ pub struct KoikoiImageIntegrationTest {
     pub __base: __XlateTestCase,
 }
 impl KoikoiImageIntegrationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_automod.py",
  "from": "python",
  "to": "rust",
- "total": 92,
- "full": 70,
- "partial": 14,
+ "total": 460,
+ "full": 417,
+ "partial": 26,
  "unsupported": [
   {
    "src": "tests/test_server_assist_automod.py:9:0",
@@ -49,10 +49,64 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_server_assist_automod.py:72:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_server_assist_automod.py:75:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:81:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:127:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:134:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:141:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:150:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:151:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:160:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:166:53",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:167:53",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [
@@ -111,6 +165,72 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "tests/test_server_assist_automod.py:74:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:84:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:164:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:164:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:166:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:167:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_server_assist_automod.py:169:17",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_server_assist_automod.py:12:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -127,6 +247,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

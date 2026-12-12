@@ -3604,7 +3604,7 @@ pub fn save_json(path: &PathBuf, data: HashMap<String, String>) {
 }
 
 pub async fn sync_target(
-    client: LibreTranslateClient,
+    client: crate::core::general::libretranslate::LibreTranslateClient,
     source: HashMap<String, String>,
     target: String,
     output_dir: &PathBuf,

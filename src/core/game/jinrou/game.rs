@@ -837,7 +837,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct JinrouGame {
     pub is_running: bool,
     pub players: Vec<Value>,
@@ -887,6 +887,56 @@ pub struct JinrouGame {
     pub started: bool,
 }
 impl JinrouGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            is_running: false,
+            players: Vec::new(),
+            roles: serde_json::Value::Null,
+            display_roles: serde_json::Value::Null,
+            ura_reveal_triggers: serde_json::Value::Null,
+            aho_fake_role: serde_json::Value::Null,
+            alive_players: Vec::new(),
+            last_speak_time: serde_json::Value::Null,
+            night_actions: serde_json::Value::Null,
+            voted_count: serde_json::Value::Null,
+            last_executed: None,
+            game_channel: None,
+            used_hadouhou: false,
+            day_count: 0i64,
+            wan_owner: serde_json::Value::Null,
+            masai_evasion: serde_json::Value::Null,
+            silenced_players: std::collections::HashSet::new(),
+            chairman_skip_event: None,
+            chairman_ketsugu_used: false,
+            chairman_ketsugu_target: None,
+            chairman_forced_vote: false,
+            chairman_vote_event: None,
+            in_discussion: false,
+            in_night_phase: false,
+            riacchu_pairs: Vec::new(),
+            kizoku_slave: serde_json::Value::Null,
+            musician_party_used: false,
+            required_roles: Vec::new(),
+            excluded_roles: Vec::new(),
+            host_id: None,
+            game_mode: String::new(),
+            mokumoku_turns: 0i64,
+            yandere_targets: serde_json::Value::Null,
+            is_global: false,
+            channels: Vec::new(),
+            _original_channel: None,
+            review: Vec::new(),
+            review_divines: serde_json::Value::Null,
+            ai_fill: false,
+            ai_players: serde_json::Value::Null,
+            ai_private: serde_json::Value::Null,
+            ai_public_log: Vec::new(),
+            ai_claims: Vec::new(),
+            ai_fallbacks: Vec::new(),
+            _ai_tasks: std::collections::HashSet::new(),
+            started: false,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             is_running: false,
@@ -984,7 +1034,7 @@ impl JinrouGame {
         __this.started = false;
         __this
     }
-    fn __classvar__KEEP_ON_RESET() -> (String, String, String, String) {
+    pub fn __classvar__KEEP_ON_RESET() -> (String, String, String, String) {
         static DATA: std::sync::OnceLock<(String, String, String, String)> =
             std::sync::OnceLock::new();
         DATA.get_or_init(|| {

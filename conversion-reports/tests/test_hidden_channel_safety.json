@@ -2,9 +2,9 @@
  "source": "tests/test_hidden_channel_safety.py",
  "from": "python",
  "to": "rust",
- "total": 455,
- "full": 374,
- "partial": 34,
+ "total": 453,
+ "full": 373,
+ "partial": 35,
  "unsupported": [
   {
    "src": "tests/test_hidden_channel_safety.py:13:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.channel_safety` has unresolved symbol(s): channel_display_name, is_hidden_channel"
-  },
-  {
-   "src": "tests/test_hidden_channel_safety.py:28:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.muted.cog` has unresolved symbol(s): Muted"
   },
   {
    "src": "tests/test_hidden_channel_safety.py:31:0",
@@ -211,12 +205,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_hidden_channel_safety.py:186:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `__new__` has no rule"
-  },
-  {
    "src": "tests/test_hidden_channel_safety.py:190:39",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -260,9 +248,9 @@
   },
   {
    "src": "tests/test_hidden_channel_safety.py:201:15",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `MuteSettingView` has no rule"
+   "reason": "attribute `MuteSettingView` of class `Muted` is not a proven associated item (nested classes are not emitted as Rust types)"
   },
   {
    "src": "tests/test_hidden_channel_safety.py:202:56",
@@ -417,6 +405,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_hidden_channel_safety.py:186:14",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
    "src": "tests/test_hidden_channel_safety.py:187:18",
    "node": "Call",
    "rule": "py-import-types",
@@ -475,6 +469,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

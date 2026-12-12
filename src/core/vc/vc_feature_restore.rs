@@ -260,7 +260,7 @@ pub fn save_feature(feature: String, guild_id: i64, entry: &Value) {
                 // UNIMPLEMENTED: assignment target is unsupported (core/vc/vc_feature_restore.py:44:8)
                 // UNIMPLEMENTED: assignment target is unsupported (core/vc/vc_feature_restore.py:45:8)
                 store.set_entry(SECTION.to_string(), _key(guild_id, feature), payload);
-                store.maybe_flush();
+                store.__base.maybe_flush();
                 None
             }));
         match __try_res_0 {
@@ -339,7 +339,7 @@ pub fn update_settings(feature: String, guild_id: i64, settings: &Value) {
                     _key(guild_id, feature),
                     Some(entry.clone().unwrap()),
                 );
-                store.maybe_flush();
+                store.__base.maybe_flush();
                 None
             }));
         match __try_res_4 {
@@ -399,7 +399,7 @@ pub fn clear_feature(feature: String, guild_id: i64) {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 let mut store = crate::core::vc::voice_restore::get_store();
                 store.set_entry(SECTION.to_string(), _key(guild_id, feature), { None });
-                store.maybe_flush();
+                store.__base.maybe_flush();
                 None
             }));
         match __try_res_8 {

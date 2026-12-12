@@ -2262,18 +2262,21 @@ pub use crate::core::support::api_client::APIError;
 
 pub struct APIClientTest {
     pub __base: __XlateTestCase,
-    pub client: APIClient,
+    pub client: crate::core::support::api_client::APIClient,
     pub response: Option<Value>,
 }
 impl APIClientTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            client: APIClient::__xlate_placeholder(),
+            response: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            client: crate::core::support::api_client::APIClient::new(
-                String::new(),
-                String::new(),
-                0.0f64,
-            ),
+            client: APIClient::__xlate_placeholder(),
             response: None,
         };
         __this
@@ -2343,7 +2346,10 @@ impl APIClientTest {
             "test-secret".to_string(),
             serde_json::to_value(&(3)).unwrap(),
         );
-        self.response = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        self.response = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         self.response.json.return_value = serde_json::Value::Object(
             vec![(
                 ("data").to_string(),

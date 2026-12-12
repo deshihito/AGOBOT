@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 91,
- "full": 74,
+ "full": 75,
  "partial": 13,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_globalvc_watchdog.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.test_voice_session` has unresolved symbol(s): make_bot"
   },
   {
    "src": "tests/test_globalvc_watchdog.py:43:12",
@@ -103,6 +97,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

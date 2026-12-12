@@ -2454,6 +2454,11 @@ pub struct EmojisCatalogTest {
     pub __base: __XlateTestCase,
 }
 impl EmojisCatalogTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

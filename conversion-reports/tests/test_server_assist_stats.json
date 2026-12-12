@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_stats.py",
  "from": "python",
  "to": "rust",
- "total": 105,
- "full": 84,
- "partial": 14,
+ "total": 522,
+ "full": 452,
+ "partial": 40,
  "unsupported": [
   {
    "src": "tests/test_server_assist_stats.py:10:0",
@@ -43,10 +43,148 @@
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
-   "src": "tests/test_server_assist_stats.py:63:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_server_assist_stats.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:99:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:100:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:101:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:110:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:114:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:126:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:136:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:137:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:141:8",
+   "node": "Import",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:148:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:150:28",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:151:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:163:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:171:28",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:181:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:188:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:193:70",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:197:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertEqual` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:199:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:200:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:207:64",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:208:58",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [
@@ -105,6 +243,138 @@
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
+   "src": "tests/test_server_assist_stats.py:65:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:75:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:104:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:119:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:140:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:166:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:192:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:193:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:198:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:205:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:205:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:207:29",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_server_assist_stats.py:208:17",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_server_assist_stats.py:13:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -121,6 +391,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -102,6 +102,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -5583,6 +5591,11 @@ pub struct AreasTest {
     pub __base: __XlateTestCase,
 }
 impl AreasTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5838,14 +5851,848 @@ impl AreasTest {
     }
 }
 
-// UNIMPLEMENTED: class ParseTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_weather.py:67:0)
+pub struct ParseTest {
+    pub __base: __XlateTestCase,
+}
+impl ParseTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_headline" => __xlate_catch(|| {
+                            self.test_headline();
+                        }),
+                        "test_short_days" => __xlate_catch(|| {
+                            self.test_short_days();
+                        }),
+                        "test_today_min_never_from_midnight_slot" => __xlate_catch(|| {
+                            self.test_today_min_never_from_midnight_slot();
+                        }),
+                        "test_today_min_never_filled_from_weekly" => __xlate_catch(|| {
+                            self.test_today_min_never_filled_from_weekly();
+                        }),
+                        "test_inverted_min_max_drops_min" => __xlate_catch(|| {
+                            self.test_inverted_min_max_drops_min();
+                        }),
+                        "test_weekly" => __xlate_catch(|| {
+                            self.test_weekly();
+                        }),
+                        "test_weather_kind" => __xlate_catch(|| {
+                            self.test_weather_kind();
+                        }),
+                        "test_invalid_payload" => __xlate_catch(|| {
+                            self.test_invalid_payload();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn __classvar_parsed() -> &'static std::sync::Mutex<AreaForecast> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<AreaForecast>> =
+            std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            std::sync::Mutex::new(
+                crate::core::general::weather::forecast::AreaForecast::__xlate_placeholder(),
+            )
+        })
+    }
+    pub fn setUpClass() {
+        *ParseTest::__classvar_parsed().lock().unwrap() =
+            crate::core::general::weather::forecast::parse_forecast(
+                &(load_fixture("130000".to_string())),
+                "130000".to_string(),
+                __data_FETCHED(),
+            );
+    }
+    pub fn test_headline(&mut self) {
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (ParseTest::__classvar_parsed()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .area_name)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("東京地方").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (ParseTest::__classvar_parsed()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .point_name)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("東京").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (ParseTest::__classvar_parsed()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .publishing_office)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("気象庁").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_short_days(&mut self) {
+        let mut days = ParseTest::__classvar_parsed().lock().unwrap().clone().days;
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((days).len() as i64) as i128),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&days, 0 as i64).date).to_string()),
+            __XlatePyVal::Str(("2026-11-10").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&days, 1 as i64).date).to_string()),
+            __XlatePyVal::Str(("2026-11-11").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&days, 2 as i64).date).to_string()),
+            __XlatePyVal::Str(("2026-11-12").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("雨").to_string()),
+            __XlatePyVal::Str((__xlate_index(&days, 0 as i64).weather_text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        {
+            let __v = match &(__xlate_index(&days, 0 as i64).temp_min) {
+                Some(__pyv_45) => __XlatePyVal::Int((*(__pyv_45)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            match &(__xlate_index(&days, 0 as i64).temp_max) {
+                Some(__pyv_47) => __XlatePyVal::Int((*(__pyv_47)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((13) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(__xlate_index(&days, 1 as i64).temp_min) {
+                Some(__pyv_49) => __XlatePyVal::Int((*(__pyv_49)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((8) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(__xlate_index(&days, 1 as i64).temp_max) {
+                Some(__pyv_51) => __XlatePyVal::Int((*(__pyv_51)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((15) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(__xlate_index(&days, 0 as i64).pop) {
+                Some(__pyv_53) => __XlatePyVal::Int((*(__pyv_53)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((20) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(__xlate_index(&days, 1 as i64).pop) {
+                Some(__pyv_55) => __XlatePyVal::Int((*(__pyv_55)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(__xlate_index(&days, 2 as i64).temp_max) {
+                Some(__pyv_57) => __XlatePyVal::Int((*(__pyv_57)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((18) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(__xlate_index(&days, 2 as i64).temp_min) {
+                Some(__pyv_59) => __XlatePyVal::Int((*(__pyv_59)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((8) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(__xlate_index(&days, 2 as i64).pop) {
+                Some(__pyv_61) => __XlatePyVal::Int((*(__pyv_61)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_today_min_never_from_midnight_slot(&mut self) {
+        let mut payload = load_fixture("130000".to_string());
+        (((((payload)
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone())
+        .get("timeSeries")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "timeSeries")))
+        .clone())
+        .get((2) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone())
+        .get("areas")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "areas")))
+        .clone())
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()["temps"] = serde_json::to_value(
+            &(vec![
+                "17".to_string(),
+                "18".to_string(),
+                "15".to_string(),
+                "18".to_string(),
+            ]),
+        )
+        .unwrap();
+        let mut parsed = crate::core::general::weather::forecast::parse_forecast(
+            &(payload),
+            "130000".to_string(),
+            __data_FETCHED(),
+        );
+        {
+            let __v = match &(__xlate_index(&parsed.days, 0 as i64).temp_min) {
+                Some(__pyv_63) => __XlatePyVal::Int((*(__pyv_63)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            match &(__xlate_index(&parsed.days, 0 as i64).temp_max) {
+                Some(__pyv_65) => __XlatePyVal::Int((*(__pyv_65)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((18) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(__xlate_index(&parsed.days, 1 as i64).temp_min) {
+                Some(__pyv_67) => __XlatePyVal::Int((*(__pyv_67)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((15) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(__xlate_index(&parsed.days, 1 as i64).temp_max) {
+                Some(__pyv_69) => __XlatePyVal::Int((*(__pyv_69)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((18) as i128),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_today_min_never_filled_from_weekly(&mut self) {
+        let mut payload = load_fixture("130000".to_string());
+        let mut weekly = ((payload)
+            .get((1) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone())
+        .get("timeSeries")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "timeSeries")))
+        .clone();
+        for series in {
+            let __v = (weekly);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            series["timeDefines"] = serde_json::to_value(
+                &((vec!["2026-11-10T00:00:00+09:00".to_string()])
+                    .iter()
+                    .cloned()
+                    .chain(
+                        ({
+                            let __v = ((series)
+                                .get("timeDefines")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "timeDefines"))
+                                })
+                                .clone());
+                            let mut __items: Vec<Value> = Vec::new();
+                            if let Some(__o) = __v.as_object() {
+                                __items =
+                                    __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                            } else if let Some(__a) = __v.as_array() {
+                                __items = __a.clone();
+                            } else if let Some(__s) = __v.as_str() {
+                                __items = __s
+                                    .chars()
+                                    .map(|__c| Value::String(__c.to_string()))
+                                    .collect();
+                            }
+                            __items.into_iter()
+                        }
+                        .collect::<Vec<_>>())
+                        .iter()
+                        .cloned(),
+                    )
+                    .collect::<Vec<_>>()),
+            )
+            .unwrap();
+            let mut area = ((series)
+                .get("areas")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "areas")))
+                .clone())
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
+            for key in {
+                let __t = ((
+                    "weatherCodes".to_string(),
+                    "pops".to_string(),
+                    "reliabilities".to_string(),
+                    "tempsMin".to_string(),
+                    "tempsMax".to_string(),
+                ));
+                vec![
+                    __t.0.clone(),
+                    __t.1.clone(),
+                    __t.2.clone(),
+                    __t.3.clone(),
+                    __t.4.clone(),
+                ]
+                .into_iter()
+            } {
+                if area.get(&key).is_some() {
+                    area[key] = serde_json::to_value(
+                        &((vec![((area)
+                            .get(key.as_str())
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", key.as_str()))
+                            })
+                            .clone())
+                        .get((0) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()])
+                        .iter()
+                        .cloned()
+                        .chain(
+                            ({
+                                let __v = ((area)
+                                    .get(key.as_str())
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", key.as_str()))
+                                    })
+                                    .clone());
+                                let mut __items: Vec<Value> = Vec::new();
+                                if let Some(__o) = __v.as_object() {
+                                    __items =
+                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                                } else if let Some(__a) = __v.as_array() {
+                                    __items = __a.clone();
+                                } else if let Some(__s) = __v.as_str() {
+                                    __items = __s
+                                        .chars()
+                                        .map(|__c| Value::String(__c.to_string()))
+                                        .collect();
+                                }
+                                __items.into_iter()
+                            }
+                            .collect::<Vec<_>>())
+                            .iter()
+                            .cloned(),
+                        )
+                        .collect::<Vec<_>>()),
+                    )
+                    .unwrap();
+                }
+            }
+            if area.get("tempsMin").is_some() {
+                (area)
+                    .get("tempsMin")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tempsMin")))
+                    .clone()[0] = serde_json::to_value(&("13")).unwrap();
+                (area)
+                    .get("tempsMax")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tempsMax")))
+                    .clone()[0] = serde_json::to_value(&("13")).unwrap();
+            }
+        }
+        let mut parsed = crate::core::general::weather::forecast::parse_forecast(
+            &(payload),
+            "130000".to_string(),
+            __data_FETCHED(),
+        );
+        {
+            let __v = match &(__xlate_index(&parsed.days, 0 as i64).temp_min) {
+                Some(__pyv_71) => __XlatePyVal::Int((*(__pyv_71)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            match &(__xlate_index(&parsed.days, 0 as i64).temp_max) {
+                Some(__pyv_73) => __XlatePyVal::Int((*(__pyv_73)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((13) as i128),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_inverted_min_max_drops_min(&mut self) {
+        let mut payload = load_fixture("130000".to_string());
+        (((((payload)
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone())
+        .get("timeSeries")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "timeSeries")))
+        .clone())
+        .get((2) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone())
+        .get("areas")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "areas")))
+        .clone())
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()["temps"] = serde_json::to_value(
+            &(vec![
+                "13".to_string(),
+                "13".to_string(),
+                "18".to_string(),
+                "15".to_string(),
+            ]),
+        )
+        .unwrap();
+        let mut parsed = crate::core::general::weather::forecast::parse_forecast(
+            &(payload),
+            "130000".to_string(),
+            __data_FETCHED(),
+        );
+        {
+            let __v = match &(__xlate_index(&parsed.days, 1 as i64).temp_min) {
+                Some(__pyv_75) => __XlatePyVal::Int((*(__pyv_75)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            match &(__xlate_index(&parsed.days, 1 as i64).temp_max) {
+                Some(__pyv_77) => __XlatePyVal::Int((*(__pyv_77)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((15) as i128),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_weekly(&mut self) {
+        let mut weekly = ParseTest::__classvar_parsed()
+            .lock()
+            .unwrap()
+            .clone()
+            .weekly;
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((weekly).len() as i64) as i128),
+            __XlatePyVal::Int((7) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&weekly, 0 as i64).date).to_string()),
+            __XlatePyVal::Str(("2026-11-11").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        {
+            let __v = match &(__xlate_index(&weekly, 0 as i64).pop) {
+                Some(__pyv_79) => __XlatePyVal::Int((*(__pyv_79)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(__xlate_index(&weekly, 0 as i64).temp_min) {
+                Some(__pyv_81) => __XlatePyVal::Int((*(__pyv_81)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            match &(__xlate_index(&weekly, 1 as i64).pop) {
+                Some(__pyv_83) => __XlatePyVal::Int((*(__pyv_83)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(__xlate_index(&weekly, 1 as i64).temp_min) {
+                Some(__pyv_85) => __XlatePyVal::Int((*(__pyv_85)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((8) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(__xlate_index(&weekly, 1 as i64).temp_max) {
+                Some(__pyv_87) => __XlatePyVal::Int((*(__pyv_87)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((18) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&weekly, 2 as i64).reliability).to_string()),
+            __XlatePyVal::Str(("A").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_weather_kind(&mut self) {
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::weather::forecast::weather_kind(Some("100".to_string())))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("sunny").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::weather::forecast::weather_kind(Some("202".to_string())))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("cloudy").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::weather::forecast::weather_kind(Some("313".to_string())))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("rain").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::weather::forecast::weather_kind(Some("400".to_string())))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("snow").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::weather::forecast::weather_kind(Some("".to_string())))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("unknown").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::general::weather::forecast::weather_kind({ None })).to_string(),
+            ),
+            __XlatePyVal::Str(("unknown").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_invalid_payload(&mut self) {
+        let __ut_res_88 = __xlate_catch(|| {
+            crate::core::general::weather::forecast::parse_forecast(
+                &(serde_json::Value::Object(vec![].into_iter().collect())),
+                "130000".to_string(),
+                __data_FETCHED(),
+            );
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_88,
+            "WeatherFetchError",
+            "WeatherFetchError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        let __ut_res_89 = __xlate_catch(|| {
+            crate::core::general::weather::forecast::parse_forecast(
+                &(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()),
+                "130000".to_string(),
+                __data_FETCHED(),
+            );
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_89,
+            "WeatherFetchError",
+            "WeatherFetchError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        let __ut_res_90 = __xlate_catch(|| {
+            crate::core::general::weather::forecast::parse_forecast(
+                &(serde_json::to_value(
+                    &(vec![serde_json::Value::Object(
+                        vec![(
+                            ("timeSeries").to_string(),
+                            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )]),
+                )
+                .unwrap()),
+                "130000".to_string(),
+                __data_FETCHED(),
+            );
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_90,
+            "WeatherFetchError",
+            "WeatherFetchError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+    }
+}
 
-// UNIMPLEMENTED: class RenderTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_weather.py:166:0)
+pub struct RenderTest {
+    pub __base: __XlateTestCase,
+}
+impl RenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_forecast_card_png" => __xlate_catch(|| {
+                            self.test_forecast_card_png();
+                        }),
+                        "test_national_card_png" => __xlate_catch(|| {
+                            self.test_national_card_png();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn __classvar_parsed() -> &'static std::sync::Mutex<AreaForecast> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<AreaForecast>> =
+            std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            std::sync::Mutex::new(
+                crate::core::general::weather::forecast::AreaForecast::__xlate_placeholder(),
+            )
+        })
+    }
+    pub fn setUpClass() {
+        *RenderTest::__classvar_parsed().lock().unwrap() =
+            crate::core::general::weather::forecast::parse_forecast(
+                &(load_fixture("130000".to_string())),
+                "130000".to_string(),
+                __data_FETCHED(),
+            );
+    }
+    pub fn test_forecast_card_png(&mut self) {
+        let mut png = crate::core::general::weather::render::render_forecast_png(
+            RenderTest::__classvar_parsed().lock().unwrap().clone(),
+            "東京都".to_string(),
+        );
+        __xlate_assert_true(
+            __xlate_py_method(
+                __XlatePyVal::Bytes((png).clone()),
+                "startswith",
+                vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())],
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut image = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_national_card_png(&mut self) {
+        let mut entries = vec![
+            (
+                "東京".to_string(),
+                RenderTest::__classvar_parsed().lock().unwrap().clone(),
+            ),
+            (
+                "大阪".to_string(),
+                RenderTest::__classvar_parsed().lock().unwrap().clone(),
+            ),
+        ];
+        let mut png =
+            crate::core::general::weather::render::render_national_png(entries, __data_FETCHED());
+        __xlate_assert_true(
+            __xlate_py_method(
+                __XlatePyVal::Bytes((png).clone()),
+                "startswith",
+                vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())],
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut image = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+}
 
 pub struct UserStoreTest {
     pub __base: __XlateTestCase,
 }
 impl UserStoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5877,13 +6724,13 @@ impl UserStoreTest {
         __errs
     }
     pub fn test_remember_roundtrip(&mut self) {
-        let __td_44 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_44.name();
+        let __td_91 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_91.name();
         let mut path = std::path::PathBuf::from(tmp).join("weather_users.json");
         let mut store = WeatherUserStore::new(path);
         {
             let __v = match &(store.last_area(123)) {
-                Some(__pyv_46) => __XlatePyVal::Str((__pyv_46).to_string()),
+                Some(__pyv_93) => __XlatePyVal::Str((__pyv_93).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -5897,7 +6744,7 @@ impl UserStoreTest {
         store.remember(123, "270000".to_string());
         __xlate_assert_eq(
             match &(store.last_area(123)) {
-                Some(__pyv_48) => __XlatePyVal::Str((__pyv_48).to_string()),
+                Some(__pyv_95) => __XlatePyVal::Str((__pyv_95).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("270000").to_string()),
@@ -5907,14 +6754,14 @@ impl UserStoreTest {
         let mut reloaded = WeatherUserStore::new(path);
         __xlate_assert_eq(
             match &(reloaded.last_area(123)) {
-                Some(__pyv_50) => __XlatePyVal::Str((__pyv_50).to_string()),
+                Some(__pyv_97) => __XlatePyVal::Str((__pyv_97).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("270000").to_string()),
             self.__base.long_message,
             None,
         );
-        __td_44.exit();
+        __td_91.exit();
     }
 }
 
@@ -5922,6 +6769,11 @@ pub struct SettingsTest {
     pub __base: __XlateTestCase,
 }
 impl SettingsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6102,6 +6954,11 @@ pub struct CogFetchTest {
     pub __base: __XlateTestCase,
 }
 impl CogFetchTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6169,25 +7026,25 @@ impl CogFetchTest {
             __data_FETCHED(),
         );
         let mut fetcher = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        let mut cog = WeatherCog.__new__(WeatherCog);
+        let mut cog = crate::core::general::weather::cog::WeatherCog::__xlate_placeholder();
         cog.bot = ();
         cog.store = WeatherUserStore::new(
             std::path::PathBuf::from(__xlate_mkdtemp_args(None, None, None)).join("u.json"),
         );
         cog._fetcher = fetcher;
         cog._cache = serde_json::Value::Object(vec![].into_iter().collect());
-        let mut first = (cog.get_forecast("130000")).await;
-        let mut second = (cog.get_forecast("130000")).await;
+        let mut first = (cog.get_forecast("130000".to_string())).await;
+        let mut second = (cog.get_forecast("130000".to_string())).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         fetcher.assert_awaited_once();
         let mut failing = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         cog._fetcher = failing;
-        let __ut_res_51 = __xlate_catch_future(async {
-            (cog.get_forecast("270000")).await;
+        let __ut_res_98 = __xlate_catch_future(async {
+            (cog.get_forecast("270000".to_string())).await;
         })
         .await;
         let _ = __xlate_check_raises(
-            __ut_res_51,
+            __ut_res_98,
             "WeatherFetchError",
             "WeatherFetchError",
             None,
@@ -6216,6 +7073,23 @@ pub fn main() {
                                 "test_resolve_area",
                                 "test_table_integrity",
                             ],
+                        ),
+                        (
+                            "ParseTest",
+                            &[
+                                "test_headline",
+                                "test_invalid_payload",
+                                "test_inverted_min_max_drops_min",
+                                "test_short_days",
+                                "test_today_min_never_filled_from_weekly",
+                                "test_today_min_never_from_midnight_slot",
+                                "test_weather_kind",
+                                "test_weekly",
+                            ],
+                        ),
+                        (
+                            "RenderTest",
+                            &["test_forecast_card_png", "test_national_card_png"],
                         ),
                         ("UserStoreTest", &["test_remember_roundtrip"]),
                         ("SettingsTest", &["test_defaults", "test_post_due"]),
@@ -6605,6 +7479,997 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_cache_and_error (tests.test_weather.CogFetchTest.test_cache_and_error)", "tests.test_weather.CogFetchTest.test_cache_and_error", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_weather",
+                "ParseTest",
+                "test_headline",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_weather",
+                "ParseTest",
+                "test_invalid_payload",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_weather",
+                "ParseTest",
+                "test_inverted_min_max_drops_min",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_weather",
+                "ParseTest",
+                "test_short_days",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_weather",
+                "ParseTest",
+                "test_today_min_never_filled_from_weekly",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_weather",
+                "ParseTest",
+                "test_today_min_never_from_midnight_slot",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_weather",
+                "ParseTest",
+                "test_weather_kind",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_weather",
+                "ParseTest",
+                "test_weekly",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_skip.is_none() {
+                    let __ut_res = __xlate_catch(|| {
+                        ParseTest::setUpClass();
+                    });
+                    if let Err((__kind, __msg)) = __ut_res {
+                        __ut_result.class_error(
+                            "setUpClass (tests.test_weather.ParseTest)",
+                            &__kind,
+                            &__msg,
+                        );
+                        __ut_class_ok = false;
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_weather",
+                        "ParseTest",
+                        "test_headline",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result
+                        .start_test("test_headline (tests.test_weather.ParseTest.test_headline)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test(
+                            "test_headline (tests.test_weather.ParseTest.test_headline)",
+                            "tests.test_weather.ParseTest.test_headline",
+                            "skip",
+                            "",
+                            &__ut_reason,
+                            &[],
+                            &[],
+                        );
+                    } else {
+                        let mut __ut_case = ParseTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_weather.ParseTest.test_headline".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_headline();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test(
+                            "test_headline (tests.test_weather.ParseTest.test_headline)",
+                            "tests.test_weather.ParseTest.test_headline",
+                            __ut_outcome,
+                            &__ut_body,
+                            &__ut_skip_reason,
+                            &__ut_sub,
+                            &__ut_extra,
+                        );
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_weather",
+                        "ParseTest",
+                        "test_invalid_payload",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test(
+                        "test_invalid_payload (tests.test_weather.ParseTest.test_invalid_payload)",
+                    );
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_invalid_payload (tests.test_weather.ParseTest.test_invalid_payload)", "tests.test_weather.ParseTest.test_invalid_payload", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ParseTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_weather.ParseTest.test_invalid_payload".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_invalid_payload();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_invalid_payload (tests.test_weather.ParseTest.test_invalid_payload)", "tests.test_weather.ParseTest.test_invalid_payload", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_weather",
+                        "ParseTest",
+                        "test_inverted_min_max_drops_min",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_inverted_min_max_drops_min (tests.test_weather.ParseTest.test_inverted_min_max_drops_min)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_inverted_min_max_drops_min (tests.test_weather.ParseTest.test_inverted_min_max_drops_min)", "tests.test_weather.ParseTest.test_inverted_min_max_drops_min", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ParseTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_weather.ParseTest.test_inverted_min_max_drops_min"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_inverted_min_max_drops_min();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_inverted_min_max_drops_min (tests.test_weather.ParseTest.test_inverted_min_max_drops_min)", "tests.test_weather.ParseTest.test_inverted_min_max_drops_min", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_weather",
+                        "ParseTest",
+                        "test_short_days",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test(
+                        "test_short_days (tests.test_weather.ParseTest.test_short_days)",
+                    );
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test(
+                            "test_short_days (tests.test_weather.ParseTest.test_short_days)",
+                            "tests.test_weather.ParseTest.test_short_days",
+                            "skip",
+                            "",
+                            &__ut_reason,
+                            &[],
+                            &[],
+                        );
+                    } else {
+                        let mut __ut_case = ParseTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_weather.ParseTest.test_short_days".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_short_days();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test(
+                            "test_short_days (tests.test_weather.ParseTest.test_short_days)",
+                            "tests.test_weather.ParseTest.test_short_days",
+                            __ut_outcome,
+                            &__ut_body,
+                            &__ut_skip_reason,
+                            &__ut_sub,
+                            &__ut_extra,
+                        );
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_weather",
+                        "ParseTest",
+                        "test_today_min_never_filled_from_weekly",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_today_min_never_filled_from_weekly (tests.test_weather.ParseTest.test_today_min_never_filled_from_weekly)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_today_min_never_filled_from_weekly (tests.test_weather.ParseTest.test_today_min_never_filled_from_weekly)", "tests.test_weather.ParseTest.test_today_min_never_filled_from_weekly", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ParseTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_weather.ParseTest.test_today_min_never_filled_from_weekly"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_today_min_never_filled_from_weekly();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_today_min_never_filled_from_weekly (tests.test_weather.ParseTest.test_today_min_never_filled_from_weekly)", "tests.test_weather.ParseTest.test_today_min_never_filled_from_weekly", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_weather",
+                        "ParseTest",
+                        "test_today_min_never_from_midnight_slot",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_today_min_never_from_midnight_slot (tests.test_weather.ParseTest.test_today_min_never_from_midnight_slot)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_today_min_never_from_midnight_slot (tests.test_weather.ParseTest.test_today_min_never_from_midnight_slot)", "tests.test_weather.ParseTest.test_today_min_never_from_midnight_slot", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ParseTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_weather.ParseTest.test_today_min_never_from_midnight_slot"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_today_min_never_from_midnight_slot();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_today_min_never_from_midnight_slot (tests.test_weather.ParseTest.test_today_min_never_from_midnight_slot)", "tests.test_weather.ParseTest.test_today_min_never_from_midnight_slot", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_weather",
+                        "ParseTest",
+                        "test_weather_kind",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test(
+                        "test_weather_kind (tests.test_weather.ParseTest.test_weather_kind)",
+                    );
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test(
+                            "test_weather_kind (tests.test_weather.ParseTest.test_weather_kind)",
+                            "tests.test_weather.ParseTest.test_weather_kind",
+                            "skip",
+                            "",
+                            &__ut_reason,
+                            &[],
+                            &[],
+                        );
+                    } else {
+                        let mut __ut_case = ParseTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_weather.ParseTest.test_weather_kind".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_weather_kind();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test(
+                            "test_weather_kind (tests.test_weather.ParseTest.test_weather_kind)",
+                            "tests.test_weather.ParseTest.test_weather_kind",
+                            __ut_outcome,
+                            &__ut_body,
+                            &__ut_skip_reason,
+                            &__ut_sub,
+                            &__ut_extra,
+                        );
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_weather",
+                        "ParseTest",
+                        "test_weekly",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result
+                        .start_test("test_weekly (tests.test_weather.ParseTest.test_weekly)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test(
+                            "test_weekly (tests.test_weather.ParseTest.test_weekly)",
+                            "tests.test_weather.ParseTest.test_weekly",
+                            "skip",
+                            "",
+                            &__ut_reason,
+                            &[],
+                            &[],
+                        );
+                    } else {
+                        let mut __ut_case = ParseTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_weather.ParseTest.test_weekly".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_weekly();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test(
+                            "test_weekly (tests.test_weather.ParseTest.test_weekly)",
+                            "tests.test_weather.ParseTest.test_weekly",
+                            __ut_outcome,
+                            &__ut_body,
+                            &__ut_skip_reason,
+                            &__ut_sub,
+                            &__ut_extra,
+                        );
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_weather",
+                "RenderTest",
+                "test_forecast_card_png",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_weather",
+                "RenderTest",
+                "test_national_card_png",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_skip.is_none() {
+                    let __ut_res = __xlate_catch(|| {
+                        RenderTest::setUpClass();
+                    });
+                    if let Err((__kind, __msg)) = __ut_res {
+                        __ut_result.class_error(
+                            "setUpClass (tests.test_weather.RenderTest)",
+                            &__kind,
+                            &__msg,
+                        );
+                        __ut_class_ok = false;
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_weather",
+                        "RenderTest",
+                        "test_forecast_card_png",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_forecast_card_png (tests.test_weather.RenderTest.test_forecast_card_png)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_forecast_card_png (tests.test_weather.RenderTest.test_forecast_card_png)", "tests.test_weather.RenderTest.test_forecast_card_png", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = RenderTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_weather.RenderTest.test_forecast_card_png".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_forecast_card_png();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_forecast_card_png (tests.test_weather.RenderTest.test_forecast_card_png)", "tests.test_weather.RenderTest.test_forecast_card_png", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_weather",
+                        "RenderTest",
+                        "test_national_card_png",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_national_card_png (tests.test_weather.RenderTest.test_national_card_png)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_national_card_png (tests.test_weather.RenderTest.test_national_card_png)", "tests.test_weather.RenderTest.test_national_card_png", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = RenderTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_weather.RenderTest.test_national_card_png".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_national_card_png();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_national_card_png (tests.test_weather.RenderTest.test_national_card_png)", "tests.test_weather.RenderTest.test_national_card_png", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

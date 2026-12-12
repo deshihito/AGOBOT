@@ -157,7 +157,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct EventsMixin {}
 impl EventsMixin {
     pub fn __xlate_placeholder() -> Self {

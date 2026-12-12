@@ -5635,6 +5635,12 @@ pub struct RenderMemeTest {
     pub font_path: Option<Value>,
 }
 impl RenderMemeTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            font_path: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5923,6 +5929,11 @@ pub struct MemeFontTest {
     pub __base: __XlateTestCase,
 }
 impl MemeFontTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5980,6 +5991,11 @@ pub struct MemeAttachmentTest {
     pub __base: __XlateTestCase,
 }
 impl MemeAttachmentTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6081,6 +6097,11 @@ pub struct MemeRegistryTest {
     pub __base: __XlateTestCase,
 }
 impl MemeRegistryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

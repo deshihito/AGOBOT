@@ -2,9 +2,9 @@
  "source": "core/game/hub/elo.py",
  "from": "python",
  "to": "rust",
- "total": 209,
- "full": 176,
- "partial": 22,
+ "total": 220,
+ "full": 186,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/game/hub/elo.py:48:0",
@@ -19,34 +19,28 @@
    "reason": "function draw_changes: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/hub/elo.py:75:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `__init__` has unannotated parameter(s): path"
-  },
-  {
    "src": "core/game/hub/elo.py:101:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_key` has unannotated parameter(s): guild_id, user_id"
+   "rule": "py-class-data",
+   "reason": "method `_key` has unannotated parameter `user_id`"
   },
   {
    "src": "core/game/hub/elo.py:109:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `record_match` has unannotated parameter(s): guild_id, winner_id, loser_id"
+   "rule": "py-class-data",
+   "reason": "method `record_match` has unannotated parameter `guild_id`"
   },
   {
    "src": "core/game/hub/elo.py:126:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `record_draw` has unannotated parameter(s): guild_id, user_a, user_b"
+   "rule": "py-class-data",
+   "reason": "method `record_draw` has unannotated parameter `guild_id`"
   },
   {
    "src": "core/game/hub/elo.py:141:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `top` has unannotated parameter(s): guild_id"
+   "rule": "py-class-data",
+   "reason": "method `top` has unannotated parameter `guild_id`"
   },
   {
    "src": "core/game/hub/elo.py:163:0",
@@ -121,6 +115,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/hub/elo.py:72:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "core/game/hub/elo.py:84:15",

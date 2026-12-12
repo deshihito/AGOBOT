@@ -5686,6 +5686,11 @@ pub struct SuccessLevelTest {
     pub __base: __XlateTestCase,
 }
 impl SuccessLevelTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5815,6 +5820,11 @@ pub struct CharacterTest {
     pub __base: __XlateTestCase,
 }
 impl CharacterTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6218,6 +6228,11 @@ pub struct PackTest {
     pub __base: __XlateTestCase,
 }
 impl PackTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6254,12 +6269,12 @@ impl PackTest {
             .unwrap()
             .values()
         {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (scenario, table, skills, key, skill) escape into enclosing scope (tests/test_trpg.py:91:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (skill, skills, table, scenario, key) escape into enclosing scope (tests/test_trpg.py:91:12)
         }
     }
 }
 
-pub fn _session(pack_id: String) -> TrpgSession {
+pub fn _session(pack_id: String) -> crate::core::game::trpg::session::TrpgSession {
     let mut pack = get_pack(pack_id);
     let mut characters = serde_json::Value::Object(
         vec![
@@ -6340,6 +6355,11 @@ pub struct SessionTest {
     pub __base: __XlateTestCase,
 }
 impl SessionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6785,7 +6805,10 @@ impl SessionTest {
             .collect(),
         )]);
         let mut data = session.to_dict();
-        let mut restored = TrpgSession.from_dict(data, get_pack("modern_horror"));
+        let mut restored = crate::core::game::trpg::session::TrpgSession::from_dict(
+            data,
+            &(get_pack("modern_horror")),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -6802,6 +6825,11 @@ pub struct GmParseTest {
     pub __base: __XlateTestCase,
 }
 impl GmParseTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6957,6 +6985,11 @@ pub struct StoreTest {
     pub __base: __XlateTestCase,
 }
 impl StoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

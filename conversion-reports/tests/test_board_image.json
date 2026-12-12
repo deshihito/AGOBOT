@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 733,
- "full": 661,
+ "full": 663,
  "partial": 15,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "tests/test_board_image.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): FONT_PATH, render_2048, render_bingo_card, render_cached, render_minesweeper, render_nonogram, render_sudoku, render_wirecut_board"
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_2048, render_bingo_card, render_cached, render_minesweeper, render_nonogram, render_sudoku, render_wirecut_board"
   },
   {
    "src": "tests/test_board_image.py:21:0",
@@ -283,18 +283,6 @@
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits"
   },
   {
-   "src": "tests/test_board_image.py:235:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_image.py:235:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pick` has no rule"
-  },
-  {
    "src": "tests/test_board_image.py:236:32",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -439,6 +427,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

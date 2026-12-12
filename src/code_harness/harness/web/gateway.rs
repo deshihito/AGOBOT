@@ -689,11 +689,18 @@ pub use crate::code_harness::harness::deepai::DeepAIClient;
 pub use crate::code_harness::harness::deepai::DeepAIError;
 pub use crate::code_harness::harness::deepai::FakeDeepAIClient;
 
+#[derive(Clone)]
 pub struct ModelGateway {
     pub _tokens: HashMap<String, String>,
     pub _lock: std::sync::Arc<__XlateLock>,
 }
 impl ModelGateway {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _tokens: std::collections::HashMap::new(),
+            _lock: __XlateLock::new(),
+        }
+    }
     pub fn new() -> Self {
         if (std::env::var(&"AGO_HARNESS_FAKE_MODEL").ok())
             .as_ref()

@@ -2,9 +2,9 @@
  "source": "tests/test_commentgacha_settings.py",
  "from": "python",
  "to": "rust",
- "total": 669,
- "full": 573,
- "partial": 46,
+ "total": 670,
+ "full": 570,
+ "partial": 50,
  "unsupported": [
   {
    "src": "tests/test_commentgacha_settings.py:15:0",
@@ -483,6 +483,12 @@
    "reason": "return type of `make_view` inferred as `CommentGachaSettingsView`"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_commentgacha_settings.py:318:18",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -537,10 +543,28 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_commentgacha_settings.py:354:17",
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_commentgacha_settings.py:18:15",
@@ -559,6 +583,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

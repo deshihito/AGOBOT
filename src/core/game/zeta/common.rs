@@ -338,7 +338,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const OWNER_ONLY_MSG: &str = "この画面を開いたユーザーだけ操作できます。";
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct BotPersona {
     pub name: String,
     pub persona: String,

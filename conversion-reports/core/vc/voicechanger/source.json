@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 22,
- "full": 7,
+ "full": 8,
  "partial": 5,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `functools` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/voicechanger/source.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.shifter` has unresolved symbol(s): AdaptiveWSOLAPitchShifter"
   },
   {
    "src": "core/vc/voicechanger/source.py:24:0",

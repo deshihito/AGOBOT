@@ -1799,7 +1799,11 @@ pub fn _market_changes(state: &Value) -> (f64, f64) {
 
 // UNIMPLEMENTED: function _chart_stats: return type annotation has no Rust equivalent in v1 (core/general/market/cog.py:91:0)
 
-pub fn _market_embed(store: MarketStore, user_id: i64, with_chart: bool) -> __XlateEmbed {
+pub fn _market_embed(
+    store: crate::core::general::market::market::MarketStore,
+    user_id: i64,
+    with_chart: bool,
+) -> __XlateEmbed {
     let mut state = store.snapshot();
     let mut now = __XlateDatetime::now(Some(crate::config::__data_JST()));
     let mut rate = ((state)

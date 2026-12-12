@@ -27,7 +27,7 @@ pub async fn translation_settings_update(
 
 // UNIMPLEMENTED: class TranslationView: inheritance from discord.ui.View is not supported in v1 (core/general/translation.py:68:0)
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct TranslationMixin {}
 impl TranslationMixin {
     pub fn __xlate_placeholder() -> Self {

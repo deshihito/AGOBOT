@@ -1380,6 +1380,7 @@ pub fn _clean_daily(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
     daily
 }
 
+#[derive(Clone)]
 pub struct UsageStatsStore {
     pub _path: PathBuf,
     pub _flush_every: i64,
@@ -1390,6 +1391,17 @@ pub struct UsageStatsStore {
     pub _data: Value,
 }
 impl UsageStatsStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _path: std::path::PathBuf::new(),
+            _flush_every: 0i64,
+            _flush_interval: 0.0f64,
+            _lock: __XlateLock::new(),
+            _dirty: 0i64,
+            _last_flush: 0.0f64,
+            _data: serde_json::Value::Null,
+        }
+    }
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/support/usage_stats/usage_stats.py:105:4)
     pub fn _read_raw(&self) -> Value {
         if self._path != _DEFAULT_PATH {

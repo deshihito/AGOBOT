@@ -401,6 +401,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4783,7 +4793,7 @@ pub use crate::core::game::zeta::common::BotPersona;
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): ZetaModoki (tests/test_zeta_localization_skip.py:27:0)
 
-pub fn _persona() -> BotPersona {
+pub fn _persona() -> crate::core::game::zeta::common::BotPersona {
     BotPersona::new(
         "テストキャラ".to_string(),
         "明るい性格".to_string(),
@@ -4797,6 +4807,11 @@ pub struct ZetaWebhookSkipTest {
     pub __base: __XlateTestCase,
 }
 impl ZetaWebhookSkipTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4859,7 +4874,10 @@ impl ZetaWebhookSkipTest {
     pub async fn test_webhook_send_skips_localization(&mut self) {
         let mut cog = ZetaModoki(__XlateNamespace::new(vec![]));
         cog.active_personas[555] = serde_json::to_value(&(_persona())).unwrap();
-        let mut webhook = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut webhook = __XlateNamespace::new(vec![("send".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut channel = __XlateNamespace::new(vec![(
             "id".to_string(),
             serde_json::to_value(&(555)).unwrap(),
@@ -4883,6 +4901,11 @@ pub struct ZetaHistoryOriginalTest {
     pub __base: __XlateTestCase,
 }
 impl ZetaHistoryOriginalTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4988,6 +5011,11 @@ pub struct TransportSkipTest {
     pub __base: __XlateTestCase,
 }
 impl TransportSkipTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5031,22 +5059,7 @@ impl TransportSkipTest {
             )
             .unwrap(),
         )]);
-        let mut store = __XlateNamespace::new(vec![(
-            "get".to_string(),
-            serde_json::to_value(
-                &(|guild_id, section| {
-                    serde_json::Value::Object(
-                        vec![(
-                            ("locale").to_string(),
-                            serde_json::to_value(&("en")).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )
-                }),
-            )
-            .unwrap(),
-        )]);
+        let mut store = __XlateNamespace::new(vec![("get".to_string(), serde_json::Value::Null)]);
         let mut payload = serde_json::Value::Object(
             vec![
                 (

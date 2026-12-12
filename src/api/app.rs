@@ -785,11 +785,11 @@ pub fn _where(request: QueryRequest, types: HashMap<String, String>) -> (Composa
         .collect(),
     );
     for item in QueryRequest::__classvar_filters() {
-        if !__data_FILTER_OPERATORS().contains(&Filter::__classvar_op()) {
+        if !__data_FILTER_OPERATORS().contains(&item.op) {
             __xlate_raise("HTTPException", String::new());
         }
-        let mut col = _identifier(Filter::__classvar_column(), types);
-        if Filter::__classvar_op().as_str() == "is" {
+        let mut col = _identifier(item.column, types);
+        if item.op.as_str() == "is" {
             let mut value = Filter::__classvar_value();
             let mut normalized = if (value.is_string()) {
                 serde_json::to_value(&(value.as_str().unwrap().to_string().to_lowercase())).unwrap()
@@ -806,18 +806,18 @@ pub fn _where(request: QueryRequest, types: HashMap<String, String>) -> (Composa
                 __xlate_raise("HTTPException", String::new());
             }
         } else if std::collections::HashSet::from(["eq".to_string(), "neq".to_string()])
-            .contains(&Filter::__classvar_op())
+            .contains(&item.op)
             && Filter::__classvar_value().is_none()
         {
             clauses.push(sql.SQL("{} IS {}NULL").format(
                 col,
-                if Filter::__classvar_op().as_str() == "neq" {
+                if item.op.as_str() == "neq" {
                     sql.SQL("NOT ")
                 } else {
                     sql.SQL("")
                 },
             ));
-        } else if Filter::__classvar_op().as_str() == "in" {
+        } else if item.op.as_str() == "in" {
             if !({
                 let __v = &(Filter::__classvar_value());
                 (__v.is_array())
@@ -862,38 +862,27 @@ pub fn _where(request: QueryRequest, types: HashMap<String, String>) -> (Composa
                         }
                         __items.into_iter()
                     }
-                    .map(|value| _adapt(&(value), Filter::__classvar_column(), types)),
+                    .map(|value| _adapt(&(value), item.column, types)),
                 );
             }
-        } else if Filter::__classvar_op().as_str() == "contains" {
+        } else if item.op.as_str() == "contains" {
             clauses.push(sql.SQL("{} @> %s").format(col));
-            params.push(_adapt(
-                &(Filter::__classvar_value()),
-                Filter::__classvar_column(),
-                types,
-            ));
+            params.push(_adapt(&(Filter::__classvar_value()), item.column, types));
         } else {
             clauses.push(
                 sql.SQL("{} {} %s").format(
                     col,
                     sql.SQL(
                         (operators)
-                            .get(Filter::__classvar_op().as_str())
+                            .get(item.op.as_str())
                             .unwrap_or_else(|| {
-                                __xlate_raise(
-                                    "KeyError",
-                                    format!("'{}'", Filter::__classvar_op().as_str()),
-                                )
+                                __xlate_raise("KeyError", format!("'{}'", item.op.as_str()))
                             })
                             .clone(),
                     ),
                 ),
             );
-            params.push(_adapt(
-                &(Filter::__classvar_value()),
-                Filter::__classvar_column(),
-                types,
-            ));
+            params.push(_adapt(&(Filter::__classvar_value()), item.column, types));
         }
     }
     if !(!(clauses).is_empty()) {
@@ -945,15 +934,15 @@ pub fn _selected_columns(value: String, types: HashMap<String, String>) -> Compo
 }
 
 pub fn _execute_query(conn: Connection, request: QueryRequest) -> Vec<Value> {
-    let mut types = _columns(conn, QueryRequest::__classvar_table());
-    let mut table = sql.Identifier("public", QueryRequest::__classvar_table());
+    let mut types = _columns(conn, request.table);
+    let mut table = sql.Identifier("public", request.table);
     let (mut r#where, mut params) = _where(request, types);
     let mut action = QueryRequest::__classvar_action();
     // UNIMPLEMENTED: `with` context manager is unsupported (api/app.py:226:4)
 }
 
 pub fn _execute_rpc(conn: Connection, request: RPCRequest) -> Value {
-    let mut allowed = __get(&__data_RPC_ARGUMENTS(), &RPCRequest::__classvar_name());
+    let mut allowed = __get(&__data_RPC_ARGUMENTS(), &request.name);
     if allowed.is_none() {
         __xlate_raise("HTTPException", String::new());
     }
@@ -996,7 +985,7 @@ pub fn _execute_rpc(conn: Connection, request: RPCRequest) -> Value {
         }));
     let mut statement = sql.SQL("SELECT * FROM {}.{}({})").format(
         sql.Identifier("public"),
-        sql.Identifier(RPCRequest::__classvar_name()),
+        sql.Identifier(request.name),
         named_args,
     );
     // UNIMPLEMENTED: `with` context manager is unsupported (api/app.py:299:4)

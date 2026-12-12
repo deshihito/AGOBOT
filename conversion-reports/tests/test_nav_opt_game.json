@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_game.py",
  "from": "python",
  "to": "rust",
- "total": 502,
- "full": 415,
+ "total": 508,
+ "full": 417,
  "partial": 29,
  "unsupported": [
   {
@@ -145,6 +145,18 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
+   "src": "tests/test_nav_opt_game.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_game.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
    "src": "tests/test_nav_opt_game.py:93:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -211,6 +223,12 @@
    "reason": "method `callback` has no rule"
   },
   {
+   "src": "tests/test_nav_opt_game.py:126:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
    "src": "tests/test_nav_opt_game.py:129:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -235,6 +253,12 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
+   "src": "tests/test_nav_opt_game.py:133:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
    "src": "tests/test_nav_opt_game.py:135:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -251,6 +275,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_game.py:143:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_nav_opt_game.py:144:50",
@@ -283,16 +313,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nav_opt_game.py:156:8",
-   "node": "Assign",
-   "rule": "py-discord-ui",
-   "reason": "assignment to discord UI ._values attribute is unsupported"
-  },
-  {
    "src": "tests/test_nav_opt_game.py:158:14",
    "node": "MethodCall",
-   "rule": "py-discord-ui",
-   "reason": "discord UI method callback has no rule"
+   "rule": null,
+   "reason": "method `callback` has no rule"
   },
   {
    "src": "tests/test_nav_opt_game.py:162:8",
@@ -327,8 +351,8 @@
   {
    "src": "tests/test_nav_opt_game.py:175:14",
    "node": "MethodCall",
-   "rule": "py-discord-ui",
-   "reason": "discord UI method callback has no rule"
+   "rule": null,
+   "reason": "method `callback` has no rule"
   },
   {
    "src": "tests/test_nav_opt_game.py:179:8",
@@ -493,6 +517,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

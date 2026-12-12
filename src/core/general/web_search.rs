@@ -940,13 +940,18 @@ pub fn __data_ALLOWED_PORTS() -> &'static HashSet<Option<i64>> {
     DATA.get_or_init(|| std::collections::HashSet::from([(), 80, 443]))
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct WebSearchError {
     pub message: String,
 }
 impl WebSearchError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for WebSearchError {
@@ -1118,7 +1123,7 @@ pub async fn search(mut query: String, mut max_results: i64) -> Vec<HashMap<Stri
             continue;
         }
         let mut snippet = result.select_one(".result__snippet");
-        results.push(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap()), (("url").to_string(), serde_json::to_value(&(result_url)).unwrap()), (("snippet").to_string(), serde_json::to_value(&(if snippet { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") } else { "" })).unwrap())].into_iter().collect()));
+        results.push(serde_json::Value::Object(vec![(("title").to_string(), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null }), (("url").to_string(), serde_json::to_value(&(result_url)).unwrap()), (("snippet").to_string(), serde_json::to_value(&(if snippet { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") } else { "" })).unwrap())].into_iter().collect()));
         if ((results).len() as i64) >= max_results {
             break;
         }
@@ -1139,7 +1144,7 @@ pub async fn search(mut query: String, mut max_results: i64) -> Vec<HashMap<Stri
             continue;
         }
         let mut snippet = result.select_one(".b_caption p") || result.select_one("p");
-        results.push(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap()), (("url").to_string(), serde_json::to_value(&(result_url)).unwrap()), (("snippet").to_string(), serde_json::to_value(&(if snippet { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") } else { "" })).unwrap())].into_iter().collect()));
+        results.push(serde_json::Value::Object(vec![(("title").to_string(), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null }), (("url").to_string(), serde_json::to_value(&(result_url)).unwrap()), (("snippet").to_string(), serde_json::to_value(&(if snippet { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") } else { "" })).unwrap())].into_iter().collect()));
         if ((results).len() as i64) >= max_results {
             break;
         }

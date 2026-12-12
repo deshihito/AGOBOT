@@ -5190,6 +5190,11 @@ pub struct BuildSnapshotTest {
     pub __base: __XlateTestCase,
 }
 impl BuildSnapshotTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5651,6 +5656,11 @@ pub struct BestRtaRowsTest {
     pub __base: __XlateTestCase,
 }
 impl BestRtaRowsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5807,6 +5817,11 @@ pub struct PoolRtaBoardsTest {
     pub __base: __XlateTestCase,
 }
 impl PoolRtaBoardsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6123,6 +6138,11 @@ pub struct BuildSnapshotRtaBoardsTest {
     pub __base: __XlateTestCase,
 }
 impl BuildSnapshotRtaBoardsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

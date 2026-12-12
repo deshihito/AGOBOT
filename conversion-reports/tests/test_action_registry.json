@@ -309,30 +309,6 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "tests/test_action_registry.py:232:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "tests/test_action_registry.py:232:18",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_action_registry.py:236:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "tests/test_action_registry.py:236:18",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
    "src": "tests/test_action_registry.py:274:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -355,6 +331,30 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_action_registry.py:232:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_action_registry.py:232:18",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_action_registry.py:236:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_action_registry.py:236:18",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": ":0:0",

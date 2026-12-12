@@ -723,7 +723,7 @@ pub fn is_blocked_by(target_guild_id: i64, user_id: i64, source_guild_id: i64) -
             .contains(&(serde_json::to_value(&(source_guild_id)).unwrap()))
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct RateLimiter {
     pub clock: Option<Value>,
     pub _hits: Option<Value>,
@@ -731,6 +731,14 @@ pub struct RateLimiter {
     pub _strikes: HashMap<i64, i64>,
 }
 impl RateLimiter {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            clock: None,
+            _hits: None,
+            _until: std::collections::HashMap::new(),
+            _strikes: std::collections::HashMap::new(),
+        }
+    }
     pub fn new(limit: i64, window: f64, cooldown: f64, max_cooldown: f64, clock: Value) -> Self {
         let mut __this = Self {
             clock: None,

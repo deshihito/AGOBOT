@@ -1069,7 +1069,7 @@ pub fn tsunami_text(value: Option<String>) -> String {
 
 // UNIMPLEMENTED: function `_parse_jst` has unannotated parameter(s): value (core/support/earthquake/feed.py:104:0)
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct QuakePoint {
     pub pref: String,
     pub addr: String,

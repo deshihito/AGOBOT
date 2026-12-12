@@ -3942,7 +3942,7 @@ pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
         if line.starts_with(&"@@") {
             let mut m = __XlatePattern::new(&"-(\\d+)(?:,(\\d+))?").search(&line);
             base_lineno = if (m).as_ref().is_some_and(|__x| true) {
-                Some(__xlate_parse_int(&m.as_ref().unwrap().group(1)))
+                Some(__xlate_parse_int(&m.clone().unwrap().group(1)))
             } else {
                 {
                     let _ = (());

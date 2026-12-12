@@ -1153,6 +1153,7 @@ pub fn __global__MIQ_AGO_CACHE() -> &'static std::sync::Mutex<Option<Vec<Value>>
 
 // UNIMPLEMENTED: function `apply_ago_overlay` has unannotated parameter(s): rng (core/general/miq/miq_line.py:88:0)
 
+#[derive(Clone, serde::Serialize)]
 pub struct MiqLineEntry {
     pub name: String,
     pub text: String,
@@ -1165,6 +1166,19 @@ pub struct MiqLineEntry {
     pub stickers: Option<Value>,
 }
 impl MiqLineEntry {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: String::new(),
+            text: String::new(),
+            created_at: None,
+            avatar_bytes: None,
+            avatar_image: None,
+            author_key: None,
+            segments: None,
+            images: None,
+            stickers: None,
+        }
+    }
     pub fn new(
         name: String,
         text: String,
@@ -1305,7 +1319,7 @@ pub fn __data__MIQ_CUSTOM_EMOJI_TOKEN() -> &'static __XlatePattern {
 
 // UNIMPLEMENTED: function `_miq_line_split_segments` has unannotated parameter(s): emoji_images (core/general/miq/miq_line.py:842:0)
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct MiqLineMixin {}
 impl MiqLineMixin {
     pub fn __xlate_placeholder() -> Self {

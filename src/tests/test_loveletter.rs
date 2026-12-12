@@ -5199,7 +5199,7 @@ pub fn make_game(
     deck: Vec<i64>,
     players: (i64, i64),
     turn: i64,
-) -> LoveLetterGame {
+) -> crate::core::game::loveletter::loveletter::LoveLetterGame {
     let mut game = LoveLetterGame::new(
         serde_json::to_value(
             &({
@@ -5244,6 +5244,11 @@ pub struct DeckTest {
     pub __base: __XlateTestCase,
 }
 impl DeckTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5395,6 +5400,11 @@ pub struct CardEffectTest {
     pub __base: __XlateTestCase,
 }
 impl CardEffectTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5863,6 +5873,11 @@ pub struct RoundEndTest {
     pub __base: __XlateTestCase,
 }
 impl RoundEndTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5984,6 +5999,11 @@ pub struct FullGameTest {
     pub __base: __XlateTestCase,
 }
 impl FullGameTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

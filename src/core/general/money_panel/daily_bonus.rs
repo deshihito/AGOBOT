@@ -879,6 +879,7 @@ pub fn _default_path() -> PathBuf {
         .join("daily_bonus.json")
 }
 
+#[derive(Clone)]
 pub struct DailyBonusStore {
     pub path: PathBuf,
     pub _lock: std::sync::Arc<__XlateRLock>,
@@ -888,24 +889,41 @@ pub struct DailyBonusStore {
     pub _last_flush: f64,
 }
 impl DailyBonusStore {
-    pub fn new(path: Option<PathBuf>) -> Self {
+    pub fn __xlate_placeholder() -> Self {
         Self {
-            path: {
-                let __v = (path).clone();
-                if (__v).as_ref().is_some_and(|__x| true) {
-                    __v.unwrap()
-                } else {
-                    _default_path()
-                }
-            },
+            path: std::path::PathBuf::new(),
             _lock: __XlateRLock::new(),
-            _state: self._load(),
+            _state: serde_json::Value::Null,
             _dirty: false,
-            _events_since_flush: 0,
-            _last_flush: __xlate_monotonic(),
+            _events_since_flush: 0i64,
+            _last_flush: 0.0f64,
         }
     }
-    pub fn _load(&self) -> Value {
+    pub fn new(path: Option<PathBuf>) -> Self {
+        let mut __this = Self {
+            path: std::path::PathBuf::new(),
+            _lock: __XlateRLock::new(),
+            _state: serde_json::Value::Null,
+            _dirty: false,
+            _events_since_flush: 0i64,
+            _last_flush: 0.0f64,
+        };
+        __this.path = {
+            let __v = (path).clone();
+            if (__v).as_ref().is_some_and(|__x| true) {
+                __v.unwrap()
+            } else {
+                _default_path()
+            }
+        };
+        __this._lock = __XlateRLock::new();
+        __this._state = __this._load();
+        __this._dirty = false;
+        __this._events_since_flush = 0;
+        __this._last_flush = __xlate_monotonic();
+        __this
+    }
+    pub fn _load(&mut self) -> Value {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<Value> = None;
@@ -977,7 +995,7 @@ impl DailyBonusStore {
         }
         unreachable!();
     }
-    pub fn snapshot(&self) -> Value {
+    pub fn snapshot(&mut self) -> Value {
         let __lock_5 = {
             let __l = (self._lock).clone();
             __l.acquire();
@@ -986,7 +1004,7 @@ impl DailyBonusStore {
         return self._state.clone();
         drop(__lock_5);
     }
-    pub fn flush(&self) {
+    pub fn flush(&mut self) {
         let __lock_6 = {
             let __l = (self._lock).clone();
             __l.acquire();
@@ -1093,7 +1111,7 @@ impl DailyBonusStore {
         self._last_flush = __xlate_monotonic();
         drop(__lock_6);
     }
-    pub fn _mark_dirty(&self) {
+    pub fn _mark_dirty(&mut self) {
         self._dirty = true;
         self._events_since_flush += 1;
         if self._events_since_flush >= FLUSH_EVERY_EVENTS
@@ -1102,7 +1120,7 @@ impl DailyBonusStore {
             self.flush();
         }
     }
-    pub fn maybe_flush(&self) {
+    pub fn maybe_flush(&mut self) {
         if self._dirty && __xlate_monotonic() - self._last_flush >= FLUSH_INTERVAL_SECONDS {
             self.flush();
         }
@@ -1122,7 +1140,7 @@ impl DailyBonusStore {
             .date()
             .isoformat()
     }
-    pub fn claimed_today(&self, user_id: String, now: Option<__XlateDatetime>) -> bool {
+    pub fn claimed_today(&mut self, user_id: String, now: Option<__XlateDatetime>) -> bool {
         let __lock_11 = {
             let __l = (self._lock).clone();
             __l.acquire();
@@ -1145,7 +1163,7 @@ impl DailyBonusStore {
             );
         drop(__lock_11);
     }
-    pub fn try_claim(&self, user_id: String, now: Option<__XlateDatetime>) -> bool {
+    pub fn try_claim(&mut self, user_id: String, now: Option<__XlateDatetime>) -> bool {
         let __lock_12 = {
             let __l = (self._lock).clone();
             __l.acquire();
@@ -1175,7 +1193,7 @@ impl DailyBonusStore {
         return true;
         drop(__lock_12);
     }
-    pub fn unclaim(&self, user_id: String) {
+    pub fn unclaim(&mut self, user_id: String) {
         let __lock_13 = {
             let __l = (self._lock).clone();
             __l.acquire();
@@ -1216,7 +1234,7 @@ pub fn shared_store() -> DailyBonusStore {
             __XlateLockGuard { lock: __l }
         };
         if __global__SHARED_STORE().lock().unwrap().clone().is_none() {
-            *__global__SHARED_STORE().lock().unwrap() = Some(DailyBonusStore::new({ None }));
+            *__global__SHARED_STORE().lock().unwrap() = Some(DailyBonusStore::new(None));
         }
         drop(__lock_14);
     }

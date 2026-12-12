@@ -949,6 +949,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -3005,6 +3015,11 @@ pub struct OthelloTest {
     pub __base: __XlateTestCase,
 }
 impl OthelloTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3124,6 +3139,11 @@ pub struct OthelloSelectTest {
     pub __base: __XlateTestCase,
 }
 impl OthelloSelectTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3220,7 +3240,7 @@ impl OthelloSelectTest {
         );
         game.phase = "playing".to_string();
         let mut moves = legal_moves(game.board, BLACK);
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct Response {}
         impl Response {
             pub fn __xlate_placeholder() -> Self {
@@ -3351,6 +3371,11 @@ pub struct PokerTest {
     pub __base: __XlateTestCase,
 }
 impl PokerTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

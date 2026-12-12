@@ -1154,7 +1154,10 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
 
 // UNIMPLEMENTED: return type of `_collect_server_boards` cannot be determined uniquely from its return statements (core/support/public_ranking/snapshot.py:353:0)
 
-pub async fn write_snapshot(bot: &Value, kv: Option<KVStore>) -> Value {
+pub async fn write_snapshot(
+    bot: &Value,
+    kv: Option<crate::core::support::storage::KVStore>,
+) -> Value {
     let mut snapshot = (collect_snapshot(bot)).await;
     let mut store = {
         let __v = (kv).clone();

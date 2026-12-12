@@ -484,14 +484,36 @@ pub fn _clean_entry(raw: &Value) -> Value {
     )
 }
 
+#[derive(Clone)]
 pub struct EloStore {
     pub _path: PathBuf,
     pub _lock: std::sync::Arc<__XlateLock>,
     pub _data: Value,
 }
 impl EloStore {
-    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/game/hub/elo.py:75:4)
-    pub fn _load(&self) -> Value {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _path: std::path::PathBuf::new(),
+            _lock: __XlateLock::new(),
+            _data: serde_json::Value::Null,
+        }
+    }
+    pub fn new(path: Value) -> Self {
+        let mut __this = Self {
+            _path: std::path::PathBuf::new(),
+            _lock: __XlateLock::new(),
+            _data: serde_json::Value::Null,
+        };
+        __this._path = if path.is_some() {
+            std::path::PathBuf::from(path)
+        } else {
+            default_path()
+        };
+        __this._lock = __XlateLock::new();
+        __this._data = __this._load();
+        __this
+    }
+    pub fn _load(&mut self) -> Value {
         let mut raw = self._read_raw();
         if !(raw.is_object()) {
             return serde_json::Value::Object(vec![].into_iter().collect());
@@ -510,7 +532,7 @@ impl EloStore {
                 .collect::<serde_json::Map<_, _>>(),
         )
     }
-    pub fn _read_raw(&self) -> Value {
+    pub fn _read_raw(&mut self) -> Value {
         if self._path == _DEFAULT_PATH {
             return (crate::core::support::data_paths::load_migrated(
                 &(self._path),
@@ -521,7 +543,7 @@ impl EloStore {
         }
         (crate::core::support::data_paths::read_json(&(self._path))).unwrap()
     }
-    pub fn _flush(&self) {
+    pub fn _flush(&mut self) {
         {
             let __r = if true {
                 std::fs::create_dir_all(
@@ -564,8 +586,10 @@ impl EloStore {
         };
         std::fs::rename(&tmp, &self._path).unwrap();
     }
-    // UNIMPLEMENTED: function `_key` has unannotated parameter(s): guild_id, user_id (core/game/hub/elo.py:101:4)
-    pub fn get(&self, guild_id: i64, game: String, user_id: i64) -> Value {
+    pub fn _key<__T0, __T1>(__arg0: __T0, __arg1: __T1) -> String {
+        todo!("UNIMPLEMENTED: method `_key` has unannotated parameter `user_id`")
+    }
+    pub fn get(&mut self, guild_id: i64, game: String, user_id: i64) -> Value {
         let __lock_0 = {
             let __l = (self._lock).clone();
             __l.acquire();
@@ -582,9 +606,27 @@ impl EloStore {
         };
         drop(__lock_0);
     }
-    // UNIMPLEMENTED: function `record_match` has unannotated parameter(s): guild_id, winner_id, loser_id (core/game/hub/elo.py:109:4)
-    // UNIMPLEMENTED: function `record_draw` has unannotated parameter(s): guild_id, user_a, user_b (core/game/hub/elo.py:126:4)
-    // UNIMPLEMENTED: function `top` has unannotated parameter(s): guild_id (core/game/hub/elo.py:141:4)
+    pub fn record_match<__T0, __T1, __T2, __T3>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+    ) -> Value {
+        todo!("UNIMPLEMENTED: method `record_match` has unannotated parameter `guild_id`")
+    }
+    pub fn record_draw<__T0, __T1, __T2, __T3>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+    ) -> Value {
+        todo!("UNIMPLEMENTED: method `record_draw` has unannotated parameter `guild_id`")
+    }
+    pub fn top<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `top` has unannotated parameter `guild_id`")
+    }
 }
 
 pub fn __global__shared() -> &'static std::sync::Mutex<Option<EloStore>> {
@@ -595,7 +637,7 @@ pub fn __global__shared() -> &'static std::sync::Mutex<Option<EloStore>> {
 
 pub fn shared() -> EloStore {
     if __global__shared().lock().unwrap().clone().is_none() {
-        *__global__shared().lock().unwrap() = Some(EloStore::new(()));
+        *__global__shared().lock().unwrap() = Some(EloStore::new(serde_json::Value::Null));
     }
     (__global__shared().lock().unwrap().clone()).unwrap()
 }

@@ -1,5 +1,7 @@
 //! Tests for custom reply contains-matching and reaction actions.
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -855,6 +857,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -5295,6 +5307,11 @@ pub struct MatchReplyTest {
     pub __base: __XlateTestCase,
 }
 impl MatchReplyTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5539,6 +5556,11 @@ pub struct NormalizeMatchTest {
     pub __base: __XlateTestCase,
 }
 impl NormalizeMatchTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5729,7 +5751,7 @@ impl NormalizeMatchTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeAuthor {
     pub id: i64,
     pub bot: bool,
@@ -5740,6 +5762,17 @@ pub struct FakeAuthor {
     pub guild_permissions: __XlateNamespace,
 }
 impl FakeAuthor {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            bot: false,
+            mention: String::new(),
+            display_name: String::new(),
+            name: String::new(),
+            roles: Vec::new(),
+            guild_permissions: __XlateNamespace::new(Vec::new()),
+        }
+    }
     pub fn new(user_id: i64) -> Self {
         let mut __this = Self {
             id: 0i64,
@@ -5748,7 +5781,7 @@ impl FakeAuthor {
             display_name: String::new(),
             name: String::new(),
             roles: Vec::new(),
-            guild_permissions: __XlateNamespace::new(),
+            guild_permissions: __XlateNamespace::new(Vec::new()),
         };
         __this.id = user_id;
         __this.bot = false;
@@ -5770,7 +5803,7 @@ impl FakeAuthor {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub name: String,
@@ -5778,6 +5811,14 @@ pub struct FakeGuild {
     pub me: __XlateNamespace,
 }
 impl FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            name: String::new(),
+            member_count: 0i64,
+            me: __XlateNamespace::new(Vec::new()),
+        }
+    }
     pub fn new() -> Self {
         Self {
             id: 1,
@@ -5801,7 +5842,7 @@ impl FakeGuild {
     // UNIMPLEMENTED: function `get_role` has unannotated parameter(s): role_id (tests/test_server_assist_customreplies_match.py:97:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub content: Option<Value>,
     pub author: Option<Value>,
@@ -5811,26 +5852,342 @@ pub struct FakeMessage {
     pub add_reaction: Option<Value>,
 }
 impl FakeMessage {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            content: None,
+            author: None,
+            guild: None,
+            channel: __XlateNamespace::new(Vec::new()),
+            reply: None,
+            add_reaction: None,
+        }
+    }
     pub fn new(content: Value, author: Value, guild: Value) -> Self {
         let mut __this = Self {
             content: None,
             author: None,
             guild: None,
-            channel: __XlateNamespace::new(),
+            channel: __XlateNamespace::new(Vec::new()),
             reply: None,
             add_reaction: None,
         };
         __this.content = Some(content);
         __this.author = Some(author);
         __this.guild = Some(guild);
-        __this.channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        __this.reply = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
-        __this.add_reaction = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.channel = __XlateNamespace::new(vec![("send".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
+        __this.reply = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
+        __this.add_reaction = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         __this
     }
 }
 
-// UNIMPLEMENTED: class OnMessageAutomationTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_customreplies_match.py:111:0)
+pub struct OnMessageAutomationTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::support::guild_settings::GuildSettings,
+}
+impl OnMessageAutomationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_contains_rule_reacts_and_replies" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_contains_rule_reacts_and_replies()).await;
+                            });
+                        }),
+                        "test_rule_without_reaction_does_not_react" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_rule_without_reaction_does_not_react()).await;
+                            });
+                        }),
+                        "test_bad_reaction_does_not_block_reply" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_bad_reaction_does_not_block_reply()).await;
+                            });
+                        }),
+                        "test_exact_and_contains_same_trigger_coexist" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_exact_and_contains_same_trigger_coexist()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_contains_rule_reacts_and_replies" => {
+                            __xlate_catch_future(async {
+                                (self.test_contains_rule_reacts_and_replies()).await;
+                            })
+                            .await
+                        }
+                        "test_rule_without_reaction_does_not_react" => {
+                            __xlate_catch_future(async {
+                                (self.test_rule_without_reaction_does_not_react()).await;
+                            })
+                            .await
+                        }
+                        "test_bad_reaction_does_not_block_reply" => {
+                            __xlate_catch_future(async {
+                                (self.test_bad_reaction_does_not_block_reply()).await;
+                            })
+                            .await
+                        }
+                        "test_exact_and_contains_same_trigger_coexist" => {
+                            __xlate_catch_future(async {
+                                (self.test_exact_and_contains_same_trigger_coexist()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new(
+            "guild_settings".to_string(),
+            FakeKVSupabase::new(
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+            ),
+            serde_json::to_value(
+                &(std::path::PathBuf::from(&self.tmp.name())
+                    .join(&"bot_kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )));
+        crate::core::support::guild_settings::set_store(Some(self.store));
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        crate::core::support::server_assist::features::customreplies::reset_cache();
+    }
+    pub async fn test_contains_rule_reacts_and_replies(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::customreplies::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "replies".to_string(),
+                    serde_json::to_value(
+                        &(vec![reply(
+                            "おはよう".to_string(),
+                            "contains".to_string(),
+                            Some("👋".to_string()),
+                            Some("a".to_string()),
+                        )]),
+                    )
+                    .unwrap(),
+                ),
+            ]),
+        ))
+        .await;
+        let mut message = FakeMessage::new(
+            serde_json::to_value(&("おはようございます")).unwrap(),
+            serde_json::to_value(&(FakeAuthor::new(2))).unwrap(),
+            serde_json::to_value(&(FakeGuild::new())).unwrap(),
+        );
+        (crate::core::support::server_assist::features::customreplies::on_message((), message))
+            .await;
+        message.add_reaction.assert_awaited_once_with("👋");
+        message.reply.assert_awaited_once();
+    }
+    pub async fn test_rule_without_reaction_does_not_react(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::customreplies::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "replies".to_string(),
+                    serde_json::to_value(
+                        &(vec![reply(
+                            "おはよう".to_string(),
+                            "exact".to_string(),
+                            { None },
+                            Some("a".to_string()),
+                        )]),
+                    )
+                    .unwrap(),
+                ),
+            ]),
+        ))
+        .await;
+        let mut message = FakeMessage::new(
+            serde_json::to_value(&("おはよう")).unwrap(),
+            serde_json::to_value(&(FakeAuthor::new(2))).unwrap(),
+            serde_json::to_value(&(FakeGuild::new())).unwrap(),
+        );
+        (crate::core::support::server_assist::features::customreplies::on_message((), message))
+            .await;
+        message.add_reaction.assert_not_awaited();
+        message.reply.assert_awaited_once();
+    }
+    pub async fn test_bad_reaction_does_not_block_reply(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::customreplies::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "replies".to_string(),
+                    serde_json::to_value(
+                        &(vec![reply(
+                            "おはよう".to_string(),
+                            "exact".to_string(),
+                            Some("not-an-emoji".to_string()),
+                            Some("a".to_string()),
+                        )]),
+                    )
+                    .unwrap(),
+                ),
+            ]),
+        ))
+        .await;
+        let mut message = FakeMessage::new(
+            serde_json::to_value(&("おはよう")).unwrap(),
+            serde_json::to_value(&(FakeAuthor::new(2))).unwrap(),
+            serde_json::to_value(&(FakeGuild::new())).unwrap(),
+        );
+        message.add_reaction = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
+        // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_server_assist_customreplies_match.py:150:8)
+        message.add_reaction = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
+        (crate::core::support::server_assist::features::customreplies::on_message((), message))
+            .await;
+        message.reply.assert_awaited_once();
+    }
+    pub async fn test_exact_and_contains_same_trigger_coexist(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::customreplies::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "replies".to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            reply(
+                                "おはよう".to_string(),
+                                "exact".to_string(),
+                                { None },
+                                Some("e".to_string()),
+                            ),
+                            reply(
+                                "おはよう".to_string(),
+                                "contains".to_string(),
+                                { None },
+                                Some("c".to_string()),
+                            ),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+            ]),
+        ))
+        .await;
+        let mut saved = (crate::core::support::server_assist::features::customreplies::settings(1))
+            .get("replies")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "replies")))
+            .clone();
+        __xlate_assert_eq(
+            __xlate_py_builtin("len", vec![__xlate_py_from_json(&(saved))]),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
+        );
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -5876,6 +6233,15 @@ pub fn main() {
                                 "test_defaults",
                                 "test_reaction_is_trimmed_and_capped",
                                 "test_unknown_match_falls_back_to_exact",
+                            ],
+                        ),
+                        (
+                            "OnMessageAutomationTest",
+                            &[
+                                "test_bad_reaction_does_not_block_reply",
+                                "test_contains_rule_reacts_and_replies",
+                                "test_exact_and_contains_same_trigger_coexist",
+                                "test_rule_without_reaction_does_not_react",
                             ],
                         ),
                     ],
@@ -6674,6 +7040,411 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_unknown_match_falls_back_to_exact (tests.test_server_assist_customreplies_match.NormalizeMatchTest.test_unknown_match_falls_back_to_exact)", "tests.test_server_assist_customreplies_match.NormalizeMatchTest.test_unknown_match_falls_back_to_exact", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_customreplies_match",
+                "OnMessageAutomationTest",
+                "test_bad_reaction_does_not_block_reply",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_customreplies_match",
+                "OnMessageAutomationTest",
+                "test_contains_rule_reacts_and_replies",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_customreplies_match",
+                "OnMessageAutomationTest",
+                "test_exact_and_contains_same_trigger_coexist",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_customreplies_match",
+                "OnMessageAutomationTest",
+                "test_rule_without_reaction_does_not_react",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_customreplies_match",
+                        "OnMessageAutomationTest",
+                        "test_bad_reaction_does_not_block_reply",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_bad_reaction_does_not_block_reply (tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_bad_reaction_does_not_block_reply)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_bad_reaction_does_not_block_reply (tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_bad_reaction_does_not_block_reply)", "tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_bad_reaction_does_not_block_reply", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = OnMessageAutomationTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_bad_reaction_does_not_block_reply".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_bad_reaction_does_not_block_reply(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_bad_reaction_does_not_block_reply (tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_bad_reaction_does_not_block_reply)", "tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_bad_reaction_does_not_block_reply", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_customreplies_match",
+                        "OnMessageAutomationTest",
+                        "test_contains_rule_reacts_and_replies",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_contains_rule_reacts_and_replies (tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_contains_rule_reacts_and_replies)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_contains_rule_reacts_and_replies (tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_contains_rule_reacts_and_replies)", "tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_contains_rule_reacts_and_replies", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = OnMessageAutomationTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_contains_rule_reacts_and_replies".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_contains_rule_reacts_and_replies(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_contains_rule_reacts_and_replies (tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_contains_rule_reacts_and_replies)", "tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_contains_rule_reacts_and_replies", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_customreplies_match",
+                        "OnMessageAutomationTest",
+                        "test_exact_and_contains_same_trigger_coexist",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_exact_and_contains_same_trigger_coexist (tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_exact_and_contains_same_trigger_coexist)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_exact_and_contains_same_trigger_coexist (tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_exact_and_contains_same_trigger_coexist)", "tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_exact_and_contains_same_trigger_coexist", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = OnMessageAutomationTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_exact_and_contains_same_trigger_coexist".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_exact_and_contains_same_trigger_coexist(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_exact_and_contains_same_trigger_coexist (tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_exact_and_contains_same_trigger_coexist)", "tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_exact_and_contains_same_trigger_coexist", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_customreplies_match",
+                        "OnMessageAutomationTest",
+                        "test_rule_without_reaction_does_not_react",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_rule_without_reaction_does_not_react (tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_rule_without_reaction_does_not_react)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_rule_without_reaction_does_not_react (tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_rule_without_reaction_does_not_react)", "tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_rule_without_reaction_does_not_react", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = OnMessageAutomationTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_rule_without_reaction_does_not_react".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_rule_without_reaction_does_not_react(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_rule_without_reaction_does_not_react (tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_rule_without_reaction_does_not_react)", "tests.test_server_assist_customreplies_match.OnMessageAutomationTest.test_rule_without_reaction_does_not_react", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

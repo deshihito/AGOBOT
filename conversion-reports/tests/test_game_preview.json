@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 620,
- "full": 564,
- "partial": 19,
+ "full": 561,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_game_preview.py:11:0",
@@ -339,7 +339,25 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_game_preview.py:251:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
@@ -349,6 +367,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

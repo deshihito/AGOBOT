@@ -396,6 +396,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4764,7 +4774,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
-pub fn _cog_with_inventory() -> ItemsCog {
+pub fn _cog_with_inventory() -> crate::cogs::general::ItemsCog {
     // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): ItemsCog (tests/test_nav_opt_items.py:8:4)
     // project import `core.general.items` resolved via crate::
     let mut cog = ItemsCog::new(__XlateNamespace::new(vec![]), ());
@@ -4776,6 +4786,11 @@ pub struct ItemPickOptionsTest {
     pub __base: __XlateTestCase,
 }
 impl ItemPickOptionsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

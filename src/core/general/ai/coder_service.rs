@@ -641,7 +641,7 @@ pub fn __data_HARNESS_ENTRY() -> &'static PathBuf {
 
 pub const TASK_PREAMBLE: &str = "あなたはAGO Coderです。次の質問に、日本語で簡潔に回答してください。このリポジトリを実際に読み取り調査した内容に基づいて答えてください。plan モードのため、ファイルの編集は行わず、調査結果と回答だけを最終テキストとして出力してください。\n\n質問: ";
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct CoderReply {
     pub text: String,
     pub provider: String,
@@ -848,7 +848,7 @@ pub fn _extract_result(stdout: String) -> (String, String) {
             if name.as_str() == "walkthrough.md" {
                 let mut r#match = re.search("## Result\\s*\\n(.*?)(?:\\n## |\\Z)", text, re.DOTALL);
                 if (r#match).as_ref().is_some_and(|__x| true) {
-                    let mut text = r#match.as_ref().unwrap().group(1).trim().to_string();
+                    let mut text = r#match.clone().unwrap().group(1).trim().to_string();
                 }
             }
             if text {

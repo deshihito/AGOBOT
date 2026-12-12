@@ -1365,6 +1365,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -5778,6 +5788,11 @@ pub struct BettingRoundTest {
     pub __base: __XlateTestCase,
 }
 impl BettingRoundTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6025,6 +6040,11 @@ pub struct DistributePotTest {
     pub __base: __XlateTestCase,
 }
 impl DistributePotTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6242,12 +6262,18 @@ impl DistributePotTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeWallet {
     pub balances: Value,
     pub fail_credit: bool,
 }
 impl FakeWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            balances: serde_json::Value::Null,
+            fail_credit: false,
+        }
+    }
     pub fn new(balances: Value) -> Self {
         let mut __this = Self {
             balances: serde_json::Value::Null,
@@ -6287,6 +6313,11 @@ pub struct CustodyStoreTest {
     pub __base: __XlateTestCase,
 }
 impl CustodyStoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

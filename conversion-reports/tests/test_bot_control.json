@@ -2,8 +2,8 @@
  "source": "tests/test_bot_control.py",
  "from": "python",
  "to": "rust",
- "total": 799,
- "full": 752,
+ "total": 794,
+ "full": 746,
  "partial": 20,
  "unsupported": [
   {
@@ -145,6 +145,12 @@
    "reason": "project import `cogs.support` has unresolved symbol(s): SupportCog"
   },
   {
+   "src": "tests/test_bot_control.py:285:20",
+   "node": "Attribute",
+   "rule": null,
+   "reason": "attribute `__cog_listeners__` of class `SupportCog` is not a proven associated item (nested classes are not emitted as Rust types)"
+  },
+  {
    "src": "tests/test_bot_control.py:286:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -283,6 +289,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

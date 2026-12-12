@@ -4604,6 +4604,11 @@ pub struct JustOneBankTest {
     pub __base: __XlateTestCase,
 }
 impl JustOneBankTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4690,6 +4695,11 @@ pub struct EliminateTest {
     pub __base: __XlateTestCase,
 }
 impl EliminateTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4771,16 +4781,19 @@ impl EliminateTest {
 
 pub struct JustOneSessionTest {
     pub __base: __XlateTestCase,
-    pub session: JustOneSession,
+    pub session: crate::core::game::justone::justone::JustOneSession,
 }
 impl JustOneSessionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            session: JustOneSession::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            session: crate::core::game::justone::justone::JustOneSession::new(
-                Vec::new(),
-                Vec::new(),
-            ),
+            session: JustOneSession::__xlate_placeholder(),
         };
         __this
     }

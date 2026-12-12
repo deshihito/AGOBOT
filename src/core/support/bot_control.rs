@@ -430,7 +430,7 @@ pub fn plan(
     guild_id: i64,
     bot_id: i64,
     channel_id: i64,
-    mut counter: Option<RateCounter>,
+    mut counter: Option<crate::core::support::command_control::RateCounter>,
     now: Option<f64>,
 ) -> Option<String> {
     let mut entry = __get(&settings, &format!("{}", bot_id));

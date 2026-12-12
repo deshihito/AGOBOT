@@ -2,8 +2,8 @@
  "source": "code-harness/harness/config.py",
  "from": "python",
  "to": "rust",
- "total": 177,
- "full": 159,
+ "total": 176,
+ "full": 158,
  "partial": 12,
  "unsupported": [
   {
@@ -96,6 +96,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

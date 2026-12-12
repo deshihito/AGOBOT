@@ -319,6 +319,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4773,14 +4783,11 @@ pub fn __data_REMOVED_VALUES() -> &'static HashSet<String> {
 }
 
 pub fn make_interaction() -> __XlateNamespace {
-    __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_channels".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_messages".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(10)).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(99)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())])
+    __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_channels".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_messages".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(10)).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(99)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("is_done".to_string(), serde_json::Value::Null)]))).unwrap())])
 }
 
-pub fn make_cog(cogs: HashMap<String, __XlateNamespace>) -> SupportCog {
-    let mut bot = __XlateNamespace::new(vec![(
-        "get_cog".to_string(),
-        serde_json::to_value(&(|name| cogs.get(&name).cloned())).unwrap(),
-    )]);
+pub fn make_cog(cogs: HashMap<String, __XlateNamespace>) -> crate::cogs::support::SupportCog {
+    let mut bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
     SupportCog(bot)
 }
 
@@ -4788,6 +4795,11 @@ pub struct RegistryShapeTest {
     pub __base: __XlateTestCase,
 }
 impl RegistryShapeTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4944,7 +4956,8 @@ impl RegistryShapeTest {
         );
     }
     pub fn test_all_values_have_permission(&mut self) {
-        let mut perms = SupportCog.SUPPORT_REQUIRED_PERMISSIONS;
+        let mut perms =
+            crate::core::support::entry::SupportCog::__classvar_SUPPORT_REQUIRED_PERMISSIONS();
         for value in __data_NEW_VALUES().iter().cloned() {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
@@ -4986,6 +4999,11 @@ pub struct DispatchTest {
     pub __base: __XlateTestCase,
 }
 impl DispatchTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5151,7 +5169,10 @@ impl DispatchTest {
         __errs
     }
     pub async fn test_legacy_bumprta_values_still_dispatch(&mut self) {
-        let mut rta = __XlateNamespace::new(vec![("bumprta_command".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut rta = __XlateNamespace::new(vec![("bumprta_command".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut cog = make_cog(HashMap::from([("BumpRta".to_string(), rta)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "bumprta_status".to_string())).await;
@@ -5162,7 +5183,10 @@ impl DispatchTest {
         );
     }
     pub async fn test_legacy_sokunuke_values_still_dispatch(&mut self) {
-        let mut sokunuke = __XlateNamespace::new(vec![("sokunuke_command".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut sokunuke = __XlateNamespace::new(vec![("sokunuke_command".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut cog = make_cog(HashMap::from([("SokuNukeRta".to_string(), sokunuke)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "sokunuke_off".to_string())).await;
@@ -5173,7 +5197,10 @@ impl DispatchTest {
         );
     }
     pub async fn test_sokunuke_settings_dispatches_to_cog(&mut self) {
-        let mut sokunuke = __XlateNamespace::new(vec![("sokunuke_command".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut sokunuke = __XlateNamespace::new(vec![("sokunuke_command".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut cog = make_cog(HashMap::from([("SokuNukeRta".to_string(), sokunuke)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "sokunuke_settings".to_string())).await;
@@ -5184,7 +5211,24 @@ impl DispatchTest {
         );
     }
     pub async fn test_bumprta_service_opens_service_panel_not_fallthrough(&mut self) {
-        let mut rta = __XlateNamespace::new(vec![("bumprta_command".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_is_enabled".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_role_id".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_reminders".to_string(), serde_json::Value::Object(vec![].into_iter().collect()))]);
+        let mut rta = __XlateNamespace::new(vec![
+            ("bumprta_command".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            ("_is_enabled".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            ("_role_id".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            (
+                "_reminders".to_string(),
+                serde_json::Value::Object(vec![].into_iter().collect()),
+            ),
+        ]);
         let mut cog = make_cog(HashMap::from([("BumpRta".to_string(), rta)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "bumprta_bump".to_string())).await;
@@ -5203,7 +5247,24 @@ impl DispatchTest {
     }
     pub async fn test_bumprta_settings_opens_settings_view(&mut self) {
         // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): BumpRtaSettingsView (tests/test_support_split_dispatch.py:126:8)
-        let mut rta = __XlateNamespace::new(vec![("bumprta_command".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_is_enabled".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_role_id".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("_reminders".to_string(), serde_json::Value::Object(vec![].into_iter().collect()))]);
+        let mut rta = __XlateNamespace::new(vec![
+            ("bumprta_command".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            ("_is_enabled".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            ("_role_id".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            (
+                "_reminders".to_string(),
+                serde_json::Value::Object(vec![].into_iter().collect()),
+            ),
+        ]);
         let mut cog = make_cog(HashMap::from([("BumpRta".to_string(), rta)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "bumprta_settings".to_string())).await;
@@ -5215,7 +5276,16 @@ impl DispatchTest {
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_assist_preset_uses_preset_route_not_generic(&mut self) {
-        let mut assistant = __XlateNamespace::new(vec![("show_feature".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("show_feature_preset".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut assistant = __XlateNamespace::new(vec![
+            ("show_feature".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            ("show_feature_preset".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         let mut cog = make_cog(HashMap::from([("ServerAssistCog".to_string(), assistant)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "assist_reminder".to_string())).await;
@@ -5232,7 +5302,16 @@ impl DispatchTest {
         );
     }
     pub async fn test_assist_goodbye_preset_maps_to_welcome(&mut self) {
-        let mut assistant = __XlateNamespace::new(vec![("show_feature".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("show_feature_preset".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut assistant = __XlateNamespace::new(vec![
+            ("show_feature".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            ("show_feature_preset".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         let mut cog = make_cog(HashMap::from([("ServerAssistCog".to_string(), assistant)]));
         (cog.dispatch(make_interaction(), "assist_goodbye".to_string())).await;
         let (mut args, mut kwargs) = assistant.get_attr("show_feature_preset").await_args;
@@ -5272,7 +5351,20 @@ impl DispatchTest {
             .assert_awaited_once_with(interaction);
     }
     pub async fn test_ticket_splits(&mut self) {
-        let mut ticket = __XlateNamespace::new(vec![("show_advanced_settings".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("show_assign_guide".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("show_settings".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut ticket = __XlateNamespace::new(vec![
+            ("show_advanced_settings".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            ("show_assign_guide".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            ("show_settings".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         let mut cog = make_cog(HashMap::from([("TicketCog".to_string(), ticket)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "ticket_types".to_string())).await;
@@ -5294,6 +5386,11 @@ pub struct PresetUnitTest {
     pub __base: __XlateTestCase,
 }
 impl PresetUnitTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

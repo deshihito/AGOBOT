@@ -6204,6 +6204,11 @@ pub struct RateEngineTest {
     pub __base: __XlateTestCase,
 }
 impl RateEngineTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6487,6 +6492,11 @@ pub struct TradeTest {
     pub __base: __XlateTestCase,
 }
 impl TradeTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6863,6 +6873,11 @@ pub struct ChartMathTest {
     pub __base: __XlateTestCase,
 }
 impl ChartMathTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7081,6 +7096,11 @@ pub struct RegistryTest {
     pub __base: __XlateTestCase,
 }
 impl RegistryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

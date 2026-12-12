@@ -2,9 +2,9 @@
  "source": "tests/test_store_data_paths.py",
  "from": "python",
  "to": "rust",
- "total": 585,
- "full": 496,
- "partial": 58,
+ "total": 1669,
+ "full": 1577,
+ "partial": 60,
  "unsupported": [
   {
    "src": "tests/test_store_data_paths.py:28:0",
@@ -73,76 +73,82 @@
    "reason": "method `write` has unannotated parameter `payload`"
   },
   {
-   "src": "tests/test_store_data_paths.py:192:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _MigrationBase is not supported in v1"
+   "src": "tests/test_store_data_paths.py:193:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `module` has no determinable type"
   },
   {
-   "src": "tests/test_store_data_paths.py:236:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _MigrationBase is not supported in v1"
+   "src": "tests/test_store_data_paths.py:237:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `module` has no determinable type"
   },
   {
-   "src": "tests/test_store_data_paths.py:255:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _MigrationBase is not supported in v1"
+   "src": "tests/test_store_data_paths.py:256:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `module` has no determinable type"
   },
   {
-   "src": "tests/test_store_data_paths.py:273:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _MigrationBase is not supported in v1"
+   "src": "tests/test_store_data_paths.py:274:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `module` has no determinable type"
   },
   {
-   "src": "tests/test_store_data_paths.py:293:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _MigrationBase is not supported in v1"
+   "src": "tests/test_store_data_paths.py:294:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `module` has no determinable type"
   },
   {
-   "src": "tests/test_store_data_paths.py:309:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _MigrationBase is not supported in v1"
+   "src": "tests/test_store_data_paths.py:310:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `module` has no determinable type"
   },
   {
-   "src": "tests/test_store_data_paths.py:325:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _MigrationBase is not supported in v1"
+   "src": "tests/test_store_data_paths.py:326:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `module` has no determinable type"
   },
   {
-   "src": "tests/test_store_data_paths.py:340:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _MigrationBase is not supported in v1"
+   "src": "tests/test_store_data_paths.py:344:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_history` has unannotated parameter `drawn_at`"
   },
   {
-   "src": "tests/test_store_data_paths.py:381:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _MigrationBase is not supported in v1"
+   "src": "tests/test_store_data_paths.py:341:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `module` has no determinable type"
   },
   {
-   "src": "tests/test_store_data_paths.py:395:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _MigrationBase is not supported in v1"
+   "src": "tests/test_store_data_paths.py:382:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `module` has no determinable type"
   },
   {
-   "src": "tests/test_store_data_paths.py:412:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _MigrationBase is not supported in v1"
+   "src": "tests/test_store_data_paths.py:396:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `module` has no determinable type"
   },
   {
-   "src": "tests/test_store_data_paths.py:453:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _MigrationBase is not supported in v1"
+   "src": "tests/test_store_data_paths.py:413:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `module` has no determinable type"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:454:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `module` has no determinable type"
   },
   {
    "src": "tests/test_store_data_paths.py:472:8",
@@ -231,12 +237,6 @@
    "reason": "module-level data `REPO_ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "tests/test_store_data_paths.py:94:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
    "src": "tests/test_store_data_paths.py:98:19",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -247,6 +247,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:94:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "tests/test_store_data_paths.py:119:8",
@@ -385,6 +391,12 @@
    "node": "Call",
    "rule": "py-set-method",
    "reason": "set update lowered to HashSet extend"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:367:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_store_data_paths.py:471:19",

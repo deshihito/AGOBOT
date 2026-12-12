@@ -297,6 +297,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2363,6 +2373,11 @@ pub struct IsConnectionErrorTests {
     pub __base: __XlateTestCase,
 }
 impl IsConnectionErrorTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2440,7 +2455,7 @@ impl IsConnectionErrorTests {
         );
     }
     pub fn test_duck_typed_code_alone_is_not_enough(&mut self) {
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct Fake {}
         impl Fake {
             pub fn __xlate_placeholder() -> Self {
@@ -2456,7 +2471,7 @@ impl IsConnectionErrorTests {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct _Worker {
     pub __base: WorkerMixin,
 }
@@ -2479,6 +2494,11 @@ pub struct ReminderWorkerLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl ReminderWorkerLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2564,7 +2584,7 @@ impl ReminderWorkerLoggingTests {
         let mut worker = _make_worker(__data_CONN_ERROR());
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 10i64);
         let __ut_res_0 = __xlate_catch_future(async {
-            (worker.reminder_worker()).await;
+            (worker.__base.reminder_worker()).await;
         })
         .await;
         let __ut_records_1 = __xlate_log_capture_end();
@@ -2589,7 +2609,7 @@ impl ReminderWorkerLoggingTests {
         let mut worker = _make_worker(__data_OTHER_API_ERROR());
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 10i64);
         let __ut_res_2 = __xlate_catch_future(async {
-            (worker.reminder_worker()).await;
+            (worker.__base.reminder_worker()).await;
         })
         .await;
         let __ut_records_3 = __xlate_log_capture_end();
@@ -2611,7 +2631,7 @@ impl ReminderWorkerLoggingTests {
         let mut worker = _make_worker(RuntimeError("boom"));
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 10i64);
         let __ut_res_4 = __xlate_catch_future(async {
-            (worker.reminder_worker()).await;
+            (worker.__base.reminder_worker()).await;
         })
         .await;
         let __ut_records_5 = __xlate_log_capture_end();
@@ -2631,12 +2651,9 @@ impl ReminderWorkerLoggingTests {
     }
 }
 
-pub fn _make_fujo(error: BaseException) -> FujoSurvival {
-    let mut cog = FujoSurvival.__new__(FujoSurvival);
-    cog.bot = __XlateNamespace::new(vec![(
-        "get_user".to_string(),
-        serde_json::to_value(&(|uid| ())).unwrap(),
-    )]);
+pub fn _make_fujo(error: BaseException) -> crate::core::game::seizon::cog::FujoSurvival {
+    let mut cog = crate::core::game::seizon::cog::FujoSurvival::__xlate_placeholder();
+    cog.bot = __XlateNamespace::new(vec![("get_user".to_string(), serde_json::Value::Null)]);
     cog.users = serde_json::Value::Object(vec![].into_iter().collect());
     cog.users_loaded = true;
     cog._ensure_users = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
@@ -2647,6 +2664,11 @@ pub struct SeizonLoopLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl SeizonLoopLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2843,6 +2865,11 @@ pub struct PublicRankingLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl PublicRankingLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2932,13 +2959,25 @@ impl PublicRankingLoggingTests {
         }
         __errs
     }
-    pub fn _make_cog(&mut self) -> PublicRankingCog {
-        let mut bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+    pub fn _make_cog(&mut self) -> crate::core::support::public_ranking::cog::PublicRankingCog {
+        let mut bot = __XlateNamespace::new(vec![
+            (
+                "guilds".to_string(),
+                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+            ),
+            ("wait_until_ready".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         PublicRankingCog::new(bot)
     }
     pub async fn _run_loop(&mut self, error: BaseException) {
         let mut cog = self._make_cog();
-        let mut registry = __XlateNamespace::new(vec![("sync_all".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut registry = __XlateNamespace::new(vec![("sync_all".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_periodic_api_error_logging.py:137:8)
         cm
     }

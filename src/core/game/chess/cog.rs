@@ -1457,7 +1457,7 @@ pub const PIECE_VALUES: &[(&str, i64)] = &[
 
 // UNIMPLEMENTED: function `render_board` has unannotated parameter(s): board, labels, selected (core/game/chess/cog.py:380:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ChessGame {
     pub players: Value,
     pub board: Option<Value>,
@@ -1472,6 +1472,21 @@ pub struct ChessGame {
     pub ep_square: Option<Value>,
 }
 impl ChessGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: serde_json::Value::Null,
+            board: None,
+            turn: String::new(),
+            phase: String::new(),
+            acted: false,
+            selected: None,
+            current_msg: None,
+            mode: String::new(),
+            difficulty: 0i64,
+            castling: None,
+            ep_square: None,
+        }
+    }
     pub fn new(
         channel_id: Value,
         guild_id: Value,

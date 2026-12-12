@@ -302,6 +302,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4680,6 +4690,11 @@ pub struct SharedEmbedFactoryTest {
     pub __base: __XlateTestCase,
 }
 impl SharedEmbedFactoryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4801,6 +4816,11 @@ pub struct MessageShortcutGuardTest {
     pub __base: __XlateTestCase,
 }
 impl MessageShortcutGuardTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4932,6 +4952,11 @@ pub struct ExecuteShortcutGuardTest {
     pub __base: __XlateTestCase,
 }
 impl ExecuteShortcutGuardTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4993,16 +5018,13 @@ impl ExecuteShortcutGuardTest {
     }
     pub async fn test_execute_shortcut_refuses_blocked_action(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_embeds_and_shortcut_guard.py:66:8)
-        let mut cog = GeneralCog.__new__(GeneralCog);
+        let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)");
         cog.bot = __XlateNamespace::new(vec![
             ("user".to_string(), serde_json::to_value(&(())).unwrap()),
-            (
-                "get_cog".to_string(),
-                serde_json::to_value(&(|_name| ())).unwrap(),
-            ),
+            ("get_cog".to_string(), serde_json::Value::Null),
         ]);
         cog.dispatch_general = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(7)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(9)).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("status")).unwrap())]);
+        let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(7)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(9)).unwrap()), ("send".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("content".to_string(), serde_json::to_value(&("status")).unwrap())]);
         let mut item = serde_json::Value::Object(
             vec![
                 (
@@ -5031,7 +5053,7 @@ impl ExecuteShortcutGuardTest {
             .into_iter()
             .collect(),
         );
-        let mut result = (cog.execute_shortcut(message, item)).await;
+        let mut result = (cog.execute_shortcut(message, item, ())).await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );

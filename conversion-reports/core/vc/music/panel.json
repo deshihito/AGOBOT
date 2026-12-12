@@ -2,9 +2,9 @@
  "source": "core/vc/music/panel.py",
  "from": "python",
  "to": "rust",
- "total": 408,
- "full": 340,
- "partial": 18,
+ "total": 451,
+ "full": 380,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/vc/music/panel.py:1:0",
@@ -121,10 +121,10 @@
    "reason": "project import `core.vc.music.ui` has unresolved symbol(s): build_music_panel_layout"
   },
   {
-   "src": "core/vc/music/panel.py:43:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_delete_superseded_panel` has unannotated parameter(s): message"
+   "src": "core/vc/music/panel.py:61:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/vc/music/panel.py:68:16",
@@ -393,6 +393,12 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/vc/music/panel.py:43:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_delete_superseded_panel` inferred from same-module call sites/defaults: message: Option<__XlateNamespace>"
+  },
+  {
    "src": "core/vc/music/panel.py:196:18",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -415,6 +421,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

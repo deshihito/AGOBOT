@@ -755,7 +755,7 @@ pub const HAZARD_TILE: &[(&str, (&str, &[i64]))] = &[
     ("ミイラ", ("ミ", &[161, 136, 127])),
 ];
 
-pub fn path_png(game: RuinsGame) -> Vec<u8> {
+pub fn path_png(game: crate::core::game::ruins::ruins::RuinsGame) -> Vec<u8> {
     let mut tiles = vec![];
     for (kind, value) in game.path {
         if kind == "treasure" {
@@ -812,7 +812,7 @@ pub fn path_png(game: RuinsGame) -> Vec<u8> {
 pub struct Ruins {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
-    pub channels: HashMap<i64, Option<RuinsGame>>,
+    pub channels: HashMap<i64, Option<crate::core::game::ruins::ruins::RuinsGame>>,
 }
 impl Ruins {
     pub fn __xlate_placeholder() -> Self {

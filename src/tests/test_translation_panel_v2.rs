@@ -311,6 +311,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2348,11 +2358,14 @@ fn __xlate_assert_count_eq(
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeResponse {
     pub calls: Vec<(String, HashMap<String, Value>)>,
 }
 impl FakeResponse {
+    pub fn __xlate_placeholder() -> Self {
+        Self { calls: Vec::new() }
+    }
     pub fn new() -> Self {
         let mut __this = Self { calls: Vec::new() };
         __this.calls = Vec::<(String, HashMap<String, Value>)>::new();
@@ -2370,7 +2383,7 @@ impl FakeResponse {
 }
 
 pub fn make_interaction(user_id: i64, guild_id: i64) -> __XlateNamespace {
-    let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(FakeResponse::new())).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(guild_id)).unwrap())]);
+    let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(FakeResponse::new())).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(guild_id)).unwrap())]);
     async fn edit_original_response(kwargs: HashMap<String, Value>) {
         interaction
             .get_attr("response")
@@ -2390,7 +2403,314 @@ pub fn make_interaction(user_id: i64, guild_id: i64) -> __XlateNamespace {
 
 // UNIMPLEMENTED: function `rendered_text` has unannotated parameter(s): wrapper (tests/test_translation_panel_v2.py:95:0)
 
-// UNIMPLEMENTED: class TranslationPanelV2Test: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_translation_panel_v2.py:102:0)
+pub struct TranslationPanelV2Test {
+    pub __base: __XlateTestCase,
+    pub settings: Value,
+    pub settings_mock: Option<Value>,
+    pub update_mock: Option<Value>,
+    pub view: crate::core::general::translation::TranslationView,
+    pub wrapper: crate::core::support::panel_v2::PanelLayoutView,
+    pub source_select: Option<Value>,
+    pub target_select: Option<Value>,
+    pub toggle: Option<Value>,
+}
+impl TranslationPanelV2Test {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            settings: serde_json::Value::Null,
+            settings_mock: None,
+            update_mock: None,
+            view: TranslationView::__xlate_placeholder(),
+            wrapper: crate::core::support::panel_v2::PanelLayoutView::__xlate_placeholder(),
+            source_select: None,
+            target_select: None,
+            toggle: None,
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            settings: serde_json::Value::Null,
+            settings_mock: None,
+            update_mock: None,
+            view: TranslationView::__xlate_placeholder(),
+            wrapper: crate::core::support::panel_v2::PanelLayoutView::__xlate_placeholder(),
+            source_select: None,
+            target_select: None,
+            toggle: None,
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "assert_edit_is_v2_clean" => __xlate_catch(|| {
+                            self.assert_edit_is_v2_clean(
+                                todo!("UNIMPLEMENTED: cleanup method argument"),
+                                todo!("UNIMPLEMENTED: cleanup method argument"),
+                            );
+                        }),
+                        "test_panel_is_sent_as_components_v2" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_panel_is_sent_as_components_v2()).await;
+                            });
+                        }),
+                        "test_target_locale_select_edit_is_v2_clean" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_target_locale_select_edit_is_v2_clean()).await;
+                            });
+                        }),
+                        "test_source_locale_select_edit_is_v2_clean" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_source_locale_select_edit_is_v2_clean()).await;
+                            });
+                        }),
+                        "test_toggle_edit_is_v2_clean" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_toggle_edit_is_v2_clean()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "assert_edit_is_v2_clean" => __xlate_catch(|| {
+                            self.assert_edit_is_v2_clean(
+                                todo!("UNIMPLEMENTED: cleanup method argument"),
+                                todo!("UNIMPLEMENTED: cleanup method argument"),
+                            );
+                        }),
+                        "test_panel_is_sent_as_components_v2" => {
+                            __xlate_catch_future(async {
+                                (self.test_panel_is_sent_as_components_v2()).await;
+                            })
+                            .await
+                        }
+                        "test_target_locale_select_edit_is_v2_clean" => {
+                            __xlate_catch_future(async {
+                                (self.test_target_locale_select_edit_is_v2_clean()).await;
+                            })
+                            .await
+                        }
+                        "test_source_locale_select_edit_is_v2_clean" => {
+                            __xlate_catch_future(async {
+                                (self.test_source_locale_select_edit_is_v2_clean()).await;
+                            })
+                            .await
+                        }
+                        "test_toggle_edit_is_v2_clean" => {
+                            __xlate_catch_future(async {
+                                (self.test_toggle_edit_is_v2_clean()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.settings = serde_json::Value::Object(
+            vec![
+                (
+                    ("enabled").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("source_locale").to_string(),
+                    serde_json::to_value(&("auto")).unwrap(),
+                ),
+                (
+                    ("target_locale").to_string(),
+                    serde_json::to_value(&("ja")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut settings_patch = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)");
+        let mut update_patch = todo!("UNIMPLEMENTED: unittest.mock.patch is unsupported (mock patching requires indirection the converter does not model)");
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.settings_mock = Some(serde_json::to_value(&(settings_patch.start())).unwrap());
+        self.update_mock = Some(serde_json::to_value(&(update_patch.start())).unwrap());
+        self.view = TranslationView(42, 999);
+        self.wrapper = as_panel_v2(self.view);
+        let mut items = walk(self.wrapper);
+        self.source_select = Some(
+            serde_json::to_value(
+                &(items
+                    .iter()
+                    .cloned()
+                    .filter(|i| {
+                        ({
+                            let _ = &i;
+                            false
+                        }) && i.source
+                    })
+                    .map(|i| i)
+                    .iter()
+                    .cloned()
+                    .next()
+                    .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))),
+            )
+            .unwrap(),
+        );
+        self.target_select = Some(
+            serde_json::to_value(
+                &(items
+                    .iter()
+                    .cloned()
+                    .filter(|i| {
+                        ({
+                            let _ = &i;
+                            false
+                        }) && !(i.source)
+                    })
+                    .map(|i| i)
+                    .iter()
+                    .cloned()
+                    .next()
+                    .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))),
+            )
+            .unwrap(),
+        );
+        self.toggle = Some(
+            serde_json::to_value(
+                &(items
+                    .iter()
+                    .cloned()
+                    .filter(|i| {
+                        ({
+                            let _ = &i;
+                            false
+                        })
+                    })
+                    .map(|i| i)
+                    .iter()
+                    .cloned()
+                    .next()
+                    .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))),
+            )
+            .unwrap(),
+        );
+    }
+    pub fn assert_edit_is_v2_clean<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `assert_edit_is_v2_clean` has unannotated parameter `interaction`")
+    }
+    pub async fn test_panel_is_sent_as_components_v2(&mut self) {
+        let mut data = payload_data(HashMap::from([("view".to_string(), self.wrapper)]));
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+    }
+    pub async fn test_target_locale_select_edit_is_v2_clean(&mut self) {
+        let mut send_flags =
+            payload_data(HashMap::from([("view".to_string(), self.wrapper)]))["flags"];
+        let mut interaction = make_interaction(42, 999);
+        self.target_select._values = vec!["en".to_string()];
+        (self.target_select.callback(interaction)).await;
+        self.update_mock.assert_awaited_once_with(42);
+        let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
+        let mut edited = kwargs["view"];
+        todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("翻訳後: **English**").to_string()),
+            __XlatePyVal::Str((rendered_text(edited)).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        let mut select = walk(edited)
+            .iter()
+            .cloned()
+            .filter(|i| {
+                ({
+                    let _ = &i;
+                    false
+                }) && !(i.source)
+            })
+            .map(|i| i)
+            .iter()
+            .cloned()
+            .next()
+            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut default = select
+            .options
+            .into_iter()
+            .filter(|o| o.default)
+            .map(|o| o)
+            .into_iter()
+            .next()
+            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub async fn test_source_locale_select_edit_is_v2_clean(&mut self) {
+        let mut send_flags =
+            payload_data(HashMap::from([("view".to_string(), self.wrapper)]))["flags"];
+        let mut interaction = make_interaction(42, 999);
+        self.source_select._values = vec!["ja".to_string()];
+        (self.source_select.callback(interaction)).await;
+        self.update_mock.assert_awaited_once_with(42);
+        let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("翻訳前: **日本語**").to_string()),
+            __XlatePyVal::Str((rendered_text(kwargs["view"])).to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_toggle_edit_is_v2_clean(&mut self) {
+        let mut send_flags =
+            payload_data(HashMap::from([("view".to_string(), self.wrapper)]))["flags"];
+        let mut interaction = make_interaction(42, 999);
+        (self.toggle.callback(interaction)).await;
+        self.update_mock.assert_awaited_once_with(42);
+        let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("状態: **オン**").to_string()),
+            __XlatePyVal::Str((rendered_text(kwargs["view"])).to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -2404,9 +2724,422 @@ pub fn main() {
                     &__ut_opts,
                     &__ut_name,
                     "tests.test_translation_panel_v2",
-                    &[],
+                    &[(
+                        "TranslationPanelV2Test",
+                        &[
+                            "test_panel_is_sent_as_components_v2",
+                            "test_source_locale_select_edit_is_v2_clean",
+                            "test_target_locale_select_edit_is_v2_clean",
+                            "test_toggle_edit_is_v2_clean",
+                        ],
+                    )],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_translation_panel_v2");
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_translation_panel_v2",
+                "TranslationPanelV2Test",
+                "test_panel_is_sent_as_components_v2",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_translation_panel_v2",
+                "TranslationPanelV2Test",
+                "test_source_locale_select_edit_is_v2_clean",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_translation_panel_v2",
+                "TranslationPanelV2Test",
+                "test_target_locale_select_edit_is_v2_clean",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_translation_panel_v2",
+                "TranslationPanelV2Test",
+                "test_toggle_edit_is_v2_clean",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_translation_panel_v2",
+                        "TranslationPanelV2Test",
+                        "test_panel_is_sent_as_components_v2",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_panel_is_sent_as_components_v2 (tests.test_translation_panel_v2.TranslationPanelV2Test.test_panel_is_sent_as_components_v2)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_panel_is_sent_as_components_v2 (tests.test_translation_panel_v2.TranslationPanelV2Test.test_panel_is_sent_as_components_v2)", "tests.test_translation_panel_v2.TranslationPanelV2Test.test_panel_is_sent_as_components_v2", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TranslationPanelV2Test::new();
+                        __ut_case.__base.test_id = "tests.test_translation_panel_v2.TranslationPanelV2Test.test_panel_is_sent_as_components_v2".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_panel_is_sent_as_components_v2(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_panel_is_sent_as_components_v2 (tests.test_translation_panel_v2.TranslationPanelV2Test.test_panel_is_sent_as_components_v2)", "tests.test_translation_panel_v2.TranslationPanelV2Test.test_panel_is_sent_as_components_v2", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_translation_panel_v2",
+                        "TranslationPanelV2Test",
+                        "test_source_locale_select_edit_is_v2_clean",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_source_locale_select_edit_is_v2_clean (tests.test_translation_panel_v2.TranslationPanelV2Test.test_source_locale_select_edit_is_v2_clean)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_source_locale_select_edit_is_v2_clean (tests.test_translation_panel_v2.TranslationPanelV2Test.test_source_locale_select_edit_is_v2_clean)", "tests.test_translation_panel_v2.TranslationPanelV2Test.test_source_locale_select_edit_is_v2_clean", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TranslationPanelV2Test::new();
+                        __ut_case.__base.test_id = "tests.test_translation_panel_v2.TranslationPanelV2Test.test_source_locale_select_edit_is_v2_clean".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_source_locale_select_edit_is_v2_clean(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_source_locale_select_edit_is_v2_clean (tests.test_translation_panel_v2.TranslationPanelV2Test.test_source_locale_select_edit_is_v2_clean)", "tests.test_translation_panel_v2.TranslationPanelV2Test.test_source_locale_select_edit_is_v2_clean", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_translation_panel_v2",
+                        "TranslationPanelV2Test",
+                        "test_target_locale_select_edit_is_v2_clean",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_target_locale_select_edit_is_v2_clean (tests.test_translation_panel_v2.TranslationPanelV2Test.test_target_locale_select_edit_is_v2_clean)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_target_locale_select_edit_is_v2_clean (tests.test_translation_panel_v2.TranslationPanelV2Test.test_target_locale_select_edit_is_v2_clean)", "tests.test_translation_panel_v2.TranslationPanelV2Test.test_target_locale_select_edit_is_v2_clean", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TranslationPanelV2Test::new();
+                        __ut_case.__base.test_id = "tests.test_translation_panel_v2.TranslationPanelV2Test.test_target_locale_select_edit_is_v2_clean".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_target_locale_select_edit_is_v2_clean(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_target_locale_select_edit_is_v2_clean (tests.test_translation_panel_v2.TranslationPanelV2Test.test_target_locale_select_edit_is_v2_clean)", "tests.test_translation_panel_v2.TranslationPanelV2Test.test_target_locale_select_edit_is_v2_clean", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_translation_panel_v2",
+                        "TranslationPanelV2Test",
+                        "test_toggle_edit_is_v2_clean",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_toggle_edit_is_v2_clean (tests.test_translation_panel_v2.TranslationPanelV2Test.test_toggle_edit_is_v2_clean)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_toggle_edit_is_v2_clean (tests.test_translation_panel_v2.TranslationPanelV2Test.test_toggle_edit_is_v2_clean)", "tests.test_translation_panel_v2.TranslationPanelV2Test.test_toggle_edit_is_v2_clean", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TranslationPanelV2Test::new();
+                        __ut_case.__base.test_id = "tests.test_translation_panel_v2.TranslationPanelV2Test.test_toggle_edit_is_v2_clean".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_toggle_edit_is_v2_clean(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_toggle_edit_is_v2_clean (tests.test_translation_panel_v2.TranslationPanelV2Test.test_toggle_edit_is_v2_clean)", "tests.test_translation_panel_v2.TranslationPanelV2Test.test_toggle_edit_is_v2_clean", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
                 }
             }
             let __ut_success = __ut_result.summary();

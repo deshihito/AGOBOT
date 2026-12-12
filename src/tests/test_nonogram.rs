@@ -5200,6 +5200,11 @@ pub struct CluesTest {
     pub __base: __XlateTestCase,
 }
 impl CluesTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5289,6 +5294,11 @@ pub struct PatternTest {
     pub __base: __XlateTestCase,
 }
 impl PatternTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5404,7 +5414,10 @@ impl PatternTest {
             let __t = (SIZES);
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            let mut puzzle = NonogramPuzzle.pick(key);
+            let mut puzzle = crate::core::game::nonogram::nonogram::NonogramPuzzle::pick(
+                key.to_string(),
+                __XlateRandom::new_seeded(0),
+            );
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -5416,6 +5429,11 @@ pub struct BoardTest {
     pub __base: __XlateTestCase,
 }
 impl BoardTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5455,7 +5473,7 @@ impl BoardTest {
         }
         __errs
     }
-    pub fn make(&mut self) -> NonogramBoard {
+    pub fn make(&mut self) -> crate::core::game::nonogram::nonogram::NonogramBoard {
         let mut puzzle = NonogramPuzzle::new(
             "5x5".to_string(),
             "テスト".to_string(),

@@ -613,7 +613,7 @@ pub fn _current_branch(d: &PathBuf) -> String {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct LocalGitBackend {}
 impl LocalGitBackend {
     pub fn __xlate_placeholder() -> Self {
@@ -754,13 +754,20 @@ impl LocalGitBackend {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct GatewayGitBackend {
     pub base_url: String,
     pub token: String,
     pub timeout: f64,
 }
 impl GatewayGitBackend {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            base_url: String::new(),
+            token: String::new(),
+            timeout: 0.0f64,
+        }
+    }
     pub fn new(base_url: String, token: String, timeout: f64) -> Self {
         let mut __this = Self {
             base_url: String::new(),

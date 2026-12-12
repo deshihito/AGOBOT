@@ -167,6 +167,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -885,6 +894,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -5280,6 +5299,11 @@ pub struct BotClientKwargsTest {
     pub __base: __XlateTestCase,
 }
 impl BotClientKwargsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5435,7 +5459,7 @@ impl BotClientKwargsTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeGuild {
     pub members: Option<Value>,
     pub member_count: Option<Value>,
@@ -5445,6 +5469,16 @@ pub struct _FakeGuild {
     pub _by_id: Option<Value>,
 }
 impl _FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            members: None,
+            member_count: None,
+            _fetch_result: None,
+            _fetch_error: None,
+            fetch_calls: 0i64,
+            _by_id: None,
+        }
+    }
     pub fn new(
         members: Value,
         member_count: Value,
@@ -5522,6 +5556,11 @@ pub struct ListAllMembersTest {
     pub __base: __XlateTestCase,
 }
 impl ListAllMembersTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5684,6 +5723,11 @@ pub struct GetOrFetchMemberTest {
     pub __base: __XlateTestCase,
 }
 impl GetOrFetchMemberTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5812,6 +5856,11 @@ pub struct SnapshotMemoryFieldsTest {
     pub __base: __XlateTestCase,
 }
 impl SnapshotMemoryFieldsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5849,13 +5898,6 @@ impl SnapshotMemoryFieldsTest {
             }
         }
         __errs
-    }
-    fn __classvar_NOW() -> __XlateDatetime {
-        static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| {
-            __XlateDatetime::new(2026, 11, 12, 12, 0, 0, 0, Some(datetime.timezone.utc))
-        })
-        .clone()
     }
     pub fn test_legacy_shape_unchanged_without_memory_fields(&mut self) {
         let mut snap = crate::core::support::bot_status::snapshot::build_snapshot(
@@ -5996,12 +6038,24 @@ impl SnapshotMemoryFieldsTest {
             None,
         );
     }
+    pub fn __classvar_NOW() -> __XlateDatetime {
+        static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            __XlateDatetime::new(2026, 11, 12, 12, 0, 0, 0, Some(datetime.timezone.utc))
+        })
+        .clone()
+    }
 }
 
 pub struct TrimReleasedHeapTest {
     pub __base: __XlateTestCase,
 }
 impl TrimReleasedHeapTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

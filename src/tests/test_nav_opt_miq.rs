@@ -292,6 +292,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4662,6 +4672,11 @@ pub struct MiqPurificationTest {
     pub __base: __XlateTestCase,
 }
 impl MiqPurificationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4821,8 +4836,8 @@ impl MiqPurificationTest {
     }
     pub fn test_settings_embed_explains_creation(&mut self) {
         // import types (SimpleNamespace mapped)
-        // UNIMPLEMENTED: project import `core.general.miq.miq_ui` has unresolved symbol(s): MiqSettingsView (tests/test_nav_opt_miq.py:31:8)
-        let mut view = MiqSettingsView(__XlateNamespace::new(vec![]), 123);
+        use crate::core::general::miq::miq_ui::MiqSettingsView;
+        let mut view = MiqSettingsView::new(__XlateNamespace::new(vec![]), 123);
         let mut embed = view.embed();
         __xlate_assert_in(
             __XlatePyVal::Str(("引用画像にする").to_string()),

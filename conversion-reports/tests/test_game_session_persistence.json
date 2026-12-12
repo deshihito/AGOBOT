@@ -2,9 +2,9 @@
  "source": "tests/test_game_session_persistence.py",
  "from": "python",
  "to": "rust",
- "total": 99,
- "full": 76,
- "partial": 10,
+ "total": 156,
+ "full": 132,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_game_session_persistence.py:18:0",
@@ -23,12 +23,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `wait_until` has unannotated parameter `predicate`"
-  },
-  {
-   "src": "tests/test_game_session_persistence.py:97:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from StoreTestCase is not supported in v1"
   },
   {
    "src": "tests/test_game_session_persistence.py:114:0",
@@ -133,6 +127,12 @@
    "node": "Call",
    "rule": "py-stdlib-tempfile",
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_game_session_persistence.py:109:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   }
  ],
  "llm_filled": 0,

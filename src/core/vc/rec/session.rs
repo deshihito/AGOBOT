@@ -617,7 +617,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_rec")))
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct SessionMixin {}
 impl SessionMixin {
     pub fn __xlate_placeholder() -> Self {
@@ -628,7 +628,7 @@ impl SessionMixin {
     // UNIMPLEMENTED: return type of `_record_cleanup` cannot be determined uniquely from its return statements (core/vc/rec/session.py:115:4)
     // UNIMPLEMENTED: function `_announce_recording` has unannotated parameter(s): voice_channel (core/vc/rec/session.py:139:4)
     // UNIMPLEMENTED: return type of `stop_command` cannot be determined uniquely from its return statements (core/vc/rec/session.py:156:4)
-    fn __classvar_STOP_REASONS() -> Value {
+    pub fn __classvar_STOP_REASONS() -> Value {
         static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
         DATA.get_or_init(|| {
             serde_json::Value::Object(
@@ -681,7 +681,7 @@ impl SessionMixin {
         })
         .clone()
     }
-    pub async fn status_command(&self, r: Responder) {
+    pub async fn status_command(&self, r: crate::core::support::legacy::Responder) {
         let mut session = self.sessions.get(r.guild().id);
         if session {
             let mut sink: RecordingSink = session["sink"];

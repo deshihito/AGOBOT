@@ -1417,13 +1417,18 @@ pub const BG_COLOR: &str = "#ffffff";
 
 pub const SYSTEM_HINT: &str = "数式はLaTeX記法で書いてください。独立した数式は $$...$$、文中の数式は $...$ を使います。数式の中に日本語は入れず、\\frac, \\sqrt, \\sum, \\int, 上付き・下付き、ギリシャ文字などの基本的なコマンドだけを使い、\\begin{pmatrix} や \\begin{cases} などの環境は避けてください。複数行になる式は行ごとに別々の $$...$$ に分けてください。ドル記号そのものは \\$ と書いてください。";
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct LatexRenderError {
     pub message: String,
 }
 impl LatexRenderError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for LatexRenderError {
@@ -1432,7 +1437,7 @@ impl std::fmt::Display for LatexRenderError {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct MathImage {
     pub number: i64,
     pub marker: String,
@@ -1488,7 +1493,7 @@ impl MathImage {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct LatexResult {
     pub text: String,
     pub images: Vec<MathImage>,
@@ -1533,7 +1538,7 @@ pub fn __data__WIDE_CHAR_RE() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"[\\u3000-\\u9fff\\uff00-\\uffef\\uac00-\\ud7af]"))
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct _Formula {
     pub src: String,
     pub display: bool,

@@ -599,13 +599,18 @@ impl VoiceSession {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct VoiceBusy {
     pub message: String,
 }
 impl VoiceBusy {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for VoiceBusy {

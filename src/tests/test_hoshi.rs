@@ -5186,7 +5186,7 @@ pub use crate::core::game::hoshi::hoshi::HoshiGame;
 pub use crate::core::game::hoshi::hoshi::BOMB;
 pub use crate::core::game::hoshi::hoshi::FLOWER;
 
-pub fn place_all(game: HoshiGame, kinds: HashMap<i64, String>) {
+pub fn place_all(game: crate::core::game::hoshi::hoshi::HoshiGame, kinds: HashMap<i64, String>) {
     for _ in game.players {
         let mut uid = game.current();
         game.place(
@@ -5203,6 +5203,11 @@ pub struct HoshiFlowTest {
     pub __base: __XlateTestCase,
 }
 impl HoshiFlowTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

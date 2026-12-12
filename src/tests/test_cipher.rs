@@ -4605,7 +4605,7 @@ pub const KEYWORDS: &[(i64, &[&str])] = &[
     (1, &["か", "き", "く", "け"]),
 ];
 
-pub fn make_game() -> CipherGame {
+pub fn make_game() -> crate::core::game::cipher::cipher::CipherGame {
     let mut game = CipherGame::new(vec![vec![1, 3], vec![2, 4]], KEYWORDS, {
         let _ = (());
         serde_json::Value::Null
@@ -4632,6 +4632,11 @@ pub struct CipherGameTest {
     pub __base: __XlateTestCase,
 }
 impl CipherGameTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

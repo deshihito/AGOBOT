@@ -636,6 +636,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2688,7 +2698,7 @@ pub use crate::core::channel_safety::HIDDEN_CHANNEL_NAME;
 
 // project import `core.support.server_setup` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.muted.cog` has unresolved symbol(s): Muted (tests/test_hidden_channel_safety.py:28:0)
+pub use crate::core::support::muted::cog::Muted;
 
 pub use crate::core::support::server_assist::usable_text_channels;
 
@@ -2698,7 +2708,7 @@ pub use crate::core::support::server_assist::usable_text_channels;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: Option<Value>,
     pub name: Option<Value>,
@@ -2712,6 +2722,20 @@ pub struct FakeChannel {
     pub send: Option<Value>,
 }
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: None,
+            name: None,
+            position: 0i64,
+            perms: None,
+            mention: String::new(),
+            r#type: String::new(),
+            guild: None,
+            _overwrite: None,
+            set_permissions: None,
+            send: None,
+        }
+    }
     pub fn new(
         channel_id: Value,
         name: Value,
@@ -2749,8 +2773,14 @@ impl FakeChannel {
             )
             .unwrap(),
         );
-        __this.set_permissions = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
-        __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.set_permissions = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
+        __this.send = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         __this
     }
     pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
@@ -2765,6 +2795,11 @@ pub struct HelperTest {
     pub __base: __XlateTestCase,
 }
 impl HelperTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2913,6 +2948,11 @@ pub struct WelcomePickerTest {
     pub __base: __XlateTestCase,
 }
 impl WelcomePickerTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3087,6 +3127,11 @@ pub struct UsableTextChannelsTest {
     pub __base: __XlateTestCase,
 }
 impl UsableTextChannelsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3161,19 +3206,25 @@ impl UsableTextChannelsTest {
 
 pub struct ServerLogDisplayTest {
     pub __base: __XlateTestCase,
-    pub db: FakeKVSupabase,
+    pub db: crate::tests::fake_kv_supabase::FakeKVSupabase,
     pub _orig_update: Option<Value>,
     pub _orig_get: Option<Value>,
     pub saved: Value,
 }
 impl ServerLogDisplayTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            db: FakeKVSupabase::__xlate_placeholder(),
+            _orig_update: None,
+            _orig_get: None,
+            saved: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            db: crate::tests::fake_kv_supabase::FakeKVSupabase::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-            ),
+            db: FakeKVSupabase::__xlate_placeholder(),
             _orig_update: None,
             _orig_get: None,
             saved: serde_json::Value::Null,
@@ -3309,10 +3360,7 @@ impl ServerLogDisplayTest {
             serde_json::Value::Null,
         );
         log_channel.guild = Some(serde_json::to_value(&(guild)).unwrap());
-        guild.set_attr(
-            "get_channel",
-            serde_json::to_value(&(|cid| log_channel)).unwrap(),
-        );
+        guild.set_attr("get_channel", serde_json::Value::Null);
         let mut hidden = FakeChannel::new(
             serde_json::to_value(&(30)).unwrap(),
             serde_json::to_value(&(HIDDEN_CHANNEL_NAME)).unwrap(),
@@ -3346,6 +3394,11 @@ pub struct SyncCategoryPermsTest {
     pub __base: __XlateTestCase,
 }
 impl SyncCategoryPermsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3411,7 +3464,26 @@ impl SyncCategoryPermsTest {
         // UNIMPLEMENTED: class FakeSyncChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_hidden_channel_safety.py:161:8)
         let (mut ok1, mut bad, mut ok2) =
             (FakeSyncChannel(1), FakeSyncChannel(2), FakeSyncChannel(3));
-        let mut category = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("default_role".to_string(), serde_json::to_value(&(FakeRole(0))).unwrap())]))).unwrap()), ("channels".to_string(), serde_json::to_value(&(vec![ok1, bad, ok2])).unwrap()), ("edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut category = __XlateNamespace::new(vec![
+            (
+                "guild".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "default_role".to_string(),
+                        serde_json::to_value(&(FakeRole(0))).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            (
+                "channels".to_string(),
+                serde_json::to_value(&(vec![ok1, bad, ok2])).unwrap(),
+            ),
+            ("edit".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         let mut count = (sync_category_perms(category, role)).await;
         __xlate_assert_eq(
             __XlatePyVal::Int((count) as i128),
@@ -3428,6 +3500,11 @@ pub struct MutedHideToggleTest {
     pub __base: __XlateTestCase,
 }
 impl MutedHideToggleTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3488,7 +3565,7 @@ impl MutedHideToggleTest {
         __errs
     }
     pub async fn test_reference_channel_skips_hidden(&mut self) {
-        let mut cog = Muted.__new__(Muted);
+        let mut cog = crate::core::support::muted::cog::Muted::__xlate_placeholder();
         cog.bot = __XlateNamespace::new(vec![]);
         cog.embed_color = 16777215;
         let mut role = __XlateNamespace::new(vec![(
@@ -3521,8 +3598,8 @@ impl MutedHideToggleTest {
                 serde_json::to_value(&(vec![hidden, visible])).unwrap(),
             ),
         ]);
-        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut view = Muted.MuteSettingView(cog, __XlateEmbed::new(None, None, None, None, None));
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("edit_original_response".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]);
+        let mut view = todo!("UNIMPLEMENTED: attribute `MuteSettingView` of class `Muted` is not a proven associated item (nested classes are not emitted as Rust types)");
         let mut select = view
             .children
             .into_iter()

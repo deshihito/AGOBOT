@@ -455,12 +455,20 @@ pub fn mix_pcm_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
     mixed.tobytes()
 }
 
+#[derive(Clone, serde::Serialize)]
 pub struct _Track {
     pub buf: Vec<u8>,
     pub started: bool,
     pub last_write: f64,
 }
 impl _Track {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            buf: Vec::new(),
+            started: false,
+            last_write: 0.0f64,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             buf: Vec::new(),
@@ -472,7 +480,7 @@ impl _Track {
         __this.last_write = __xlate_monotonic();
         __this
     }
-    fn __classvar___slots__() -> (String, String, String) {
+    pub fn __classvar___slots__() -> (String, String, String) {
         static DATA: std::sync::OnceLock<(String, String, String)> = std::sync::OnceLock::new();
         DATA.get_or_init(|| {
             (
@@ -509,13 +517,18 @@ pub fn _start_room_playback(room_name: String) {
 
 // UNIMPLEMENTED: function `_request_playback` has unannotated parameter(s): vc (core/vc/globalvc/audio.py:249:0)
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _JoinRefused {
     pub message: String,
 }
 impl _JoinRefused {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for _JoinRefused {

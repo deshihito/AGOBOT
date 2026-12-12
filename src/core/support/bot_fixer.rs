@@ -88,7 +88,7 @@ pub fn _action_labels() -> HashMap<String, String> {
 
 // UNIMPLEMENTED: class BotFixerPanel: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/bot_fixer.py:315:0)
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct BotFixerSupportMixin {}
 impl BotFixerSupportMixin {
     pub fn __xlate_placeholder() -> Self {

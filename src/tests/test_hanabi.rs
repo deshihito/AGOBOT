@@ -5199,6 +5199,11 @@ pub struct DeckTest {
     pub __base: __XlateTestCase,
 }
 impl DeckTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5312,7 +5317,7 @@ impl DeckTest {
     }
 }
 
-pub fn rigged_game() -> HanabiGame {
+pub fn rigged_game() -> crate::core::game::hanabi::hanabi::HanabiGame {
     let mut g = HanabiGame::new(vec![10, 20], Some(__XlateRandom::new_seeded(0)));
     g.hands = HashMap::from([
         (
@@ -5378,6 +5383,11 @@ pub struct HanabiFlowTest {
     pub __base: __XlateTestCase,
 }
 impl HanabiFlowTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

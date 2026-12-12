@@ -5580,6 +5580,11 @@ pub struct StoreTest {
     pub __base: __XlateTestCase,
 }
 impl StoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5745,6 +5750,11 @@ pub struct ReportLinesTest {
     pub __base: __XlateTestCase,
 }
 impl ReportLinesTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5910,7 +5920,7 @@ impl ReportLinesTest {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeUser {
     pub id: i64,
     pub forbidden: bool,
@@ -5934,11 +5944,14 @@ impl _FakeUser {
     // UNIMPLEMENTED: function `send` has unannotated parameter(s): text (tests/test_daily_report.py:101:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
     pub _users: Option<Value>,
 }
 impl _FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _users: None }
+    }
     pub fn new(users: Value) -> Self {
         let mut __this = Self { _users: None };
         __this._users = Some(users);
@@ -5959,6 +5972,11 @@ pub struct SendTest {
     pub __base: __XlateTestCase,
 }
 impl SendTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6011,11 +6029,8 @@ impl SendTest {
         let (mut cog, mut store) = self._cog(tmp, HashMap::from([(1, user1), (2, user2)]));
         store.set_opt_in("1".to_string(), true);
         let mut sent = __xlate_block_on(cog.send_due_reports(Some(__data_T_2100())));
-        __xlate_assert_eq(
-            __XlatePyVal::Int((sent) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
             __xlate_py_builtin(
@@ -6057,11 +6072,8 @@ impl SendTest {
             None,
         );
         sent = __xlate_block_on(cog.send_due_reports(Some(__data_T_2100())));
-        __xlate_assert_eq(
-            __XlatePyVal::Int((sent) as i128),
-            __XlatePyVal::Int((0) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __td_15.exit();
     }
@@ -6072,11 +6084,8 @@ impl SendTest {
         let (mut cog, mut store) = self._cog(tmp, HashMap::from([(1, user)]));
         store.set_opt_in("1".to_string(), true);
         let mut sent = __xlate_block_on(cog.send_due_reports(Some(__data_T_2100())));
-        __xlate_assert_eq(
-            __XlatePyVal::Int((sent) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -6098,11 +6107,8 @@ impl SendTest {
         let (mut cog, mut store) = self._cog(tmp, HashMap::from([(1, user)]));
         store.set_opt_in("1".to_string(), true);
         let mut sent = __xlate_block_on(cog.send_due_reports(Some(__data_T_2059())));
-        __xlate_assert_eq(
-            __XlatePyVal::Int((sent) as i128),
-            __XlatePyVal::Int((0) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -6123,6 +6129,11 @@ pub struct RegistryTest {
     pub __base: __XlateTestCase,
 }
 impl RegistryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

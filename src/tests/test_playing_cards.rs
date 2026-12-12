@@ -5223,6 +5223,11 @@ pub struct CardRenderTest {
     pub __base: __XlateTestCase,
 }
 impl CardRenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5431,6 +5436,11 @@ pub struct ConverterTest {
     pub __base: __XlateTestCase,
 }
 impl ConverterTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5555,6 +5565,11 @@ pub struct SecrecyStructureTest {
     pub __base: __XlateTestCase,
 }
 impl SecrecyStructureTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

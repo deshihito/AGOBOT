@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 244,
- "full": 209,
- "partial": 18,
+ "full": 208,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_bump_global_ranking.py:16:0",
@@ -211,6 +211,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

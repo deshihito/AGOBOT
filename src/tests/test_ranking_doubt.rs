@@ -148,6 +148,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -322,6 +331,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -2359,6 +2378,12 @@ pub struct DoubtRankingTest {
     pub saved: Option<Value>,
 }
 impl DoubtRankingTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            saved: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

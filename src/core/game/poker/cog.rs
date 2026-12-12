@@ -1350,7 +1350,7 @@ pub const _SUIT_TO_LETTER: &[(&str, &str)] = &[("♠", "S"), ("♥", "H"), ("♦
 
 // UNIMPLEMENTED: function `showdown_png` has unannotated parameter(s): rows (core/game/poker/cog.py:139:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct BettingRound {
     pub order: Option<Value>,
     pub stacks: Option<Value>,
@@ -1362,6 +1362,18 @@ pub struct BettingRound {
     pub _next: Option<Value>,
 }
 impl BettingRound {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            order: None,
+            stacks: None,
+            contributions: None,
+            folded: std::collections::HashSet::new(),
+            current_bet: None,
+            raises: 0i64,
+            _acted: None,
+            _next: None,
+        }
+    }
     pub fn new(order: Value, stacks: Value) -> Self {
         let mut __this = Self {
             order: None,
@@ -1485,12 +1497,18 @@ pub fn chips_path() -> PathBuf {
     })
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ChipCustodyStore {
     pub path: PathBuf,
     pub data: Value,
 }
 impl ChipCustodyStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            path: std::path::PathBuf::new(),
+            data: serde_json::Value::Null,
+        }
+    }
     pub fn new(path: Value) -> Self {
         let mut __this = Self {
             path: std::path::PathBuf::new(),
@@ -1727,7 +1745,7 @@ impl ChipCustodyStore {
     // UNIMPLEMENTED: return type of `entries` cannot be determined uniquely from its return statements (core/game/poker/cog.py:330:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct PokerTable {
     pub players: Value,
     pub stacks: Value,
@@ -1743,6 +1761,22 @@ pub struct PokerTable {
     pub phase: String,
 }
 impl PokerTable {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: serde_json::Value::Null,
+            stacks: serde_json::Value::Null,
+            hands: serde_json::Value::Null,
+            deck: Vec::new(),
+            submitted: std::collections::HashSet::new(),
+            leaving: std::collections::HashSet::new(),
+            ready: std::collections::HashSet::new(),
+            start_requested: false,
+            close_requested: false,
+            pending_action: None,
+            hands_played: 0i64,
+            phase: String::new(),
+        }
+    }
     pub fn new(channel_id: Value, guild_id: Value, host_id: Value) -> Self {
         let mut __this = Self {
             players: serde_json::Value::Null,

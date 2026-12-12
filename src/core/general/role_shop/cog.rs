@@ -1139,8 +1139,8 @@ pub const SHOP_FILENAME: &str = "role_shop.png";
 pub struct RoleShopCog {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
-    pub store: Option<RoleShopStore>,
-    pub _settings: Option<GuildSettings>,
+    pub store: Option<crate::core::general::role_shop::role_shop::RoleShopStore>,
+    pub _settings: Option<crate::core::support::guild_settings::GuildSettings>,
 }
 impl RoleShopCog {
     pub fn __xlate_placeholder() -> Self {
@@ -1173,9 +1173,9 @@ impl RoleShopCog {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
         __this.store = if store.is_some() {
-            store
+            store.clone().unwrap()
         } else {
-            Some(crate::core::general::role_shop::role_shop::RoleShopStore::new((), 20, 60.0))
+            crate::core::general::role_shop::role_shop::RoleShopStore::new((), 20, 60.0)
         };
         __this._settings = settings;
         __this
@@ -1204,7 +1204,7 @@ impl RoleShopCog {
     pub async fn _startup_sweep(&self) {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/role_shop/cog.py:373:8)
     }
-    pub fn _settings_store(&self) -> GuildSettings {
+    pub fn _settings_store(&self) -> crate::core::support::guild_settings::GuildSettings {
         {
             let __v = (self._settings).clone();
             if (__v).as_ref().is_some_and(|__x| true) {

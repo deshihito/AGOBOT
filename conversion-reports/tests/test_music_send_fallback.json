@@ -2,9 +2,9 @@
  "source": "tests/test_music_send_fallback.py",
  "from": "python",
  "to": "rust",
- "total": 93,
- "full": 72,
- "partial": 6,
+ "total": 92,
+ "full": 66,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_music_send_fallback.py:11:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_music_send_fallback.py:24:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `__new__` has no rule"
   },
   {
    "src": "tests/test_music_send_fallback.py:27:0",
@@ -117,6 +111,12 @@
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_music_send_fallback.py:24:11",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
    "src": "tests/test_music_send_fallback.py:16:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -127,6 +127,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

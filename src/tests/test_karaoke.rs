@@ -297,6 +297,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4679,6 +4689,11 @@ pub struct ResampleTests {
     pub __base: __XlateTestCase,
 }
 impl ResampleTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4752,6 +4767,11 @@ pub struct CleanTextTests {
     pub __base: __XlateTestCase,
 }
 impl CleanTextTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4844,7 +4864,7 @@ pub fn _view_text(view: &Value) -> String {
     out.join("\n")
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeResponder {
     pub guild: __XlateNamespace,
     pub user: __XlateNamespace,
@@ -4852,11 +4872,19 @@ pub struct _FakeResponder {
     pub sent: Vec<Value>,
 }
 impl _FakeResponder {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            guild: __XlateNamespace::new(Vec::new()),
+            user: __XlateNamespace::new(Vec::new()),
+            channel: __XlateNamespace::new(Vec::new()),
+            sent: Vec::new(),
+        }
+    }
     pub fn new(guild_id: i64) -> Self {
         let mut __this = Self {
-            guild: __XlateNamespace::new(),
-            user: __XlateNamespace::new(),
-            channel: __XlateNamespace::new(),
+            guild: __XlateNamespace::new(Vec::new()),
+            user: __XlateNamespace::new(Vec::new()),
+            channel: __XlateNamespace::new(Vec::new()),
             sent: Vec::new(),
         };
         __this.guild = __XlateNamespace::new(vec![(
@@ -4880,7 +4908,21 @@ impl _FakeResponder {
     pub async fn defer(&mut self) {}
 }
 
-// UNIMPLEMENTED: return type of `_cog` cannot be determined uniquely from its return statements (tests/test_karaoke.py:84:0)
+pub fn _cog(sessions: Option<Value>) -> crate::cogs::vc::KaraokeCog {
+    let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `KaraokeCog` is not a proven associated item (nested classes are not emitted as Rust types)");
+    cog.bot = __XlateNamespace::new(vec![]);
+    cog.sessions = if sessions.is_some() {
+        sessions.clone().unwrap()
+    } else {
+        serde_json::Value::Object(vec![].into_iter().collect())
+    };
+    cog.voice_sessions = __XlateNamespace::new(vec![("release".to_string(), {
+        let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+        serde_json::Value::Null
+    })]);
+    cog.vosk_model = ();
+    cog
+}
 
 // UNIMPLEMENTED: function `_fake_sink` has unannotated parameter(s): user_buffers (tests/test_karaoke.py:93:0)
 
@@ -4888,6 +4930,11 @@ pub struct KaraokeImplDispatchTests {
     pub __base: __XlateTestCase,
 }
 impl KaraokeImplDispatchTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4983,7 +5030,7 @@ impl KaraokeImplDispatchTests {
     pub async fn test_stop_without_session_warns(&mut self) {
         let mut cog = _cog({ None });
         let mut r = _FakeResponder::new(1);
-        (cog._karaoke_impl(r, "stop")).await;
+        (cog._karaoke_impl(r, "stop".to_string(), { None })).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __xlate_py_subscript(
@@ -5005,22 +5052,22 @@ impl KaraokeImplDispatchTests {
     pub async fn test_unknown_action_shows_help(&mut self) {
         let mut cog = _cog({ None });
         let mut r = _FakeResponder::new(1);
-        (cog._karaoke_impl(r, "help")).await;
+        (cog._karaoke_impl(r, "help".to_string(), { None })).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_start_without_lyrics_warns(&mut self) {
         let mut cog = _cog({ None });
         let mut r = _FakeResponder::new(1);
-        (cog._karaoke_impl(r, "start")).await;
+        (cog._karaoke_impl(r, "start".to_string(), { None })).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut r2 = _FakeResponder::new(1);
-        (cog._karaoke_impl(r2, "start")).await;
+        (cog._karaoke_impl(r2, "start".to_string(), Some(("   ").to_string()))).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_score_without_session_warns(&mut self) {
         let mut cog = _cog({ None });
         let mut r = _FakeResponder::new(1);
-        (cog._karaoke_impl(r, "score")).await;
+        (cog._karaoke_impl(r, "score".to_string(), { None })).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
 }
@@ -5029,6 +5076,11 @@ pub struct ScoreTests {
     pub __base: __XlateTestCase,
 }
 impl ScoreTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

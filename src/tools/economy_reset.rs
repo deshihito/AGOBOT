@@ -4247,7 +4247,7 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
 
 // UNIMPLEMENTED: class UsersIO: inheritance from Protocol is not supported in v1 (tools/economy_reset.py:101:0)
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct DbApiUsersIO {
     pub _db: Value,
 }

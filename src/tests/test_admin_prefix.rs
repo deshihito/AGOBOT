@@ -2297,6 +2297,11 @@ pub struct AdminPrefixTest {
     pub __base: __XlateTestCase,
 }
 impl AdminPrefixTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2348,10 +2353,14 @@ impl AdminPrefixTest {
         );
     }
     pub fn test_d1ping(&mut self) {
-        let mut cog = d1_test.D1TestCog.__new__(d1_test.D1TestCog);
+        let mut cog = crate::core::general::d1_test::cog::D1TestCog::__xlate_placeholder();
         cog._test_response = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut other = self.run_cmd(d1_test.D1TestCog.d1ping, cog, 1);
+        let mut other = self.run_cmd(
+            crate::core::general::d1_test::cog::D1TestCog::d1ping,
+            cog,
+            1,
+        );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );

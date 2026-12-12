@@ -815,7 +815,7 @@ pub const THEMES: &[&str] = &[
 
 pub const ROUNDS_DEFAULT: i64 = 3;
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct ItoSession {
     pub players: Vec<i64>,
     pub themes: Vec<String>,
@@ -826,6 +826,17 @@ pub struct ItoSession {
     pub successes: i64,
 }
 impl ItoSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: Vec::new(),
+            themes: Vec::new(),
+            rng: __XlateRandom::new_seeded(0),
+            round_index: 0i64,
+            numbers: std::collections::HashMap::new(),
+            played: Vec::new(),
+            successes: 0i64,
+        }
+    }
     pub fn new(players: Vec<i64>, themes: Vec<String>, rng: Option<__XlateRandom>) -> Self {
         let mut __this = Self {
             players: Vec::new(),

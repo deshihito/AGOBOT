@@ -1,5 +1,9 @@
 //! Tests for the embed builder server-assist feature.
 
+use std::collections::HashMap;
+
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -119,6 +123,326 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
             Poll::Ready(v) => return v,
             Poll::Pending => std::thread::yield_now(),
         }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateColor {
+    value: i64,
+}
+impl __XlateColor {
+    fn new(value: i64) -> Self {
+        Self { value }
+    }
+    fn from_rgb(r: i64, g: i64, b: i64) -> Self {
+        Self {
+            value: (r << 16) + (g << 8) + b,
+        }
+    }
+    fn teal() -> Self {
+        Self::new(0x1abc9c)
+    }
+    fn dark_teal() -> Self {
+        Self::new(0x11806a)
+    }
+    fn green() -> Self {
+        Self::new(0x2ecc71)
+    }
+    fn dark_green() -> Self {
+        Self::new(0x1f8b4c)
+    }
+    fn blue() -> Self {
+        Self::new(0x3498db)
+    }
+    fn dark_blue() -> Self {
+        Self::new(0x206694)
+    }
+    fn purple() -> Self {
+        Self::new(0x9b59b6)
+    }
+    fn dark_purple() -> Self {
+        Self::new(0x71368a)
+    }
+    fn magenta() -> Self {
+        Self::new(0xe91e63)
+    }
+    fn dark_magenta() -> Self {
+        Self::new(0xad1457)
+    }
+    fn gold() -> Self {
+        Self::new(0xf1c40f)
+    }
+    fn dark_gold() -> Self {
+        Self::new(0xc27c0e)
+    }
+    fn orange() -> Self {
+        Self::new(0xe67e22)
+    }
+    fn dark_orange() -> Self {
+        Self::new(0xa84300)
+    }
+    fn red() -> Self {
+        Self::new(0xe74c3c)
+    }
+    fn dark_red() -> Self {
+        Self::new(0x992d22)
+    }
+    fn lighter_grey() -> Self {
+        Self::new(0x95a5a6)
+    }
+    fn dark_grey() -> Self {
+        Self::new(0x607d8b)
+    }
+    fn light_grey() -> Self {
+        Self::new(0x979c9f)
+    }
+    fn darker_grey() -> Self {
+        Self::new(0x546e7a)
+    }
+    fn og_blurple() -> Self {
+        Self::new(0x7289da)
+    }
+    fn blurple() -> Self {
+        Self::new(0x5865f2)
+    }
+    fn greyple() -> Self {
+        Self::new(0x99aab5)
+    }
+    fn dark_theme() -> Self {
+        Self::new(0x1a1a1e)
+    }
+    fn fuchsia() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn yellow() -> Self {
+        Self::new(0xfee75c)
+    }
+    fn brand_green() -> Self {
+        Self::new(0x57f287)
+    }
+    fn brand_red() -> Self {
+        Self::new(0xed4245)
+    }
+    fn pink() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn default() -> Self {
+        Self::new(0)
+    }
+    fn random() -> Self {
+        Self::new(0)
+    }
+}
+impl std::fmt::Display for __XlateColor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "#{:06x}", self.value)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateEmbed {
+    title: Option<String>,
+    description: Option<String>,
+    url: Option<String>,
+    color: Option<i64>,
+    timestamp: Option<String>,
+    footer: Option<serde_json::Value>,
+    image: Option<serde_json::Value>,
+    thumbnail: Option<serde_json::Value>,
+    author: Option<serde_json::Value>,
+    fields: Vec<serde_json::Value>,
+}
+impl __XlateEmbed {
+    fn new(
+        title: Option<String>,
+        description: Option<String>,
+        url: Option<String>,
+        color: Option<i64>,
+        timestamp: Option<String>,
+    ) -> Self {
+        Self {
+            title,
+            description,
+            url,
+            color,
+            timestamp,
+            footer: None,
+            image: None,
+            thumbnail: None,
+            author: None,
+            fields: Vec::new(),
+        }
+    }
+    fn add_field(&mut self, name: String, value: String, inline: bool) -> Self {
+        self.fields
+            .push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
+        self.clone()
+    }
+    fn insert_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index).max(0) as usize
+        } else {
+            (index as usize).min(self.fields.len())
+        };
+        self.fields.insert(
+            i,
+            serde_json::json!({ "inline": inline, "name": name, "value": value }),
+        );
+        self.clone()
+    }
+    fn set_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        self.fields[i] = serde_json::json!({ "inline": inline, "name": name, "value": value });
+        self.clone()
+    }
+    fn remove_field(&mut self, index: i64) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        if i < self.fields.len() {
+            self.fields.remove(i);
+        }
+        self.clone()
+    }
+    fn clear_fields(&mut self) -> Self {
+        self.fields.clear();
+        self.clone()
+    }
+    fn set_footer(&mut self, text: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        if let Some(t) = text {
+            m.insert("text".to_string(), serde_json::Value::String(t));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.footer = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn set_image(&mut self, url: String) -> Self {
+        self.image = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_thumbnail(&mut self, url: String) -> Self {
+        self.thumbnail = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_author(&mut self, name: String, url: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        m.insert("name".to_string(), serde_json::Value::String(name));
+        if let Some(u) = url {
+            m.insert("url".to_string(), serde_json::Value::String(u));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.author = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        if let Some(v) = &self.footer {
+            m.insert("footer".to_string(), v.clone());
+        }
+        if let Some(v) = &self.image {
+            m.insert("image".to_string(), v.clone());
+        }
+        if let Some(v) = &self.thumbnail {
+            m.insert("thumbnail".to_string(), v.clone());
+        }
+        if let Some(v) = &self.author {
+            m.insert("author".to_string(), v.clone());
+        }
+        if !self.fields.is_empty() {
+            m.insert(
+                "fields".to_string(),
+                serde_json::Value::Array(self.fields.clone()),
+            );
+        }
+        m.insert("flags".to_string(), serde_json::json!(0));
+        if let Some(c) = self.color {
+            m.insert("color".to_string(), serde_json::json!(c));
+        }
+        if let Some(t) = &self.timestamp {
+            m.insert(
+                "timestamp".to_string(),
+                serde_json::Value::String(t.clone()),
+            );
+        }
+        m.insert(
+            "type".to_string(),
+            serde_json::Value::String("rich".to_string()),
+        );
+        if let Some(d) = &self.description {
+            if !d.is_empty() {
+                m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String(d.clone()),
+                );
+            }
+        }
+        if let Some(u) = &self.url {
+            if !u.is_empty() {
+                m.insert("url".to_string(), serde_json::Value::String(u.clone()));
+            }
+        }
+        if let Some(t) = &self.title {
+            if !t.is_empty() {
+                m.insert("title".to_string(), serde_json::Value::String(t.clone()));
+            }
+        }
+        serde_json::Value::Object(m)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateSelectOption {
+    label: String,
+    value: String,
+    description: Option<String>,
+    emoji: Option<serde_json::Value>,
+    default: bool,
+}
+impl __XlateSelectOption {
+    fn new(
+        label: String,
+        value: String,
+        description: Option<String>,
+        emoji: Option<serde_json::Value>,
+        default: bool,
+    ) -> Self {
+        Self {
+            label,
+            value,
+            description,
+            emoji,
+            default,
+        }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        m.insert(
+            "label".to_string(),
+            serde_json::Value::String(self.label.clone()),
+        );
+        m.insert(
+            "value".to_string(),
+            serde_json::Value::String(self.value.clone()),
+        );
+        m.insert("default".to_string(), serde_json::json!(self.default));
+        if let Some(d) = &self.description {
+            m.insert(
+                "description".to_string(),
+                serde_json::Value::String(d.clone()),
+            );
+        }
+        if let Some(e) = &self.emoji {
+            m.insert("emoji".to_string(), e.clone());
+        }
+        serde_json::Value::Object(m)
     }
 }
 #[derive(Clone, Debug)]
@@ -855,6 +1179,1824 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
+
+// ===== discord.py UI runtime (2.7.1 payload semantics) =====
+pub fn __xlate_discord_auto_id() -> String {
+    use std::io::Read;
+    let mut __b = [0u8; 16];
+    let __ok = std::fs::File::open("/dev/urandom")
+        .and_then(|mut __f| __f.read_exact(&mut __b))
+        .is_ok();
+    if !__ok {
+        let __ns = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|__d| __d.as_nanos())
+            .unwrap_or(0);
+        __b[..16].copy_from_slice(&__ns.to_le_bytes());
+    }
+    __b.iter().map(|__x| format!("{:02x}", __x)).collect()
+}
+pub fn __xlate_discord_check_row(__row: Option<i64>) {
+    if let Some(__r) = __row {
+        if !(0..5).contains(&__r) {
+            __xlate_raise(
+                "ValueError",
+                "row cannot be negative or greater than or equal to 5".to_string(),
+            );
+        }
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+pub struct __XlatePartialEmoji {
+    name: String,
+    id: Option<i64>,
+    animated: bool,
+}
+#[allow(dead_code)]
+impl __XlatePartialEmoji {
+    pub fn new(name: String, animated: bool, id: Option<i64>) -> Self {
+        Self { name, id, animated }
+    }
+    pub fn from_str(__s: String) -> Self {
+        // PartialEmoji.from_str does not parse <:name:id> in 2.7.1;
+        // the whole string becomes the name (oracle-measured).
+        Self {
+            name: __s,
+            id: None,
+            animated: false,
+        }
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        let mut __m = serde_json::Map::new();
+        __m.insert(
+            "id".to_string(),
+            match self.id {
+                Some(__i) => serde_json::json!(__i),
+                None => serde_json::Value::Null,
+            },
+        );
+        __m.insert(
+            "name".to_string(),
+            serde_json::Value::String(self.name.clone()),
+        );
+        if self.animated {
+            __m.insert("animated".to_string(), serde_json::json!(true));
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_name(&self) -> String {
+        self.name.clone()
+    }
+    pub fn set_name(&mut self, __v: String) {
+        self.name = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.id
+    }
+    pub fn set_id(&mut self, __v: Option<i64>) {
+        self.id = __v;
+    }
+    pub fn get_animated(&self) -> bool {
+        self.animated
+    }
+    pub fn set_animated(&mut self, __v: bool) {
+        self.animated = __v;
+    }
+}
+impl std::fmt::Display for __XlatePartialEmoji {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self.id {
+            Some(__i) => {
+                if self.animated {
+                    write!(__f, "<a:{}:{}>", self.name, __i)
+                } else {
+                    write!(__f, "<:{}:{}>", self.name, __i)
+                }
+            }
+            None => write!(__f, "{}", self.name),
+        }
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+pub struct __XlateSelectDefaultValue {
+    id: i64,
+    kind: String,
+}
+#[allow(dead_code)]
+impl __XlateSelectDefaultValue {
+    pub fn new(id: i64, kind: String) -> Self {
+        Self { id, kind }
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        let mut __m = serde_json::Map::new();
+        __m.insert("id".to_string(), serde_json::json!(self.id));
+        __m.insert(
+            "type".to_string(),
+            serde_json::Value::String(self.kind.clone()),
+        );
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_id(&self) -> i64 {
+        self.id
+    }
+    pub fn set_id(&mut self, __v: i64) {
+        self.id = __v;
+    }
+    pub fn get_type(&self) -> String {
+        self.kind.clone()
+    }
+    pub fn set_type(&mut self, __v: String) {
+        self.kind = __v;
+    }
+}
+
+// ---- Button ----
+#[allow(dead_code)]
+pub struct __XlateButtonInner {
+    style: i64,
+    label: Option<String>,
+    disabled: bool,
+    custom_id: Option<String>,
+    url: Option<String>,
+    emoji: Option<__XlatePartialEmoji>,
+    row: Option<i64>,
+    rendered_row: Option<i64>,
+    sku_id: Option<i64>,
+    id: Option<i64>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateButton(std::rc::Rc<std::cell::RefCell<__XlateButtonInner>>);
+#[allow(dead_code)]
+impl __XlateButton {
+    pub fn new(
+        mut style: i64,
+        label: Option<String>,
+        disabled: bool,
+        mut custom_id: Option<String>,
+        url: Option<String>,
+        emoji: Option<__XlatePartialEmoji>,
+        row: Option<i64>,
+        sku_id: Option<i64>,
+        id: Option<i64>,
+    ) -> Self {
+        if custom_id.is_some() && (url.is_some() || sku_id.is_some()) {
+            __xlate_raise(
+                "TypeError",
+                "cannot mix both url or sku_id and custom_id with Button".to_string(),
+            );
+        }
+        if url.is_some() && sku_id.is_some() {
+            __xlate_raise("TypeError", "cannot mix both url and sku_id".to_string());
+        }
+        if url.is_none() && sku_id.is_none() && custom_id.is_none() {
+            custom_id = Some(__xlate_discord_auto_id());
+        }
+        if url.is_some() {
+            style = 5;
+        }
+        if sku_id.is_some() {
+            style = 6;
+        }
+        __xlate_discord_check_row(row);
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateButtonInner {
+                style,
+                label,
+                disabled,
+                custom_id,
+                url,
+                emoji,
+                row,
+                rendered_row: None,
+                sku_id,
+                id,
+            },
+        )))
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(2));
+        __m.insert("style".to_string(), serde_json::json!(__b.style));
+        __m.insert("disabled".to_string(), serde_json::json!(__b.disabled));
+        if let Some(__id) = __b.id {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        if let Some(__sku) = __b.sku_id {
+            if __sku != 0 {
+                __m.insert(
+                    "sku_id".to_string(),
+                    serde_json::Value::String(__sku.to_string()),
+                );
+            }
+        }
+        if let Some(__label) = &__b.label {
+            if !__label.is_empty() {
+                __m.insert(
+                    "label".to_string(),
+                    serde_json::Value::String(__label.clone()),
+                );
+            }
+        }
+        if let Some(__cid) = &__b.custom_id {
+            if !__cid.is_empty() {
+                __m.insert(
+                    "custom_id".to_string(),
+                    serde_json::Value::String(__cid.clone()),
+                );
+            }
+        }
+        if let Some(__url) = &__b.url {
+            if !__url.is_empty() {
+                __m.insert("url".to_string(), serde_json::Value::String(__url.clone()));
+            }
+        }
+        if let Some(__emoji) = &__b.emoji {
+            __m.insert("emoji".to_string(), __emoji.to_dict());
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_style(&self) -> i64 {
+        self.0.borrow().style
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.0.borrow_mut().style = __v;
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.0.borrow().label.clone()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.0.borrow_mut().label = __v;
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.0.borrow().disabled
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.0.borrow_mut().disabled = __v;
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        self.0.borrow().custom_id.clone()
+    }
+    pub fn set_custom_id(&self, __v: Option<String>) {
+        self.0.borrow_mut().custom_id = __v;
+    }
+    pub fn get_url(&self) -> Option<String> {
+        self.0.borrow().url.clone()
+    }
+    pub fn set_url(&self, __v: Option<String>) {
+        self.0.borrow_mut().url = __v;
+    }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
+        self.0.borrow().emoji.clone()
+    }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
+        self.0.borrow_mut().emoji = __v;
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.0.borrow().row
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        __xlate_discord_check_row(__v);
+        self.0.borrow_mut().row = __v;
+    }
+    pub fn get_sku_id(&self) -> Option<i64> {
+        self.0.borrow().sku_id
+    }
+    pub fn set_sku_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().sku_id = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().id
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().id = __v;
+    }
+    pub fn width(&self) -> i64 {
+        1
+    }
+    pub fn get_width(&self) -> i64 {
+        1
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Button(self)
+    }
+}
+impl PartialEq for __XlateButton {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateButton {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateButton {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __b = self.0.borrow();
+        write!(
+            __f,
+            "<Button style={} url={:?} disabled={} label={:?} emoji={:?} row={:?} sku_id={:?} id={:?}>",
+            __b.style,
+            __b.url,
+            if __b.disabled { "True" } else { "False" },
+            __b.label,
+            __b.emoji.as_ref().map(|__e| __e.to_string()),
+            __b.row,
+            __b.sku_id,
+            __b.id
+        )
+    }
+}
+
+// ---- Select (string / user / role / mentionable / channel) ----
+#[allow(dead_code)]
+pub struct __XlateSelectInner {
+    type_value: i64,
+    custom_id: String,
+    placeholder: Option<String>,
+    min_values: i64,
+    max_values: i64,
+    disabled: bool,
+    required: bool,
+    options: Vec<__XlateSelectOption>,
+    channel_types: Vec<i64>,
+    default_values: Vec<__XlateSelectDefaultValue>,
+    row: Option<i64>,
+    rendered_row: Option<i64>,
+    values: Vec<String>,
+    id: Option<i64>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateSelect(std::rc::Rc<std::cell::RefCell<__XlateSelectInner>>);
+#[allow(dead_code)]
+impl __XlateSelect {
+    pub fn new(
+        type_value: i64,
+        custom_id: Option<String>,
+        placeholder: Option<String>,
+        min_values: i64,
+        max_values: i64,
+        disabled: bool,
+        required: bool,
+        options: Vec<__XlateSelectOption>,
+        channel_types: Vec<i64>,
+        default_values: Vec<__XlateSelectDefaultValue>,
+        row: Option<i64>,
+        id: Option<i64>,
+    ) -> Self {
+        // discord.py Select stores row in a __slots__ attribute,
+        // bypassing the Item.row validation (oracle-measured:
+        // row=5 / row=-1 construct fine, add_item then errors).
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateSelectInner {
+                type_value,
+                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+                placeholder,
+                min_values,
+                max_values,
+                disabled,
+                required,
+                options,
+                channel_types,
+                default_values,
+                row,
+                rendered_row: None,
+                values: Vec::new(),
+                id,
+            },
+        )))
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __s = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(__s.type_value));
+        __m.insert(
+            "custom_id".to_string(),
+            serde_json::Value::String(__s.custom_id.clone()),
+        );
+        __m.insert("min_values".to_string(), serde_json::json!(__s.min_values));
+        __m.insert("max_values".to_string(), serde_json::json!(__s.max_values));
+        __m.insert("disabled".to_string(), serde_json::json!(__s.disabled));
+        __m.insert("required".to_string(), serde_json::json!(__s.required));
+        if let Some(__id) = __s.id {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        if let Some(__ph) = &__s.placeholder {
+            if !__ph.is_empty() {
+                __m.insert(
+                    "placeholder".to_string(),
+                    serde_json::Value::String(__ph.clone()),
+                );
+            }
+        }
+        if !__s.options.is_empty() {
+            __m.insert(
+                "options".to_string(),
+                serde_json::Value::Array(__s.options.iter().map(|__o| __o.to_dict()).collect()),
+            );
+        }
+        if !__s.channel_types.is_empty() {
+            __m.insert(
+                "channel_types".to_string(),
+                serde_json::Value::Array(
+                    __s.channel_types
+                        .iter()
+                        .map(|__t| serde_json::json!(__t))
+                        .collect(),
+                ),
+            );
+        }
+        if !__s.default_values.is_empty() {
+            __m.insert(
+                "default_values".to_string(),
+                serde_json::Value::Array(
+                    __s.default_values.iter().map(|__v| __v.to_dict()).collect(),
+                ),
+            );
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn append_option(&self, __option: __XlateSelectOption) {
+        let mut __s = self.0.borrow_mut();
+        if __s.options.len() >= 25 {
+            __xlate_raise(
+                "ValueError",
+                "maximum number of options already provided (25)".to_string(),
+            );
+        }
+        __s.options.push(__option);
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.0.borrow().custom_id.clone()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.0.borrow_mut().custom_id = __v;
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.0.borrow().placeholder.clone()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.0.borrow_mut().placeholder = __v;
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.0.borrow().min_values
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.0.borrow_mut().min_values = __v;
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.0.borrow().max_values
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.0.borrow_mut().max_values = __v;
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.0.borrow().disabled
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.0.borrow_mut().disabled = __v;
+    }
+    pub fn get_required(&self) -> bool {
+        self.0.borrow().required
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.0.borrow_mut().required = __v;
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.0.borrow().options.clone()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.0.borrow_mut().options = __v;
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.0.borrow().channel_types.clone()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.0.borrow_mut().channel_types = __v;
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.0.borrow().default_values.clone()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.0.borrow_mut().default_values = __v;
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.0.borrow().values.clone()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.0.borrow().row
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.0.borrow_mut().row = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().id
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().id = __v;
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Select(self)
+    }
+}
+impl PartialEq for __XlateSelect {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateSelect {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateSelect {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __s = self.0.borrow();
+        write!(
+            __f,
+            "<Select placeholder={:?} min_values={} max_values={} disabled={} id={:?}>",
+            __s.placeholder,
+            __s.min_values,
+            __s.max_values,
+            if __s.disabled { "True" } else { "False" },
+            __s.id
+        )
+    }
+}
+
+// ---- TextInput ----
+#[allow(dead_code)]
+pub struct __XlateTextInputInner {
+    style: i64,
+    label: Option<String>,
+    custom_id: String,
+    placeholder: Option<String>,
+    value: Option<String>,
+    required: bool,
+    min_length: Option<i64>,
+    max_length: Option<i64>,
+    row: Option<i64>,
+    rendered_row: Option<i64>,
+    id: Option<i64>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateTextInput(std::rc::Rc<std::cell::RefCell<__XlateTextInputInner>>);
+#[allow(dead_code)]
+impl __XlateTextInput {
+    pub fn new(
+        label: Option<String>,
+        style: i64,
+        custom_id: Option<String>,
+        placeholder: Option<String>,
+        default: Option<String>,
+        required: bool,
+        min_length: Option<i64>,
+        max_length: Option<i64>,
+        row: Option<i64>,
+        id: Option<i64>,
+    ) -> Self {
+        __xlate_discord_check_row(row);
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateTextInputInner {
+                style,
+                label,
+                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+                placeholder,
+                value: default,
+                required,
+                min_length,
+                max_length,
+                row,
+                rendered_row: None,
+                id,
+            },
+        )))
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(4));
+        __m.insert("style".to_string(), serde_json::json!(__t.style));
+        __m.insert(
+            "label".to_string(),
+            match &__t.label {
+                Some(__l) => serde_json::Value::String(__l.clone()),
+                None => serde_json::Value::Null,
+            },
+        );
+        __m.insert(
+            "custom_id".to_string(),
+            serde_json::Value::String(__t.custom_id.clone()),
+        );
+        __m.insert("required".to_string(), serde_json::json!(__t.required));
+        if let Some(__id) = __t.id {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        if let Some(__ph) = &__t.placeholder {
+            if !__ph.is_empty() {
+                __m.insert(
+                    "placeholder".to_string(),
+                    serde_json::Value::String(__ph.clone()),
+                );
+            }
+        }
+        if let Some(__v) = &__t.value {
+            if !__v.is_empty() {
+                __m.insert("value".to_string(), serde_json::Value::String(__v.clone()));
+            }
+        }
+        if let Some(__min) = __t.min_length {
+            if __min != 0 {
+                __m.insert("min_length".to_string(), serde_json::json!(__min));
+            }
+        }
+        if let Some(__max) = __t.max_length {
+            if __max != 0 {
+                __m.insert("max_length".to_string(), serde_json::json!(__max));
+            }
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.0.borrow().label.clone()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.0.borrow_mut().label = __v;
+    }
+    pub fn get_style(&self) -> i64 {
+        self.0.borrow().style
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.0.borrow_mut().style = __v;
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.0.borrow().custom_id.clone()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.0.borrow_mut().custom_id = __v;
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.0.borrow().placeholder.clone()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.0.borrow_mut().placeholder = __v;
+    }
+    pub fn get_default(&self) -> Option<String> {
+        self.0.borrow().value.clone()
+    }
+    pub fn set_default(&self, __v: Option<String>) {
+        self.0.borrow_mut().value = __v;
+    }
+    pub fn get_value(&self) -> Option<String> {
+        self.0.borrow().value.clone()
+    }
+    pub fn get_required(&self) -> bool {
+        self.0.borrow().required
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.0.borrow_mut().required = __v;
+    }
+    pub fn get_min_length(&self) -> Option<i64> {
+        self.0.borrow().min_length
+    }
+    pub fn set_min_length(&self, __v: Option<i64>) {
+        self.0.borrow_mut().min_length = __v;
+    }
+    pub fn get_max_length(&self) -> Option<i64> {
+        self.0.borrow().max_length
+    }
+    pub fn set_max_length(&self, __v: Option<i64>) {
+        self.0.borrow_mut().max_length = __v;
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.0.borrow().row
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        __xlate_discord_check_row(__v);
+        self.0.borrow_mut().row = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().id
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().id = __v;
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::TextInput(self)
+    }
+}
+impl PartialEq for __XlateTextInput {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateTextInput {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateTextInput {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __t = self.0.borrow();
+        write!(
+            __f,
+            "<TextInput label={:?} placeholder={:?} required={} id={:?}>",
+            __t.label,
+            __t.placeholder,
+            if __t.required { "True" } else { "False" },
+            __t.id
+        )
+    }
+}
+
+// ---- Components V2 value objects (discord.py 2.7.1 payloads) ----
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateTextDisplay(std::rc::Rc<std::cell::RefCell<(String, Option<i64>)>>);
+#[allow(dead_code)]
+impl __XlateTextDisplay {
+    pub fn new(content: String, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((content, id))))
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(10));
+        __m.insert(
+            "content".to_string(),
+            serde_json::Value::String(__t.0.clone()),
+        );
+        if let Some(__id) = __t.1 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_content(&self) -> String {
+        self.0.borrow().0.clone()
+    }
+    pub fn set_content(&self, __v: String) {
+        self.0.borrow_mut().0 = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::TextDisplay(self)
+    }
+}
+impl PartialEq for __XlateTextDisplay {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateTextDisplay {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateTextDisplay {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<TextDisplay content={:?}>", self.0.borrow().0)
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateSeparator(std::rc::Rc<std::cell::RefCell<(bool, i64, Option<i64>)>>);
+#[allow(dead_code)]
+impl __XlateSeparator {
+    pub fn new(visible: bool, spacing: i64, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((
+            visible, spacing, id,
+        ))))
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(14));
+        __m.insert("divider".to_string(), serde_json::json!(__t.0));
+        __m.insert("spacing".to_string(), serde_json::json!(__t.1));
+        if let Some(__id) = __t.2 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_visible(&self) -> bool {
+        self.0.borrow().0
+    }
+    pub fn set_visible(&self, __v: bool) {
+        self.0.borrow_mut().0 = __v;
+    }
+    pub fn get_spacing(&self) -> i64 {
+        self.0.borrow().1
+    }
+    pub fn set_spacing(&self, __v: i64) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().2
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().2 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Separator(self)
+    }
+}
+impl PartialEq for __XlateSeparator {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateSeparator {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateSeparator {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __t = self.0.borrow();
+        write!(__f, "<Separator visible={} spacing={}>", __t.0, __t.1)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+pub struct __XlateMediaGalleryItem {
+    media: String,
+    description: Option<String>,
+    spoiler: bool,
+}
+#[allow(dead_code)]
+impl __XlateMediaGalleryItem {
+    pub fn new(media: String, description: Option<String>, spoiler: bool) -> Self {
+        Self {
+            media,
+            description,
+            spoiler,
+        }
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        let mut __media = serde_json::Map::new();
+        __media.insert(
+            "url".to_string(),
+            serde_json::Value::String(self.media.clone()),
+        );
+        let mut __m = serde_json::Map::new();
+        __m.insert("media".to_string(), serde_json::Value::Object(__media));
+        __m.insert("spoiler".to_string(), serde_json::json!(self.spoiler));
+        if let Some(__d) = &self.description {
+            __m.insert(
+                "description".to_string(),
+                serde_json::Value::String(__d.clone()),
+            );
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_media(&self) -> String {
+        self.media.clone()
+    }
+    pub fn set_media(&mut self, __v: String) {
+        self.media = __v;
+    }
+    pub fn get_description(&self) -> Option<String> {
+        self.description.clone()
+    }
+    pub fn set_description(&mut self, __v: Option<String>) {
+        self.description = __v;
+    }
+    pub fn get_spoiler(&self) -> bool {
+        self.spoiler
+    }
+    pub fn set_spoiler(&mut self, __v: bool) {
+        self.spoiler = __v;
+    }
+}
+impl std::fmt::Display for __XlateMediaGalleryItem {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<MediaGalleryItem media={:?}>", self.media)
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateMediaGallery(
+    std::rc::Rc<std::cell::RefCell<(Vec<__XlateMediaGalleryItem>, Option<i64>)>>,
+);
+#[allow(dead_code)]
+impl __XlateMediaGallery {
+    pub fn new(items: Vec<__XlateMediaGalleryItem>, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((items, id))))
+    }
+    pub fn add_item(&self, media: String, description: Option<String>, spoiler: bool) -> Self {
+        self.0
+            .borrow_mut()
+            .0
+            .push(__XlateMediaGalleryItem::new(media, description, spoiler));
+        self.clone()
+    }
+    pub fn append_item(&self, __item: __XlateMediaGalleryItem) -> Self {
+        self.0.borrow_mut().0.push(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.0.borrow_mut().0.clear();
+        self.clone()
+    }
+    pub fn get_items(&self) -> Vec<__XlateMediaGalleryItem> {
+        self.0.borrow().0.clone()
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(12));
+        __m.insert(
+            "items".to_string(),
+            serde_json::Value::Array(__t.0.iter().map(|__i| __i.to_dict()).collect()),
+        );
+        if let Some(__id) = __t.1 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::MediaGallery(self)
+    }
+}
+impl PartialEq for __XlateMediaGallery {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateMediaGallery {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateMediaGallery {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<MediaGallery items={}>", self.0.borrow().0.len())
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateActionRow(std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>)>>);
+#[allow(dead_code)]
+impl __XlateActionRow {
+    pub fn new(children: Vec<__XlateUiItem>, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((children, id))))
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.0.borrow_mut().0.push(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        let mut __t = self.0.borrow_mut();
+        if let Some(__pos) = __t.0.iter().position(|__c| __c == __item) {
+            __t.0.remove(__pos);
+        }
+        drop(__t);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.0.borrow_mut().0.clear();
+        self.clone()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().0.clone()
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(1));
+        __m.insert(
+            "components".to_string(),
+            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
+        );
+        if let Some(__id) = __t.1 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::ActionRow(self)
+    }
+}
+impl PartialEq for __XlateActionRow {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateActionRow {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateActionRow {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<ActionRow children={}>", self.0.borrow().0.len())
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateContainer(
+    std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>, bool, Option<i64>)>>,
+);
+#[allow(dead_code)]
+impl __XlateContainer {
+    pub fn new(
+        children: Vec<__XlateUiItem>,
+        accent: Option<i64>,
+        spoiler: bool,
+        id: Option<i64>,
+    ) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((
+            children, accent, spoiler, id,
+        ))))
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.0.borrow_mut().0.push(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        let mut __t = self.0.borrow_mut();
+        if let Some(__pos) = __t.0.iter().position(|__c| __c == __item) {
+            __t.0.remove(__pos);
+        }
+        drop(__t);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.0.borrow_mut().0.clear();
+        self.clone()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().0.clone()
+    }
+    pub fn get_accent_colour(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn get_accent_color(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn set_accent_colour(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn set_accent_color(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_spoiler(&self) -> bool {
+        self.0.borrow().2
+    }
+    pub fn set_spoiler(&self, __v: bool) {
+        self.0.borrow_mut().2 = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().3
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().3 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(17));
+        __m.insert(
+            "accent_color".to_string(),
+            match __t.1 {
+                Some(__c) => serde_json::json!(__c),
+                None => serde_json::Value::Null,
+            },
+        );
+        __m.insert("spoiler".to_string(), serde_json::json!(__t.2));
+        __m.insert(
+            "components".to_string(),
+            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
+        );
+        if let Some(__id) = __t.3 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Container(self)
+    }
+}
+impl PartialEq for __XlateContainer {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateContainer {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateContainer {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Container children={}>", self.0.borrow().0.len())
+    }
+}
+
+// ---- Item union (View / Modal children) ----
+#[derive(Clone)]
+#[allow(dead_code)]
+pub enum __XlateUiItem {
+    Button(__XlateButton),
+    Select(__XlateSelect),
+    TextInput(__XlateTextInput),
+    TextDisplay(__XlateTextDisplay),
+    Separator(__XlateSeparator),
+    MediaGallery(__XlateMediaGallery),
+    ActionRow(__XlateActionRow),
+    Container(__XlateContainer),
+}
+#[allow(dead_code)]
+impl __XlateUiItem {
+    pub fn width(&self) -> i64 {
+        match self {
+            __XlateUiItem::Button(__b) => __b.width(),
+            __XlateUiItem::Select(__s) => __s.width(),
+            __XlateUiItem::TextInput(__t) => __t.width(),
+            __XlateUiItem::TextDisplay(__t) => __t.width(),
+            __XlateUiItem::Separator(__t) => __t.width(),
+            __XlateUiItem::MediaGallery(__t) => __t.width(),
+            __XlateUiItem::ActionRow(__t) => __t.width(),
+            __XlateUiItem::Container(__t) => __t.width(),
+        }
+    }
+    pub fn row(&self) -> Option<i64> {
+        match self {
+            __XlateUiItem::Button(__b) => __b.get_row(),
+            __XlateUiItem::Select(__s) => __s.get_row(),
+            __XlateUiItem::TextInput(__t) => __t.get_row(),
+            _ => None,
+        }
+    }
+    pub fn rendered_row(&self) -> Option<i64> {
+        match self {
+            __XlateUiItem::Button(__b) => __b.0.borrow().rendered_row,
+            __XlateUiItem::Select(__s) => __s.0.borrow().rendered_row,
+            __XlateUiItem::TextInput(__t) => __t.0.borrow().rendered_row,
+            _ => None,
+        }
+    }
+    pub fn set_rendered_row(&self, __v: Option<i64>) {
+        match self {
+            __XlateUiItem::Button(__b) => __b.0.borrow_mut().rendered_row = __v,
+            __XlateUiItem::Select(__s) => __s.0.borrow_mut().rendered_row = __v,
+            __XlateUiItem::TextInput(__t) => __t.0.borrow_mut().rendered_row = __v,
+            _ => {}
+        }
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        match self {
+            __XlateUiItem::Button(__b) => __b.to_component_dict(),
+            __XlateUiItem::Select(__s) => __s.to_component_dict(),
+            __XlateUiItem::TextInput(__t) => __t.to_component_dict(),
+            __XlateUiItem::TextDisplay(__t) => __t.to_component_dict(),
+            __XlateUiItem::Separator(__t) => __t.to_component_dict(),
+            __XlateUiItem::MediaGallery(__t) => __t.to_component_dict(),
+            __XlateUiItem::ActionRow(__t) => __t.to_component_dict(),
+            __XlateUiItem::Container(__t) => __t.to_component_dict(),
+        }
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        match self {
+            __XlateUiItem::Button(__b) => __b.get_custom_id(),
+            __XlateUiItem::Select(__s) => Some(__s.get_custom_id()),
+            __XlateUiItem::TextInput(__t) => Some(__t.get_custom_id()),
+            _ => None,
+        }
+    }
+    pub fn get_label(&self) -> Option<String> {
+        match self {
+            __XlateUiItem::Button(__b) => __b.get_label(),
+            __XlateUiItem::Select(_) => None,
+            __XlateUiItem::TextInput(__t) => __t.get_label(),
+            _ => None,
+        }
+    }
+    pub fn get_disabled(&self) -> bool {
+        match self {
+            __XlateUiItem::Button(__b) => __b.get_disabled(),
+            __XlateUiItem::Select(__s) => __s.get_disabled(),
+            _ => false,
+        }
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        match self {
+            __XlateUiItem::Button(__b) => __b.set_disabled(__v),
+            __XlateUiItem::Select(__s) => __s.set_disabled(__v),
+            _ => {}
+        }
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.row()
+    }
+    pub fn get_width(&self) -> i64 {
+        self.width()
+    }
+    pub fn get_value(&self) -> Option<String> {
+        match self {
+            __XlateUiItem::TextInput(__t) => __t.get_value(),
+            _ => None,
+        }
+    }
+    pub fn get_default(&self) -> Option<String> {
+        self.get_value()
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        match self {
+            __XlateUiItem::Select(__s) => __s.get_placeholder(),
+            __XlateUiItem::TextInput(__t) => __t.get_placeholder(),
+            _ => None,
+        }
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        self
+    }
+}
+impl PartialEq for __XlateUiItem {
+    fn eq(&self, __other: &Self) -> bool {
+        match (self, __other) {
+            (__XlateUiItem::Button(__a), __XlateUiItem::Button(__b)) => __a == __b,
+            (__XlateUiItem::Select(__a), __XlateUiItem::Select(__b)) => __a == __b,
+            (__XlateUiItem::TextInput(__a), __XlateUiItem::TextInput(__b)) => __a == __b,
+            (__XlateUiItem::TextDisplay(__a), __XlateUiItem::TextDisplay(__b)) => __a == __b,
+            (__XlateUiItem::Separator(__a), __XlateUiItem::Separator(__b)) => __a == __b,
+            (__XlateUiItem::MediaGallery(__a), __XlateUiItem::MediaGallery(__b)) => __a == __b,
+            (__XlateUiItem::ActionRow(__a), __XlateUiItem::ActionRow(__b)) => __a == __b,
+            (__XlateUiItem::Container(__a), __XlateUiItem::Container(__b)) => __a == __b,
+            _ => false,
+        }
+    }
+}
+impl std::fmt::Debug for __XlateUiItem {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateUiItem {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            __XlateUiItem::Button(__b) => write!(__f, "{}", __b),
+            __XlateUiItem::Select(__s) => write!(__f, "{}", __s),
+            __XlateUiItem::TextInput(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::TextDisplay(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::Separator(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::MediaGallery(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::ActionRow(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::Container(__t) => write!(__f, "{}", __t),
+        }
+    }
+}
+
+// ---- View / LayoutView ----
+#[allow(dead_code)]
+pub struct __XlateViewInner {
+    timeout: Option<f64>,
+    children: Vec<__XlateUiItem>,
+    weights: [i64; 5],
+    layout: bool,
+    stopped: Option<bool>,
+    wait_started: bool,
+    id: String,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateView(std::rc::Rc<std::cell::RefCell<__XlateViewInner>>);
+#[allow(dead_code)]
+impl __XlateView {
+    pub fn new(timeout: Option<f64>) -> Self {
+        Self::with_layout(timeout, false)
+    }
+    pub fn new_layout(timeout: Option<f64>) -> Self {
+        Self::with_layout(timeout, true)
+    }
+    pub fn with_layout(timeout: Option<f64>, layout: bool) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateViewInner {
+                timeout,
+                children: Vec::new(),
+                weights: [0; 5],
+                layout,
+                stopped: None,
+                wait_started: false,
+                id: __xlate_discord_auto_id(),
+            },
+        )))
+    }
+    // Initial (decorator / class-attribute) children: discord.py
+    // computes row weights over children sorted by row (None last,
+    // stable), while children order stays definition order.
+    pub fn init_children(&self, __items: Vec<__XlateUiItem>) {
+        {
+            let mut __v = self.0.borrow_mut();
+            if !__v.layout && __items.len() > 25 {
+                __xlate_raise(
+                    "TypeError",
+                    "View cannot have more than 25 children".to_string(),
+                );
+            }
+            if __v.layout && __items.len() > 40 {
+                __xlate_raise(
+                    "ValueError",
+                    "maximum number of children exceeded (40)".to_string(),
+                );
+            }
+            __v.children = __items;
+        }
+        if !self.0.borrow().layout {
+            let mut __sorted: Vec<__XlateUiItem> = self.0.borrow().children.clone();
+            __sorted.sort_by_key(|__i| __i.row().unwrap_or(i64::MAX));
+            for __item in &__sorted {
+                self.weights_add(__item);
+            }
+        }
+    }
+    pub fn weights_add(&self, __item: &__XlateUiItem) {
+        let mut __v = self.0.borrow_mut();
+        match __item.row() {
+            Some(__r) => {
+                // Python list indexing: negative wraps, >=5 IndexError
+                // (reachable via Select row, which skips validation).
+                let __idx = if __r < 0 { __r + 5 } else { __r };
+                if !(0..5).contains(&__idx) {
+                    drop(__v);
+                    __xlate_raise("IndexError", "list index out of range".to_string());
+                }
+                let __total = __v.weights[__idx as usize] + __item.width();
+                if __total > 5 {
+                    drop(__v);
+                    __xlate_raise(
+                        "ValueError",
+                        format!("item would not fit at row {} ({} > 5 width)", __r, __total),
+                    );
+                }
+                __v.weights[__idx as usize] = __total;
+                drop(__v);
+                __item.set_rendered_row(Some(__r));
+            }
+            None => {
+                let mut __found: Option<usize> = None;
+                for (__i, __w) in __v.weights.iter().enumerate() {
+                    if __w + __item.width() <= 5 {
+                        __found = Some(__i);
+                        break;
+                    }
+                }
+                match __found {
+                    Some(__i) => {
+                        __v.weights[__i] += __item.width();
+                        drop(__v);
+                        __item.set_rendered_row(Some(__i as i64));
+                    }
+                    None => {
+                        drop(__v);
+                        __xlate_raise(
+                            "ValueError",
+                            "could not find open space for item".to_string(),
+                        );
+                    }
+                }
+            }
+        }
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        {
+            let __v = self.0.borrow();
+            if __v.layout {
+                if __v.children.len() >= 40 {
+                    drop(__v);
+                    __xlate_raise(
+                        "ValueError",
+                        "maximum number of children exceeded (40)".to_string(),
+                    );
+                }
+            } else if __v.children.len() >= 25 {
+                drop(__v);
+                __xlate_raise(
+                    "ValueError",
+                    "maximum number of children exceeded".to_string(),
+                );
+            }
+        }
+        self.0.borrow_mut().children.push(__item.clone());
+        if !self.0.borrow().layout {
+            // On weights error discord.py removes the item again.
+            let __result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                self.weights_add(&__item)
+            }));
+            if let Err(__e) = __result {
+                let mut __v = self.0.borrow_mut();
+                if let Some(__pos) = __v.children.iter().position(|__c| __c == &__item) {
+                    __v.children.remove(__pos);
+                }
+                drop(__v);
+                std::panic::resume_unwind(__e);
+            }
+        }
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        let __removed = {
+            let mut __v = self.0.borrow_mut();
+            match __v.children.iter().position(|__c| __c == __item) {
+                Some(__pos) => {
+                    __v.children.remove(__pos);
+                    true
+                }
+                None => false,
+            }
+        };
+        if __removed && !self.0.borrow().layout {
+            if let Some(__r) = __item.rendered_row() {
+                let __idx = if __r < 0 { __r + 5 } else { __r };
+                if (0..5).contains(&__idx) {
+                    self.0.borrow_mut().weights[__idx as usize] -= __item.width();
+                }
+                __item.set_rendered_row(None);
+            }
+        }
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        let mut __v = self.0.borrow_mut();
+        __v.children.clear();
+        __v.weights = [0; 5];
+        drop(__v);
+        self.clone()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().children.clone()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.0.borrow().timeout
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.0.borrow_mut().timeout = __v;
+    }
+    pub fn get_id(&self) -> String {
+        self.0.borrow().id.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        let __v = self.0.borrow();
+        if __v.layout {
+            return serde_json::Value::Array(
+                __v.children
+                    .iter()
+                    .map(|__c| __c.to_component_dict())
+                    .collect(),
+            );
+        }
+        let mut __children: Vec<__XlateUiItem> = __v.children.clone();
+        drop(__v);
+        __children.sort_by_key(|__c| __c.rendered_row().filter(|__r| *__r != 0).unwrap_or(0));
+        let mut __out: Vec<serde_json::Value> = Vec::new();
+        let mut __cur_row: Option<i64> = None;
+        let mut __cur: Vec<serde_json::Value> = Vec::new();
+        for __child in &__children {
+            let __row = __child.rendered_row().filter(|__r| *__r != 0).unwrap_or(0);
+            if __cur_row != Some(__row) {
+                if !__cur.is_empty() {
+                    let mut __m = serde_json::Map::new();
+                    __m.insert("type".to_string(), serde_json::json!(1));
+                    __m.insert(
+                        "components".to_string(),
+                        serde_json::Value::Array(std::mem::take(&mut __cur)),
+                    );
+                    __out.push(serde_json::Value::Object(__m));
+                }
+                __cur_row = Some(__row);
+            }
+            __cur.push(__child.to_component_dict());
+        }
+        if !__cur.is_empty() {
+            let mut __m = serde_json::Map::new();
+            __m.insert("type".to_string(), serde_json::json!(1));
+            __m.insert("components".to_string(), serde_json::Value::Array(__cur));
+            __out.push(serde_json::Value::Object(__m));
+        }
+        serde_json::Value::Array(__out)
+    }
+    pub fn stop(&self) {
+        let mut __v = self.0.borrow_mut();
+        if __v.wait_started && __v.stopped.is_none() {
+            __v.stopped = Some(false);
+        }
+    }
+    pub fn is_finished(&self) -> bool {
+        self.0.borrow().stopped.is_some()
+    }
+    pub fn wait(&self) -> bool {
+        // Partial: no transport, so the timeout task discord.py
+        // starts on send is modelled by sleeping here. stop() before
+        // wait() has no effect, matching discord.py without a
+        // running loop future (oracle-measured).
+        {
+            let mut __v = self.0.borrow_mut();
+            if let Some(__done) = __v.stopped {
+                return __done;
+            }
+            __v.wait_started = true;
+        }
+        match self.0.borrow().timeout {
+            Some(__t) => {
+                if __t > 0.0 {
+                    std::thread::sleep(std::time::Duration::from_secs_f64(__t));
+                }
+                let mut __v = self.0.borrow_mut();
+                if __v.stopped.is_none() {
+                    __v.stopped = Some(true);
+                }
+                __v.stopped.unwrap_or(true)
+            }
+            None => loop {
+                std::thread::sleep(std::time::Duration::from_secs(3600));
+            },
+        }
+    }
+}
+impl PartialEq for __XlateView {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateView {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateView {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __v = self.0.borrow();
+        write!(
+            __f,
+            "<{} timeout={} children={}>",
+            if __v.layout { "LayoutView" } else { "View" },
+            match __v.timeout {
+                Some(__t) => format!("{}", __t),
+                None => "None".to_string(),
+            },
+            __v.children.len()
+        )
+    }
+}
+
+// ---- Modal ----
+#[allow(dead_code)]
+pub struct __XlateModalInner {
+    title: String,
+    custom_id: String,
+    timeout: Option<f64>,
+    children: Vec<__XlateUiItem>,
+    stopped: Option<bool>,
+    wait_started: bool,
+    id: String,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateModal(std::rc::Rc<std::cell::RefCell<__XlateModalInner>>);
+#[allow(dead_code)]
+impl __XlateModal {
+    pub fn new(title: Option<String>, timeout: Option<f64>, custom_id: Option<String>) -> Self {
+        let title = match title {
+            Some(__t) => __t,
+            None => __xlate_raise("ValueError", "Modal must have a title".to_string()),
+        };
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateModalInner {
+                title,
+                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+                timeout,
+                children: Vec::new(),
+                stopped: None,
+                wait_started: false,
+                id: __xlate_discord_auto_id(),
+            },
+        )))
+    }
+    pub fn init_children(&self, __items: Vec<__XlateUiItem>) {
+        self.0.borrow_mut().children = __items;
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        {
+            let __m = self.0.borrow();
+            if __m.children.len() >= 5 {
+                drop(__m);
+                __xlate_raise(
+                    "ValueError",
+                    "maximum number of children exceeded (5)".to_string(),
+                );
+            }
+        }
+        self.0.borrow_mut().children.push(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        let mut __m = self.0.borrow_mut();
+        if let Some(__pos) = __m.children.iter().position(|__c| __c == __item) {
+            __m.children.remove(__pos);
+        }
+        drop(__m);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.0.borrow_mut().children.clear();
+        self.clone()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().children.clone()
+    }
+    pub fn get_title(&self) -> String {
+        self.0.borrow().title.clone()
+    }
+    pub fn set_title(&self, __v: String) {
+        self.0.borrow_mut().title = __v;
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.0.borrow().custom_id.clone()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.0.borrow_mut().custom_id = __v;
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.0.borrow().timeout
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.0.borrow_mut().timeout = __v;
+    }
+    pub fn get_id(&self) -> String {
+        self.0.borrow().id.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        let mut __children: Vec<__XlateUiItem> = self.0.borrow().children.clone();
+        // key: item._rendered_row or item.row or 0 (stable sort)
+        __children.sort_by_key(|__c| {
+            __c.rendered_row()
+                .filter(|__r| *__r != 0)
+                .or_else(|| __c.row())
+                .unwrap_or(0)
+        });
+        let mut __out: Vec<serde_json::Value> = Vec::new();
+        for __child in &__children {
+            match __child {
+                __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_) => {
+                    let mut __m = serde_json::Map::new();
+                    __m.insert("type".to_string(), serde_json::json!(1));
+                    __m.insert(
+                        "components".to_string(),
+                        serde_json::Value::Array(vec![__child.to_component_dict()]),
+                    );
+                    __out.push(serde_json::Value::Object(__m));
+                }
+                _ => {
+                    __out.push(__child.to_component_dict());
+                }
+            }
+        }
+        serde_json::Value::Array(__out)
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        let (__cid, __title) = {
+            let __m = self.0.borrow();
+            (__m.custom_id.clone(), __m.title.clone())
+        };
+        let mut __out = serde_json::Map::new();
+        __out.insert("custom_id".to_string(), serde_json::Value::String(__cid));
+        __out.insert("title".to_string(), serde_json::Value::String(__title));
+        __out.insert("components".to_string(), self.to_components());
+        serde_json::Value::Object(__out)
+    }
+    pub fn stop(&self) {
+        let mut __m = self.0.borrow_mut();
+        if __m.wait_started && __m.stopped.is_none() {
+            __m.stopped = Some(false);
+        }
+    }
+    pub fn is_finished(&self) -> bool {
+        self.0.borrow().stopped.is_some()
+    }
+    pub fn wait(&self) -> bool {
+        {
+            let mut __m = self.0.borrow_mut();
+            if let Some(__done) = __m.stopped {
+                return __done;
+            }
+            __m.wait_started = true;
+        }
+        match self.0.borrow().timeout {
+            Some(__t) => {
+                if __t > 0.0 {
+                    std::thread::sleep(std::time::Duration::from_secs_f64(__t));
+                }
+                let mut __m = self.0.borrow_mut();
+                if __m.stopped.is_none() {
+                    __m.stopped = Some(true);
+                }
+                __m.stopped.unwrap_or(true)
+            }
+            None => loop {
+                std::thread::sleep(std::time::Duration::from_secs(3600));
+            },
+        }
+    }
+}
+impl PartialEq for __XlateModal {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateModal {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateModal {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __m = self.0.borrow();
+        write!(
+            __f,
+            "<Modal timeout={} children={}>",
+            match __m.timeout {
+                Some(__t) => format!("{}", __t),
+                None => "None".to_string(),
+            },
+            __m.children.len()
+        )
     }
 }
 
@@ -2902,7 +5044,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeUser {
     pub id: i64,
     pub display_name: String,
@@ -2910,6 +5052,14 @@ pub struct FakeUser {
     pub guild_permissions: __XlateNamespace,
 }
 impl FakeUser {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            display_name: String::new(),
+            name: String::new(),
+            guild_permissions: __XlateNamespace::new(Vec::new()),
+        }
+    }
     pub fn new(user_id: i64) -> Self {
         Self {
             id: user_id,
@@ -2929,7 +5079,7 @@ impl FakeUser {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub id: i64,
 }
@@ -2942,7 +5092,7 @@ impl FakeMessage {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -2950,6 +5100,14 @@ pub struct FakeChannel {
     pub send: Option<Value>,
 }
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            name: String::new(),
+            mention: String::new(),
+            send: None,
+        }
+    }
     pub fn new(channel_id: i64, name: String) -> Self {
         let mut __this = Self {
             id: 0i64,
@@ -2960,7 +5118,10 @@ impl FakeChannel {
         __this.id = channel_id;
         __this.name = name;
         __this.mention = format!("<#{}>", channel_id);
-        __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.send = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         __this
     }
     pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
@@ -2968,7 +5129,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub me: __XlateNamespace,
@@ -2976,11 +5137,19 @@ pub struct FakeGuild {
     pub text_channels: Option<Value>,
 }
 impl FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            me: __XlateNamespace::new(Vec::new()),
+            channel: FakeChannel::__xlate_placeholder(),
+            text_channels: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             id: 0i64,
-            me: __XlateNamespace::new(),
-            channel: FakeChannel::new(0i64, String::new()),
+            me: __XlateNamespace::new(Vec::new()),
+            channel: FakeChannel::__xlate_placeholder(),
             text_channels: None,
         };
         __this.id = 1;
@@ -2997,7 +5166,706 @@ impl FakeGuild {
     }
 }
 
-// UNIMPLEMENTED: class EmbedBuilderTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_embed.py:59:0)
+pub struct EmbedBuilderTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub db: crate::tests::fake_kv_supabase::FakeKVSupabase,
+    pub store: crate::core::support::guild_settings::GuildSettings,
+}
+impl EmbedBuilderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            db: FakeKVSupabase::__xlate_placeholder(),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            db: FakeKVSupabase::__xlate_placeholder(),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_feature_is_discovered" => __xlate_catch(|| {
+                            self.test_feature_is_discovered();
+                        }),
+                        "test_defaults" => __xlate_catch(|| {
+                            self.test_defaults();
+                        }),
+                        "test_parse_color" => __xlate_catch(|| {
+                            self.test_parse_color();
+                        }),
+                        "test_modal_posts_embed" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_modal_posts_embed()).await;
+                            });
+                        }),
+                        "test_invalid_color_is_rejected" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_invalid_color_is_rejected()).await;
+                            });
+                        }),
+                        "test_settings_view_and_create_button" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_settings_view_and_create_button()).await;
+                            });
+                        }),
+                        "test_create_button_requires_enabled_state" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_create_button_requires_enabled_state()).await;
+                            });
+                        }),
+                        "test_modal_rejects_non_manager" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_modal_rejects_non_manager()).await;
+                            });
+                        }),
+                        "test_create_cooldown_rejects_rapid_repeat" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_create_cooldown_rejects_rapid_repeat()).await;
+                            });
+                        }),
+                        "test_embed_total_length_limit" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_embed_total_length_limit()).await;
+                            });
+                        }),
+                        "test_submit_cooldown_rejects_two_open_modals" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_submit_cooldown_rejects_two_open_modals()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_feature_is_discovered" => __xlate_catch(|| {
+                            self.test_feature_is_discovered();
+                        }),
+                        "test_defaults" => __xlate_catch(|| {
+                            self.test_defaults();
+                        }),
+                        "test_parse_color" => __xlate_catch(|| {
+                            self.test_parse_color();
+                        }),
+                        "test_modal_posts_embed" => {
+                            __xlate_catch_future(async {
+                                (self.test_modal_posts_embed()).await;
+                            })
+                            .await
+                        }
+                        "test_invalid_color_is_rejected" => {
+                            __xlate_catch_future(async {
+                                (self.test_invalid_color_is_rejected()).await;
+                            })
+                            .await
+                        }
+                        "test_settings_view_and_create_button" => {
+                            __xlate_catch_future(async {
+                                (self.test_settings_view_and_create_button()).await;
+                            })
+                            .await
+                        }
+                        "test_create_button_requires_enabled_state" => {
+                            __xlate_catch_future(async {
+                                (self.test_create_button_requires_enabled_state()).await;
+                            })
+                            .await
+                        }
+                        "test_modal_rejects_non_manager" => {
+                            __xlate_catch_future(async {
+                                (self.test_modal_rejects_non_manager()).await;
+                            })
+                            .await
+                        }
+                        "test_create_cooldown_rejects_rapid_repeat" => {
+                            __xlate_catch_future(async {
+                                (self.test_create_cooldown_rejects_rapid_repeat()).await;
+                            })
+                            .await
+                        }
+                        "test_embed_total_length_limit" => {
+                            __xlate_catch_future(async {
+                                (self.test_embed_total_length_limit()).await;
+                            })
+                            .await
+                        }
+                        "test_submit_cooldown_rejects_two_open_modals" => {
+                            __xlate_catch_future(async {
+                                (self.test_submit_cooldown_rejects_two_open_modals()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.db = FakeKVSupabase::new(
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new(
+            "guild_settings".to_string(),
+            self.db,
+            serde_json::to_value(
+                &(std::path::PathBuf::from(&self.tmp.name())
+                    .join(&"bot_kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )));
+        crate::core::support::guild_settings::set_store(Some(self.store));
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        embedbuilder.CREATE_COOLDOWN = 0.0;
+        embedbuilder.POST_COOLDOWN = 0.0;
+        {
+            let mut __g =
+                crate::core::support::server_assist::features::embedbuilder::__global__last_create(
+                )
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let mut __g =
+                crate::core::support::server_assist::features::embedbuilder::__global__last_post()
+                    .lock()
+                    .unwrap();
+            __g.clear()
+        };
+    }
+    pub fn test_feature_is_discovered(&mut self) {
+        let mut keys = discover_features(true)
+            .iter()
+            .map(|feature| ((*feature).key).clone())
+            .collect::<Vec<_>>();
+        __xlate_assert_in(
+            __XlatePyVal::Str(("embed").to_string()),
+            __XlatePyVal::List(
+                (keys)
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_defaults(&mut self) {
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::support::server_assist::features::embedbuilder::settings(1)),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+                (
+                    __XlatePyVal::Str(("channel_id").to_string()),
+                    __XlatePyVal::Null,
+                ),
+                (
+                    __XlatePyVal::Str(("templates").to_string()),
+                    __XlatePyVal::Dict(vec![]),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_parse_color(&mut self) {
+        {
+            let __v =
+                match &(crate::core::support::server_assist::features::embedbuilder::parse_color(
+                    "",
+                )) {
+                    Some(__pyv_3) => __XlatePyVal::Int((*(__pyv_3)) as i128),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            match &(crate::core::support::server_assist::features::embedbuilder::parse_color(
+                "#5865F2",
+            )) {
+                Some(__pyv_5) => __XlatePyVal::Int((*(__pyv_5)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((5793266) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(crate::core::support::server_assist::features::embedbuilder::parse_color(
+                "5865f2",
+            )) {
+                Some(__pyv_7) => __XlatePyVal::Int((*(__pyv_7)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((5793266) as i128),
+            self.__base.long_message,
+            None,
+        );
+        let __ut_res_8 = __xlate_catch(|| {
+            crate::core::support::server_assist::features::embedbuilder::parse_color("blue");
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_8,
+            "ValueError",
+            "ValueError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_modal_posts_embed(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::embedbuilder::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(100)).unwrap(),
+                ),
+            ]),
+        ))
+        .await;
+        let mut guild = FakeGuild::new();
+        let mut modal =
+            crate::core::support::server_assist::features::embedbuilder::EmbedCreateModal::new(1);
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:92:8)
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:93:8)
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:94:8)
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:95:8)
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("defer".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
+        (modal.on_submit(interaction)).await;
+        guild.channel.send.assert_awaited_once();
+        let mut embed = guild.channel.send.await_args.kwargs["embed"];
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        interaction.get_attr("response").defer.assert_awaited_once();
+    }
+    pub async fn test_invalid_color_is_rejected(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::embedbuilder::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(100)).unwrap(),
+                ),
+            ]),
+        ))
+        .await;
+        let mut guild = FakeGuild::new();
+        let mut modal =
+            crate::core::support::server_assist::features::embedbuilder::EmbedCreateModal::new(1);
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:114:8)
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:115:8)
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:116:8)
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("defer".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
+        (modal.on_submit(interaction)).await;
+        interaction
+            .get_attr("response")
+            .send_message
+            .assert_awaited_once();
+        guild.channel.send.assert_not_awaited();
+    }
+    pub async fn test_settings_view_and_create_button(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::embedbuilder::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(100)).unwrap(),
+                ),
+            ]),
+        ))
+        .await;
+        let mut guild = FakeGuild::new();
+        let mut cog = __XlateNamespace::new(vec![(
+            "bot".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)])),
+            )
+            .unwrap(),
+        )]);
+        let mut view =
+            crate::core::support::server_assist::features::embedbuilder::build_view(cog, 1);
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((view
+                    .clone()
+                    .get_children()
+                    .iter()
+                    .filter(|item| {
+                        todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    })
+                    .map(|item| (*item).clone())
+                    .collect::<Vec<_>>())
+                .len() as i64) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((view
+                    .clone()
+                    .get_children()
+                    .iter()
+                    .filter(|item| {
+                        todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    })
+                    .map(|item| (*item).clone())
+                    .collect::<Vec<_>>())
+                .len() as i64) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        let mut labels = view
+            .clone()
+            .get_children()
+            .iter()
+            .filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            .map(|item| ((*item).clone().get_label()).clone())
+            .collect::<std::collections::HashSet<_>>();
+        __xlate_assert_in(
+            __XlatePyVal::Str(("埋め込みビルダー").to_string()),
+            __XlatePyVal::Set(
+                (labels)
+                    .iter()
+                    .map(|__pyv_11| match (__pyv_11) {
+                        Some(__pyv_12) => __XlatePyVal::Str((__pyv_12).to_string()),
+                        None => __XlatePyVal::Null,
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("埋め込みを作成").to_string()),
+            __XlatePyVal::Set(
+                (labels)
+                    .iter()
+                    .map(|__pyv_15| match (__pyv_15) {
+                        Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()),
+                        None => __XlatePyVal::Null,
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("サポートへ戻る").to_string()),
+            __XlatePyVal::Set(
+                (labels)
+                    .iter()
+                    .map(|__pyv_19| match (__pyv_19) {
+                        Some(__pyv_20) => __XlatePyVal::Str((__pyv_20).to_string()),
+                        None => __XlatePyVal::Null,
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut create = view
+            .clone()
+            .get_children()
+            .iter()
+            .cloned()
+            .filter(|item| getattr(item, "label", ()) == "埋め込みを作成")
+            .map(|item| item)
+            .iter()
+            .cloned()
+            .next()
+            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
+        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        interaction
+            .get_attr("response")
+            .send_modal
+            .assert_awaited_once();
+    }
+    pub async fn test_create_button_requires_enabled_state(&mut self) {
+        let mut guild = FakeGuild::new();
+        let mut cog = __XlateNamespace::new(vec![(
+            "bot".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)])),
+            )
+            .unwrap(),
+        )]);
+        let mut view =
+            crate::core::support::server_assist::features::embedbuilder::build_view(cog, 1);
+        let mut create = view
+            .clone()
+            .get_children()
+            .iter()
+            .cloned()
+            .filter(|item| getattr(item, "label", ()) == "埋め込みを作成")
+            .map(|item| item)
+            .iter()
+            .cloned()
+            .next()
+            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
+        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        interaction
+            .get_attr("response")
+            .send_message
+            .assert_awaited_once();
+        interaction
+            .get_attr("response")
+            .send_modal
+            .assert_not_awaited();
+    }
+    pub async fn test_modal_rejects_non_manager(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::embedbuilder::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(100)).unwrap(),
+                ),
+            ]),
+        ))
+        .await;
+        let mut guild = FakeGuild::new();
+        let mut modal =
+            crate::core::support::server_assist::features::embedbuilder::EmbedCreateModal::new(1);
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:171:8)
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:172:8)
+        let mut user = FakeUser::new(1);
+        user.guild_permissions = __XlateNamespace::new(vec![
+            (
+                "administrator".to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+            (
+                "manage_guild".to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+        ]);
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(user)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("defer".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
+        (modal.on_submit(interaction)).await;
+        interaction
+            .get_attr("response")
+            .send_message
+            .assert_awaited_once();
+        guild.channel.send.assert_not_awaited();
+    }
+    pub async fn test_create_cooldown_rejects_rapid_repeat(&mut self) {
+        embedbuilder.CREATE_COOLDOWN = 100.0;
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::embedbuilder::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(100)).unwrap(),
+                ),
+            ]),
+        ))
+        .await;
+        let mut guild = FakeGuild::new();
+        let mut first = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
+        let mut second = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
+        (crate::core::support::server_assist::features::embedbuilder::handle_create(first)).await;
+        (crate::core::support::server_assist::features::embedbuilder::handle_create(second)).await;
+        first.get_attr("response").send_modal.assert_awaited_once();
+        second
+            .get_attr("response")
+            .send_message
+            .assert_awaited_once();
+    }
+    pub async fn test_embed_total_length_limit(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::embedbuilder::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(100)).unwrap(),
+                ),
+            ]),
+        ))
+        .await;
+        let mut guild = FakeGuild::new();
+        fn interaction() -> __XlateNamespace {
+            __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("defer".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())])
+        }
+        let mut too_long =
+            crate::core::support::server_assist::features::embedbuilder::EmbedCreateModal::new(1);
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:213:8)
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:214:8)
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:215:8)
+        let mut rejected = interaction();
+        (too_long.on_submit(rejected)).await;
+        rejected
+            .get_attr("response")
+            .send_message
+            .assert_awaited_once();
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        guild.channel.send.assert_not_awaited();
+        let mut exactly =
+            crate::core::support::server_assist::features::embedbuilder::EmbedCreateModal::new(1);
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:223:8)
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:224:8)
+        // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:225:8)
+        let mut accepted = interaction();
+        (exactly.on_submit(accepted)).await;
+        guild.channel.send.assert_awaited_once();
+    }
+    pub async fn test_submit_cooldown_rejects_two_open_modals(&mut self) {
+        embedbuilder.POST_COOLDOWN = 100.0;
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::embedbuilder::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(100)).unwrap(),
+                ),
+            ]),
+        ))
+        .await;
+        let mut guild = FakeGuild::new();
+        fn modal() -> crate::core::support::server_assist::features::embedbuilder::EmbedCreateModal
+        {
+            let mut item =
+                crate::core::support::server_assist::features::embedbuilder::EmbedCreateModal::new(
+                    1,
+                );
+            // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:237:12)
+            // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:238:12)
+            item
+        }
+        fn interaction() -> __XlateNamespace {
+            __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("defer".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())])
+        }
+        let mut first = interaction();
+        let mut second = interaction();
+        (modal().on_submit(first)).await;
+        (modal().on_submit(second)).await;
+        guild.channel.send.assert_awaited_once();
+        second
+            .get_attr("response")
+            .send_message
+            .assert_awaited_once();
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -3025,9 +5893,1133 @@ pub fn main() {
                     &__ut_opts,
                     &__ut_name,
                     "tests.test_server_assist_embed",
-                    &[],
+                    &[(
+                        "EmbedBuilderTest",
+                        &[
+                            "test_create_button_requires_enabled_state",
+                            "test_create_cooldown_rejects_rapid_repeat",
+                            "test_defaults",
+                            "test_embed_total_length_limit",
+                            "test_feature_is_discovered",
+                            "test_invalid_color_is_rejected",
+                            "test_modal_posts_embed",
+                            "test_modal_rejects_non_manager",
+                            "test_parse_color",
+                            "test_settings_view_and_create_button",
+                            "test_submit_cooldown_rejects_two_open_modals",
+                        ],
+                    )],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_server_assist_embed");
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_embed",
+                "EmbedBuilderTest",
+                "test_create_button_requires_enabled_state",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_embed",
+                "EmbedBuilderTest",
+                "test_create_cooldown_rejects_rapid_repeat",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_embed",
+                "EmbedBuilderTest",
+                "test_defaults",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_embed",
+                "EmbedBuilderTest",
+                "test_embed_total_length_limit",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_embed",
+                "EmbedBuilderTest",
+                "test_feature_is_discovered",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_embed",
+                "EmbedBuilderTest",
+                "test_invalid_color_is_rejected",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_embed",
+                "EmbedBuilderTest",
+                "test_modal_posts_embed",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_embed",
+                "EmbedBuilderTest",
+                "test_modal_rejects_non_manager",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_embed",
+                "EmbedBuilderTest",
+                "test_parse_color",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_embed",
+                "EmbedBuilderTest",
+                "test_settings_view_and_create_button",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_embed",
+                "EmbedBuilderTest",
+                "test_submit_cooldown_rejects_two_open_modals",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_embed",
+                        "EmbedBuilderTest",
+                        "test_create_button_requires_enabled_state",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_create_button_requires_enabled_state (tests.test_server_assist_embed.EmbedBuilderTest.test_create_button_requires_enabled_state)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_create_button_requires_enabled_state (tests.test_server_assist_embed.EmbedBuilderTest.test_create_button_requires_enabled_state)", "tests.test_server_assist_embed.EmbedBuilderTest.test_create_button_requires_enabled_state", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = EmbedBuilderTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_embed.EmbedBuilderTest.test_create_button_requires_enabled_state".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_create_button_requires_enabled_state(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_create_button_requires_enabled_state (tests.test_server_assist_embed.EmbedBuilderTest.test_create_button_requires_enabled_state)", "tests.test_server_assist_embed.EmbedBuilderTest.test_create_button_requires_enabled_state", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_embed",
+                        "EmbedBuilderTest",
+                        "test_create_cooldown_rejects_rapid_repeat",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_create_cooldown_rejects_rapid_repeat (tests.test_server_assist_embed.EmbedBuilderTest.test_create_cooldown_rejects_rapid_repeat)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_create_cooldown_rejects_rapid_repeat (tests.test_server_assist_embed.EmbedBuilderTest.test_create_cooldown_rejects_rapid_repeat)", "tests.test_server_assist_embed.EmbedBuilderTest.test_create_cooldown_rejects_rapid_repeat", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = EmbedBuilderTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_embed.EmbedBuilderTest.test_create_cooldown_rejects_rapid_repeat".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_create_cooldown_rejects_rapid_repeat(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_create_cooldown_rejects_rapid_repeat (tests.test_server_assist_embed.EmbedBuilderTest.test_create_cooldown_rejects_rapid_repeat)", "tests.test_server_assist_embed.EmbedBuilderTest.test_create_cooldown_rejects_rapid_repeat", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_embed",
+                        "EmbedBuilderTest",
+                        "test_defaults",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_defaults (tests.test_server_assist_embed.EmbedBuilderTest.test_defaults)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_defaults (tests.test_server_assist_embed.EmbedBuilderTest.test_defaults)", "tests.test_server_assist_embed.EmbedBuilderTest.test_defaults", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = EmbedBuilderTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_server_assist_embed.EmbedBuilderTest.test_defaults"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_defaults();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_defaults (tests.test_server_assist_embed.EmbedBuilderTest.test_defaults)", "tests.test_server_assist_embed.EmbedBuilderTest.test_defaults", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_embed",
+                        "EmbedBuilderTest",
+                        "test_embed_total_length_limit",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_embed_total_length_limit (tests.test_server_assist_embed.EmbedBuilderTest.test_embed_total_length_limit)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_embed_total_length_limit (tests.test_server_assist_embed.EmbedBuilderTest.test_embed_total_length_limit)", "tests.test_server_assist_embed.EmbedBuilderTest.test_embed_total_length_limit", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = EmbedBuilderTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_embed.EmbedBuilderTest.test_embed_total_length_limit".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_embed_total_length_limit(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_embed_total_length_limit (tests.test_server_assist_embed.EmbedBuilderTest.test_embed_total_length_limit)", "tests.test_server_assist_embed.EmbedBuilderTest.test_embed_total_length_limit", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_embed",
+                        "EmbedBuilderTest",
+                        "test_feature_is_discovered",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_feature_is_discovered (tests.test_server_assist_embed.EmbedBuilderTest.test_feature_is_discovered)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_feature_is_discovered (tests.test_server_assist_embed.EmbedBuilderTest.test_feature_is_discovered)", "tests.test_server_assist_embed.EmbedBuilderTest.test_feature_is_discovered", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = EmbedBuilderTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_embed.EmbedBuilderTest.test_feature_is_discovered".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_feature_is_discovered();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_feature_is_discovered (tests.test_server_assist_embed.EmbedBuilderTest.test_feature_is_discovered)", "tests.test_server_assist_embed.EmbedBuilderTest.test_feature_is_discovered", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_embed",
+                        "EmbedBuilderTest",
+                        "test_invalid_color_is_rejected",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_invalid_color_is_rejected (tests.test_server_assist_embed.EmbedBuilderTest.test_invalid_color_is_rejected)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_invalid_color_is_rejected (tests.test_server_assist_embed.EmbedBuilderTest.test_invalid_color_is_rejected)", "tests.test_server_assist_embed.EmbedBuilderTest.test_invalid_color_is_rejected", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = EmbedBuilderTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_embed.EmbedBuilderTest.test_invalid_color_is_rejected".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_invalid_color_is_rejected(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_invalid_color_is_rejected (tests.test_server_assist_embed.EmbedBuilderTest.test_invalid_color_is_rejected)", "tests.test_server_assist_embed.EmbedBuilderTest.test_invalid_color_is_rejected", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_embed",
+                        "EmbedBuilderTest",
+                        "test_modal_posts_embed",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_modal_posts_embed (tests.test_server_assist_embed.EmbedBuilderTest.test_modal_posts_embed)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_modal_posts_embed (tests.test_server_assist_embed.EmbedBuilderTest.test_modal_posts_embed)", "tests.test_server_assist_embed.EmbedBuilderTest.test_modal_posts_embed", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = EmbedBuilderTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_embed.EmbedBuilderTest.test_modal_posts_embed".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_modal_posts_embed(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_modal_posts_embed (tests.test_server_assist_embed.EmbedBuilderTest.test_modal_posts_embed)", "tests.test_server_assist_embed.EmbedBuilderTest.test_modal_posts_embed", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_embed",
+                        "EmbedBuilderTest",
+                        "test_modal_rejects_non_manager",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_modal_rejects_non_manager (tests.test_server_assist_embed.EmbedBuilderTest.test_modal_rejects_non_manager)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_modal_rejects_non_manager (tests.test_server_assist_embed.EmbedBuilderTest.test_modal_rejects_non_manager)", "tests.test_server_assist_embed.EmbedBuilderTest.test_modal_rejects_non_manager", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = EmbedBuilderTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_embed.EmbedBuilderTest.test_modal_rejects_non_manager".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_modal_rejects_non_manager(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_modal_rejects_non_manager (tests.test_server_assist_embed.EmbedBuilderTest.test_modal_rejects_non_manager)", "tests.test_server_assist_embed.EmbedBuilderTest.test_modal_rejects_non_manager", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_embed",
+                        "EmbedBuilderTest",
+                        "test_parse_color",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_parse_color (tests.test_server_assist_embed.EmbedBuilderTest.test_parse_color)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_parse_color (tests.test_server_assist_embed.EmbedBuilderTest.test_parse_color)", "tests.test_server_assist_embed.EmbedBuilderTest.test_parse_color", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = EmbedBuilderTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_server_assist_embed.EmbedBuilderTest.test_parse_color"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_parse_color();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_parse_color (tests.test_server_assist_embed.EmbedBuilderTest.test_parse_color)", "tests.test_server_assist_embed.EmbedBuilderTest.test_parse_color", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_embed",
+                        "EmbedBuilderTest",
+                        "test_settings_view_and_create_button",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_settings_view_and_create_button (tests.test_server_assist_embed.EmbedBuilderTest.test_settings_view_and_create_button)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_settings_view_and_create_button (tests.test_server_assist_embed.EmbedBuilderTest.test_settings_view_and_create_button)", "tests.test_server_assist_embed.EmbedBuilderTest.test_settings_view_and_create_button", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = EmbedBuilderTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_embed.EmbedBuilderTest.test_settings_view_and_create_button".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_settings_view_and_create_button(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_settings_view_and_create_button (tests.test_server_assist_embed.EmbedBuilderTest.test_settings_view_and_create_button)", "tests.test_server_assist_embed.EmbedBuilderTest.test_settings_view_and_create_button", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_embed",
+                        "EmbedBuilderTest",
+                        "test_submit_cooldown_rejects_two_open_modals",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_submit_cooldown_rejects_two_open_modals (tests.test_server_assist_embed.EmbedBuilderTest.test_submit_cooldown_rejects_two_open_modals)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_submit_cooldown_rejects_two_open_modals (tests.test_server_assist_embed.EmbedBuilderTest.test_submit_cooldown_rejects_two_open_modals)", "tests.test_server_assist_embed.EmbedBuilderTest.test_submit_cooldown_rejects_two_open_modals", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = EmbedBuilderTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_embed.EmbedBuilderTest.test_submit_cooldown_rejects_two_open_modals".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_submit_cooldown_rejects_two_open_modals(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_submit_cooldown_rejects_two_open_modals (tests.test_server_assist_embed.EmbedBuilderTest.test_submit_cooldown_rejects_two_open_modals)", "tests.test_server_assist_embed.EmbedBuilderTest.test_submit_cooldown_rejects_two_open_modals", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
                 }
             }
             let __ut_success = __ut_result.summary();

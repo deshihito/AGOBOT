@@ -310,6 +310,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2362,7 +2372,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `core.game.shogi.cog` resolved via crate::
 
-pub fn fresh_ranking() -> PartyRanking {
+pub fn fresh_ranking() -> crate::core::game::hub::party_ranking::PartyRanking {
     {
         let __v = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
         *crate::core::game::hub::party_ranking::__global__shared()
@@ -2386,6 +2396,11 @@ pub struct RegistrationTest {
     pub __base: __XlateTestCase,
 }
 impl RegistrationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2482,6 +2497,12 @@ pub struct OthelloRecordTest {
     pub ranking: Option<Value>,
 }
 impl OthelloRecordTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            ranking: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2579,7 +2600,7 @@ impl OthelloRecordTest {
     pub fn setUp(&mut self) {
         self.ranking = Some(serde_json::to_value(&(fresh_ranking())).unwrap());
     }
-    pub fn make_game(&mut self, mode: String) -> OthelloGame {
+    pub fn make_game(&mut self, mode: String) -> crate::core::game::othello::cog::OthelloGame {
         let mut g = crate::core::game::othello::cog::OthelloGame::new(100, 55, 1, mode, 5);
         g.players = serde_json::Value::Object(
             vec![
@@ -2655,6 +2676,12 @@ pub struct ShogiRecordTest {
     pub ranking: Option<Value>,
 }
 impl ShogiRecordTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            ranking: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2789,6 +2816,12 @@ pub struct ChessRecordTest {
     pub ranking: Option<Value>,
 }
 impl ChessRecordTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            ranking: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

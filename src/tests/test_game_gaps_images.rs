@@ -4685,6 +4685,11 @@ pub struct TestCodenamesPrivacy {
     pub __base: __XlateTestCase,
 }
 impl TestCodenamesPrivacy {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4809,6 +4814,11 @@ pub struct TestRenderersDeterministic {
     pub __base: __XlateTestCase,
 }
 impl TestRenderersDeterministic {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4999,6 +5009,11 @@ pub struct TestHoshiBoardPrivacy {
     pub __base: __XlateTestCase,
 }
 impl TestHoshiBoardPrivacy {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

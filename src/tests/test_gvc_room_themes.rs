@@ -1227,6 +1227,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -5649,6 +5659,11 @@ pub struct ThemeForTest {
     pub __base: __XlateTestCase,
 }
 impl ThemeForTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5809,17 +5824,504 @@ impl ThemeForTest {
     }
 }
 
-// UNIMPLEMENTED: class RoomPersistenceTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_room_themes.py:55:0)
+pub struct RoomPersistenceTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::vc::voice_restore::VoiceRestoreStore,
+}
+impl RoomPersistenceTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "test_round_trip_with_new_fields" => __xlate_catch(|| {
+                            self.test_round_trip_with_new_fields();
+                        }),
+                        "test_old_format_loads_with_defaults" => __xlate_catch(|| {
+                            self.test_old_format_loads_with_defaults();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        self.store = crate::core::vc::voice_restore::reset_store(
+            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+        );
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+    }
+    pub fn tearDown(&mut self) {
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        self.tmp.cleanup();
+    }
+    pub fn test_round_trip_with_new_fields(&mut self) {
+        {
+            let __k = "常設部屋".to_string();
+            let __v = RoomConfig::new(
+                "常設部屋".to_string(),
+                110,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "好きな食べ物".to_string(),
+                true,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        crate::core::vc::globalvc::rooms::_persist_rooms();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        crate::core::vc::globalvc::rooms::_load_rooms();
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
+            .get("常設部屋")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設部屋")))
+            .clone();
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.permanent)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((room.theme).to_string()),
+            __XlatePyVal::Str(("好きな食べ物").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.theme_auto)),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_old_format_loads_with_defaults(&mut self) {
+        let mut room =
+            crate::core::vc::globalvc::rooms::_room_from_dict(serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("旧ルーム")).unwrap(),
+                    ),
+                    (
+                        ("owner_id").to_string(),
+                        serde_json::to_value(&(110)).unwrap(),
+                    ),
+                    (
+                        ("owner_guild_id").to_string(),
+                        serde_json::to_value(&(10)).unwrap(),
+                    ),
+                    (
+                        ("max_servers").to_string(),
+                        serde_json::to_value(&(0)).unwrap(),
+                    ),
+                    (
+                        ("private").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("password").to_string(),
+                        serde_json::to_value(&("")).unwrap(),
+                    ),
+                    (
+                        ("description").to_string(),
+                        serde_json::to_value(&("")).unwrap(),
+                    ),
+                    (
+                        ("created_at").to_string(),
+                        serde_json::to_value(&(1700000000.0)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        {
+            let __v = match &(room) {
+                Some(__pyv_16) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_16)), "RoomConfig".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+    }
+}
 
-// UNIMPLEMENTED: class RotateRoomThemesTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_room_themes.py:89:0)
+pub struct RotateRoomThemesTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::vc::voice_restore::VoiceRestoreStore,
+}
+impl RotateRoomThemesTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "test_only_auto_permanent_rooms_rotate" => __xlate_catch(|| {
+                            self.test_only_auto_permanent_rooms_rotate();
+                        }),
+                        "test_same_day_is_stable_next_day_rotates" => __xlate_catch(|| {
+                            self.test_same_day_is_stable_next_day_rotates();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        self.store = crate::core::vc::voice_restore::reset_store(
+            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+        );
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __k = "auto".to_string();
+            let __v = RoomConfig::new(
+                "auto".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "".to_string(),
+                true,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        {
+            let __k = "fixed".to_string();
+            let __v = RoomConfig::new(
+                "fixed".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "固定テーマ".to_string(),
+                false,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        {
+            let __k = "plain".to_string();
+            let __v = RoomConfig::new(
+                "plain".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "通常テーマ".to_string(),
+                false,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+    }
+    pub fn tearDown(&mut self) {
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        self.tmp.cleanup();
+    }
+    pub fn test_only_auto_permanent_rooms_rotate(&mut self) {
+        let mut changed = crate::core::vc::globalvc::rooms::rotate_room_themes(Some(__data_DAY1()));
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (changed)
+                    .iter()
+                    .map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("auto").to_string())]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .get("auto")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "auto".to_string(),
+                    __data_DAY1().date(),
+                    Some("ja".to_string()),
+                    { None },
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .get("fixed")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "fixed")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("固定テーマ").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .get("plain")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "plain")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("通常テーマ").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_same_day_is_stable_next_day_rotates(&mut self) {
+        crate::core::vc::globalvc::rooms::rotate_room_themes(Some(__data_DAY1()));
+        let mut first = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
+            .get("auto")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
+            .clone()
+            .theme;
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::vc::globalvc::rooms::rotate_room_themes(Some(__data_DAY1())))
+                    .iter()
+                    .map(|__pyv_20| __XlatePyVal::Str((__pyv_20).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .get("auto")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str((first).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        let mut changed = crate::core::vc::globalvc::rooms::rotate_room_themes(Some(__data_DAY2()));
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (changed)
+                    .iter()
+                    .map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("auto").to_string())]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_ne(
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .get("auto")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str((first).to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+}
 
 pub const ADMIN_ID: i64 = 999;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeBot {
     pub _admin_ids: Option<Value>,
 }
 impl FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _admin_ids: None }
+    }
     pub fn new(admin_ids: Value) -> Self {
         let mut __this = Self { _admin_ids: None };
         __this._admin_ids = Some(
@@ -5851,7 +6353,7 @@ impl FakeBot {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeResponder {
     pub user: __XlateNamespace,
     pub guild: __XlateNamespace,
@@ -5859,10 +6361,18 @@ pub struct FakeResponder {
     pub sent: Vec<Value>,
 }
 impl FakeResponder {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            user: __XlateNamespace::new(Vec::new()),
+            guild: __XlateNamespace::new(Vec::new()),
+            channel: None,
+            sent: Vec::new(),
+        }
+    }
     pub fn new(user_id: Value) -> Self {
         let mut __this = Self {
-            user: __XlateNamespace::new(),
-            guild: __XlateNamespace::new(),
+            user: __XlateNamespace::new(Vec::new()),
+            guild: __XlateNamespace::new(Vec::new()),
             channel: None,
             sent: Vec::new(),
         };
@@ -5884,14 +6394,955 @@ impl FakeResponder {
     }
 }
 
-// UNIMPLEMENTED: class AdminGateTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_themes.py:153:0)
+pub struct AdminGateTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::vc::voice_restore::VoiceRestoreStore,
+    pub mixin: crate::core::vc::globalvc::manage::ManageMixin,
+}
+impl AdminGateTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+            mixin: ManageMixin::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+            mixin: ManageMixin::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "test_normal_user_cannot_create_permanent_room" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_normal_user_cannot_create_permanent_room()).await;
+                            });
+                        }),
+                        "test_configured_admin_id_can_create_and_change_theme" => {
+                            __xlate_catch(|| {
+                                __xlate_block_on(async {
+                                    (self.test_configured_admin_id_can_create_and_change_theme())
+                                        .await;
+                                });
+                            })
+                        }
+                        "test_admin_can_create_permanent_room_with_auto_theme" => {
+                            __xlate_catch(|| {
+                                __xlate_block_on(async {
+                                    (self.test_admin_can_create_permanent_room_with_auto_theme())
+                                        .await;
+                                });
+                            })
+                        }
+                        "test_normal_user_can_create_normal_room_with_theme" => {
+                            __xlate_catch(|| {
+                                __xlate_block_on(async {
+                                    (self.test_normal_user_can_create_normal_room_with_theme())
+                                        .await;
+                                });
+                            })
+                        }
+                        "test_admin_theme_change_modes" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_admin_theme_change_modes()).await;
+                            });
+                        }),
+                        "test_normal_user_cannot_change_theme" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_normal_user_cannot_change_theme()).await;
+                            });
+                        }),
+                        "test_theme_change_rejects_normal_room_and_missing_room" => {
+                            __xlate_catch(|| {
+                                __xlate_block_on(async {
+                                    (self.test_theme_change_rejects_normal_room_and_missing_room())
+                                        .await;
+                                });
+                            })
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "test_normal_user_cannot_create_permanent_room" => {
+                            __xlate_catch_future(async {
+                                (self.test_normal_user_cannot_create_permanent_room()).await;
+                            })
+                            .await
+                        }
+                        "test_configured_admin_id_can_create_and_change_theme" => {
+                            __xlate_catch_future(async {
+                                (self.test_configured_admin_id_can_create_and_change_theme()).await;
+                            })
+                            .await
+                        }
+                        "test_admin_can_create_permanent_room_with_auto_theme" => {
+                            __xlate_catch_future(async {
+                                (self.test_admin_can_create_permanent_room_with_auto_theme()).await;
+                            })
+                            .await
+                        }
+                        "test_normal_user_can_create_normal_room_with_theme" => {
+                            __xlate_catch_future(async {
+                                (self.test_normal_user_can_create_normal_room_with_theme()).await;
+                            })
+                            .await
+                        }
+                        "test_admin_theme_change_modes" => {
+                            __xlate_catch_future(async {
+                                (self.test_admin_theme_change_modes()).await;
+                            })
+                            .await
+                        }
+                        "test_normal_user_cannot_change_theme" => {
+                            __xlate_catch_future(async {
+                                (self.test_normal_user_cannot_change_theme()).await;
+                            })
+                            .await
+                        }
+                        "test_theme_change_rejects_normal_room_and_missing_room" => {
+                            __xlate_catch_future(async {
+                                (self.test_theme_change_rejects_normal_room_and_missing_room())
+                                    .await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        self.store = crate::core::vc::voice_restore::reset_store(
+            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+        );
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        self.mixin = ManageMixin::new();
+        self.mixin.bot = FakeBot::new(
+            serde_json::to_value(&(std::collections::HashSet::from([ADMIN_ID]))).unwrap(),
+        );
+    }
+    pub fn tearDown(&mut self) {
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        self.tmp.cleanup();
+    }
+    pub async fn test_normal_user_cannot_create_permanent_room(&mut self) {
+        let mut r = FakeResponder::new(serde_json::to_value(&(111)).unwrap());
+        (self.mixin._room_create_impl(
+            r,
+            "常設".to_string(),
+            0,
+            "".to_string(),
+            "".to_string(),
+            "".to_string(),
+            true,
+        ))
+        .await;
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("常設").to_string()),
+            __XlatePyVal::Dict(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_25, __pyv_26)| {
+                    (
+                        __XlatePyVal::Str((__pyk_25).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_26)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_configured_admin_id_can_create_and_change_theme(&mut self) {
+        // project import `config` resolved via crate::
+        // UNIMPLEMENTED: from unittest import mock is unsupported (tests/test_gvc_room_themes.py:173:8)
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_gvc_room_themes.py:175:8)
+    }
+    pub async fn test_admin_can_create_permanent_room_with_auto_theme(&mut self) {
+        let mut r = FakeResponder::new(serde_json::to_value(&(ADMIN_ID)).unwrap());
+        (self.mixin._room_create_impl(
+            r,
+            "常設".to_string(),
+            0,
+            "".to_string(),
+            "".to_string(),
+            "".to_string(),
+            true,
+        ))
+        .await;
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
+            .get("常設")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
+            .clone();
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.permanent)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.theme_auto)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((room.theme).to_string()),
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "常設".to_string(),
+                    crate::core::vc::globalvc::themes::theme_day({ None }),
+                    Some("ja".to_string()),
+                    { None },
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_normal_user_can_create_normal_room_with_theme(&mut self) {
+        let mut r = FakeResponder::new(serde_json::to_value(&(111)).unwrap());
+        (self.mixin._room_create_impl(
+            r,
+            "通常".to_string(),
+            0,
+            "".to_string(),
+            "".to_string(),
+            "推しの話".to_string(),
+            false,
+        ))
+        .await;
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
+            .get("通常")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "通常")))
+            .clone();
+        __xlate_assert_false(
+            __XlatePyVal::Bool((room.permanent)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((room.theme).to_string()),
+            __XlatePyVal::Str(("推しの話").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_admin_theme_change_modes(&mut self) {
+        {
+            let __k = "常設".to_string();
+            let __v = RoomConfig::new(
+                "常設".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "".to_string(),
+                true,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        let mut r = FakeResponder::new(serde_json::to_value(&(ADMIN_ID)).unwrap());
+        (self
+            .mixin
+            ._room_theme_impl(r, "常設".to_string(), "映画の話".to_string()))
+        .await;
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
+            .get("常設")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
+            .clone();
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str((room.theme).to_string()),
+                __XlatePyVal::Bool((room.theme_auto)),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("映画の話").to_string()),
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        (self
+            .mixin
+            ._room_theme_impl(r, "常設".to_string(), "自動".to_string()))
+        .await;
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.theme_auto)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((room.theme).to_string()),
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "常設".to_string(),
+                    crate::core::vc::globalvc::themes::theme_day({ None }),
+                    Some("ja".to_string()),
+                    { None },
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        (self
+            .mixin
+            ._room_theme_impl(r, "常設".to_string(), "なし".to_string()))
+        .await;
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str((room.theme).to_string()),
+                __XlatePyVal::Bool((room.theme_auto)),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("").to_string()),
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_normal_user_cannot_change_theme(&mut self) {
+        {
+            let __k = "常設".to_string();
+            let __v = RoomConfig::new(
+                "常設".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "元のテーマ".to_string(),
+                false,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        let mut r = FakeResponder::new(serde_json::to_value(&(111)).unwrap());
+        (self
+            .mixin
+            ._room_theme_impl(r, "常設".to_string(), "変えたい".to_string()))
+        .await;
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .get("常設")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("元のテーマ").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_theme_change_rejects_normal_room_and_missing_room(&mut self) {
+        {
+            let __k = "通常".to_string();
+            let __v = RoomConfig::new(
+                "通常".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        let mut r = FakeResponder::new(serde_json::to_value(&(ADMIN_ID)).unwrap());
+        (self
+            .mixin
+            ._room_theme_impl(r, "通常".to_string(), "テーマ".to_string()))
+        .await;
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .get("通常")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "通常")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        (self
+            .mixin
+            ._room_theme_impl(r, "存在しない".to_string(), "テーマ".to_string()))
+        .await;
+    }
+}
 
-// UNIMPLEMENTED: class AdminDeleteTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_themes.py:227:0)
+pub struct AdminDeleteTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::vc::voice_restore::VoiceRestoreStore,
+}
+impl AdminDeleteTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "make_cog" => __xlate_catch(|| {
+                            self.make_cog();
+                        }),
+                        "delete" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.delete(
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                ))
+                                .await;
+                            });
+                        }),
+                        "test_admin_deletes_permanent_room_of_other" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_admin_deletes_permanent_room_of_other()).await;
+                            });
+                        }),
+                        "test_admin_deletes_normal_room_of_other" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_admin_deletes_normal_room_of_other()).await;
+                            });
+                        }),
+                        "test_non_admin_cannot_delete_permanent_room" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_non_admin_cannot_delete_permanent_room()).await;
+                            });
+                        }),
+                        "test_non_admin_cannot_delete_normal_room_of_other" => {
+                            __xlate_catch(|| {
+                                __xlate_block_on(async {
+                                    (self.test_non_admin_cannot_delete_normal_room_of_other())
+                                        .await;
+                                });
+                            })
+                        }
+                        "test_creator_still_deletes_own_normal_room" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_creator_still_deletes_own_normal_room()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "make_cog" => __xlate_catch(|| {
+                            self.make_cog();
+                        }),
+                        "delete" => {
+                            __xlate_catch_future(async {
+                                (self.delete(
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                ))
+                                .await;
+                            })
+                            .await
+                        }
+                        "test_admin_deletes_permanent_room_of_other" => {
+                            __xlate_catch_future(async {
+                                (self.test_admin_deletes_permanent_room_of_other()).await;
+                            })
+                            .await
+                        }
+                        "test_admin_deletes_normal_room_of_other" => {
+                            __xlate_catch_future(async {
+                                (self.test_admin_deletes_normal_room_of_other()).await;
+                            })
+                            .await
+                        }
+                        "test_non_admin_cannot_delete_permanent_room" => {
+                            __xlate_catch_future(async {
+                                (self.test_non_admin_cannot_delete_permanent_room()).await;
+                            })
+                            .await
+                        }
+                        "test_non_admin_cannot_delete_normal_room_of_other" => {
+                            __xlate_catch_future(async {
+                                (self.test_non_admin_cannot_delete_normal_room_of_other()).await;
+                            })
+                            .await
+                        }
+                        "test_creator_still_deletes_own_normal_room" => {
+                            __xlate_catch_future(async {
+                                (self.test_creator_still_deletes_own_normal_room()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        self.store = crate::core::vc::voice_restore::reset_store(
+            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+        );
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().clear();
+    }
+    pub fn tearDown(&mut self) {
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().clear();
+        self.tmp.cleanup();
+    }
+    pub fn make_cog(&mut self) -> crate::core::vc::globalvc::entry::GlobalVCCog {
+        // UNIMPLEMENTED: project import `core.vc.globalvc.entry` has unresolved symbol(s): GlobalVCCog (tests/test_gvc_room_themes.py:242:8)
+        let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GlobalVCCog` is not a proven associated item (nested classes are not emitted as Rust types)");
+        cog.bot = FakeBot::new(
+            serde_json::to_value(&(std::collections::HashSet::from([ADMIN_ID]))).unwrap(),
+        );
+        cog
+    }
+    pub async fn delete<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `user_id`")
+    }
+    pub async fn test_admin_deletes_permanent_room_of_other(&mut self) {
+        {
+            let __k = "常設".to_string();
+            let __v = RoomConfig::new(
+                "常設".to_string(),
+                555,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        (self.delete(ADMIN_ID, "常設")).await;
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("常設").to_string()),
+            __XlatePyVal::Dict(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_29, __pyv_30)| {
+                    (
+                        __XlatePyVal::Str((__pyk_29).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_30)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_admin_deletes_normal_room_of_other(&mut self) {
+        {
+            let __k = "通常".to_string();
+            let __v = RoomConfig::new(
+                "通常".to_string(),
+                555,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        (self.delete(ADMIN_ID, "通常")).await;
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("通常").to_string()),
+            __XlatePyVal::Dict(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_33, __pyv_34)| {
+                    (
+                        __XlatePyVal::Str((__pyk_33).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_34)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_non_admin_cannot_delete_permanent_room(&mut self) {
+        {
+            let __k = "常設".to_string();
+            let __v = RoomConfig::new(
+                "常設".to_string(),
+                555,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        let mut r = (self.delete(111, "常設")).await;
+        __xlate_assert_in(
+            __XlatePyVal::Str(("常設").to_string()),
+            __XlatePyVal::Dict(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_37, __pyv_38)| {
+                    (
+                        __XlatePyVal::Str((__pyk_37).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_38)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("Bot管理者だけです").to_string()),
+            __xlate_py_subscript(
+                __XlatePyVal::List(
+                    (r.sent)
+                        .iter()
+                        .map(|__pyv_41| __xlate_py_from_json((__pyv_41)))
+                        .collect(),
+                ),
+                __xlate_py_unary("-", __XlatePyVal::Int((1) as i128)),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_non_admin_cannot_delete_normal_room_of_other(&mut self) {
+        {
+            let __k = "通常".to_string();
+            let __v = RoomConfig::new(
+                "通常".to_string(),
+                555,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        (self.delete(111, "通常")).await;
+        __xlate_assert_in(
+            __XlatePyVal::Str(("通常").to_string()),
+            __XlatePyVal::Dict(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_44, __pyv_45)| {
+                    (
+                        __XlatePyVal::Str((__pyk_44).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_45)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_creator_still_deletes_own_normal_room(&mut self) {
+        {
+            let __k = "通常".to_string();
+            let __v = RoomConfig::new(
+                "通常".to_string(),
+                111,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        (self.delete(111, "通常")).await;
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("通常").to_string()),
+            __XlatePyVal::Dict(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_48, __pyv_49)| {
+                    (
+                        __XlatePyVal::Str((__pyk_48).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_49)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+}
 
 pub struct ThemePoolExpansionTest {
     pub __base: __XlateTestCase,
 }
 impl ThemePoolExpansionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5932,7 +7383,7 @@ impl ThemePoolExpansionTest {
                 vec![__XlatePyVal::List(
                     (crate::core::vc::globalvc::themes::__data_THEME_POOL())
                         .iter()
-                        .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
+                        .map(|__pyv_52| __XlatePyVal::Str((__pyv_52).to_string()))
                         .collect(),
                 )],
             ),
@@ -5946,7 +7397,7 @@ impl ThemePoolExpansionTest {
                 vec![__xlate_py_set_of(__XlatePyVal::List(
                     (crate::core::vc::globalvc::themes::__data_THEME_POOL())
                         .iter()
-                        .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
+                        .map(|__pyv_56| __XlatePyVal::Str((__pyv_56).to_string()))
                         .collect(),
                 ))],
             ),
@@ -5973,13 +7424,13 @@ impl ThemePoolExpansionTest {
             __XlatePyVal::Set(
                 (seen)
                     .iter()
-                    .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
+                    .map(|__pyv_58| __XlatePyVal::Str((__pyv_58).to_string()))
                     .collect(),
             ),
             __xlate_py_set_of(__XlatePyVal::List(
                 (crate::core::vc::globalvc::themes::__data_THEME_POOL())
                     .iter()
-                    .map(|__pyv_26| __XlatePyVal::Str((__pyv_26).to_string()))
+                    .map(|__pyv_61| __XlatePyVal::Str((__pyv_61).to_string()))
                     .collect(),
             )),
             self.__base.long_message,
@@ -5988,7 +7439,301 @@ impl ThemePoolExpansionTest {
     }
 }
 
-// UNIMPLEMENTED: class GvcPermCommandTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_themes.py:294:0)
+pub struct GvcPermCommandTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::vc::voice_restore::VoiceRestoreStore,
+}
+impl GvcPermCommandTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "make_ctx" => __xlate_catch(|| {
+                            self.make_ctx(todo!("UNIMPLEMENTED: cleanup method argument"));
+                        }),
+                        "run_command" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.run_command(
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                ))
+                                .await;
+                            });
+                        }),
+                        "test_admin_creates_permanent_room_via_command" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_admin_creates_permanent_room_via_command()).await;
+                            });
+                        }),
+                        "test_admin_creates_with_fixed_theme" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_admin_creates_with_fixed_theme()).await;
+                            });
+                        }),
+                        "test_normal_user_rejected_via_command" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_normal_user_rejected_via_command()).await;
+                            });
+                        }),
+                        "test_not_in_genre_or_registry" => __xlate_catch(|| {
+                            self.test_not_in_genre_or_registry();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "make_ctx" => __xlate_catch(|| {
+                            self.make_ctx(todo!("UNIMPLEMENTED: cleanup method argument"));
+                        }),
+                        "run_command" => {
+                            __xlate_catch_future(async {
+                                (self.run_command(
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                ))
+                                .await;
+                            })
+                            .await
+                        }
+                        "test_admin_creates_permanent_room_via_command" => {
+                            __xlate_catch_future(async {
+                                (self.test_admin_creates_permanent_room_via_command()).await;
+                            })
+                            .await
+                        }
+                        "test_admin_creates_with_fixed_theme" => {
+                            __xlate_catch_future(async {
+                                (self.test_admin_creates_with_fixed_theme()).await;
+                            })
+                            .await
+                        }
+                        "test_normal_user_rejected_via_command" => {
+                            __xlate_catch_future(async {
+                                (self.test_normal_user_rejected_via_command()).await;
+                            })
+                            .await
+                        }
+                        "test_not_in_genre_or_registry" => __xlate_catch(|| {
+                            self.test_not_in_genre_or_registry();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        self.store = crate::core::vc::voice_restore::reset_store(
+            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+        );
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+    }
+    pub fn tearDown(&mut self) {
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        self.tmp.cleanup();
+    }
+    pub fn make_ctx<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `make_ctx` has unannotated parameter `user_id`")
+    }
+    pub async fn run_command<__T0, __T1, __T2>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+    ) {
+        todo!("UNIMPLEMENTED: method `run_command` has unannotated parameter `user_id`")
+    }
+    pub async fn test_admin_creates_permanent_room_via_command(&mut self) {
+        (self.run_command(ADMIN_ID, "常設コマンド".to_string(), "".to_string())).await;
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
+            .get("常設コマンド")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設コマンド")))
+            .clone();
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.permanent)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((room.theme_auto)),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_admin_creates_with_fixed_theme(&mut self) {
+        (self.run_command(ADMIN_ID, "常設コマンド".to_string(), "映画の話".to_string())).await;
+        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
+            .get("常設コマンド")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設コマンド")))
+            .clone();
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str((room.theme).to_string()),
+                __XlatePyVal::Bool((room.theme_auto)),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("映画の話").to_string()),
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_normal_user_rejected_via_command(&mut self) {
+        (self.run_command(111, "常設コマンド".to_string(), "".to_string())).await;
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("常設コマンド").to_string()),
+            __XlatePyVal::Dict(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_64, __pyv_65)| {
+                    (
+                        __XlatePyVal::Str((__pyk_64).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_65)), "RoomConfig".to_string()),
+                    )
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_not_in_genre_or_registry(&mut self) {
+        use crate::core::general::action_registry::build_vc_actions;
+        use crate::core::vc::common::GVC_ROOM_FORMS;
+        // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE (tests/test_gvc_room_themes.py:342:8)
+        let mut genre_values =
+            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+        todo!(
+            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("gvc_room_create_perm").to_string()),
+            __XlatePyVal::Dict(
+                GVC_ROOM_FORMS
+                    .iter()
+                    .map(|__pyv_66| {
+                        (__XlatePyVal::Str((&__pyv_66.0).to_string()), {
+                            let __pyt_67 = (&__pyv_66.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_67.0).to_string()),
+                                __XlatePyVal::List(
+                                    (&__pyt_67.1)
+                                        .iter()
+                                        .map(|__pyv_68| {
+                                            let __pyt_69 = (__pyv_68);
+                                            __XlatePyVal::Tuple(vec![
+                                                __XlatePyVal::Str((&__pyt_69.0).to_string()),
+                                                __XlatePyVal::Str((&__pyt_69.1).to_string()),
+                                                __XlatePyVal::Int((*(&__pyt_69.2)) as i128),
+                                                __XlatePyVal::Bool(*(&__pyt_69.3)),
+                                                __XlatePyVal::Str((&__pyt_69.4).to_string()),
+                                            ])
+                                        })
+                                        .collect(),
+                                ),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("gvc_room_create_perm").to_string()),
+            __XlatePyVal::Set(
+                (build_vc_actions()
+                    .iter()
+                    .map(|s| ((*s).value).clone())
+                    .collect::<std::collections::HashSet<_>>())
+                .iter()
+                .map(|__pyv_71| __XlatePyVal::Str((__pyv_71).to_string()))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -6047,15 +7792,2321 @@ pub fn main() {
                             ],
                         ),
                         (
+                            "RoomPersistenceTest",
+                            &[
+                                "test_old_format_loads_with_defaults",
+                                "test_round_trip_with_new_fields",
+                            ],
+                        ),
+                        (
+                            "RotateRoomThemesTest",
+                            &[
+                                "test_only_auto_permanent_rooms_rotate",
+                                "test_same_day_is_stable_next_day_rotates",
+                            ],
+                        ),
+                        (
+                            "AdminGateTest",
+                            &[
+                                "test_admin_can_create_permanent_room_with_auto_theme",
+                                "test_admin_theme_change_modes",
+                                "test_configured_admin_id_can_create_and_change_theme",
+                                "test_normal_user_can_create_normal_room_with_theme",
+                                "test_normal_user_cannot_change_theme",
+                                "test_normal_user_cannot_create_permanent_room",
+                                "test_theme_change_rejects_normal_room_and_missing_room",
+                            ],
+                        ),
+                        (
+                            "AdminDeleteTest",
+                            &[
+                                "test_admin_deletes_normal_room_of_other",
+                                "test_admin_deletes_permanent_room_of_other",
+                                "test_creator_still_deletes_own_normal_room",
+                                "test_non_admin_cannot_delete_normal_room_of_other",
+                                "test_non_admin_cannot_delete_permanent_room",
+                            ],
+                        ),
+                        (
                             "ThemePoolExpansionTest",
                             &[
                                 "test_pool_has_40_unique_themes",
                                 "test_rotation_covers_whole_pool",
                             ],
                         ),
+                        (
+                            "GvcPermCommandTest",
+                            &[
+                                "test_admin_creates_permanent_room_via_command",
+                                "test_admin_creates_with_fixed_theme",
+                                "test_normal_user_rejected_via_command",
+                                "test_not_in_genre_or_registry",
+                            ],
+                        ),
                     ],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_gvc_room_themes");
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "AdminDeleteTest",
+                "test_admin_deletes_normal_room_of_other",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "AdminDeleteTest",
+                "test_admin_deletes_permanent_room_of_other",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "AdminDeleteTest",
+                "test_creator_still_deletes_own_normal_room",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "AdminDeleteTest",
+                "test_non_admin_cannot_delete_normal_room_of_other",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "AdminDeleteTest",
+                "test_non_admin_cannot_delete_permanent_room",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "AdminDeleteTest",
+                        "test_admin_deletes_normal_room_of_other",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_admin_deletes_normal_room_of_other (tests.test_gvc_room_themes.AdminDeleteTest.test_admin_deletes_normal_room_of_other)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_admin_deletes_normal_room_of_other (tests.test_gvc_room_themes.AdminDeleteTest.test_admin_deletes_normal_room_of_other)", "tests.test_gvc_room_themes.AdminDeleteTest.test_admin_deletes_normal_room_of_other", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AdminDeleteTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.AdminDeleteTest.test_admin_deletes_normal_room_of_other".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_admin_deletes_normal_room_of_other(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_admin_deletes_normal_room_of_other (tests.test_gvc_room_themes.AdminDeleteTest.test_admin_deletes_normal_room_of_other)", "tests.test_gvc_room_themes.AdminDeleteTest.test_admin_deletes_normal_room_of_other", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "AdminDeleteTest",
+                        "test_admin_deletes_permanent_room_of_other",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_admin_deletes_permanent_room_of_other (tests.test_gvc_room_themes.AdminDeleteTest.test_admin_deletes_permanent_room_of_other)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_admin_deletes_permanent_room_of_other (tests.test_gvc_room_themes.AdminDeleteTest.test_admin_deletes_permanent_room_of_other)", "tests.test_gvc_room_themes.AdminDeleteTest.test_admin_deletes_permanent_room_of_other", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AdminDeleteTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.AdminDeleteTest.test_admin_deletes_permanent_room_of_other".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_admin_deletes_permanent_room_of_other(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_admin_deletes_permanent_room_of_other (tests.test_gvc_room_themes.AdminDeleteTest.test_admin_deletes_permanent_room_of_other)", "tests.test_gvc_room_themes.AdminDeleteTest.test_admin_deletes_permanent_room_of_other", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "AdminDeleteTest",
+                        "test_creator_still_deletes_own_normal_room",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_creator_still_deletes_own_normal_room (tests.test_gvc_room_themes.AdminDeleteTest.test_creator_still_deletes_own_normal_room)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_creator_still_deletes_own_normal_room (tests.test_gvc_room_themes.AdminDeleteTest.test_creator_still_deletes_own_normal_room)", "tests.test_gvc_room_themes.AdminDeleteTest.test_creator_still_deletes_own_normal_room", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AdminDeleteTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.AdminDeleteTest.test_creator_still_deletes_own_normal_room".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_creator_still_deletes_own_normal_room(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_creator_still_deletes_own_normal_room (tests.test_gvc_room_themes.AdminDeleteTest.test_creator_still_deletes_own_normal_room)", "tests.test_gvc_room_themes.AdminDeleteTest.test_creator_still_deletes_own_normal_room", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "AdminDeleteTest",
+                        "test_non_admin_cannot_delete_normal_room_of_other",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_non_admin_cannot_delete_normal_room_of_other (tests.test_gvc_room_themes.AdminDeleteTest.test_non_admin_cannot_delete_normal_room_of_other)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_non_admin_cannot_delete_normal_room_of_other (tests.test_gvc_room_themes.AdminDeleteTest.test_non_admin_cannot_delete_normal_room_of_other)", "tests.test_gvc_room_themes.AdminDeleteTest.test_non_admin_cannot_delete_normal_room_of_other", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AdminDeleteTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.AdminDeleteTest.test_non_admin_cannot_delete_normal_room_of_other".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_non_admin_cannot_delete_normal_room_of_other(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_non_admin_cannot_delete_normal_room_of_other (tests.test_gvc_room_themes.AdminDeleteTest.test_non_admin_cannot_delete_normal_room_of_other)", "tests.test_gvc_room_themes.AdminDeleteTest.test_non_admin_cannot_delete_normal_room_of_other", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "AdminDeleteTest",
+                        "test_non_admin_cannot_delete_permanent_room",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_non_admin_cannot_delete_permanent_room (tests.test_gvc_room_themes.AdminDeleteTest.test_non_admin_cannot_delete_permanent_room)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_non_admin_cannot_delete_permanent_room (tests.test_gvc_room_themes.AdminDeleteTest.test_non_admin_cannot_delete_permanent_room)", "tests.test_gvc_room_themes.AdminDeleteTest.test_non_admin_cannot_delete_permanent_room", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AdminDeleteTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.AdminDeleteTest.test_non_admin_cannot_delete_permanent_room".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_non_admin_cannot_delete_permanent_room(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_non_admin_cannot_delete_permanent_room (tests.test_gvc_room_themes.AdminDeleteTest.test_non_admin_cannot_delete_permanent_room)", "tests.test_gvc_room_themes.AdminDeleteTest.test_non_admin_cannot_delete_permanent_room", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "AdminGateTest",
+                "test_admin_can_create_permanent_room_with_auto_theme",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "AdminGateTest",
+                "test_admin_theme_change_modes",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "AdminGateTest",
+                "test_configured_admin_id_can_create_and_change_theme",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "AdminGateTest",
+                "test_normal_user_can_create_normal_room_with_theme",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "AdminGateTest",
+                "test_normal_user_cannot_change_theme",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "AdminGateTest",
+                "test_normal_user_cannot_create_permanent_room",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "AdminGateTest",
+                "test_theme_change_rejects_normal_room_and_missing_room",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "AdminGateTest",
+                        "test_admin_can_create_permanent_room_with_auto_theme",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_admin_can_create_permanent_room_with_auto_theme (tests.test_gvc_room_themes.AdminGateTest.test_admin_can_create_permanent_room_with_auto_theme)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_admin_can_create_permanent_room_with_auto_theme (tests.test_gvc_room_themes.AdminGateTest.test_admin_can_create_permanent_room_with_auto_theme)", "tests.test_gvc_room_themes.AdminGateTest.test_admin_can_create_permanent_room_with_auto_theme", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AdminGateTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.AdminGateTest.test_admin_can_create_permanent_room_with_auto_theme".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_admin_can_create_permanent_room_with_auto_theme(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_admin_can_create_permanent_room_with_auto_theme (tests.test_gvc_room_themes.AdminGateTest.test_admin_can_create_permanent_room_with_auto_theme)", "tests.test_gvc_room_themes.AdminGateTest.test_admin_can_create_permanent_room_with_auto_theme", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "AdminGateTest",
+                        "test_admin_theme_change_modes",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_admin_theme_change_modes (tests.test_gvc_room_themes.AdminGateTest.test_admin_theme_change_modes)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_admin_theme_change_modes (tests.test_gvc_room_themes.AdminGateTest.test_admin_theme_change_modes)", "tests.test_gvc_room_themes.AdminGateTest.test_admin_theme_change_modes", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AdminGateTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.AdminGateTest.test_admin_theme_change_modes".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_admin_theme_change_modes(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_admin_theme_change_modes (tests.test_gvc_room_themes.AdminGateTest.test_admin_theme_change_modes)", "tests.test_gvc_room_themes.AdminGateTest.test_admin_theme_change_modes", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "AdminGateTest",
+                        "test_configured_admin_id_can_create_and_change_theme",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_configured_admin_id_can_create_and_change_theme (tests.test_gvc_room_themes.AdminGateTest.test_configured_admin_id_can_create_and_change_theme)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_configured_admin_id_can_create_and_change_theme (tests.test_gvc_room_themes.AdminGateTest.test_configured_admin_id_can_create_and_change_theme)", "tests.test_gvc_room_themes.AdminGateTest.test_configured_admin_id_can_create_and_change_theme", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AdminGateTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.AdminGateTest.test_configured_admin_id_can_create_and_change_theme".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_configured_admin_id_can_create_and_change_theme(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_configured_admin_id_can_create_and_change_theme (tests.test_gvc_room_themes.AdminGateTest.test_configured_admin_id_can_create_and_change_theme)", "tests.test_gvc_room_themes.AdminGateTest.test_configured_admin_id_can_create_and_change_theme", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "AdminGateTest",
+                        "test_normal_user_can_create_normal_room_with_theme",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_normal_user_can_create_normal_room_with_theme (tests.test_gvc_room_themes.AdminGateTest.test_normal_user_can_create_normal_room_with_theme)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_normal_user_can_create_normal_room_with_theme (tests.test_gvc_room_themes.AdminGateTest.test_normal_user_can_create_normal_room_with_theme)", "tests.test_gvc_room_themes.AdminGateTest.test_normal_user_can_create_normal_room_with_theme", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AdminGateTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.AdminGateTest.test_normal_user_can_create_normal_room_with_theme".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_normal_user_can_create_normal_room_with_theme(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_normal_user_can_create_normal_room_with_theme (tests.test_gvc_room_themes.AdminGateTest.test_normal_user_can_create_normal_room_with_theme)", "tests.test_gvc_room_themes.AdminGateTest.test_normal_user_can_create_normal_room_with_theme", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "AdminGateTest",
+                        "test_normal_user_cannot_change_theme",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_normal_user_cannot_change_theme (tests.test_gvc_room_themes.AdminGateTest.test_normal_user_cannot_change_theme)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_normal_user_cannot_change_theme (tests.test_gvc_room_themes.AdminGateTest.test_normal_user_cannot_change_theme)", "tests.test_gvc_room_themes.AdminGateTest.test_normal_user_cannot_change_theme", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AdminGateTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.AdminGateTest.test_normal_user_cannot_change_theme".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_normal_user_cannot_change_theme(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_normal_user_cannot_change_theme (tests.test_gvc_room_themes.AdminGateTest.test_normal_user_cannot_change_theme)", "tests.test_gvc_room_themes.AdminGateTest.test_normal_user_cannot_change_theme", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "AdminGateTest",
+                        "test_normal_user_cannot_create_permanent_room",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_normal_user_cannot_create_permanent_room (tests.test_gvc_room_themes.AdminGateTest.test_normal_user_cannot_create_permanent_room)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_normal_user_cannot_create_permanent_room (tests.test_gvc_room_themes.AdminGateTest.test_normal_user_cannot_create_permanent_room)", "tests.test_gvc_room_themes.AdminGateTest.test_normal_user_cannot_create_permanent_room", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AdminGateTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.AdminGateTest.test_normal_user_cannot_create_permanent_room".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_normal_user_cannot_create_permanent_room(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_normal_user_cannot_create_permanent_room (tests.test_gvc_room_themes.AdminGateTest.test_normal_user_cannot_create_permanent_room)", "tests.test_gvc_room_themes.AdminGateTest.test_normal_user_cannot_create_permanent_room", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "AdminGateTest",
+                        "test_theme_change_rejects_normal_room_and_missing_room",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_theme_change_rejects_normal_room_and_missing_room (tests.test_gvc_room_themes.AdminGateTest.test_theme_change_rejects_normal_room_and_missing_room)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_theme_change_rejects_normal_room_and_missing_room (tests.test_gvc_room_themes.AdminGateTest.test_theme_change_rejects_normal_room_and_missing_room)", "tests.test_gvc_room_themes.AdminGateTest.test_theme_change_rejects_normal_room_and_missing_room", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AdminGateTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.AdminGateTest.test_theme_change_rejects_normal_room_and_missing_room".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_theme_change_rejects_normal_room_and_missing_room(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_theme_change_rejects_normal_room_and_missing_room (tests.test_gvc_room_themes.AdminGateTest.test_theme_change_rejects_normal_room_and_missing_room)", "tests.test_gvc_room_themes.AdminGateTest.test_theme_change_rejects_normal_room_and_missing_room", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "GvcPermCommandTest",
+                "test_admin_creates_permanent_room_via_command",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "GvcPermCommandTest",
+                "test_admin_creates_with_fixed_theme",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "GvcPermCommandTest",
+                "test_normal_user_rejected_via_command",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "GvcPermCommandTest",
+                "test_not_in_genre_or_registry",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "GvcPermCommandTest",
+                        "test_admin_creates_permanent_room_via_command",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_admin_creates_permanent_room_via_command (tests.test_gvc_room_themes.GvcPermCommandTest.test_admin_creates_permanent_room_via_command)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_admin_creates_permanent_room_via_command (tests.test_gvc_room_themes.GvcPermCommandTest.test_admin_creates_permanent_room_via_command)", "tests.test_gvc_room_themes.GvcPermCommandTest.test_admin_creates_permanent_room_via_command", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GvcPermCommandTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.GvcPermCommandTest.test_admin_creates_permanent_room_via_command".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_admin_creates_permanent_room_via_command(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_admin_creates_permanent_room_via_command (tests.test_gvc_room_themes.GvcPermCommandTest.test_admin_creates_permanent_room_via_command)", "tests.test_gvc_room_themes.GvcPermCommandTest.test_admin_creates_permanent_room_via_command", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "GvcPermCommandTest",
+                        "test_admin_creates_with_fixed_theme",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_admin_creates_with_fixed_theme (tests.test_gvc_room_themes.GvcPermCommandTest.test_admin_creates_with_fixed_theme)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_admin_creates_with_fixed_theme (tests.test_gvc_room_themes.GvcPermCommandTest.test_admin_creates_with_fixed_theme)", "tests.test_gvc_room_themes.GvcPermCommandTest.test_admin_creates_with_fixed_theme", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GvcPermCommandTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.GvcPermCommandTest.test_admin_creates_with_fixed_theme".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_admin_creates_with_fixed_theme(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_admin_creates_with_fixed_theme (tests.test_gvc_room_themes.GvcPermCommandTest.test_admin_creates_with_fixed_theme)", "tests.test_gvc_room_themes.GvcPermCommandTest.test_admin_creates_with_fixed_theme", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "GvcPermCommandTest",
+                        "test_normal_user_rejected_via_command",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_normal_user_rejected_via_command (tests.test_gvc_room_themes.GvcPermCommandTest.test_normal_user_rejected_via_command)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_normal_user_rejected_via_command (tests.test_gvc_room_themes.GvcPermCommandTest.test_normal_user_rejected_via_command)", "tests.test_gvc_room_themes.GvcPermCommandTest.test_normal_user_rejected_via_command", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GvcPermCommandTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.GvcPermCommandTest.test_normal_user_rejected_via_command".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_normal_user_rejected_via_command(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_normal_user_rejected_via_command (tests.test_gvc_room_themes.GvcPermCommandTest.test_normal_user_rejected_via_command)", "tests.test_gvc_room_themes.GvcPermCommandTest.test_normal_user_rejected_via_command", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "GvcPermCommandTest",
+                        "test_not_in_genre_or_registry",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_not_in_genre_or_registry (tests.test_gvc_room_themes.GvcPermCommandTest.test_not_in_genre_or_registry)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_not_in_genre_or_registry (tests.test_gvc_room_themes.GvcPermCommandTest.test_not_in_genre_or_registry)", "tests.test_gvc_room_themes.GvcPermCommandTest.test_not_in_genre_or_registry", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GvcPermCommandTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.GvcPermCommandTest.test_not_in_genre_or_registry".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_not_in_genre_or_registry();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_not_in_genre_or_registry (tests.test_gvc_room_themes.GvcPermCommandTest.test_not_in_genre_or_registry)", "tests.test_gvc_room_themes.GvcPermCommandTest.test_not_in_genre_or_registry", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "RoomPersistenceTest",
+                "test_old_format_loads_with_defaults",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "RoomPersistenceTest",
+                "test_round_trip_with_new_fields",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "RoomPersistenceTest",
+                        "test_old_format_loads_with_defaults",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_old_format_loads_with_defaults (tests.test_gvc_room_themes.RoomPersistenceTest.test_old_format_loads_with_defaults)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_old_format_loads_with_defaults (tests.test_gvc_room_themes.RoomPersistenceTest.test_old_format_loads_with_defaults)", "tests.test_gvc_room_themes.RoomPersistenceTest.test_old_format_loads_with_defaults", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = RoomPersistenceTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.RoomPersistenceTest.test_old_format_loads_with_defaults".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_old_format_loads_with_defaults();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_old_format_loads_with_defaults (tests.test_gvc_room_themes.RoomPersistenceTest.test_old_format_loads_with_defaults)", "tests.test_gvc_room_themes.RoomPersistenceTest.test_old_format_loads_with_defaults", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "RoomPersistenceTest",
+                        "test_round_trip_with_new_fields",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_round_trip_with_new_fields (tests.test_gvc_room_themes.RoomPersistenceTest.test_round_trip_with_new_fields)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_round_trip_with_new_fields (tests.test_gvc_room_themes.RoomPersistenceTest.test_round_trip_with_new_fields)", "tests.test_gvc_room_themes.RoomPersistenceTest.test_round_trip_with_new_fields", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = RoomPersistenceTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.RoomPersistenceTest.test_round_trip_with_new_fields".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_round_trip_with_new_fields();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_round_trip_with_new_fields (tests.test_gvc_room_themes.RoomPersistenceTest.test_round_trip_with_new_fields)", "tests.test_gvc_room_themes.RoomPersistenceTest.test_round_trip_with_new_fields", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "RotateRoomThemesTest",
+                "test_only_auto_permanent_rooms_rotate",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_themes",
+                "RotateRoomThemesTest",
+                "test_same_day_is_stable_next_day_rotates",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "RotateRoomThemesTest",
+                        "test_only_auto_permanent_rooms_rotate",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_only_auto_permanent_rooms_rotate (tests.test_gvc_room_themes.RotateRoomThemesTest.test_only_auto_permanent_rooms_rotate)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_only_auto_permanent_rooms_rotate (tests.test_gvc_room_themes.RotateRoomThemesTest.test_only_auto_permanent_rooms_rotate)", "tests.test_gvc_room_themes.RotateRoomThemesTest.test_only_auto_permanent_rooms_rotate", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = RotateRoomThemesTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.RotateRoomThemesTest.test_only_auto_permanent_rooms_rotate".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_only_auto_permanent_rooms_rotate();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_only_auto_permanent_rooms_rotate (tests.test_gvc_room_themes.RotateRoomThemesTest.test_only_auto_permanent_rooms_rotate)", "tests.test_gvc_room_themes.RotateRoomThemesTest.test_only_auto_permanent_rooms_rotate", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_themes",
+                        "RotateRoomThemesTest",
+                        "test_same_day_is_stable_next_day_rotates",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_same_day_is_stable_next_day_rotates (tests.test_gvc_room_themes.RotateRoomThemesTest.test_same_day_is_stable_next_day_rotates)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_same_day_is_stable_next_day_rotates (tests.test_gvc_room_themes.RotateRoomThemesTest.test_same_day_is_stable_next_day_rotates)", "tests.test_gvc_room_themes.RotateRoomThemesTest.test_same_day_is_stable_next_day_rotates", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = RotateRoomThemesTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_themes.RotateRoomThemesTest.test_same_day_is_stable_next_day_rotates".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_same_day_is_stable_next_day_rotates();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_same_day_is_stable_next_day_rotates (tests.test_gvc_room_themes.RotateRoomThemesTest.test_same_day_is_stable_next_day_rotates)", "tests.test_gvc_room_themes.RotateRoomThemesTest.test_same_day_is_stable_next_day_rotates", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
                 }
             }
             if (__xlate_test_selected(

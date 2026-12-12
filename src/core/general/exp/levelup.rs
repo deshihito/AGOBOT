@@ -1777,7 +1777,7 @@ pub fn render_levelup_card(
     buf.getvalue()
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct LevelUpMixin {}
 impl LevelUpMixin {
     pub fn __xlate_placeholder() -> Self {

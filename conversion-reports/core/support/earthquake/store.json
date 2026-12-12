@@ -2,9 +2,9 @@
  "source": "core/support/earthquake/store.py",
  "from": "python",
  "to": "rust",
- "total": 157,
- "full": 129,
- "partial": 23,
+ "total": 154,
+ "full": 125,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/support/earthquake/store.py:38:0",
@@ -79,6 +79,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/support/earthquake/store.py:66:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "core/support/earthquake/store.py:88:19",

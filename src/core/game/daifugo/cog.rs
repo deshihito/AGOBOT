@@ -1456,7 +1456,7 @@ pub fn card_label(card: String) -> String {
 
 // UNIMPLEMENTED: function titles: return type annotation has no Rust equivalent in v1 (core/game/daifugo/cog.py:104:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct DaifugoGame {
     pub players: Value,
     pub hands: Option<Value>,
@@ -1476,6 +1476,26 @@ pub struct DaifugoGame {
     pub auto_ended: bool,
 }
 impl DaifugoGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: serde_json::Value::Null,
+            hands: None,
+            finished: Vec::new(),
+            phase: String::new(),
+            turn: None,
+            table: None,
+            last_player: None,
+            passed: std::collections::HashSet::new(),
+            revolution: false,
+            acted: false,
+            cleared: false,
+            eight_cut: false,
+            rule_eight_cut: false,
+            rule_spade3: false,
+            human_pass_streak: serde_json::Value::Null,
+            auto_ended: false,
+        }
+    }
     pub fn new(channel_id: Value, guild_id: Value, host_id: Value) -> Self {
         let mut __this = Self {
             players: serde_json::Value::Null,

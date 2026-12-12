@@ -316,6 +316,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4709,13 +4719,20 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `core.game.jinrou.entry` resolved via crate::
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeQuery {
     pub op: String,
     pub order_desc: Option<Value>,
     pub lim: Option<Value>,
 }
 impl FakeQuery {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            op: String::new(),
+            order_desc: None,
+            lim: None,
+        }
+    }
     pub fn new(db: Value, table: Value) -> Self {
         let mut __this = Self {
             op: String::new(),
@@ -4790,15 +4807,21 @@ impl FakeQuery {
                 __v
             };
         }
-        __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|r| dict(r)).collect::<Vec<_>>())).unwrap())])
+        __XlateNamespace::new(vec![("data".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|r| dict(r)).collect::<Vec<_>>());
+            serde_json::Value::Null
+        })])
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeDB {
     pub rows: Option<Value>,
 }
 impl FakeDB {
+    pub fn __xlate_placeholder() -> Self {
+        Self { rows: None }
+    }
     pub fn new(rows: Value) -> Self {
         let mut __this = Self { rows: None };
         __this.rows = Some(
@@ -4830,7 +4853,7 @@ impl FakeDB {
     }
 }
 
-pub fn game_with(roles: HashMap<i64, String>) -> JinrouGame {
+pub fn game_with(roles: HashMap<i64, String>) -> crate::core::game::jinrou::game::JinrouGame {
     let mut game = crate::core::game::jinrou::game::JinrouGame::new();
     game.players = (roles)
         .keys()
@@ -4853,6 +4876,11 @@ pub struct RatingTest {
     pub __base: __XlateTestCase,
 }
 impl RatingTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5088,7 +5116,7 @@ impl RatingTest {
         );
     }
     pub async fn test_db_error_does_not_break_game_end(&mut self) {
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct Broken {}
         impl Broken {
             pub fn __xlate_placeholder() -> Self {
@@ -5117,7 +5145,10 @@ impl RatingTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut cog = self.cog();
-        cog.bot = __XlateNamespace::new(vec![("fetch_user".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        cog.bot = __XlateNamespace::new(vec![("fetch_user".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut embed = (cog.rating_embed(__XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (

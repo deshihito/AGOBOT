@@ -2189,6 +2189,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -6625,13 +6635,20 @@ pub fn __data_T0() -> &'static __XlateDatetime {
     })
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _StubRng {
     pub _ints: Option<Value>,
     pub _floats: Option<Value>,
     pub _uniform_value: Option<Value>,
 }
 impl _StubRng {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _ints: None,
+            _floats: None,
+            _uniform_value: None,
+        }
+    }
     pub fn new(ints: Value, floats: Value, uniform_value: Value) -> Self {
         let mut __this = Self {
             _ints: None,
@@ -6704,12 +6721,18 @@ impl _StubRng {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeWallet {
     pub balances: Option<Value>,
     pub fail_credit: bool,
 }
 impl _FakeWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            balances: None,
+            fail_credit: false,
+        }
+    }
     pub fn new(balances: Value, fail_credit: bool) -> Self {
         let mut __this = Self {
             balances: None,
@@ -6742,11 +6765,14 @@ impl _FakeWallet {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
     pub _cogs: Option<Value>,
 }
 impl _FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _cogs: None }
+    }
     pub fn new(cogs: Value) -> Self {
         let mut __this = Self { _cogs: None };
         __this._cogs = Some(
@@ -6775,6 +6801,11 @@ pub struct CoinDistributionTest {
     pub __base: __XlateTestCase,
 }
 impl CoinDistributionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7075,6 +7106,11 @@ pub struct TreasuryOutletTest {
     pub __base: __XlateTestCase,
 }
 impl TreasuryOutletTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7367,6 +7403,11 @@ pub struct ClanLevelTest {
     pub __base: __XlateTestCase,
 }
 impl ClanLevelTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7838,6 +7879,11 @@ pub struct ClanBonusCogTest {
     pub __base: __XlateTestCase,
 }
 impl ClanBonusCogTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7941,6 +7987,11 @@ pub struct PartyBonusTest {
     pub __base: __XlateTestCase,
 }
 impl PartyBonusTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8217,6 +8268,11 @@ pub struct DailyBonusTest {
     pub __base: __XlateTestCase,
 }
 impl DailyBonusTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8457,7 +8513,7 @@ impl DailyBonusTest {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _GachaStubRng {
     pub rarity: String,
 }
@@ -8478,6 +8534,11 @@ pub struct PityTest {
     pub __base: __XlateTestCase,
 }
 impl PityTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8658,6 +8719,11 @@ pub struct DuelCoreTest {
     pub __base: __XlateTestCase,
 }
 impl DuelCoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8952,6 +9018,11 @@ pub struct DuelCogTest {
     pub __base: __XlateTestCase,
 }
 impl DuelCogTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -9176,6 +9247,11 @@ pub struct NewItemsTest {
     pub __base: __XlateTestCase,
 }
 impl NewItemsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -9734,6 +9810,11 @@ pub struct MoneyPanelNextStepTest {
     pub __base: __XlateTestCase,
 }
 impl MoneyPanelNextStepTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -9829,28 +9910,24 @@ impl MoneyPanelNextStepTest {
     }
     pub fn test_next_step_priority(&mut self) {
         let mut embed = status_embed(
-            self._status(serde_json::Value::Object(
-                vec![
-                    (
-                        ("prison_remaining").to_string(),
-                        serde_json::to_value(&(600.0)).unwrap(),
-                    ),
-                    (
-                        ("workshop_ready").to_string(),
-                        serde_json::to_value(&(true)).unwrap(),
-                    ),
-                    (
-                        ("starter_claimed").to_string(),
-                        serde_json::to_value(&(false)).unwrap(),
-                    ),
-                    (
-                        ("daily_claimed").to_string(),
-                        serde_json::to_value(&(false)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )),
+            self._status(HashMap::from([
+                (
+                    "prison_remaining".to_string(),
+                    serde_json::to_value(&(600.0)).unwrap(),
+                ),
+                (
+                    "workshop_ready".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "starter_claimed".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    "daily_claimed".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+            ])),
             false,
         );
         {
@@ -9878,24 +9955,20 @@ impl MoneyPanelNextStepTest {
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         }
         embed = status_embed(
-            self._status(serde_json::Value::Object(
-                vec![
-                    (
-                        ("workshop_ready").to_string(),
-                        serde_json::to_value(&(true)).unwrap(),
-                    ),
-                    (
-                        ("starter_claimed").to_string(),
-                        serde_json::to_value(&(false)).unwrap(),
-                    ),
-                    (
-                        ("daily_claimed").to_string(),
-                        serde_json::to_value(&(false)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )),
+            self._status(HashMap::from([
+                (
+                    "workshop_ready".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "starter_claimed".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    "daily_claimed".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+            ])),
             false,
         );
         __xlate_assert_in(
@@ -9908,20 +9981,16 @@ impl MoneyPanelNextStepTest {
             None,
         );
         embed = status_embed(
-            self._status(serde_json::Value::Object(
-                vec![
-                    (
-                        ("starter_claimed").to_string(),
-                        serde_json::to_value(&(false)).unwrap(),
-                    ),
-                    (
-                        ("daily_claimed").to_string(),
-                        serde_json::to_value(&(false)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )),
+            self._status(HashMap::from([
+                (
+                    "starter_claimed".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    "daily_claimed".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+            ])),
             false,
         );
         __xlate_assert_in(
@@ -9934,20 +10003,16 @@ impl MoneyPanelNextStepTest {
             None,
         );
         embed = status_embed(
-            self._status(serde_json::Value::Object(
-                vec![
-                    (
-                        ("starter_claimed").to_string(),
-                        serde_json::to_value(&(true)).unwrap(),
-                    ),
-                    (
-                        ("daily_claimed").to_string(),
-                        serde_json::to_value(&(false)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )),
+            self._status(HashMap::from([
+                (
+                    "starter_claimed".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "daily_claimed".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+            ])),
             false,
         );
         __xlate_assert_in(
@@ -9960,20 +10025,16 @@ impl MoneyPanelNextStepTest {
             None,
         );
         embed = status_embed(
-            self._status(serde_json::Value::Object(
-                vec![
-                    (
-                        ("starter_claimed").to_string(),
-                        serde_json::to_value(&(true)).unwrap(),
-                    ),
-                    (
-                        ("daily_claimed").to_string(),
-                        serde_json::to_value(&(true)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )),
+            self._status(HashMap::from([
+                (
+                    "starter_claimed".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "daily_claimed".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ])),
             false,
         );
         {
@@ -9990,24 +10051,17 @@ impl MoneyPanelNextStepTest {
             }
         };
         embed = status_embed(
-            self._status(serde_json::Value::Object(
-                vec![
-                    (
-                        ("balance").to_string(),
-                        serde_json::to_value(&(10)).unwrap(),
-                    ),
-                    (
-                        ("starter_claimed").to_string(),
-                        serde_json::to_value(&(true)).unwrap(),
-                    ),
-                    (
-                        ("daily_claimed").to_string(),
-                        serde_json::to_value(&(true)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )),
+            self._status(HashMap::from([
+                ("balance".to_string(), serde_json::to_value(&(10)).unwrap()),
+                (
+                    "starter_claimed".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "daily_claimed".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ])),
             false,
         );
         __xlate_assert_in(
@@ -10022,30 +10076,26 @@ impl MoneyPanelNextStepTest {
     }
     pub fn test_active_effects_field(&mut self) {
         let mut embed = status_embed(
-            self._status(serde_json::Value::Object(
-                vec![(
-                    ("active_effect_details").to_string(),
-                    serde_json::to_value(
-                        &(vec![serde_json::Value::Object(
-                            vec![
-                                (
-                                    ("name").to_string(),
-                                    serde_json::to_value(&("落盤対策")).unwrap(),
-                                ),
-                                (
-                                    ("remaining").to_string(),
-                                    serde_json::to_value(&(1800.0)).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )
-                    .unwrap(),
-                )]
-                .into_iter()
-                .collect(),
-            )),
+            self._status(HashMap::from([(
+                "active_effect_details".to_string(),
+                serde_json::to_value(
+                    &(vec![serde_json::Value::Object(
+                        vec![
+                            (
+                                ("name").to_string(),
+                                serde_json::to_value(&("落盤対策")).unwrap(),
+                            ),
+                            (
+                                ("remaining").to_string(),
+                                serde_json::to_value(&(1800.0)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )]),
+                )
+                .unwrap(),
+            )])),
             false,
         );
         let mut fields = embed
@@ -10059,14 +10109,10 @@ impl MoneyPanelNextStepTest {
     }
     pub fn test_party_count_field(&mut self) {
         let mut embed = status_embed(
-            self._status(serde_json::Value::Object(
-                vec![(
-                    ("party_count").to_string(),
-                    serde_json::to_value(&(3)).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
-            )),
+            self._status(HashMap::from([(
+                "party_count".to_string(),
+                serde_json::to_value(&(3)).unwrap(),
+            )])),
             false,
         );
         let mut fields = embed
@@ -10084,6 +10130,11 @@ pub struct AssetRankingTest {
     pub __base: __XlateTestCase,
 }
 impl AssetRankingTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -10280,6 +10331,11 @@ pub struct WiringTest {
     pub __base: __XlateTestCase,
 }
 impl WiringTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -10397,8 +10453,7 @@ impl WiringTest {
     }
     pub fn test_rankings_view_has_asset_target(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): RankingsView (tests/test_next_impl.py:896:8)
-        let mut values = RankingsView
-            .TARGETS
+        let mut values = crate::core::general::entry::RankingsView::__classvar_TARGETS()
             .into_iter()
             .filter_map(|__comp_item| {
                 let (_label, v) = __comp_item.clone();

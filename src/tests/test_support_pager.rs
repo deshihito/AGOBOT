@@ -302,6 +302,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4680,11 +4690,14 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeResponse {
     pub edits: Vec<HashMap<String, Value>>,
 }
 impl FakeResponse {
+    pub fn __xlate_placeholder() -> Self {
+        Self { edits: Vec::new() }
+    }
     pub fn new() -> Self {
         let mut __this = Self { edits: Vec::new() };
         __this.edits = Vec::<HashMap<String, Value>>::new();
@@ -4732,6 +4745,11 @@ pub struct StaleGenreShortcutTest {
     pub __base: __XlateTestCase,
 }
 impl StaleGenreShortcutTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4798,6 +4816,11 @@ pub struct ShortcutManageDeleteTest {
     pub __base: __XlateTestCase,
 }
 impl ShortcutManageDeleteTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

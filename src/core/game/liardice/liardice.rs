@@ -763,7 +763,7 @@ pub fn is_legal_raise(prev: Option<(i64, i64)>, new: (i64, i64)) -> bool {
     count > pcount || (count == pcount && face > pface)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct LiarDiceGame {
     pub players: Vec<i64>,
     pub rng: Option<Value>,
@@ -777,6 +777,20 @@ pub struct LiarDiceGame {
     pub last_result: Option<Value>,
 }
 impl LiarDiceGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: Vec::new(),
+            rng: None,
+            dice_count: std::collections::HashMap::new(),
+            hands: std::collections::HashMap::new(),
+            bid: None,
+            bidder: None,
+            turn_index: None,
+            round_starter: None,
+            winner: None,
+            last_result: None,
+        }
+    }
     pub fn new(players: Vec<i64>, rng: Value) -> Self {
         let mut __this = Self {
             players: Vec::new(),

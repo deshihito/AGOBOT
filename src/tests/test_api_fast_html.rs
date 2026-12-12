@@ -4623,12 +4623,18 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: project import `api.app` has unresolved symbol(s): app (tests/test_api_fast_html.py:18:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeCursor {
     pub connection: Option<Value>,
     pub rows: Vec<Value>,
 }
 impl _FakeCursor {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            connection: None,
+            rows: Vec::new(),
+        }
+    }
     pub fn new(connection: Value) -> Self {
         let mut __this = Self {
             connection: None,
@@ -4652,7 +4658,7 @@ impl _FakeCursor {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeConnection {}
 impl _FakeConnection {
     pub fn __xlate_placeholder() -> Self {
@@ -4668,7 +4674,7 @@ impl _FakeConnection {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakePool {
     pub opened: bool,
 }
@@ -4700,6 +4706,14 @@ pub struct FastHtmlEndpointsRemovedTest {
     pub client: Option<Value>,
 }
 impl FastHtmlEndpointsRemovedTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            env: None,
+            pool_patch: None,
+            client: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4749,9 +4763,15 @@ impl FastHtmlEndpointsRemovedTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.env = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        self.env = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         self.env.start();
-        self.pool_patch = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        self.pool_patch = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.patch is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         self.pool_patch.start();
         self.client = Some(serde_json::to_value(&(TestClient(app))).unwrap());
         self.client.__enter__();

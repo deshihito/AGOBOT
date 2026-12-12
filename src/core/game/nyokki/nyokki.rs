@@ -883,7 +883,7 @@ pub fn __data__DECLARATION_RE() -> &'static __XlatePattern {
 
 // UNIMPLEMENTED: function `parse_declaration` has unannotated parameter(s): text (core/game/nyokki/nyokki.py:42:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct NyokkiSession {
     pub players: Option<Value>,
     pub cpu_ids: Option<Value>,
@@ -905,6 +905,28 @@ pub struct NyokkiSession {
     pub _cpu_plans: Value,
 }
 impl NyokkiSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: None,
+            cpu_ids: None,
+            rng: None,
+            outs: None,
+            eliminated: std::collections::HashSet::new(),
+            round_no: 0i64,
+            finished: false,
+            champions: None,
+            draw: false,
+            active: None,
+            escaped: std::collections::HashSet::new(),
+            round_out: std::collections::HashSet::new(),
+            target: 0i64,
+            pending: None,
+            window_start: 0.0f64,
+            extended: false,
+            round_over: false,
+            _cpu_plans: serde_json::Value::Null,
+        }
+    }
     pub fn new(player_ids: Value, cpu_ids: Value, rng: Option<__XlateRandom>) -> Self {
         let mut __this = Self {
             players: None,

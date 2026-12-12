@@ -182,13 +182,13 @@ pub fn _now_ms() -> i64 {
 
 // UNIMPLEMENTED: class WorldBoxLinkSettingsView: inheritance from discord.ui.View is not supported in v1 (core/support/worldbox/link_panel.py:88:0)
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct WorldBoxLinkSupportMixin {}
 impl WorldBoxLinkSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: return type of `show_worldbox_link_settings` cannot be determined uniquely from its return statements (core/support/worldbox/link_panel.py:246:4)
+    // UNIMPLEMENTED: function `show_worldbox_link_settings` has unannotated parameter(s): interaction (core/support/worldbox/link_panel.py:246:4)
 }
 
 fn main() {}

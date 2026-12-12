@@ -368,27 +368,39 @@ pub fn default_path() -> PathBuf {
 
 // UNIMPLEMENTED: function `get_earthquake_settings` has unannotated parameter(s): store, guild_id (core/support/earthquake/store.py:44:0)
 
+#[derive(Clone)]
 pub struct PostedEvents {
     pub _path: PathBuf,
     pub _lock: std::sync::Arc<__XlateLock>,
     pub _state: Option<Value>,
 }
 impl PostedEvents {
-    pub fn new(path: Option<PathBuf>) -> Self {
+    pub fn __xlate_placeholder() -> Self {
         Self {
-            _path: if path.is_some() {
-                std::path::PathBuf::from(path.clone().unwrap())
-            } else {
-                default_path()
-            },
+            _path: std::path::PathBuf::new(),
             _lock: __XlateLock::new(),
             _state: None,
         }
     }
-    pub fn path(&self) -> PathBuf {
+    pub fn new(path: Option<PathBuf>) -> Self {
+        let mut __this = Self {
+            _path: std::path::PathBuf::new(),
+            _lock: __XlateLock::new(),
+            _state: None,
+        };
+        __this._path = if path.is_some() {
+            std::path::PathBuf::from(path.clone().unwrap())
+        } else {
+            default_path()
+        };
+        __this._lock = __XlateLock::new();
+        __this._state = None;
+        __this
+    }
+    pub fn path(&mut self) -> PathBuf {
         self._path.clone()
     }
-    pub fn load(&self) -> Value {
+    pub fn load(&mut self) -> Value {
         let __lock_0 = {
             let __l = (self._lock).clone();
             __l.acquire();
@@ -408,7 +420,7 @@ impl PostedEvents {
             .collect::<std::collections::HashMap<_, _>>();
         drop(__lock_0);
     }
-    pub fn _read(&self) -> Value {
+    pub fn _read(&mut self) -> Value {
         let mut raw: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
@@ -511,7 +523,7 @@ impl PostedEvents {
                 .collect::<serde_json::Map<_, _>>(),
         )
     }
-    pub fn save(&self, state: &Value) {
+    pub fn save(&mut self, state: &Value) {
         let __lock_6 = {
             let __l = (self._lock).clone();
             __l.acquire();

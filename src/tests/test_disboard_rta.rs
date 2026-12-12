@@ -148,6 +148,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -772,6 +781,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -2820,6 +2839,11 @@ pub struct BumpRtaDetectionTest {
     pub __base: __XlateTestCase,
 }
 impl BumpRtaDetectionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2942,9 +2966,7 @@ impl BumpRtaDetectionTest {
         );
     }
     pub fn test_disoku_embed_is_separate_up_event(&mut self) {
-        let mut event = detect_event(
-            self.make_disoku_message(serde_json::Value::Object(vec![].into_iter().collect())),
-        );
+        let mut event = detect_event(self.make_disoku_message(HashMap::new()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2996,6 +3018,11 @@ pub struct BumpRtaCogTest {
     pub __base: __XlateTestCase,
 }
 impl BumpRtaCogTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3143,11 +3170,7 @@ impl BumpRtaCogTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut names = SupportCog
-            .__cog_app_commands__
-            .into_iter()
-            .map(|command| command.name)
-            .collect::<Vec<_>>();
+        let mut names = todo!("UNIMPLEMENTED: attribute `__cog_app_commands__` of class `SupportCog` is not a proven associated item (nested classes are not emitted as Rust types)").into_iter().map(|command| command.name).collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

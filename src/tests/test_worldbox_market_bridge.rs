@@ -5122,6 +5122,11 @@ pub struct ParseMarketOpTest {
     pub __base: __XlateTestCase,
 }
 impl ParseMarketOpTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5470,11 +5475,14 @@ impl ParseMarketOpTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeKV {
     pub records: Option<Value>,
 }
 impl FakeKV {
+    pub fn __xlate_placeholder() -> Self {
+        Self { records: None }
+    }
     pub fn new(records: Value) -> Self {
         let mut __this = Self { records: None };
         __this.records = Some(
@@ -5507,6 +5515,11 @@ pub struct PollOnceTest {
     pub __base: __XlateTestCase,
 }
 impl PollOnceTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5881,7 +5894,161 @@ impl PollOnceTest {
     }
 }
 
-// UNIMPLEMENTED: class SnapshotAndConvertTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_worldbox_market_bridge.py:156:0)
+pub struct SnapshotAndConvertTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::general::market::market::MarketStore,
+}
+impl SnapshotAndConvertTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::general::market::market::MarketStore::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::general::market::market::MarketStore::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "test_snapshot_shape" => __xlate_catch(|| {
+                            self.test_snapshot_shape();
+                        }),
+                        "test_convert_moves_from_pool_and_keeps_supply" => __xlate_catch(|| {
+                            self.test_convert_moves_from_pool_and_keeps_supply();
+                        }),
+                        "test_convert_rejects_more_than_pool" => __xlate_catch(|| {
+                            self.test_convert_rejects_more_than_pool();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        self.store = crate::core::general::market::market::MarketStore::new(
+            std::path::PathBuf::from(self.tmp.name()).join("market.json"),
+            { None },
+            20,
+            60.0,
+        );
+    }
+    pub fn tearDown(&mut self) {
+        self.tmp.cleanup();
+    }
+    pub fn test_snapshot_shape(&mut self) {
+        let mut snap =
+            crate::core::general::market::worldbox_bridge::build_snapshot(self.store, { None });
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(snap)),
+                __XlatePyVal::Str(("rate").to_string()),
+            ),
+            __XlatePyVal::Float((crate::core::general::market::market::ANCHOR_RATE)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("history").to_string()),
+            __xlate_py_from_json(&(snap)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("balances").to_string()),
+            __xlate_py_from_json(&(snap)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(snap)),
+                __XlatePyVal::Str(("halted").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_cmp(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(snap)),
+                __XlatePyVal::Str(("tradeCapAga").to_string()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            "greater",
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_convert_moves_from_pool_and_keeps_supply(&mut self) {
+        let mut result = self.store.apply_convert("12345".to_string(), 3.0);
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(result)),
+                __XlatePyVal::Str(("balance").to_string()),
+            ),
+            __XlatePyVal::Float((3.0)),
+            self.__base.long_message,
+            None,
+        );
+        let mut state = self.store.snapshot();
+        let mut held = (state)
+            .get("balances")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "balances")))
+            .clone()
+            .as_object()
+            .unwrap()
+            .values()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+            .iter()
+            .cloned()
+            .sum::<i64>();
+        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+    }
+    pub fn test_convert_rejects_more_than_pool(&mut self) {
+        let __ut_res_37 = __xlate_catch(|| {
+            self.store.apply_convert(
+                "12345".to_string(),
+                crate::core::general::market::market::TOTAL_TOKEN_SUPPLY + 1.0,
+            );
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_37,
+            "TradeError",
+            "TradeError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -5918,6 +6085,14 @@ pub fn main() {
                                 "test_pending_buy_becomes_done_and_snapshot_published",
                                 "test_snapshot_key_is_not_treated_as_op",
                                 "test_stale_processing_becomes_failed",
+                            ],
+                        ),
+                        (
+                            "SnapshotAndConvertTest",
+                            &[
+                                "test_convert_moves_from_pool_and_keeps_supply",
+                                "test_convert_rejects_more_than_pool",
+                                "test_snapshot_shape",
                             ],
                         ),
                     ],
@@ -6724,6 +6899,344 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_stale_processing_becomes_failed (tests.test_worldbox_market_bridge.PollOnceTest.test_stale_processing_becomes_failed)", "tests.test_worldbox_market_bridge.PollOnceTest.test_stale_processing_becomes_failed", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_worldbox_market_bridge",
+                "SnapshotAndConvertTest",
+                "test_convert_moves_from_pool_and_keeps_supply",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_worldbox_market_bridge",
+                "SnapshotAndConvertTest",
+                "test_convert_rejects_more_than_pool",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_worldbox_market_bridge",
+                "SnapshotAndConvertTest",
+                "test_snapshot_shape",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_worldbox_market_bridge",
+                        "SnapshotAndConvertTest",
+                        "test_convert_moves_from_pool_and_keeps_supply",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_convert_moves_from_pool_and_keeps_supply (tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_convert_moves_from_pool_and_keeps_supply)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_convert_moves_from_pool_and_keeps_supply (tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_convert_moves_from_pool_and_keeps_supply)", "tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_convert_moves_from_pool_and_keeps_supply", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SnapshotAndConvertTest::new();
+                        __ut_case.__base.test_id = "tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_convert_moves_from_pool_and_keeps_supply".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_convert_moves_from_pool_and_keeps_supply();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_convert_moves_from_pool_and_keeps_supply (tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_convert_moves_from_pool_and_keeps_supply)", "tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_convert_moves_from_pool_and_keeps_supply", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_worldbox_market_bridge",
+                        "SnapshotAndConvertTest",
+                        "test_convert_rejects_more_than_pool",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_convert_rejects_more_than_pool (tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_convert_rejects_more_than_pool)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_convert_rejects_more_than_pool (tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_convert_rejects_more_than_pool)", "tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_convert_rejects_more_than_pool", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SnapshotAndConvertTest::new();
+                        __ut_case.__base.test_id = "tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_convert_rejects_more_than_pool".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_convert_rejects_more_than_pool();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_convert_rejects_more_than_pool (tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_convert_rejects_more_than_pool)", "tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_convert_rejects_more_than_pool", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_worldbox_market_bridge",
+                        "SnapshotAndConvertTest",
+                        "test_snapshot_shape",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_snapshot_shape (tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_snapshot_shape)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_snapshot_shape (tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_snapshot_shape)", "tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_snapshot_shape", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SnapshotAndConvertTest::new();
+                        __ut_case.__base.test_id = "tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_snapshot_shape".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_snapshot_shape();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_snapshot_shape (tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_snapshot_shape)", "tests.test_worldbox_market_bridge.SnapshotAndConvertTest.test_snapshot_shape", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

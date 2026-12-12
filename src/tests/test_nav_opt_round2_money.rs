@@ -2260,6 +2260,11 @@ pub struct DiceNamingTest {
     pub __base: __XlateTestCase,
 }
 impl DiceNamingTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2326,6 +2331,11 @@ pub struct MoneyPanelCleanupTest {
     pub __base: __XlateTestCase,
 }
 impl MoneyPanelCleanupTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2404,7 +2414,8 @@ impl MoneyPanelCleanupTest {
     pub fn test_placeholder_style(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelView (tests/test_nav_opt_round2_money.py:46:8)
         // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_nav_opt_round2_money.py:47:8)
-        let mut view = MoneyPanelView.__new__(MoneyPanelView);
+        let mut view =
+            crate::core::general::money_panel::cog::MoneyPanelView::__xlate_placeholder();
         view.category = "home";
         view.cog = ();
         view.user_id = 1;

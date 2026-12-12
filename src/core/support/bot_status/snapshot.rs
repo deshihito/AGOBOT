@@ -1520,7 +1520,7 @@ pub fn collect_cmd_hours() -> HashMap<String, i64> {
 pub async fn write_snapshot(
     bot: &Value,
     started_at: Option<__XlateDatetime>,
-    kv: Option<KVStore>,
+    kv: Option<crate::core::support::storage::KVStore>,
 ) -> Value {
     let mut snapshot = collect_snapshot(bot, started_at, { None });
     let mut store = {

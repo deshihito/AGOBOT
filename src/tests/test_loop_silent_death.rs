@@ -238,6 +238,79 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2284,14 +2357,14 @@ pub use crate::core::support::sns::SnsSupportMixin;
 // project import `core.vc` resolved via crate::
 
 pub use crate::core::vc::radio::save_radio_settings;
-// UNIMPLEMENTED: project import `core.vc.radio` has unresolved symbol(s): RadioCog (tests/test_loop_silent_death.py:29:0)
+pub use crate::core::vc::radio::RadioCog;
 
 // project import `core.vc.globalvc` resolved via crate::
 
 pub use crate::tests::test_radio::FakeGuild;
 // UNIMPLEMENTED: project import `tests.test_radio` has unresolved symbol(s): use_temp_settings (tests/test_loop_silent_death.py:31:0)
 
-// UNIMPLEMENTED: project import `tests.test_voice_session` has unresolved symbol(s): make_bot (tests/test_loop_silent_death.py:32:0)
+pub use crate::tests::test_voice_session::make_bot;
 
 // UNIMPLEMENTED: return type of `failing_store` cannot be determined uniquely from its return statements (tests/test_loop_silent_death.py:35:0)
 
@@ -2301,6 +2374,11 @@ pub struct SnsPollSurvivalTest {
     pub __base: __XlateTestCase,
 }
 impl SnsPollSurvivalTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2366,13 +2444,20 @@ impl SnsPollSurvivalTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `make_cog` cannot be determined uniquely from its return statements (tests/test_loop_silent_death.py:65:4)
+    pub fn make_cog(&mut self) -> crate::core::support::sns::SnsSupportMixin {
+        let mut obj = crate::core::support::sns::SnsSupportMixin::__xlate_placeholder();
+        obj.bot = __XlateNamespace::new(vec![(
+            "guilds".to_string(),
+            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+        )]);
+        obj
+    }
     pub async fn test_poll_survives_settings_load_failure(&mut self) {
         let mut obj = self.make_cog();
         let mut store = failing_store();
         crate::core::support::guild_settings::set_store(store);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        (SnsSupportMixin.sns_poll.coro(obj)).await;
+        (crate::core::support::sns::SnsSupportMixin::sns_poll.coro(obj)).await;
     }
 }
 
@@ -2380,6 +2465,11 @@ pub struct QuestPollSurvivalTest {
     pub __base: __XlateTestCase,
 }
 impl QuestPollSurvivalTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2445,7 +2535,15 @@ impl QuestPollSurvivalTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `make_cog` cannot be determined uniquely from its return statements (tests/test_loop_silent_death.py:79:4)
+    pub fn make_cog(&mut self) -> crate::core::support::quest::QuestSupportMixin {
+        let mut obj = crate::core::support::quest::QuestSupportMixin::__xlate_placeholder();
+        obj.bot = __XlateNamespace::new(vec![(
+            "guilds".to_string(),
+            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+        )]);
+        obj._quest = todo!("UNIMPLEMENTED: unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)");
+        obj
+    }
     pub async fn test_poll_survives_settings_load_failure(&mut self) {
         let mut obj = self.make_cog();
         let mut store = failing_store();
@@ -2459,6 +2557,11 @@ pub struct RadioSupervisorSurvivalTest {
     pub __base: __XlateTestCase,
 }
 impl RadioSupervisorSurvivalTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2580,7 +2683,7 @@ impl RadioSupervisorSurvivalTest {
         cog.start_radio = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         // UNIMPLEMENTED: function `_has_radio` has unannotated parameter(s): gid (tests/test_loop_silent_death.py:117:8)
         cog.session_has_radio = todo!("UNIMPLEMENTED: unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)");
-        (RadioCog._supervisor.coro(cog)).await;
+        (crate::core::vc::radio::RadioCog::_supervisor.coro(cog)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2595,6 +2698,11 @@ pub struct WorldBoxDiscordLoopSurvivalTest {
     pub __base: __XlateTestCase,
 }
 impl WorldBoxDiscordLoopSurvivalTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

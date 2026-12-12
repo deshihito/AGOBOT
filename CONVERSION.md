@@ -2,9 +2,9 @@
 
 変換元：deshihito/BOT main `efb87c4`（Python 922 本。
 前回変換元 `0b5528a` との差分は web の tsx 3 件のみで、Python は同一）
-エンジン：deshihito/code-xlate main `ea7997e`（PR #36 マージ済み）、
+エンジン：deshihito/code-xlate main `35f1080`（PR #37・#38 マージ済み）、
 Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
-変換時間：52.1 秒（922 本）
+変換時間：47.3 秒（922 本）
 
 ## 1. カバレッジ
 
@@ -12,51 +12,51 @@ Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 |---|---|---|
 | Python ファイル | 922 | 922 |
 | 変換成功 | 922（失敗 0） | 922（失敗 0） |
-| 総ノード数 | 266,960 | 76,737 |
-| 変換済みノード | 251,564（94.23%） | 57,646（75.12%） |
-| うち full | 237,280 | 51,489 |
-| うち partial | 14,284 | 6,157 |
-| 未対応ノード | 15,396（5.77%） | 19,091（24.88%） |
+| 総ノード数 | 308,680 | 76,737 |
+| 変換済みノード | 291,281（94.36%） | 57,646（75.12%） |
+| うち full | 275,188 | 51,489 |
+| うち partial | 16,093 | 6,157 |
+| 未対応ノード | 17,399（5.64%） | 19,091（24.88%） |
 | LLM が埋めた箇所 | 0 | 0 |
 
 総ノード数の減少はエンジン側の会計統一（code-xlate PR #11）によるもので、
-PR #36 でassert引数型の証明（型専用モジュールチェーン解決・注釈マッピング・構造的PyVal評価）を追加。総ノード増は新規変換assert部分木と解放された関数本体の実ノード。
+PR #37・#38 で中間基底クラス継承（unittest flatten・cross-module基底・placeholder完全化）を追加。総ノード増（+41,720）と未対応増は、本体未計上だったUT/View/Cogクラス群のmethod本体が計上対象になった解禁分。
 
 ### 未対応ノードの上位カテゴリ（ノード種別）
 
 | ノード | 件数 |
 |---|---|
-| Call | 5,535 |
-| Function | 2,881 |
-| Import | 2,470 |
-| MethodCall | 2,335 |
-| Class | 802 |
-| Try | 313 |
-| With | 286 |
-| Assign | 229 |
-| Slice | 98 |
-| JoinedStr | 67 |
-| Decorator | 67 |
+| Call | 6,910 |
+| Function | 3,104 |
+| Import | 2,458 |
+| MethodCall | 2,659 |
+| Class | 595 |
+| Try | 339 |
+| With | 375 |
+| Assign | 361 |
+| Slice | 107 |
+| JoinedStr | 68 |
+| Decorator | 74 |
 | AnnAssign | 54 |
 
 ### 未対応の理由 上位
 
 | 件数 | 理由 |
 |---|---|
-| 2,277 | argument type cannot be proven for assertion comparison |
-| 444 | keyword arguments are not supported |
-| 401 | import `discord` has no Rust mapping |
-| 342 | unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model) |
+| 2,951 | argument type cannot be proven for assertion comparison |
+| 594 | unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model) |
+| 504 | keyword arguments are not supported |
+| 402 | import `discord` has no Rust mapping |
+| 318 | `with` context manager is unsupported |
 | 269 | import `discord.ext` has no Rust mapping |
-| 243 | `with` context manager is unsupported |
+| 244 | isinstance target/class is not statically known |
 | 223 | method `get` has no rule |
-| 185 | isinstance target/class is not statically known |
-| 160 | unittest.mock is unsupported (mock patching requires indirection the converter does not model) |
-| 137 | unknown function `getattr` (no rule; not defined in this module) |
-| 115 | `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) |
-| 108 | PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical) |
-| 98 | slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported |
-| 97 | inheritance from discord.ui.View is not supported in v1 |
+| 201 | method `assert_awaited_once` has no rule |
+| 161 | unittest.mock is unsupported (mock patching requires indirection the converter does not model) |
+| 161 | unknown function `getattr` (no rule; not defined in this module) |
+| 145 | method `assert_not_awaited` has no rule |
+| 138 | addCleanup callable form is unsupported |
+| 129 | `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) |
 
 ファイル単位の全内訳は `conversion-reports/` と `conversion-summary.json`。
 
@@ -68,8 +68,8 @@ PR #36 でassert引数型の証明（型専用モジュールチェーン解決�
 
 ## 3. ビルド到達点（cargo check）
 
-- 結果：失敗。フル cargo check はVMで完走不可。シャード指数（K=16、batch13較正比1.169）18,960、較正推定 約16,200件、エラー密度7.54%。指数の微増（+62）は変換済みノード+1.54%の露出増によるもので密度は低下。
-- エラーのあるファイルはシャード計測で 779 本（シャード起因の未解決参照を含む指数計測のため絶対数ではない）。
+- 結果：失敗。フル cargo check はVMで完走不可。シャード指数（K=16、batch13較正比1.169）21,150、較正推定 約18,100件、エラー密度7.26%。指数増は本体解禁による変換済み+15.8%の露出増の範囲内で密度は低下。serde依存追加に伴い計測用rustc argvを再キャプチャ済み。
+- エラーのあるファイルはシャード計測で 777 本（シャード起因の未解決参照を含む指数計測のため絶対数ではない）。
 - `cargo test` はビルドが通らないため実行段階に未到達。
 - 依存はエンジン生成の `Cargo.toml` 通り：regex / serde_json / zip。
 
@@ -77,14 +77,14 @@ PR #36 でassert引数型の証明（型専用モジュールチェーン解決�
 
 | コード | 件数 | 内容 |
 |---|---|---|
-| E0425 | 7,630 | 未解決の名前（未対応 import・未変換項目の参照、シャード起因含む） |
-| E0432 | 2,677 | 未解決の import（シャード起因含む） |
-| E0599 | 1,892 | メソッドなし |
-| E0308 | 1,807 | 型不一致 |
-| E0277 | 1,508 | トレイト未実装 |
-| E0609 | 1,031 | フィールドなし |
-| E0433 | 954 | 未解決のモジュール/クレート |
-| その他 | 461 | E0369 / E0606 / E0605 / E0061 / E0608 等 |
+| E0425 | 9,626 | 未解決の名前（未対応 import・未変換項目の参照、シャード起因含む） |
+| E0432 | 2,610 | 未解決の import（シャード起因含む） |
+| E0599 | 2,170 | メソッドなし |
+| E0308 | 1,884 | 型不一致 |
+| E0277 | 540 | トレイト未実装 |
+| E0609 | 1,258 | フィールドなし |
+| E0433 | 1,548 | 未解決のモジュール/クレート |
+| その他 | 514 | E0369 / E0606 / E0605 / E0061 / E0608 等 |
 
 ## 4. 前回からの構成差分
 

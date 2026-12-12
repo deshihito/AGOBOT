@@ -1040,6 +1040,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -5424,6 +5434,11 @@ pub struct TruncateTextTests {
     pub __base: __XlateTestCase,
 }
 impl TruncateTextTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5523,6 +5538,11 @@ pub struct PyFileTreeTests {
     pub __base: __XlateTestCase,
 }
 impl PyFileTreeTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5627,6 +5647,11 @@ pub struct LimitFieldValueTests {
     pub __base: __XlateTestCase,
 }
 impl LimitFieldValueTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5683,7 +5708,7 @@ impl LimitFieldValueTests {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeTyping {}
 impl _FakeTyping {
     pub fn __xlate_placeholder() -> Self {
@@ -5701,6 +5726,11 @@ pub struct AllStatsEmbedTests {
     pub __base: __XlateTestCase,
 }
 impl AllStatsEmbedTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5845,6 +5875,11 @@ pub struct GgrksTests {
     pub __base: __XlateTestCase,
 }
 impl GgrksTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5907,7 +5942,10 @@ impl GgrksTests {
     pub async fn test_keyword_is_url_encoded(&mut self) {
         let mut cog = GoogleSearch(__XlateNamespace::new(vec![]));
         let mut sent = vec![];
-        let mut ctx = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut ctx = __XlateNamespace::new(vec![("send".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         (cog.ggrks.callback(cog, ctx)).await;
         let mut embed = __xlate_index(&sent, 0 as i64)[1 as usize]["embed"];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

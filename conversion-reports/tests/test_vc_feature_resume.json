@@ -2,9 +2,9 @@
  "source": "tests/test_vc_feature_resume.py",
  "from": "python",
  "to": "rust",
- "total": 275,
- "full": 223,
- "partial": 33,
+ "total": 427,
+ "full": 375,
+ "partial": 35,
  "unsupported": [
   {
    "src": "tests/test_vc_feature_resume.py:21:0",
@@ -77,18 +77,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_vc_feature_resume.py:140:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_vc_feature_resume.py:175:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from StoreTestCase is not supported in v1"
   },
   {
    "src": "tests/test_vc_feature_resume.py:208:0",
@@ -249,6 +237,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_vc_feature_resume.py:142:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
    "src": "tests/test_vc_feature_resume.py:151:0",
    "node": "Function",
    "rule": "param-type-inference",
@@ -313,6 +307,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

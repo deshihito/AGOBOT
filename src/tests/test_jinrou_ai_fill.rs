@@ -908,6 +908,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -5290,24 +5300,27 @@ pub use crate::core::game::jinrou::lifecycle::LifecycleMixin;
 
 // UNIMPLEMENTED: function `member` has unannotated parameter(s): uid, name (tests/test_jinrou_ai_fill.py:19:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub sent: Vec<Value>,
     pub guild: __XlateNamespace,
 }
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            sent: Vec::new(),
+            guild: __XlateNamespace::new(Vec::new()),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             sent: Vec::new(),
-            guild: __XlateNamespace::new(),
+            guild: __XlateNamespace::new(Vec::new()),
         };
         __this.sent = Vec::<serde_json::Value>::new();
         __this.guild = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(777)).unwrap()),
-            (
-                "get_member".to_string(),
-                serde_json::to_value(&(|uid| ())).unwrap(),
-            ),
+            ("get_member".to_string(), serde_json::Value::Null),
         ]);
         __this
     }
@@ -5316,7 +5329,7 @@ impl FakeChannel {
     }
 }
 
-pub fn make_ai_game(humans: i64, seed: i64) -> JinrouGame {
+pub fn make_ai_game(humans: i64, seed: i64) -> crate::core::game::jinrou::game::JinrouGame {
     let mut game = JinrouGame::new();
     game.ai_fill = true;
     game.game_channel = FakeChannel::new();
@@ -5351,7 +5364,7 @@ pub fn make_ai_game(humans: i64, seed: i64) -> JinrouGame {
     game
 }
 
-pub fn role_of(game: JinrouGame, role: String) -> Value {
+pub fn role_of(game: crate::core::game::jinrou::game::JinrouGame, role: String) -> Value {
     game.players
         .iter()
         .cloned()
@@ -5376,6 +5389,11 @@ pub struct FillAndRolesTest {
     pub __base: __XlateTestCase,
 }
 impl FillAndRolesTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5568,6 +5586,11 @@ pub struct ContextIsolationTest {
     pub __base: __XlateTestCase,
 }
 impl ContextIsolationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5790,6 +5813,11 @@ pub struct ParseResponseTest {
     pub __base: __XlateTestCase,
 }
 impl ParseResponseTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5976,6 +6004,11 @@ pub struct FallbackTest {
     pub __base: __XlateTestCase,
 }
 impl FallbackTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6104,6 +6137,11 @@ pub struct OrchestrationFallbackTest {
     pub __base: __XlateTestCase,
 }
 impl OrchestrationFallbackTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6351,6 +6389,11 @@ pub struct EloGuardTest {
     pub __base: __XlateTestCase,
 }
 impl EloGuardTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6412,7 +6455,7 @@ impl EloGuardTest {
     }
     pub async fn test_ai_game_skips_elo(&mut self) {
         // UNIMPLEMENTED: project import `core.game.jinrou.entry` has unresolved symbol(s): JinrouCog (tests/test_jinrou_ai_fill.py:221:8)
-        let mut cog = JinrouCog.__new__(JinrouCog);
+        let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `JinrouCog` is not a proven associated item (nested classes are not emitted as Rust types)");
         let mut game = make_ai_game(2, 7);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_jinrou_ai_fill.py:224:8)
     }
@@ -6422,6 +6465,11 @@ pub struct SnapshotAiTest {
     pub __base: __XlateTestCase,
 }
 impl SnapshotAiTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

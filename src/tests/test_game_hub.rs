@@ -4654,9 +4654,9 @@ pub use crate::core::support::panel_v2::PanelLayoutView;
 
 pub struct GameHubTest {
     pub __base: __XlateTestCase,
-    pub guild: FakeGuild,
-    pub channel: FakeChannel,
-    pub host: FakeMember,
+    pub guild: crate::tests::game_fakes::FakeGuild,
+    pub channel: crate::tests::game_fakes::FakeChannel,
+    pub host: crate::tests::game_fakes::FakeMember,
     pub bot: HubBot,
     pub hub: Option<Value>,
     pub jinrou: Option<Value>,
@@ -4674,20 +4674,35 @@ pub struct GameHubTest {
     pub daifugo: Option<Value>,
 }
 impl GameHubTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: FakeChannel::__xlate_placeholder(),
+            host: FakeMember::__xlate_placeholder(),
+            bot: HubBot::new(Vec::new()),
+            hub: None,
+            jinrou: None,
+            wordwolf: None,
+            uno: None,
+            doubt: None,
+            ngword: None,
+            shiritori: None,
+            janken: None,
+            wordle: None,
+            shinkei: None,
+            babanuki: None,
+            guess: None,
+            flash: None,
+            daifugo: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             guild: crate::tests::game_fakes::FakeGuild::new(0i64),
-            channel: crate::tests::game_fakes::FakeChannel::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                String::new(),
-            ),
-            host: crate::tests::game_fakes::FakeMember::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-            ),
+            channel: FakeChannel::__xlate_placeholder(),
+            host: FakeMember::__xlate_placeholder(),
             bot: HubBot::new(Vec::new()),
             hub: None,
             jinrou: None,
@@ -5108,7 +5123,7 @@ impl GameHubTest {
             .unwrap(),
         );
     }
-    pub async fn open_hub(&mut self) -> FakeMessage {
+    pub async fn open_hub(&mut self) -> crate::tests::game_fakes::FakeMessage {
         let mut inter = FakeInteraction::new(
             self.host,
             self.channel,
@@ -5192,7 +5207,7 @@ impl GameHubTest {
             .unwrap()
             .iter()
         {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (key, heading, command) escape into enclosing scope (tests/test_game_hub.py:105:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (command, key, heading) escape into enclosing scope (tests/test_game_hub.py:105:12)
         }
     }
     pub async fn test_hub_lists_all_games(&mut self) {
@@ -5245,7 +5260,7 @@ impl GameHubTest {
     }
     pub async fn test_detail_and_rules_for_every_game(&mut self) {
         for game_id in (GAME_ORDER).iter().cloned() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (back, message, inter, back_panel, labels, rules) escape into enclosing scope (tests/test_game_hub.py:142:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, back, back_panel, message, rules, labels) escape into enclosing scope (tests/test_game_hub.py:142:12)
         }
     }
     pub async fn test_global_mode_only_on_jinrou(&mut self) {
@@ -5385,7 +5400,7 @@ impl GameHubTest {
             let __t = (("participant".to_string(), "admin".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (user, g, message) escape into enclosing scope (tests/test_game_hub.py:206:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (g, message, user) escape into enclosing scope (tests/test_game_hub.py:206:12)
         }
     }
     pub async fn test_jinrou_end_refused_for_outsider(&mut self) {
@@ -5440,7 +5455,7 @@ impl GameHubTest {
                 crate::core::game::flash::cog::FlashModal,
             ),
         ) {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, message) escape into enclosing scope (tests/test_game_hub.py:233:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (message, inter) escape into enclosing scope (tests/test_game_hub.py:233:12)
         }
     }
     pub async fn test_recruit_jinrou_opens_local_setup(&mut self) {

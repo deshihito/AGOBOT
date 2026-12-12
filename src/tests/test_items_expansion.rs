@@ -6285,13 +6285,20 @@ pub fn __data_NEW_EFFECT_ITEMS() -> &'static Value {
 
 // UNIMPLEMENTED: class _GamblingRandom: inheritance from random.Random is not supported in v1 (tests/test_items_expansion.py:61:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _MiningRng {
     pub _ints: Option<Value>,
     pub _floats: Option<Value>,
     pub _uniform_value: Option<Value>,
 }
 impl _MiningRng {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _ints: None,
+            _floats: None,
+            _uniform_value: None,
+        }
+    }
     pub fn new(ints: Value, floats: Value, uniform_value: Value) -> Self {
         let mut __this = Self {
             _ints: None,
@@ -6352,11 +6359,16 @@ impl _MiningRng {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeWallet {
     pub balances: HashMap<String, i64>,
 }
 impl _FakeWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            balances: std::collections::HashMap::new(),
+        }
+    }
     pub fn new(balances: HashMap<String, i64>) -> Self {
         let mut __this = Self {
             balances: std::collections::HashMap::new(),
@@ -6375,11 +6387,14 @@ impl _FakeWallet {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
     pub _cogs: Option<Value>,
 }
 impl _FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _cogs: None }
+    }
     pub fn new(cogs: Value) -> Self {
         let mut __this = Self { _cogs: None };
         __this._cogs = Some(cogs);
@@ -6390,7 +6405,7 @@ impl _FakeBot {
     }
 }
 
-pub fn _item_store(tmp: String) -> ItemStore {
+pub fn _item_store(tmp: String) -> crate::core::general::items::items::ItemStore {
     crate::core::general::items::items::ItemStore::new(
         std::path::PathBuf::from(tmp).join("items.json"),
         Some(__XlateRandom::new_seeded(42)),
@@ -6399,7 +6414,9 @@ pub fn _item_store(tmp: String) -> ItemStore {
     )
 }
 
-pub fn _economy_store(tmp: String) -> EconomyPoolStore {
+pub fn _economy_store(
+    tmp: String,
+) -> crate::core::general::circulation::economy_pool::EconomyPoolStore {
     crate::core::general::circulation::economy_pool::EconomyPoolStore::new(
         std::path::PathBuf::from(tmp).join("economy_pool.json"),
         20,
@@ -6409,7 +6426,7 @@ pub fn _economy_store(tmp: String) -> EconomyPoolStore {
 }
 
 pub fn _activate(
-    mut store: ItemStore,
+    mut store: crate::core::general::items::items::ItemStore,
     user: String,
     item_id: String,
     when: Option<__XlateDatetime>,
@@ -6422,6 +6439,11 @@ pub struct EconomyPoolTest {
     pub __base: __XlateTestCase,
 }
 impl EconomyPoolTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6585,6 +6607,11 @@ pub struct NewItemDefinitionTest {
     pub __base: __XlateTestCase,
 }
 impl NewItemDefinitionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7175,6 +7202,11 @@ pub struct MiningDrinkTest {
     pub __base: __XlateTestCase,
 }
 impl MiningDrinkTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7360,6 +7392,11 @@ pub struct CraftCatalystTest {
     pub __base: __XlateTestCase,
 }
 impl CraftCatalystTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7636,6 +7673,11 @@ pub struct StealGuardTest {
     pub __base: __XlateTestCase,
 }
 impl StealGuardTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7774,6 +7816,11 @@ pub struct GamblingGuardAndRecycleTest {
     pub __base: __XlateTestCase,
 }
 impl GamblingGuardAndRecycleTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8082,6 +8129,11 @@ pub struct WorkshopHasteTest {
     pub __base: __XlateTestCase,
 }
 impl WorkshopHasteTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8253,6 +8305,11 @@ pub struct TradeVipTest {
     pub __base: __XlateTestCase,
 }
 impl TradeVipTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8444,6 +8501,11 @@ pub struct LotteryBurnRecycleTest {
     pub __base: __XlateTestCase,
 }
 impl LotteryBurnRecycleTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

@@ -4661,6 +4661,15 @@ pub struct AiProviderRouterTest {
     pub env: Option<Value>,
 }
 impl AiProviderRouterTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            calls: Vec::new(),
+            runner: None,
+            base_url: String::new(),
+            env: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4865,7 +4874,10 @@ impl AiProviderRouterTest {
         (site.start()).await;
         let mut port = site._server.sockets[0 as usize].getsockname()[1 as usize];
         self.base_url = format!("http://127.0.0.1:{}", port);
-        self.env = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        self.env = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         self.env.start();
         crate::core::general::ai::ai_provider_router::__data__cooldown_until().clear();
     }

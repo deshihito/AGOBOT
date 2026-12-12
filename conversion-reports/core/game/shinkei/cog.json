@@ -2,8 +2,8 @@
  "source": "core/game/shinkei/cog.py",
  "from": "python",
  "to": "rust",
- "total": 359,
- "full": 313,
+ "total": 386,
+ "full": 337,
  "partial": 18,
  "unsupported": [
   {
@@ -85,10 +85,28 @@
    "reason": "method `clone` has no rule"
   },
   {
-   "src": "core/game/shinkei/cog.py:153:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from LobbyView is not supported in v1"
+   "src": "core/game/shinkei/cog.py:157:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:157:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .game attribute is unsupported"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:166:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_on_join` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:171:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_on_leave` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/shinkei/cog.py:182:4",
@@ -258,6 +276,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

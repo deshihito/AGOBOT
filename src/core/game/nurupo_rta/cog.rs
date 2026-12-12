@@ -902,12 +902,18 @@ pub fn is_ga(content: Option<String>) -> bool {
 
 // UNIMPLEMENTED: function `_fmt_time` has unannotated parameter(s): elapsed_ms (core/game/nurupo_rta/cog.py:64:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct PendingNurupo {
     pub window: f64,
     pub _queues: Value,
 }
 impl PendingNurupo {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            window: 0.0f64,
+            _queues: serde_json::Value::Null,
+        }
+    }
     pub fn new(window_seconds: f64) -> Self {
         let mut __this = Self {
             window: 0.0f64,

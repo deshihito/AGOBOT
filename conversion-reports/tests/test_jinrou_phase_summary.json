@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_phase_summary.py",
  "from": "python",
  "to": "rust",
- "total": 279,
- "full": 233,
- "partial": 20,
+ "total": 278,
+ "full": 235,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_jinrou_phase_summary.py:9:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:13:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): phase_summary_view"
   },
   {
    "src": "tests/test_jinrou_phase_summary.py:28:4",
@@ -97,12 +91,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_phase_summary.py:100:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `__new__` has no rule"
-  },
-  {
    "src": "tests/test_jinrou_phase_summary.py:101:31",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -127,12 +115,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_jinrou_phase_summary.py:119:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `__new__` has no rule"
-  },
-  {
    "src": "tests/test_jinrou_phase_summary.py:120:39",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -149,18 +131,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:123:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `check_victory` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:124:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -237,6 +207,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_jinrou_phase_summary.py:100:16",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
    "src": "tests/test_jinrou_phase_summary.py:116:30",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -247,12 +223,19 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_jinrou_phase_summary.py:119:16",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -4901,6 +4901,11 @@ pub struct ParseFxStatusesTest {
     pub __base: __XlateTestCase,
 }
 impl ParseFxStatusesTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5102,9 +5107,15 @@ impl ParseFxStatusesTest {
 
 pub struct ParseFxMetricsMediaTest {
     pub __base: __XlateTestCase,
-    pub items: HashMap<String, SnsItem>,
+    pub items: HashMap<String, crate::core::support::sns::SnsItem>,
 }
 impl ParseFxMetricsMediaTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            items: std::collections::HashMap::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5518,6 +5529,11 @@ pub struct SnsMetricsTextTest {
     pub __base: __XlateTestCase,
 }
 impl SnsMetricsTextTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5695,6 +5711,11 @@ pub struct XNotifyMessageTest {
     pub __base: __XlateTestCase,
 }
 impl XNotifyMessageTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5736,26 +5757,6 @@ impl XNotifyMessageTest {
             }
         }
         __errs
-    }
-    fn __classvar_SUB() -> Value {
-        static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| {
-            serde_json::Value::Object(
-                vec![
-                    (
-                        ("platform").to_string(),
-                        serde_json::to_value(&("x")).unwrap(),
-                    ),
-                    (
-                        ("name").to_string(),
-                        serde_json::to_value(&("jack")).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )
-        })
-        .clone()
     }
     pub fn _texts<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_texts` has unannotated parameter `view`")
@@ -5982,12 +5983,37 @@ impl XNotifyMessageTest {
             Some(format!("{}", texts)),
         );
     }
+    pub fn __classvar_SUB() -> Value {
+        static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("platform").to_string(),
+                        serde_json::to_value(&("x")).unwrap(),
+                    ),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("jack")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )
+        })
+        .clone()
+    }
 }
 
 pub struct ParseFxProfileTest {
     pub __base: __XlateTestCase,
 }
 impl ParseFxProfileTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6124,12 +6150,18 @@ impl ParseFxProfileTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeResp {
     pub status: Option<Value>,
     pub _body: Option<Value>,
 }
 impl _FakeResp {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            status: None,
+            _body: None,
+        }
+    }
     pub fn new(status: Value, body: Value) -> Self {
         let mut __this = Self {
             status: None,
@@ -6150,11 +6182,14 @@ impl _FakeResp {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeSession {
     pub routes: Option<Value>,
 }
 impl _FakeSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self { routes: None }
+    }
     pub fn new(routes: Value) -> Self {
         let mut __this = Self { routes: None };
         __this.routes = Some(routes);
@@ -6169,6 +6204,11 @@ pub struct FxFetcherTest {
     pub __base: __XlateTestCase,
 }
 impl FxFetcherTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6492,6 +6532,11 @@ pub struct FxBaseTest {
     pub __base: __XlateTestCase,
 }
 impl FxBaseTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

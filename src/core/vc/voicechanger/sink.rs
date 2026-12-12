@@ -154,7 +154,7 @@ pub use crate::core::vc::voicechanger::common::DEFAULT_TARGET_BUFFER_MS;
 pub use crate::core::vc::voicechanger::common::OPUS_SILENCE;
 pub use crate::core::vc::voicechanger::common::SAMPLE_RATE;
 
-// UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): AdaptiveWSOLAPitchShifter (core/vc/voicechanger/sink.py:19:0)
+pub use crate::core::vc::voicechanger::shifter::AdaptiveWSOLAPitchShifter;
 
 // UNIMPLEMENTED: project import `core.vc.voicechanger.source` has unresolved symbol(s): WaitAndConnectAudioSource (core/vc/voicechanger/sink.py:20:0)
 

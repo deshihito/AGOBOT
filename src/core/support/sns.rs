@@ -879,8 +879,8 @@ pub fn parse_github_repo(raw: String) -> String {
     );
     if (r#match).as_ref().is_some_and(|__x| true) {
         let (mut owner, mut repo) = (
-            r#match.as_ref().unwrap().group(1),
-            r#match.as_ref().unwrap().group(2),
+            r#match.clone().unwrap().group(1),
+            r#match.clone().unwrap().group(2),
         );
     } else {
         let mut parts = text
@@ -944,13 +944,18 @@ pub fn _sns_github_token() -> String {
     .to_string()
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct SnsError {
     pub message: String,
 }
 impl SnsError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for SnsError {
@@ -959,7 +964,7 @@ impl std::fmt::Display for SnsError {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct SnsMedia {
     pub kind: String,
     pub url: String,
@@ -1001,7 +1006,7 @@ impl SnsMedia {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct SnsItem {
     pub id: String,
     pub title: String,
@@ -1198,7 +1203,7 @@ pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             }
         };
         let mut item_id = if (r#match).as_ref().is_some_and(|__x| true) {
-            r#match.as_ref().unwrap().group(1)
+            r#match.clone().unwrap().group(1)
         } else {
             guid
         };
@@ -1314,7 +1319,7 @@ pub fn parse_x_username(mut raw: String) -> String {
     .to_string();
     let mut r#match = re.r#match("^(?:https?://)?(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/@?([A-Za-z0-9_]{1,15})(?:[/?#].*)?$", raw, re.I);
     let mut name = if (r#match).as_ref().is_some_and(|__x| true) {
-        r#match.as_ref().unwrap().group(1)
+        r#match.clone().unwrap().group(1)
     } else {
         {
             let __chars = "@";
@@ -1442,7 +1447,7 @@ impl SnsFetcher {
         let mut r#match =
             __XlatePattern::new(&"youtube\\.com/channel/(UC[0-9A-Za-z_-]{22})").search(&raw);
         if (r#match).as_ref().is_some_and(|__x| true) {
-            return r#match.as_ref().unwrap().group(1);
+            return r#match.clone().unwrap().group(1);
         }
         let mut page_url: String = String::new();
         if (raw.to_lowercase().starts_with(&"http://")
@@ -1534,7 +1539,7 @@ impl SnsFetcher {
         } {
             let mut found = __XlatePattern::new(&pattern).search(&text);
             if (found).as_ref().is_some_and(|__x| true) {
-                return found.as_ref().unwrap().group(1);
+                return found.clone().unwrap().group(1);
             }
         }
         __xlate_raise(
@@ -1706,7 +1711,7 @@ impl SnsFetcher {
 
 // UNIMPLEMENTED: class SnsNotifyPanel: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/sns.py:1027:0)
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct SnsSupportMixin {}
 impl SnsSupportMixin {
     pub fn __xlate_placeholder() -> Self {

@@ -4785,6 +4785,11 @@ pub struct NormalizeRssUrlTest {
     pub __base: __XlateTestCase,
 }
 impl NormalizeRssUrlTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4865,6 +4870,11 @@ pub struct ParseGenericFeedTest {
     pub __base: __XlateTestCase,
 }
 impl ParseGenericFeedTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4976,11 +4986,14 @@ impl ParseGenericFeedTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeStore {
     pub raw: Option<Value>,
 }
 impl FakeStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self { raw: None }
+    }
     pub fn new(raw: Value) -> Self {
         let mut __this = Self { raw: None };
         __this.raw = Some(raw);
@@ -4995,6 +5008,11 @@ pub struct RssSettingsTest {
     pub __base: __XlateTestCase,
 }
 impl RssSettingsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

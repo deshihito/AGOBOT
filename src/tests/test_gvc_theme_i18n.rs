@@ -5570,6 +5570,11 @@ pub struct ThemePoolsTest {
     pub __base: __XlateTestCase,
 }
 impl ThemePoolsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5719,6 +5724,11 @@ pub struct ThemeForLangTest {
     pub __base: __XlateTestCase,
 }
 impl ThemeForLangTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5906,6 +5916,12 @@ pub struct RotateByRoomLanguageTest {
     pub tmp: __XlateTempDir,
 }
 impl RotateByRoomLanguageTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

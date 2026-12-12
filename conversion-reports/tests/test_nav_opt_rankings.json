@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_rankings.py",
  "from": "python",
  "to": "rust",
- "total": 74,
- "full": 64,
+ "total": 69,
+ "full": 58,
  "partial": 3,
  "unsupported": [
   {
@@ -47,6 +47,12 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `RankingsView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:38:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -73,6 +79,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

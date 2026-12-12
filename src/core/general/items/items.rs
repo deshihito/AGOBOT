@@ -1898,13 +1898,18 @@ pub fn resolve_item_id(mut text: String) -> Option<String> {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ItemError {
     pub message: String,
 }
 impl ItemError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for ItemError {

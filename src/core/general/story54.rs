@@ -1109,7 +1109,7 @@ pub fn render_story54_png(text: String) -> Vec<u8> {
 
 // UNIMPLEMENTED: class Story54Modal: inheritance from discord.ui.Modal is not supported in v1 (core/general/story54.py:121:0)
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct Story54Mixin {}
 impl Story54Mixin {
     pub fn __xlate_placeholder() -> Self {

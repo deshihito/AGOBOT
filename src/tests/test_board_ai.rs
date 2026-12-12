@@ -292,6 +292,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4681,6 +4691,11 @@ pub struct BoardAiTest {
     pub __base: __XlateTestCase,
 }
 impl BoardAiTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4748,7 +4763,7 @@ impl BoardAiTest {
         }
         __errs
     }
-    pub fn empty_shogi(&mut self) -> ShogiGame {
+    pub fn empty_shogi(&mut self) -> crate::core::game::shogi::shogi_engine::ShogiGame {
         let mut game = ShogiGame::new();
         game.board = (0..9)
             .collect::<Vec<i64>>()
@@ -4777,7 +4792,7 @@ impl BoardAiTest {
     }
     pub fn test_shogi_difficulties_return_executable_moves(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (move, promote, game, source, dest, drop_type) escape into enclosing scope (tests/test_board_ai.py:28:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (drop_type, game, source, move, promote, dest) escape into enclosing scope (tests/test_board_ai.py:28:12)
         }
     }
     pub fn test_shogi_promoted_piece_images_are_not_transparent_placeholders(&mut self) {
@@ -5062,6 +5077,11 @@ pub struct ShogiMoveFlowTest {
     pub __base: __XlateTestCase,
 }
 impl ShogiMoveFlowTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5180,7 +5200,7 @@ impl ShogiMoveFlowTest {
             "UNIMPLEMENTED: starred unpacking expression is unsupported"
         ))[0 as usize];
         let mut labels = vec![("A".to_string(), source), ("B".to_string(), destination)];
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct Response {}
         impl Response {
             pub fn __xlate_placeholder() -> Self {
@@ -5441,6 +5461,11 @@ pub struct ShogiPaginationTest {
     pub __base: __XlateTestCase,
 }
 impl ShogiPaginationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5479,7 +5504,7 @@ impl ShogiPaginationTest {
         }
         __errs
     }
-    pub fn drop_setup(&mut self) -> ShogiGame {
+    pub fn drop_setup(&mut self) -> crate::core::game::shogi::shogi_engine::ShogiGame {
         let mut game = ShogiGame::new();
         game.board = (0..9)
             .collect::<Vec<i64>>()
@@ -5616,6 +5641,11 @@ pub struct ShogiPageTurnTest {
     pub __base: __XlateTestCase,
 }
 impl ShogiPageTurnTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5703,7 +5733,7 @@ impl ShogiPageTurnTest {
         session.selected_drop = PieceType::ROOK;
         let mut drops = game.get_drop_squares(PieceType::ROOK);
         let mut labels = make_labels(drops);
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct Response {}
         impl Response {
             pub fn __xlate_placeholder() -> Self {
@@ -5714,7 +5744,30 @@ impl ShogiPageTurnTest {
             }
         }
         let mut channel = __XlateNamespace::new(vec![]);
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(Response())).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channel".to_string(), serde_json::to_value(&(channel)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(channel)).unwrap()), ("followup".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![
+            (
+                "response".to_string(),
+                serde_json::to_value(&(Response())).unwrap(),
+            ),
+            (
+                "message".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "channel".to_string(),
+                        serde_json::to_value(&(channel)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            (
+                "channel".to_string(),
+                serde_json::to_value(&(channel)).unwrap(),
+            ),
+            ("followup".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         (cog.handle_select(interaction, session, labels, PAGE_NEXT_VALUE, 0)).await;
         __xlate_assert_false(
             __XlatePyVal::Bool((session.acted)),

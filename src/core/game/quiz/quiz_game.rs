@@ -37,7 +37,7 @@ pub fn points_for(is_correct: bool, remaining_ratio: f64, streak_after: i64) -> 
     BASE_POINTS + speed + streak_bonus
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct QuizSession {
     pub questions: Option<Value>,
     pub players: Value,
@@ -46,6 +46,15 @@ pub struct QuizSession {
     pub finished: bool,
 }
 impl QuizSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            questions: None,
+            players: serde_json::Value::Null,
+            index: 0i64,
+            answers: serde_json::Value::Null,
+            finished: false,
+        }
+    }
     pub fn new(questions: Value) -> Self {
         let mut __this = Self {
             questions: None,

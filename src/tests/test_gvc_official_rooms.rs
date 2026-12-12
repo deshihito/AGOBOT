@@ -5112,6 +5112,12 @@ pub struct EnsureOfficialRoomsTest {
     pub tmp: __XlateTempDir,
 }
 impl EnsureOfficialRoomsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

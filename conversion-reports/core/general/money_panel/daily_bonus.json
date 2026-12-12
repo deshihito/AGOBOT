@@ -2,16 +2,10 @@
  "source": "core/general/money_panel/daily_bonus.py",
  "from": "python",
  "to": "rust",
- "total": 323,
- "full": 293,
- "partial": 26,
+ "total": 318,
+ "full": 288,
+ "partial": 27,
  "unsupported": [
-  {
-   "src": "core/general/money_panel/daily_bonus.py:72:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_load` has no rule"
-  },
   {
    "src": "core/general/money_panel/daily_bonus.py:81:36",
    "node": "Call",
@@ -97,6 +91,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:66:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "core/general/money_panel/daily_bonus.py:80:12",

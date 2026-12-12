@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 517,
- "full": 432,
- "partial": 49,
+ "full": 430,
+ "partial": 51,
  "unsupported": [
   {
    "src": "tests/test_quick_palette.py:8:0",
@@ -375,6 +375,12 @@
    "reason": "return type of `make_cog` inferred as `QuickCog`"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_quick_palette.py:146:18",
    "node": "Call",
    "rule": "py-import-types",
@@ -423,6 +429,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_quick_palette.py:191:44",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -433,6 +445,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

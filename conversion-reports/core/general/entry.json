@@ -88,7 +88,7 @@
    "src": "core/general/entry.py:75:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.miq.miq_line` has unresolved symbol(s): _MIQ_AGO_DIR, _miq_ago_images, _miq_line_avatar_image, _miq_line_draw_atoms, _miq_line_entry_atoms, _miq_line_field, _miq_line_media_image, _miq_line_split_segments, _miq_line_time_str"
+   "reason": "project import `core.general.miq.miq_line` has unresolved symbol(s): _miq_ago_images, _miq_line_avatar_image, _miq_line_draw_atoms, _miq_line_entry_atoms, _miq_line_field, _miq_line_media_image, _miq_line_split_segments, _miq_line_time_str"
   },
   {
    "src": "core/general/entry.py:76:0",

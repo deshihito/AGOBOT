@@ -1,3 +1,19 @@
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -790,6 +806,79 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 // import logging (mapped)
 
@@ -853,7 +942,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct GameLoopMixin {}
 impl GameLoopMixin {
     pub fn __xlate_placeholder() -> Self {
@@ -863,7 +952,86 @@ impl GameLoopMixin {
     // UNIMPLEMENTED: function `run_discussion` has unannotated parameter(s): game, seconds, title (core/game/jinrou/gameloop.py:134:4)
     // UNIMPLEMENTED: function `run_night_phase` has unannotated parameter(s): game (core/game/jinrou/gameloop.py:172:4)
     // UNIMPLEMENTED: function `process_night_results` has unannotated parameter(s): game (core/game/jinrou/gameloop.py:235:4)
-    // UNIMPLEMENTED: function `check_victory` has unannotated parameter(s): game (core/game/jinrou/gameloop.py:433:4)
+    pub async fn check_victory(&self, mut game: __XlateNamespace) -> bool {
+        if !(__truthy(&(game.get_attr("is_running")))) {
+            return true;
+        }
+        let mut wolves_alive = {
+            let __v = (game.get_attr("alive_players"));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|p| {
+            vec!["人狼".to_string(), "デカ狼".to_string()]
+                .contains(&(__get(&game.get_attr("roles"), p.id)))
+        })
+        .map(|p| p)
+        .collect::<Vec<_>>();
+        if !(!(wolves_alive).is_empty()) {
+            (game.get_attr("game_channel").send()).await;
+            (self._check_koumorimuni_win(game)).await;
+            (self._record_team_win(game)).await;
+            (self._process_elo_ratings(game)).await;
+            game.set_attr("is_running", serde_json::to_value(&(false)).unwrap());
+            return true;
+        }
+        // UNIMPLEMENTED: function `is_wolf_side` has unannotated parameter(s): p_id (core/game/jinrou/gameloop.py:446:8)
+        let mut wolves = {
+            let __v = (game.get_attr("alive_players"));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|p| is_wolf_side(p.id))
+        .map(|p| p)
+        .collect::<Vec<_>>();
+        let mut non_wolves = {
+            let __v = (game.get_attr("alive_players"));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|p| !(is_wolf_side(p.id)))
+        .map(|p| p)
+        .collect::<Vec<_>>();
+        if ((wolves).len() as i64) >= ((non_wolves).len() as i64) {
+            (game.get_attr("game_channel").send()).await;
+            (self._check_koumorimuni_win(game)).await;
+            (self._record_team_win(game)).await;
+            (self._process_elo_ratings(game)).await;
+            game.set_attr("is_running", serde_json::to_value(&(false)).unwrap());
+            return true;
+        }
+        false
+    }
 }
 
 pub const _BOUNDARY_LABELS: &[(&str, &str)] = &[

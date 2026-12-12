@@ -968,7 +968,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct LifecycleMixin {}
 impl LifecycleMixin {
     pub fn __xlate_placeholder() -> Self {
@@ -978,7 +978,7 @@ impl LifecycleMixin {
     // UNIMPLEMENTED: function `get_wolves_names` has unannotated parameter(s): game (core/game/jinrou/lifecycle.py:37:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/game/jinrou/lifecycle.py:51:4)
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/game/jinrou/lifecycle.py:51:4)
-    pub fn assign_roles(&self, mut game: JinrouGame) {
+    pub fn assign_roles(&self, mut game: crate::core::game::jinrou::game::JinrouGame) {
         let mut rng = __XlateSystemRandom::new();
         if game.ai_fill {
             // project import `core.game.jinrou` resolved via crate::

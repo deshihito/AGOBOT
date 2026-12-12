@@ -1350,6 +1350,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -3399,6 +3409,11 @@ pub struct FooterTrimTest {
     pub __base: __XlateTestCase,
 }
 impl FooterTrimTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3494,7 +3509,10 @@ impl FooterTrimTest {
         }
         __td_1.exit();
     }
-    pub fn _workshop_cog(&mut self, tmp: String) -> WorkshopCog {
+    pub fn _workshop_cog(
+        &mut self,
+        tmp: String,
+    ) -> crate::core::general::workshop::cog::WorkshopCog {
         let mut item_store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -3508,10 +3526,7 @@ impl FooterTrimTest {
             60.0,
         );
         crate::core::general::workshop::cog::WorkshopCog::new(
-            __XlateNamespace::new(vec![(
-                "get_cog".to_string(),
-                serde_json::to_value(&(|name| ())).unwrap(),
-            )]),
+            __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]),
             Some(workshop_store),
             Some(item_store),
         )

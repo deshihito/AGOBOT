@@ -4623,6 +4623,11 @@ pub struct PanelEmbedTest {
     pub __base: __XlateTestCase,
 }
 impl PanelEmbedTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4754,6 +4759,11 @@ pub struct GenreDescriptionPolicyTest {
     pub __base: __XlateTestCase,
 }
 impl GenreDescriptionPolicyTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

@@ -302,6 +302,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2335,11 +2345,14 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): RolePanelSendButton, RolePanelUserView (tests/test_rta_role_panel_fixes.py:10:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeSettingsStore {
     pub value: Option<Value>,
 }
 impl FakeSettingsStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self { value: None }
+    }
     pub fn new(value: Value) -> Self {
         let mut __this = Self { value: None };
         __this.value = Some(
@@ -2362,24 +2375,33 @@ impl FakeSettingsStore {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeVoiceChannel {
     pub connect: Option<Value>,
     pub voice_states: Value,
 }
 impl FakeVoiceChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            connect: None,
+            voice_states: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             connect: None,
             voice_states: serde_json::Value::Null,
         };
-        __this.connect = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.connect = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         __this.voice_states = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub voice_client: Option<Value>,
@@ -2388,13 +2410,22 @@ pub struct FakeGuild {
     pub channel: FakeVoiceChannel,
 }
 impl FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            voice_client: None,
+            voice_channels: Vec::new(),
+            stage_channels: Vec::new(),
+            channel: FakeVoiceChannel::__xlate_placeholder(),
+        }
+    }
     pub fn new(voice_client: Value) -> Self {
         let mut __this = Self {
             id: 0i64,
             voice_client: None,
             voice_channels: Vec::new(),
             stage_channels: Vec::new(),
-            channel: FakeVoiceChannel::new(),
+            channel: FakeVoiceChannel::__xlate_placeholder(),
         };
         __this.id = 1;
         __this.voice_client = Some(voice_client);
@@ -2415,6 +2446,11 @@ pub struct SokuNukeRtaFixTest {
     pub __base: __XlateTestCase,
 }
 impl SokuNukeRtaFixTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2496,10 +2532,8 @@ impl SokuNukeRtaFixTest {
         let mut old_store = crate::core::support::guild_settings::get_store;
         module.guild_settings.get_store = || store;
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        let mut voice_client = __XlateNamespace::new(vec![(
-            "is_connected".to_string(),
-            serde_json::to_value(&(|| false)).unwrap(),
-        )]);
+        let mut voice_client =
+            __XlateNamespace::new(vec![("is_connected".to_string(), serde_json::Value::Null)]);
         let mut guild = FakeGuild::new(serde_json::to_value(&(voice_client)).unwrap());
         let mut member = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(2)).unwrap()),
@@ -2561,7 +2595,10 @@ impl SokuNukeRtaFixTest {
         let mut old_store = crate::core::support::guild_settings::get_store;
         module.guild_settings.get_store = || store;
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        let mut followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut followup = __XlateNamespace::new(vec![("send".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut interaction = __XlateNamespace::new(vec![
             ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
@@ -2602,6 +2639,11 @@ pub struct RolePanelMentionFixTest {
     pub __base: __XlateTestCase,
 }
 impl RolePanelMentionFixTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2662,10 +2704,13 @@ impl RolePanelMentionFixTest {
         __errs
     }
     pub async fn test_panel_send_disables_role_mentions(&mut self) {
-        let mut channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut channel = __XlateNamespace::new(vec![("send".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         channel.set_attr("mention", serde_json::to_value(&("<#10>")).unwrap());
         let mut guild = FakeGuild::new(serde_json::Value::Null);
-        guild.channel = channel;
+        guild.channel = channel.clone();
         let mut parent = __XlateNamespace::new(vec![
             (
                 "settings".to_string(),
@@ -2689,13 +2734,10 @@ impl RolePanelMentionFixTest {
                 "panel_channel_id".to_string(),
                 serde_json::to_value(&(10)).unwrap(),
             ),
-            (
-                "can_manage".to_string(),
-                serde_json::to_value(&(|interaction| true)).unwrap(),
-            ),
+            ("can_manage".to_string(), serde_json::Value::Null),
         ]);
         let mut button = RolePanelSendButton(parent);
-        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
         (button.callback(interaction)).await;
         let mut allowed = channel.get_attr("send").await_args.kwargs["allowed_mentions"];
         todo!(

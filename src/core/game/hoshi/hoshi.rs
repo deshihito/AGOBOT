@@ -812,7 +812,7 @@ pub const BOMB: &str = "bomb";
 
 pub const START_DISCS: i64 = 4;
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct HoshiGame {
     pub players: Vec<i64>,
     pub rng: __XlateRandom,
@@ -833,6 +833,27 @@ pub struct HoshiGame {
     pub _bid_pos: i64,
 }
 impl HoshiGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: Vec::new(),
+            rng: __XlateRandom::new_seeded(0),
+            owned: std::collections::HashMap::new(),
+            wins: std::collections::HashMap::new(),
+            eliminated: std::collections::HashSet::new(),
+            phase: String::new(),
+            stacks: std::collections::HashMap::new(),
+            turn_order: Vec::new(),
+            turn_pos: 0i64,
+            bids: std::collections::HashMap::new(),
+            passed: std::collections::HashSet::new(),
+            challenger: None,
+            bid_amount: 0i64,
+            flipped: Vec::new(),
+            winner: None,
+            last_loser: None,
+            _bid_pos: 0i64,
+        }
+    }
     pub fn new(players: Vec<i64>, rng: Option<__XlateRandom>) -> Self {
         let mut __this = Self {
             players: Vec::new(),

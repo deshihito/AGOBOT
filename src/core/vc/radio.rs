@@ -32,6 +32,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -726,7 +731,7 @@ pub const RESTART_BACKOFF_MAX: f64 = 60.0;
 
 pub const FFMPEG_BEFORE_OPTIONS: &str = "-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5";
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct Station {
     pub id: String,
     pub name: String,
@@ -919,7 +924,410 @@ impl RadioState {
     }
 }
 
-// UNIMPLEMENTED: class RadioCog: inheritance from commands.Cog is not supported in v1 (core/vc/radio.py:114:0)
+pub struct RadioCog {
+    pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub manager: crate::core::vc::voice_session::VoiceSessionManager,
+    pub _states: HashMap<i64, RadioState>,
+}
+impl RadioCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("RadioCog".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("listeners".to_string(), serde_json::Value::Array(vec![]));
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            manager: VoiceSessionManager::__xlate_placeholder(),
+            _states: std::collections::HashMap::new(),
+        }
+    }
+    pub fn new(bot: __XlateBot) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.bot = bot.clone();
+        __this.manager = get_manager(bot);
+        __this._states = serde_json::Value::Object(vec![].into_iter().collect());
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "RadioCog".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
+    pub async fn cog_load(&self) {
+        self._supervisor.start();
+    }
+    pub async fn cog_unload(&self) {
+        self._supervisor.cancel();
+        for state in self._states.values().cloned().collect::<Vec<_>>() {
+            if state.restart_task.is_some() && !(state.restart_task.done()) {
+                state.restart_task.cancel();
+            }
+        }
+    }
+    pub fn _state(&self, guild_id: i64) -> RadioState {
+        let mut state = self._states.get(&guild_id).cloned();
+        if state.is_none() {
+            // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (core/vc/radio.py:133:12)
+        }
+        (state).unwrap()
+    }
+    pub fn session_has_radio(&self, guild_id: i64) -> bool {
+        let mut session = self.manager.get(guild_id);
+        session.is_some()
+            && (session.feature == FEATURE || session.shared_leases.contains(&FEATURE))
+    }
+    // UNIMPLEMENTED: function `start_radio` has unannotated parameter(s): text_channel (core/vc/radio.py:143:4)
+    // UNIMPLEMENTED: function `_play` has unannotated parameter(s): vc (core/vc/radio.py:168:4)
+    pub fn _schedule_restart(&self, guild_id: i64) {
+        let mut state = self._state(guild_id);
+        if state.restart_task.is_some() && !(state.restart_task.done()) {
+            return;
+        }
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/vc/radio.py:185:8)
+        state.restart_task = r#loop.create_task(self._restart_job(guild_id));
+    }
+    pub async fn _restart_job(&self, guild_id: i64) {
+        let mut state = self._state(guild_id);
+        // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.CancelledError` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/radio.py:193:8)
+        state.backoff = (RESTART_BACKOFF_MAX).min(state.backoff * 2.0);
+        if !(state.desired) {
+            return;
+        }
+        let mut guild =
+            todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
+        let mut vc = if guild.is_some() {
+            getattr(guild, "voice_client", ())
+        } else {
+            ()
+        };
+        if !(self.session_has_radio(guild_id)) || vc.is_none() || !(vc.is_connected()) {
+            return;
+        }
+        if has_audio_source(vc, SOURCE_KEY) {
+            return;
+        }
+        self._play(
+            guild_id,
+            vc,
+            STATION_BY_ID
+                .get(&state.station_id)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", state.station_id)))
+                .clone(),
+        );
+    }
+    pub async fn stop_radio(&self, guild_id: i64) -> bool {
+        let mut state = self._states.get(&guild_id).cloned();
+        if state.is_some() {
+            state.desired = false;
+            if state.restart_task.is_some() && !(state.restart_task.done()) {
+                state.restart_task.cancel();
+            }
+        }
+        let mut released = (self.manager.release(
+            Some(guild_id),
+            Some(FEATURE.to_string()),
+            "stop",
+            (),
+            (),
+            true,
+        ))
+        .await;
+        (save_radio_settings(
+            guild_id,
+            HashMap::from([
+                (
+                    "playing".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    "always_on".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+            ]),
+        ))
+        .await;
+        released
+    }
+    pub fn _on_session_cleanup(&self, guild_id: i64, reason: String) {
+        let mut guild =
+            todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
+        let mut vc = if guild.is_some() {
+            getattr(guild, "voice_client", ())
+        } else {
+            ()
+        };
+        if vc.is_some() {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_1: Option<()> = None;
+                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_0 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        remove_audio_source(vc, SOURCE_KEY, (), false);
+                        None
+                    }));
+                match __try_res_0 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_1 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_3 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger().debug(&format!(
+                                            "guild {}: ラジオ音源の除去に失敗しました",
+                                            guild_id
+                                        ));
+                                        None
+                                    }),
+                                );
+                                match __h_res_3 {
+                                    Ok(__hr) => {
+                                        __try_ret_1 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_2 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_2 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_2 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_1 {
+                    return;
+                }
+            }
+        }
+        let mut state = self._states.get(&guild_id).cloned();
+        if state.is_some() {
+            if state.restart_task.is_some() && !(state.restart_task.done()) {
+                state.restart_task.cancel();
+            }
+            if !(__truthy(
+                &((radio_settings(guild_id))
+                    .get("always_on")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on")))
+                    .clone()),
+            )) {
+                state.desired = false;
+            }
+        }
+    }
+    // UNIMPLEMENTED: decorator `@tasks.loop(seconds=60)` is unsupported by default (core/vc/radio.py:240:4)
+    pub async fn _supervisor(&self) {
+        let mut store = get_store();
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/radio.py:248:8)
+        for (guild_key, raw) in store
+            .all_sections(SECTION.to_string())
+            .as_object()
+            .unwrap()
+            .iter()
+        {
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/radio.py:254:12)
+        }
+    }
+    pub async fn _supervise_guild(&self, guild_key: &Value, raw: &Value) {
+        let mut cfg = clean_radio_settings(raw);
+        if !(__truthy(
+            &({
+                let __v = ((cfg)
+                    .get("always_on")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on")))
+                    .clone())
+                .clone();
+                if __truthy(&(__v)) {
+                    (cfg)
+                        .get("playing")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "playing")))
+                        .clone()
+                } else {
+                    __v
+                }
+            }),
+        )) {
+            return;
+        }
+        let mut guild_id: i64 = 0i64;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    guild_id = (guild_key as i64);
+                    None
+                }));
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    return Some(());
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
+        let mut guild =
+            todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
+        if guild.is_none()
+            || (cfg)
+                .get("channel_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                .clone()
+                .is_none()
+        {
+            return;
+        }
+        let mut vc = getattr(guild, "voice_client", ());
+        if self.session_has_radio(guild_id) && vc.is_some() && vc.is_connected() {
+            if !(has_audio_source(vc, SOURCE_KEY)) {
+                self._play(
+                    guild_id,
+                    vc,
+                    STATION_BY_ID
+                        .get(
+                            &(cfg)
+                                .get("station")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "station"))
+                                })
+                                .clone(),
+                        )
+                        .unwrap_or_else(|| {
+                            __xlate_raise(
+                                "KeyError",
+                                format!(
+                                    "{:?}",
+                                    (cfg)
+                                        .get("station")
+                                        .unwrap_or_else(|| __xlate_raise(
+                                            "KeyError",
+                                            format!("'{}'", "station")
+                                        ))
+                                        .clone()
+                                ),
+                            )
+                        })
+                        .clone(),
+                );
+            }
+            return;
+        }
+        let mut channel = guild.get_channel(
+            (cfg)
+                .get("channel_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                .clone(),
+        );
+        if channel.is_none() {
+            return;
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `VoiceBusy` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/radio.py:279:8)
+    }
+    // UNIMPLEMENTED: decorator `@_supervisor.before_loop` is unsupported by default (core/vc/radio.py:287:4)
+    pub async fn _supervisor_before(&self) {
+        (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
+    }
+    // UNIMPLEMENTED: function `build_panel_embed` has unannotated parameter(s): guild (core/vc/radio.py:291:4)
+    pub async fn _radio_panel_impl(&self, r: crate::core::support::legacy::Responder) {
+        let mut guild = r.guild();
+        if guild.is_none() {
+            (r.send(
+                &(serde_json::to_value(&(format!("{} サーバー内でのみ使えます。", FAILED)))
+                    .unwrap()),
+                (),
+                (),
+                (),
+                true,
+                false,
+                false,
+                (),
+            ))
+            .await;
+            return;
+        }
+        let mut cfg = radio_settings(guild.id);
+        let mut view = RadioPanelView::new(
+            self,
+            guild.id,
+            __str_of(
+                &((cfg)
+                    .get("station")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station")))
+                    .clone()),
+            ),
+        );
+        (r.send(
+            (),
+            self.build_panel_embed(guild, &(cfg)),
+            view,
+            (),
+            true,
+            false,
+            false,
+            (),
+        ))
+        .await;
+    }
+}
 
 // UNIMPLEMENTED: class RadioPanelView: inheritance from discord.ui.View is not supported in v1 (core/vc/radio.py:332:0)
 

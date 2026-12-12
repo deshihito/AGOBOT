@@ -294,6 +294,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
         0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
@@ -6078,7 +6088,7 @@ impl __XlateArgs {
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_music_activity_api.py:14:0)
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeCog {}
 impl FakeCog {
     pub fn __xlate_placeholder() -> Self {
@@ -6087,12 +6097,18 @@ impl FakeCog {
     // UNIMPLEMENTED: function `activity_snapshot` has unannotated parameter(s): guild_id, is_playing, now (tests/test_music_activity_api.py:35:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeBot {
     pub guild: Option<Value>,
     pub coder_loop: Option<Value>,
 }
 impl FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            guild: None,
+            coder_loop: None,
+        }
+    }
     pub fn new(guild: Value) -> Self {
         let mut __this = Self {
             guild: None,
@@ -6120,10 +6136,18 @@ pub struct MusicActivityApiTest {
     pub environment: Option<Value>,
 }
 impl MusicActivityApiTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            bot: FakeBot::__xlate_placeholder(),
+            client: None,
+            environment: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            bot: FakeBot::new(serde_json::Value::Null),
+            bot: FakeBot::__xlate_placeholder(),
             client: None,
             environment: None,
         };
@@ -6198,12 +6222,11 @@ impl MusicActivityApiTest {
             std::sync::OnceLock::new();
         DATA.get_or_init(|| std::sync::Mutex::new(None))
     }
-    pub const guild_id: i64 = 100000000000000001;
-    pub const channel_id: i64 = 100000000000000002;
-    pub const user_id: i64 = 100000000000000003;
-    pub const secret: &'static str = "activity-test-secret";
     pub fn setUpClass() {
-        *MusicActivityApiTest::__classvar_loop().lock().unwrap() = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap());
+        *MusicActivityApiTest::__classvar_loop().lock().unwrap() = Some({
+            let _ = (todo!("UNIMPLEMENTED: `asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported"));
+            serde_json::Value::Null
+        });
         *MusicActivityApiTest::__classvar_loop_thread()
             .lock()
             .unwrap() = Some(serde_json::to_value(&(threading.Thread())).unwrap());
@@ -6262,36 +6285,15 @@ impl MusicActivityApiTest {
                 "channel".to_string(),
                 serde_json::to_value(&(channel)).unwrap(),
             ),
-            (
-                "is_connected".to_string(),
-                serde_json::to_value(&(|| true)).unwrap(),
-            ),
-            (
-                "is_playing".to_string(),
-                serde_json::to_value(&(|| true)).unwrap(),
-            ),
+            ("is_connected".to_string(), serde_json::Value::Null),
+            ("is_playing".to_string(), serde_json::Value::Null),
         ]);
         let mut guild = __XlateNamespace::new(vec![
             (
                 "id".to_string(),
                 serde_json::to_value(&(MusicActivityApiTest::guild_id)).unwrap(),
             ),
-            (
-                "get_member".to_string(),
-                serde_json::to_value(
-                    &(|user_id| {
-                        if user_id == MusicActivityApiTest::user_id {
-                            Some(member)
-                        } else {
-                            {
-                                let _ = (());
-                                None
-                            }
-                        }
-                    }),
-                )
-                .unwrap(),
-            ),
+            ("get_member".to_string(), serde_json::Value::Null),
             (
                 "voice_client".to_string(),
                 serde_json::to_value(&(voice_client)).unwrap(),
@@ -6306,7 +6308,10 @@ impl MusicActivityApiTest {
         keep_alive._used_nonces.clear();
         keep_alive._activity_requests.clear();
         self.client = Some(serde_json::to_value(&(keep_alive.app.test_client())).unwrap());
-        self.environment = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        self.environment = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         self.environment.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
@@ -6417,6 +6422,10 @@ impl MusicActivityApiTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
+    pub const guild_id: i64 = 100000000000000001;
+    pub const channel_id: i64 = 100000000000000002;
+    pub const user_id: i64 = 100000000000000003;
+    pub const secret: &'static str = "activity-test-secret";
 }
 
 pub fn main() {

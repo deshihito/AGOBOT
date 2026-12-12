@@ -336,7 +336,7 @@ pub fn normalize_answer(text: String) -> String {
         .to_lowercase()
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct MajoritySession {
     pub topics: Option<Value>,
     pub players: Value,
@@ -345,6 +345,15 @@ pub struct MajoritySession {
     pub finished: bool,
 }
 impl MajoritySession {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            topics: None,
+            players: serde_json::Value::Null,
+            index: 0i64,
+            answers: serde_json::Value::Null,
+            finished: false,
+        }
+    }
     pub fn new(topics: Value) -> Self {
         let mut __this = Self {
             topics: None,

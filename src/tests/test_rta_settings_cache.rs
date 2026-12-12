@@ -2374,7 +2374,7 @@ fn __xlate_assert_count_eq(
 
 pub use crate::core::game::rta::settings::SettingsMixin;
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct _Bare {
     pub __base: SettingsMixin,
     pub _enabled_cache: Value,
@@ -2400,6 +2400,11 @@ pub struct SettingsCacheTtlTest {
     pub __base: __XlateTestCase,
 }
 impl SettingsCacheTtlTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2440,8 +2445,11 @@ impl SettingsCacheTtlTest {
     }
     pub fn test_put_then_get_hits_within_ttl(&mut self) {
         let mut bare = _Bare::new();
-        bare._cache_put(&(bare._enabled_cache), "1".to_string(), false);
-        let (mut hit, mut value) = bare._cache_get(&(bare._enabled_cache), "1".to_string());
+        bare.__base
+            ._cache_put(&(bare._enabled_cache), "1".to_string(), false);
+        let (mut hit, mut value) = bare
+            .__base
+            ._cache_get(&(bare._enabled_cache), "1".to_string());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -2452,11 +2460,15 @@ impl SettingsCacheTtlTest {
         bare._enabled_cache["1"] = serde_json::to_value(
             &((
                 true,
-                __xlate_monotonic() - SettingsMixin.SETTINGS_CACHE_TTL_SECONDS - 1,
+                __xlate_monotonic()
+                    - crate::core::game::rta::settings::SettingsMixin::SETTINGS_CACHE_TTL_SECONDS
+                    - 1,
             )),
         )
         .unwrap();
-        let (mut hit, _) = bare._cache_get(&(bare._enabled_cache), "1".to_string());
+        let (mut hit, _) = bare
+            .__base
+            ._cache_get(&(bare._enabled_cache), "1".to_string());
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2466,12 +2478,12 @@ impl SettingsCacheTtlTest {
         bare._enabled_cache["9"] =
             serde_json::to_value(&((false, __xlate_monotonic() - 3600.0))).unwrap();
         __xlate_assert_false(
-            __XlatePyVal::Bool((bare._enabled_cached(9))),
+            __XlatePyVal::Bool((bare.__base._enabled_cached(9))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((bare._enabled_cached(12345))),
+            __XlatePyVal::Bool((bare.__base._enabled_cached(12345))),
             self.__base.long_message,
             None,
         );

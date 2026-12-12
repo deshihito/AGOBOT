@@ -2,8 +2,8 @@
  "source": "core/general/meme.py",
  "from": "python",
  "to": "rust",
- "total": 305,
- "full": 271,
+ "total": 313,
+ "full": 280,
  "partial": 10,
  "unsupported": [
   {
@@ -83,12 +83,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/general/meme.py:161:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from AttachmentWaitCancelView is not supported in v1"
   },
   {
    "src": "core/general/meme.py:177:16",
@@ -204,6 +198,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

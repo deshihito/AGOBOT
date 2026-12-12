@@ -116,6 +116,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -4626,11 +4634,14 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: class FakeResponse: field `headers` has no usable type annotation (from the __init__ parameter) (tests/test_sarashina_ai.py:19:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeSession {
     pub http: Option<Value>,
 }
 impl FakeSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self { http: None }
+    }
     pub fn new(http: Value) -> Self {
         let mut __this = Self { http: None };
         __this.http = Some(http);
@@ -4654,12 +4665,18 @@ impl FakeSession {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeHttp {
     pub responses: Option<Value>,
     pub requests: Vec<Value>,
 }
 impl FakeHttp {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            responses: None,
+            requests: Vec::new(),
+        }
+    }
     pub fn new(responses: Value) -> Self {
         let mut __this = Self {
             responses: None,
@@ -4727,7 +4744,7 @@ pub fn form_fields(form: &Value) -> Value {
     out
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct SarashinaTestCase {}
 impl SarashinaTestCase {
     pub fn __xlate_placeholder() -> Self {
@@ -4801,16 +4818,1307 @@ impl SarashinaTestCase {
     }
 }
 
-// UNIMPLEMENTED: class ApiKeysParsingTests: inheritance from SarashinaTestCase, unittest.TestCase is not supported in v1 (tests/test_sarashina_ai.py:119:0)
+pub struct ApiKeysParsingTests {
+    pub __base: __XlateTestCase,
+    pub _saved_env: Option<Value>,
+}
+impl ApiKeysParsingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            _saved_env: None,
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            _saved_env: None,
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_order_dedupe_and_blank_exclusion" => __xlate_catch(|| {
+                            self.test_order_dedupe_and_blank_exclusion();
+                        }),
+                        "test_numbered_keys_up_to_10" => __xlate_catch(|| {
+                            self.test_numbered_keys_up_to_10();
+                        }),
+                        "test_numbered_keys_fill_after_primary_in_numeric_order" => {
+                            __xlate_catch(|| {
+                                self.test_numbered_keys_fill_after_primary_in_numeric_order();
+                            })
+                        }
+                        "test_no_keys" => __xlate_catch(|| {
+                            self.test_no_keys();
+                        }),
+                        "test_keys_env_only" => __xlate_catch(|| {
+                            self.test_keys_env_only();
+                        }),
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "set_env" => __xlate_catch(|| {
+                            self.set_env(todo!("UNIMPLEMENTED: cleanup method argument"));
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn test_order_dedupe_and_blank_exclusion(&mut self) {
+        self.set_env(HashMap::from([
+            (
+                "SARASHINA_API_KEY".to_string(),
+                serde_json::Value::String(("key-a").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEY_2".to_string(),
+                serde_json::Value::String(("key-b").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEY_3".to_string(),
+                serde_json::Value::String(("").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEYS".to_string(),
+                serde_json::Value::String(("key-c, key-a,,key-d ,key-c").to_string()),
+            ),
+        ]));
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::general::ai::sarashina::api_keys())
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("key-a").to_string()),
+                __XlatePyVal::Str(("key-b").to_string()),
+                __XlatePyVal::Str(("key-c").to_string()),
+                __XlatePyVal::Str(("key-d").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(crate::core::general::ai::sarashina::api_key()) {
+                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("key-a").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_numbered_keys_up_to_10(&mut self) {
+        self.set_env(HashMap::from([
+            (
+                "SARASHINA_API_KEY".to_string(),
+                serde_json::Value::String(("key-1").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEY_2".to_string(),
+                serde_json::Value::String(("key-2").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEY_5".to_string(),
+                serde_json::Value::String(("key-5").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEY_9".to_string(),
+                serde_json::Value::String(("key-9").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEY_10".to_string(),
+                serde_json::Value::String(("key-10").to_string()),
+            ),
+        ]));
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::general::ai::sarashina::api_keys())
+                    .iter()
+                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("key-1").to_string()),
+                __XlatePyVal::Str(("key-2").to_string()),
+                __XlatePyVal::Str(("key-5").to_string()),
+                __XlatePyVal::Str(("key-9").to_string()),
+                __XlatePyVal::Str(("key-10").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_numbered_keys_fill_after_primary_in_numeric_order(&mut self) {
+        self.set_env(HashMap::from([
+            (
+                "SARASHINA_API_KEY_10".to_string(),
+                serde_json::Value::String(("key-10").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEY_3".to_string(),
+                serde_json::Value::String(("key-3").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEYS".to_string(),
+                serde_json::Value::String(("key-x").to_string()),
+            ),
+        ]));
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::general::ai::sarashina::api_keys())
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("key-3").to_string()),
+                __XlatePyVal::Str(("key-10").to_string()),
+                __XlatePyVal::Str(("key-x").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(crate::core::general::ai::sarashina::api_key()) {
+                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("key-3").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_no_keys(&mut self) {
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::general::ai::sarashina::api_keys())
+                    .iter()
+                    .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        {
+            let __v = match &(crate::core::general::ai::sarashina::api_key()) {
+                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+    }
+    pub fn test_keys_env_only(&mut self) {
+        self.set_env(HashMap::from([(
+            "SARASHINA_API_KEYS".to_string(),
+            serde_json::Value::String(("key-x,key-y").to_string()),
+        )]));
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::general::ai::sarashina::api_keys())
+                    .iter()
+                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("key-x").to_string()),
+                __XlatePyVal::Str(("key-y").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(crate::core::general::ai::sarashina::api_key()) {
+                Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("key-x").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn setUp(&mut self) {
+        self._saved_env = Some(
+            serde_json::to_value(
+                &(ENV_NAMES
+                    .into_iter()
+                    .map(|name| (name, std::env::var(&name).ok()))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        for name in ENV_NAMES {
+            {
+                let __k = name.to_string();
+                match std::env::var(&__k) {
+                    Ok(__v) => {
+                        std::env::remove_var(&__k);
+                        Some(__v)
+                    }
+                    Err(_) => None,
+                }
+            };
+        }
+        {
+            let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+    }
+    pub fn tearDown(&mut self) {
+        for (name, value) in self._saved_env.iter() {
+            if value.is_none() {
+                {
+                    let __k = name.to_string();
+                    match std::env::var(&__k) {
+                        Ok(__v) => {
+                            std::env::remove_var(&__k);
+                            Some(__v)
+                        }
+                        Err(_) => None,
+                    }
+                };
+            } else {
+                std::env::set_var(&name, &value);
+            }
+        }
+        {
+            let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+    }
+    pub fn set_env(&mut self, kwargs: HashMap<String, Value>) {
+        for (name, value) in kwargs.iter() {
+            if value.is_none() {
+                {
+                    let __k = name.to_string();
+                    match std::env::var(&__k) {
+                        Ok(__v) => {
+                            std::env::remove_var(&__k);
+                            Some(__v)
+                        }
+                        Err(_) => None,
+                    }
+                };
+            } else {
+                std::env::set_var(&name, &value);
+            }
+        }
+    }
+}
 
-// UNIMPLEMENTED: class TranscribeTests: inheritance from SarashinaTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_sarashina_ai.py:164:0)
+pub struct TranscribeTests {
+    pub __base: __XlateTestCase,
+    pub _saved_env: Option<Value>,
+}
+impl TranscribeTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            _saved_env: None,
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            _saved_env: None,
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_form_and_text_extraction" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_form_and_text_extraction()).await;
+                            });
+                        }),
+                        "test_empty_text_returns_empty" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_empty_text_returns_empty()).await;
+                            });
+                        }),
+                        "test_missing_text_raises_marker_error" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_missing_text_raises_marker_error()).await;
+                            });
+                        }),
+                        "test_429_falls_back_to_second_key" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_429_falls_back_to_second_key()).await;
+                            });
+                        }),
+                        "test_non_429_does_not_fall_back" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_non_429_does_not_fall_back()).await;
+                            });
+                        }),
+                        "test_all_keys_429_raises_last_429" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_all_keys_429_raises_last_429()).await;
+                            });
+                        }),
+                        "test_no_key_raises_runtime_error" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_no_key_raises_runtime_error()).await;
+                            });
+                        }),
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "set_env" => __xlate_catch(|| {
+                            self.set_env(todo!("UNIMPLEMENTED: cleanup method argument"));
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_form_and_text_extraction" => {
+                            __xlate_catch_future(async {
+                                (self.test_form_and_text_extraction()).await;
+                            })
+                            .await
+                        }
+                        "test_empty_text_returns_empty" => {
+                            __xlate_catch_future(async {
+                                (self.test_empty_text_returns_empty()).await;
+                            })
+                            .await
+                        }
+                        "test_missing_text_raises_marker_error" => {
+                            __xlate_catch_future(async {
+                                (self.test_missing_text_raises_marker_error()).await;
+                            })
+                            .await
+                        }
+                        "test_429_falls_back_to_second_key" => {
+                            __xlate_catch_future(async {
+                                (self.test_429_falls_back_to_second_key()).await;
+                            })
+                            .await
+                        }
+                        "test_non_429_does_not_fall_back" => {
+                            __xlate_catch_future(async {
+                                (self.test_non_429_does_not_fall_back()).await;
+                            })
+                            .await
+                        }
+                        "test_all_keys_429_raises_last_429" => {
+                            __xlate_catch_future(async {
+                                (self.test_all_keys_429_raises_last_429()).await;
+                            })
+                            .await
+                        }
+                        "test_no_key_raises_runtime_error" => {
+                            __xlate_catch_future(async {
+                                (self.test_no_key_raises_runtime_error()).await;
+                            })
+                            .await
+                        }
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "set_env" => __xlate_catch(|| {
+                            self.set_env(todo!("UNIMPLEMENTED: cleanup method argument"));
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn test_form_and_text_extraction(&mut self) {
+        self.set_env(HashMap::from([(
+            "SARASHINA_API_KEY".to_string(),
+            serde_json::Value::String(("key-a").to_string()),
+        )]));
+        let mut http = FakeHttp::new(
+            serde_json::to_value(
+                &(vec![FakeResponse::new(
+                    200,
+                    serde_json::Value::Object(
+                        vec![(
+                            ("text").to_string(),
+                            serde_json::to_value(&("  こんにちは  ")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    (),
+                    Vec::<u8>::new(),
+                )]),
+            )
+            .unwrap(),
+        );
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sarashina_ai.py:168:8)
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::List(
+                    (http.requests)
+                        .iter()
+                        .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
+                        .collect(),
+                )],
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        let mut req = __xlate_index(&http.requests, 0 as i64);
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(req)),
+                __XlatePyVal::Str(("url").to_string()),
+            ),
+            __XlatePyVal::Str(("https://api.sarashina.ai/v1/audio/transcriptions").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(req)),
+                    __XlatePyVal::Str(("headers").to_string()),
+                ),
+                __XlatePyVal::Str(("Authorization").to_string()),
+            ),
+            __XlatePyVal::Str(("Bearer key-a").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        let mut fields = form_fields(
+            &((req)
+                .get("data")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "data")))
+                .clone()),
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(fields)),
+                __XlatePyVal::Str(("model").to_string()),
+            ),
+            __XlatePyVal::Str(("sarashina3.2-asr").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(fields)),
+                __XlatePyVal::Str(("response_format").to_string()),
+            ),
+            __XlatePyVal::Str(("json").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(fields)),
+                __XlatePyVal::Str(("file").to_string()),
+            ),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Bytes(
+                    (vec![
+                        97u8, 117u8, 100u8, 105u8, 111u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8,
+                    ])
+                    .clone(),
+                ),
+                __XlatePyVal::Str(("clip.wav").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_empty_text_returns_empty(&mut self) {
+        self.set_env(HashMap::from([(
+            "SARASHINA_API_KEY".to_string(),
+            serde_json::Value::String(("key-a").to_string()),
+        )]));
+        let mut http = FakeHttp::new(
+            serde_json::to_value(
+                &(vec![FakeResponse::new(
+                    200,
+                    serde_json::Value::Object(
+                        vec![(("text").to_string(), serde_json::to_value(&("")).unwrap())]
+                            .into_iter()
+                            .collect(),
+                    ),
+                    (),
+                    Vec::<u8>::new(),
+                )]),
+            )
+            .unwrap(),
+        );
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sarashina_ai.py:183:8)
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub async fn test_missing_text_raises_marker_error(&mut self) {
+        self.set_env(HashMap::from([(
+            "SARASHINA_API_KEY".to_string(),
+            serde_json::Value::String(("key-a").to_string()),
+        )]));
+        let mut http = FakeHttp::new(
+            serde_json::to_value(
+                &(vec![FakeResponse::new(
+                    200,
+                    serde_json::Value::Object(
+                        vec![(
+                            ("result").to_string(),
+                            serde_json::to_value(&("???")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    (),
+                    Vec::<u8>::new(),
+                )]),
+            )
+            .unwrap(),
+        );
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sarashina_ai.py:191:8)
+        __xlate_assert_in(
+            __XlatePyVal::Str(("文字起こし結果がありません").to_string()),
+            __XlatePyVal::Str((format!("{}", ctx.exception)).to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_429_falls_back_to_second_key(&mut self) {
+        self.set_env(HashMap::from([
+            (
+                "SARASHINA_API_KEY".to_string(),
+                serde_json::Value::String(("key-a").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEY_2".to_string(),
+                serde_json::Value::String(("key-b").to_string()),
+            ),
+        ]));
+        let mut http = FakeHttp::new(
+            serde_json::to_value(
+                &(vec![
+                    FakeResponse::new(
+                        429,
+                        (),
+                        serde_json::Value::Object(
+                            vec![(
+                                ("Retry-After").to_string(),
+                                serde_json::to_value(&("120")).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ),
+                        Vec::<u8>::new(),
+                    ),
+                    FakeResponse::new(
+                        200,
+                        serde_json::Value::Object(
+                            vec![(
+                                ("text").to_string(),
+                                serde_json::to_value(&("認識できました")).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ),
+                        (),
+                        Vec::<u8>::new(),
+                    ),
+                ]),
+            )
+            .unwrap(),
+        );
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sarashina_ai.py:202:8)
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (http.auths())
+                    .iter()
+                    .map(|__pyv_22| __xlate_py_from_json((__pyv_22)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("Bearer key-a").to_string()),
+                __XlatePyVal::Str(("Bearer key-b").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("key-a").to_string()),
+            __XlatePyVal::Dict(
+                (crate::core::general::ai::sarashina::__global__key_cooldown_until()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_25, __pyv_26)| {
+                    (
+                        __XlatePyVal::Str((__pyk_25).to_string()),
+                        __XlatePyVal::Float(*(__pyv_26)),
+                    )
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("key-b").to_string()),
+            __XlatePyVal::Dict(
+                (crate::core::general::ai::sarashina::__global__key_cooldown_until()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                .iter()
+                .map(|(__pyk_29, __pyv_30)| {
+                    (
+                        __XlatePyVal::Str((__pyk_29).to_string()),
+                        __XlatePyVal::Float(*(__pyv_30)),
+                    )
+                })
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_non_429_does_not_fall_back(&mut self) {
+        self.set_env(HashMap::from([
+            (
+                "SARASHINA_API_KEY".to_string(),
+                serde_json::Value::String(("key-a").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEY_2".to_string(),
+                serde_json::Value::String(("key-b").to_string()),
+            ),
+        ]));
+        let mut http = FakeHttp::new(
+            serde_json::to_value(&(vec![FakeResponse::new(403, (), (), Vec::<u8>::new())]))
+                .unwrap(),
+        );
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sarashina_ai.py:212:8)
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::List(
+                    (http.requests)
+                        .iter()
+                        .map(|__pyv_33| __xlate_py_from_json((__pyv_33)))
+                        .collect(),
+                )],
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_all_keys_429_raises_last_429(&mut self) {
+        self.set_env(HashMap::from([
+            (
+                "SARASHINA_API_KEY".to_string(),
+                serde_json::Value::String(("key-a").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEY_5".to_string(),
+                serde_json::Value::String(("key-e").to_string()),
+            ),
+        ]));
+        let mut http = FakeHttp::new(
+            serde_json::to_value(
+                &(vec![
+                    FakeResponse::new(429, (), (), Vec::<u8>::new()),
+                    FakeResponse::new(429, (), (), Vec::<u8>::new()),
+                ]),
+            )
+            .unwrap(),
+        );
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sarashina_ai.py:221:8)
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (http.auths())
+                    .iter()
+                    .map(|__pyv_35| __xlate_py_from_json((__pyv_35)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("Bearer key-a").to_string()),
+                __XlatePyVal::Str(("Bearer key-e").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_no_key_raises_runtime_error(&mut self) {
+        let mut http =
+            FakeHttp::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sarashina_ai.py:229:8)
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (http.requests)
+                    .iter()
+                    .map(|__pyv_37| __xlate_py_from_json((__pyv_37)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn setUp(&mut self) {
+        self._saved_env = Some(
+            serde_json::to_value(
+                &(ENV_NAMES
+                    .into_iter()
+                    .map(|name| (name, std::env::var(&name).ok()))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        for name in ENV_NAMES {
+            {
+                let __k = name.to_string();
+                match std::env::var(&__k) {
+                    Ok(__v) => {
+                        std::env::remove_var(&__k);
+                        Some(__v)
+                    }
+                    Err(_) => None,
+                }
+            };
+        }
+        {
+            let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+    }
+    pub fn tearDown(&mut self) {
+        for (name, value) in self._saved_env.iter() {
+            if value.is_none() {
+                {
+                    let __k = name.to_string();
+                    match std::env::var(&__k) {
+                        Ok(__v) => {
+                            std::env::remove_var(&__k);
+                            Some(__v)
+                        }
+                        Err(_) => None,
+                    }
+                };
+            } else {
+                std::env::set_var(&name, &value);
+            }
+        }
+        {
+            let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+    }
+    pub fn set_env(&mut self, kwargs: HashMap<String, Value>) {
+        for (name, value) in kwargs.iter() {
+            if value.is_none() {
+                {
+                    let __k = name.to_string();
+                    match std::env::var(&__k) {
+                        Ok(__v) => {
+                            std::env::remove_var(&__k);
+                            Some(__v)
+                        }
+                        Err(_) => None,
+                    }
+                };
+            } else {
+                std::env::set_var(&name, &value);
+            }
+        }
+    }
+}
 
-// UNIMPLEMENTED: class SynthesizeTests: inheritance from SarashinaTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_sarashina_ai.py:235:0)
+pub struct SynthesizeTests {
+    pub __base: __XlateTestCase,
+    pub _saved_env: Option<Value>,
+}
+impl SynthesizeTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            _saved_env: None,
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            _saved_env: None,
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_payload_and_bytes" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_payload_and_bytes()).await;
+                            });
+                        }),
+                        "test_speed_is_passed_through" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_speed_is_passed_through()).await;
+                            });
+                        }),
+                        "test_invalid_voice_rejected_before_request" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_invalid_voice_rejected_before_request()).await;
+                            });
+                        }),
+                        "test_too_long_text_rejected_before_request" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_too_long_text_rejected_before_request()).await;
+                            });
+                        }),
+                        "test_429_falls_back_to_second_key" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_429_falls_back_to_second_key()).await;
+                            });
+                        }),
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "set_env" => __xlate_catch(|| {
+                            self.set_env(todo!("UNIMPLEMENTED: cleanup method argument"));
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_payload_and_bytes" => {
+                            __xlate_catch_future(async {
+                                (self.test_payload_and_bytes()).await;
+                            })
+                            .await
+                        }
+                        "test_speed_is_passed_through" => {
+                            __xlate_catch_future(async {
+                                (self.test_speed_is_passed_through()).await;
+                            })
+                            .await
+                        }
+                        "test_invalid_voice_rejected_before_request" => {
+                            __xlate_catch_future(async {
+                                (self.test_invalid_voice_rejected_before_request()).await;
+                            })
+                            .await
+                        }
+                        "test_too_long_text_rejected_before_request" => {
+                            __xlate_catch_future(async {
+                                (self.test_too_long_text_rejected_before_request()).await;
+                            })
+                            .await
+                        }
+                        "test_429_falls_back_to_second_key" => {
+                            __xlate_catch_future(async {
+                                (self.test_429_falls_back_to_second_key()).await;
+                            })
+                            .await
+                        }
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "set_env" => __xlate_catch(|| {
+                            self.set_env(todo!("UNIMPLEMENTED: cleanup method argument"));
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn test_payload_and_bytes(&mut self) {
+        self.set_env(HashMap::from([(
+            "SARASHINA_API_KEY".to_string(),
+            serde_json::Value::String(("key-a").to_string()),
+        )]));
+        let mut http = FakeHttp::new(
+            serde_json::to_value(
+                &(vec![FakeResponse::new(
+                    200,
+                    (),
+                    (),
+                    vec![119u8, 97u8, 118u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8],
+                )]),
+            )
+            .unwrap(),
+        );
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sarashina_ai.py:239:8)
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        let mut req = __xlate_index(&http.requests, 0 as i64);
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(req)),
+                __XlatePyVal::Str(("url").to_string()),
+            ),
+            __XlatePyVal::Str(("https://api.sarashina.ai/v1/audio/speech").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(req)),
+                    __XlatePyVal::Str(("headers").to_string()),
+                ),
+                __XlatePyVal::Str(("Authorization").to_string()),
+            ),
+            __XlatePyVal::Str(("Bearer key-a").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(req)),
+                __XlatePyVal::Str(("json").to_string()),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("model").to_string()),
+                    __XlatePyVal::Str(("sarashina3.2-tts").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("input").to_string()),
+                    __XlatePyVal::Str(("こんにちは").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("voice").to_string()),
+                    __XlatePyVal::Str(("haruka").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("response_format").to_string()),
+                    __XlatePyVal::Str(("wav").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("speed").to_string()),
+                    __XlatePyVal::Float((1.0)),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_speed_is_passed_through(&mut self) {
+        self.set_env(HashMap::from([(
+            "SARASHINA_API_KEY".to_string(),
+            serde_json::Value::String(("key-a").to_string()),
+        )]));
+        let mut http = FakeHttp::new(
+            serde_json::to_value(&(vec![FakeResponse::new(200, (), (), vec![119u8, 97u8, 118u8])]))
+                .unwrap(),
+        );
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sarashina_ai.py:256:8)
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __xlate_py_subscript(
+                        __XlatePyVal::List(
+                            (http.requests)
+                                .iter()
+                                .map(|__pyv_42| __xlate_py_from_json((__pyv_42)))
+                                .collect(),
+                        ),
+                        __XlatePyVal::Int((0) as i128),
+                    ),
+                    __XlatePyVal::Str(("json").to_string()),
+                ),
+                __XlatePyVal::Str(("speed").to_string()),
+            ),
+            __XlatePyVal::Float((1.5)),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_invalid_voice_rejected_before_request(&mut self) {
+        self.set_env(HashMap::from([(
+            "SARASHINA_API_KEY".to_string(),
+            serde_json::Value::String(("key-a").to_string()),
+        )]));
+        let mut http =
+            FakeHttp::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sarashina_ai.py:263:8)
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (http.requests)
+                    .iter()
+                    .map(|__pyv_44| __xlate_py_from_json((__pyv_44)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_too_long_text_rejected_before_request(&mut self) {
+        self.set_env(HashMap::from([(
+            "SARASHINA_API_KEY".to_string(),
+            serde_json::Value::String(("key-a").to_string()),
+        )]));
+        let mut http =
+            FakeHttp::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sarashina_ai.py:271:8)
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (http.requests)
+                    .iter()
+                    .map(|__pyv_46| __xlate_py_from_json((__pyv_46)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_429_falls_back_to_second_key(&mut self) {
+        self.set_env(HashMap::from([
+            (
+                "SARASHINA_API_KEY".to_string(),
+                serde_json::Value::String(("key-a").to_string()),
+            ),
+            (
+                "SARASHINA_API_KEY_10".to_string(),
+                serde_json::Value::String(("key-j").to_string()),
+            ),
+        ]));
+        let mut http = FakeHttp::new(
+            serde_json::to_value(
+                &(vec![
+                    FakeResponse::new(429, (), (), Vec::<u8>::new()),
+                    FakeResponse::new(
+                        200,
+                        (),
+                        (),
+                        vec![119u8, 97u8, 118u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8],
+                    ),
+                ]),
+            )
+            .unwrap(),
+        );
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sarashina_ai.py:279:8)
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (http.auths())
+                    .iter()
+                    .map(|__pyv_48| __xlate_py_from_json((__pyv_48)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("Bearer key-a").to_string()),
+                __XlatePyVal::Str(("Bearer key-j").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn setUp(&mut self) {
+        self._saved_env = Some(
+            serde_json::to_value(
+                &(ENV_NAMES
+                    .into_iter()
+                    .map(|name| (name, std::env::var(&name).ok()))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
+        for name in ENV_NAMES {
+            {
+                let __k = name.to_string();
+                match std::env::var(&__k) {
+                    Ok(__v) => {
+                        std::env::remove_var(&__k);
+                        Some(__v)
+                    }
+                    Err(_) => None,
+                }
+            };
+        }
+        {
+            let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+    }
+    pub fn tearDown(&mut self) {
+        for (name, value) in self._saved_env.iter() {
+            if value.is_none() {
+                {
+                    let __k = name.to_string();
+                    match std::env::var(&__k) {
+                        Ok(__v) => {
+                            std::env::remove_var(&__k);
+                            Some(__v)
+                        }
+                        Err(_) => None,
+                    }
+                };
+            } else {
+                std::env::set_var(&name, &value);
+            }
+        }
+        {
+            let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+    }
+    pub fn set_env(&mut self, kwargs: HashMap<String, Value>) {
+        for (name, value) in kwargs.iter() {
+            if value.is_none() {
+                {
+                    let __k = name.to_string();
+                    match std::env::var(&__k) {
+                        Ok(__v) => {
+                            std::env::remove_var(&__k);
+                            Some(__v)
+                        }
+                        Err(_) => None,
+                    }
+                };
+            } else {
+                std::env::set_var(&name, &value);
+            }
+        }
+    }
+}
 
 pub struct VoiceCatalogTests {
     pub __base: __XlateTestCase,
 }
 impl VoiceCatalogTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4848,7 +6156,7 @@ impl VoiceCatalogTests {
                 vec![__XlatePyVal::List(
                     (crate::core::general::ai::sarashina::__data_VOICES())
                         .iter()
-                        .map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string()))
+                        .map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string()))
                         .collect(),
                 )],
             ),
@@ -4862,7 +6170,7 @@ impl VoiceCatalogTests {
                 vec![__xlate_py_set_of(__XlatePyVal::List(
                     (crate::core::general::ai::sarashina::__data_VOICES())
                         .iter()
-                        .map(|__pyv_6| __XlatePyVal::Str((__pyv_6).to_string()))
+                        .map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string()))
                         .collect(),
                 ))],
             ),
@@ -4883,7 +6191,7 @@ impl VoiceCatalogTests {
                 __XlatePyVal::List(
                     (crate::core::general::ai::sarashina::__data_VOICES())
                         .iter()
-                        .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
+                        .map(|__pyv_58| __XlatePyVal::Str((__pyv_58).to_string()))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -4928,9 +6236,1970 @@ pub fn main() {
                     &__ut_opts,
                     &__ut_name,
                     "tests.test_sarashina_ai",
-                    &[("VoiceCatalogTests", &["test_57_voices_and_default"])],
+                    &[
+                        (
+                            "ApiKeysParsingTests",
+                            &[
+                                "test_keys_env_only",
+                                "test_no_keys",
+                                "test_numbered_keys_fill_after_primary_in_numeric_order",
+                                "test_numbered_keys_up_to_10",
+                                "test_order_dedupe_and_blank_exclusion",
+                            ],
+                        ),
+                        (
+                            "TranscribeTests",
+                            &[
+                                "test_429_falls_back_to_second_key",
+                                "test_all_keys_429_raises_last_429",
+                                "test_empty_text_returns_empty",
+                                "test_form_and_text_extraction",
+                                "test_missing_text_raises_marker_error",
+                                "test_no_key_raises_runtime_error",
+                                "test_non_429_does_not_fall_back",
+                            ],
+                        ),
+                        (
+                            "SynthesizeTests",
+                            &[
+                                "test_429_falls_back_to_second_key",
+                                "test_invalid_voice_rejected_before_request",
+                                "test_payload_and_bytes",
+                                "test_speed_is_passed_through",
+                                "test_too_long_text_rejected_before_request",
+                            ],
+                        ),
+                        ("VoiceCatalogTests", &["test_57_voices_and_default"]),
+                    ],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_sarashina_ai");
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "ApiKeysParsingTests",
+                "test_keys_env_only",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "ApiKeysParsingTests",
+                "test_no_keys",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "ApiKeysParsingTests",
+                "test_numbered_keys_fill_after_primary_in_numeric_order",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "ApiKeysParsingTests",
+                "test_numbered_keys_up_to_10",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "ApiKeysParsingTests",
+                "test_order_dedupe_and_blank_exclusion",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "ApiKeysParsingTests",
+                        "test_keys_env_only",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_keys_env_only (tests.test_sarashina_ai.ApiKeysParsingTests.test_keys_env_only)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_keys_env_only (tests.test_sarashina_ai.ApiKeysParsingTests.test_keys_env_only)", "tests.test_sarashina_ai.ApiKeysParsingTests.test_keys_env_only", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ApiKeysParsingTests::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_sarashina_ai.ApiKeysParsingTests.test_keys_env_only"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_keys_env_only();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_keys_env_only (tests.test_sarashina_ai.ApiKeysParsingTests.test_keys_env_only)", "tests.test_sarashina_ai.ApiKeysParsingTests.test_keys_env_only", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "ApiKeysParsingTests",
+                        "test_no_keys",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test(
+                        "test_no_keys (tests.test_sarashina_ai.ApiKeysParsingTests.test_no_keys)",
+                    );
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_no_keys (tests.test_sarashina_ai.ApiKeysParsingTests.test_no_keys)", "tests.test_sarashina_ai.ApiKeysParsingTests.test_no_keys", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ApiKeysParsingTests::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_sarashina_ai.ApiKeysParsingTests.test_no_keys".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_no_keys();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_no_keys (tests.test_sarashina_ai.ApiKeysParsingTests.test_no_keys)", "tests.test_sarashina_ai.ApiKeysParsingTests.test_no_keys", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "ApiKeysParsingTests",
+                        "test_numbered_keys_fill_after_primary_in_numeric_order",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_numbered_keys_fill_after_primary_in_numeric_order (tests.test_sarashina_ai.ApiKeysParsingTests.test_numbered_keys_fill_after_primary_in_numeric_order)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_numbered_keys_fill_after_primary_in_numeric_order (tests.test_sarashina_ai.ApiKeysParsingTests.test_numbered_keys_fill_after_primary_in_numeric_order)", "tests.test_sarashina_ai.ApiKeysParsingTests.test_numbered_keys_fill_after_primary_in_numeric_order", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ApiKeysParsingTests::new();
+                        __ut_case.__base.test_id = "tests.test_sarashina_ai.ApiKeysParsingTests.test_numbered_keys_fill_after_primary_in_numeric_order".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_numbered_keys_fill_after_primary_in_numeric_order();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_numbered_keys_fill_after_primary_in_numeric_order (tests.test_sarashina_ai.ApiKeysParsingTests.test_numbered_keys_fill_after_primary_in_numeric_order)", "tests.test_sarashina_ai.ApiKeysParsingTests.test_numbered_keys_fill_after_primary_in_numeric_order", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "ApiKeysParsingTests",
+                        "test_numbered_keys_up_to_10",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_numbered_keys_up_to_10 (tests.test_sarashina_ai.ApiKeysParsingTests.test_numbered_keys_up_to_10)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_numbered_keys_up_to_10 (tests.test_sarashina_ai.ApiKeysParsingTests.test_numbered_keys_up_to_10)", "tests.test_sarashina_ai.ApiKeysParsingTests.test_numbered_keys_up_to_10", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ApiKeysParsingTests::new();
+                        __ut_case.__base.test_id = "tests.test_sarashina_ai.ApiKeysParsingTests.test_numbered_keys_up_to_10".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_numbered_keys_up_to_10();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_numbered_keys_up_to_10 (tests.test_sarashina_ai.ApiKeysParsingTests.test_numbered_keys_up_to_10)", "tests.test_sarashina_ai.ApiKeysParsingTests.test_numbered_keys_up_to_10", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "ApiKeysParsingTests",
+                        "test_order_dedupe_and_blank_exclusion",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_order_dedupe_and_blank_exclusion (tests.test_sarashina_ai.ApiKeysParsingTests.test_order_dedupe_and_blank_exclusion)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_order_dedupe_and_blank_exclusion (tests.test_sarashina_ai.ApiKeysParsingTests.test_order_dedupe_and_blank_exclusion)", "tests.test_sarashina_ai.ApiKeysParsingTests.test_order_dedupe_and_blank_exclusion", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ApiKeysParsingTests::new();
+                        __ut_case.__base.test_id = "tests.test_sarashina_ai.ApiKeysParsingTests.test_order_dedupe_and_blank_exclusion".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_order_dedupe_and_blank_exclusion();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_order_dedupe_and_blank_exclusion (tests.test_sarashina_ai.ApiKeysParsingTests.test_order_dedupe_and_blank_exclusion)", "tests.test_sarashina_ai.ApiKeysParsingTests.test_order_dedupe_and_blank_exclusion", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "SynthesizeTests",
+                "test_429_falls_back_to_second_key",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "SynthesizeTests",
+                "test_invalid_voice_rejected_before_request",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "SynthesizeTests",
+                "test_payload_and_bytes",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "SynthesizeTests",
+                "test_speed_is_passed_through",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "SynthesizeTests",
+                "test_too_long_text_rejected_before_request",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "SynthesizeTests",
+                        "test_429_falls_back_to_second_key",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_429_falls_back_to_second_key (tests.test_sarashina_ai.SynthesizeTests.test_429_falls_back_to_second_key)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_429_falls_back_to_second_key (tests.test_sarashina_ai.SynthesizeTests.test_429_falls_back_to_second_key)", "tests.test_sarashina_ai.SynthesizeTests.test_429_falls_back_to_second_key", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SynthesizeTests::new();
+                        __ut_case.__base.test_id = "tests.test_sarashina_ai.SynthesizeTests.test_429_falls_back_to_second_key".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_429_falls_back_to_second_key(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_429_falls_back_to_second_key (tests.test_sarashina_ai.SynthesizeTests.test_429_falls_back_to_second_key)", "tests.test_sarashina_ai.SynthesizeTests.test_429_falls_back_to_second_key", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "SynthesizeTests",
+                        "test_invalid_voice_rejected_before_request",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_invalid_voice_rejected_before_request (tests.test_sarashina_ai.SynthesizeTests.test_invalid_voice_rejected_before_request)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_invalid_voice_rejected_before_request (tests.test_sarashina_ai.SynthesizeTests.test_invalid_voice_rejected_before_request)", "tests.test_sarashina_ai.SynthesizeTests.test_invalid_voice_rejected_before_request", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SynthesizeTests::new();
+                        __ut_case.__base.test_id = "tests.test_sarashina_ai.SynthesizeTests.test_invalid_voice_rejected_before_request".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_invalid_voice_rejected_before_request(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_invalid_voice_rejected_before_request (tests.test_sarashina_ai.SynthesizeTests.test_invalid_voice_rejected_before_request)", "tests.test_sarashina_ai.SynthesizeTests.test_invalid_voice_rejected_before_request", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "SynthesizeTests",
+                        "test_payload_and_bytes",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_payload_and_bytes (tests.test_sarashina_ai.SynthesizeTests.test_payload_and_bytes)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_payload_and_bytes (tests.test_sarashina_ai.SynthesizeTests.test_payload_and_bytes)", "tests.test_sarashina_ai.SynthesizeTests.test_payload_and_bytes", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SynthesizeTests::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_sarashina_ai.SynthesizeTests.test_payload_and_bytes"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_payload_and_bytes(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_payload_and_bytes (tests.test_sarashina_ai.SynthesizeTests.test_payload_and_bytes)", "tests.test_sarashina_ai.SynthesizeTests.test_payload_and_bytes", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "SynthesizeTests",
+                        "test_speed_is_passed_through",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_speed_is_passed_through (tests.test_sarashina_ai.SynthesizeTests.test_speed_is_passed_through)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_speed_is_passed_through (tests.test_sarashina_ai.SynthesizeTests.test_speed_is_passed_through)", "tests.test_sarashina_ai.SynthesizeTests.test_speed_is_passed_through", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SynthesizeTests::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_sarashina_ai.SynthesizeTests.test_speed_is_passed_through"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_speed_is_passed_through(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_speed_is_passed_through (tests.test_sarashina_ai.SynthesizeTests.test_speed_is_passed_through)", "tests.test_sarashina_ai.SynthesizeTests.test_speed_is_passed_through", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "SynthesizeTests",
+                        "test_too_long_text_rejected_before_request",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_too_long_text_rejected_before_request (tests.test_sarashina_ai.SynthesizeTests.test_too_long_text_rejected_before_request)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_too_long_text_rejected_before_request (tests.test_sarashina_ai.SynthesizeTests.test_too_long_text_rejected_before_request)", "tests.test_sarashina_ai.SynthesizeTests.test_too_long_text_rejected_before_request", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SynthesizeTests::new();
+                        __ut_case.__base.test_id = "tests.test_sarashina_ai.SynthesizeTests.test_too_long_text_rejected_before_request".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_too_long_text_rejected_before_request(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_too_long_text_rejected_before_request (tests.test_sarashina_ai.SynthesizeTests.test_too_long_text_rejected_before_request)", "tests.test_sarashina_ai.SynthesizeTests.test_too_long_text_rejected_before_request", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "TranscribeTests",
+                "test_429_falls_back_to_second_key",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "TranscribeTests",
+                "test_all_keys_429_raises_last_429",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "TranscribeTests",
+                "test_empty_text_returns_empty",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "TranscribeTests",
+                "test_form_and_text_extraction",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "TranscribeTests",
+                "test_missing_text_raises_marker_error",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "TranscribeTests",
+                "test_no_key_raises_runtime_error",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sarashina_ai",
+                "TranscribeTests",
+                "test_non_429_does_not_fall_back",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "TranscribeTests",
+                        "test_429_falls_back_to_second_key",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_429_falls_back_to_second_key (tests.test_sarashina_ai.TranscribeTests.test_429_falls_back_to_second_key)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_429_falls_back_to_second_key (tests.test_sarashina_ai.TranscribeTests.test_429_falls_back_to_second_key)", "tests.test_sarashina_ai.TranscribeTests.test_429_falls_back_to_second_key", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TranscribeTests::new();
+                        __ut_case.__base.test_id = "tests.test_sarashina_ai.TranscribeTests.test_429_falls_back_to_second_key".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_429_falls_back_to_second_key(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_429_falls_back_to_second_key (tests.test_sarashina_ai.TranscribeTests.test_429_falls_back_to_second_key)", "tests.test_sarashina_ai.TranscribeTests.test_429_falls_back_to_second_key", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "TranscribeTests",
+                        "test_all_keys_429_raises_last_429",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_all_keys_429_raises_last_429 (tests.test_sarashina_ai.TranscribeTests.test_all_keys_429_raises_last_429)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_all_keys_429_raises_last_429 (tests.test_sarashina_ai.TranscribeTests.test_all_keys_429_raises_last_429)", "tests.test_sarashina_ai.TranscribeTests.test_all_keys_429_raises_last_429", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TranscribeTests::new();
+                        __ut_case.__base.test_id = "tests.test_sarashina_ai.TranscribeTests.test_all_keys_429_raises_last_429".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_all_keys_429_raises_last_429(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_all_keys_429_raises_last_429 (tests.test_sarashina_ai.TranscribeTests.test_all_keys_429_raises_last_429)", "tests.test_sarashina_ai.TranscribeTests.test_all_keys_429_raises_last_429", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "TranscribeTests",
+                        "test_empty_text_returns_empty",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_empty_text_returns_empty (tests.test_sarashina_ai.TranscribeTests.test_empty_text_returns_empty)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_empty_text_returns_empty (tests.test_sarashina_ai.TranscribeTests.test_empty_text_returns_empty)", "tests.test_sarashina_ai.TranscribeTests.test_empty_text_returns_empty", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TranscribeTests::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_sarashina_ai.TranscribeTests.test_empty_text_returns_empty"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_empty_text_returns_empty(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_empty_text_returns_empty (tests.test_sarashina_ai.TranscribeTests.test_empty_text_returns_empty)", "tests.test_sarashina_ai.TranscribeTests.test_empty_text_returns_empty", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "TranscribeTests",
+                        "test_form_and_text_extraction",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_form_and_text_extraction (tests.test_sarashina_ai.TranscribeTests.test_form_and_text_extraction)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_form_and_text_extraction (tests.test_sarashina_ai.TranscribeTests.test_form_and_text_extraction)", "tests.test_sarashina_ai.TranscribeTests.test_form_and_text_extraction", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TranscribeTests::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_sarashina_ai.TranscribeTests.test_form_and_text_extraction"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_form_and_text_extraction(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_form_and_text_extraction (tests.test_sarashina_ai.TranscribeTests.test_form_and_text_extraction)", "tests.test_sarashina_ai.TranscribeTests.test_form_and_text_extraction", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "TranscribeTests",
+                        "test_missing_text_raises_marker_error",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_missing_text_raises_marker_error (tests.test_sarashina_ai.TranscribeTests.test_missing_text_raises_marker_error)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_missing_text_raises_marker_error (tests.test_sarashina_ai.TranscribeTests.test_missing_text_raises_marker_error)", "tests.test_sarashina_ai.TranscribeTests.test_missing_text_raises_marker_error", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TranscribeTests::new();
+                        __ut_case.__base.test_id = "tests.test_sarashina_ai.TranscribeTests.test_missing_text_raises_marker_error".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_missing_text_raises_marker_error(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_missing_text_raises_marker_error (tests.test_sarashina_ai.TranscribeTests.test_missing_text_raises_marker_error)", "tests.test_sarashina_ai.TranscribeTests.test_missing_text_raises_marker_error", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "TranscribeTests",
+                        "test_no_key_raises_runtime_error",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_no_key_raises_runtime_error (tests.test_sarashina_ai.TranscribeTests.test_no_key_raises_runtime_error)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_no_key_raises_runtime_error (tests.test_sarashina_ai.TranscribeTests.test_no_key_raises_runtime_error)", "tests.test_sarashina_ai.TranscribeTests.test_no_key_raises_runtime_error", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TranscribeTests::new();
+                        __ut_case.__base.test_id = "tests.test_sarashina_ai.TranscribeTests.test_no_key_raises_runtime_error".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_no_key_raises_runtime_error(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_no_key_raises_runtime_error (tests.test_sarashina_ai.TranscribeTests.test_no_key_raises_runtime_error)", "tests.test_sarashina_ai.TranscribeTests.test_no_key_raises_runtime_error", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sarashina_ai",
+                        "TranscribeTests",
+                        "test_non_429_does_not_fall_back",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_non_429_does_not_fall_back (tests.test_sarashina_ai.TranscribeTests.test_non_429_does_not_fall_back)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_non_429_does_not_fall_back (tests.test_sarashina_ai.TranscribeTests.test_non_429_does_not_fall_back)", "tests.test_sarashina_ai.TranscribeTests.test_non_429_does_not_fall_back", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TranscribeTests::new();
+                        __ut_case.__base.test_id = "tests.test_sarashina_ai.TranscribeTests.test_non_429_does_not_fall_back".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_non_429_does_not_fall_back(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_non_429_does_not_fall_back (tests.test_sarashina_ai.TranscribeTests.test_non_429_does_not_fall_back)", "tests.test_sarashina_ai.TranscribeTests.test_non_429_does_not_fall_back", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
                 }
             }
             if (__xlate_test_selected(

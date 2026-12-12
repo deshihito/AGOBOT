@@ -324,6 +324,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2390,18 +2400,25 @@ pub use crate::core::support::panel_v2::embed_text;
 
 pub use crate::tests::test_all_commands::FakeDBAPI;
 
-// UNIMPLEMENTED: project import `tests.test_voice_session` has unresolved symbol(s): make_bot, make_world (tests/test_music_group.py:47:0)
+pub use crate::tests::test_voice_session::make_bot;
+// UNIMPLEMENTED: project import `tests.test_voice_session` has unresolved symbol(s): make_world (tests/test_music_group.py:47:0)
 
 // UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_music_group.py:50:0)
 
 // UNIMPLEMENTED: function `sent_text` has unannotated parameter(s): content, kwargs (tests/test_music_group.py:66:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeResponse {
     pub interaction: Option<Value>,
     pub done: bool,
 }
 impl FakeResponse {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            interaction: None,
+            done: false,
+        }
+    }
     pub fn new(interaction: Value) -> Self {
         let mut __this = Self {
             interaction: None,
@@ -2425,7 +2442,7 @@ impl FakeResponse {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeInteraction {
     pub sent: Vec<Value>,
     pub modals: Vec<Value>,
@@ -2433,12 +2450,20 @@ pub struct FakeInteraction {
     pub followup: __XlateNamespace,
 }
 impl FakeInteraction {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            sent: Vec::new(),
+            modals: Vec::new(),
+            response: FakeResponse::__xlate_placeholder(),
+            followup: __XlateNamespace::new(Vec::new()),
+        }
+    }
     pub fn new(world: Value, user: Value) -> Self {
         let mut __this = Self {
             sent: Vec::new(),
             modals: Vec::new(),
-            response: FakeResponse::new(serde_json::Value::Null),
-            followup: __XlateNamespace::new(),
+            response: FakeResponse::__xlate_placeholder(),
+            followup: __XlateNamespace::new(Vec::new()),
         };
         __this.guild = world.guild;
         __this.guild_id = world.guild.id;
@@ -2459,7 +2484,10 @@ impl FakeInteraction {
         todo!("UNIMPLEMENTED: method `_followup` has unannotated parameter `content`")
     }
     pub async fn original_response(&mut self) -> __XlateNamespace {
-        __XlateNamespace::new(vec![("edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
+        __XlateNamespace::new(vec![("edit".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })])
     }
     pub fn texts(&mut self) -> String {
         (self.sent.iter().cloned().filter_map(|__comp_item| {
@@ -2471,15 +2499,21 @@ impl FakeInteraction {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeCtx {
     pub message: __XlateNamespace,
     pub sent: Vec<Value>,
 }
 impl FakeCtx {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: __XlateNamespace::new(Vec::new()),
+            sent: Vec::new(),
+        }
+    }
     pub fn new(world: Value, user: Value, attachments: Value) -> Self {
         let mut __this = Self {
-            message: __XlateNamespace::new(),
+            message: __XlateNamespace::new(Vec::new()),
             sent: Vec::new(),
         };
         __this.guild = world.guild;

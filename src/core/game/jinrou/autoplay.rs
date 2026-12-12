@@ -838,13 +838,13 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct AutoplayMixin {}
 impl AutoplayMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    fn __classvar_AUTOPLAY_NIGHT_ROLES() -> (String, String, String, String) {
+    pub fn __classvar_AUTOPLAY_NIGHT_ROLES() -> (String, String, String, String) {
         static DATA: std::sync::OnceLock<(String, String, String, String)> =
             std::sync::OnceLock::new();
         DATA.get_or_init(|| {

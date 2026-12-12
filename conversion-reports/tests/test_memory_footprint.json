@@ -315,12 +315,6 @@
    "reason": "return type of `_async_value` inferred as `__XlateNamespace`"
   },
   {
-   "src": "tests/test_memory_footprint.py:145:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
    "src": "tests/test_memory_footprint.py:164:16",
    "node": "Call",
    "rule": "py-import-types",
@@ -339,6 +333,12 @@
    "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
+   "src": "tests/test_memory_footprint.py:145:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
    "src": "tests/test_memory_footprint.py:21:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -355,6 +355,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

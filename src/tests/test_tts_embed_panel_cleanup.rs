@@ -7,6 +7,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -297,6 +299,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -2328,8 +2340,8 @@ fn __xlate_assert_count_eq(
 
 pub use crate::core::support::legacy::Responder;
 
+pub use crate::core::vc::tts::TTSCog;
 pub use crate::core::vc::tts::TTSSettings;
-// UNIMPLEMENTED: project import `core.vc.tts` has unresolved symbol(s): TTSCog (tests/test_tts_embed_panel_cleanup.py:15:0)
 
 pub use crate::core::vc::music::panel::PanelMixin;
 
@@ -2338,10 +2350,72 @@ pub use crate::core::vc::music::search::SearchMixin;
 pub use crate::core::vc::music::state::StateMixin;
 
 pub fn _ctx(send_result: Option<__XlateNamespace>) -> __XlateNamespace {
-    __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("voice_client".to_string(), serde_json::to_value(&(())).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(55)).unwrap())]))).unwrap()), ("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(7)).unwrap())]))).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
+    __XlateNamespace::new(vec![
+        (
+            "guild".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![
+                    ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+                    (
+                        "voice_client".to_string(),
+                        serde_json::to_value(&(())).unwrap(),
+                    ),
+                ])),
+            )
+            .unwrap(),
+        ),
+        (
+            "channel".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(55)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        (
+            "author".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(7)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        ("send".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        }),
+    ])
 }
 
-// UNIMPLEMENTED: return type of `_tts_cog` cannot be determined uniquely from its return statements (tests/test_tts_embed_panel_cleanup.py:30:0)
+pub fn _tts_cog() -> crate::core::vc::tts::TTSCog {
+    let mut cog = crate::core::vc::tts::TTSCog::__xlate_placeholder();
+    cog.settings = serde_json::Value::Object(vec![].into_iter().collect());
+    cog.read_channels = serde_json::Value::Object(vec![].into_iter().collect());
+    cog.queues = serde_json::Value::Object(vec![].into_iter().collect());
+    cog.workers = serde_json::Value::Object(vec![].into_iter().collect());
+    cog._speakers = Some({
+        let __src: Vec<String> = (vec![
+            "話者A".to_string(),
+            "話者B".to_string(),
+            "話者C".to_string(),
+            "テスト話者".to_string(),
+        ]);
+        __src
+            .into_iter()
+            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+            .collect::<Vec<Value>>()
+    });
+    cog.voice_sessions = __XlateNamespace::new(vec![("release".to_string(), {
+        let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+        serde_json::Value::Null
+    })]);
+    cog._ensure_connection = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
+    cog
+}
 
 // UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_tts_embed_panel_cleanup.py:42:0)
 
@@ -2349,6 +2423,11 @@ pub struct TTSEmbedTest {
     pub __base: __XlateTestCase,
 }
 impl TTSEmbedTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2444,7 +2523,7 @@ impl TTSEmbedTest {
     pub async fn test_start_sends_v2(&mut self) {
         let mut cog = _tts_cog();
         let mut ctx = _ctx({ None });
-        (cog._start_impl(Responder::new(ctx))).await;
+        (cog._start_impl(Responder::new(ctx), { None })).await;
         let mut kwargs = ctx.get_attr("send").call_args.kwargs;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -2491,7 +2570,7 @@ impl TTSEmbedTest {
         let mut cog = _tts_cog();
         cog.enqueue = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut ctx = _ctx({ None });
-        (cog._say_impl(Responder::new(ctx), "こんにちは")).await;
+        (cog._say_impl(Responder::new(ctx), "こんにちは".to_string())).await;
         let mut kwargs = ctx.get_attr("send").call_args.kwargs;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -2505,15 +2584,46 @@ impl TTSEmbedTest {
     }
     pub async fn test_settings_confirmation_is_embed(&mut self) {
         let mut cog = _tts_cog();
-        let mut text = (cog._apply_config(7, (), (), ())).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut text =
+            (cog._apply_config(7, { None }, { None }, { None }, { None }, { None })).await;
+        __xlate_assert_in(
+            __XlatePyVal::Str(("読み上げ設定").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("テスト話者").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
 // UNIMPLEMENTED: class _PanelCog: inheritance from StateMixin, SearchMixin, PanelMixin is not supported in v1 (tests/test_tts_embed_panel_cleanup.py:98:0)
 
-// UNIMPLEMENTED: return type of `_panel_cog` cannot be determined uniquely from its return statements (tests/test_tts_embed_panel_cleanup.py:102:0)
+pub fn _panel_cog(events: Vec<String>) -> _PanelCog {
+    let mut cog = object.__new__(_PanelCog);
+    cog.states = serde_json::Value::Object(vec![].into_iter().collect());
+    cog.default_volume = 1.0;
+    cog.default_speed = 1.0;
+    cog.default_eq = "flat";
+    cog.bot = __XlateNamespace::new(vec![(
+        "user".to_string(),
+        serde_json::to_value(
+            &(__XlateNamespace::new(vec![(
+                "id".to_string(),
+                serde_json::to_value(&(999)).unwrap(),
+            )])),
+        )
+        .unwrap(),
+    )]);
+    cog._ensure_music_connection = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
+    cog.update_panel = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
+    cog._save_music_snapshot = |guild_id| events.push("snapshot".to_string());
+    cog
+}
 
 pub fn _panel_message(mid: i64, events: Option<Vec<String>>, fail: bool) -> __XlateNamespace {
     async fn _delete() {
@@ -2547,6 +2657,11 @@ pub struct MusicPanelCleanupTest {
     pub __base: __XlateTestCase,
 }
 impl MusicPanelCleanupTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2687,17 +2802,33 @@ impl MusicPanelCleanupTest {
     }
     pub async fn test_does_not_delete_other_users_message(&mut self) {
         let mut cog = _panel_cog(Vec::<String>::new());
-        let mut foreign = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(123)).unwrap())]))).unwrap()), ("delete".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        (cog._delete_superseded_panel(foreign)).await;
+        let mut foreign = __XlateNamespace::new(vec![
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+            (
+                "author".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(123)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            ("delete".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
+        (cog._delete_superseded_panel(Some(foreign))).await;
         foreign.get_attr("delete").assert_not_called();
     }
     pub async fn test_delete_helper_noops(&mut self) {
         let mut cog = _panel_cog(Vec::<String>::new());
-        (cog._delete_superseded_panel(())).await;
-        (cog._delete_superseded_panel(__XlateNamespace::new(vec![(
+        (cog._delete_superseded_panel({ None })).await;
+        (cog._delete_superseded_panel(Some(__XlateNamespace::new(vec![(
             "id".to_string(),
             serde_json::to_value(&(1)).unwrap(),
-        )])))
+        )]))))
         .await;
     }
 }

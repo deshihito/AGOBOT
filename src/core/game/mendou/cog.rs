@@ -673,7 +673,7 @@ pub const MIN_PLAYERS: i64 = 2;
 
 pub const MAX_PLAYERS: i64 = 6;
 
-pub fn labels(game: MendouGame) -> HashMap<i64, String> {
+pub fn labels(game: crate::core::game::mendou::mendou::MendouGame) -> HashMap<i64, String> {
     game.players
         .iter()
         .enumerate()
@@ -687,7 +687,7 @@ pub fn labels(game: MendouGame) -> HashMap<i64, String> {
         .collect::<std::collections::HashMap<_, _>>()
 }
 
-pub fn status_text(game: MendouGame) -> String {
+pub fn status_text(game: crate::core::game::mendou::mendou::MendouGame) -> String {
     let mut names = labels(game);
     let mut lines: Vec<String> = Vec::new();
     for uid in game.players {
@@ -764,7 +764,7 @@ pub fn status_text(game: MendouGame) -> String {
 
 // UNIMPLEMENTED: class PassView: inheritance from discord.ui.View is not supported in v1 (core/game/mendou/cog.py:59:0)
 
-pub fn fronts_png(game: MendouGame) -> Option<Vec<u8>> {
+pub fn fronts_png(game: crate::core::game::mendou::mendou::MendouGame) -> Option<Vec<u8>> {
     let mut names = labels(game);
     let mut rows = vec![];
     for uid in game.players {
@@ -814,7 +814,7 @@ pub fn fronts_png(game: MendouGame) -> Option<Vec<u8>> {
     Some(render_cached(key, || render_mendou_rows(rows, (), 880)))
 }
 
-pub fn hand_png(game: MendouGame, uid: i64) -> Vec<u8> {
+pub fn hand_png(game: crate::core::game::mendou::mendou::MendouGame, uid: i64) -> Vec<u8> {
     let mut kinds = game
         .hands
         .get(&uid)
@@ -843,7 +843,7 @@ pub fn hand_png(game: MendouGame, uid: i64) -> Vec<u8> {
 pub struct Mendou {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
-    pub channels: HashMap<i64, Option<MendouGame>>,
+    pub channels: HashMap<i64, Option<crate::core::game::mendou::mendou::MendouGame>>,
     pub messages: Value,
 }
 impl Mendou {

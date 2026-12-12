@@ -144,6 +144,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -2292,13 +2301,13 @@ fn __xlate_assert_count_eq(
 
 pub use crate::core::general::ai::coder_service::CoderReply;
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ReadyBot {}
 impl ReadyBot {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    fn __classvar_coder_loop() -> __XlateObject {
+    pub fn __classvar_coder_loop() -> __XlateObject {
         static DATA: std::sync::OnceLock<__XlateObject> = std::sync::OnceLock::new();
         DATA.get_or_init(|| __XlateObject::new()).clone()
     }

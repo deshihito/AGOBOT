@@ -76,7 +76,7 @@
    "src": "core/vc/voicechanger/entry.py:19:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.shifter` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, AdaptiveWSOLAPitchShifter"
+   "reason": "project import `core.vc.voicechanger.shifter` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial"
   },
   {
    "src": "core/vc/voicechanger/entry.py:20:0",

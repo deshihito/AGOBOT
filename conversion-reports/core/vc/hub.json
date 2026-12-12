@@ -2,8 +2,8 @@
  "source": "core/vc/hub.py",
  "from": "python",
  "to": "rust",
- "total": 38,
- "full": 7,
+ "total": 127,
+ "full": 69,
  "partial": 12,
  "unsupported": [
   {
@@ -73,10 +73,172 @@
    "reason": "project import `core.vc.tts` has unresolved symbol(s): TTSSayModal, TTSSettingsModal"
   },
   {
-   "src": "core/vc/hub.py:33:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/vc/hub.py:59:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_manager` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/hub.py:34:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `VOICE_ACTIONS` has no determinable type"
+  },
+  {
+   "src": "core/vc/hub.py:65:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_cog` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/hub.py:73:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_try_load_cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/vc/hub.py:91:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `status_embed` has unannotated parameter(s): guild"
+  },
+  {
+   "src": "core/vc/hub.py:120:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `voice_connection` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/hub.py:130:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `voice_studio` has unannotated parameter(s): interaction, delay, channel"
+  },
+  {
+   "src": "core/vc/hub.py:157:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `voice_effects` has unannotated parameter(s): interaction, pitch, buffer_ms, max_ms"
+  },
+  {
+   "src": "core/vc/hub.py:165:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `voice_community` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/hub.py:179:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `voice_tts` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/hub.py:192:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `voice_trigger` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/hub.py:220:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `voice_global_rooms` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/hub.py:264:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/vc/hub.py:277:11",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .guild_id is unsupported"
+  },
+  {
+   "src": "core/vc/hub.py:282:23",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .guild_id is unsupported"
+  },
+  {
+   "src": "core/vc/hub.py:282:45",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .user is unsupported"
+  },
+  {
+   "src": "core/vc/hub.py:283:45",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .user is unsupported"
+  },
+  {
+   "src": "core/vc/hub.py:287:28",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .followup is unsupported"
+  },
+  {
+   "src": "core/vc/hub.py:287:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/hub.py:287:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/vc/hub.py:288:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `track_panel_message` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/hub.py:289:13",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .channel is unsupported"
+  },
+  {
+   "src": "core/vc/hub.py:290:28",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .channel is unsupported"
+  },
+  {
+   "src": "core/vc/hub.py:290:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/hub.py:290:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/vc/hub.py:291:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `track_panel_message` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/hub.py:293:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_trigger_denied_reason` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/hub.py:310:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `dispatch_voice_action` has unannotated parameter(s): interaction, delay, channel, pitch, buffer_ms, max_ms"
   },
   {
    "src": "core/vc/hub.py:396:0",

@@ -153,7 +153,7 @@ pub use crate::core::vc::voicechanger::common::DEFAULT_FADE_MS;
 pub use crate::core::vc::voicechanger::common::DEFAULT_MAX_BUFFER_MS;
 pub use crate::core::vc::voicechanger::common::DEFAULT_TARGET_BUFFER_MS;
 
-// UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): AdaptiveWSOLAPitchShifter (core/vc/voicechanger/source.py:19:0)
+pub use crate::core::vc::voicechanger::shifter::AdaptiveWSOLAPitchShifter;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

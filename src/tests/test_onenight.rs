@@ -1,5 +1,7 @@
 //! ワンナイト人狼（core/game/onenight/onenight.py）のテスト。
 
+use std::collections::HashMap;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -5188,12 +5190,50 @@ pub use crate::core::game::onenight::onenight::VILLAGER;
 pub use crate::core::game::onenight::onenight::WOLF;
 // UNIMPLEMENTED: project import `core.game.onenight.onenight` has unresolved symbol(s): OneNightSession, build_deck (tests/test_onenight.py:6:0)
 
-// UNIMPLEMENTED: return type of `session_with` cannot be determined uniquely from its return statements (tests/test_onenight.py:9:0)
+pub fn session_with(
+    roles: Vec<String>,
+    center: (String, String),
+) -> crate::core::game::onenight::onenight::OneNightSession {
+    let mut players = (1..((roles).len() as i64) + 1)
+        .collect::<Vec<i64>>()
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>();
+    let mut s = crate::core::game::onenight::onenight::OneNightSession::__xlate_placeholder();
+    s.players = players.clone();
+    s.initial = players
+        .iter()
+        .zip(roles.iter())
+        .map(|(__a, __b)| (__a.clone(), __b.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .filter_map(|__comp_item| {
+            let (uid, role) = __comp_item.clone();
+            Some((uid, role))
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+    s.center = {
+        let __t = (center);
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    }
+    .collect::<Vec<_>>();
+    s.r#final = dict(s.initial);
+    s.seer_views = serde_json::Value::Object(vec![].into_iter().collect());
+    s.robber_target = ();
+    s.robber_done = false;
+    s.votes = serde_json::Value::Object(vec![].into_iter().collect());
+    s
+}
 
 pub struct DeckTest {
     pub __base: __XlateTestCase,
 }
 impl DeckTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5319,6 +5359,11 @@ pub struct NightTest {
     pub __base: __XlateTestCase,
 }
 impl NightTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5375,8 +5420,11 @@ impl NightTest {
     }
     pub fn test_seer_views_initial_role(&mut self) {
         let mut s = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((s.seer_view_player(1, 2)).to_string()),
+            __XlatePyVal::Str((WOLF).to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -5397,11 +5445,22 @@ impl NightTest {
         s.vote(4, 2);
         s.vote(1, 3);
         let mut result = s.result();
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(result)),
+                __XlatePyVal::Str(("village_win").to_string()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(result)),
+                __XlatePyVal::Str(("winners").to_string()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_village_wins_by_executing_wolf(&mut self) {
@@ -5410,12 +5469,34 @@ impl NightTest {
         s.vote(2, 1);
         s.vote(3, 1);
         let mut result = s.result();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(result)),
+                __XlatePyVal::Str(("village_win").to_string()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_sorted_of(__xlate_py_subscript(
+                __xlate_py_from_json(&(result)),
+                __XlatePyVal::Str(("winners").to_string()),
+            )),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((3) as i128),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(result)),
+                __XlatePyVal::Str(("executed").to_string()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_peaceful_night_village_wins(&mut self) {
@@ -5424,8 +5505,22 @@ impl NightTest {
         s.vote(2, 1);
         s.vote(3, 1);
         let mut result = s.result();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(result)),
+                __XlatePyVal::Str(("peaceful").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(result)),
+                __XlatePyVal::Str(("village_win").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_tie_votes_execute_all_tied(&mut self) {
         let mut s = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");

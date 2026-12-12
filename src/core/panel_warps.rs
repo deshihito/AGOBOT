@@ -22,7 +22,7 @@
 
 // import dataclasses (mapped)
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct PanelWarp {
     pub from_root: String,
     pub from_genre: Option<String>,

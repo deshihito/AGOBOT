@@ -5189,6 +5189,11 @@ pub struct MergeLineTest {
     pub __base: __XlateTestCase,
 }
 impl MergeLineTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5387,6 +5392,11 @@ pub struct MoveTest {
     pub __base: __XlateTestCase,
 }
 impl MoveTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

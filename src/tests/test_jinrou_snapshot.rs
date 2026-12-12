@@ -298,6 +298,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4672,7 +4682,7 @@ pub use crate::core::game::jinrou::game::JinrouGame;
 
 // UNIMPLEMENTED: function `member` has unannotated parameter(s): uid, name (tests/test_jinrou_snapshot.py:7:0)
 
-pub fn make_game(n: i64) -> JinrouGame {
+pub fn make_game(n: i64) -> crate::core::game::jinrou::game::JinrouGame {
     let mut game = JinrouGame::new();
     let mut channel = __XlateNamespace::new(vec![
         ("id".to_string(), serde_json::to_value(&(555)).unwrap()),
@@ -4687,7 +4697,7 @@ pub fn make_game(n: i64) -> JinrouGame {
             .unwrap(),
         ),
     ]);
-    game.game_channel = channel;
+    game.game_channel = channel.clone();
     game.players = (1..n + 1)
         .collect::<Vec<i64>>()
         .iter()
@@ -4709,6 +4719,11 @@ pub struct SnapshotTest {
     pub __base: __XlateTestCase,
 }
 impl SnapshotTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

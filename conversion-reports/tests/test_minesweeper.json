@@ -2,9 +2,9 @@
  "source": "tests/test_minesweeper.py",
  "from": "python",
  "to": "rust",
- "total": 287,
- "full": 278,
- "partial": 5,
+ "total": 422,
+ "full": 407,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_minesweeper.py:30:20",
@@ -23,12 +23,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:86:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -61,6 +55,36 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_minesweeper.py:88:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_minesweeper.py:89:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_minesweeper.py:90:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_minesweeper.py:115:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_minesweeper.py:116:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   }
  ],
  "llm_filled": 0,

@@ -1281,6 +1281,7 @@ pub fn _clean_guess(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
     out
 }
 
+#[derive(Clone)]
 pub struct GameRecordsStore {
     pub _path: PathBuf,
     pub _flush_every: i64,
@@ -1291,6 +1292,17 @@ pub struct GameRecordsStore {
     pub _data: Value,
 }
 impl GameRecordsStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _path: std::path::PathBuf::new(),
+            _flush_every: 0i64,
+            _flush_interval: 0.0f64,
+            _lock: __XlateLock::new(),
+            _dirty: 0i64,
+            _last_flush: 0.0f64,
+            _data: serde_json::Value::Null,
+        }
+    }
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/game/hub/game_records.py:199:4)
     pub fn _load(&self) -> Value {
         let mut empty = serde_json::Value::Object(

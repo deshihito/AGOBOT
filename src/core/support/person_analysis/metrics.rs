@@ -671,7 +671,7 @@ pub fn peak_hours(hist: Option<Vec<i64>>, limit: i64) -> Vec<i64> {
     todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().filter_map(|__comp_item| { let (_count, hour) = __comp_item.clone(); Some(hour) }).collect::<Vec<_>>()
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct PersonMetrics {
     pub sent: i64,
     pub received: i64,

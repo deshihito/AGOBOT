@@ -4612,6 +4612,11 @@ pub struct WireCutGameTest {
     pub __base: __XlateTestCase,
 }
 impl WireCutGameTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

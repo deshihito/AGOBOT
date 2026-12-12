@@ -5141,6 +5141,11 @@ pub struct KVStoreLoopBlockingTest {
     pub __base: __XlateTestCase,
 }
 impl KVStoreLoopBlockingTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5205,7 +5210,7 @@ impl KVStoreLoopBlockingTest {
     }
     pub async fn test_set_writes_local_file_off_the_event_loop_thread(&mut self) {
         let mut threads = vec![];
-        let mut original = KVStore._write_file;
+        let mut original = crate::core::support::storage::KVStore::_write_file;
         // UNIMPLEMENTED: function `spy` has unannotated parameter(s): self, data (tests/test_db_health_regressions.py:37:8)
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
@@ -5225,7 +5230,7 @@ impl KVStoreLoopBlockingTest {
             10.0,
             5.0,
             60.0,
-            ((false) as f64),
+            (if (false) { 1.0 } else { 0.0 }),
         );
         KVStore._write_file = spy;
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_db_health_regressions.py:44:12)
@@ -5258,6 +5263,11 @@ pub struct KVStoreFailureLoggingTest {
     pub __base: __XlateTestCase,
 }
 impl KVStoreFailureLoggingTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5488,6 +5498,11 @@ pub struct GuildSettingsRecoveryTest {
     pub __base: __XlateTestCase,
 }
 impl GuildSettingsRecoveryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5573,7 +5588,7 @@ impl GuildSettingsRecoveryTest {
             10.0,
             5.0,
             60.0,
-            ((false) as f64),
+            (if (false) { 1.0 } else { 0.0 }),
         );
         let mut store = GuildSettings::new(Some(kv));
         (store.ensure_loaded()).await;
@@ -5642,6 +5657,11 @@ pub struct WelcomeDispatchRefreshTest {
     pub __base: __XlateTestCase,
 }
 impl WelcomeDispatchRefreshTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5702,7 +5722,7 @@ impl WelcomeDispatchRefreshTest {
         __errs
     }
     pub async fn test_dispatch_reloads_settings_so_welcome_fires(&mut self) {
-        // UNIMPLEMENTED: project import `core.support.server_assist.cog` has unresolved symbol(s): ServerAssistCog (tests/test_db_health_regressions.py:110:8)
+        use crate::core::support::server_assist::cog::ServerAssistCog;
         // project import `core.support.server_assist.features` resolved via crate::
         let __td_19 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_19.name();
@@ -5769,7 +5789,7 @@ impl WelcomeDispatchRefreshTest {
             10.0,
             5.0,
             60.0,
-            ((false) as f64),
+            (if (false) { 1.0 } else { 0.0 }),
         );
         let mut store = GuildSettings::new(Some(kv));
         __xlate_assert_eq(
@@ -5804,6 +5824,11 @@ pub struct ApiAllowlistTest {
     pub __base: __XlateTestCase,
 }
 impl ApiAllowlistTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5889,16 +5914,19 @@ impl ApiAllowlistTest {
     }
 }
 
+#[derive(Clone, serde::Serialize)]
 pub struct _MonthlyClient {
-    pub error: APIError,
+    pub error: crate::tests::fake_kv_supabase::APIError,
 }
 impl _MonthlyClient {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            error: APIError::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
-            error: crate::tests::fake_kv_supabase::APIError::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-            ),
+            error: APIError::__xlate_placeholder(),
         };
         __this.error = APIError::new(
             serde_json::Value::String(("Table is not available through this API").to_string()),
@@ -5918,6 +5946,11 @@ pub struct PartyRankingHealthTest {
     pub __base: __XlateTestCase,
 }
 impl PartyRankingHealthTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6023,7 +6056,7 @@ impl PartyRankingHealthTest {
     }
     pub async fn test_remote_disabled_recovers_after_cooldown(&mut self) {
         // project import `core.game.hub` resolved via crate::
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct MissingRPC {}
         impl MissingRPC {
             pub fn __xlate_placeholder() -> Self {
@@ -6054,6 +6087,11 @@ pub struct SokunukeConcurrentJoinTest {
     pub __base: __XlateTestCase,
 }
 impl SokunukeConcurrentJoinTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6133,7 +6171,7 @@ impl SokunukeConcurrentJoinTest {
             10.0,
             5.0,
             60.0,
-            ((false) as f64),
+            (if (false) { 1.0 } else { 0.0 }),
         );
         let mut store = GuildSettings::new(Some(kv));
         crate::core::support::guild_settings::set_store(Some(store));

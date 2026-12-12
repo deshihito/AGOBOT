@@ -1742,7 +1742,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ConnectionMixin {}
 impl ConnectionMixin {
     pub fn __xlate_placeholder() -> Self {
@@ -1758,7 +1758,10 @@ impl ConnectionMixin {
     pub async fn ffversion(&self, ctx: __XlateContext) {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/music/connection.py:106:8)
     }
-    pub async fn _ensure_music_connection(&self, r: Responder) -> Option<String> {
+    pub async fn _ensure_music_connection(
+        &self,
+        r: crate::core::support::legacy::Responder,
+    ) -> Option<String> {
         let mut guild = r.guild();
         if guild.is_none() {
             return Some("サーバーの中で実行してください。".to_string());

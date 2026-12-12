@@ -106,13 +106,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 
 // UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/libretranslate.py:7:0)
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct LibreTranslateError {
     pub message: String,
 }
 impl LibreTranslateError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for LibreTranslateError {
@@ -121,13 +126,20 @@ impl std::fmt::Display for LibreTranslateError {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct LibreTranslateClient {
     pub base_url: String,
     pub api_key: Option<String>,
     pub timeout: Option<Value>,
 }
 impl LibreTranslateClient {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            base_url: String::new(),
+            api_key: None,
+            timeout: None,
+        }
+    }
     pub fn new(base_url: Option<String>, api_key: Option<String>, timeout: f64) -> Self {
         let mut __this = Self {
             base_url: String::new(),

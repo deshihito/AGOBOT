@@ -2,9 +2,9 @@
  "source": "core/support/earthquake/cog.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 21,
- "partial": 5,
+ "total": 276,
+ "full": 232,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/support/earthquake/cog.py:24:0",
@@ -49,10 +49,172 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/support/earthquake/cog.py:191:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/support/earthquake/cog.py:201:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:201:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `aiohttp.ClientSession` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:205:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:208:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:210:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:216:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@tasks.loop(seconds=POLL_SECONDS)` is unsupported by default"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:217:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `aiohttp.ClientError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:226:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@poll_loop.before_loop` is unsupported by default"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:227:14",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .wait_until_ready() is unsupported"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:230:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@poll_loop.error` is unsupported by default"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:231:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:231:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `error` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:236:8",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:245:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:245:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `prune_state` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:246:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:246:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `plan_posts` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:263:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:277:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:278:19",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:283:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `permissions_for` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:292:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:292:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.File` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:293:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:295:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:295:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.File` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:300:12",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:314:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_earthquake_settings` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [
@@ -85,6 +247,30 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:244:14",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:251:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:270:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:285:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

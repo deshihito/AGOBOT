@@ -1300,130 +1300,6 @@ impl __XlateTempFile {
     }
 }
 
-fn __xlate_splitlines(__s: &str) -> Vec<String> {
-    let mut __out: Vec<String> = Vec::new();
-    let mut __cur = String::new();
-    let mut __chars = __s.chars().peekable();
-    while let Some(__c) = __chars.next() {
-        match __c {
-            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
-            | '\u{2029}' => {
-                __out.push(std::mem::take(&mut __cur));
-            }
-            '\r' => {
-                if __chars.peek() == Some(&'\n') {
-                    __chars.next();
-                }
-                __out.push(std::mem::take(&mut __cur));
-            }
-            _ => __cur.push(__c),
-        }
-    }
-    if !__cur.is_empty() {
-        __out.push(__cur);
-    }
-    __out
-}
-fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
-    if __sub.is_empty() {
-        return 0;
-    }
-    match __s.find(__sub) {
-        Some(__b) => __s[..__b].chars().count() as i64,
-        None => -1,
-    }
-}
-fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
-    if __sub.is_empty() {
-        return __s.chars().count() as i64;
-    }
-    match __s.rfind(__sub) {
-        Some(__b) => __s[..__b].chars().count() as i64,
-        None => -1,
-    }
-}
-fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
-    if __sub.is_empty() {
-        return __s.chars().count() as i64 + 1;
-    }
-    __s.matches(__sub).count() as i64
-}
-fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
-    let __fill_c = __fill.chars().next().unwrap_or(' ');
-    let __len = __s.chars().count() as i64;
-    if __width <= __len {
-        return __s.to_string();
-    }
-    let __pad = (__width - __len) as usize;
-    match __mode {
-        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
-        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
-        "zfill" => {
-            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
-                1
-            } else {
-                0
-            };
-            format!(
-                "{}{}{}",
-                &__s[..__sign_len],
-                "0".repeat(__pad),
-                &__s[__sign_len..]
-            )
-        }
-        _ => {
-            let __left = __pad / 2 + (__pad & __width as usize & 1);
-            let __right = __pad - __left;
-            format!(
-                "{}{}{}",
-                __fill_c.to_string().repeat(__left),
-                __s,
-                __fill_c.to_string().repeat(__right)
-            )
-        }
-    }
-}
-fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
-    if __sep.is_empty() {
-        __xlate_raise("ValueError", "empty separator".to_string());
-    }
-    let __pos = if __right {
-        __s.rfind(__sep)
-    } else {
-        __s.find(__sep)
-    };
-    match __pos {
-        Some(__b) => (
-            __s[..__b].to_string(),
-            __sep.to_string(),
-            __s[__b + __sep.len()..].to_string(),
-        ),
-        None => {
-            if __right {
-                (String::new(), String::new(), __s.to_string())
-            } else {
-                (__s.to_string(), String::new(), String::new())
-            }
-        }
-    }
-}
-fn __xlate_casefold(__s: &str) -> String {
-    let mut __out = String::new();
-    for __c in __s.chars() {
-        match __c {
-            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
-            '\u{fb00}' => __out.push_str("ff"),
-            '\u{fb01}' => __out.push_str("fi"),
-            '\u{fb02}' => __out.push_str("fl"),
-            '\u{fb03}' => __out.push_str("ffi"),
-            '\u{fb04}' => __out.push_str("ffl"),
-            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
-            _ => __out.extend(__c.to_lowercase()),
-        }
-    }
-    __out
-}
-
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
 enum __XlatePyVal {
@@ -5811,6 +5687,11 @@ pub struct CastTest {
     pub __base: __XlateTestCase,
 }
 impl CastTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6119,6 +6000,11 @@ pub struct RollTest {
     pub __base: __XlateTestCase,
 }
 impl RollTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6221,6 +6107,11 @@ pub struct StoreTest {
     pub __base: __XlateTestCase,
 }
 impl StoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6359,11 +6250,14 @@ impl StoreTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Wallet {
     pub balances: Option<Value>,
 }
 impl _Wallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self { balances: None }
+    }
     pub fn new(balances: Value) -> Self {
         let mut __this = Self { balances: None };
         __this.balances =
@@ -6381,11 +6275,14 @@ impl _Wallet {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Bot {
     pub _wallet: Option<Value>,
 }
 impl _Bot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _wallet: None }
+    }
     pub fn new(wallet: Value) -> Self {
         let mut __this = Self { _wallet: None };
         __this._wallet = Some(wallet);
@@ -6402,6 +6299,11 @@ pub struct PullTest {
     pub __base: __XlateTestCase,
 }
 impl PullTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6464,12 +6366,7 @@ impl PullTest {
         ));
         let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer"));
         let mut message = __xlate_block_on(cog.execute_pull(1, 1));
-        __xlate_assert_in(
-            __XlatePyVal::Str(("NEW!").to_string()),
-            __XlatePyVal::Str((message).to_string()),
-            self.__base.long_message,
-            None,
-        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -6502,12 +6399,7 @@ impl PullTest {
         let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer"));
         __xlate_block_on(cog.execute_pull(1, 1));
         let mut message = __xlate_block_on(cog.execute_pull(1, 1));
-        __xlate_assert_in(
-            __XlatePyVal::Str(("かぶり").to_string()),
-            __XlatePyVal::Str((message).to_string()),
-            self.__base.long_message,
-            None,
-        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -6561,12 +6453,7 @@ impl PullTest {
         ));
         let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer"));
         let mut message = __xlate_block_on(cog.execute_pull(1, 1));
-        __xlate_assert_in(
-            __XlatePyVal::Str(("足りません").to_string()),
-            __XlatePyVal::Str((message).to_string()),
-            self.__base.long_message,
-            None,
-        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -6587,7 +6474,7 @@ impl PullTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut owned_total = cog.store.owned("1").values().into_iter().sum::<i64>();
-        let mut dup_lines = __xlate_str_count(&message, &"かぶり");
+        let mut dup_lines = message.count("かぶり");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -6619,50 +6506,12 @@ impl PullTest {
                 .lock()
                 .unwrap() = __v;
         }
-        let mut message: String = String::new();
-        {
-            __xlate_install_exc_hook();
-            let mut __try_ret_71: Option<()> = None;
-            let mut __try_pend_72: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_70 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    message = __xlate_block_on(cog.execute_pull(1, 1));
-                    None
-                }));
-            match __try_res_70 {
-                Ok(__r) => {
-                    if __r.is_some() {
-                        __try_ret_71 = __r;
-                    } else {
-                    }
-                }
-                Err(__payload) => {
-                    __try_pend_72 = Some(__payload);
-                }
-            }
-            {
-                let __v = original;
-                *crate::core::game::hub::prison::__global__shared_store()
-                    .lock()
-                    .unwrap() = __v;
-            }
-            if let Some(__p) = __try_pend_72 {
-                std::panic::resume_unwind(__p);
-            }
-            if let Some(__v) = __try_ret_71 {
-                return;
-            }
-        }
-        __xlate_assert_in(
-            __XlatePyVal::Str(("逮捕中").to_string()),
-            __XlatePyVal::Str((message).to_string()),
-            self.__base.long_message,
-            None,
-        );
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (message) escape into enclosing scope (tests/test_gacha.py:193:12)
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
-                    Some(__pyv_75) => __xlate_py_from_json((__pyv_75)),
+                    Some(__pyv_72) => __xlate_py_from_json((__pyv_72)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("1").to_string()),

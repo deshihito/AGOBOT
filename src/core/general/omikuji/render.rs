@@ -1236,7 +1236,7 @@ pub const CANVAS_W: i64 = 920;
 
 pub const CANVAS_H: i64 = 1980;
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct _Theme {
     pub paper: (i64, i64, i64),
     pub ink: (i64, i64, i64),
@@ -1412,7 +1412,10 @@ pub fn _apply_watermark(img: __XlateImage, tint_color: (i64, i64, i64)) {
 
 // UNIMPLEMENTED: return type of `_font_loader` cannot be determined uniquely from its return statements (core/general/omikuji/render.py:169:0)
 
-pub fn _draw_base(fortune: Fortune, theme: _Theme) -> __XlateImage {
+pub fn _draw_base(
+    fortune: crate::core::general::omikuji::fortunes::Fortune,
+    theme: _Theme,
+) -> __XlateImage {
     // PIL import (subset mapped)
     let mut img = __XlateImage::new("RGB", (CANVAS_W), (CANVAS_H), {
         let __pilcol_1 = theme.paper;
@@ -1465,7 +1468,10 @@ pub fn _draw_base(fortune: Fortune, theme: _Theme) -> __XlateImage {
     img
 }
 
-pub fn _accent_layer(fortune: Fortune, theme: _Theme) -> __XlateImage {
+pub fn _accent_layer(
+    fortune: crate::core::general::omikuji::fortunes::Fortune,
+    theme: _Theme,
+) -> __XlateImage {
     // PIL import (subset mapped)
     let mut layer = __XlateImage::new(
         "RGBA",
@@ -1562,7 +1568,7 @@ pub fn _compose(base: __XlateImage, layer: __XlateImage, accent: (i64, i64, i64)
     img
 }
 
-pub fn render_omikuji_png(fortune: Fortune) -> Vec<u8> {
+pub fn render_omikuji_png(fortune: crate::core::general::omikuji::fortunes::Fortune) -> Vec<u8> {
     let mut theme = _THEMES.get(&fortune.format).cloned().unwrap_or(
         _THEMES
             .get("normal")
@@ -1582,7 +1588,7 @@ pub fn render_omikuji_png(fortune: Fortune) -> Vec<u8> {
     buf.getvalue()
 }
 
-pub fn render_omikuji_gif(fortune: Fortune) -> Vec<u8> {
+pub fn render_omikuji_gif(fortune: crate::core::general::omikuji::fortunes::Fortune) -> Vec<u8> {
     // PIL import (subset mapped)
     let mut theme = _THEMES
         .get("gaming")
@@ -1600,7 +1606,9 @@ pub fn render_omikuji_gif(fortune: Fortune) -> Vec<u8> {
     buf.getvalue()
 }
 
-pub fn render_omikuji_image(fortune: Fortune) -> (Vec<u8>, String) {
+pub fn render_omikuji_image(
+    fortune: crate::core::general::omikuji::fortunes::Fortune,
+) -> (Vec<u8>, String) {
     if fortune.format.as_str() == "gaming" {
         return (render_omikuji_gif(fortune), "omikuji.gif".to_string());
     }

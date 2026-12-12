@@ -2,9 +2,9 @@
  "source": "core/general/workshop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 628,
- "full": 567,
- "partial": 19,
+ "total": 888,
+ "full": 806,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/general/workshop/cog.py:23:0",
@@ -121,22 +121,118 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/workshop/cog.py:219:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/general/workshop/cog.py:226:22",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/general/workshop/cog.py:250:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/general/workshop/cog.py:229:12",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
   },
   {
-   "src": "core/general/workshop/cog.py:318:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/general/workshop/cog.py:232:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/workshop/cog.py:241:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_make_callback` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/general/workshop/cog.py:258:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/workshop/cog.py:280:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:287:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function panel_files: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/general/workshop/cog.py:301:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `buy` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/workshop/cog.py:306:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `claim` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/workshop/cog.py:312:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `claim_commission` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/workshop/cog.py:334:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_item_name` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:344:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/general/workshop/cog.py:345:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/general/workshop/cog.py:349:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/workshop/cog.py:371:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:378:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function panel_files: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/general/workshop/cog.py:393:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_make_select_callback` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/general/workshop/cog.py:402:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `craft_now` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/workshop/cog.py:411:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `craft_commission` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/workshop/cog.py:440:15",
@@ -361,6 +457,36 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:224:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/cog.py:268:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/workshop/cog.py:332:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/workshop/cog.py:335:41",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/workshop/cog.py:359:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/general/workshop/cog.py:434:20",

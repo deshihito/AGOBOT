@@ -414,6 +414,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_transcription")))
 }
 
+#[derive(Clone, serde::Serialize)]
 pub struct UserAudioBuffer {
     pub user_id: i64,
     pub display_name: String,
@@ -423,7 +424,7 @@ pub struct UserAudioBuffer {
     pub last_speech_time: Option<Value>,
     pub is_speaking: bool,
     pub loud_frames: i64,
-    pub speech_detector: SpeechDetector,
+    pub speech_detector: crate::core::vc::transcription::speech_vad::SpeechDetector,
     pub noise_floor: Option<f64>,
     pub voice_run: i64,
     pub voiced_end: i64,
@@ -431,6 +432,24 @@ pub struct UserAudioBuffer {
     pub _last_arrival: Option<f64>,
 }
 impl UserAudioBuffer {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            user_id: 0i64,
+            display_name: String::new(),
+            avatar_url: None,
+            buffer: Vec::new(),
+            pre_roll: None,
+            last_speech_time: None,
+            is_speaking: false,
+            loud_frames: 0i64,
+            speech_detector: SpeechDetector::__xlate_placeholder(),
+            noise_floor: None,
+            voice_run: 0i64,
+            voiced_end: 0i64,
+            _last_rtp_end: None,
+            _last_arrival: None,
+        }
+    }
     pub fn new(user_id: i64, display_name: String, avatar_url: Option<String>) -> Self {
         let mut __this = Self {
             user_id: 0i64,
@@ -441,7 +460,7 @@ impl UserAudioBuffer {
             last_speech_time: None,
             is_speaking: false,
             loud_frames: 0i64,
-            speech_detector: crate::core::vc::transcription::speech_vad::SpeechDetector::new(0i64),
+            speech_detector: SpeechDetector::__xlate_placeholder(),
             noise_floor: None,
             voice_run: 0i64,
             voiced_end: 0i64,
@@ -523,7 +542,7 @@ impl UserAudioBuffer {
                 if (missing != 0) {
                     self.pre_roll.clear();
                 }
-                self.pre_roll.push(pcm_data);
+                self.pre_roll.push(pcm_data.clone());
                 return;
             }
             self.is_speaking = true;

@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 824,
- "full": 769,
+ "total": 823,
+ "full": 768,
  "partial": 31,
  "unsupported": [
   {
@@ -128,9 +128,9 @@
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:222:14",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `__new__` has no rule"
+   "reason": "attribute `__new__` of class `JinrouCog` is not a proven associated item (nested classes are not emitted as Rust types)"
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:224:8",
@@ -319,6 +319,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

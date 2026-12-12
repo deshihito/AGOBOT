@@ -510,7 +510,10 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
     )
 }
 
-pub fn get_settings(store: GuildSettings, guild_id: i64) -> Value {
+pub fn get_settings(
+    store: crate::core::support::guild_settings::GuildSettings,
+    guild_id: i64,
+) -> Value {
     normalize_settings(&(store.get(guild_id, COMMAND_CONTROL_SECTION.to_string())))
 }
 
@@ -557,12 +560,18 @@ pub fn mode_blocks(settings: &Value, action_id: String) -> bool {
     false
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct RateCounter {
     pub _clock: Option<Value>,
     pub _hits: Value,
 }
 impl RateCounter {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _clock: None,
+            _hits: serde_json::Value::Null,
+        }
+    }
     pub fn new(clock: Value) -> Self {
         let mut __this = Self {
             _clock: None,
@@ -612,7 +621,7 @@ pub fn __data__DEFAULT_COUNTER() -> &'static RateCounter {
     DATA.get_or_init(|| RateCounter::new(serde_json::to_value(&(time.monotonic)).unwrap()))
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct Verdict {
     pub allowed: bool,
     pub reason: Option<String>,

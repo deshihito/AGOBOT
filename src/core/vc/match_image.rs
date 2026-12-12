@@ -1035,7 +1035,7 @@ impl __XlateBytesIO {
 
 // PIL import (subset mapped)
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): FONT_PATH (core/vc/match_image.py:15:0)
+// project import `core.game.hub.board_image` resolved via crate::
 
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name (core/vc/match_image.py:16:0)
 
@@ -1047,7 +1047,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
 pub fn __data__FONTS_DIR() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
-        FONT_PATH
+        crate::core::game::hub::board_image::__data_FONT_PATH()
             .parent()
             .unwrap_or(std::path::Path::new(""))
             .to_path_buf()

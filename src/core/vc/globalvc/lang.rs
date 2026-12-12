@@ -271,7 +271,7 @@ pub fn locale_label(code: String) -> String {
         .to_string()
 }
 
-pub fn _store() -> GuildSettings {
+pub fn _store() -> crate::core::support::guild_settings::GuildSettings {
     // project import `core.support` resolved via crate::
     crate::core::support::guild_settings::get_store()
 }

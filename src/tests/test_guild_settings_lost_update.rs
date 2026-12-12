@@ -5190,11 +5190,14 @@ pub use crate::core::support::storage::KVStore;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeKV {
     pub remote: Option<Value>,
 }
 impl FakeKV {
+    pub fn __xlate_placeholder() -> Self {
+        Self { remote: None }
+    }
     pub fn new(remote: Value) -> Self {
         let mut __this = Self { remote: None };
         __this.remote = Some(
@@ -5231,6 +5234,11 @@ pub struct LostUpdateTest {
     pub __base: __XlateTestCase,
 }
 impl LostUpdateTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5690,6 +5698,13 @@ pub struct LoadOneTest {
     pub path: String,
 }
 impl LoadOneTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            path: String::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

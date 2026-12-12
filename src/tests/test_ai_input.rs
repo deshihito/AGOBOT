@@ -2422,7 +2422,7 @@ pub use crate::core::general::ai::ai_input::AttachmentInputError;
 
 pub use crate::core::general::ai::ai_provider_router::supports_images;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeAttachment {
     pub filename: Option<Value>,
     pub content_type: Option<Value>,
@@ -2430,6 +2430,14 @@ pub struct FakeAttachment {
     pub data: Option<Value>,
 }
 impl FakeAttachment {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            filename: None,
+            content_type: None,
+            size: 0i64,
+            data: None,
+        }
+    }
     pub fn new(filename: Value, content_type: Value, data: Value) -> Self {
         let mut __this = Self {
             filename: None,
@@ -2452,6 +2460,11 @@ pub struct AiInputTest {
     pub __base: __XlateTestCase,
 }
 impl AiInputTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

@@ -2,9 +2,9 @@
  "source": "tests/test_nyokki.py",
  "from": "python",
  "to": "rust",
- "total": 1117,
- "full": 1061,
- "partial": 16,
+ "total": 1360,
+ "full": 1292,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_nyokki.py:12:0",
@@ -22,7 +22,7 @@
    "src": "tests/test_nyokki.py:24:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.nyokki.cog` has unresolved symbol(s): Nyokki, _Match"
+   "reason": "project import `core.game.nyokki.cog` has unresolved symbol(s): Nyokki"
   },
   {
    "src": "tests/test_nyokki.py:27:0",
@@ -175,22 +175,70 @@
    "reason": "function `sleep` has unannotated parameter(s): delay"
   },
   {
-   "src": "tests/test_nyokki.py:306:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_nyokki.py:312:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:321:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `say` has unannotated parameter `uid`"
+  },
+  {
+   "src": "tests/test_nyokki.py:329:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:334:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:340:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:343:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:350:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:357:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:365:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:366:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_nyokki.py:373:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:379:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_Match` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nyokki.py:394:14",
@@ -321,6 +369,30 @@
    "reason": "return type of `now` inferred as `f64`"
   },
   {
+   "src": "tests/test_nyokki.py:311:23",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_nyokki.py:312:26",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_nyokki.py:373:21",
    "node": "Call",
    "rule": "py-import-types",
@@ -349,6 +421,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

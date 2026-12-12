@@ -1902,7 +1902,7 @@ pub struct OverviewImage {
     pub server_name: String,
     pub member_count: Option<i64>,
     pub started_at: String,
-    pub overview: Overview,
+    pub overview: crate::core::support::server_analytics::metrics::Overview,
     pub top_user_names: HashMap<i64, String>,
     pub top_reacted_names: HashMap<i64, String>,
     pub top_mentioned_names: HashMap<i64, String>,
@@ -1935,11 +1935,22 @@ impl std::fmt::Display for OverviewImage {
     }
 }
 impl OverviewImage {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            server_name: String::new(),
+            member_count: None,
+            started_at: String::new(),
+            overview: Overview::__xlate_placeholder(),
+            top_user_names: std::collections::HashMap::new(),
+            top_reacted_names: std::collections::HashMap::new(),
+            top_mentioned_names: std::collections::HashMap::new(),
+        }
+    }
     pub fn new(
         server_name: String,
         member_count: Option<i64>,
         started_at: String,
-        overview: Overview,
+        overview: crate::core::support::server_analytics::metrics::Overview,
         top_user_names: HashMap<i64, String>,
         top_reacted_names: HashMap<i64, String>,
         top_mentioned_names: HashMap<i64, String>,
@@ -1956,7 +1967,7 @@ impl OverviewImage {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct HeatmapImage {
     pub server_name: String,
     pub started_at: String,
@@ -2188,7 +2199,11 @@ pub fn _draw_overview(data: OverviewImage) -> Vec<u8> {
     buf.getvalue()
 }
 
-pub fn _draw_snapshot(draw: __XlateImageDraw, ov: Overview, y: i64) -> i64 {
+pub fn _draw_snapshot(
+    draw: __XlateImageDraw,
+    ov: crate::core::support::server_analytics::metrics::Overview,
+    y: i64,
+) -> i64 {
     let mut band_h = 108;
     _card_rect(
         draw,
@@ -2228,7 +2243,11 @@ pub fn _draw_snapshot(draw: __XlateImageDraw, ov: Overview, y: i64) -> i64 {
     y + band_h
 }
 
-pub fn _draw_trend(draw: __XlateImageDraw, ov: Overview, mut y: i64) -> i64 {
+pub fn _draw_trend(
+    draw: __XlateImageDraw,
+    ov: crate::core::support::server_analytics::metrics::Overview,
+    mut y: i64,
+) -> i64 {
     let mut title_font = _font(28);
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     y += 46;

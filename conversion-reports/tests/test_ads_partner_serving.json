@@ -2,9 +2,9 @@
  "source": "tests/test_ads_partner_serving.py",
  "from": "python",
  "to": "rust",
- "total": 334,
- "full": 283,
- "partial": 40,
+ "total": 587,
+ "full": 514,
+ "partial": 58,
  "unsupported": [
   {
    "src": "tests/test_ads_partner_serving.py:56:4",
@@ -61,16 +61,40 @@
    "reason": "statement Delete is not supported in v1"
   },
   {
-   "src": "tests/test_ads_partner_serving.py:132:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from AdsStateMixin, unittest.TestCase is not supported in v1"
+   "src": "tests/test_ads_partner_serving.py:150:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ads_partner_serving.py:160:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from AdsStateMixin, unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_ads_partner_serving.py:155:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:161:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `install_kv` has unannotated parameter `partner_data`"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:190:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:198:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:208:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
   }
  ],
  "partial_notes": [
@@ -267,6 +291,72 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_ads_partner_serving.py:134:33",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:139:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:144:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:145:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:146:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:154:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:156:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:194:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_ads_partner_serving.py:21:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -295,6 +385,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

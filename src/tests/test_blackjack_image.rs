@@ -4623,6 +4623,11 @@ pub struct RankAndSuitTest {
     pub __base: __XlateTestCase,
 }
 impl RankAndSuitTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4763,6 +4768,11 @@ pub struct TotalConsistencyTest {
     pub __base: __XlateTestCase,
 }
 impl TotalConsistencyTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4898,6 +4908,11 @@ pub struct DeltaFormatTest {
     pub __base: __XlateTestCase,
 }
 impl DeltaFormatTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5017,6 +5032,11 @@ pub struct RenderTest {
     pub __base: __XlateTestCase,
 }
 impl RenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5244,11 +5264,14 @@ impl RenderTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeStore {
     pub _session: Option<Value>,
 }
 impl _FakeStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _session: None }
+    }
     pub fn new(session: Value) -> Self {
         let mut __this = Self { _session: None };
         __this._session = Some(session);
@@ -5259,22 +5282,28 @@ impl _FakeStore {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeCog {
     pub store: _FakeStore,
     pub _final: Option<Value>,
 }
 impl _FakeCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            store: _FakeStore::__xlate_placeholder(),
+            _final: None,
+        }
+    }
     pub fn new(session: Value, r#final: Value) -> Self {
         let mut __this = Self {
-            store: _FakeStore::new(serde_json::Value::Null),
+            store: _FakeStore::__xlate_placeholder(),
             _final: None,
         };
         __this.store = _FakeStore::new(session);
         __this._final = Some(r#final);
         __this
     }
-    fn __classvar_bot() -> () {
+    pub fn __classvar_bot() -> () {
         static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
         DATA.get_or_init(|| ()).clone()
     }
@@ -5289,6 +5318,11 @@ pub struct BlackjackViewBoardTest {
     pub __base: __XlateTestCase,
 }
 impl BlackjackViewBoardTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

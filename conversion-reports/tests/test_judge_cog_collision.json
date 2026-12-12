@@ -2,8 +2,8 @@
  "source": "tests/test_judge_cog_collision.py",
  "from": "python",
  "to": "rust",
- "total": 197,
- "full": 152,
+ "total": 195,
+ "full": 150,
  "partial": 20,
  "unsupported": [
   {

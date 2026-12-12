@@ -5070,18 +5070,21 @@ pub use crate::core::game::hub::game_records::GameRecordsStore;
 pub struct Round4RecordsTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub store: GameRecordsStore,
+    pub store: crate::core::game::hub::game_records::GameRecordsStore,
 }
 impl Round4RecordsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: GameRecordsStore::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             tmp: __XlateTempDir::new(None, None, None, true, true),
-            store: crate::core::game::hub::game_records::GameRecordsStore::new(
-                serde_json::Value::Null,
-                0i64,
-                0.0f64,
-            ),
+            store: GameRecordsStore::__xlate_placeholder(),
         };
         __this
     }

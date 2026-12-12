@@ -294,6 +294,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4673,11 +4683,14 @@ pub use crate::tests::game_fakes::FakeMember;
 
 // project import `core.game.hub.cog` resolved via crate::
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Res {
     pub data: Option<Value>,
 }
 impl _Res {
+    pub fn __xlate_placeholder() -> Self {
+        Self { data: None }
+    }
     pub fn new(data: Value) -> Self {
         let mut __this = Self { data: None };
         __this.data = Some(data);
@@ -4685,13 +4698,20 @@ impl _Res {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeRPCClient {
     pub missing: bool,
     pub wins: Value,
     pub calls: Vec<Value>,
 }
 impl FakeRPCClient {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            missing: false,
+            wins: serde_json::Value::Null,
+            calls: Vec::new(),
+        }
+    }
     pub fn new(missing: bool) -> Self {
         let mut __this = Self {
             missing: false,
@@ -4715,6 +4735,11 @@ pub struct PartyRankingTest {
     pub __base: __XlateTestCase,
 }
 impl PartyRankingTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4949,6 +4974,12 @@ pub struct RankingButtonTest {
     pub saved: Option<Value>,
 }
 impl RankingButtonTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            saved: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

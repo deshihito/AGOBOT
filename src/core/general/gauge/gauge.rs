@@ -810,7 +810,7 @@ pub fn points_for(center: i64, guess: i64) -> i64 {
         .unwrap_or(0)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct GaugeGame {
     pub teams: Value,
     pub rng: __XlateRandom,
@@ -824,6 +824,20 @@ pub struct GaugeGame {
     pub winner: Option<String>,
 }
 impl GaugeGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            teams: serde_json::Value::Null,
+            rng: __XlateRandom::new_seeded(0),
+            scores: serde_json::Value::Null,
+            round_index: 0i64,
+            axis: None,
+            center: None,
+            hint: None,
+            guess: None,
+            finished: false,
+            winner: None,
+        }
+    }
     pub fn new(team_a: Vec<i64>, team_b: Vec<i64>, rng: Option<__XlateRandom>) -> Self {
         let mut __this = Self {
             teams: serde_json::Value::Null,

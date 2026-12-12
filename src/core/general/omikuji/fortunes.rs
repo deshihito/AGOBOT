@@ -2020,7 +2020,7 @@ pub fn __data_ITEM_FORTUNES() -> &'static HashMap<String, HashMap<String, Vec<St
     })
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct Fortune {
     pub number: i64,
     pub rank: String,

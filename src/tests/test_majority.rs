@@ -4603,6 +4603,11 @@ pub struct NormalizeTest {
     pub __base: __XlateTestCase,
 }
 impl NormalizeTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4665,6 +4670,11 @@ pub struct SessionTest {
     pub __base: __XlateTestCase,
 }
 impl SessionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

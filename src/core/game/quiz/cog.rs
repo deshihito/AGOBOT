@@ -678,7 +678,11 @@ pub const RECRUIT_SECONDS: i64 = 60;
 
 pub const MAX_PLAYERS: i64 = 99;
 
-pub fn standings_text(session: QuizSession, names: Option<Value>, limit: i64) -> String {
+pub fn standings_text(
+    session: crate::core::game::quiz::quiz_game::QuizSession,
+    names: Option<Value>,
+    limit: i64,
+) -> String {
     let mut rows = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
     if !(rows) {
         return "参加者がいませんでした。".to_string();

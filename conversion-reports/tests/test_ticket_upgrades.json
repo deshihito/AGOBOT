@@ -2,9 +2,9 @@
  "source": "tests/test_ticket_upgrades.py",
  "from": "python",
  "to": "rust",
- "total": 330,
- "full": 309,
- "partial": 9,
+ "total": 353,
+ "full": 327,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_ticket_upgrades.py:6:0",
@@ -43,10 +43,40 @@
    "reason": "method `_message` has unannotated parameter `name`"
   },
   {
-   "src": "tests/test_ticket_upgrades.py:110:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
+   "src": "tests/test_ticket_upgrades.py:112:28",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_ticket_upgrades.py:113:26",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_ticket_upgrades.py:114:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_ticket_upgrades.py:115:26",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_ticket_upgrades.py:116:26",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_ticket_upgrades.py:117:30",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_ticket_upgrades.py:120:4",
@@ -55,22 +85,10 @@
    "reason": "method `_interaction` has unannotated parameter `custom_id`"
   },
   {
-   "src": "tests/test_ticket_upgrades.py:127:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_interaction` has no rule"
-  },
-  {
    "src": "tests/test_ticket_upgrades.py:128:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:133:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_interaction` has no rule"
   },
   {
    "src": "tests/test_ticket_upgrades.py:134:8",
@@ -133,12 +151,25 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ticket_upgrades.py:110:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_cog` inferred as `TicketCog`"
+  },
+  {
+   "src": "tests/test_ticket_upgrades.py:111:14",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

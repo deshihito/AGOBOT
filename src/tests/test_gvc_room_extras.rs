@@ -6,6 +6,8 @@
 //! - ui.py: _TextChatToggleView（作成直後の ON/OFF 切り替え）
 //! - manage.py: _members_impl（参加者全員の画像表示）
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 use std::path::PathBuf;
@@ -777,6 +779,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -2908,13 +2920,553 @@ pub fn fake_client(
     ])
 }
 
-// UNIMPLEMENTED: class RoomStateTestCase: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_room_extras.py:73:0)
+pub struct RoomStateTestCase {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::vc::voice_restore::VoiceRestoreStore,
+    pub _rooms: HashMap<String, crate::core::vc::globalvc::rooms::RoomConfig>,
+    pub _global: HashMap<String, Vec<VoiceRecvClient>>,
+    pub _links: HashMap<String, Vec<crate::core::vc::globalvc::textlink::TextLink>>,
+    pub _chan: HashMap<i64, String>,
+}
+impl RoomStateTestCase {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+            _rooms: std::collections::HashMap::new(),
+            _global: std::collections::HashMap::new(),
+            _links: std::collections::HashMap::new(),
+            _chan: std::collections::HashMap::new(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+            _rooms: std::collections::HashMap::new(),
+            _global: std::collections::HashMap::new(),
+            _links: std::collections::HashMap::new(),
+            _chan: std::collections::HashMap::new(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        self.store = crate::core::vc::voice_restore::reset_store(
+            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+        );
+        self._rooms = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
+        self._global = crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().clone();
+        self._links = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
+        self._chan = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().clear();
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+    }
+    pub fn tearDown(&mut self) {
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self._rooms;
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
+        crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().clear();
+        crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().extend(self._global);
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self._links;
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self._chan;
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
+        self.tmp.cleanup();
+    }
+}
 
-// UNIMPLEMENTED: class TextChatPersistenceTest: inheritance from RoomStateTestCase is not supported in v1 (tests/test_gvc_room_extras.py:98:0)
+pub struct TextChatPersistenceTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::vc::voice_restore::VoiceRestoreStore,
+    pub _rooms: HashMap<String, crate::core::vc::globalvc::rooms::RoomConfig>,
+    pub _global: HashMap<String, Vec<VoiceRecvClient>>,
+    pub _links: HashMap<String, Vec<crate::core::vc::globalvc::textlink::TextLink>>,
+    pub _chan: HashMap<i64, String>,
+}
+impl TextChatPersistenceTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+            _rooms: std::collections::HashMap::new(),
+            _global: std::collections::HashMap::new(),
+            _links: std::collections::HashMap::new(),
+            _chan: std::collections::HashMap::new(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+            _rooms: std::collections::HashMap::new(),
+            _global: std::collections::HashMap::new(),
+            _links: std::collections::HashMap::new(),
+            _chan: std::collections::HashMap::new(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_round_trip" => __xlate_catch(|| {
+                            self.test_round_trip();
+                        }),
+                        "test_old_format_defaults_off" => __xlate_catch(|| {
+                            self.test_old_format_defaults_off();
+                        }),
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn test_round_trip(&mut self) {
+        {
+            let __k = "r".to_string();
+            let __v = RoomConfig::new(
+                "r".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "".to_string(),
+                false,
+                true,
+                "".to_string(),
+            );
+            crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .insert(__k, __v);
+        }
+        crate::core::vc::globalvc::rooms::_persist_rooms();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        crate::core::vc::globalvc::rooms::_load_rooms();
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    .lock()
+                    .unwrap()
+                    .clone()
+                    .get("r")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "r")))
+                    .clone()
+                    .text_chat),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_old_format_defaults_off(&mut self) {
+        let mut room =
+            crate::core::vc::globalvc::rooms::_room_from_dict(serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("old")).unwrap(),
+                    ),
+                    (
+                        ("owner_id").to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    ),
+                    (
+                        ("owner_guild_id").to_string(),
+                        serde_json::to_value(&(10)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        self.store = crate::core::vc::voice_restore::reset_store(
+            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+        );
+        self._rooms = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
+        self._global = crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().clone();
+        self._links = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
+        self._chan = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().clear();
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+    }
+    pub fn tearDown(&mut self) {
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self._rooms;
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
+        crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().clear();
+        crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().extend(self._global);
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self._links;
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self._chan;
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
+        self.tmp.cleanup();
+    }
+}
 
-// UNIMPLEMENTED: class RoomMembersTest: inheritance from RoomStateTestCase is not supported in v1 (tests/test_gvc_room_extras.py:112:0)
+pub struct RoomMembersTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::vc::voice_restore::VoiceRestoreStore,
+    pub _rooms: HashMap<String, crate::core::vc::globalvc::rooms::RoomConfig>,
+    pub _global: HashMap<String, Vec<VoiceRecvClient>>,
+    pub _links: HashMap<String, Vec<crate::core::vc::globalvc::textlink::TextLink>>,
+    pub _chan: HashMap<i64, String>,
+}
+impl RoomMembersTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+            _rooms: std::collections::HashMap::new(),
+            _global: std::collections::HashMap::new(),
+            _links: std::collections::HashMap::new(),
+            _chan: std::collections::HashMap::new(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
+            _rooms: std::collections::HashMap::new(),
+            _global: std::collections::HashMap::new(),
+            _links: std::collections::HashMap::new(),
+            _chan: std::collections::HashMap::new(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_counts_humans_across_guilds_deduped" => __xlate_catch(|| {
+                            self.test_counts_humans_across_guilds_deduped();
+                        }),
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn test_counts_humans_across_guilds_deduped(&mut self) {
+        // UNIMPLEMENTED: subscript assignment to a shared data global is unsupported (tests/test_gvc_room_extras.py:114:8)
+        let mut members = crate::core::vc::globalvc::rooms::_room_members("r".to_string());
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (crate::core::vc::globalvc::rooms::_room_user_count("r".to_string())) as i128,
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (crate::core::vc::globalvc::rooms::_room_user_count("missing".to_string())) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        self.store = crate::core::vc::voice_restore::reset_store(
+            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+        );
+        self._rooms = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
+        self._global = crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().clone();
+        self._links = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
+        self._chan = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+            .lock()
+            .unwrap()
+            .clone()
+            .clone();
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().clear();
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+    }
+    pub fn tearDown(&mut self) {
+        {
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self._rooms;
+            let mut __g = crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
+        crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().clear();
+        crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().extend(self._global);
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self._links;
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
+        {
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.clear()
+        };
+        {
+            let __ga0 = self._chan;
+            let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
+        self.tmp.cleanup();
+    }
+}
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: Option<Value>,
     pub allow_webhook: bool,
@@ -2922,12 +3474,20 @@ pub struct FakeChannel {
     pub webhook: __XlateNamespace,
 }
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: None,
+            allow_webhook: false,
+            sent: Vec::new(),
+            webhook: __XlateNamespace::new(Vec::new()),
+        }
+    }
     pub fn new(channel_id: Value, allow_webhook: bool) -> Self {
         let mut __this = Self {
             id: None,
             allow_webhook: false,
             sent: Vec::new(),
-            webhook: __XlateNamespace::new(),
+            webhook: __XlateNamespace::new(Vec::new()),
         };
         __this.id = Some(channel_id);
         __this.allow_webhook = allow_webhook;
@@ -2954,7 +3514,7 @@ impl FakeChannel {
 
 // UNIMPLEMENTED: class AutoLinkTest: inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_extras.py:141:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeResponder {
     pub user: __XlateNamespace,
     pub guild: __XlateNamespace,
@@ -2962,10 +3522,18 @@ pub struct FakeResponder {
     pub sent: Vec<Value>,
 }
 impl FakeResponder {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            user: __XlateNamespace::new(Vec::new()),
+            guild: __XlateNamespace::new(Vec::new()),
+            channel: None,
+            sent: Vec::new(),
+        }
+    }
     pub fn new(guild_id: i64, user_id: i64) -> Self {
         let mut __this = Self {
-            user: __XlateNamespace::new(),
-            guild: __XlateNamespace::new(),
+            user: __XlateNamespace::new(Vec::new()),
+            guild: __XlateNamespace::new(Vec::new()),
             channel: None,
             sent: Vec::new(),
         };
@@ -2995,6 +3563,11 @@ pub struct BoardSafeNameTest {
     pub __base: __XlateTestCase,
 }
 impl BoardSafeNameTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3066,6 +3639,11 @@ pub struct MembersWiringTest {
     pub __base: __XlateTestCase,
 }
 impl MembersWiringTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3173,6 +3751,15 @@ pub fn main() {
                     &__ut_name,
                     "tests.test_gvc_room_extras",
                     &[
+                        ("RoomStateTestCase", &[]),
+                        (
+                            "TextChatPersistenceTest",
+                            &["test_old_format_defaults_off", "test_round_trip"],
+                        ),
+                        (
+                            "RoomMembersTest",
+                            &["test_counts_humans_across_guilds_deduped"],
+                        ),
                         (
                             "BoardSafeNameTest",
                             &[
@@ -3542,6 +4129,351 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_members_action_registered (tests.test_gvc_room_extras.MembersWiringTest.test_members_action_registered)", "tests.test_gvc_room_extras.MembersWiringTest.test_members_action_registered", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_extras",
+                "RoomMembersTest",
+                "test_counts_humans_across_guilds_deduped",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_extras",
+                        "RoomMembersTest",
+                        "test_counts_humans_across_guilds_deduped",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_counts_humans_across_guilds_deduped (tests.test_gvc_room_extras.RoomMembersTest.test_counts_humans_across_guilds_deduped)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_counts_humans_across_guilds_deduped (tests.test_gvc_room_extras.RoomMembersTest.test_counts_humans_across_guilds_deduped)", "tests.test_gvc_room_extras.RoomMembersTest.test_counts_humans_across_guilds_deduped", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = RoomMembersTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_extras.RoomMembersTest.test_counts_humans_across_guilds_deduped".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_counts_humans_across_guilds_deduped();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_counts_humans_across_guilds_deduped (tests.test_gvc_room_extras.RoomMembersTest.test_counts_humans_across_guilds_deduped)", "tests.test_gvc_room_extras.RoomMembersTest.test_counts_humans_across_guilds_deduped", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_extras",
+                "TextChatPersistenceTest",
+                "test_old_format_defaults_off",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_gvc_room_extras",
+                "TextChatPersistenceTest",
+                "test_round_trip",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_extras",
+                        "TextChatPersistenceTest",
+                        "test_old_format_defaults_off",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_old_format_defaults_off (tests.test_gvc_room_extras.TextChatPersistenceTest.test_old_format_defaults_off)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_old_format_defaults_off (tests.test_gvc_room_extras.TextChatPersistenceTest.test_old_format_defaults_off)", "tests.test_gvc_room_extras.TextChatPersistenceTest.test_old_format_defaults_off", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TextChatPersistenceTest::new();
+                        __ut_case.__base.test_id = "tests.test_gvc_room_extras.TextChatPersistenceTest.test_old_format_defaults_off".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_old_format_defaults_off();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_old_format_defaults_off (tests.test_gvc_room_extras.TextChatPersistenceTest.test_old_format_defaults_off)", "tests.test_gvc_room_extras.TextChatPersistenceTest.test_old_format_defaults_off", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_gvc_room_extras",
+                        "TextChatPersistenceTest",
+                        "test_round_trip",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_round_trip (tests.test_gvc_room_extras.TextChatPersistenceTest.test_round_trip)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_round_trip (tests.test_gvc_room_extras.TextChatPersistenceTest.test_round_trip)", "tests.test_gvc_room_extras.TextChatPersistenceTest.test_round_trip", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = TextChatPersistenceTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_gvc_room_extras.TextChatPersistenceTest.test_round_trip"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_round_trip();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_round_trip (tests.test_gvc_room_extras.TextChatPersistenceTest.test_round_trip)", "tests.test_gvc_room_extras.TextChatPersistenceTest.test_round_trip", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

@@ -2,9 +2,9 @@
  "source": "tests/test_giveaway.py",
  "from": "python",
  "to": "rust",
- "total": 145,
- "full": 106,
- "partial": 28,
+ "total": 735,
+ "full": 614,
+ "partial": 54,
  "unsupported": [
   {
    "src": "tests/test_giveaway.py:10:0",
@@ -49,28 +49,364 @@
    "reason": "return type of `start` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_giveaway.py:69:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Base is not supported in v1"
+   "src": "tests/test_giveaway.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_giveaway.py:107:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Base is not supported in v1"
+   "src": "tests/test_giveaway.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_giveaway.py:150:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Base is not supported in v1"
+   "src": "tests/test_giveaway.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_giveaway.py:180:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from Base is not supported in v1"
+   "src": "tests/test_giveaway.py:75:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:79:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:80:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:84:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `toggle_entry` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:86:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:88:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `toggle_entry` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:94:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:95:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:99:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `toggle_entry` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:100:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `toggle_entry` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:101:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:103:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:104:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:109:44",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_giveaway.py:112:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `toggle_entry` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:113:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `finish` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:115:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:116:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:121:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `toggle_entry` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:123:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:126:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:127:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reroll` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:129:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:130:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:134:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `finish` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:135:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:136:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:145:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `schedule` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:146:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_giveaway.py:147:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:153:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `toggle_entry` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:154:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cog_unload` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:156:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_giveaway.py:156:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resume` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:157:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:158:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:159:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:163:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `toggle_entry` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:164:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cog_unload` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:167:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_giveaway.py:167:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resume` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:168:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_giveaway.py:169:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:173:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `finish` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:176:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_giveaway.py:176:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resume` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:177:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:185:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:195:88",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_giveaway.py:195:114",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_giveaway.py:196:71",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_giveaway.py:197:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_interaction` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:198:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:201:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_interaction` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:202:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_giveaway.py:204:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_interaction` has no rule"
+  },
+  {
+   "src": "tests/test_giveaway.py:205:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -201,6 +537,126 @@
    "reason": "return type of `new_cog` inferred as `GiveawayCog`"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_giveaway.py:109:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_giveaway.py:120:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_giveaway.py:187:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_giveaway.py:190:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_giveaway.py:194:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_giveaway.py:195:60",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_giveaway.py:196:44",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_giveaway.py:13:0",
    "node": "For",
    "rule": "py-for-iter",
@@ -223,6 +679,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

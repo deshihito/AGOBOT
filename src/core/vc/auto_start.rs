@@ -389,7 +389,10 @@ pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
     true
 }
 
-pub fn get_vc_auto_start_settings(store: GuildSettings, guild_id: i64) -> Value {
+pub fn get_vc_auto_start_settings(
+    store: crate::core::support::guild_settings::GuildSettings,
+    guild_id: i64,
+) -> Value {
     let mut raw = store.get(guild_id, VC_AUTO_START_SECTION.to_string());
     if !(raw.is_object()) {
         raw = serde_json::Value::Object(vec![].into_iter().collect());
@@ -485,7 +488,7 @@ pub fn _flatten_send(
     "".to_string()
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _CaptureContext {
     pub guild: Option<Value>,
     pub channel: Option<Value>,
@@ -493,6 +496,14 @@ pub struct _CaptureContext {
     pub sent: Vec<String>,
 }
 impl _CaptureContext {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            guild: None,
+            channel: None,
+            author: None,
+            sent: Vec::new(),
+        }
+    }
     pub fn new(guild: Value, channel: Value, user: Value) -> Self {
         let mut __this = Self {
             guild: None,

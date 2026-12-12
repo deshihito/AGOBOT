@@ -2,8 +2,8 @@
  "source": "core/game/janken/cog.py",
  "from": "python",
  "to": "rust",
- "total": 477,
- "full": 413,
+ "total": 514,
+ "full": 448,
  "partial": 36,
  "unsupported": [
   {
@@ -61,10 +61,22 @@
    "reason": "method `name` has unannotated parameter `uid`"
   },
   {
-   "src": "core/game/janken/cog.py:169:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from LobbyView is not supported in v1"
+   "src": "core/game/janken/cog.py:173:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
+  },
+  {
+   "src": "core/game/janken/cog.py:173:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .game attribute is unsupported"
+  },
+  {
+   "src": "core/game/janken/cog.py:184:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_members_changed` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/janken/cog.py:192:0",
@@ -360,6 +372,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

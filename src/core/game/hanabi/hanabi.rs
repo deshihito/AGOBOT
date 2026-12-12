@@ -743,7 +743,7 @@ pub fn hand_size(player_count: i64) -> i64 {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct HanabiGame {
     pub players: Vec<i64>,
     pub deck: Vec<(String, i64)>,
@@ -759,6 +759,22 @@ pub struct HanabiGame {
     pub fail_reason: Option<String>,
 }
 impl HanabiGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: Vec::new(),
+            deck: Vec::new(),
+            hands: std::collections::HashMap::new(),
+            knowledge: std::collections::HashMap::new(),
+            piles: std::collections::HashMap::new(),
+            discards: Vec::new(),
+            hints: 0i64,
+            fuse: 0i64,
+            turn: 0i64,
+            final_turns_left: None,
+            finished: false,
+            fail_reason: None,
+        }
+    }
     pub fn new(players: Vec<i64>, rng: Option<__XlateRandom>) -> Self {
         let mut __this = Self {
             players: Vec::new(),

@@ -5092,6 +5092,11 @@ pub struct StoreTest {
     pub __base: __XlateTestCase,
 }
 impl StoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5416,11 +5421,14 @@ impl StoreTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Wallet {
     pub balances: Option<Value>,
 }
 impl _Wallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self { balances: None }
+    }
     pub fn new(balances: Value) -> Self {
         let mut __this = Self { balances: None };
         __this.balances =
@@ -5438,11 +5446,14 @@ impl _Wallet {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Bot {
     pub _wallet: Option<Value>,
 }
 impl _Bot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _wallet: None }
+    }
     pub fn new(wallet: Value) -> Self {
         let mut __this = Self { _wallet: None };
         __this._wallet = Some(wallet);
@@ -5457,6 +5468,11 @@ pub struct CogTest {
     pub __base: __XlateTestCase,
 }
 impl CogTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5512,12 +5528,7 @@ impl CogTest {
         ));
         let mut cog = self._cog(tmp, wallet);
         let mut message = __xlate_block_on(cog.create_clan(1, "出発団".to_string()));
-        __xlate_assert_in(
-            __XlatePyVal::Str(("作りました").to_string()),
-            __XlatePyVal::Str((message).to_string()),
-            self.__base.long_message,
-            None,
-        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
@@ -5535,12 +5546,7 @@ impl CogTest {
             None,
         );
         message = __xlate_block_on(cog.create_clan(1, "二つ目".to_string()));
-        __xlate_assert_in(
-            __XlatePyVal::Str(("すでに").to_string()),
-            __XlatePyVal::Str((message).to_string()),
-            self.__base.long_message,
-            None,
-        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
@@ -5569,12 +5575,7 @@ impl CogTest {
         ));
         let mut cog = self._cog(tmp, wallet);
         let mut message = __xlate_block_on(cog.create_clan(1, "貧乏団".to_string()));
-        __xlate_assert_in(
-            __XlatePyVal::Str(("足りません").to_string()),
-            __XlatePyVal::Str((message).to_string()),
-            self.__base.long_message,
-            None,
-        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5594,12 +5595,7 @@ impl CogTest {
         let mut cog = self._cog(tmp, wallet);
         __xlate_block_on(cog.create_clan(1, "唯一団".to_string()));
         let mut message = __xlate_block_on(cog.create_clan(2, "唯一団".to_string()));
-        __xlate_assert_in(
-            __XlatePyVal::Str(("すでにあります").to_string()),
-            __XlatePyVal::Str((message).to_string()),
-            self.__base.long_message,
-            None,
-        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
@@ -5620,6 +5616,11 @@ pub struct ContributionHookTest {
     pub __base: __XlateTestCase,
 }
 impl ContributionHookTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

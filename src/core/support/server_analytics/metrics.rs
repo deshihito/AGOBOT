@@ -55,6 +55,22 @@ impl std::fmt::Display for Overview {
     }
 }
 impl Overview {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            start: __XlateDate::new(1970, 1, 1),
+            end: __XlateDate::new(1970, 1, 1),
+            total_messages: 0i64,
+            active_users: 0i64,
+            voice_seconds: 0i64,
+            new_members: 0i64,
+            daily: Vec::new(),
+            top_users: Vec::new(),
+            top_emojis: Vec::new(),
+            top_reacted: Vec::new(),
+            top_mentioned: Vec::new(),
+            recorded_days: 0i64,
+        }
+    }
     pub fn new(
         start: __XlateDate,
         end: __XlateDate,

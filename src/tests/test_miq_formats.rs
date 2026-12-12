@@ -1412,6 +1412,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -7197,6 +7206,13 @@ pub struct MiqRendererTest {
     pub font_path: Option<Value>,
 }
 impl MiqRendererTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            avatar: Vec::new(),
+            font_path: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7395,6 +7411,14 @@ pub struct MiqFormatPrefsTest {
     pub _tmp: __XlateTempDir,
 }
 impl MiqFormatPrefsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            _orig_file: std::path::PathBuf::new(),
+            _orig_data: None,
+            _tmp: __XlateTempDir::new(None, None, None, true, true),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7731,6 +7755,11 @@ pub struct MiqResolveFormatTest {
     pub __base: __XlateTestCase,
 }
 impl MiqResolveFormatTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8230,6 +8259,13 @@ pub struct MiqNewRendererTest {
     pub font_path: Option<Value>,
 }
 impl MiqNewRendererTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            avatar: Vec::new(),
+            font_path: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8371,6 +8407,13 @@ pub struct MiqExtraRendererTest {
     pub font_path: Option<Value>,
 }
 impl MiqExtraRendererTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            avatar: Vec::new(),
+            font_path: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8692,6 +8735,13 @@ pub struct MiqMoreFormatsTest {
     pub font_path: Option<Value>,
 }
 impl MiqMoreFormatsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            avatar: Vec::new(),
+            font_path: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -9138,6 +9188,11 @@ pub struct MiqHiddenVariationTest {
     pub __base: __XlateTestCase,
 }
 impl MiqHiddenVariationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -9591,6 +9646,13 @@ pub struct MiqAgoOverlayTest {
     pub base: Vec<u8>,
 }
 impl MiqAgoOverlayTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            font_path: None,
+            base: Vec::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -9661,7 +9723,7 @@ impl MiqAgoOverlayTest {
         todo!("UNIMPLEMENTED: decorator `@_needs_ago_assets` on method `test_force_overlay_changes_image` is unsupported (mock patching is not modelled)")
     }
     pub fn test_no_hit_returns_input_unchanged(&mut self) {
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct _MissRng {}
         impl _MissRng {
             pub fn __xlate_placeholder() -> Self {
@@ -9717,6 +9779,12 @@ pub struct MiqLineMediaTest {
     pub font_path: Option<Value>,
 }
 impl MiqLineMediaTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            font_path: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -10086,13 +10154,20 @@ impl MiqLineMediaTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeAuthor {
     pub id: Option<Value>,
     pub display_name: String,
     pub name: String,
 }
 impl _FakeAuthor {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: None,
+            display_name: String::new(),
+            name: String::new(),
+        }
+    }
     pub fn new(user_id: Value) -> Self {
         let mut __this = Self {
             id: None,
@@ -10106,13 +10181,20 @@ impl _FakeAuthor {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeReference {
     pub message_id: Option<Value>,
     pub resolved: Option<Value>,
     pub channel_id: Option<Value>,
 }
 impl _FakeReference {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message_id: None,
+            resolved: None,
+            channel_id: None,
+        }
+    }
     pub fn new(message_id: Value, resolved: Value, channel_id: Value) -> Self {
         let mut __this = Self {
             message_id: None,
@@ -10126,7 +10208,7 @@ impl _FakeReference {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct _FakeMessage {
     pub id: Option<Value>,
     pub content: String,
@@ -10137,12 +10219,23 @@ pub struct _FakeMessage {
     pub created_at: __XlateDatetime,
 }
 impl _FakeMessage {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: None,
+            content: String::new(),
+            clean_content: String::new(),
+            author: _FakeAuthor::__xlate_placeholder(),
+            reference: None,
+            channel: None,
+            created_at: __XlateDatetime::from_timestamp(0.0, None),
+        }
+    }
     pub fn new(message_id: Value, text: String, reference: Value) -> Self {
         let mut __this = Self {
             id: None,
             content: String::new(),
             clean_content: String::new(),
-            author: _FakeAuthor::new(serde_json::Value::Null),
+            author: _FakeAuthor::__xlate_placeholder(),
             reference: None,
             channel: None,
             created_at: __XlateDatetime::from_timestamp(0.0, None),
@@ -10163,6 +10256,11 @@ pub struct MiqLineChainTest {
     pub __base: __XlateTestCase,
 }
 impl MiqLineChainTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -10307,7 +10405,7 @@ impl MiqLineChainTest {
         );
     }
     pub fn test_chain_unresolved_reference_stops_quietly(&mut self) {
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct _Channel {}
         impl _Channel {
             pub fn __xlate_placeholder() -> Self {
@@ -10315,7 +10413,7 @@ impl MiqLineChainTest {
             }
             // UNIMPLEMENTED: function `fetch_message` has unannotated parameter(s): message_id (tests/test_miq_formats.py:829:12)
         }
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct _Resp {}
         impl _Resp {
             pub fn __xlate_placeholder() -> Self {
@@ -10361,6 +10459,11 @@ pub struct MiqFontPathRegressionTest {
     pub __base: __XlateTestCase,
 }
 impl MiqFontPathRegressionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -10575,11 +10678,10 @@ impl MiqFontPathRegressionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        if _miq_line_mod._MIQ_AGO_DIR.is_dir() {
+        if crate::core::general::miq::miq_line::__data__MIQ_AGO_DIR().is_dir() {
             __xlate_assert_eq(
                 __XlatePyVal::Int(
-                    ((_miq_line_mod
-                        ._MIQ_AGO_DIR
+                    ((crate::core::general::miq::miq_line::__data__MIQ_AGO_DIR()
                         .glob("ago_*.png")
                         .into_iter()
                         .collect::<Vec<_>>())
@@ -10655,14 +10757,21 @@ impl MiqFontPathRegressionTest {
 pub struct MiqBundledOnlyRenderTest {
     pub __base: __XlateTestCase,
     pub _orig_defs: Option<Value>,
-    pub _orig_symbols: Option<Value>,
+    pub _orig_symbols: (&str, &str, &str, &str),
 }
 impl MiqBundledOnlyRenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            _orig_defs: None,
+            _orig_symbols: ("", "", "", ""),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             _orig_defs: None,
-            _orig_symbols: None,
+            _orig_symbols: ("", "", "", ""),
         };
         __this
     }
@@ -10715,9 +10824,7 @@ impl MiqBundledOnlyRenderTest {
     }
     pub fn setUp(&mut self) {
         self._orig_defs = Some(serde_json::to_value(&(_miq_mod._MIQ_FONT_DEFS)).unwrap());
-        self._orig_symbols = Some(
-            serde_json::to_value(&(crate::core::general::miq::miq::_MIQ_SYMBOL_PATHS)).unwrap(),
-        );
+        self._orig_symbols = crate::core::general::miq::miq::_MIQ_SYMBOL_PATHS;
         let mut root = std::path::PathBuf::from(ROOT);
         // UNIMPLEMENTED: function `_bundled` has unannotated parameter(s): paths (tests/test_miq_formats.py:924:8)
         _miq_mod._MIQ_FONT_DEFS = self
@@ -10870,7 +10977,34 @@ impl MiqBundledOnlyRenderTest {
 
 // import types (SimpleNamespace mapped)
 
-// UNIMPLEMENTED: class _FakeCogForRegen: inheritance from g.MiqMixin is not supported in v1 (tests/test_miq_formats.py:986:0)
+#[derive(Clone, serde::Serialize)]
+pub struct _FakeCogForRegen {
+    pub __base: crate::core::general::miq::miq::MiqMixin,
+    pub calls: Vec<String>,
+    pub bot: (),
+    pub line_refused: bool,
+}
+impl _FakeCogForRegen {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: crate::core::general::miq::miq::MiqMixin::__xlate_placeholder(),
+            calls: Vec::new(),
+            bot: (),
+            line_refused: false,
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.calls = vec![];
+        __this.bot = ();
+        __this.line_refused = false;
+        __this
+    }
+    // UNIMPLEMENTED: function `_miq_build_file` has unannotated parameter(s): author, text, prefs, size_limit, created_at (tests/test_miq_formats.py:998:4)
+    // UNIMPLEMENTED: function `_miq_line_file_for` has unannotated parameter(s): target, requester_id, prefs, size_limit (tests/test_miq_formats.py:1002:4)
+    // UNIMPLEMENTED: function `_miq_pair_file_for` has unannotated parameter(s): target, requester_id, prefs, size_limit (tests/test_miq_formats.py:1006:4)
+    // UNIMPLEMENTED: function `_miq_versus_file_for` has unannotated parameter(s): target, requester_id, prefs, size_limit (tests/test_miq_formats.py:1010:4)
+}
 
 pub struct MiqRegenerateDispatchTest {
     pub __base: __XlateTestCase,
@@ -10880,13 +11014,22 @@ pub struct MiqRegenerateDispatchTest {
     pub cog: _FakeCogForRegen,
 }
 impl MiqRegenerateDispatchTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            _orig_file: std::path::PathBuf::new(),
+            _orig_data: None,
+            _tmp: __XlateTempDir::new(None, None, None, true, true),
+            cog: _FakeCogForRegen::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             _orig_file: std::path::PathBuf::new(),
             _orig_data: None,
             _tmp: __XlateTempDir::new(None, None, None, true, true),
-            cog: _FakeCogForRegen::new(),
+            cog: _FakeCogForRegen::__xlate_placeholder(),
         };
         __this
     }
@@ -11208,12 +11351,18 @@ impl MiqRegenerateDispatchTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeViewMessage {
     pub edits: Vec<HashMap<String, Value>>,
     pub delete_calls: i64,
 }
 impl _FakeViewMessage {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            edits: Vec::new(),
+            delete_calls: 0i64,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             edits: Vec::new(),
@@ -11231,12 +11380,18 @@ impl _FakeViewMessage {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeInteractionResponse {
     pub messages: Vec<Value>,
     pub deferred: bool,
 }
 impl _FakeInteractionResponse {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            messages: Vec::new(),
+            deferred: false,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             messages: Vec::new(),
@@ -11254,11 +11409,16 @@ impl _FakeInteractionResponse {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeInteractionFollowup {
     pub messages: Vec<Value>,
 }
 impl _FakeInteractionFollowup {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            messages: Vec::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             messages: Vec::new(),
@@ -11273,12 +11433,18 @@ impl _FakeInteractionFollowup {
 
 // UNIMPLEMENTED: class _FakeInteraction: field `message` has no usable type annotation (from the __init__ parameter) (tests/test_miq_formats.py:1142:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeChannel {
     pub _target: Option<Value>,
     pub _error: Option<Value>,
 }
 impl _FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _target: None,
+            _error: None,
+        }
+    }
     pub fn new(target: Value, error: Value) -> Self {
         let mut __this = Self {
             _target: None,
@@ -11293,11 +11459,14 @@ impl _FakeChannel {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBotForOutput {
     pub _channel: Option<Value>,
 }
 impl _FakeBotForOutput {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _channel: None }
+    }
     pub fn new(channel: Value) -> Self {
         let mut __this = Self { _channel: None };
         __this._channel = Some(channel);
@@ -11308,16 +11477,23 @@ impl _FakeBotForOutput {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeCogForOutputView {
     pub bot: _FakeBotForOutput,
     pub regen_result: Option<Value>,
     pub regen_calls: Vec<Value>,
 }
 impl _FakeCogForOutputView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            bot: _FakeBotForOutput::__xlate_placeholder(),
+            regen_result: None,
+            regen_calls: Vec::new(),
+        }
+    }
     pub fn new(channel: Value, regen_result: Value) -> Self {
         let mut __this = Self {
-            bot: _FakeBotForOutput::new(serde_json::Value::Null),
+            bot: _FakeBotForOutput::__xlate_placeholder(),
             regen_result: None,
             regen_calls: Vec::new(),
         };
@@ -11350,6 +11526,11 @@ pub struct MiqOutputViewTest {
     pub __base: __XlateTestCase,
 }
 impl MiqOutputViewTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -11459,7 +11640,7 @@ impl MiqOutputViewTest {
         );
     }
     pub fn test_select_options_cover_all_formats_within_limit(&mut self) {
-        let mut view = self._view((), serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut view = self._view((), HashMap::new());
         let mut select = self._select_of(view);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -11482,7 +11663,7 @@ impl MiqOutputViewTest {
         );
     }
     pub fn test_delete_by_requester(&mut self) {
-        let mut view = self._view((), serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut view = self._view((), HashMap::new());
         let mut msg = _FakeViewMessage::new();
         __xlate_block_on(view.handle_delete(_FakeInteraction::new(100, msg)));
         __xlate_assert_eq(
@@ -11493,7 +11674,7 @@ impl MiqOutputViewTest {
         );
     }
     pub fn test_delete_by_target_author(&mut self) {
-        let mut view = self._view((), serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut view = self._view((), HashMap::new());
         let mut msg = _FakeViewMessage::new();
         __xlate_block_on(view.handle_delete(_FakeInteraction::new(200, msg)));
         __xlate_assert_eq(
@@ -11504,7 +11685,7 @@ impl MiqOutputViewTest {
         );
     }
     pub fn test_delete_denied_for_third_party(&mut self) {
-        let mut view = self._view((), serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut view = self._view((), HashMap::new());
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(300, msg);
         __xlate_block_on(view.handle_delete(inter));
@@ -11574,7 +11755,7 @@ impl MiqOutputViewTest {
             )
             .unwrap(),
         );
-        let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut view = self._view(cog, HashMap::new());
         let mut msg = _FakeViewMessage::new();
         __xlate_block_on(view.handle_format(_FakeInteraction::new(200, msg), "neon".to_string()));
         __xlate_assert_eq(
@@ -11707,7 +11888,7 @@ impl MiqOutputViewTest {
             )
             .unwrap(),
         );
-        let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut view = self._view(cog, HashMap::new());
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(100, msg);
         __xlate_block_on(view.handle_format(inter, "neon".to_string()));
@@ -11776,7 +11957,7 @@ impl MiqOutputViewTest {
         );
     }
     pub fn test_format_change_missing_target_keeps_message(&mut self) {
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct _Resp {}
         impl _Resp {
             pub fn __xlate_placeholder() -> Self {
@@ -11796,7 +11977,7 @@ impl MiqOutputViewTest {
             .unwrap(),
             serde_json::Value::Null,
         );
-        let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut view = self._view(cog, HashMap::new());
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(100, msg);
         __xlate_block_on(view.handle_format(inter, "neon".to_string()));
@@ -11867,7 +12048,7 @@ impl MiqOutputViewTest {
             .unwrap(),
             serde_json::Value::Null,
         );
-        let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut view = self._view(cog, HashMap::new());
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(300, msg);
         __xlate_block_on(view.handle_format(inter, "neon".to_string()));

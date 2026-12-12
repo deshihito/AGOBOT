@@ -81,18 +81,6 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
-   "src": "tests/test_game_v2.py:45:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "tests/test_game_v2.py:46:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
    "src": "tests/test_game_v2.py:51:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -127,6 +115,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_v2.py:45:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_game_v2.py:46:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   }
  ],
  "llm_filled": 0,

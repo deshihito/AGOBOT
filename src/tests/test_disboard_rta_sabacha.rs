@@ -740,6 +740,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2782,6 +2792,11 @@ pub struct SabachaDetectionTest {
     pub __base: __XlateTestCase,
 }
 impl SabachaDetectionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2950,6 +2965,11 @@ pub struct TakasumiDetectionTest {
     pub __base: __XlateTestCase,
 }
 impl TakasumiDetectionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2989,8 +3009,6 @@ impl TakasumiDetectionTest {
         }
         __errs
     }
-    pub const DESCRIPTION: &'static str =
-        "✅ UPしました\n表示順位が更新されました\nサーバー掲示板で確認してね!\n1時間後に通知します";
     pub fn test_up_detected(&mut self) {
         let mut event = detect_event(make_message(
             TAKASUMI_BOT_ID,
@@ -3040,6 +3058,8 @@ impl TakasumiDetectionTest {
             None,
         );
     }
+    pub const DESCRIPTION: &'static str =
+        "✅ UPしました\n表示順位が更新されました\nサーバー掲示板で確認してね!\n1時間後に通知します";
 }
 
 pub fn main() {

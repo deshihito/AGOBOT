@@ -2,28 +2,10 @@
  "source": "tests/test_game_records.py",
  "from": "python",
  "to": "rust",
- "total": 180,
- "full": 151,
- "partial": 21,
+ "total": 471,
+ "full": 443,
+ "partial": 23,
  "unsupported": [
-  {
-   "src": "tests/test_game_records.py:26:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_game_records.py:36:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from StoreTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_game_records.py:68:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from StoreTestCase is not supported in v1"
-  },
   {
    "src": "tests/test_game_records.py:105:8",
    "node": "Function",
@@ -87,6 +69,12 @@
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "tests/test_game_records.py:28:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
    "src": "tests/test_game_records.py:82:19",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -133,6 +121,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

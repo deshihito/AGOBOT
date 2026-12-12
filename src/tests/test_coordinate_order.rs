@@ -890,6 +890,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -5274,6 +5284,11 @@ pub struct MinesweeperOrderTest {
     pub __base: __XlateTestCase,
 }
 impl MinesweeperOrderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5403,6 +5418,11 @@ pub struct SudokuOrderTest {
     pub __base: __XlateTestCase,
 }
 impl SudokuOrderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5494,6 +5514,11 @@ pub struct NonogramOrderTest {
     pub __base: __XlateTestCase,
 }
 impl NonogramOrderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5527,7 +5552,10 @@ impl NonogramOrderTest {
     pub fn test_x_select_above_y_select(&mut self) {
         // project import `core.game.nonogram.cog` resolved via crate::
         use crate::core::game::nonogram::nonogram::NonogramPuzzle;
-        let mut puzzle = NonogramPuzzle.pick("5x5");
+        let mut puzzle = crate::core::game::nonogram::nonogram::NonogramPuzzle::pick(
+            "5x5".to_string(),
+            __XlateRandom::new_seeded(0),
+        );
         let mut view = crate::core::game::nonogram::cog::NonogramView::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), owner(4242), puzzle);
         let mut placeholders = select_placeholders(view);
         __xlate_assert_true(
@@ -5571,6 +5599,11 @@ pub struct GomokuOrderTest {
     pub __base: __XlateTestCase,
 }
 impl GomokuOrderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5646,6 +5679,11 @@ pub struct Connect4NotationTest {
     pub __base: __XlateTestCase,
 }
 impl Connect4NotationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5710,6 +5748,11 @@ pub struct ShogiModalOrderTest {
     pub __base: __XlateTestCase,
 }
 impl ShogiModalOrderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5782,7 +5825,7 @@ impl ShogiModalOrderTest {
     }
     pub async fn test_first_digit_is_x_second_is_y(&mut self) {
         use crate::core::game::shogi::cog::Shogi;
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct StubGame {}
         impl StubGame {
             pub fn __xlate_placeholder() -> Self {

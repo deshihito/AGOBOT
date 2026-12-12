@@ -2,8 +2,8 @@
  "source": "tests/test_safety_jinrou.py",
  "from": "python",
  "to": "rust",
- "total": 748,
- "full": 685,
+ "total": 746,
+ "full": 683,
  "partial": 32,
  "unsupported": [
   {
@@ -367,6 +367,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

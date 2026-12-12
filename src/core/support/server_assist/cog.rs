@@ -649,8 +649,8 @@ pub fn __data_logger() -> &'static __XlateLogger {
 pub struct ServerAssistCog {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
-    pub features: Vec<Feature>,
-    pub by_key: HashMap<String, Feature>,
+    pub features: Vec<crate::core::support::server_assist::Feature>,
+    pub by_key: HashMap<String, crate::core::support::server_assist::Feature>,
     pub modules: Value,
     pub _feature_tasks: Vec<Value>,
 }

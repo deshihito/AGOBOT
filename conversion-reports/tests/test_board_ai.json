@@ -52,7 +52,7 @@
    "src": "tests/test_board_ai.py:28:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (move, promote, game, source, dest, drop_type) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (drop_type, game, source, move, promote, dest) escape into enclosing scope"
   },
   {
    "src": "tests/test_board_ai.py:37:19",
@@ -607,6 +607,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 235,
- "full": 225,
- "partial": 3,
+ "full": 220,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_music_activity.py:3:0",
@@ -67,6 +67,36 @@
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

@@ -312,6 +312,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4684,7 +4694,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_jinrou_phase_summary.py:11:0)
 
-// UNIMPLEMENTED: project import `core.game.jinrou.common` has unresolved symbol(s): phase_summary_view (tests/test_jinrou_phase_summary.py:13:0)
+pub use crate::core::game::jinrou::common::phase_summary_view;
 
 pub use crate::core::game::jinrou::gameloop::GameLoopMixin;
 
@@ -4704,22 +4714,26 @@ pub fn member(uid: i64, name: String) -> __XlateNamespace {
     ])
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub sent: Vec<Value>,
     pub guild: __XlateNamespace,
 }
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            sent: Vec::new(),
+            guild: __XlateNamespace::new(Vec::new()),
+        }
+    }
     pub fn new(members: Value) -> Self {
         let mut __this = Self {
             sent: Vec::new(),
-            guild: __XlateNamespace::new(),
+            guild: __XlateNamespace::new(Vec::new()),
         };
         __this.sent = Vec::<serde_json::Value>::new();
-        __this.guild = __XlateNamespace::new(vec![(
-            "get_member".to_string(),
-            serde_json::to_value(&(|uid| __get(&members, uid))).unwrap(),
-        )]);
+        __this.guild =
+            __XlateNamespace::new(vec![("get_member".to_string(), serde_json::Value::Null)]);
         __this
     }
     pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
@@ -4754,6 +4768,11 @@ pub struct PhaseSummaryViewTest {
     pub __base: __XlateTestCase,
 }
 impl PhaseSummaryViewTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4786,9 +4805,9 @@ impl PhaseSummaryViewTest {
     }
     pub fn test_builder_joins_lines(&mut self) {
         let mut view = phase_summary_view(
-            "追放結果",
+            "追放結果".to_string(),
             vec!["1行目".to_string(), "2行目".to_string()],
-            (),
+            { None },
         );
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut text = (view
@@ -4817,6 +4836,11 @@ pub struct ExileSummaryTest {
     pub __base: __XlateTestCase,
 }
 impl ExileSummaryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4988,7 +5012,7 @@ impl ExileSummaryTest {
             "riacchu_pairs",
             serde_json::to_value(&(vec![(2, 3)])).unwrap(),
         );
-        let mut mixin = ResultsMixin.__new__(ResultsMixin);
+        let mut mixin = crate::core::game::jinrou::results::ResultsMixin::__xlate_placeholder();
         mixin._notify_reibai = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         mixin._check_mokumoku_reveal = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         mixin._record_wins = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
@@ -5033,6 +5057,11 @@ pub struct VictorySummaryTest {
     pub __base: __XlateTestCase,
 }
 impl VictorySummaryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5112,12 +5141,12 @@ impl VictorySummaryTest {
             ]),
         );
         game.set_attr("day_count", serde_json::to_value(&(2)).unwrap());
-        let mut mixin = GameLoopMixin.__new__(GameLoopMixin);
+        let mut mixin = crate::core::game::jinrou::gameloop::GameLoopMixin::__xlate_placeholder();
         mixin._check_koumorimuni_win = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         mixin._record_team_win = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         mixin._process_elo_ratings = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut result = (mixin.check_victory(game)).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(__XlatePyVal::Bool((result)), self.__base.long_message, None);
         __xlate_assert_eq(
             __xlate_py_builtin(
                 "len",

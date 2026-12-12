@@ -4667,6 +4667,11 @@ pub struct RegistryConsistencyTest {
     pub __base: __XlateTestCase,
 }
 impl RegistryConsistencyTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4716,11 +4721,7 @@ impl RegistryConsistencyTest {
     pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
         static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> =
             std::sync::OnceLock::new();
-        DATA.get_or_init(|| {
-            std::sync::Mutex::new(crate::core::general::action_registry::ActionRegistry::new(
-                Vec::new(),
-            ))
-        })
+        DATA.get_or_init(|| std::sync::Mutex::new(ActionRegistry::__xlate_placeholder()))
     }
     pub fn setUpClass() {
         *RegistryConsistencyTest::__classvar_registry()
@@ -4958,6 +4959,11 @@ pub struct ShortcutRootsGenerationTest {
     pub __base: __XlateTestCase,
 }
 impl ShortcutRootsGenerationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5237,6 +5243,11 @@ pub struct AICandidatesTest {
     pub __base: __XlateTestCase,
 }
 impl AICandidatesTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5457,6 +5468,11 @@ pub struct ConfirmTierTest {
     pub __base: __XlateTestCase,
 }
 impl ConfirmTierTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5501,91 +5517,12 @@ impl ConfirmTierTest {
     pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
         static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> =
             std::sync::OnceLock::new();
-        DATA.get_or_init(|| {
-            std::sync::Mutex::new(crate::core::general::action_registry::ActionRegistry::new(
-                Vec::new(),
-            ))
-        })
+        DATA.get_or_init(|| std::sync::Mutex::new(ActionRegistry::__xlate_placeholder()))
     }
     pub fn __classvar_candidates() -> &'static std::sync::Mutex<Option<Value>> {
         static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> =
             std::sync::OnceLock::new();
         DATA.get_or_init(|| std::sync::Mutex::new(None))
-    }
-    fn __classvar_CONFIRM_IDS() -> HashSet<String> {
-        static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| {
-            std::collections::HashSet::from([
-                "vc:echo_start".to_string(),
-                "vc:karaoke_start".to_string(),
-                "vc:global_start".to_string(),
-                "vc:match_start".to_string(),
-                "vc:changer_start".to_string(),
-            ])
-        })
-        .clone()
-    }
-    fn __classvar_BLOCKED_IDS() -> HashSet<String> {
-        static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| {
-            std::collections::HashSet::from([
-                "general:pay".to_string(),
-                "general:fujo_register".to_string(),
-                "general:fujo_freeze".to_string(),
-                "general:fujo_panic_disable".to_string(),
-                "general:shortcut_manage".to_string(),
-                "general:ai_default".to_string(),
-                "general:reasoning_default".to_string(),
-                "general:miq_settings".to_string(),
-                "general:meme_create".to_string(),
-                "general:story54".to_string(),
-                "general:fast_html".to_string(),
-                "general:bg_cutout".to_string(),
-                "general:token_buy".to_string(),
-                "general:token_sell".to_string(),
-                "general:item_buy".to_string(),
-                "general:item_use".to_string(),
-                "general:box_open".to_string(),
-                "general:machine_buy".to_string(),
-                "general:workshop_claim".to_string(),
-                "general:craft".to_string(),
-                "general:mining".to_string(),
-                "general:lottery_buy".to_string(),
-                "general:steal".to_string(),
-                "general:slot".to_string(),
-                "general:double".to_string(),
-                "general:blackjack".to_string(),
-                "general:dice".to_string(),
-                "general:bj_duel".to_string(),
-                "general:daily_report".to_string(),
-                "general:gacha".to_string(),
-                "general:item_sell".to_string(),
-                "general:starter_claim".to_string(),
-                "general:daily_bonus_claim".to_string(),
-                "general:craft_commission".to_string(),
-                "general:miq_refuse".to_string(),
-                "general:miq_create".to_string(),
-                "general:ai_chat".to_string(),
-                "general:role_shop_manage".to_string(),
-                "general:gacha_party".to_string(),
-                "general:translation_settings".to_string(),
-                "general:optout_settings".to_string(),
-                "general:zeta_reset".to_string(),
-                "general:status".to_string(),
-                "support:clear".to_string(),
-                "support:role_bulk".to_string(),
-                "support:muted".to_string(),
-                "support:ticket".to_string(),
-                "support:honeypot".to_string(),
-                "support:whisper".to_string(),
-                "support:binjou".to_string(),
-                "support:message_log".to_string(),
-                "support:moderation_log".to_string(),
-                "vc:record_start".to_string(),
-                "vc:transcribe_start".to_string(),
-            ])
-        })
-        .clone()
     }
     pub fn setUpClass() {
         *ConfirmTierTest::__classvar_registry().lock().unwrap() =
@@ -5735,12 +5672,92 @@ impl ConfirmTierTest {
             );
         }
     }
+    pub fn __classvar_CONFIRM_IDS() -> HashSet<String> {
+        static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            std::collections::HashSet::from([
+                "vc:echo_start".to_string(),
+                "vc:karaoke_start".to_string(),
+                "vc:global_start".to_string(),
+                "vc:match_start".to_string(),
+                "vc:changer_start".to_string(),
+            ])
+        })
+        .clone()
+    }
+    pub fn __classvar_BLOCKED_IDS() -> HashSet<String> {
+        static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            std::collections::HashSet::from([
+                "general:pay".to_string(),
+                "general:fujo_register".to_string(),
+                "general:fujo_freeze".to_string(),
+                "general:fujo_panic_disable".to_string(),
+                "general:shortcut_manage".to_string(),
+                "general:ai_default".to_string(),
+                "general:reasoning_default".to_string(),
+                "general:miq_settings".to_string(),
+                "general:meme_create".to_string(),
+                "general:story54".to_string(),
+                "general:fast_html".to_string(),
+                "general:bg_cutout".to_string(),
+                "general:token_buy".to_string(),
+                "general:token_sell".to_string(),
+                "general:item_buy".to_string(),
+                "general:item_use".to_string(),
+                "general:box_open".to_string(),
+                "general:machine_buy".to_string(),
+                "general:workshop_claim".to_string(),
+                "general:craft".to_string(),
+                "general:mining".to_string(),
+                "general:lottery_buy".to_string(),
+                "general:steal".to_string(),
+                "general:slot".to_string(),
+                "general:double".to_string(),
+                "general:blackjack".to_string(),
+                "general:dice".to_string(),
+                "general:bj_duel".to_string(),
+                "general:daily_report".to_string(),
+                "general:gacha".to_string(),
+                "general:item_sell".to_string(),
+                "general:starter_claim".to_string(),
+                "general:daily_bonus_claim".to_string(),
+                "general:craft_commission".to_string(),
+                "general:miq_refuse".to_string(),
+                "general:miq_create".to_string(),
+                "general:ai_chat".to_string(),
+                "general:role_shop_manage".to_string(),
+                "general:gacha_party".to_string(),
+                "general:translation_settings".to_string(),
+                "general:optout_settings".to_string(),
+                "general:zeta_reset".to_string(),
+                "general:status".to_string(),
+                "support:clear".to_string(),
+                "support:role_bulk".to_string(),
+                "support:muted".to_string(),
+                "support:ticket".to_string(),
+                "support:honeypot".to_string(),
+                "support:whisper".to_string(),
+                "support:binjou".to_string(),
+                "support:message_log".to_string(),
+                "support:moderation_log".to_string(),
+                "vc:record_start".to_string(),
+                "vc:transcribe_start".to_string(),
+            ])
+        })
+        .clone()
+    }
 }
 
 pub struct SpecValidationTest {
     pub __base: __XlateTestCase,
 }
 impl SpecValidationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

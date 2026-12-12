@@ -309,6 +309,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2342,6 +2352,11 @@ pub struct MajorityFinalResultTest {
     pub __base: __XlateTestCase,
 }
 impl MajorityFinalResultTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2429,8 +2444,24 @@ impl MajorityFinalResultTest {
             sent.push(kwargs.clone());
             ()
         }
-        let mut channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut panels = __XlateNamespace::new(vec![("replace".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("clear".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut channel = __XlateNamespace::new(vec![
+            ("id".to_string(), serde_json::to_value(&(999)).unwrap()),
+            ("guild".to_string(), serde_json::to_value(&(())).unwrap()),
+            ("send".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
+        let mut panels = __XlateNamespace::new(vec![
+            ("replace".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            ("clear".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sweep2_majority_result.py:38:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((sent).len() as i64) as i128),

@@ -4619,6 +4619,11 @@ pub struct MendouGameTest {
     pub __base: __XlateTestCase,
 }
 impl MendouGameTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5356,6 +5361,11 @@ pub struct MendouPanelTest {
     pub __base: __XlateTestCase,
 }
 impl MendouPanelTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

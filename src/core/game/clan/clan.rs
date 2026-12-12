@@ -1261,13 +1261,18 @@ pub fn _new_invite_code(clan_id: String) -> String {
     )
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ClanError {
     pub message: String,
 }
 impl ClanError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for ClanError {

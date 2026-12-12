@@ -1903,7 +1903,7 @@ pub fn apply_pick_fruit(mut plant: &Value, now: i64) -> bool {
     true
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct PlantStatus {
     pub species: String,
     pub species_name: String,

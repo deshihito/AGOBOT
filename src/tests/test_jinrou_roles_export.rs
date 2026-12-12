@@ -4774,6 +4774,11 @@ pub struct JinrouRolesExportTest {
     pub __base: __XlateTestCase,
 }
 impl JinrouRolesExportTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

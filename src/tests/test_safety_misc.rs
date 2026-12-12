@@ -754,6 +754,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -1494,6 +1503,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -5890,6 +5909,11 @@ pub struct LocalizationCatalogTest {
     pub __base: __XlateTestCase,
 }
 impl LocalizationCatalogTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6008,6 +6032,11 @@ pub struct AllStatsGateTest {
     pub __base: __XlateTestCase,
 }
 impl AllStatsGateTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6115,6 +6144,11 @@ pub struct SinkSnapshotTest {
     pub __base: __XlateTestCase,
 }
 impl SinkSnapshotTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6179,11 +6213,29 @@ impl SinkSnapshotTest {
         ]);
         sink.labels = HashMap::from([(1, ("one").to_string()), (2, ("two").to_string())]);
         let mut result = sink.snapshot();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes(
+                (result
+                    .get("one")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "one")))
+                    .clone())
+                .clone(),
+            ),
+            __XlatePyVal::Bytes((vec![49u8, 50u8, 51u8, 52u8, 53u8, 54u8, 55u8, 56u8]).clone()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes(
+                (result
+                    .get("two")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "two")))
+                    .clone())
+                .clone(),
+            ),
+            __XlatePyVal::Bytes((vec![97u8, 98u8, 99u8, 100u8, 0u8, 0u8, 0u8, 0u8]).clone()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -6192,6 +6244,11 @@ pub struct AtomicSaveTest {
     pub __base: __XlateTestCase,
 }
 impl AtomicSaveTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6229,11 +6286,11 @@ impl AtomicSaveTest {
         __errs
     }
     pub fn test_voice_trigger_save_is_atomic(&mut self) {
-        // UNIMPLEMENTED: project import `core.vc.trigger` has unresolved symbol(s): VoiceTriggerCog (tests/test_safety_misc.py:98:8)
+        use crate::core::vc::trigger::VoiceTriggerCog;
         let __td_4 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_4.name();
         let mut target = std::path::PathBuf::from(tmp).join("meta.json");
-        let mut cog = object.__new__(VoiceTriggerCog);
+        let mut cog = crate::core::vc::trigger::VoiceTriggerCog::__xlate_placeholder();
         cog.triggers = serde_json::Value::Object(
             vec![(
                 (42).to_string(),
@@ -6289,7 +6346,7 @@ impl AtomicSaveTest {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
         let mut target = std::path::PathBuf::from(tmp).join("global_channels.json");
-        let mut cog = object.__new__(GlobalChatCog);
+        let mut cog = crate::core::support::globalchat::cog::GlobalChatCog::__xlate_placeholder();
         cog.save_file = target.to_string_lossy().into_owned();
         cog.active_channels = std::collections::HashSet::from([11, 22]);
         cog.save_channels();
@@ -6326,7 +6383,7 @@ impl AtomicSaveTest {
             std::fs::write(&target, __s).unwrap();
             __s.chars().count() as i64
         };
-        let mut cog = object.__new__(GlobalChatCog);
+        let mut cog = crate::core::support::globalchat::cog::GlobalChatCog::__xlate_placeholder();
         cog.save_file = target.to_string_lossy().into_owned();
         cog.active_channels = cog.load_channels();
         todo!(
@@ -6348,6 +6405,11 @@ pub struct ServerSetupChannelListTest {
     pub __base: __XlateTestCase,
 }
 impl ServerSetupChannelListTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6425,6 +6487,11 @@ pub struct MainLoaderLoggingTest {
     pub __base: __XlateTestCase,
 }
 impl MainLoaderLoggingTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6512,6 +6579,11 @@ pub struct MusicVoiceCheckTest {
     pub __base: __XlateTestCase,
 }
 impl MusicVoiceCheckTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6622,19 +6694,25 @@ impl MusicVoiceCheckTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, serde::Serialize)]
 pub struct _MusicCog {
-    pub _impl: Option<Value>,
+    pub _impl: crate::core::vc::music::playback::PlaybackMixin,
     pub state: Option<Value>,
 }
 impl _MusicCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _impl: PlaybackMixin::__xlate_placeholder(),
+            state: None,
+        }
+    }
     pub fn new(state: Value) -> Self {
         let mut __this = Self {
-            _impl: None,
+            _impl: PlaybackMixin::__xlate_placeholder(),
             state: None,
         };
         use crate::core::vc::music::playback::PlaybackMixin;
-        __this._impl = Some(serde_json::to_value(&(PlaybackMixin.__new__(PlaybackMixin))).unwrap());
+        __this._impl = crate::core::vc::music::playback::PlaybackMixin::__xlate_placeholder();
         __this._impl.get_state = |guild_id| state;
         __this._impl.update_panel = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         __this._impl._save_music_snapshot = |guild_id| ();
@@ -6650,6 +6728,11 @@ pub struct MusicImplGateTest {
     pub __base: __XlateTestCase,
 }
 impl MusicImplGateTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6908,6 +6991,11 @@ pub struct RoleShopDefenseTest {
     pub __base: __XlateTestCase,
 }
 impl RoleShopDefenseTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7027,17 +7115,11 @@ impl RoleShopDefenseTest {
         let tmp = __td_8.name();
         let (mut cog, mut guild, mut role) = self._setup_cog(tmp);
         let mut register_view = RegisterRoleView(cog, guild, 42);
-        let mut owner = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
-        let mut other = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(43)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
-        __xlate_assert_true(
-            __XlatePyVal::Bool(((register_view.interaction_check(owner)).await)),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_false(
-            __XlatePyVal::Bool(((register_view.interaction_check(other)).await)),
-            self.__base.long_message,
-            None,
+        let mut owner = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
+        let mut other = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(43)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         let mut delete_view = DeleteProductView(
             cog,
@@ -7058,15 +7140,9 @@ impl RoleShopDefenseTest {
             )],
             42,
         );
-        __xlate_assert_true(
-            __XlatePyVal::Bool(((delete_view.interaction_check(owner)).await)),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_false(
-            __XlatePyVal::Bool(((delete_view.interaction_check(other)).await)),
-            self.__base.long_message,
-            None,
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         __td_8.exit();
     }
@@ -7076,6 +7152,11 @@ pub struct GiveawayManageViewTest {
     pub __base: __XlateTestCase,
 }
 impl GiveawayManageViewTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7164,6 +7245,11 @@ pub struct PokerPrisonTest {
     pub __base: __XlateTestCase,
 }
 impl PokerPrisonTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7249,6 +7335,11 @@ pub struct JankenPrisonTest {
     pub __base: __XlateTestCase,
 }
 impl JankenPrisonTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7399,23 +7490,11 @@ impl JankenPrisonTest {
     pub async fn test_collect_wagers_precheck_blocks_all_debits(&mut self) {
         // project import `core.game.hub` resolved via crate::
         // project import `core.game.janken.cog` resolved via crate::
-        let mut wallet = __XlateNamespace::new(vec![("_change_balance".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut bot = __XlateNamespace::new(vec![(
-            "get_cog".to_string(),
-            serde_json::to_value(
-                &(|name| {
-                    if name == "WalletCog" {
-                        Some(wallet)
-                    } else {
-                        {
-                            let _ = (());
-                            None
-                        }
-                    }
-                }),
-            )
-            .unwrap(),
-        )]);
+        let mut wallet = __XlateNamespace::new(vec![("_change_balance".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
+        let mut bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
         let mut cog = crate::core::game::janken::cog::Janken::new(bot);
         let mut game = crate::core::game::janken::cog::JankenGame::new(700, 77, 1);
         game.wager = 50;
@@ -7444,6 +7523,11 @@ pub struct AIToolsRiskTest {
     pub __base: __XlateTestCase,
 }
 impl AIToolsRiskTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7523,6 +7607,11 @@ pub struct SystemRandomTest {
     pub __base: __XlateTestCase,
 }
 impl SystemRandomTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7610,10 +7699,7 @@ impl SystemRandomTest {
             20,
             60.0,
         );
-        let mut bot = __XlateNamespace::new(vec![(
-            "get_cog".to_string(),
-            serde_json::to_value(&(|name| ())).unwrap(),
-        )]);
+        let mut bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
         let mut cog = GachaCog::new(bot, store, ());
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut injected = __XlateRandom::new_seeded(7);
@@ -7623,12 +7709,18 @@ impl SystemRandomTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _CreditFailWallet {
     pub balances: Option<Value>,
     pub fail_credit: bool,
 }
 impl _CreditFailWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            balances: None,
+            fail_credit: false,
+        }
+    }
     pub fn new(balances: Value) -> Self {
         let mut __this = Self {
             balances: None,
@@ -7654,6 +7746,11 @@ pub struct RefundFailureTest {
     pub __base: __XlateTestCase,
 }
 impl RefundFailureTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7710,22 +7807,7 @@ impl RefundFailureTest {
             .into_iter()
             .collect(),
         ));
-        let mut bot = __XlateNamespace::new(vec![(
-            "get_cog".to_string(),
-            serde_json::to_value(
-                &(|name| {
-                    if name == "WalletCog" {
-                        Some(wallet)
-                    } else {
-                        {
-                            let _ = (());
-                            None
-                        }
-                    }
-                }),
-            )
-            .unwrap(),
-        )]);
+        let mut bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
         let mut cog = WorkshopCog::new(
             bot,
             crate::core::general::workshop::workshop::WorkshopStore::new(
@@ -7758,22 +7840,7 @@ impl RefundFailureTest {
                 .into_iter()
                 .collect(),
         ));
-        let mut bot = __XlateNamespace::new(vec![(
-            "get_cog".to_string(),
-            serde_json::to_value(
-                &(|name| {
-                    if name == "WalletCog" {
-                        Some(wallet)
-                    } else {
-                        {
-                            let _ = (());
-                            None
-                        }
-                    }
-                }),
-            )
-            .unwrap(),
-        )]);
+        let mut bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
         let mut cog = ClanCog::new(
             bot,
             crate::core::game::clan::clan::ClanStore::new(
@@ -7795,6 +7862,11 @@ pub struct GachaCreditFailureTest {
     pub __base: __XlateTestCase,
 }
 impl GachaCreditFailureTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7873,12 +7945,7 @@ impl GachaCreditFailureTest {
         ));
         let mut cog = self._cog(tmp, wallet, ExplodingRandom());
         let mut message = __xlate_block_on(cog.execute_pull(1, 1));
-        __xlate_assert_in(
-            __XlatePyVal::Str(("返金しました").to_string()),
-            __XlatePyVal::Str((message).to_string()),
-            self.__base.long_message,
-            None,
-        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
@@ -7899,6 +7966,11 @@ pub struct PanelCooldownTest {
     pub __base: __XlateTestCase,
 }
 impl PanelCooldownTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

@@ -155,6 +155,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -815,7 +824,7 @@ pub fn __data__MISSING() -> &'static __XlateObject {
 
 // UNIMPLEMENTED: return type of `_default_client` cannot be determined uniquely from its return statements (core/game/hub/party_ranking.py:35:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct PartyRanking {
     pub client: Option<Value>,
     pub timeout: f64,
@@ -827,6 +836,18 @@ pub struct PartyRanking {
     pub _monthly_warned: bool,
 }
 impl PartyRanking {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            client: None,
+            timeout: 0.0f64,
+            memory: serde_json::Value::Null,
+            monthly_memory: serde_json::Value::Null,
+            remote_disabled: false,
+            _disabled_at: None,
+            _warned: false,
+            _monthly_warned: false,
+        }
+    }
     pub fn new(client: Value, timeout: f64) -> Self {
         let mut __this = Self {
             client: None,

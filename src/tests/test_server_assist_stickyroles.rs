@@ -1,5 +1,9 @@
 //! Tests for sticky roles.
 
+use std::collections::HashMap;
+
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -855,6 +859,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -2902,7 +2916,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeRole {
     pub id: i64,
     pub mention: String,
@@ -2937,7 +2951,7 @@ impl FakeRole {
 
 // UNIMPLEMENTED: class FakeMember: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_stickyroles.py:39:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub me: __XlateNamespace,
@@ -2946,12 +2960,21 @@ pub struct FakeGuild {
     pub roles: Option<Value>,
 }
 impl FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            me: __XlateNamespace::new(Vec::new()),
+            normal: FakeRole::__xlate_placeholder(),
+            high: FakeRole::__xlate_placeholder(),
+            roles: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             id: 0i64,
-            me: __XlateNamespace::new(),
-            normal: FakeRole::new(0i64, serde_json::Value::Null, 0i64, false, false),
-            high: FakeRole::new(0i64, serde_json::Value::Null, 0i64, false, false),
+            me: __XlateNamespace::new(Vec::new()),
+            normal: FakeRole::__xlate_placeholder(),
+            high: FakeRole::__xlate_placeholder(),
             roles: None,
         };
         __this.id = 1;
@@ -2969,7 +2992,460 @@ impl FakeGuild {
     }
 }
 
-// UNIMPLEMENTED: class StickyRolesTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_stickyroles.py:60:0)
+pub struct StickyRolesTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub db: crate::tests::fake_kv_supabase::FakeKVSupabase,
+    pub store: crate::core::support::guild_settings::GuildSettings,
+}
+impl StickyRolesTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            db: FakeKVSupabase::__xlate_placeholder(),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            db: FakeKVSupabase::__xlate_placeholder(),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_feature_is_discovered" => __xlate_catch(|| {
+                            self.test_feature_is_discovered();
+                        }),
+                        "test_defaults" => __xlate_catch(|| {
+                            self.test_defaults();
+                        }),
+                        "test_remove_stores_and_join_restores" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_remove_stores_and_join_restores()).await;
+                            });
+                        }),
+                        "test_disabled_does_nothing" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_disabled_does_nothing()).await;
+                            });
+                        }),
+                        "test_bot_is_ignored" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_bot_is_ignored()).await;
+                            });
+                        }),
+                        "test_high_role_is_not_stored" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_high_role_is_not_stored()).await;
+                            });
+                        }),
+                        "test_restore_failure_keeps_stored_roles" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_restore_failure_keeps_stored_roles()).await;
+                            });
+                        }),
+                        "test_settings_view_controls" => __xlate_catch(|| {
+                            self.test_settings_view_controls();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_feature_is_discovered" => __xlate_catch(|| {
+                            self.test_feature_is_discovered();
+                        }),
+                        "test_defaults" => __xlate_catch(|| {
+                            self.test_defaults();
+                        }),
+                        "test_remove_stores_and_join_restores" => {
+                            __xlate_catch_future(async {
+                                (self.test_remove_stores_and_join_restores()).await;
+                            })
+                            .await
+                        }
+                        "test_disabled_does_nothing" => {
+                            __xlate_catch_future(async {
+                                (self.test_disabled_does_nothing()).await;
+                            })
+                            .await
+                        }
+                        "test_bot_is_ignored" => {
+                            __xlate_catch_future(async {
+                                (self.test_bot_is_ignored()).await;
+                            })
+                            .await
+                        }
+                        "test_high_role_is_not_stored" => {
+                            __xlate_catch_future(async {
+                                (self.test_high_role_is_not_stored()).await;
+                            })
+                            .await
+                        }
+                        "test_restore_failure_keeps_stored_roles" => {
+                            __xlate_catch_future(async {
+                                (self.test_restore_failure_keeps_stored_roles()).await;
+                            })
+                            .await
+                        }
+                        "test_settings_view_controls" => __xlate_catch(|| {
+                            self.test_settings_view_controls();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.db = FakeKVSupabase::new(
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new(
+            "guild_settings".to_string(),
+            self.db,
+            serde_json::to_value(
+                &(std::path::PathBuf::from(&self.tmp.name())
+                    .join(&"bot_kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )));
+        crate::core::support::guild_settings::set_store(Some(self.store));
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        crate::core::support::server_assist::features::stickyroles::reset_cache();
+        {
+            let __v = KVStore::new(
+                "server_assist_stickyroles".to_string(),
+                self.db,
+                serde_json::to_value(
+                    &(std::path::PathBuf::from(&self.tmp.name())
+                        .join(&"stickyroles.json")
+                        .to_string_lossy()
+                        .into_owned()),
+                )
+                .unwrap(),
+                10.0,
+                5.0,
+                60.0,
+                (if (false) { 1.0 } else { 0.0 }),
+            );
+            *crate::core::support::server_assist::features::stickyroles::__global__entries()
+                .lock()
+                .unwrap() = __v;
+        }
+    }
+    pub fn test_feature_is_discovered(&mut self) {
+        let mut keys = discover_features(true)
+            .iter()
+            .map(|feature| ((*feature).key).clone())
+            .collect::<Vec<_>>();
+        __xlate_assert_in(
+            __XlatePyVal::Str(("stickyroles").to_string()),
+            __XlatePyVal::List(
+                (keys)
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_defaults(&mut self) {
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::support::server_assist::features::stickyroles::settings(1)),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+                (
+                    __XlatePyVal::Str(("ignore_bots").to_string()),
+                    __XlatePyVal::Bool((true)),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_remove_stores_and_join_restores(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::stickyroles::KEY,
+            HashMap::from([(
+                "enabled".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]),
+        ))
+        .await;
+        let mut guild = FakeGuild::new();
+        let mut member = FakeMember::new(guild, 1, false, vec![guild.normal]);
+        (crate::core::support::server_assist::features::stickyroles::on_member_remove((), member))
+            .await;
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ((crate::core::support::server_assist::features::stickyroles::_cache_data())
+                    .await
+                    .get("1:1")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1:1")))
+                    .clone())
+                .iter()
+                .map(|__pyv_2| __XlatePyVal::Int((*(__pyv_2)) as i128))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((10) as i128)]),
+            self.__base.long_message,
+            None,
+        );
+        let mut rejoined = FakeMember::new(guild, 1, false, ());
+        (crate::core::support::server_assist::features::stickyroles::on_member_join((), rejoined))
+            .await;
+        rejoined.add_roles.assert_awaited_once();
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("1:1").to_string()),
+            __XlatePyVal::Dict(
+                ((crate::core::support::server_assist::features::stickyroles::_cache_data()).await)
+                    .iter()
+                    .map(|(__pyk_6, __pyv_7)| {
+                        (
+                            __XlatePyVal::Str((__pyk_6).to_string()),
+                            __XlatePyVal::List(
+                                (__pyv_7)
+                                    .iter()
+                                    .map(|__pyv_8| __XlatePyVal::Int((*(__pyv_8)) as i128))
+                                    .collect(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_disabled_does_nothing(&mut self) {
+        let mut guild = FakeGuild::new();
+        let mut member = FakeMember::new(guild, 1, false, vec![guild.normal]);
+        (crate::core::support::server_assist::features::stickyroles::on_member_remove((), member))
+            .await;
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("1:1").to_string()),
+            __XlatePyVal::Dict(
+                ((crate::core::support::server_assist::features::stickyroles::_cache_data()).await)
+                    .iter()
+                    .map(|(__pyk_12, __pyv_13)| {
+                        (
+                            __XlatePyVal::Str((__pyk_12).to_string()),
+                            __XlatePyVal::List(
+                                (__pyv_13)
+                                    .iter()
+                                    .map(|__pyv_14| __XlatePyVal::Int((*(__pyv_14)) as i128))
+                                    .collect(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_bot_is_ignored(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::stickyroles::KEY,
+            HashMap::from([(
+                "enabled".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]),
+        ))
+        .await;
+        let mut guild = FakeGuild::new();
+        let mut member = FakeMember::new(guild, 1, true, vec![guild.normal]);
+        (crate::core::support::server_assist::features::stickyroles::on_member_remove((), member))
+            .await;
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("1:1").to_string()),
+            __XlatePyVal::Dict(
+                ((crate::core::support::server_assist::features::stickyroles::_cache_data()).await)
+                    .iter()
+                    .map(|(__pyk_18, __pyv_19)| {
+                        (
+                            __XlatePyVal::Str((__pyk_18).to_string()),
+                            __XlatePyVal::List(
+                                (__pyv_19)
+                                    .iter()
+                                    .map(|__pyv_20| __XlatePyVal::Int((*(__pyv_20)) as i128))
+                                    .collect(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_high_role_is_not_stored(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::stickyroles::KEY,
+            HashMap::from([(
+                "enabled".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]),
+        ))
+        .await;
+        let mut guild = FakeGuild::new();
+        let mut member = FakeMember::new(guild, 1, false, vec![guild.normal, guild.high]);
+        (crate::core::support::server_assist::features::stickyroles::on_member_remove((), member))
+            .await;
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ((crate::core::support::server_assist::features::stickyroles::_cache_data())
+                    .await
+                    .get("1:1")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1:1")))
+                    .clone())
+                .iter()
+                .map(|__pyv_21| __XlatePyVal::Int((*(__pyv_21)) as i128))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((10) as i128)]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_restore_failure_keeps_stored_roles(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::stickyroles::KEY,
+            HashMap::from([(
+                "enabled".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]),
+        ))
+        .await;
+        let mut guild = FakeGuild::new();
+        (crate::core::support::server_assist::features::stickyroles::_cache_data()).await;
+        // UNIMPLEMENTED: assignment target is unsupported (tests/test_server_assist_stickyroles.py:120:8)
+        let mut member = FakeMember::new(guild, 1, false, ());
+        member.add_roles.side_effect = discord.Forbidden(
+            __XlateNamespace::new(vec![
+                ("status".to_string(), serde_json::to_value(&(403)).unwrap()),
+                (
+                    "reason".to_string(),
+                    serde_json::to_value(&("Forbidden")).unwrap(),
+                ),
+            ]),
+            "missing permissions",
+        );
+        (crate::core::support::server_assist::features::stickyroles::on_member_join((), member))
+            .await;
+        __xlate_assert_in(
+            __XlatePyVal::Str(("1:1").to_string()),
+            __XlatePyVal::Dict(
+                ((crate::core::support::server_assist::features::stickyroles::_cache_data()).await)
+                    .iter()
+                    .map(|(__pyk_25, __pyv_26)| {
+                        (
+                            __XlatePyVal::Str((__pyk_25).to_string()),
+                            __XlatePyVal::List(
+                                (__pyv_26)
+                                    .iter()
+                                    .map(|__pyv_27| __XlatePyVal::Int((*(__pyv_27)) as i128))
+                                    .collect(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_settings_view_controls(&mut self) {
+        let mut guild = FakeGuild::new();
+        let mut cog = __XlateNamespace::new(vec![(
+            "bot".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)])),
+            )
+            .unwrap(),
+        )]);
+        let mut view =
+            crate::core::support::server_assist::features::stickyroles::build_view(cog, guild.id);
+        let mut labels = view
+            .children
+            .into_iter()
+            .filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            .map(|item| item.label)
+            .collect::<std::collections::HashSet<_>>();
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -2997,9 +3473,828 @@ pub fn main() {
                     &__ut_opts,
                     &__ut_name,
                     "tests.test_server_assist_stickyroles",
-                    &[],
+                    &[(
+                        "StickyRolesTest",
+                        &[
+                            "test_bot_is_ignored",
+                            "test_defaults",
+                            "test_disabled_does_nothing",
+                            "test_feature_is_discovered",
+                            "test_high_role_is_not_stored",
+                            "test_remove_stores_and_join_restores",
+                            "test_restore_failure_keeps_stored_roles",
+                            "test_settings_view_controls",
+                        ],
+                    )],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_server_assist_stickyroles");
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_stickyroles",
+                "StickyRolesTest",
+                "test_bot_is_ignored",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_stickyroles",
+                "StickyRolesTest",
+                "test_defaults",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_stickyroles",
+                "StickyRolesTest",
+                "test_disabled_does_nothing",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_stickyroles",
+                "StickyRolesTest",
+                "test_feature_is_discovered",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_stickyroles",
+                "StickyRolesTest",
+                "test_high_role_is_not_stored",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_stickyroles",
+                "StickyRolesTest",
+                "test_remove_stores_and_join_restores",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_stickyroles",
+                "StickyRolesTest",
+                "test_restore_failure_keeps_stored_roles",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_stickyroles",
+                "StickyRolesTest",
+                "test_settings_view_controls",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_stickyroles",
+                        "StickyRolesTest",
+                        "test_bot_is_ignored",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_bot_is_ignored (tests.test_server_assist_stickyroles.StickyRolesTest.test_bot_is_ignored)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_bot_is_ignored (tests.test_server_assist_stickyroles.StickyRolesTest.test_bot_is_ignored)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_bot_is_ignored", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = StickyRolesTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_stickyroles.StickyRolesTest.test_bot_is_ignored".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_bot_is_ignored(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_bot_is_ignored (tests.test_server_assist_stickyroles.StickyRolesTest.test_bot_is_ignored)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_bot_is_ignored", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_stickyroles",
+                        "StickyRolesTest",
+                        "test_defaults",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_defaults (tests.test_server_assist_stickyroles.StickyRolesTest.test_defaults)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_defaults (tests.test_server_assist_stickyroles.StickyRolesTest.test_defaults)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_defaults", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = StickyRolesTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_server_assist_stickyroles.StickyRolesTest.test_defaults"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_defaults();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_defaults (tests.test_server_assist_stickyroles.StickyRolesTest.test_defaults)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_defaults", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_stickyroles",
+                        "StickyRolesTest",
+                        "test_disabled_does_nothing",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_disabled_does_nothing (tests.test_server_assist_stickyroles.StickyRolesTest.test_disabled_does_nothing)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_disabled_does_nothing (tests.test_server_assist_stickyroles.StickyRolesTest.test_disabled_does_nothing)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_disabled_does_nothing", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = StickyRolesTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_stickyroles.StickyRolesTest.test_disabled_does_nothing".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_disabled_does_nothing(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_disabled_does_nothing (tests.test_server_assist_stickyroles.StickyRolesTest.test_disabled_does_nothing)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_disabled_does_nothing", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_stickyroles",
+                        "StickyRolesTest",
+                        "test_feature_is_discovered",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_feature_is_discovered (tests.test_server_assist_stickyroles.StickyRolesTest.test_feature_is_discovered)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_feature_is_discovered (tests.test_server_assist_stickyroles.StickyRolesTest.test_feature_is_discovered)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_feature_is_discovered", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = StickyRolesTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_stickyroles.StickyRolesTest.test_feature_is_discovered".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_feature_is_discovered();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_feature_is_discovered (tests.test_server_assist_stickyroles.StickyRolesTest.test_feature_is_discovered)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_feature_is_discovered", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_stickyroles",
+                        "StickyRolesTest",
+                        "test_high_role_is_not_stored",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_high_role_is_not_stored (tests.test_server_assist_stickyroles.StickyRolesTest.test_high_role_is_not_stored)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_high_role_is_not_stored (tests.test_server_assist_stickyroles.StickyRolesTest.test_high_role_is_not_stored)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_high_role_is_not_stored", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = StickyRolesTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_stickyroles.StickyRolesTest.test_high_role_is_not_stored".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_high_role_is_not_stored(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_high_role_is_not_stored (tests.test_server_assist_stickyroles.StickyRolesTest.test_high_role_is_not_stored)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_high_role_is_not_stored", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_stickyroles",
+                        "StickyRolesTest",
+                        "test_remove_stores_and_join_restores",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_remove_stores_and_join_restores (tests.test_server_assist_stickyroles.StickyRolesTest.test_remove_stores_and_join_restores)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_remove_stores_and_join_restores (tests.test_server_assist_stickyroles.StickyRolesTest.test_remove_stores_and_join_restores)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_remove_stores_and_join_restores", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = StickyRolesTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_stickyroles.StickyRolesTest.test_remove_stores_and_join_restores".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_remove_stores_and_join_restores(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_remove_stores_and_join_restores (tests.test_server_assist_stickyroles.StickyRolesTest.test_remove_stores_and_join_restores)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_remove_stores_and_join_restores", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_stickyroles",
+                        "StickyRolesTest",
+                        "test_restore_failure_keeps_stored_roles",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_restore_failure_keeps_stored_roles (tests.test_server_assist_stickyroles.StickyRolesTest.test_restore_failure_keeps_stored_roles)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_restore_failure_keeps_stored_roles (tests.test_server_assist_stickyroles.StickyRolesTest.test_restore_failure_keeps_stored_roles)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_restore_failure_keeps_stored_roles", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = StickyRolesTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_stickyroles.StickyRolesTest.test_restore_failure_keeps_stored_roles".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_restore_failure_keeps_stored_roles(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_restore_failure_keeps_stored_roles (tests.test_server_assist_stickyroles.StickyRolesTest.test_restore_failure_keeps_stored_roles)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_restore_failure_keeps_stored_roles", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_stickyroles",
+                        "StickyRolesTest",
+                        "test_settings_view_controls",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_settings_view_controls (tests.test_server_assist_stickyroles.StickyRolesTest.test_settings_view_controls)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_settings_view_controls (tests.test_server_assist_stickyroles.StickyRolesTest.test_settings_view_controls)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_settings_view_controls", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = StickyRolesTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_stickyroles.StickyRolesTest.test_settings_view_controls".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_settings_view_controls();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_settings_view_controls (tests.test_server_assist_stickyroles.StickyRolesTest.test_settings_view_controls)", "tests.test_server_assist_stickyroles.StickyRolesTest.test_settings_view_controls", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
                 }
             }
             let __ut_success = __ut_result.summary();

@@ -5636,6 +5636,11 @@ pub struct ScoringTest {
     pub __base: __XlateTestCase,
 }
 impl ScoringTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5996,6 +6001,11 @@ pub struct BuildRowsTest {
     pub __base: __XlateTestCase,
 }
 impl BuildRowsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6439,6 +6449,11 @@ pub struct OptOutTest {
     pub __base: __XlateTestCase,
 }
 impl OptOutTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6586,6 +6601,11 @@ pub struct StoreSnapshotsTest {
     pub __base: __XlateTestCase,
 }
 impl StoreSnapshotsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6717,6 +6737,11 @@ pub struct BoardRenderTest {
     pub __base: __XlateTestCase,
 }
 impl BoardRenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6912,6 +6937,11 @@ pub struct SnapshotServersTest {
     pub __base: __XlateTestCase,
 }
 impl SnapshotServersTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7252,6 +7282,11 @@ pub struct RegistryTest {
     pub __base: __XlateTestCase,
 }
 impl RegistryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

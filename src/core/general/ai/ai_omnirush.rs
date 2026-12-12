@@ -989,13 +989,18 @@ pub const REASONING_EFFORTS: &[&str] = &["minimal", "low", "medium", "high", "xh
 
 pub const _SYSTEM_INSTRUCTION: &str = "あなたはDiscord上の質問に答える日本語アシスタントです。簡潔かつ正確に回答してください。これは通常のチャットです。ファイルを読んだり変更したりせず、コマンドやツールを実行せず、質問文に直接回答してください。";
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct OmniRushError {
     pub message: String,
 }
 impl OmniRushError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for OmniRushError {
@@ -1004,13 +1009,18 @@ impl std::fmt::Display for OmniRushError {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct OmniRushUnavailable {
     pub message: String,
 }
 impl OmniRushUnavailable {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for OmniRushUnavailable {
@@ -1019,13 +1029,18 @@ impl std::fmt::Display for OmniRushUnavailable {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct OmniRushLoginRequired {
     pub message: String,
 }
 impl OmniRushLoginRequired {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for OmniRushLoginRequired {
@@ -1034,13 +1049,18 @@ impl std::fmt::Display for OmniRushLoginRequired {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct OmniRushBusy {
     pub message: String,
 }
 impl OmniRushBusy {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for OmniRushBusy {

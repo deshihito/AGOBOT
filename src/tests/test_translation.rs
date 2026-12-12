@@ -290,6 +290,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4668,6 +4678,11 @@ pub struct TranslationTest {
     pub __base: __XlateTestCase,
 }
 impl TranslationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4786,74 +4801,17 @@ impl TranslationTest {
         __errs
     }
     pub fn test_settings_are_scoped_to_user_and_use_guild_locale_as_default(&mut self) {
-        let mut user_store = __XlateNamespace::new(vec![(
-            "get".to_string(),
-            serde_json::to_value(
-                &(|key, default| {
-                    if key == "42" {
-                        serde_json::Value::Object(
-                            vec![(
-                                ("enabled").to_string(),
-                                serde_json::to_value(&(true)).unwrap(),
-                            )]
-                            .into_iter()
-                            .collect(),
-                        )
-                    } else {
-                        default
-                    }
-                }),
-            )
-            .unwrap(),
-        )]);
-        let mut guild_store = __XlateNamespace::new(vec![(
-            "get".to_string(),
-            serde_json::to_value(
-                &(|| {
-                    serde_json::Value::Object(
-                        vec![(
-                            ("locale").to_string(),
-                            serde_json::to_value(&("ja")).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )
-                }),
-            )
-            .unwrap(),
-        )]);
+        let mut user_store =
+            __XlateNamespace::new(vec![("get".to_string(), serde_json::Value::Null)]);
+        let mut guild_store =
+            __XlateNamespace::new(vec![("get".to_string(), serde_json::Value::Null)]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_translation.py:13:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_settings_accept_explicit_source_and_target(&mut self) {
-        let mut store = __XlateNamespace::new(vec![(
-            "get".to_string(),
-            serde_json::to_value(
-                &(|key, default| {
-                    serde_json::Value::Object(
-                        vec![
-                            (
-                                ("enabled").to_string(),
-                                serde_json::to_value(&(true)).unwrap(),
-                            ),
-                            (
-                                ("source_locale").to_string(),
-                                serde_json::to_value(&("ja")).unwrap(),
-                            ),
-                            (
-                                ("target_locale").to_string(),
-                                serde_json::to_value(&("en")).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    )
-                }),
-            )
-            .unwrap(),
-        )]);
+        let mut store = __XlateNamespace::new(vec![("get".to_string(), serde_json::Value::Null)]);
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(crate::core::general::translation_settings::translation_settings(
@@ -4881,40 +4839,8 @@ impl TranslationTest {
         );
     }
     pub fn test_kvstore_like_settings_are_read_from_load_local(&mut self) {
-        let mut store = __XlateNamespace::new(vec![(
-            "load_local".to_string(),
-            serde_json::to_value(
-                &(|| {
-                    serde_json::Value::Object(
-                        vec![(
-                            ("42").to_string(),
-                            (serde_json::Value::Object(
-                                vec![
-                                    (
-                                        ("enabled").to_string(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    ),
-                                    (
-                                        ("source_locale").to_string(),
-                                        serde_json::to_value(&("ja")).unwrap(),
-                                    ),
-                                    (
-                                        ("target_locale").to_string(),
-                                        serde_json::to_value(&("en")).unwrap(),
-                                    ),
-                                ]
-                                .into_iter()
-                                .collect(),
-                            ))
-                            .clone(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )
-                }),
-            )
-            .unwrap(),
-        )]);
+        let mut store =
+            __XlateNamespace::new(vec![("load_local".to_string(), serde_json::Value::Null)]);
         __xlate_assert_true(
             __xlate_py_subscript(
                 __xlate_py_from_json(
@@ -4931,7 +4857,13 @@ impl TranslationTest {
         );
     }
     pub async fn test_update_settings_uses_user_id_as_storage_key(&mut self) {
-        let mut store = __XlateNamespace::new(vec![("load_local".to_string(), serde_json::to_value(&(|| serde_json::Value::Object(vec![(("42").to_string(), (serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone())].into_iter().collect()))).unwrap()), ("set".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut store = __XlateNamespace::new(vec![
+            ("load_local".to_string(), serde_json::Value::Null),
+            ("set".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_translation.py:42:8)
         store.get_attr("set").assert_awaited_once_with(
             "42",
@@ -4952,7 +4884,10 @@ impl TranslationTest {
         );
     }
     pub async fn test_translate_message_uses_source_and_target(&mut self) {
-        let mut client = __XlateNamespace::new(vec![("translate".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut client = __XlateNamespace::new(vec![("translate".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut result = (crate::core::general::translation_settings::translate_message(
             "こんにちは".to_string(),
             "ja".to_string(),
@@ -4971,7 +4906,10 @@ impl TranslationTest {
             .assert_awaited_once_with("こんにちは");
     }
     pub async fn test_same_explicit_source_and_target_skips_api(&mut self) {
-        let mut client = __XlateNamespace::new(vec![("translate".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut client = __XlateNamespace::new(vec![("translate".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut result = (crate::core::general::translation_settings::translate_message(
             "hello".to_string(),
             "en".to_string(),

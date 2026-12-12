@@ -938,7 +938,10 @@ pub const RATE_LIMIT_BACKOFF_SECONDS: i64 = 1800;
 
 pub const CUSTOM_FETCH_SPACING_SECONDS: i64 = 2;
 
-pub fn format_post(items: Vec<NewsItem>, topic_keys: Vec<String>) -> String {
+pub fn format_post(
+    items: Vec<crate::core::general::news::feeds::NewsItem>,
+    topic_keys: Vec<String>,
+) -> String {
     let mut labels = (topic_keys
         .iter()
         .cloned()
@@ -965,7 +968,10 @@ pub fn format_post(items: Vec<NewsItem>, topic_keys: Vec<String>) -> String {
     lines.join("\n")
 }
 
-pub fn format_custom_post(items: Vec<NewsItem>, feed_name: String) -> String {
+pub fn format_custom_post(
+    items: Vec<crate::core::general::news::feeds::NewsItem>,
+    feed_name: String,
+) -> String {
     let mut name = feed_name.replace(&"[", &"［").replace(&"]", &"］");
     let mut lines = vec![format!("📡 **{}**", name)];
     for item in items {

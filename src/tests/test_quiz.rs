@@ -5203,6 +5203,11 @@ pub struct BankTest {
     pub __base: __XlateTestCase,
 }
 impl BankTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5456,6 +5461,11 @@ pub struct ScoringTest {
     pub __base: __XlateTestCase,
 }
 impl ScoringTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5518,6 +5528,11 @@ pub struct SessionTest {
     pub __base: __XlateTestCase,
 }
 impl SessionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5557,7 +5572,7 @@ impl SessionTest {
         }
         __errs
     }
-    pub fn make_session(&mut self) -> QuizSession {
+    pub fn make_session(&mut self) -> crate::core::game::quiz::quiz_game::QuizSession {
         QuizSession::new(vec![
             serde_json::Value::Object(
                 vec![

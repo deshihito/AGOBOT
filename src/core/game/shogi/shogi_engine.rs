@@ -127,7 +127,7 @@ fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
 
 // import enum (mapped)
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, serde::Serialize)]
 pub enum Color {
     SENTE,
     GOTE,
@@ -172,7 +172,7 @@ impl std::fmt::Debug for Color {
     }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, serde::Serialize)]
 pub enum PieceType {
     PAWN,
     LANCE,
@@ -276,7 +276,7 @@ pub fn __data_PROMOTED() -> &'static HashMap<PieceType, String> {
     })
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct Piece {
     pub r#type: PieceType,
     pub color: Color,
@@ -311,7 +311,7 @@ impl Piece {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ShogiGame {
     pub board: Vec<Vec<()>>,
     pub hands: HashMap<Color, HashMap<PieceType, i64>>,
@@ -319,11 +319,19 @@ pub struct ShogiGame {
     pub move_history: Vec<Value>,
 }
 impl ShogiGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            board: Vec::new(),
+            hands: std::collections::HashMap::new(),
+            turn: Color::__xlate_placeholder(),
+            move_history: Vec::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             board: Vec::new(),
             hands: std::collections::HashMap::new(),
-            turn: Color::new(),
+            turn: Color::__xlate_placeholder(),
             move_history: Vec::new(),
         };
         __this.board = (0..9)

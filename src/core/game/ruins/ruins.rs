@@ -714,7 +714,7 @@ pub const TOTAL_ROUNDS: i64 = 5;
 
 // UNIMPLEMENTED: function build_deck: return type annotation has no Rust equivalent in v1 (core/game/ruins/ruins.py:27:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct RuinsGame {
     pub players: Vec<i64>,
     pub rng: __XlateRandom,
@@ -733,6 +733,25 @@ pub struct RuinsGame {
     pub last_event: Option<Value>,
 }
 impl RuinsGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: Vec::new(),
+            rng: __XlateRandom::new_seeded(0),
+            banked: std::collections::HashMap::new(),
+            removed_hazards: std::collections::HashSet::new(),
+            round_index: 0i64,
+            deck: None,
+            in_ruin: std::collections::HashSet::new(),
+            carrying: std::collections::HashMap::new(),
+            path_gems: None,
+            path_artifacts: Vec::new(),
+            seen_hazards: std::collections::HashMap::new(),
+            path: Vec::new(),
+            decisions: std::collections::HashMap::new(),
+            phase: String::new(),
+            last_event: None,
+        }
+    }
     pub fn new(players: Vec<i64>, rng: Option<__XlateRandom>) -> Self {
         let mut __this = Self {
             players: Vec::new(),

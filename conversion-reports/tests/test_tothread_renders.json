@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 222,
- "full": 170,
+ "full": 174,
  "partial": 22,
  "unsupported": [
   {
@@ -37,18 +37,6 @@
    "reason": "method `assertIsNot` has no rule"
   },
   {
-   "src": "tests/test_tothread_renders.py:40:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.cog` has unresolved symbol(s): ItemsView"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:42:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ItemsView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_tothread_renders.py:44:8",
    "node": "With",
    "rule": "py-with",
@@ -71,18 +59,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:57:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.garden.cog` has unresolved symbol(s): GardenView"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:62:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GardenView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_tothread_renders.py:64:12",
@@ -307,6 +283,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

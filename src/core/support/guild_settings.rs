@@ -375,7 +375,7 @@ pub const NAMESPACE: &str = "guild_settings";
 pub const RELOAD_INTERVAL: f64 = 60.0;
 
 pub struct GuildSettings {
-    pub kv: KVStore,
+    pub kv: crate::core::support::storage::KVStore,
     pub _data: Value,
     pub _loaded: bool,
     pub _loaded_at: Option<f64>,
@@ -384,17 +384,20 @@ pub struct GuildSettings {
     pub reload_interval: f64,
 }
 impl GuildSettings {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            kv: KVStore::__xlate_placeholder(),
+            _data: serde_json::Value::Null,
+            _loaded: false,
+            _loaded_at: None,
+            _lock: None,
+            _update_locks: std::collections::HashMap::new(),
+            reload_interval: 0.0f64,
+        }
+    }
     pub fn new(kv: Option<KVStore>) -> Self {
         let mut __this = Self {
-            kv: crate::core::support::storage::KVStore::new(
-                String::new(),
-                serde_json::Value::Null,
-                None,
-                0.0f64,
-                0.0f64,
-                0.0f64,
-                false,
-            ),
+            kv: KVStore::__xlate_placeholder(),
             _data: serde_json::Value::Null,
             _loaded: false,
             _loaded_at: None,

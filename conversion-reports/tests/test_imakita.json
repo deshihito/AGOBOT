@@ -136,7 +136,7 @@
    "src": "tests/test_imakita.py:80:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (client, trigger, _, cog, error, response) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (response, trigger, cog, client, _, error) escape into enclosing scope"
   },
   {
    "src": "tests/test_imakita.py:105:8",
@@ -283,6 +283,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -165,6 +165,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -900,6 +909,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -5328,11 +5347,14 @@ pub fn _user(overrides: HashMap<String, Value>) -> Value {
     user
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeChannel {
     pub voice_states: Option<Value>,
 }
 impl _FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self { voice_states: None }
+    }
     pub fn new(voice_states: Value) -> Self {
         let mut __this = Self { voice_states: None };
         __this.voice_states = Some(
@@ -5349,13 +5371,20 @@ impl _FakeChannel {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeGuild {
     pub id: i64,
     pub voice_channels: Option<Value>,
     pub stage_channels: Vec<Value>,
 }
 impl _FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            voice_channels: None,
+            stage_channels: Vec::new(),
+        }
+    }
     pub fn new(guild_id: i64, channels: Value) -> Self {
         let mut __this = Self {
             id: 0i64,
@@ -5398,6 +5427,11 @@ pub struct ExpVcTickSaveTests {
     pub __base: __XlateTestCase,
 }
 impl ExpVcTickSaveTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5699,6 +5733,11 @@ pub struct ExpVoiceStateSaveTests {
     pub __base: __XlateTestCase,
 }
 impl ExpVoiceStateSaveTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5980,6 +6019,11 @@ pub struct StoreFetchGuildSettingsTests {
     pub __base: __XlateTestCase,
 }
 impl StoreFetchGuildSettingsTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6204,6 +6248,11 @@ pub struct StoreFetchCompatTests {
     pub __base: __XlateTestCase,
 }
 impl StoreFetchCompatTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6243,37 +6292,13 @@ impl StoreFetchCompatTests {
         __errs
     }
     pub fn test_dict_like_store_get_is_used(&mut self) {
-        let mut store = __XlateNamespace::new(vec![(
-            "get".to_string(),
-            serde_json::to_value(
-                &(|key| {
-                    serde_json::Value::Object(
-                        vec![(
-                            ("1").to_string(),
-                            (serde_json::Value::Object(
-                                vec![(
-                                    ("42").to_string(),
-                                    (serde_json::Value::Object(vec![].into_iter().collect()))
-                                        .clone(),
-                                )]
-                                .into_iter()
-                                .collect(),
-                            ))
-                            .clone(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )
-                }),
-            )
-            .unwrap(),
-        )]);
+        let mut store = __XlateNamespace::new(vec![("get".to_string(), serde_json::Value::Null)]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_two_arg_get_store_returns_none_without_warning(&mut self) {
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct TwoArgStore {}
         impl TwoArgStore {
             pub fn __xlate_placeholder() -> Self {
@@ -6297,6 +6322,11 @@ pub struct ExpFilePathTests {
     pub __base: __XlateTestCase,
 }
 impl ExpFilePathTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

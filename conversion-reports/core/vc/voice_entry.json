@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 50,
- "full": 23,
+ "full": 26,
  "partial": 11,
  "unsupported": [
   {
@@ -70,37 +70,19 @@
    "src": "core/vc/voice_entry.py:31:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.hub` has unresolved symbol(s): VoiceHub, VoiceGenreSelect, VoiceActionSelect, VoicePanelView, GlobalRoomModal, GvcRoomModal"
+   "reason": "project import `core.vc.hub` has unresolved symbol(s): VoiceGenreSelect, VoiceActionSelect, VoicePanelView, GlobalRoomModal, GvcRoomModal"
   },
   {
    "src": "core/vc/voice_entry.py:32:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.trigger` has unresolved symbol(s): VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView"
+   "reason": "project import `core.vc.trigger` has unresolved symbol(s): _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView"
   },
   {
    "src": "core/vc/voice_entry.py:33:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.tts` has unresolved symbol(s): clean_message_text, TTSCog, TTSSettingsModal, TTSSayModal"
-  },
-  {
-   "src": "core/vc/voice_entry.py:39:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `VoiceHub` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/voice_entry.py:40:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `TTSCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/voice_entry.py:41:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `VoiceTriggerCog` (no rule; not defined in this module)"
+   "reason": "project import `core.vc.tts` has unresolved symbol(s): clean_message_text, TTSSettingsModal, TTSSayModal"
   }
  ],
  "partial_notes": [

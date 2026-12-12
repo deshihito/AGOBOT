@@ -759,6 +759,24 @@ pub struct MendouGame {
     pub last_result: Option<Value>,
 }
 impl MendouGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: Vec::new(),
+            rng: None,
+            dealt_total: 0i64,
+            excluded_total: None,
+            hands: std::collections::HashMap::new(),
+            fronts: std::collections::HashMap::new(),
+            card: None,
+            passer: None,
+            holder: None,
+            declaration: None,
+            visited: std::collections::HashSet::new(),
+            starter: 0i64,
+            loser: None,
+            last_result: None,
+        }
+    }
     pub fn new(players: Vec<i64>, rng: Value) -> Self {
         let mut __this = Self {
             players: Vec::new(),

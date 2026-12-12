@@ -659,13 +659,18 @@ pub const LANE_CANDIDATES: (&str, &str, &str, &str, &str, &str, &str) =
 
 pub const FALLBACK_MAX_TOKENS: i64 = 16384;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct DeepAIError {
     pub message: String,
 }
 impl DeepAIError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for DeepAIError {
@@ -674,13 +679,18 @@ impl std::fmt::Display for DeepAIError {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct NotFreeModelError {
     pub message: String,
 }
 impl NotFreeModelError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for NotFreeModelError {
@@ -713,7 +723,7 @@ pub fn _machine_fingerprint() -> String {
 
 // UNIMPLEMENTED: function `_is_free` has unannotated parameter(s): value (code-harness/harness/deepai.py:62:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct DeepAIClient {
     pub _api_key: Option<String>,
     pub _timeout: f64,
@@ -723,6 +733,16 @@ pub struct DeepAIClient {
     pub _surrogate_helper: Option<Value>,
 }
 impl DeepAIClient {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _api_key: None,
+            _timeout: 0.0f64,
+            _instance: String::new(),
+            _lane: None,
+            _catalog: None,
+            _surrogate_helper: None,
+        }
+    }
     pub fn new(api_key: Option<String>, timeout: f64) -> Self {
         let mut __this = Self {
             _api_key: None,
@@ -1070,7 +1090,7 @@ impl DeepAIClient {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct GatewayClient {
     pub base_url: String,
     pub token: String,
@@ -1078,6 +1098,14 @@ pub struct GatewayClient {
     pub _models_cache: Option<Vec<Value>>,
 }
 impl GatewayClient {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            base_url: String::new(),
+            token: String::new(),
+            timeout: 0.0f64,
+            _models_cache: None,
+        }
+    }
     pub fn new(base_url: String, token: String, timeout: f64) -> Self {
         let mut __this = Self {
             base_url: String::new(),
@@ -1221,7 +1249,7 @@ impl GatewayClient {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeDeepAIClient {
     pub calls: i64,
 }

@@ -1250,7 +1250,10 @@ pub const KIND_MARK: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: function `status_text` has unannotated parameter(s): session (core/game/codenames/cog.py:34:0)
 
-pub fn board_png(game: CodenamesGame, key_view: bool) -> Vec<u8> {
+pub fn board_png(
+    game: crate::core::game::codenames::codenames::CodenamesGame,
+    key_view: bool,
+) -> Vec<u8> {
     if key_view {
         let mut cells = codenames_key_cells(game.key, game.revealed);
     } else {

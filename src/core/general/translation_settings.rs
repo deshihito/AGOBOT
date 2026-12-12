@@ -268,7 +268,7 @@ pub async fn translate_message(
     text: String,
     mut source_locale: String,
     mut target_locale: String,
-    mut client: Option<LibreTranslateClient>,
+    mut client: Option<crate::core::general::libretranslate::LibreTranslateClient>,
 ) -> String {
     if !({
         let _ = &text;

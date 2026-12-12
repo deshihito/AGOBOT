@@ -5200,7 +5200,7 @@ pub const BOARDS: &[(i64, (&str, &str, &str, &str))] = &[
 
 pub const DUMMY: (&str, &str, &str, &str) = ("た", "ち", "つ", "て");
 
-pub fn make_game() -> YotsubaGame {
+pub fn make_game() -> crate::core::game::yotsuba::yotsuba::YotsubaGame {
     YotsubaGame::new(
         vec![1, 2, 3],
         serde_json::to_value(&(BOARDS)).unwrap(),
@@ -5213,6 +5213,11 @@ pub struct YotsubaGameTest {
     pub __base: __XlateTestCase,
 }
 impl YotsubaGameTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

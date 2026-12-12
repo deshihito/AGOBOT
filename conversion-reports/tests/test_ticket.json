@@ -2,9 +2,9 @@
  "source": "tests/test_ticket.py",
  "from": "python",
  "to": "rust",
- "total": 530,
- "full": 486,
- "partial": 11,
+ "total": 641,
+ "full": 597,
+ "partial": 26,
  "unsupported": [
   {
    "src": "tests/test_ticket.py:9:0",
@@ -37,100 +37,40 @@
    "reason": "function `_settings` has unannotated parameter(s): raw"
   },
   {
-   "src": "tests/test_ticket.py:111:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_ticket.py:116:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket.py:119:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket.py:120:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket.py:121:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket.py:125:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_ticket.py:128:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_interaction` has unannotated parameter `role_ids`"
   },
   {
-   "src": "tests/test_ticket.py:150:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_can_operate` has no rule"
-  },
-  {
-   "src": "tests/test_ticket.py:151:8",
+   "src": "tests/test_ticket.py:185:28",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_ticket.py:155:8",
+   "src": "tests/test_ticket.py:186:25",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_ticket.py:156:8",
+   "src": "tests/test_ticket.py:187:26",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_ticket.py:159:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_can_operate` has no rule"
-  },
-  {
-   "src": "tests/test_ticket.py:160:8",
+   "src": "tests/test_ticket.py:188:26",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_ticket.py:165:8",
+   "src": "tests/test_ticket.py:189:30",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket.py:166:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket.py:183:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_ticket.py:192:4",
@@ -139,34 +79,16 @@
    "reason": "method `_interaction` has unannotated parameter `custom_id`"
   },
   {
-   "src": "tests/test_ticket.py:197:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_interaction` has no rule"
-  },
-  {
    "src": "tests/test_ticket.py:198:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
   },
   {
-   "src": "tests/test_ticket.py:203:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_interaction` has no rule"
-  },
-  {
    "src": "tests/test_ticket.py:204:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_ticket.py:208:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_interaction` has no rule"
   },
   {
    "src": "tests/test_ticket.py:209:8",
@@ -181,22 +103,10 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_ticket.py:215:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_interaction` has no rule"
-  },
-  {
    "src": "tests/test_ticket.py:216:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_ticket.py:220:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_interaction` has no rule"
   },
   {
    "src": "tests/test_ticket.py:221:8",
@@ -225,10 +135,52 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tests/test_ticket.py:111:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_cog` inferred as `TicketCog`"
+  },
+  {
+   "src": "tests/test_ticket.py:112:15",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
    "src": "tests/test_ticket.py:115:15",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ticket.py:119:59",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ticket.py:120:59",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ticket.py:121:59",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ticket.py:125:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_cog` inferred as `TicketCog`"
+  },
+  {
+   "src": "tests/test_ticket.py:126:15",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
   },
   {
    "src": "tests/test_ticket.py:137:4",
@@ -255,6 +207,42 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_ticket.py:172:14",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -271,12 +259,25 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ticket.py:183:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_cog` inferred as `TicketCog`"
+  },
+  {
+   "src": "tests/test_ticket.py:184:14",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

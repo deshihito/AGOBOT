@@ -2,9 +2,9 @@
  "source": "tests/test_visibility_public.py",
  "from": "python",
  "to": "rust",
- "total": 408,
- "full": 331,
- "partial": 25,
+ "total": 407,
+ "full": 333,
+ "partial": 26,
  "unsupported": [
   {
    "src": "tests/test_visibility_public.py:17:0",
@@ -93,20 +93,8 @@
   {
    "src": "tests/test_visibility_public.py:81:14",
    "node": "MethodCall",
-   "rule": "py-discord-ui",
-   "reason": "discord UI method callback has no rule"
-  },
-  {
-   "src": "tests/test_visibility_public.py:89:16",
-   "node": "MethodCall",
    "rule": null,
-   "reason": "method `__new__` has no rule"
-  },
-  {
-   "src": "tests/test_visibility_public.py:92:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_queue_impl` has no rule"
+   "reason": "method `callback` has no rule"
   },
   {
    "src": "tests/test_visibility_public.py:94:35",
@@ -146,15 +134,9 @@
   },
   {
    "src": "tests/test_visibility_public.py:134:14",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `__new__` has no rule"
-  },
-  {
-   "src": "tests/test_visibility_public.py:137:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch_general` has no rule"
+   "reason": "attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)"
   },
   {
    "src": "tests/test_visibility_public.py:139:8",
@@ -176,15 +158,9 @@
   },
   {
    "src": "tests/test_visibility_public.py:146:14",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `__new__` has no rule"
-  },
-  {
-   "src": "tests/test_visibility_public.py:149:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch_general` has no rule"
+   "reason": "attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)"
   },
   {
    "src": "tests/test_visibility_public.py:151:8",
@@ -381,6 +357,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_visibility_public.py:89:16",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
    "src": "tests/test_visibility_public.py:102:8",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -423,12 +405,6 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
-   "src": "tests/test_visibility_public.py:158:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
    "src": "tests/test_visibility_public.py:174:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -439,6 +415,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_visibility_public.py:158:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "tests/test_visibility_public.py:206:8",
@@ -463,6 +445,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

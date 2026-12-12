@@ -460,7 +460,7 @@ pub fn format_notes(detected: Vec<(String, String, i64)>) -> Vec<String> {
         .collect::<Vec<_>>()
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct PitchMixin {}
 impl PitchMixin {
     pub fn __xlate_placeholder() -> Self {

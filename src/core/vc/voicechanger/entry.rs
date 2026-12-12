@@ -656,7 +656,8 @@ pub use crate::core::vc::voicechanger::restore::RestoreMixin;
 pub use crate::core::vc::voicechanger::session::SessionMixin;
 // UNIMPLEMENTED: project import `core.vc.voicechanger.session` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial (core/vc/voicechanger/entry.py:18:0)
 
-// UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, AdaptiveWSOLAPitchShifter (core/vc/voicechanger/entry.py:19:0)
+pub use crate::core::vc::voicechanger::shifter::AdaptiveWSOLAPitchShifter;
+// UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial (core/vc/voicechanger/entry.py:19:0)
 
 // UNIMPLEMENTED: project import `core.vc.voicechanger.sink` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, VoiceChangerSink (core/vc/voicechanger/entry.py:20:0)
 

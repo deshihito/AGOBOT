@@ -2,9 +2,9 @@
  "source": "tests/test_periodic_api_error_logging.py",
  "from": "python",
  "to": "rust",
- "total": 256,
- "full": 214,
- "partial": 8,
+ "total": 255,
+ "full": 213,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_periodic_api_error_logging.py:12:0",
@@ -95,12 +95,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_periodic_api_error_logging.py:87:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `__new__` has no rule"
   },
   {
    "src": "tests/test_periodic_api_error_logging.py:91:24",
@@ -237,6 +231,12 @@
    "reason": "module-level data `OTHER_API_ERROR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "tests/test_periodic_api_error_logging.py:87:10",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
    "src": "tests/test_periodic_api_error_logging.py:88:14",
    "node": "Call",
    "rule": "py-import-types",
@@ -265,6 +265,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

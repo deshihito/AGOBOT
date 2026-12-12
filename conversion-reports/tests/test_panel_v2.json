@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 503,
- "full": 418,
- "partial": 24,
+ "full": 417,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_panel_v2.py:3:0",
@@ -393,6 +393,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_panel_v2.py:47:18",
    "node": "Call",
    "rule": "py-import-types",
@@ -505,6 +511,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

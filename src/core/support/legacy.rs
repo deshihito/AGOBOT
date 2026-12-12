@@ -146,12 +146,18 @@ pub fn schedule_message_delete(message: &Value, delay: f64) {
     todo!("UNIMPLEMENTED: `asyncio.ensure_future()` requires an async runtime (tokio/async-std) and is unsupported");
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct Responder {
     pub source: Option<Value>,
     pub is_interaction: bool,
 }
 impl Responder {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            source: None,
+            is_interaction: false,
+        }
+    }
     pub fn new(source: Value) -> Self {
         let mut __this = Self {
             source: None,

@@ -2801,7 +2801,8 @@ pub use crate::tests::test_music_group::FakeCtx;
 pub use crate::tests::test_music_group::FakeInteraction;
 // UNIMPLEMENTED: project import `tests.test_music_group` has unresolved symbol(s): choice (tests/test_voice_group.py:50:0)
 
-// UNIMPLEMENTED: project import `tests.test_voice_session` has unresolved symbol(s): make_bot, make_world (tests/test_voice_group.py:51:0)
+pub use crate::tests::test_voice_session::make_bot;
+// UNIMPLEMENTED: project import `tests.test_voice_session` has unresolved symbol(s): make_world (tests/test_voice_group.py:51:0)
 
 // UNIMPLEMENTED: class Base: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_voice_group.py:54:0)
 

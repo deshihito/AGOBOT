@@ -4705,6 +4705,11 @@ pub struct PathsBaseTest {
     pub __base: __XlateTestCase,
 }
 impl PathsBaseTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4855,6 +4860,11 @@ pub struct MigratedModulesTest {
     pub __base: __XlateTestCase,
 }
 impl MigratedModulesTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4928,7 +4938,11 @@ impl MigratedModulesTest {
         // project import `core.game.hub` resolved via crate::
         // project import `core.game.uno` resolved via crate::
         __xlate_assert_eq(
-            __XlatePyVal::Path((board_image.FONT_PATH).display().to_string()),
+            __XlatePyVal::Path(
+                (crate::core::game::hub::board_image::__data_FONT_PATH())
+                    .display()
+                    .to_string(),
+            ),
             __XlatePyVal::Path(
                 (crate::core::paths::__data_DEFAULT_FONT_PATH())
                     .display()
@@ -4938,7 +4952,11 @@ impl MigratedModulesTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Path((uno_board._FONT_PATH).display().to_string()),
+            __XlatePyVal::Path(
+                (crate::core::game::uno::board::__data__FONT_PATH())
+                    .display()
+                    .to_string(),
+            ),
             __XlatePyVal::Path(
                 (crate::core::paths::__data_DEFAULT_FONT_PATH())
                     .display()

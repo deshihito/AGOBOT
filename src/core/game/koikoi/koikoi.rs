@@ -1160,7 +1160,7 @@ pub fn card_label(card_id: i64) -> String {
 
 // UNIMPLEMENTED: function `evaluate` has unannotated parameter(s): cards (core/game/koikoi/koikoi.py:55:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct KoikoiMatch {
     pub players: Option<Value>,
     pub rng: __XlateRandom,
@@ -1181,6 +1181,27 @@ pub struct KoikoiMatch {
     pub round_result: Value,
 }
 impl KoikoiMatch {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: None,
+            rng: __XlateRandom::new_seeded(0),
+            scores: None,
+            round_no: 0i64,
+            match_winner: None,
+            dealer: None,
+            hands: serde_json::Value::Null,
+            field: None,
+            deck: None,
+            captured: None,
+            koikoi_counts: None,
+            checked_points: None,
+            current: None,
+            phase: String::new(),
+            pending: serde_json::Value::Null,
+            round_over: false,
+            round_result: serde_json::Value::Null,
+        }
+    }
     pub fn new(player_ids: Value, rng: __XlateRandom) -> Self {
         let mut __this = Self {
             players: None,

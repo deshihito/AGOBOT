@@ -1009,7 +1009,7 @@ pub fn _pcm_to_wav(pcm: Vec<u8>) -> Vec<u8> {
     buf.getvalue()
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct DeliverMixin {}
 impl DeliverMixin {
     pub fn __xlate_placeholder() -> Self {
@@ -1061,18 +1061,18 @@ impl DeliverMixin {
                     "speaker".to_string()
                 }
             };
-            if ((data).len() as i64) > limit {
-                skipped.push((safe, ((data).len() as i64)));
+            if ((data.clone().unwrap()).len() as i64) > limit {
+                skipped.push((safe, ((data.clone().unwrap()).len() as i64)));
                 continue;
             }
-            files.push(discord.File(io.BytesIO(data)));
+            files.push(discord.File(__XlateBytesIO::new(data.clone().unwrap())));
         }
         (files, skipped)
     }
     pub async fn encode(&self, pcm: Vec<u8>) -> (Option<Vec<u8>>, String) {
         let mut mp3 = (self.to_mp3(pcm)).await;
         if (mp3).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            return (mp3, "mp3".to_string());
+            return (Some(mp3.clone().unwrap()), "mp3".to_string());
         }
         let mut r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut wav = (r#loop.run_in_executor((), _pcm_to_wav, pcm)).await;

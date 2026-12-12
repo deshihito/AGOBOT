@@ -4605,6 +4605,11 @@ pub struct YouTubeVideoIdTest {
     pub __base: __XlateTestCase,
 }
 impl YouTubeVideoIdTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4755,6 +4760,11 @@ pub struct MusicActivitySnapshotTest {
     pub __base: __XlateTestCase,
 }
 impl MusicActivitySnapshotTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4855,11 +4865,8 @@ impl MusicActivitySnapshotTest {
         state
     }
     pub fn test_playing_position_includes_elapsed_time_and_rate(&mut self) {
-        let mut snapshot = build_music_activity_snapshot(
-            self.make_state(serde_json::Value::Object(vec![].into_iter().collect())),
-            true,
-            110,
-        );
+        let mut snapshot =
+            build_music_activity_snapshot(self.make_state(HashMap::new()), true, 110);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(snapshot)),
@@ -4911,14 +4918,10 @@ impl MusicActivitySnapshotTest {
     }
     pub fn test_paused_position_does_not_advance(&mut self) {
         let mut snapshot = build_music_activity_snapshot(
-            self.make_state(serde_json::Value::Object(
-                vec![(
-                    ("is_paused").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
-            )),
+            self.make_state(HashMap::from([(
+                "is_paused".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )])),
             false,
             110,
         );
@@ -4977,14 +4980,10 @@ impl MusicActivitySnapshotTest {
             None,
         );
         let mut invalid = build_music_activity_snapshot(
-            self.make_state(serde_json::Value::Object(
-                vec![(
-                    ("current_yt_page_url").to_string(),
-                    serde_json::to_value(&("https://example.com/video")).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
-            )),
+            self.make_state(HashMap::from([(
+                "current_yt_page_url".to_string(),
+                serde_json::Value::String(("https://example.com/video").to_string()),
+            )])),
             true,
             100,
         );
@@ -5026,11 +5025,8 @@ impl MusicActivitySnapshotTest {
             self.__base.long_message,
             None,
         );
-        let mut loading = build_music_activity_snapshot(
-            self.make_state(serde_json::Value::Object(vec![].into_iter().collect())),
-            false,
-            110,
-        );
+        let mut loading =
+            build_music_activity_snapshot(self.make_state(HashMap::new()), false, 110);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(loading)),
@@ -5041,20 +5037,16 @@ impl MusicActivitySnapshotTest {
             None,
         );
         let mut bounded = build_music_activity_snapshot(
-            self.make_state(serde_json::Value::Object(
-                vec![
-                    (
-                        ("elapsed_offset").to_string(),
-                        serde_json::to_value(&(400)).unwrap(),
-                    ),
-                    (
-                        ("start_time").to_string(),
-                        serde_json::to_value(&(0)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )),
+            self.make_state(HashMap::from([
+                (
+                    "elapsed_offset".to_string(),
+                    serde_json::to_value(&(400)).unwrap(),
+                ),
+                (
+                    "start_time".to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+            ])),
             false,
             110,
         );

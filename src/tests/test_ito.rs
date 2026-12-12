@@ -5287,6 +5287,11 @@ pub struct ItoBankTest {
     pub __base: __XlateTestCase,
 }
 impl ItoBankTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5362,6 +5367,11 @@ pub struct ItoSessionTest {
     pub __base: __XlateTestCase,
 }
 impl ItoSessionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

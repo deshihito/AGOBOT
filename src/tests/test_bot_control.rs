@@ -311,6 +311,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4715,7 +4725,7 @@ pub const SELF_ID: i64 = 1111;
 
 pub const TARGET_ID: i64 = 2222;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeKV {
     pub data: Value,
 }
@@ -4740,7 +4750,7 @@ impl FakeKV {
     // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key (tests/test_bot_control.py:51:4)
 }
 
-pub fn make_store() -> GuildSettings {
+pub fn make_store() -> crate::core::support::guild_settings::GuildSettings {
     crate::core::support::guild_settings::GuildSettings::new(FakeKV::new())
 }
 
@@ -4748,6 +4758,11 @@ pub struct SettingsTest {
     pub __base: __XlateTestCase,
 }
 impl SettingsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5042,6 +5057,12 @@ pub struct PlanTest {
     pub settings: Value,
 }
 impl PlanTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            settings: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5371,7 +5392,7 @@ impl PlanTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub guild: Option<__XlateNamespace>,
     pub channel: __XlateNamespace,
@@ -5382,6 +5403,17 @@ pub struct FakeMessage {
     pub deleted: bool,
 }
 impl FakeMessage {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            guild: None,
+            channel: __XlateNamespace::new(Vec::new()),
+            author: __XlateNamespace::new(Vec::new()),
+            webhook_id: 0i64,
+            application_id: 0i64,
+            fail_delete: false,
+            deleted: false,
+        }
+    }
     pub fn new(
         guild_id: i64,
         channel_id: i64,
@@ -5436,6 +5468,12 @@ pub struct EnforceTest {
     pub store: Option<Value>,
 }
 impl EnforceTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            store: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5737,7 +5775,7 @@ impl EnforceTest {
     }
     pub async fn test_slash_response_rate_limit_one_per_minute(&mut self) {
         (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
-        bot_control._counter.reset();
+        crate::core::support::bot_control::__data__counter().reset();
         let mut first = FakeMessage::new(42, 10, 2222, true, TARGET_ID, TARGET_ID, false);
         __xlate_assert_false(
             __XlatePyVal::Bool(((enforce_message(SELF_ID, first, self.store)).await)),
@@ -5808,7 +5846,7 @@ impl EnforceTest {
     }
     pub async fn test_rate_limit_one_per_minute_deletes_second(&mut self) {
         (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
-        bot_control._counter.reset();
+        crate::core::support::bot_control::__data__counter().reset();
         let mut first = FakeMessage::new(42, 10, 2222, true, (), (), false);
         __xlate_assert_false(
             __XlatePyVal::Bool(((enforce_message(SELF_ID, first, self.store)).await)),
@@ -5859,6 +5897,11 @@ pub struct ListenerWiringTest {
     pub __base: __XlateTestCase,
 }
 impl ListenerWiringTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5892,13 +5935,13 @@ impl ListenerWiringTest {
     pub fn test_bot_control_listener_is_bound_to_on_message(&mut self) {
         // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SupportCog (tests/test_bot_control.py:282:8)
         use crate::core::support::bot_fixer::BotFixerSupportMixin;
-        let mut listeners = SupportCog.__cog_listeners__;
+        let mut listeners = todo!("UNIMPLEMENTED: attribute `__cog_listeners__` of class `SupportCog` is not a proven associated item (nested classes are not emitted as Rust types)");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
         let mut names = getattr(
-            BotFixerSupportMixin.on_message_bot_control,
+            crate::core::support::bot_fixer::BotFixerSupportMixin::on_message_bot_control,
             "__cog_listener_names__",
             vec![],
         );
@@ -5920,6 +5963,11 @@ pub struct PanelTest {
     pub __base: __XlateTestCase,
 }
 impl PanelTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

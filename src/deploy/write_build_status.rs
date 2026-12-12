@@ -4392,7 +4392,7 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
         if !((r#match).as_ref().is_some_and(|__x| true)) {
             continue;
         }
-        let mut number = __xlate_parse_int(&r#match.as_ref().unwrap().group(1));
+        let mut number = __xlate_parse_int(&r#match.clone().unwrap().group(1));
         if seen.contains(&number) {
             continue;
         }

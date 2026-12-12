@@ -1,5 +1,7 @@
 //! Regression coverage for every server-assist settings toggle through the V2 wrapper.
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -855,6 +857,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -2902,7 +2914,7 @@ pub use crate::core::support::storage::KVStore;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeRole {
     pub id: i64,
     pub name: String,
@@ -2940,6 +2952,7 @@ impl FakeRole {
 
 // UNIMPLEMENTED: class FakeChannel: field `send` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_panel_refresh.py:54:0)
 
+#[derive(Clone, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub name: String,
@@ -2958,56 +2971,39 @@ pub struct FakeGuild {
     pub members: Vec<__XlateNamespace>,
 }
 impl FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            name: String::new(),
+            member_count: 0i64,
+            premium_subscription_count: 0i64,
+            me: __XlateNamespace::new(Vec::new()),
+            normal: FakeRole::__xlate_placeholder(),
+            reaction: FakeRole::__xlate_placeholder(),
+            default_role: FakeRole::__xlate_placeholder(),
+            roles: None,
+            text: FakeChannel::__xlate_placeholder(),
+            voice: FakeChannel::__xlate_placeholder(),
+            join: FakeChannel::__xlate_placeholder(),
+            text_channels: None,
+            voice_channels: None,
+            members: Vec::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             id: 0i64,
             name: String::new(),
             member_count: 0i64,
             premium_subscription_count: 0i64,
-            me: __XlateNamespace::new(),
-            normal: FakeRole::new(
-                serde_json::Value::Null,
-                String::new(),
-                serde_json::Value::Null,
-                0i64,
-                false,
-                false,
-            ),
-            reaction: FakeRole::new(
-                serde_json::Value::Null,
-                String::new(),
-                serde_json::Value::Null,
-                0i64,
-                false,
-                false,
-            ),
-            default_role: FakeRole::new(
-                serde_json::Value::Null,
-                String::new(),
-                serde_json::Value::Null,
-                0i64,
-                false,
-                false,
-            ),
+            me: __XlateNamespace::new(Vec::new()),
+            normal: FakeRole::__xlate_placeholder(),
+            reaction: FakeRole::__xlate_placeholder(),
+            default_role: FakeRole::__xlate_placeholder(),
             roles: None,
-            text: FakeChannel::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-            ),
-            voice: FakeChannel::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-            ),
-            join: FakeChannel::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-            ),
+            text: FakeChannel::__xlate_placeholder(),
+            voice: FakeChannel::__xlate_placeholder(),
+            join: FakeChannel::__xlate_placeholder(),
             text_channels: None,
             voice_channels: None,
             members: Vec::new(),
@@ -3069,7 +3065,271 @@ impl FakeGuild {
     }
 }
 
-// UNIMPLEMENTED: class AssistPanelRefreshRegressionTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_panel_refresh.py:115:0)
+pub struct AssistPanelRefreshRegressionTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub db: crate::tests::fake_kv_supabase::FakeKVSupabase,
+    pub store: crate::core::support::guild_settings::GuildSettings,
+    pub guild: FakeGuild,
+    pub cog: __XlateNamespace,
+}
+impl AssistPanelRefreshRegressionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            db: FakeKVSupabase::__xlate_placeholder(),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+            guild: FakeGuild::__xlate_placeholder(),
+            cog: __XlateNamespace::new(Vec::new()),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            db: FakeKVSupabase::__xlate_placeholder(),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+            guild: FakeGuild::__xlate_placeholder(),
+            cog: __XlateNamespace::new(Vec::new()),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "asyncSetUp" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.asyncSetUp()).await;
+                            });
+                        }),
+                        "interaction" => __xlate_catch(|| {
+                            self.interaction();
+                        }),
+                        "invoke_toggle" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.invoke_toggle(
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                ))
+                                .await;
+                            });
+                        }),
+                        "test_all_feature_toggles_survive_v2_wrapper" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_all_feature_toggles_survive_v2_wrapper()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "asyncSetUp" => {
+                            __xlate_catch_future(async {
+                                (self.asyncSetUp()).await;
+                            })
+                            .await
+                        }
+                        "interaction" => __xlate_catch(|| {
+                            self.interaction();
+                        }),
+                        "invoke_toggle" => {
+                            __xlate_catch_future(async {
+                                (self.invoke_toggle(
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                    todo!("UNIMPLEMENTED: cleanup method argument"),
+                                ))
+                                .await;
+                            })
+                            .await
+                        }
+                        "test_all_feature_toggles_survive_v2_wrapper" => {
+                            __xlate_catch_future(async {
+                                (self.test_all_feature_toggles_survive_v2_wrapper()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn asyncSetUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.db = FakeKVSupabase::new(
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new(
+            "guild_settings".to_string(),
+            self.db,
+            serde_json::to_value(
+                &(std::path::PathBuf::from(&self.tmp.name())
+                    .join(&"bot_kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )));
+        crate::core::support::guild_settings::set_store(Some(self.store));
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.guild = FakeGuild::new();
+        self.cog = __XlateNamespace::new(vec![(
+            "bot".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)])),
+            )
+            .unwrap(),
+        )]);
+    }
+    pub fn interaction(&mut self) -> __XlateNamespace {
+        __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(self.guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, ((false) as i64), false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("edit_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())])
+    }
+    pub async fn invoke_toggle<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `invoke_toggle` has unannotated parameter `feature`")
+    }
+    pub async fn test_all_feature_toggles_survive_v2_wrapper(&mut self) {
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::tempvoice::KEY,
+            HashMap::from([(
+                "join_channel_id".to_string(),
+                serde_json::to_value(&(10)).unwrap(),
+            )]),
+        ))
+        .await;
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::suggestions::KEY,
+            HashMap::from([(
+                "channel_id".to_string(),
+                serde_json::to_value(&(100)).unwrap(),
+            )]),
+        ))
+        .await;
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::serverlog::KEY,
+            HashMap::from([(
+                "channel_id".to_string(),
+                serde_json::to_value(&(100)).unwrap(),
+            )]),
+        ))
+        .await;
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::stats::KEY,
+            HashMap::from([(
+                "member_channel_id".to_string(),
+                serde_json::to_value(&(30)).unwrap(),
+            )]),
+        ))
+        .await;
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::timed::KEY,
+            HashMap::from([(
+                "channel_id".to_string(),
+                serde_json::to_value(&(100)).unwrap(),
+            )]),
+        ))
+        .await;
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::invites::KEY,
+            HashMap::from([(
+                "channel_id".to_string(),
+                serde_json::to_value(&(100)).unwrap(),
+            )]),
+        ))
+        .await;
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::reactionroles::KEY,
+            HashMap::from([
+                (
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(100)).unwrap(),
+                ),
+                (
+                    "message_id".to_string(),
+                    serde_json::to_value(&(500)).unwrap(),
+                ),
+                (
+                    "mappings".to_string(),
+                    serde_json::Value::Object(
+                        vec![(
+                            ("<:game:1564624331663745034>").to_string(),
+                            serde_json::to_value(&(50)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]),
+        ))
+        .await;
+        let mut cases = vec![
+            (welcome, "参加メッセージ".to_string()),
+            (autorole, "自動ロール".to_string()),
+            (starboard, "Starboard".to_string()),
+            (leveling, "レベル報酬".to_string()),
+            (tempvoice, "一時VC".to_string()),
+            (suggestions, "提案箱".to_string()),
+            (automod, "AutoMod".to_string()),
+            (serverlog, "サーバーログ".to_string()),
+            (stats, "サーバースタッツ".to_string()),
+            (timed, "タイマー告知".to_string()),
+            (invites, "招待トラッカー".to_string()),
+            (reactionroles, "リアクションロール".to_string()),
+            (stickyroles, "ロール復元".to_string()),
+        ];
+        for (feature, label) in cases {
+            // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_server_assist_panel_refresh.py:184:12)
+        }
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -3097,9 +3357,116 @@ pub fn main() {
                     &__ut_opts,
                     &__ut_name,
                     "tests.test_server_assist_panel_refresh",
-                    &[],
+                    &[(
+                        "AssistPanelRefreshRegressionTest",
+                        &["test_all_feature_toggles_survive_v2_wrapper"],
+                    )],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_server_assist_panel_refresh");
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_panel_refresh",
+                "AssistPanelRefreshRegressionTest",
+                "test_all_feature_toggles_survive_v2_wrapper",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_panel_refresh",
+                        "AssistPanelRefreshRegressionTest",
+                        "test_all_feature_toggles_survive_v2_wrapper",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_all_feature_toggles_survive_v2_wrapper (tests.test_server_assist_panel_refresh.AssistPanelRefreshRegressionTest.test_all_feature_toggles_survive_v2_wrapper)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_all_feature_toggles_survive_v2_wrapper (tests.test_server_assist_panel_refresh.AssistPanelRefreshRegressionTest.test_all_feature_toggles_survive_v2_wrapper)", "tests.test_server_assist_panel_refresh.AssistPanelRefreshRegressionTest.test_all_feature_toggles_survive_v2_wrapper", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = AssistPanelRefreshRegressionTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_panel_refresh.AssistPanelRefreshRegressionTest.test_all_feature_toggles_survive_v2_wrapper".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res =
+                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_all_feature_toggles_survive_v2_wrapper(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_all_feature_toggles_survive_v2_wrapper (tests.test_server_assist_panel_refresh.AssistPanelRefreshRegressionTest.test_all_feature_toggles_survive_v2_wrapper)", "tests.test_server_assist_panel_refresh.AssistPanelRefreshRegressionTest.test_all_feature_toggles_survive_v2_wrapper", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
                 }
             }
             let __ut_success = __ut_result.summary();

@@ -2,9 +2,9 @@
  "source": "tests/test_shiritori_flow.py",
  "from": "python",
  "to": "rust",
- "total": 259,
- "full": 246,
- "partial": 9,
+ "total": 342,
+ "full": 318,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_shiritori_flow.py:8:0",
@@ -25,10 +25,64 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_shiritori_flow.py:74:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_shiritori_flow.py:81:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `start` has unannotated parameter `joiners`"
+  },
+  {
+   "src": "tests/test_shiritori_flow.py:91:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_shiritori_flow.py:95:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_shiritori_flow.py:99:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_shiritori_flow.py:106:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `wait_turn` has unannotated parameter `g`"
+  },
+  {
+   "src": "tests/test_shiritori_flow.py:112:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_shiritori_flow.py:142:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_shiritori_flow.py:143:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_shiritori_flow.py:144:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_shiritori_flow.py:148:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   }
  ],
  "partial_notes": [
@@ -85,12 +139,25 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_shiritori_flow.py:78:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_shiritori_flow.py:79:35",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

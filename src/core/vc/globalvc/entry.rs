@@ -658,7 +658,7 @@ pub use crate::core::vc::globalvc::audio::_JoinRefused;
 pub use crate::core::vc::globalvc::audio::_Track;
 pub use crate::core::vc::globalvc::audio::_start_room_playback;
 pub use crate::core::vc::globalvc::audio::mix_pcm_frames;
-// UNIMPLEMENTED: project import `core.vc.globalvc.audio` has unresolved symbol(s): GlobalAudioSink, _SILENCE, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback (core/vc/globalvc/entry.py:27:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.audio` has unresolved symbol(s): GlobalAudioSink, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback (core/vc/globalvc/entry.py:27:0)
 
 pub use crate::core::vc::globalvc::chat::ChatMixin;
 

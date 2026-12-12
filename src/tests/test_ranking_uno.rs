@@ -1,5 +1,9 @@
 //! UNO の勝者がランキングに記録されるかのテスト。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2259,6 +2263,184 @@ pub use crate::tests::game_fakes::FakeMember;
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: class UnoRankingTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_ranking_uno.py:8:0)
+pub struct UnoRankingTest {
+    pub __base: __XlateTestCase,
+    pub saved: Option<Value>,
+    pub guild: crate::tests::game_fakes::FakeGuild,
+    pub channel: crate::tests::game_fakes::FakeChannel,
+    pub players: Vec<crate::tests::game_fakes::FakeMember>,
+    pub cog: crate::core::game::uno::cog::Uno,
+}
+impl UnoRankingTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            saved: None,
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: FakeChannel::__xlate_placeholder(),
+            players: Vec::new(),
+            cog: crate::core::game::uno::cog::Uno::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            saved: None,
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: FakeChannel::__xlate_placeholder(),
+            players: Vec::new(),
+            cog: crate::core::game::uno::cog::Uno::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "asyncSetUp" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.asyncSetUp()).await;
+                            });
+                        }),
+                        "asyncTearDown" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.asyncTearDown()).await;
+                            });
+                        }),
+                        "test_winner_recorded_once" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_winner_recorded_once()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "asyncSetUp" => {
+                            __xlate_catch_future(async {
+                                (self.asyncSetUp()).await;
+                            })
+                            .await
+                        }
+                        "asyncTearDown" => {
+                            __xlate_catch_future(async {
+                                (self.asyncTearDown()).await;
+                            })
+                            .await
+                        }
+                        "test_winner_recorded_once" => {
+                            __xlate_catch_future(async {
+                                (self.test_winner_recorded_once()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn asyncSetUp(&mut self) {
+        self.saved = Some(
+            serde_json::to_value(
+                &(crate::core::game::hub::party_ranking::__global__shared()
+                    .lock()
+                    .unwrap()
+                    .clone()),
+            )
+            .unwrap(),
+        );
+        {
+            let __v = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
+            *crate::core::game::hub::party_ranking::__global__shared()
+                .lock()
+                .unwrap() = __v;
+        }
+        self.guild = FakeGuild::new(5);
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(210)).unwrap(),
+            self.guild,
+            "game".to_string(),
+        );
+        self.players = {
+            let __t = ((1, 2));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        }
+        .map(|i| {
+            FakeMember::new(serde_json::to_value(&(i)).unwrap(), self.guild, {
+                let _ = (());
+                serde_json::Value::Null
+            })
+        })
+        .collect::<Vec<_>>();
+        self.cog = crate::core::game::uno::cog::Uno::new(FakeBot::new(vec![self.channel]));
+    }
+    pub async fn asyncTearDown(&mut self) {
+        {
+            let __v = self.saved;
+            *crate::core::game::hub::party_ranking::__global__shared()
+                .lock()
+                .unwrap() = __v;
+        }
+    }
+    pub async fn test_winner_recorded_once(&mut self) {
+        let mut game = crate::core::game::uno::cog::UnoGame::new(self.channel.id, 1);
+        game.players = {
+            let __src: Vec<i64> = (vec![1, 2]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        };
+        game.hands = HashMap::from([(1, vec![]), (2, vec!["赤の1".to_string()])]);
+        self.cog.games[self.channel.id] = serde_json::to_value(&(game)).unwrap();
+        (self
+            .cog
+            .finish_game(((self.channel.id).unwrap()).as_i64().unwrap(), 1))
+        .await;
+        (self
+            .cog
+            .finish_game(((self.channel.id).unwrap()).as_i64().unwrap(), 1))
+        .await;
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::game::hub::party_ranking::is_ranked("uno".to_string())),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+}
 
 fn main() {}

@@ -150,7 +150,7 @@ pub fn __data_REVIEWER_EXTRA() -> &'static String {
     DATA.get_or_init(|| format!("{}{}", "Review only. Do not edit files.\n", REVIEW_PROTOCOL))
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct AgentProfile {
     pub name: String,
     pub role: String,
@@ -235,7 +235,7 @@ impl AgentProfile {
     // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): d (code-harness/harness/config.py:47:4)
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct GlobalSettings {
     pub parallelism: i64,
     pub web_search_enabled: bool,
@@ -293,7 +293,7 @@ impl GlobalSettings {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct HarnessConfig {
     pub main: AgentProfile,
     pub subagents: Vec<AgentProfile>,

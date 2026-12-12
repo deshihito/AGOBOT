@@ -2,9 +2,9 @@
  "source": "tests/test_silent_except_logging.py",
  "from": "python",
  "to": "rust",
- "total": 658,
- "full": 531,
- "partial": 54,
+ "total": 654,
+ "full": 530,
+ "partial": 59,
  "unsupported": [
   {
    "src": "tests/test_silent_except_logging.py:9:0",
@@ -211,12 +211,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_silent_except_logging.py:185:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `__new__` has no rule"
-  },
-  {
    "src": "tests/test_silent_except_logging.py:187:19",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -283,12 +277,6 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_silent_except_logging.py:271:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `__new__` has no rule"
-  },
-  {
    "src": "tests/test_silent_except_logging.py:273:8",
    "node": "With",
    "rule": "py-with",
@@ -313,28 +301,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_silent_except_logging.py:302:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `__new__` has no rule"
-  },
-  {
    "src": "tests/test_silent_except_logging.py:305:43",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:310:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `end_game` has no rule"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:318:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `__new__` has no rule"
   },
   {
    "src": "tests/test_silent_except_logging.py:320:17",
@@ -347,12 +317,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `CheckFailure` has no rule"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:324:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `logs_error` has no rule"
   },
   {
    "src": "tests/test_silent_except_logging.py:332:14",
@@ -391,12 +355,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_silent_except_logging.py:360:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `__new__` has no rule"
-  },
-  {
    "src": "tests/test_silent_except_logging.py:364:21",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -407,12 +365,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:368:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_error` has no rule"
   },
   {
    "src": "tests/test_silent_except_logging.py:376:14",
@@ -531,6 +483,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_silent_except_logging.py:185:14",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
    "src": "tests/test_silent_except_logging.py:186:18",
    "node": "Call",
    "rule": "py-import-types",
@@ -639,6 +597,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_silent_except_logging.py:271:14",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
    "src": "tests/test_silent_except_logging.py:272:18",
    "node": "Call",
    "rule": "py-import-types",
@@ -675,6 +639,12 @@
    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
+   "src": "tests/test_silent_except_logging.py:302:14",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
    "src": "tests/test_silent_except_logging.py:304:18",
    "node": "Call",
    "rule": "py-import-types",
@@ -693,6 +663,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_silent_except_logging.py:318:14",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
    "src": "tests/test_silent_except_logging.py:319:14",
    "node": "Call",
    "rule": "py-import-types",
@@ -709,6 +685,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:360:15",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
   },
   {
    "src": "tests/test_silent_except_logging.py:361:22",
@@ -757,6 +739,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

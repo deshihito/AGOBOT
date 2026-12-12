@@ -6157,13 +6157,20 @@ pub fn __data_T0() -> &'static __XlateDatetime {
 
 // UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_safety_circulation.py:34:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _StubRng {
     pub _ints: Option<Value>,
     pub _floats: Option<Value>,
     pub _uniform_value: Option<Value>,
 }
 impl _StubRng {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _ints: None,
+            _floats: None,
+            _uniform_value: None,
+        }
+    }
     pub fn new(ints: Value, floats: Value, uniform_value: Value) -> Self {
         let mut __this = Self {
             _ints: None,
@@ -6226,11 +6233,14 @@ impl _StubRng {
 
 // UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (tests/test_safety_circulation.py:59:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
     pub _cogs: Option<Value>,
 }
 impl _FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _cogs: None }
+    }
     pub fn new(cogs: Value) -> Self {
         let mut __this = Self { _cogs: None };
         __this._cogs = Some(cogs);
@@ -6247,6 +6257,11 @@ pub struct StealReserveStoreTest {
     pub __base: __XlateTestCase,
 }
 impl StealReserveStoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6442,6 +6457,11 @@ pub struct StealConcurrentCogTest {
     pub __base: __XlateTestCase,
 }
 impl StealConcurrentCogTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6546,6 +6566,11 @@ pub struct MiningRollbackDiffTest {
     pub __base: __XlateTestCase,
 }
 impl MiningRollbackDiffTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6735,6 +6760,11 @@ pub struct PrisonMinerTimingTest {
     pub __base: __XlateTestCase,
 }
 impl PrisonMinerTimingTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6944,6 +6974,11 @@ pub struct MiningIntervalDebtTest {
     pub __base: __XlateTestCase,
 }
 impl MiningIntervalDebtTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7279,6 +7314,11 @@ pub struct FlushBeforeWalletTest {
     pub __base: __XlateTestCase,
 }
 impl FlushBeforeWalletTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7435,6 +7475,11 @@ pub struct LotteryBuyRefundTest {
     pub __base: __XlateTestCase,
 }
 impl LotteryBuyRefundTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7542,6 +7587,11 @@ pub struct BatonConsumptionOrderTest {
     pub __base: __XlateTestCase,
 }
 impl BatonConsumptionOrderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

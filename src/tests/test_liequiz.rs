@@ -5187,6 +5187,11 @@ pub struct LieQuizBankTest {
     pub __base: __XlateTestCase,
 }
 impl LieQuizBankTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5249,17 +5254,19 @@ impl LieQuizBankTest {
 
 pub struct LieQuizFlowTest {
     pub __base: __XlateTestCase,
-    pub session: LieQuizSession,
+    pub session: crate::core::game::liequiz::liequiz::LieQuizSession,
 }
 impl LieQuizFlowTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            session: LieQuizSession::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            session: crate::core::game::liequiz::liequiz::LieQuizSession::new(
-                Vec::new(),
-                Vec::new(),
-                None,
-            ),
+            session: LieQuizSession::__xlate_placeholder(),
         };
         __this
     }

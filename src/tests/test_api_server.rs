@@ -2264,12 +2264,18 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `api.app` has unresolved symbol(s): app (tests/test_api_server.py:7:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeCursor {
     pub connection: Option<Value>,
     pub rows: Vec<Value>,
 }
 impl _FakeCursor {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            connection: None,
+            rows: Vec::new(),
+        }
+    }
     pub fn new(connection: Value) -> Self {
         let mut __this = Self {
             connection: None,
@@ -2279,7 +2285,7 @@ impl _FakeCursor {
         __this.rows = Vec::<serde_json::Value>::new();
         __this
     }
-    fn __classvar_description() -> Vec<(String)> {
+    pub fn __classvar_description() -> Vec<(String)> {
         static DATA: std::sync::OnceLock<Vec<(String)>> = std::sync::OnceLock::new();
         DATA.get_or_init(|| vec![("user_id".to_string(),), ("balance".to_string(),)])
             .clone()
@@ -2298,17 +2304,17 @@ impl _FakeCursor {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeConnection {}
 impl _FakeConnection {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    fn __classvar_last_statement() -> () {
+    pub fn __classvar_last_statement() -> () {
         static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
         DATA.get_or_init(|| ()).clone()
     }
-    fn __classvar_last_params() -> () {
+    pub fn __classvar_last_params() -> () {
         static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
         DATA.get_or_init(|| ()).clone()
     }
@@ -2322,7 +2328,7 @@ impl _FakeConnection {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakePool {
     pub opened: bool,
 }
@@ -2352,6 +2358,14 @@ pub struct APIServerSecurityTest {
     pub client: Option<Value>,
 }
 impl APIServerSecurityTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            env: None,
+            pool_patch: None,
+            client: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2420,9 +2434,15 @@ impl APIServerSecurityTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.env = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        self.env = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         self.env.start();
-        self.pool_patch = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        self.pool_patch = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.patch is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         self.pool_patch.start();
         self.client = Some(serde_json::to_value(&(TestClient(app))).unwrap());
         self.client.__enter__();

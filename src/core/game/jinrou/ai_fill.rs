@@ -1017,7 +1017,7 @@ pub const PERSONAS: &[&[(&str, &str)]] = &[
 
 pub const _STRENGTH_PATTERN: &[&str] = &["強", "中", "弱", "中", "弱", "強", "中"];
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct VirtualPlayer {
     pub id: i64,
     pub display_name: String,
@@ -1067,7 +1067,10 @@ impl VirtualPlayer {
 
 // UNIMPLEMENTED: function `fill_seats` has unannotated parameter(s): game (core/game/jinrou/ai_fill.py:128:0)
 
-pub fn assign_preset_roles(mut game: JinrouGame, rng: __XlateSystemRandom) {
+pub fn assign_preset_roles(
+    mut game: crate::core::game::jinrou::game::JinrouGame,
+    rng: __XlateSystemRandom,
+) {
     let mut pool = (ROLE_PRESET).iter().cloned().collect::<Vec<_>>();
     rng.shuffle(&mut pool);
     for (i, p) in game

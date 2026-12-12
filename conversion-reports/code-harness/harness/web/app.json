@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/app.py",
  "from": "python",
  "to": "rust",
- "total": 526,
- "full": 443,
- "partial": 44,
+ "total": 523,
+ "full": 441,
+ "partial": 51,
  "unsupported": [
   {
    "src": "code-harness/harness/web/app.py:33:0",
@@ -73,70 +73,22 @@
    "reason": "starred unpacking expression is unsupported"
   },
   {
-   "src": "code-harness/harness/web/app.py:123:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:123:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:116:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:116:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:117:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:117:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:118:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:118:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
-  },
-  {
    "src": "code-harness/harness/web/app.py:144:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `repo_units` has unannotated parameter(s): project"
+   "rule": "py-class-data",
+   "reason": "method `repo_units` has unannotated parameter `project`"
   },
   {
    "src": "code-harness/harness/web/app.py:166:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `submit_job` has unannotated parameter(s): user"
+   "rule": "py-class-data",
+   "reason": "method `submit_job` has unannotated parameter `user`"
   },
   {
    "src": "code-harness/harness/web/app.py:172:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_start_job` has unannotated parameter(s): job"
+   "rule": "py-class-data",
+   "reason": "method `_start_job` has unannotated parameter `job`"
   },
   {
    "src": "code-harness/harness/web/app.py:255:15",
@@ -171,32 +123,32 @@
   {
    "src": "code-harness/harness/web/app.py:326:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_job_units` has unannotated parameter(s): job, project"
+   "rule": "py-class-data",
+   "reason": "method `_job_units` has unannotated parameter `job`"
   },
   {
    "src": "code-harness/harness/web/app.py:365:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_push_unit` has unannotated parameter(s): unit"
+   "rule": "py-class-data",
+   "reason": "method `_push_unit` has unannotated parameter `unit`"
   },
   {
    "src": "code-harness/harness/web/app.py:385:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_create_pr` has unannotated parameter(s): conn, unit"
+   "rule": "py-class-data",
+   "reason": "method `_create_pr` has unannotated parameter `conn`"
   },
   {
    "src": "code-harness/harness/web/app.py:405:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `ship` has unannotated parameter(s): user, job"
+   "rule": "py-class-data",
+   "reason": "method `ship` has unannotated parameter `user`"
   },
   {
    "src": "code-harness/harness/web/app.py:434:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `agent_git` has unannotated parameter(s): payload"
+   "rule": "py-class-data",
+   "reason": "method `agent_git` has unannotated parameter `payload`"
   },
   {
    "src": "code-harness/harness/web/app.py:486:0",
@@ -351,13 +303,43 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
+   "src": "code-harness/harness/web/app.py:112:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
    "src": "code-harness/harness/web/app.py:115:25",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
+   "src": "code-harness/harness/web/app.py:116:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:117:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:118:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
    "src": "code-harness/harness/web/app.py:121:24",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:122:13",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
@@ -387,12 +369,6 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "code-harness/harness/web/app.py:122:13",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
    "src": "code-harness/harness/web/app.py:254:30",
    "node": "Call",
    "rule": "py-dict-method",
@@ -403,6 +379,24 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "code-harness/harness/web/app.py:345:15",

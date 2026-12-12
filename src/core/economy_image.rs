@@ -66,7 +66,7 @@ pub const GRID: (i64, i64, i64) = (226, 230, 238);
 
 pub const DEFAULT_ACCENT: (i64, i64, i64) = (88, 101, 242);
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct PanelRow {
     pub label: String,
     pub value: String,
@@ -117,7 +117,7 @@ impl PanelRow {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct PanelHero {
     pub label: String,
     pub value: String,

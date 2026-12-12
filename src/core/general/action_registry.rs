@@ -625,7 +625,7 @@ pub fn __data_SUPPORT_AI_EXCLUDED_VALUES() -> &'static HashSet<String> {
     })
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct ParamSpec {
     pub name: String,
     pub label: String,
@@ -840,7 +840,7 @@ impl ParamSpec {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct ActionSpec {
     pub id: String,
     pub root: String,
@@ -1411,7 +1411,7 @@ pub fn make_action(
     todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ActionRegistry {
     pub _by_id: HashMap<String, ActionSpec>,
 }

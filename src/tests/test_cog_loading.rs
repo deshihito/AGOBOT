@@ -2892,6 +2892,11 @@ pub struct CogLoadingTest {
     pub __base: __XlateTestCase,
 }
 impl CogLoadingTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

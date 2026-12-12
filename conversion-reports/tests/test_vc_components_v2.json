@@ -2,8 +2,8 @@
  "source": "tests/test_vc_components_v2.py",
  "from": "python",
  "to": "rust",
- "total": 215,
- "full": 170,
+ "total": 214,
+ "full": 169,
  "partial": 21,
  "unsupported": [
   {
@@ -44,9 +44,9 @@
   },
   {
    "src": "tests/test_vc_components_v2.py:66:15",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `SearchView` has no rule"
+   "reason": "attribute `SearchView` of class `SearchMixin` is not a proven associated item (nested classes are not emitted as Rust types)"
   },
   {
    "src": "tests/test_vc_components_v2.py:69:18",
@@ -271,6 +271,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

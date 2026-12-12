@@ -2,9 +2,9 @@
  "source": "tests/test_omikuji.py",
  "from": "python",
  "to": "rust",
- "total": 1483,
- "full": 1367,
- "partial": 65,
+ "total": 1741,
+ "full": 1618,
+ "partial": 68,
  "unsupported": [
   {
    "src": "tests/test_omikuji.py:18:0",
@@ -73,10 +73,52 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_omikuji.py:254:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_omikuji.py:257:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.omikuji.cog` has unresolved symbol(s): OmikujiCog"
+  },
+  {
+   "src": "tests/test_omikuji.py:269:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_dispatch` has unannotated parameter `message`"
+  },
+  {
+   "src": "tests/test_omikuji.py:282:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_omikuji.py:285:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:286:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:328:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getvalue` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:329:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getvalue` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:330:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_omikuji.py:335:8",
@@ -157,28 +199,10 @@
    "reason": "method `_fortune` has unannotated parameter `fmt`"
   },
   {
-   "src": "tests/test_omikuji.py:497:29",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
    "src": "tests/test_omikuji.py:501:8",
    "node": "Delete",
    "rule": null,
    "reason": "statement Delete is not supported in v1"
-  },
-  {
-   "src": "tests/test_omikuji.py:502:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_omikuji.py:507:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_omikuji.py:539:4",
@@ -519,6 +543,18 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_omikuji.py:256:20",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_omikuji.py:261:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_omikuji.py:337:14",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -655,6 +691,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -813,13 +813,18 @@ pub fn __global__models_cache() -> &'static std::sync::Mutex<Vec<Value>> {
     DATA.get_or_init(|| std::sync::Mutex::new(Vec::<serde_json::Value>::new()))
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct DeepAICodeError {
     pub message: String,
 }
 impl DeepAICodeError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for DeepAICodeError {
@@ -828,13 +833,18 @@ impl std::fmt::Display for DeepAICodeError {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct DeepAICodeAuthError {
     pub message: String,
 }
 impl DeepAICodeAuthError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for DeepAICodeAuthError {
@@ -843,13 +853,18 @@ impl std::fmt::Display for DeepAICodeAuthError {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct DeepAICodeModelNotAllowedError {
     pub message: String,
 }
 impl DeepAICodeModelNotAllowedError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for DeepAICodeModelNotAllowedError {
@@ -858,13 +873,18 @@ impl std::fmt::Display for DeepAICodeModelNotAllowedError {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct DeepAICodeBusy {
     pub message: String,
 }
 impl DeepAICodeBusy {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for DeepAICodeBusy {

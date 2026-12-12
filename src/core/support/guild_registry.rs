@@ -1140,30 +1140,20 @@ pub fn _guild_value(guild: &Value) -> Value {
 }
 
 pub struct GuildRegistry {
-    pub kv: KVStore,
-    pub history_kv: KVStore,
+    pub kv: crate::core::support::storage::KVStore,
+    pub history_kv: crate::core::support::storage::KVStore,
 }
 impl GuildRegistry {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            kv: KVStore::__xlate_placeholder(),
+            history_kv: KVStore::__xlate_placeholder(),
+        }
+    }
     pub fn new(kv: Option<KVStore>, history_kv: Option<KVStore>) -> Self {
         let mut __this = Self {
-            kv: crate::core::support::storage::KVStore::new(
-                String::new(),
-                serde_json::Value::Null,
-                None,
-                0.0f64,
-                0.0f64,
-                0.0f64,
-                false,
-            ),
-            history_kv: crate::core::support::storage::KVStore::new(
-                String::new(),
-                serde_json::Value::Null,
-                None,
-                0.0f64,
-                0.0f64,
-                0.0f64,
-                false,
-            ),
+            kv: KVStore::__xlate_placeholder(),
+            history_kv: KVStore::__xlate_placeholder(),
         };
         __this.kv = {
             let __v = (kv).clone();

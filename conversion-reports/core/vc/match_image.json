@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 221,
- "full": 191,
+ "full": 192,
  "partial": 9,
  "unsupported": [
-  {
-   "src": "core/vc/match_image.py:15:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): FONT_PATH"
-  },
   {
    "src": "core/vc/match_image.py:16:0",
    "node": "Import",

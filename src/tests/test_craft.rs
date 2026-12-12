@@ -5697,6 +5697,11 @@ pub struct RecipeDefinitionTest {
     pub __base: __XlateTestCase,
 }
 impl RecipeDefinitionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6198,6 +6203,11 @@ pub struct ExecuteCraftTest {
     pub __base: __XlateTestCase,
 }
 impl ExecuteCraftTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6600,6 +6610,11 @@ pub struct CommissionBoostTest {
     pub __base: __XlateTestCase,
 }
 impl CommissionBoostTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

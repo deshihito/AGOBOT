@@ -510,6 +510,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
         0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
@@ -5421,7 +5431,7 @@ pub const MODELS_PAYLOAD: &[(&str, &[&[(&str, &str)]])] = &[(
 
 // UNIMPLEMENTED: return type of `load_cog` cannot be determined uniquely from its return statements (tests/test_ai_deepai_code.py:36:0)
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct Typing {}
 impl Typing {
     pub fn __xlate_placeholder() -> Self {
@@ -5435,7 +5445,7 @@ impl Typing {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeResponse {
     pub status: Option<Value>,
     pub _payload: Option<Value>,
@@ -5443,6 +5453,14 @@ pub struct FakeResponse {
     pub content_type: String,
 }
 impl FakeResponse {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            status: None,
+            _payload: None,
+            headers: None,
+            content_type: String::new(),
+        }
+    }
     pub fn new(status: Value, payload: Value, headers: Value) -> Self {
         let mut __this = Self {
             status: None,
@@ -5484,12 +5502,18 @@ impl FakeResponse {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeSession {
     pub response: Option<Value>,
     pub calls: Vec<Value>,
 }
 impl FakeSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            response: None,
+            calls: Vec::new(),
+        }
+    }
     pub fn new(response: Value) -> Self {
         let mut __this = Self {
             response: None,
@@ -5515,6 +5539,11 @@ pub struct DeepAICodeUnitTest {
     pub __base: __XlateTestCase,
 }
 impl DeepAICodeUnitTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6249,6 +6278,11 @@ pub struct DeepAICodeAsyncTest {
     pub __base: __XlateTestCase,
 }
 impl DeepAICodeAsyncTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6930,7 +6964,39 @@ impl DeepAICodeAsyncTest {
     }
     pub async fn test_ai_command_routes_to_deepai_code(&mut self) {
         let mut ai = load_cog("ai".to_string());
-        let mut ctx = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(123)).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("reference".to_string(), serde_json::to_value(&(())).unwrap()), ("attachments".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]))).unwrap()), ("typing".to_string(), serde_json::to_value(&(|| Typing::new())).unwrap()), ("reply".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut ctx = __XlateNamespace::new(vec![
+            (
+                "author".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(123)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            (
+                "message".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        (
+                            "reference".to_string(),
+                            serde_json::to_value(&(())).unwrap(),
+                        ),
+                        (
+                            "attachments".to_string(),
+                            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                        ),
+                    ])),
+                )
+                .unwrap(),
+            ),
+            ("typing".to_string(), serde_json::Value::Null),
+            ("reply".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_deepai_code.py:322:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6949,7 +7015,39 @@ impl DeepAICodeAsyncTest {
     }
     pub async fn test_ai_command_rejects_premier_deepai_code_model(&mut self) {
         let mut ai = load_cog("ai".to_string());
-        let mut ctx = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(123)).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("reference".to_string(), serde_json::to_value(&(())).unwrap()), ("attachments".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]))).unwrap()), ("typing".to_string(), serde_json::to_value(&(|| Typing::new())).unwrap()), ("reply".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut ctx = __XlateNamespace::new(vec![
+            (
+                "author".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(123)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            (
+                "message".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        (
+                            "reference".to_string(),
+                            serde_json::to_value(&(())).unwrap(),
+                        ),
+                        (
+                            "attachments".to_string(),
+                            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                        ),
+                    ])),
+                )
+                .unwrap(),
+            ),
+            ("typing".to_string(), serde_json::Value::Null),
+            ("reply".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         let mut error = crate::core::general::ai::ai_deepai_code::DeepAICodeModelNotAllowedError::new("モデル `claude-opus-5-5` は AGO では使えません。DeepAI Code は free ティア（Theos を消費しない）モデルだけ利用できます。");
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_deepai_code.py:345:8)
         let mut message = ctx.get_attr("reply").await_args.args[0 as usize];

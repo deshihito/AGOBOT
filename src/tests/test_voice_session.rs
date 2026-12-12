@@ -319,6 +319,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2385,12 +2395,18 @@ pub const BOT_ID: i64 = 1;
 
 // UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_voice_session.py:47:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeTextChannel {
     pub mention: String,
     pub plain_contents: Vec<Value>,
 }
 impl FakeTextChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            mention: String::new(),
+            plain_contents: Vec::new(),
+        }
+    }
     pub fn new(guild: Value, channel_id: i64) -> Self {
         let mut __this = Self {
             mention: String::new(),
@@ -2416,7 +2432,7 @@ impl FakeTextChannel {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeVC {
     pub disconnect_calls: i64,
     pub mode: String,
@@ -2427,6 +2443,17 @@ pub struct FakeVC {
     pub playing: bool,
 }
 impl FakeVC {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            disconnect_calls: 0i64,
+            mode: String::new(),
+            connected: false,
+            channel: None,
+            listening: false,
+            sink: None,
+            playing: false,
+        }
+    }
     pub fn new(channel: Value) -> Self {
         let mut __this = Self {
             disconnect_calls: 0i64,
@@ -2499,12 +2526,18 @@ impl FakeVC {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeVoiceChannel {
     pub members: Option<Value>,
     pub connect_calls: i64,
 }
 impl FakeVoiceChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            members: None,
+            connect_calls: 0i64,
+        }
+    }
     pub fn new(guild: Value, channel_id: Value, members: Value) -> Self {
         let mut __this = Self {
             members: None,
@@ -2548,13 +2581,20 @@ impl FakeVoiceChannel {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub voice_client: Option<Value>,
     pub channels: Value,
     pub filesize_limit: i64,
 }
 impl FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            voice_client: None,
+            channels: serde_json::Value::Null,
+            filesize_limit: 0i64,
+        }
+    }
     pub fn new(guild_id: i64) -> Self {
         let mut __this = Self {
             voice_client: None,
@@ -2575,7 +2615,10 @@ impl FakeGuild {
 
 // UNIMPLEMENTED: function `make_world` has unannotated parameter(s): guild_id (tests/test_voice_session.py:158:0)
 
-pub fn make_bot() -> (__XlateNamespace, VoiceSessionManager) {
+pub fn make_bot() -> (
+    __XlateNamespace,
+    crate::core::vc::voice_session::VoiceSessionManager,
+) {
     let mut bot = __XlateNamespace::new(vec![
         (
             "user".to_string(),
@@ -2592,11 +2635,8 @@ pub fn make_bot() -> (__XlateNamespace, VoiceSessionManager) {
             serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
         ),
     ]);
-    bot.set_attr(
-        "add_listener",
-        serde_json::to_value(&(|r#fn, name| bot.get_attr("listeners").push((name, r#fn)))).unwrap(),
-    );
-    bot.set_attr("loop", serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap());
+    bot.set_attr("add_listener", serde_json::Value::Null);
+    bot.set_attr("loop", { let _ = (todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null });
     let mut manager = crate::core::vc::voice_session::get_manager(bot);
     manager.reconnect_delay = ((0) as f64);
     manager.disconnect_grace = ((0) as f64);
@@ -2607,11 +2647,16 @@ pub fn make_bot() -> (__XlateNamespace, VoiceSessionManager) {
 
 // UNIMPLEMENTED: function `state` has unannotated parameter(s): channel (tests/test_voice_session.py:189:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct Recorder {
     pub reasons: Vec<Value>,
 }
 impl Recorder {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            reasons: Vec::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             reasons: Vec::new(),
@@ -2635,6 +2680,12 @@ pub struct ManagerTest {
     pub w: Option<Value>,
 }
 impl ManagerTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            w: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

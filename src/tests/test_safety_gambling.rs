@@ -5693,11 +5693,14 @@ pub use crate::core::general::items::items::ItemError;
 
 // UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_safety_gambling.py:35:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _CardRng {
     pub _cards: Option<Value>,
 }
 impl _CardRng {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _cards: None }
+    }
     pub fn new(cards: Value) -> Self {
         let mut __this = Self { _cards: None };
         __this._cards = Some(
@@ -5731,11 +5734,16 @@ impl _CardRng {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeWallet {
     pub balances: HashMap<String, i64>,
 }
 impl _FakeWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            balances: std::collections::HashMap::new(),
+        }
+    }
     pub fn new(balances: HashMap<String, i64>) -> Self {
         let mut __this = Self {
             balances: std::collections::HashMap::new(),
@@ -5754,7 +5762,7 @@ impl _FakeWallet {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _RefundFailWallet {
     pub __base: _FakeWallet,
 }
@@ -5772,11 +5780,14 @@ impl _RefundFailWallet {
     // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, create_with (tests/test_safety_gambling.py:83:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
     pub _cogs: Option<Value>,
 }
 impl _FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _cogs: None }
+    }
     pub fn new(cogs: Value) -> Self {
         let mut __this = Self { _cogs: None };
         __this._cogs = Some(cogs);
@@ -5789,7 +5800,13 @@ impl _FakeBot {
 
 // UNIMPLEMENTED: function `_cog` has unannotated parameter(s): wallet (tests/test_safety_gambling.py:100:0)
 
-pub fn _playing_duel(tmp: String, wallet: _FakeWallet) -> (GamblingCog, GamblingStore) {
+pub fn _playing_duel(
+    tmp: String,
+    wallet: _FakeWallet,
+) -> (
+    crate::cogs::game::GamblingCog,
+    crate::core::game::gambling::gambling::GamblingStore,
+) {
     let (mut cog, mut store) = _cog(tmp, wallet, { None }, Some(vec![10, 9, 10, 6]));
     __xlate_block_on(cog.execute_duel_create(1, 500));
     __xlate_block_on(cog.execute_duel_join(2, "1".to_string()));
@@ -5800,6 +5817,11 @@ pub struct DefaultRngTest {
     pub __base: __XlateTestCase,
 }
 impl DefaultRngTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5864,6 +5886,11 @@ pub struct CancelDuelStoreTest {
     pub __base: __XlateTestCase,
 }
 impl CancelDuelStoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6107,6 +6134,11 @@ pub struct CancelDuelCogTest {
     pub __base: __XlateTestCase,
 }
 impl CancelDuelCogTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6385,6 +6417,11 @@ pub struct SlotPenaltyClampTest {
     pub __base: __XlateTestCase,
 }
 impl SlotPenaltyClampTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6505,6 +6542,11 @@ pub struct StartRefundCheckTest {
     pub __base: __XlateTestCase,
 }
 impl StartRefundCheckTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6542,40 +6584,6 @@ impl StartRefundCheckTest {
             }
         }
         __errs
-    }
-    fn __classvar__CASES() -> (
-        (String, String, (i64), i64),
-        (String, String, (i64), i64),
-        (String, String, (i64), i64),
-    ) {
-        static DATA: std::sync::OnceLock<(
-            (String, String, (i64), i64),
-            (String, String, (i64), i64),
-            (String, String, (i64), i64),
-        )> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| {
-            (
-                (
-                    "execute_slot_start".to_string(),
-                    "start_slot".to_string(),
-                    (10,),
-                    10 * crate::core::game::gambling::gambling::SLOT_BET,
-                ),
-                (
-                    "execute_double_start".to_string(),
-                    "start_double".to_string(),
-                    (1000,),
-                    1000,
-                ),
-                (
-                    "execute_blackjack_start".to_string(),
-                    "start_blackjack".to_string(),
-                    (1000,),
-                    1000,
-                ),
-            )
-        })
-        .clone()
     }
     pub fn test_refund_failure_logs_critical_and_tells_user_to_contact(&mut self) {
         for (execute_name, store_name, args, _bet) in {
@@ -6631,12 +6639,51 @@ impl StartRefundCheckTest {
         };
         __td_27.exit();
     }
+    pub fn __classvar__CASES() -> (
+        (String, String, (i64), i64),
+        (String, String, (i64), i64),
+        (String, String, (i64), i64),
+    ) {
+        static DATA: std::sync::OnceLock<(
+            (String, String, (i64), i64),
+            (String, String, (i64), i64),
+            (String, String, (i64), i64),
+        )> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            (
+                (
+                    "execute_slot_start".to_string(),
+                    "start_slot".to_string(),
+                    (10,),
+                    10 * crate::core::game::gambling::gambling::SLOT_BET,
+                ),
+                (
+                    "execute_double_start".to_string(),
+                    "start_double".to_string(),
+                    (1000,),
+                    1000,
+                ),
+                (
+                    "execute_blackjack_start".to_string(),
+                    "start_blackjack".to_string(),
+                    (1000,),
+                    1000,
+                ),
+            )
+        })
+        .clone()
+    }
 }
 
 pub struct RefundOrphanedFlushOrderTest {
     pub __base: __XlateTestCase,
 }
 impl RefundOrphanedFlushOrderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

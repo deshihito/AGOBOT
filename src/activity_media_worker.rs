@@ -1643,13 +1643,18 @@ pub fn __global__errors() -> &'static std::sync::Mutex<HashMap<String, (f64, Str
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct HlsFailed {
     pub message: String,
 }
 impl HlsFailed {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for HlsFailed {

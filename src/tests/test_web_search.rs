@@ -265,6 +265,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -5303,6 +5312,7 @@ pub fn __data__UNSET() -> &'static __XlateObject {
     DATA.get_or_init(|| __XlateObject::new())
 }
 
+#[derive(Clone, serde::Serialize)]
 pub struct FakeContent {
     pub _body: Vec<u8>,
     pub _offset: i64,
@@ -5337,11 +5347,14 @@ impl FakeContent {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ChunkedContent {
     pub _chunks: Option<Value>,
 }
 impl ChunkedContent {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _chunks: None }
+    }
     pub fn new(chunks: Value) -> Self {
         let mut __this = Self { _chunks: None };
         __this._chunks = Some(
@@ -5377,12 +5390,18 @@ impl ChunkedContent {
 
 // UNIMPLEMENTED: class FakeResponse: field `headers` has no usable type annotation (from the __init__ parameter) (tests/test_web_search.py:42:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeSession {
     pub _responses: Option<Value>,
     pub requested: Vec<Value>,
 }
 impl FakeSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _responses: None,
+            requested: Vec::new(),
+        }
+    }
     pub fn new(responses: Value) -> Self {
         let mut __this = Self {
             _responses: None,
@@ -5421,6 +5440,11 @@ pub struct UrlValidationTest {
     pub __base: __XlateTestCase,
 }
 impl UrlValidationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5501,6 +5525,11 @@ pub struct RedirectTest {
     pub __base: __XlateTestCase,
 }
 impl RedirectTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5831,6 +5860,11 @@ pub struct PublicResolverTest {
     pub __base: __XlateTestCase,
 }
 impl PublicResolverTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5955,6 +5989,11 @@ pub struct ResultUrlTest {
     pub __base: __XlateTestCase,
 }
 impl ResultUrlTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

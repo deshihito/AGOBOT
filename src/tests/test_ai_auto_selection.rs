@@ -304,6 +304,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2352,7 +2362,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // UNIMPLEMENTED: return type of `load_cog` cannot be determined uniquely from its return statements (tests/test_ai_auto_selection.py:14:0)
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct Typing {}
 impl Typing {
     pub fn __xlate_placeholder() -> Self {
@@ -2367,13 +2377,44 @@ impl Typing {
 }
 
 pub fn make_ctx() -> __XlateNamespace {
-    __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(123)).unwrap())]))).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("reference".to_string(), serde_json::to_value(&(())).unwrap())]))).unwrap()), ("typing".to_string(), serde_json::to_value(&(|| Typing::new())).unwrap()), ("reply".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
+    __XlateNamespace::new(vec![
+        (
+            "author".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(123)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        (
+            "message".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "reference".to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        ("typing".to_string(), serde_json::Value::Null),
+        ("reply".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        }),
+    ])
 }
 
 pub struct AiAutoSelectionTest {
     pub __base: __XlateTestCase,
 }
 impl AiAutoSelectionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

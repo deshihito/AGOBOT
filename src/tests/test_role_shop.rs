@@ -1219,6 +1219,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -5631,13 +5641,20 @@ pub fn __data_T0() -> &'static __XlateDatetime {
 
 pub const GID: i64 = 555;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Role {
     pub id: Option<Value>,
     pub name: Option<Value>,
     pub position: Option<Value>,
 }
 impl _Role {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: None,
+            name: None,
+            position: None,
+        }
+    }
     pub fn new(role_id: Value, name: Value, position: Value) -> Self {
         let mut __this = Self {
             id: None,
@@ -5651,7 +5668,7 @@ impl _Role {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Member {
     pub id: i64,
     pub roles: Vec<String>,
@@ -5660,6 +5677,15 @@ pub struct _Member {
     pub removed: Vec<String>,
 }
 impl _Member {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            roles: Vec::new(),
+            guild_permissions: __XlateNamespace::new(Vec::new()),
+            added: Vec::new(),
+            removed: Vec::new(),
+        }
+    }
     pub fn new(user_id: i64, manage_roles: bool) -> Self {
         Self {
             id: user_id,
@@ -5678,11 +5704,14 @@ impl _Member {
 
 // UNIMPLEMENTED: class _Guild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_role_shop.py:57:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Wallet {
     pub balances: Option<Value>,
 }
 impl _Wallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self { balances: None }
+    }
     pub fn new(balances: Value) -> Self {
         let mut __this = Self { balances: None };
         __this.balances =
@@ -5700,12 +5729,18 @@ impl _Wallet {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Bot {
     pub _wallet: Option<Value>,
     pub _guild: Option<Value>,
 }
 impl _Bot {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _wallet: None,
+            _guild: None,
+        }
+    }
     pub fn new(wallet: Value, guild: Value) -> Self {
         let mut __this = Self {
             _wallet: None,
@@ -5731,6 +5766,11 @@ pub struct ProductHelpersTest {
     pub __base: __XlateTestCase,
 }
 impl ProductHelpersTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5883,6 +5923,11 @@ pub struct GrantStoreTest {
     pub __base: __XlateTestCase,
 }
 impl GrantStoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6041,12 +6086,355 @@ impl GrantStoreTest {
     }
 }
 
-// UNIMPLEMENTED: class RegisterAndBuyTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_role_shop.py:178:0)
+pub struct RegisterAndBuyTest {
+    pub __base: __XlateTestCase,
+    pub _tmp: __XlateTempDir,
+    pub prison_store: crate::core::game::hub::prison::PrisonStore,
+}
+impl RegisterAndBuyTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            _tmp: __XlateTempDir::new(None, None, None, true, true),
+            prison_store: crate::core::game::hub::prison::PrisonStore::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            _tmp: __XlateTempDir::new(None, None, None, true, true),
+            prison_store: crate::core::game::hub::prison::PrisonStore::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_register_checks_bot_power" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_register_checks_bot_power()).await;
+                            });
+                        }),
+                        "test_register_checks_hierarchy" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_register_checks_hierarchy()).await;
+                            });
+                        }),
+                        "test_register_and_buy_flow" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_register_and_buy_flow()).await;
+                            });
+                        }),
+                        "test_buy_insufficient_funds" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_buy_insufficient_funds()).await;
+                            });
+                        }),
+                        "test_buy_blocked_while_imprisoned" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_buy_blocked_while_imprisoned()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_register_checks_bot_power" => {
+                            __xlate_catch_future(async {
+                                (self.test_register_checks_bot_power()).await;
+                            })
+                            .await
+                        }
+                        "test_register_checks_hierarchy" => {
+                            __xlate_catch_future(async {
+                                (self.test_register_checks_hierarchy()).await;
+                            })
+                            .await
+                        }
+                        "test_register_and_buy_flow" => {
+                            __xlate_catch_future(async {
+                                (self.test_register_and_buy_flow()).await;
+                            })
+                            .await
+                        }
+                        "test_buy_insufficient_funds" => {
+                            __xlate_catch_future(async {
+                                (self.test_buy_insufficient_funds()).await;
+                            })
+                            .await
+                        }
+                        "test_buy_blocked_while_imprisoned" => {
+                            __xlate_catch_future(async {
+                                (self.test_buy_blocked_while_imprisoned()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self._tmp = __XlateTempDir::new(None, None, None, false, true);
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.prison_store = crate::core::game::hub::prison::PrisonStore::new(
+            std::path::PathBuf::from(self._tmp.name()).join("prison.json"),
+            { None },
+            20,
+            60.0,
+        );
+        let mut original = crate::core::game::hub::prison::__global__shared_store()
+            .lock()
+            .unwrap()
+            .clone();
+        {
+            let __v = self.prison_store;
+            *crate::core::game::hub::prison::__global__shared_store()
+                .lock()
+                .unwrap() = __v;
+        }
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+    }
+    pub async fn test_register_checks_bot_power(&mut self) {
+        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_27.name();
+        let mut guild = _Guild::new(555, false, 100);
+        let mut role = guild.add_role(_Role::new(
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&("VIP")).unwrap(),
+            serde_json::to_value(&(5)).unwrap(),
+        ));
+        let mut cog = _cog(
+            tmp,
+            _Wallet::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            guild,
+        );
+        let mut message = (cog.register_product(guild, role, 1000, 30, ())).await;
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __td_27.exit();
+    }
+    pub async fn test_register_checks_hierarchy(&mut self) {
+        let __td_28 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_28.name();
+        let mut guild = _Guild::new(555, true, 100);
+        let mut role = guild.add_role(_Role::new(
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&("VIP")).unwrap(),
+            serde_json::to_value(&(150)).unwrap(),
+        ));
+        let mut cog = _cog(
+            tmp,
+            _Wallet::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            guild,
+        );
+        let mut message = (cog.register_product(guild, role, 1000, 30, ())).await;
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __td_28.exit();
+    }
+    pub async fn test_register_and_buy_flow(&mut self) {
+        let __td_29 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_29.name();
+        let mut guild = _Guild::new(555, true, 100);
+        let mut role = guild.add_role(_Role::new(
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&("VIP")).unwrap(),
+            serde_json::to_value(&(5)).unwrap(),
+        ));
+        let mut member = guild.add_member(_Member::new(1, false));
+        let mut wallet = _Wallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(5000)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
+        let mut cog = _cog(tmp, wallet, guild);
+        let mut message = (cog.register_product(guild, role, 1000, 30, ())).await;
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut snapshot = (cog.snapshot(guild, 1)).await;
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((snapshot["products"]).len() as i64) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        message = (cog.buy(guild, member, 10, Some(__data_T0()))).await;
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                match &(wallet.balances) {
+                    Some(__pyv_32) => __xlate_py_from_json((__pyv_32)),
+                    None => __XlatePyVal::Null,
+                },
+                __XlatePyVal::Str(("1").to_string()),
+            ),
+            __XlatePyVal::Int((4000) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Repr(format!("{:?}", (role)), "_Role".to_string()),
+            __XlatePyVal::List(
+                (member.roles)
+                    .iter()
+                    .map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut until = cog.store.active_until(GID, 1, 10, __data_T0());
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        message = (cog.buy(guild, member, 10, Some(__data_T0()))).await;
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                match &(wallet.balances) {
+                    Some(__pyv_37) => __xlate_py_from_json((__pyv_37)),
+                    None => __XlatePyVal::Null,
+                },
+                __XlatePyVal::Str(("1").to_string()),
+            ),
+            __XlatePyVal::Int((3000) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __td_29.exit();
+    }
+    pub async fn test_buy_insufficient_funds(&mut self) {
+        let __td_38 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_38.name();
+        let mut guild = _Guild::new(555, true, 100);
+        let mut role = guild.add_role(_Role::new(
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&("VIP")).unwrap(),
+            serde_json::to_value(&(5)).unwrap(),
+        ));
+        let mut member = guild.add_member(_Member::new(1, false));
+        let mut cog = _cog(
+            tmp,
+            _Wallet::new(serde_json::Value::Object(
+                vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            )),
+            guild,
+        );
+        (cog.register_product(guild, role, 1000, 30, ())).await;
+        let mut message = (cog.buy(guild, member, 10, Some(__data_T0()))).await;
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (member.roles)
+                    .iter()
+                    .map(|__pyv_40| __XlatePyVal::Str((__pyv_40).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        );
+        __td_38.exit();
+    }
+    pub async fn test_buy_blocked_while_imprisoned(&mut self) {
+        let __td_41 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_41.name();
+        let mut guild = _Guild::new(555, true, 100);
+        let mut role = guild.add_role(_Role::new(
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&("VIP")).unwrap(),
+            serde_json::to_value(&(5)).unwrap(),
+        ));
+        let mut member = guild.add_member(_Member::new(1, false));
+        let mut wallet = _Wallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(5000)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
+        let mut cog = _cog(tmp, wallet, guild);
+        (cog.register_product(guild, role, 1000, 30, ())).await;
+        self.prison_store
+            .imprison("1".to_string(), 30, 0.0, "", __data_T0());
+        let mut message = (cog.buy(guild, member, 10, Some(__data_T0()))).await;
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                match &(wallet.balances) {
+                    Some(__pyv_44) => __xlate_py_from_json((__pyv_44)),
+                    None => __XlatePyVal::Null,
+                },
+                __XlatePyVal::Str(("1").to_string()),
+            ),
+            __XlatePyVal::Int((5000) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (member.roles)
+                    .iter()
+                    .map(|__pyv_46| __XlatePyVal::Str((__pyv_46).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        __td_41.exit();
+    }
+}
 
 pub struct SweepTest {
     pub __base: __XlateTestCase,
 }
 impl SweepTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6118,8 +6506,8 @@ impl SweepTest {
         __errs
     }
     pub async fn test_sweep_removes_expired_role(&mut self) {
-        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_27.name();
+        let __td_47 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_47.name();
         let mut guild = _Guild::new(555, true, 100);
         let mut role = guild.add_role(_Role::new(
             serde_json::to_value(&(10)).unwrap(),
@@ -6139,17 +6527,14 @@ impl SweepTest {
             ((__data_T0()) + (__XlateTimedelta::from_parts(31, 0, 0, 0, 0, 0, 0))),
         )))
         .await;
-        __xlate_assert_eq(
-            __XlatePyVal::Int((processed) as i128),
-            __XlatePyVal::Int((2) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (member.roles)
                     .iter()
-                    .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                    .map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6160,7 +6545,7 @@ impl SweepTest {
             __XlatePyVal::List(
                 (member.removed)
                     .iter()
-                    .map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string()))
+                    .map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Repr(
@@ -6173,11 +6558,11 @@ impl SweepTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_27.exit();
+        __td_47.exit();
     }
     pub async fn test_sweep_keeps_active_grants(&mut self) {
-        let __td_32 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_32.name();
+        let __td_52 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_52.name();
         let mut guild = _Guild::new(555, true, 100);
         let mut role = guild.add_role(_Role::new(
             serde_json::to_value(&(10)).unwrap(),
@@ -6196,17 +6581,14 @@ impl SweepTest {
             ((__data_T0()) + (__XlateTimedelta::from_parts(10, 0, 0, 0, 0, 0, 0))),
         )))
         .await;
-        __xlate_assert_eq(
-            __XlatePyVal::Int((processed) as i128),
-            __XlatePyVal::Int((0) as i128),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (member.roles)
                     .iter()
-                    .map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string()))
+                    .map(|__pyv_54| __XlatePyVal::Str((__pyv_54).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Repr(
@@ -6216,7 +6598,7 @@ impl SweepTest {
             self.__base.long_message,
             None,
         );
-        __td_32.exit();
+        __td_52.exit();
     }
 }
 
@@ -6250,6 +6632,16 @@ pub fn main() {
                             &["test_cap_and_update", "test_validation"],
                         ),
                         ("GrantStoreTest", &["test_grant_extend_expire"]),
+                        (
+                            "RegisterAndBuyTest",
+                            &[
+                                "test_buy_blocked_while_imprisoned",
+                                "test_buy_insufficient_funds",
+                                "test_register_and_buy_flow",
+                                "test_register_checks_bot_power",
+                                "test_register_checks_hierarchy",
+                            ],
+                        ),
                         (
                             "SweepTest",
                             &[
@@ -6537,6 +6929,515 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_validation (tests.test_role_shop.ProductHelpersTest.test_validation)", "tests.test_role_shop.ProductHelpersTest.test_validation", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_role_shop",
+                "RegisterAndBuyTest",
+                "test_buy_blocked_while_imprisoned",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_role_shop",
+                "RegisterAndBuyTest",
+                "test_buy_insufficient_funds",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_role_shop",
+                "RegisterAndBuyTest",
+                "test_register_and_buy_flow",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_role_shop",
+                "RegisterAndBuyTest",
+                "test_register_checks_bot_power",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_role_shop",
+                "RegisterAndBuyTest",
+                "test_register_checks_hierarchy",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_role_shop",
+                        "RegisterAndBuyTest",
+                        "test_buy_blocked_while_imprisoned",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_buy_blocked_while_imprisoned (tests.test_role_shop.RegisterAndBuyTest.test_buy_blocked_while_imprisoned)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_buy_blocked_while_imprisoned (tests.test_role_shop.RegisterAndBuyTest.test_buy_blocked_while_imprisoned)", "tests.test_role_shop.RegisterAndBuyTest.test_buy_blocked_while_imprisoned", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = RegisterAndBuyTest::new();
+                        __ut_case.__base.test_id = "tests.test_role_shop.RegisterAndBuyTest.test_buy_blocked_while_imprisoned".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_buy_blocked_while_imprisoned(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_buy_blocked_while_imprisoned (tests.test_role_shop.RegisterAndBuyTest.test_buy_blocked_while_imprisoned)", "tests.test_role_shop.RegisterAndBuyTest.test_buy_blocked_while_imprisoned", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_role_shop",
+                        "RegisterAndBuyTest",
+                        "test_buy_insufficient_funds",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_buy_insufficient_funds (tests.test_role_shop.RegisterAndBuyTest.test_buy_insufficient_funds)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_buy_insufficient_funds (tests.test_role_shop.RegisterAndBuyTest.test_buy_insufficient_funds)", "tests.test_role_shop.RegisterAndBuyTest.test_buy_insufficient_funds", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = RegisterAndBuyTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_role_shop.RegisterAndBuyTest.test_buy_insufficient_funds"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_buy_insufficient_funds(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_buy_insufficient_funds (tests.test_role_shop.RegisterAndBuyTest.test_buy_insufficient_funds)", "tests.test_role_shop.RegisterAndBuyTest.test_buy_insufficient_funds", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_role_shop",
+                        "RegisterAndBuyTest",
+                        "test_register_and_buy_flow",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_register_and_buy_flow (tests.test_role_shop.RegisterAndBuyTest.test_register_and_buy_flow)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_register_and_buy_flow (tests.test_role_shop.RegisterAndBuyTest.test_register_and_buy_flow)", "tests.test_role_shop.RegisterAndBuyTest.test_register_and_buy_flow", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = RegisterAndBuyTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_role_shop.RegisterAndBuyTest.test_register_and_buy_flow"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_register_and_buy_flow(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_register_and_buy_flow (tests.test_role_shop.RegisterAndBuyTest.test_register_and_buy_flow)", "tests.test_role_shop.RegisterAndBuyTest.test_register_and_buy_flow", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_role_shop",
+                        "RegisterAndBuyTest",
+                        "test_register_checks_bot_power",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_register_checks_bot_power (tests.test_role_shop.RegisterAndBuyTest.test_register_checks_bot_power)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_register_checks_bot_power (tests.test_role_shop.RegisterAndBuyTest.test_register_checks_bot_power)", "tests.test_role_shop.RegisterAndBuyTest.test_register_checks_bot_power", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = RegisterAndBuyTest::new();
+                        __ut_case.__base.test_id = "tests.test_role_shop.RegisterAndBuyTest.test_register_checks_bot_power".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_register_checks_bot_power(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_register_checks_bot_power (tests.test_role_shop.RegisterAndBuyTest.test_register_checks_bot_power)", "tests.test_role_shop.RegisterAndBuyTest.test_register_checks_bot_power", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_role_shop",
+                        "RegisterAndBuyTest",
+                        "test_register_checks_hierarchy",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_register_checks_hierarchy (tests.test_role_shop.RegisterAndBuyTest.test_register_checks_hierarchy)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_register_checks_hierarchy (tests.test_role_shop.RegisterAndBuyTest.test_register_checks_hierarchy)", "tests.test_role_shop.RegisterAndBuyTest.test_register_checks_hierarchy", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = RegisterAndBuyTest::new();
+                        __ut_case.__base.test_id = "tests.test_role_shop.RegisterAndBuyTest.test_register_checks_hierarchy".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_register_checks_hierarchy(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_register_checks_hierarchy (tests.test_role_shop.RegisterAndBuyTest.test_register_checks_hierarchy)", "tests.test_role_shop.RegisterAndBuyTest.test_register_checks_hierarchy", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

@@ -2,9 +2,9 @@
  "source": "core/general/items/cog.py",
  "from": "python",
  "to": "rust",
- "total": 529,
- "full": 472,
- "partial": 18,
+ "total": 698,
+ "full": 632,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/general/items/cog.py:21:0",
@@ -68,15 +68,27 @@
   },
   {
    "src": "core/general/items/cog.py:170:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Modal keyword 'title' type is not provable"
   },
   {
-   "src": "core/general/items/cog.py:209:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/general/items/cog.py:188:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/items/cog.py:219:52",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_item_name` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/items/cog.py:222:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/items/cog.py:248:22",
@@ -121,10 +133,46 @@
    "reason": "function `_send_item_pick` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/items/cog.py:300:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/general/items/cog.py:308:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/items/cog.py:331:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/general/items/cog.py:338:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function panel_files: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/general/items/cog.py:352:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `buy` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/items/cog.py:356:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `sell` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/items/cog.py:360:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `use` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/items/cog.py:364:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `open_box` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/items/cog.py:376:15",
@@ -343,6 +391,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/items/cog.py:319:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/general/items/cog.py:389:12",

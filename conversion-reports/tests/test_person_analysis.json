@@ -2,9 +2,9 @@
  "source": "tests/test_person_analysis.py",
  "from": "python",
  "to": "rust",
- "total": 670,
- "full": 575,
- "partial": 54,
+ "total": 927,
+ "full": 817,
+ "partial": 60,
  "unsupported": [
   {
    "src": "tests/test_person_analysis.py:14:0",
@@ -22,7 +22,7 @@
    "src": "tests/test_person_analysis.py:24:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.person_analysis.cog` has unresolved symbol(s): PersonAnalysisCog, PersonAnalysisView, message_targets"
+   "reason": "project import `core.support.person_analysis.cog` has unresolved symbol(s): message_targets"
   },
   {
    "src": "tests/test_person_analysis.py:37:0",
@@ -91,22 +91,76 @@
    "reason": "unknown function `message_targets` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_person_analysis.py:84:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
    "src": "tests/test_person_analysis.py:129:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `get` has unannotated parameter `guild_id`"
   },
   {
-   "src": "tests/test_person_analysis.py:133:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_person_analysis.py:143:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_dispatch` has unannotated parameter `message`"
+  },
+  {
+   "src": "tests/test_person_analysis.py:150:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:151:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `guild_snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:152:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:153:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:157:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:158:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:161:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:162:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:163:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:164:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_person_analysis.py:177:25",
@@ -315,6 +369,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_person_analysis.py:86:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
    "src": "tests/test_person_analysis.py:122:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -325,6 +385,18 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `ensure_loaded` inferred as `()`"
+  },
+  {
+   "src": "tests/test_person_analysis.py:135:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_person_analysis.py:136:37",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_person_analysis.py:169:16",
@@ -571,6 +643,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

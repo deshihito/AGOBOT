@@ -1,5 +1,7 @@
 //! Tests for the resident (always-on) shiritori server-assist feature.
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -5197,6 +5199,12 @@ pub struct ApplyWordTest {
     pub state: Value,
 }
 impl ApplyWordTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            state: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5642,13 +5650,20 @@ impl ApplyWordTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeAuthor {
     pub id: i64,
     pub bot: bool,
     pub webhook_id: Option<Value>,
 }
 impl FakeAuthor {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            bot: false,
+            webhook_id: None,
+        }
+    }
     pub fn new(user_id: i64, bot: bool) -> Self {
         let mut __this = Self {
             id: 0i64,
@@ -5662,24 +5677,33 @@ impl FakeAuthor {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub send: Option<Value>,
 }
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            send: None,
+        }
+    }
     pub fn new(channel_id: i64) -> Self {
         let mut __this = Self {
             id: 0i64,
             send: None,
         };
         __this.id = channel_id;
-        __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.send = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         __this
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
 }
@@ -5692,7 +5716,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub content: Option<Value>,
     pub guild: FakeGuild,
@@ -5700,11 +5724,19 @@ pub struct FakeMessage {
     pub author: Option<Value>,
 }
 impl FakeMessage {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            content: None,
+            guild: FakeGuild::__xlate_placeholder(),
+            channel: FakeChannel::__xlate_placeholder(),
+            author: None,
+        }
+    }
     pub fn new(content: Value, channel_id: i64, author: Value) -> Self {
         let mut __this = Self {
             content: None,
-            guild: FakeGuild::new(),
-            channel: FakeChannel::new(0i64),
+            guild: FakeGuild::__xlate_placeholder(),
+            channel: FakeChannel::__xlate_placeholder(),
             author: None,
         };
         __this.content = Some(content);
@@ -5727,7 +5759,400 @@ impl FakeMessage {
     }
 }
 
-// UNIMPLEMENTED: class ResidentSettingsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_shiritori_resident.py:107:0)
+pub struct ResidentSettingsTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::support::guild_settings::GuildSettings,
+}
+impl ResidentSettingsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_feature_is_discovered" => __xlate_catch(|| {
+                            self.test_feature_is_discovered();
+                        }),
+                        "_enable" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self._enable()).await;
+                            });
+                        }),
+                        "test_settings_round_trip" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_settings_round_trip()).await;
+                            });
+                        }),
+                        "test_messages_flow_silently_until_break" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_messages_flow_silently_until_break()).await;
+                            });
+                        }),
+                        "test_non_kana_and_other_channels_ignored" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_non_kana_and_other_channels_ignored()).await;
+                            });
+                        }),
+                        "test_disabled_and_bot_ignored" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_disabled_and_bot_ignored()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_feature_is_discovered" => __xlate_catch(|| {
+                            self.test_feature_is_discovered();
+                        }),
+                        "_enable" => {
+                            __xlate_catch_future(async {
+                                (self._enable()).await;
+                            })
+                            .await
+                        }
+                        "test_settings_round_trip" => {
+                            __xlate_catch_future(async {
+                                (self.test_settings_round_trip()).await;
+                            })
+                            .await
+                        }
+                        "test_messages_flow_silently_until_break" => {
+                            __xlate_catch_future(async {
+                                (self.test_messages_flow_silently_until_break()).await;
+                            })
+                            .await
+                        }
+                        "test_non_kana_and_other_channels_ignored" => {
+                            __xlate_catch_future(async {
+                                (self.test_non_kana_and_other_channels_ignored()).await;
+                            })
+                            .await
+                        }
+                        "test_disabled_and_bot_ignored" => {
+                            __xlate_catch_future(async {
+                                (self.test_disabled_and_bot_ignored()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new(
+            "guild_settings".to_string(),
+            FakeKVSupabase::new(
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+            ),
+            serde_json::to_value(
+                &(std::path::PathBuf::from(&self.tmp.name())
+                    .join(&"bot_kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )));
+        crate::core::support::guild_settings::set_store(Some(self.store));
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+    }
+    pub fn test_feature_is_discovered(&mut self) {
+        let mut keys = discover_features(true)
+            .iter()
+            .map(|feature| ((*feature).key).clone())
+            .collect::<Vec<_>>();
+        __xlate_assert_in(
+            __XlatePyVal::Str(("shiritori_resident").to_string()),
+            __XlatePyVal::List(
+                (keys)
+                    .iter()
+                    .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn _enable(&mut self) {
+        let mut state =
+            crate::core::support::server_assist::features::shiritori_resident::_empty_state();
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::shiritori_resident::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    "channels".to_string(),
+                    serde_json::Value::Object(
+                        vec![(("10").to_string(), (state).clone())]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]),
+        ))
+        .await;
+    }
+    pub async fn test_settings_round_trip(&mut self) {
+        (self._enable()).await;
+        let mut current =
+            crate::core::support::server_assist::features::shiritori_resident::settings(1);
+        __xlate_assert_true(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(current)),
+                __XlatePyVal::Str(("enabled").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Int((10) as i128),
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(current)),
+                __XlatePyVal::Str(("channels").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_messages_flow_silently_until_break(&mut self) {
+        (self._enable()).await;
+        let mut message = FakeMessage::new(
+            serde_json::to_value(&("りんご")).unwrap(),
+            10,
+            serde_json::Value::Null,
+        );
+        (crate::core::support::server_assist::features::shiritori_resident::on_message(
+            (),
+            message,
+        ))
+        .await;
+        message.channel.send.assert_not_awaited();
+        let mut message2 = FakeMessage::new(
+            serde_json::to_value(&("ごりら")).unwrap(),
+            10,
+            serde_json::Value::Null,
+        );
+        message2.channel = message.channel;
+        (crate::core::support::server_assist::features::shiritori_resident::on_message(
+            (),
+            message2,
+        ))
+        .await;
+        message.channel.send.assert_not_awaited();
+        let mut saved =
+            ((crate::core::support::server_assist::features::shiritori_resident::settings(1))
+                .get("channels")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels")))
+                .clone())
+            .get((10) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(saved)),
+                __XlatePyVal::Str(("chain").to_string()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(saved)),
+                __XlatePyVal::Str(("last_word").to_string()),
+            ),
+            __XlatePyVal::Str(("ごりら").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        let mut breaker = FakeMessage::new(
+            serde_json::to_value(&("すし")).unwrap(),
+            10,
+            serde_json::Value::Null,
+        );
+        breaker.channel = message.channel;
+        (crate::core::support::server_assist::features::shiritori_resident::on_message(
+            (),
+            breaker,
+        ))
+        .await;
+        message.channel.send.assert_awaited_once();
+        saved = ((crate::core::support::server_assist::features::shiritori_resident::settings(1))
+            .get("channels")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels")))
+            .clone())
+        .get((10) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(saved)),
+                __XlatePyVal::Str(("chain").to_string()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(saved)),
+                __XlatePyVal::Str(("best").to_string()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_non_kana_and_other_channels_ignored(&mut self) {
+        (self._enable()).await;
+        (crate::core::support::server_assist::features::shiritori_resident::on_message(
+            (),
+            FakeMessage::new(
+                serde_json::to_value(&("こんにちは、今日はいい天気ですね")).unwrap(),
+                10,
+                serde_json::Value::Null,
+            ),
+        ))
+        .await;
+        (crate::core::support::server_assist::features::shiritori_resident::on_message(
+            (),
+            FakeMessage::new(
+                serde_json::to_value(&("りんご")).unwrap(),
+                99,
+                serde_json::Value::Null,
+            ),
+        ))
+        .await;
+        let mut saved =
+            ((crate::core::support::server_assist::features::shiritori_resident::settings(1))
+                .get("channels")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels")))
+                .clone())
+            .get((10) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(saved)),
+                __XlatePyVal::Str(("chain").to_string()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_disabled_and_bot_ignored(&mut self) {
+        let mut state =
+            crate::core::support::server_assist::features::shiritori_resident::_empty_state();
+        (crate::core::support::server_assist::update_settings(
+            1,
+            crate::core::support::server_assist::features::shiritori_resident::KEY,
+            HashMap::from([
+                (
+                    "enabled".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    "channels".to_string(),
+                    serde_json::Value::Object(
+                        vec![(("10").to_string(), (state).clone())]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]),
+        ))
+        .await;
+        (crate::core::support::server_assist::features::shiritori_resident::on_message(
+            (),
+            FakeMessage::new(
+                serde_json::to_value(&("りんご")).unwrap(),
+                10,
+                serde_json::Value::Null,
+            ),
+        ))
+        .await;
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::shiritori_resident::settings(1))), __XlatePyVal::Str(("channels").to_string())), __XlatePyVal::Int(((10)) as i128)), __XlatePyVal::Str(("chain").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
+        (self._enable()).await;
+        (crate::core::support::server_assist::features::shiritori_resident::on_message(
+            (),
+            FakeMessage::new(
+                serde_json::to_value(&("りんご")).unwrap(),
+                10,
+                serde_json::to_value(&(FakeAuthor::new(2, true))).unwrap(),
+            ),
+        ))
+        .await;
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::shiritori_resident::settings(1))), __XlatePyVal::Str(("channels").to_string())), __XlatePyVal::Int(((10)) as i128)), __XlatePyVal::Str(("chain").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -5755,18 +6180,30 @@ pub fn main() {
                     &__ut_opts,
                     &__ut_name,
                     "tests.test_server_assist_shiritori_resident",
-                    &[(
-                        "ApplyWordTest",
-                        &[
-                            "test_break_then_new_chain_starts_fresh",
-                            "test_chain_start_and_continue",
-                            "test_duplicate_breaks_chain",
-                            "test_n_ending_breaks_chain",
-                            "test_n_word_cannot_start",
-                            "test_non_kana_is_ignored",
-                            "test_wrong_start_breaks_chain",
-                        ],
-                    )],
+                    &[
+                        (
+                            "ApplyWordTest",
+                            &[
+                                "test_break_then_new_chain_starts_fresh",
+                                "test_chain_start_and_continue",
+                                "test_duplicate_breaks_chain",
+                                "test_n_ending_breaks_chain",
+                                "test_n_word_cannot_start",
+                                "test_non_kana_is_ignored",
+                                "test_wrong_start_breaks_chain",
+                            ],
+                        ),
+                        (
+                            "ResidentSettingsTest",
+                            &[
+                                "test_disabled_and_bot_ignored",
+                                "test_feature_is_discovered",
+                                "test_messages_flow_silently_until_break",
+                                "test_non_kana_and_other_channels_ignored",
+                                "test_settings_round_trip",
+                            ],
+                        ),
+                    ],
                 ) {
                     __ut_result
                         .failed_test(&__ut_name, "tests.test_server_assist_shiritori_resident");
@@ -6467,6 +6904,511 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_wrong_start_breaks_chain (tests.test_server_assist_shiritori_resident.ApplyWordTest.test_wrong_start_breaks_chain)", "tests.test_server_assist_shiritori_resident.ApplyWordTest.test_wrong_start_breaks_chain", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_shiritori_resident",
+                "ResidentSettingsTest",
+                "test_disabled_and_bot_ignored",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_shiritori_resident",
+                "ResidentSettingsTest",
+                "test_feature_is_discovered",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_shiritori_resident",
+                "ResidentSettingsTest",
+                "test_messages_flow_silently_until_break",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_shiritori_resident",
+                "ResidentSettingsTest",
+                "test_non_kana_and_other_channels_ignored",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_shiritori_resident",
+                "ResidentSettingsTest",
+                "test_settings_round_trip",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_shiritori_resident",
+                        "ResidentSettingsTest",
+                        "test_disabled_and_bot_ignored",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_disabled_and_bot_ignored (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_disabled_and_bot_ignored)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_disabled_and_bot_ignored (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_disabled_and_bot_ignored)", "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_disabled_and_bot_ignored", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ResidentSettingsTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_disabled_and_bot_ignored".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_disabled_and_bot_ignored(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_disabled_and_bot_ignored (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_disabled_and_bot_ignored)", "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_disabled_and_bot_ignored", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_shiritori_resident",
+                        "ResidentSettingsTest",
+                        "test_feature_is_discovered",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_feature_is_discovered (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_feature_is_discovered)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_feature_is_discovered (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_feature_is_discovered)", "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_feature_is_discovered", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ResidentSettingsTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_feature_is_discovered".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_feature_is_discovered();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_feature_is_discovered (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_feature_is_discovered)", "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_feature_is_discovered", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_shiritori_resident",
+                        "ResidentSettingsTest",
+                        "test_messages_flow_silently_until_break",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_messages_flow_silently_until_break (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_messages_flow_silently_until_break)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_messages_flow_silently_until_break (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_messages_flow_silently_until_break)", "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_messages_flow_silently_until_break", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ResidentSettingsTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_messages_flow_silently_until_break".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_messages_flow_silently_until_break(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_messages_flow_silently_until_break (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_messages_flow_silently_until_break)", "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_messages_flow_silently_until_break", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_shiritori_resident",
+                        "ResidentSettingsTest",
+                        "test_non_kana_and_other_channels_ignored",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_non_kana_and_other_channels_ignored (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_non_kana_and_other_channels_ignored)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_non_kana_and_other_channels_ignored (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_non_kana_and_other_channels_ignored)", "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_non_kana_and_other_channels_ignored", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ResidentSettingsTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_non_kana_and_other_channels_ignored".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_non_kana_and_other_channels_ignored(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_non_kana_and_other_channels_ignored (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_non_kana_and_other_channels_ignored)", "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_non_kana_and_other_channels_ignored", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_shiritori_resident",
+                        "ResidentSettingsTest",
+                        "test_settings_round_trip",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_settings_round_trip (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_settings_round_trip)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_settings_round_trip (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_settings_round_trip)", "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_settings_round_trip", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ResidentSettingsTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_settings_round_trip".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_settings_round_trip(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_settings_round_trip (tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_settings_round_trip)", "tests.test_server_assist_shiritori_resident.ResidentSettingsTest.test_settings_round_trip", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

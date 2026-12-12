@@ -2,21 +2,15 @@
  "source": "core/game/trpg/store.py",
  "from": "python",
  "to": "rust",
- "total": 151,
- "full": 124,
- "partial": 23,
+ "total": 163,
+ "full": 135,
+ "partial": 25,
  "unsupported": [
-  {
-   "src": "core/game/trpg/store.py:28:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `__init__` has unannotated parameter(s): path"
-  },
   {
    "src": "core/game/trpg/store.py:63:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `put` has unannotated parameter(s): character"
+   "rule": "py-class-data",
+   "reason": "method `put` has unannotated parameter `character`"
   },
   {
    "src": "core/game/trpg/store.py:73:12",
@@ -79,6 +73,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/trpg/store.py:27:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "core/game/trpg/store.py:35:29",

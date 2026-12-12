@@ -241,7 +241,7 @@ impl Drop for __XlateRLockGuard {
 pub const API_NOT_CONFIGURED_MESSAGE: &str =
     "BOT_API_BASE_URL または BOT_API_KEY が設定されていません";
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct APIResponse {
     pub data: Value,
 }
@@ -263,13 +263,18 @@ impl APIResponse {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct APIError {
     pub message: String,
 }
 impl APIError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for APIError {
@@ -314,7 +319,7 @@ pub fn _json_default(value: &Value) -> Value {
     );
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Query {
     pub client: APIClient,
     pub payload: Value,
@@ -383,21 +388,23 @@ impl _Query {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _RPC {
     pub client: APIClient,
     pub name: String,
     pub params: Value,
 }
 impl _RPC {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            client: APIClient::__xlate_placeholder(),
+            name: String::new(),
+            params: serde_json::Value::Null,
+        }
+    }
     pub fn new(client: APIClient, name: String, params: Option<Value>) -> Self {
         let mut __this = Self {
-            client: APIClient::new(
-                String::new(),
-                String::new(),
-                serde_json::Value::Null,
-                0.0f64,
-            ),
+            client: APIClient::__xlate_placeholder(),
             name: String::new(),
             params: serde_json::Value::Null,
         };
@@ -431,7 +438,7 @@ impl _RPC {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct APIClient {
     pub base_url: String,
     pub api_key: String,

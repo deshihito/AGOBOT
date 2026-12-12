@@ -1,5 +1,17 @@
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -263,6 +275,12 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         format!("{}.0", __s)
     } else {
         __s
+    }
+}
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
     }
 }
 #[derive(Clone, Debug)]
@@ -1312,6 +1330,409 @@ fn __xlate_chr(__n: i64) -> String {
     }
 }
 
+// ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
+#[derive(Clone, Debug)]
+#[allow(dead_code)]
+struct __XlateCog {
+    meta: serde_json::Value,
+}
+#[allow(dead_code)]
+impl __XlateCog {
+    fn new(meta: serde_json::Value) -> Self {
+        Self { meta }
+    }
+    fn placeholder() -> Self {
+        Self {
+            meta: serde_json::Value::Null,
+        }
+    }
+    fn get_qualified_name(&self) -> String {
+        self.meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+    fn get_description(&self) -> String {
+        self.meta
+            .get("description")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+}
+impl PartialEq for __XlateCog {
+    fn eq(&self, __other: &Self) -> bool {
+        self.meta == __other.meta
+    }
+}
+impl std::fmt::Display for __XlateCog {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Cog {}>", self.get_qualified_name())
+    }
+}
+// Merge a base Cog's registration metadata with a subclass's own:
+// qualified_name/description come from the subclass; prefix and
+// app commands are inherited and overridden by name (keeping the
+// base position, as discord.py collects them through the MRO);
+// listeners accumulate base-first.
+#[allow(dead_code)]
+fn __xlate_cog_meta_merge(
+    __base: serde_json::Value,
+    __own: serde_json::Value,
+) -> serde_json::Value {
+    if __base.is_null() {
+        return __own;
+    }
+    let __merge_named = |__key: &str| -> serde_json::Value {
+        let mut __out: Vec<serde_json::Value> = Vec::new();
+        if let Some(__arr) = __base.get(__key).and_then(|__v| __v.as_array()) {
+            __out.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
+            for __item in __arr {
+                let __name = __item
+                    .get("name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default();
+                if let Some(__pos) = __out.iter().position(|__e| {
+                    __e.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        == __name
+                }) {
+                    __out[__pos] = __item.clone();
+                } else {
+                    __out.push(__item.clone());
+                }
+            }
+        }
+        serde_json::Value::Array(__out)
+    };
+    let mut __listeners: Vec<serde_json::Value> = Vec::new();
+    if let Some(__arr) = __base.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
+    }
+    if let Some(__arr) = __own.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
+    }
+    let mut __m = serde_json::Map::new();
+    __m.insert(
+        "qualified_name".to_string(),
+        __own
+            .get("qualified_name")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert(
+        "description".to_string(),
+        __own
+            .get("description")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert("commands".to_string(), __merge_named("commands"));
+    __m.insert("app_commands".to_string(), __merge_named("app_commands"));
+    __m.insert(
+        "listeners".to_string(),
+        serde_json::Value::Array(__listeners),
+    );
+    serde_json::Value::Object(__m)
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
+#[allow(dead_code)]
+impl __XlateCommandTree {
+    fn add_command(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __cmds = self.0.borrow_mut();
+        if __cmds.iter().any(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__cmds);
+            __xlate_raise(
+                "CommandAlreadyRegistered",
+                format!("Command '{}' already registered.", __name),
+            );
+        }
+        __cmds.push(__meta);
+    }
+    fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __cmds = self.0.borrow_mut();
+        if let Some(__pos) = __cmds.iter().position(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            Some(__cmds.remove(__pos))
+        } else {
+            None
+        }
+    }
+    fn get_commands(&self) -> Vec<serde_json::Value> {
+        self.0.borrow().clone()
+    }
+}
+impl PartialEq for __XlateCommandTree {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<CommandTree commands={}>", self.0.borrow().len())
+    }
+}
+#[allow(dead_code)]
+struct __XlateBotInner {
+    command_prefix: serde_json::Value,
+    cogs: Vec<serde_json::Value>,
+    commands: Vec<serde_json::Value>,
+    app_commands: std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
+    listeners: Vec<serde_json::Value>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateBot(std::rc::Rc<std::cell::RefCell<__XlateBotInner>>);
+#[allow(dead_code)]
+impl __XlateBot {
+    fn new(command_prefix: serde_json::Value, help_command: bool) -> Self {
+        let mut __commands: Vec<serde_json::Value> = Vec::new();
+        if help_command {
+            // discord.py's default help command, registered before
+            // any cog command (oracle-measured metadata).
+            let mut __m = serde_json::Map::new();
+            __m.insert("name".to_string(), serde_json::json!("help"));
+            __m.insert("aliases".to_string(), serde_json::json!([]));
+            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
+            __m.insert("brief".to_string(), serde_json::Value::Null);
+            __m.insert("description".to_string(), serde_json::json!(""));
+            __m.insert("usage".to_string(), serde_json::Value::Null);
+            __m.insert("hidden".to_string(), serde_json::json!(false));
+            __m.insert("enabled".to_string(), serde_json::json!(true));
+            __m.insert(
+                "params".to_string(),
+                serde_json::json!([{
+                    "name": "command",
+                    "annotation": "Optional[str]",
+                    "required": false,
+                    "has_default": true,
+                    "default": null,
+                }]),
+            );
+            __commands.push(serde_json::Value::Object(__m));
+        }
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
+            command_prefix,
+            cogs: Vec::new(),
+            commands: __commands,
+            app_commands: std::rc::Rc::new(std::cell::RefCell::new(Vec::new())),
+            listeners: Vec::new(),
+        })))
+    }
+    fn placeholder() -> Self {
+        Self::new(serde_json::Value::Null, false)
+    }
+    fn add_cog(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __b = self.0.borrow_mut();
+        if __b.cogs.iter().any(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__b);
+            __xlate_raise(
+                "ClientException",
+                format!("Cog named '{}' already loaded", __name),
+            );
+        }
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            __b.commands.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            __b.app_commands.borrow_mut().extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("listeners").and_then(|__v| __v.as_array()) {
+            for __l in __arr {
+                let mut __m = serde_json::Map::new();
+                __m.insert("cog".to_string(), serde_json::Value::String(__name.clone()));
+                __m.insert("event".to_string(), __l.clone());
+                __b.listeners.push(serde_json::Value::Object(__m));
+            }
+        }
+        __b.cogs.push(__meta);
+    }
+    fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __b = self.0.borrow_mut();
+        let __pos = __b.cogs.iter().position(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        })?;
+        let __meta = __b.cogs.remove(__pos);
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.commands.retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.app_commands.borrow_mut().retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        __b.listeners.retain(|__l| {
+            __l.get("cog")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                != __name
+        });
+        Some(__meta)
+    }
+    fn get_cog_meta(&self, __name: &str) -> Option<serde_json::Value> {
+        self.0
+            .borrow()
+            .cogs
+            .iter()
+            .find(|__c| {
+                __c.get("qualified_name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default()
+                    == __name
+            })
+            .cloned()
+    }
+    fn get_cogs(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        for __c in &__b.cogs {
+            let __name = __c
+                .get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                .to_string();
+            __m.insert(__name, __c.clone());
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_command_prefix(&self) -> serde_json::Value {
+        self.0.borrow().command_prefix.clone()
+    }
+    fn get_tree(&self) -> __XlateCommandTree {
+        __XlateCommandTree(self.0.borrow().app_commands.clone())
+    }
+    fn registration_snapshot(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("command_prefix".to_string(), __b.command_prefix.clone());
+        __m.insert(
+            "cogs".to_string(),
+            serde_json::Value::Array(
+                __b.cogs
+                    .iter()
+                    .map(|__c| {
+                        __c.get("qualified_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
+                    })
+                    .collect(),
+            ),
+        );
+        __m.insert(
+            "commands".to_string(),
+            serde_json::Value::Array(__b.commands.clone()),
+        );
+        __m.insert(
+            "app_commands".to_string(),
+            serde_json::Value::Array(__b.app_commands.borrow().clone()),
+        );
+        __m.insert(
+            "listeners".to_string(),
+            serde_json::Value::Array(__b.listeners.clone()),
+        );
+        serde_json::Value::Object(__m)
+    }
+}
+impl PartialEq for __XlateBot {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Bot cogs={}>", self.0.borrow().cogs.len())
+    }
+}
+// Opaque transport values: only their identity as command
+// callback parameters is modelled.
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateContext;
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateInteraction;
+impl std::fmt::Display for __XlateContext {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Context>")
+    }
+}
+impl std::fmt::Display for __XlateInteraction {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Interaction>")
+    }
+}
+
 // from __future__ import annotations (compile-time only)
 
 // import asyncio (mapped)
@@ -1428,13 +1849,18 @@ pub fn __data_TTS_SARASHINA_DEFAULT_VOICE() -> &'static String {
     DATA.get_or_init(|| crate::core::general::ai::sarashina::__data_DEFAULT_VOICE())
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct TTSError {
     pub message: String,
 }
 impl TTSError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for TTSError {
@@ -1443,7 +1869,7 @@ impl std::fmt::Display for TTSError {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct TTSSettings {
     pub speaker: i64,
     pub pitch: f64,
@@ -1631,7 +2057,717 @@ pub fn split_tts_text(text: String, limit: i64) -> Vec<String> {
 
 // UNIMPLEMENTED: function `clean_message_text` has unannotated parameter(s): message (core/vc/tts.py:150:0)
 
-// UNIMPLEMENTED: class TTSCog: inheritance from commands.Cog is not supported in v1 (core/vc/tts.py:162:0)
+pub struct TTSCog {
+    pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub voice_sessions: crate::core::vc::voice_session::VoiceSessionManager,
+    pub settings: HashMap<i64, TTSSettings>,
+    pub read_channels: HashMap<i64, i64>,
+    pub queues: HashMap<i64, Queue>,
+    pub workers: HashMap<i64, Task>,
+    pub _speakers: Option<Vec<Value>>,
+    pub _session: Option<ClientSession>,
+}
+impl TTSCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("TTSCog".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert(
+                    "listeners".to_string(),
+                    serde_json::Value::Array(vec![serde_json::Value::String(
+                        "on_message".to_string(),
+                    )]),
+                );
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            voice_sessions: VoiceSessionManager::__xlate_placeholder(),
+            settings: std::collections::HashMap::new(),
+            read_channels: std::collections::HashMap::new(),
+            queues: std::collections::HashMap::new(),
+            workers: std::collections::HashMap::new(),
+            _speakers: None,
+            _session: None,
+        }
+    }
+    pub fn new(bot: __XlateBot) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.bot = bot.clone();
+        __this.voice_sessions = get_manager(bot);
+        __this.settings = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.read_channels = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.queues = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.workers = serde_json::Value::Object(vec![].into_iter().collect());
+        __this._speakers = {
+            let _ = (());
+            None
+        };
+        __this._session = {
+            let _ = (());
+            None
+        };
+        __this._load_settings();
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "TTSCog".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
+    pub async fn cog_unload(&self) {
+        for task in self
+            .workers
+            .values()
+            .cloned()
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
+        {
+            task.cancel();
+        }
+        if self._session.is_some() && !(self._session.closed) {
+            (self._session.close()).await;
+        }
+    }
+    pub fn _load_settings(&self) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    let mut raw = serde_json::from_str::<serde_json::Value>(
+                        &std::fs::read_to_string(&__data_TTS_SETTINGS_PATH()).unwrap(),
+                    )
+                    .unwrap();
+                    for (user_id, value) in raw.as_object().unwrap().iter() {
+                        let mut engine = __str_of(&__get_or(
+                            &value,
+                            "engine",
+                            serde_json::to_value(&(TTS_ENGINE_VOICEVOX)).unwrap(),
+                        ));
+                        if !__data_TTS_ENGINES().contains(&engine) {
+                            engine = TTS_ENGINE_VOICEVOX.to_string();
+                        }
+                        let mut voice = __str_of(&__get_or(
+                            &value,
+                            "sarashina_voice",
+                            serde_json::to_value(&(__data_TTS_SARASHINA_DEFAULT_VOICE())).unwrap(),
+                        ));
+                        if !crate::core::general::ai::sarashina::__data_VOICES().contains(&(voice))
+                        {
+                            voice = __data_TTS_SARASHINA_DEFAULT_VOICE();
+                        }
+                        self.settings.insert(
+                            __xlate_parse_int(user_id),
+                            TTSSettings::new(
+                                (__get_or(
+                                    &value,
+                                    "speaker",
+                                    serde_json::to_value(&(TTS_DEFAULT_SPEAKER)).unwrap(),
+                                ) as i64),
+                                (__get_or(&value, "pitch", serde_json::to_value(&(0.0)).unwrap())
+                                    as f64),
+                                (__get_or(&value, "speed", serde_json::to_value(&(1.0)).unwrap())
+                                    as f64),
+                                engine,
+                                voice,
+                            ),
+                        );
+                    }
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "FileNotFoundError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> { None },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "TTS設定の読み込みに失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
+    }
+    pub fn _save_settings(&self) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_6: Option<()> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    {
+                        let __r = if true {
+                            std::fs::create_dir_all(
+                                &__data_TTS_SETTINGS_PATH()
+                                    .parent()
+                                    .unwrap_or(std::path::Path::new(""))
+                                    .to_path_buf(),
+                            )
+                        } else {
+                            std::fs::create_dir(
+                                &__data_TTS_SETTINGS_PATH()
+                                    .parent()
+                                    .unwrap_or(std::path::Path::new(""))
+                                    .to_path_buf(),
+                            )
+                        };
+                        match __r {
+                            Ok(()) => (),
+                            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => {
+                                ()
+                            }
+                            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+                        }
+                    };
+                    let mut tmp =
+                        __data_TTS_SETTINGS_PATH().with_extension(".tmp".trim_start_matches('.'));
+                    {
+                        let __s = &serde_json::to_string(&serde_json::Value::Object(
+                            self.settings
+                                .iter()
+                                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                                .collect::<Vec<_>>()
+                                .iter()
+                                .filter_map(|__comp_item| {
+                                    let (uid, cfg) = __comp_item.clone();
+                                    Some((
+                                        format!("{}", uid),
+                                        serde_json::to_value(&(asdict(cfg))).unwrap(),
+                                    ))
+                                })
+                                .collect::<serde_json::Map<_, _>>(),
+                        ))
+                        .unwrap();
+                        std::fs::write(&tmp, __s).unwrap();
+                        __s.chars().count() as i64
+                    };
+                    {
+                        std::fs::rename(&tmp, &__data_TTS_SETTINGS_PATH()).unwrap();
+                        std::path::PathBuf::from(&__data_TTS_SETTINGS_PATH())
+                    };
+                    None
+                }));
+            match __try_res_5 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_6 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger()
+                                        .exception(&format!("{}", "TTS設定の保存に失敗しました"));
+                                    None
+                                },
+                            ));
+                            match __h_res_8 {
+                                Ok(__hr) => {
+                                    __try_ret_6 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_7 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_7 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_7 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_7 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_6 {
+                return;
+            }
+        }
+    }
+    pub fn get_settings(&self, user_id: i64) -> TTSSettings {
+        {
+            let __v = (self.settings.get(&user_id).cloned()).clone();
+            if (__v).as_ref().is_some_and(|__x| true) {
+                __v.unwrap()
+            } else {
+                todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
+            }
+        }
+    }
+    pub async fn _speaker_name(&self, speaker: i64) -> String {
+        let mut speakers = (self._load_speakers()).await;
+        if {
+            let __cmp_9 = speaker;
+            (0 <= __cmp_9) && (__cmp_9 < ((speakers).len() as i64))
+        } && speakers[speaker as usize]
+        {
+            return format!("{}", speakers[speaker as usize]);
+        }
+        format!("話者ID {}", speaker)
+    }
+    pub async fn _voice_display(&self, cfg: TTSSettings) -> String {
+        if cfg.engine.as_str() == TTS_ENGINE_SARASHINA {
+            return format!("Sarashina（{}）", cfg.sarashina_voice);
+        }
+        (self._speaker_name(cfg.speaker)).await
+    }
+    pub async fn _apply_config(
+        &self,
+        user_id: i64,
+        speaker: Option<i64>,
+        pitch: Option<f64>,
+        speed: Option<f64>,
+        mut engine: Option<String>,
+        sarashina_voice: Option<String>,
+    ) -> String {
+        let mut cfg = todo!("UNIMPLEMENTED: keyword arguments are not supported");
+        if engine.is_some() {
+            engine = Some(engine.clone().unwrap().trim().to_string().to_lowercase());
+            if !__data_TTS_ENGINES().contains(&engine.clone().unwrap()) {
+                __xlate_raise(
+                    "ValueError",
+                    format!(
+                        "{}",
+                        "エンジンは voicevox か sarashina で指定してください。"
+                    ),
+                );
+            }
+            cfg.engine = engine.clone().unwrap().clone();
+        }
+        if sarashina_voice.is_some() {
+            cfg.sarashina_voice = resolve_sarashina_voice(sarashina_voice.clone().unwrap());
+        }
+        if speaker.is_some() {
+            let mut speakers = (self._load_speakers()).await;
+            if speakers
+                && !({
+                    let __cmp_10 = speaker.unwrap();
+                    (0 <= __cmp_10) && (__cmp_10 < ((speakers).len() as i64))
+                } && speakers[speaker.unwrap() as usize])
+            {
+                __xlate_raise("ValueError", format!("{}", format!("話者ID {} は使えません。設定画面では名前の一部（例: ずんだ）でも指定できます。", speaker.unwrap())));
+            }
+            if speaker.unwrap() < 0 {
+                __xlate_raise(
+                    "ValueError",
+                    format!("{}", "話者IDは0以上で指定してください。"),
+                );
+            }
+            cfg.speaker = speaker.unwrap();
+        }
+        if pitch.is_some() {
+            if !({
+                let __cmp_11 = pitch.unwrap();
+                ((__data_TTS_PITCH_RANGE()).0 <= __cmp_11)
+                    && (__cmp_11 <= (__data_TTS_PITCH_RANGE()).1)
+            }) {
+                __xlate_raise(
+                    "ValueError",
+                    format!(
+                        "{}",
+                        format!(
+                            "ピッチは {}〜{}（半音）で指定してください。",
+                            __xlate_pyformat_f64((__data_TTS_PITCH_RANGE()).0, "g"),
+                            __xlate_pyformat_f64((__data_TTS_PITCH_RANGE()).1, "g")
+                        )
+                    ),
+                );
+            }
+            cfg.pitch = pitch.unwrap();
+        }
+        if speed.is_some() {
+            if !({
+                let __cmp_12 = speed.unwrap();
+                ((TTS_SPEED_RANGE).0 <= __cmp_12) && (__cmp_12 <= (TTS_SPEED_RANGE).1)
+            }) {
+                __xlate_raise(
+                    "ValueError",
+                    format!(
+                        "{}",
+                        format!(
+                            "話速は {}〜{} で指定してください。",
+                            __xlate_pyformat_f64((TTS_SPEED_RANGE).0, "g"),
+                            __xlate_pyformat_f64((TTS_SPEED_RANGE).1, "g")
+                        )
+                    ),
+                );
+            }
+            cfg.speed = speed.unwrap();
+        }
+        self.settings.insert(user_id, cfg);
+        self._save_settings();
+        if cfg.engine.as_str() == TTS_ENGINE_SARASHINA {
+            return format!("🗣️ 読み上げ設定\nエンジン: **Sarashina**\n声: **{}**\nピッチ: **{}** 半音 / 話速: **{}** 倍", cfg.sarashina_voice, __xlate_pyformat_f64(cfg.pitch, "+g"), __xlate_pyformat_f64(cfg.speed, "g"));
+        }
+        format!(
+            "🗣️ 読み上げ設定\n話者: **{}**（ID {}）\nピッチ: **{}** 半音 / 話速: **{}** 倍",
+            (self._speaker_name(cfg.speaker)).await,
+            cfg.speaker,
+            __xlate_pyformat_f64(cfg.pitch, "+g"),
+            __xlate_pyformat_f64(cfg.speed, "g")
+        )
+    }
+    pub async fn _get_session(&self) -> ClientSession {
+        if self._session.is_none() || self._session.closed {
+            self._session = aiohttp.ClientSession();
+        }
+        (self._session).unwrap()
+    }
+    // UNIMPLEMENTED: function _load_speakers: return type annotation has no Rust equivalent in v1 (core/vc/tts.py:270:4)
+    pub async fn _synthesize(&self, text: String, speaker: i64) -> String {
+        let mut session = (self._get_session()).await;
+        let mut params = serde_json::Value::Object(
+            vec![
+                (
+                    ("speaker").to_string(),
+                    serde_json::to_value(&(speaker)).unwrap(),
+                ),
+                (("text").to_string(), serde_json::to_value(&(text)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        if (__data_TTS_API_KEY())
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty())
+        {
+            params["key"] = serde_json::to_value(&(__data_TTS_API_KEY())).unwrap();
+        }
+        // UNIMPLEMENTED: annotated assignment `data` has an unsupported type annotation (core/vc/tts.py:290:8)
+        // UNIMPLEMENTED: `for ... else` is unsupported (core/vc/tts.py:291:8)
+        // UNIMPLEMENTED: `for ... else` is unsupported (core/vc/tts.py:303:8)
+        let mut audio = ();
+        for _ in 0..5 {
+            // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/vc/tts.py:316:12)
+            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        }
+        if audio.is_none() {
+            __xlate_raise(
+                "TTSError|Exception|Exception",
+                format!("{}", "音声ファイルを取得できませんでした。"),
+            );
+        }
+        let (mut fd, mut path) = __xlate_mkstemp(Some(".mp3"), Some("tts_"), None, false);
+        // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/tts.py:325:8)
+        path
+    }
+    pub async fn _synthesize_sarashina(&self, text: String, voice: String) -> String {
+        // UNIMPLEMENTED: except handler for unmodeled exception `sarashina_ai.SarashinaHTTPError` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/tts.py:335:8)
+        let (mut fd, mut path) = __xlate_mkstemp(Some(".wav"), Some("tts_sarashina_"), None, false);
+        // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/tts.py:342:8)
+        path
+    }
+    pub async fn _synthesize_all(&self, text: String, cfg: TTSSettings) -> Vec<String> {
+        if cfg.engine.as_str() == TTS_ENGINE_SARASHINA {
+            let mut paths: Vec<String> = Vec::<String>::new();
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/tts.py:352:12)
+            return paths;
+        }
+        let mut chunks = split_tts_text(text, 100);
+        let mut results = (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        let mut errors = results
+            .into_iter()
+            .filter(|r| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            .map(|r| r)
+            .collect::<Vec<_>>();
+        if errors {
+            for r in results {
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                    {
+                        let _ = &self;
+                        TTSCog::_remove(r)
+                    };
+                }
+            }
+            __xlate_raise("Exception", format!("{}", errors[0 as usize]));
+        }
+        results.into_iter().collect::<Vec<_>>()
+    }
+    pub fn _remove(path: String) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_14: Option<()> = None;
+            let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_13 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    std::fs::remove_file(&path).unwrap();
+                    None
+                }));
+            match __try_res_13 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_14 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "OSError") {
+                            let __h_res_16 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().debug(&format!(
+                                        "読み上げ: 一時ファイルの削除に失敗しました: {}",
+                                        path
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_16 {
+                                Ok(__hr) => {
+                                    __try_ret_14 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_15 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_15 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_15 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_15 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_14 {
+                return;
+            }
+        }
+    }
+    // UNIMPLEMENTED: function `_play_file` has unannotated parameter(s): vc (core/vc/tts.py:377:4)
+    // UNIMPLEMENTED: function `enqueue` has unannotated parameter(s): guild (core/vc/tts.py:399:4)
+    // UNIMPLEMENTED: function `_worker` has unannotated parameter(s): guild (core/vc/tts.py:410:4)
+    // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/vc/tts.py:440:4)
+    pub async fn _ensure_connection(
+        &self,
+        r: crate::core::support::legacy::Responder,
+    ) -> Option<String> {
+        let mut guild = r.guild();
+        if guild.is_none() {
+            return Some("サーバーの中で実行してください。".to_string());
+        }
+        let mut vc = {
+            let _ = &guild;
+            ()
+        };
+        let mut channel = if vc.is_some() && vc.is_connected() {
+            {
+                let _ = &vc;
+                ()
+            }
+        } else {
+            ()
+        };
+        if channel.is_none() {
+            let mut voice = {
+                let _ = &r.user();
+                ()
+            };
+            channel = {
+                let _ = &voice;
+                ()
+            };
+        }
+        if channel.is_none() {
+            return Some("先にボイスチャンネルに参加してください。".to_string());
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `VoiceBusy` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/tts.py:470:8)
+        {
+            None
+        }
+    }
+    // UNIMPLEMENTED: return type of `_cleanup_tts` cannot be determined uniquely from its return statements (core/vc/tts.py:482:4)
+    // UNIMPLEMENTED: return type of `_start_impl` cannot be determined uniquely from its return statements (core/vc/tts.py:498:4)
+    pub async fn _stop_impl(&self, r: crate::core::support::legacy::Responder) {
+        let mut guild_id = r.guild().id;
+        let mut was_active = self
+            .read_channels
+            .remove(&guild_id)
+            .map(|__v| Some(__v))
+            .unwrap_or({
+                let _ = (());
+                None
+            })
+            .is_some();
+        let mut queue = self.queues.get(&guild_id).cloned();
+        if queue.is_some() {
+            while !(queue.empty()) {
+                queue.get_nowait();
+            }
+        }
+        let mut worker = self.workers.get(&guild_id).cloned();
+        if worker.is_some() && !(worker.done()) {
+            worker.cancel();
+            was_active = true;
+        }
+        let mut guild = r.guild();
+        let mut vc = if {
+            let _ = (guild);
+            false
+        } {
+            {
+                let _ = &guild;
+                ()
+            }
+        } else {
+            ()
+        };
+        if vc.is_some() {
+            remove_audio_source(vc, "tts", (), false);
+        }
+        (self
+            .voice_sessions
+            .release(guild_id, Some("tts".to_string()), "stop", (), (), true))
+        .await;
+        if was_active {
+            (r.send((), (), as_embed_v2(Some(we(Some(("🔇 読み上げを停止しました。VC には残っています（退出は `/vc` →「VC接続」の退出）。").to_string()), { None }, 16777215))), (), false, false, false, TRANSIENT_LOG_DELETE_AFTER_SECONDS)).await;
+        } else {
+            (r.send(
+                "読み上げは開始されていません。",
+                (),
+                (),
+                (),
+                true,
+                false,
+                false,
+                (),
+            ))
+            .await;
+        }
+    }
+    // UNIMPLEMENTED: return type of `_say_impl` cannot be determined uniquely from its return statements (core/vc/tts.py:537:4)
+    pub async fn _resolve_speaker(&self, mut value: String) -> i64 {
+        value = value.trim().to_string();
+        if (!value.is_empty() && value.chars().all(|__c| __c.is_numeric())) {
+            return __xlate_parse_int(&value);
+        }
+        let mut speakers = (self._load_speakers()).await;
+        if !(speakers) {
+            __xlate_raise(
+                "ValueError",
+                format!(
+                    "{}",
+                    "話者一覧を取得できませんでした。話者IDを数字で入力してください。"
+                ),
+            );
+        }
+        let mut matches = speakers
+            .into_iter()
+            .enumerate()
+            .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+            .collect::<Vec<_>>()
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (i, n) = __comp_item.clone();
+                if n && format!("{}", n)
+                    .to_lowercase()
+                    .contains(&value.to_lowercase())
+                {
+                    Some((i, format!("{}", n)))
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>();
+        if !(matches) {
+            __xlate_raise(
+                "ValueError",
+                format!("{}", format!("「{}」に当てはまる話者がいません。", value)),
+            );
+        }
+        if ((matches).len() as i64) == 1 {
+            return matches[0 as usize][0 as usize];
+        }
+        let mut listing = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().filter_map(|__comp_item| { let (i, n) = __comp_item.clone(); Some(format!("`{}` {}", i, n)) })).collect::<Vec<_>>().join("\n");
+        let mut more = if ((matches).len() as i64) > 25 {
+            format!("\n…ほか {} 件", ((matches).len() as i64) - 25)
+        } else {
+            "".to_string()
+        };
+        __xlate_raise(
+            "ValueError",
+            format!(
+                "{}",
+                format!(
+                    "「{}」は {} 件あります。IDで指定してください。\n{}{}",
+                    value,
+                    ((matches).len() as i64),
+                    listing,
+                    more
+                )
+            ),
+        );
+    }
+}
 
 // UNIMPLEMENTED: class TTSSettingsModal: inheritance from discord.ui.Modal is not supported in v1 (core/vc/tts.py:567:0)
 

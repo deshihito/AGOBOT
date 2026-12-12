@@ -748,6 +748,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -1389,6 +1398,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -3441,12 +3460,18 @@ pub fn __data_ROOT() -> &'static PathBuf {
     })
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _ThreadRecorder {
     pub result: Option<Value>,
     pub threads: Vec<Value>,
 }
 impl _ThreadRecorder {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            result: None,
+            threads: Vec::new(),
+        }
+    }
     pub fn new(result: Value) -> Self {
         let mut __this = Self {
             result: None,
@@ -3473,6 +3498,11 @@ pub struct ItemsPreparePngTest {
     pub __base: __XlateTestCase,
 }
 impl ItemsPreparePngTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3533,9 +3563,9 @@ impl ItemsPreparePngTest {
         __errs
     }
     pub async fn test_prepare_png_renders_off_loop_and_caches(&mut self) {
+        use crate::core::general::items::cog::ItemsView;
         use crate::core::general::items::cog::ITEMS_FILENAME;
-        // UNIMPLEMENTED: project import `core.general.items.cog` has unresolved symbol(s): ItemsView (tests/test_tothread_renders.py:40:8)
-        let mut view = ItemsView(
+        let mut view = ItemsView::new(
             __XlateNamespace::new(vec![(
                 "store".to_string(),
                 serde_json::to_value(&(__XlateObject::new())).unwrap(),
@@ -3562,6 +3592,11 @@ pub struct GardenLoadAsyncTest {
     pub __base: __XlateTestCase,
 }
 impl GardenLoadAsyncTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3623,7 +3658,7 @@ impl GardenLoadAsyncTest {
     }
     pub async fn test_load_async_renders_off_loop(&mut self) {
         // project import `core.general.garden` resolved via crate::
-        // UNIMPLEMENTED: project import `core.general.garden.cog` has unresolved symbol(s): GardenView (tests/test_tothread_renders.py:57:8)
+        use crate::core::general::garden::cog::GardenView;
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
         let mut store = crate::core::general::garden::garden::GardenStore::new(
@@ -3632,7 +3667,7 @@ impl GardenLoadAsyncTest {
             20,
             60.0,
         );
-        let mut view = GardenView(
+        let mut view = GardenView::new(
             __XlateNamespace::new(vec![(
                 "store".to_string(),
                 serde_json::to_value(&(store)).unwrap(),
@@ -3677,6 +3712,11 @@ pub struct MinesweeperRefreshTest {
     pub __base: __XlateTestCase,
 }
 impl MinesweeperRefreshTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3741,7 +3781,10 @@ impl MinesweeperRefreshTest {
         use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
         let mut board = MinesweeperBoard::new("easy".to_string(), __XlateRandom::new_seeded(42));
         let mut panel = BoardPanel(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]), board);
-        let mut recorder = _ThreadRecorder::new(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        let mut recorder = _ThreadRecorder::new({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_tothread_renders.py:79:8)
         recorder.assert_called_once_off_main(self);
         edit.assert_awaited_once();
@@ -3755,6 +3798,11 @@ pub struct Story54ThreadTest {
     pub __base: __XlateTestCase,
 }
 impl Story54ThreadTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3840,6 +3888,11 @@ pub struct BlackjackPrepareTest {
     pub __base: __XlateTestCase,
 }
 impl BlackjackPrepareTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3935,17 +3988,12 @@ impl BlackjackPrepareTest {
             .into_iter()
             .collect(),
         );
-        let mut store = __XlateNamespace::new(vec![(
-            "session".to_string(),
-            serde_json::to_value(&(|_key| session)).unwrap(),
-        )]);
+        let mut store =
+            __XlateNamespace::new(vec![("session".to_string(), serde_json::Value::Null)]);
         let mut cog = __XlateNamespace::new(vec![
             ("store".to_string(), serde_json::to_value(&(store)).unwrap()),
             ("bot".to_string(), serde_json::to_value(&(())).unwrap()),
-            (
-                "blackjack_final_state".to_string(),
-                serde_json::to_value(&(|_uid| ())).unwrap(),
-            ),
+            ("blackjack_final_state".to_string(), serde_json::Value::Null),
         ]);
         let mut view = BlackjackView(cog, 1);
         let mut recorder = _ThreadRecorder::new(

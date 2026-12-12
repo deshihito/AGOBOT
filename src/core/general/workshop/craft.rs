@@ -2428,7 +2428,7 @@ pub fn roll_outcome(recipe: &Value, rng: __XlateRandom, rare_boost: f64) -> (Str
 }
 
 pub fn consume_inputs(
-    mut store: ItemStore,
+    mut store: crate::core::general::items::items::ItemStore,
     user_id: String,
     item_a: String,
     item_b: String,
@@ -2494,7 +2494,7 @@ pub fn consume_inputs(
 }
 
 pub fn execute_craft(
-    mut store: ItemStore,
+    mut store: crate::core::general::items::items::ItemStore,
     user_id: String,
     item_a: String,
     item_b: String,

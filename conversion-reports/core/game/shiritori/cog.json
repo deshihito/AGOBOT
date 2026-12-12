@@ -2,8 +2,8 @@
  "source": "core/game/shiritori/cog.py",
  "from": "python",
  "to": "rust",
- "total": 451,
- "full": 401,
+ "total": 477,
+ "full": 425,
  "partial": 20,
  "unsupported": [
   {
@@ -49,10 +49,22 @@
    "reason": "method `accept` has unannotated parameter `uid`"
   },
   {
-   "src": "core/game/shiritori/cog.py:171:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from LobbyView is not supported in v1"
+   "src": "core/game/shiritori/cog.py:175:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:175:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .game attribute is unsupported"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:183:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_members_changed` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/shiritori/cog.py:196:8",
@@ -306,6 +318,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
   "unicode-normalization = \"0.1\""
  ]

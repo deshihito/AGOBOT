@@ -1708,6 +1708,16 @@ impl std::fmt::Display for HourlyProfile {
     }
 }
 impl HourlyProfile {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            averages: Vec::new(),
+            days: 0i64,
+            total: 0i64,
+            peak_hour: 0i64,
+            window_start: __XlateDate::new(1970, 1, 1),
+            window_end: __XlateDate::new(1970, 1, 1),
+        }
+    }
     pub fn new(
         averages: Vec<f64>,
         days: i64,

@@ -2,15 +2,21 @@
  "source": "tests/test_server_assist_automod_cross.py",
  "from": "python",
  "to": "rust",
- "total": 359,
- "full": 342,
- "partial": 13,
+ "total": 454,
+ "full": 432,
+ "partial": 17,
  "unsupported": [
   {
-   "src": "tests/test_server_assist_automod_cross.py:21:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_server_assist_automod_cross.py:24:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_automod_cross.py:29:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
   },
   {
    "src": "tests/test_server_assist_automod_cross.py:50:8",
@@ -49,6 +55,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_automod_cross.py:23:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_server_assist_automod_cross.py:49:8",

@@ -146,6 +146,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -4633,13 +4642,20 @@ pub use crate::core::vc::voice_media::FRAME_BYTES;
 
 // UNIMPLEMENTED: class FakeSource: field `frames` has no usable type annotation (from the __init__ parameter) (tests/test_voice_media.py:10:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeVoiceClient {
     pub source: Option<Value>,
     pub play_calls: i64,
     pub playing: bool,
 }
 impl FakeVoiceClient {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            source: None,
+            play_calls: 0i64,
+            playing: false,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             source: None,
@@ -4659,12 +4675,18 @@ impl FakeVoiceClient {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeReceiveSink {
     pub packets: Vec<Value>,
     pub cleaned: bool,
 }
 impl FakeReceiveSink {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            packets: Vec::new(),
+            cleaned: false,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             packets: Vec::new(),
@@ -4691,6 +4713,11 @@ pub struct SharedAudioSourceTest {
     pub __base: __XlateTestCase,
 }
 impl SharedAudioSourceTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

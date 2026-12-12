@@ -6150,7 +6150,10 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MarketCog (tests/test_items.py:27:0)
 
-pub fn _store(tmp: String, rng: Option<__XlateRandom>) -> ItemStore {
+pub fn _store(
+    tmp: String,
+    rng: Option<__XlateRandom>,
+) -> crate::core::general::items::items::ItemStore {
     crate::core::general::items::items::ItemStore::new(
         std::path::PathBuf::from(tmp).join("items.json"),
         Some({
@@ -6170,6 +6173,11 @@ pub struct DefinitionTest {
     pub __base: __XlateTestCase,
 }
 impl DefinitionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6520,6 +6528,11 @@ pub struct StoreTest {
     pub __base: __XlateTestCase,
 }
 impl StoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6872,11 +6885,16 @@ impl StoreTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeWallet {
     pub balances: HashMap<String, i64>,
 }
 impl _FakeWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            balances: std::collections::HashMap::new(),
+        }
+    }
     pub fn new(balances: HashMap<String, i64>) -> Self {
         let mut __this = Self {
             balances: std::collections::HashMap::new(),
@@ -6895,11 +6913,14 @@ impl _FakeWallet {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
     pub _cogs: Option<Value>,
 }
 impl _FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _cogs: None }
+    }
     pub fn new(cogs: Value) -> Self {
         let mut __this = Self { _cogs: None };
         __this._cogs = Some(cogs);
@@ -6914,6 +6935,11 @@ pub struct ShopFlowTest {
     pub __base: __XlateTestCase,
 }
 impl ShopFlowTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6963,7 +6989,11 @@ impl ShopFlowTest {
         &mut self,
         tmp: String,
         balances: HashMap<String, i64>,
-    ) -> (ItemsCog, _FakeWallet, ItemStore) {
+    ) -> (
+        crate::cogs::general::ItemsCog,
+        _FakeWallet,
+        crate::core::general::items::items::ItemStore,
+    ) {
         let mut wallet = _FakeWallet::new(balances);
         let mut store = _store(tmp, { None });
         let mut bot = _FakeBot::new(
@@ -7175,6 +7205,11 @@ pub struct FeePassMarketTest {
     pub __base: __XlateTestCase,
 }
 impl FeePassMarketTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7299,6 +7334,11 @@ pub struct BoxTest {
     pub __base: __XlateTestCase,
 }
 impl BoxTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7469,6 +7509,11 @@ pub struct RegistryTest {
     pub __base: __XlateTestCase,
 }
 impl RegistryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

@@ -1430,14 +1430,42 @@ pub fn jst_day(now: Option<__XlateDatetime>) -> String {
     .strftime(&"%Y-%m-%d")
 }
 
+#[derive(Clone)]
 pub struct OmikujiStore {
     pub _path: PathBuf,
     pub _lock: std::sync::Arc<__XlateRLock>,
     pub _entries: Value,
 }
 impl OmikujiStore {
-    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/general/omikuji/store.py:59:4)
-    pub fn _load(&self) -> Value {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _path: std::path::PathBuf::new(),
+            _lock: __XlateRLock::new(),
+            _entries: serde_json::Value::Null,
+        }
+    }
+    pub fn new(path: Value) -> Self {
+        let mut __this = Self {
+            _path: std::path::PathBuf::new(),
+            _lock: __XlateRLock::new(),
+            _entries: serde_json::Value::Null,
+        };
+        if path.is_none() {
+            path = {
+                let __v = (std::env::var(&"OMIKUJI_DATA_PATH").ok()).clone();
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                    __v.unwrap()
+                } else {
+                    _DEFAULT_PATH
+                }
+            };
+        }
+        __this._path = std::path::PathBuf::from(path);
+        __this._lock = __XlateRLock::new();
+        __this._entries = __this._load();
+        __this
+    }
+    pub fn _load(&mut self) -> Value {
         let mut raw = crate::core::support::data_paths::read_json(&(self._path));
         if (raw).as_ref().map_or(false, |__v| (__v.is_object()))
             && ({
@@ -1472,7 +1500,7 @@ impl OmikujiStore {
         }
         serde_json::Value::Object(vec![].into_iter().collect())
     }
-    pub fn _save(&self) {
+    pub fn _save(&mut self) {
         let mut payload = serde_json::Value::Object(
             vec![
                 (("version").to_string(), serde_json::to_value(&(1)).unwrap()),
@@ -1580,11 +1608,11 @@ impl OmikujiStore {
         format!("{}:{}", guild_id, user_id)
     }
     pub fn get_or_draw(
-        &self,
+        &mut self,
         guild_id: i64,
         user_id: i64,
         mut day: Option<String>,
-    ) -> (Fortune, bool) {
+    ) -> (crate::core::general::omikuji::fortunes::Fortune, bool) {
         day = Some({
             let __v = (day).clone();
             if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -1615,7 +1643,7 @@ impl OmikujiStore {
                 let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                     || -> Option<(Fortune, bool)> {
                         return Some((
-                            Fortune.from_dict(
+                            crate::core::general::omikuji::fortunes::Fortune::from_dict(
                                 (entry)
                                     .get("fortune")
                                     .unwrap_or_else(|| {

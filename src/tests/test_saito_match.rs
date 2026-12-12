@@ -1206,6 +1206,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -5610,6 +5620,11 @@ pub struct CardRenderTest {
     pub __base: __XlateTestCase,
 }
 impl CardRenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5713,6 +5728,11 @@ pub struct RelayFormatTest {
     pub __base: __XlateTestCase,
 }
 impl RelayFormatTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5794,6 +5814,7 @@ impl RelayFormatTest {
     }
 }
 
+#[derive(Clone, serde::Serialize)]
 pub struct _FakeSource {
     pub frame: Vec<u8>,
 }
@@ -5805,7 +5826,7 @@ impl _FakeSource {
         Self { frame }
     }
     pub fn read(&self) -> Vec<u8> {
-        self.frame
+        self.frame.clone()
     }
     pub fn is_opus(&self) -> bool {
         false
@@ -5817,6 +5838,11 @@ pub struct MixerTapTest {
     pub __base: __XlateTestCase,
 }
 impl MixerTapTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5943,12 +5969,18 @@ impl MixerTapTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeTextChannel {
     pub id: Option<Value>,
     pub sent: Vec<Value>,
 }
 impl _FakeTextChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: None,
+            sent: Vec::new(),
+        }
+    }
     pub fn new(channel_id: Value) -> Self {
         let mut __this = Self {
             id: None,
@@ -5963,11 +5995,14 @@ impl _FakeTextChannel {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeManager {
     pub _sessions: Option<Value>,
 }
 impl _FakeManager {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _sessions: None }
+    }
     pub fn new(sessions: Value) -> Self {
         let mut __this = Self { _sessions: None };
         __this._sessions = Some(sessions);
@@ -5984,6 +6019,11 @@ pub struct ChatRelayTest {
     pub __base: __XlateTestCase,
 }
 impl ChatRelayTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6254,6 +6294,11 @@ pub struct MembersPngTest {
     pub __base: __XlateTestCase,
 }
 impl MembersPngTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

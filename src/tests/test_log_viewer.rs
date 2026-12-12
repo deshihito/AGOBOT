@@ -315,6 +315,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4698,7 +4708,11 @@ pub const LOGS: &[&str] = &[
 pub fn _make_cog(
     logs: Vec<String>,
     with_buffer: bool,
-) -> (LogViewer, __XlateNamespace, Vec<String>) {
+) -> (
+    crate::core::support::log_viewer::cog::LogViewer,
+    __XlateNamespace,
+    Vec<String>,
+) {
     if with_buffer {
         let mut bot = __XlateNamespace::new(vec![(
             "log_buffer".to_string(),
@@ -4729,6 +4743,11 @@ pub struct LogsCommandTests {
     pub __base: __XlateTestCase,
 }
 impl LogsCommandTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

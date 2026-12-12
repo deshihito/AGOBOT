@@ -2942,13 +2942,19 @@ pub use crate::core::game::shogi::shogi_engine::ShogiGame;
 
 pub struct SelfDrawnPieceTest {
     pub __base: __XlateTestCase,
-    pub renderer: ShogiRenderer,
+    pub renderer: crate::core::game::shogi::cog::ShogiRenderer,
 }
 impl SelfDrawnPieceTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            renderer: ShogiRenderer::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            renderer: crate::core::game::shogi::cog::ShogiRenderer::new(),
+            renderer: ShogiRenderer::__xlate_placeholder(),
         };
         __this
     }

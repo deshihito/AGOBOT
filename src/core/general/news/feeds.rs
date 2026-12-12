@@ -817,13 +817,18 @@ pub fn __data_TOPICS() -> &'static HashMap<String, (String, String)> {
     DATA.get_or_init(|| HashMap::from([("top".to_string(), ("日本のニュース".to_string(), ("sourcecountry:JA sourcelang:japanese").to_string())), ("politics".to_string(), ("政治".to_string(), ("(politics OR government OR election OR parliament OR diplomacy) sourcelang:japanese").to_string())), ("business".to_string(), ("経済".to_string(), ("(economy OR market OR stocks OR trade OR inflation) sourcelang:japanese").to_string())), ("world".to_string(), ("国際".to_string(), ("(summit OR \"foreign minister\" OR ukraine OR \"middle east\" OR nato OR \"un security council\") sourcelang:japanese").to_string())), ("sports".to_string(), ("スポーツ".to_string(), ("(baseball OR soccer OR olympics OR \"world cup\" OR tennis) sourcelang:japanese").to_string())), ("disaster".to_string(), ("防災".to_string(), ("(earthquake OR typhoon OR tsunami OR flood OR evacuation) sourcecountry:JA sourcelang:japanese").to_string()))]))
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct RateLimited {
     pub message: String,
 }
 impl RateLimited {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for RateLimited {

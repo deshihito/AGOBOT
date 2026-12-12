@@ -4753,6 +4753,11 @@ pub struct HelpFooterTest {
     pub __base: __XlateTestCase,
 }
 impl HelpFooterTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4831,6 +4836,11 @@ pub struct GameFooterTest {
     pub __base: __XlateTestCase,
 }
 impl GameFooterTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4906,6 +4916,11 @@ pub struct UnoLobbyFooterTest {
     pub __base: __XlateTestCase,
 }
 impl UnoLobbyFooterTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

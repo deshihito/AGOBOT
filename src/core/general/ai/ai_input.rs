@@ -188,13 +188,18 @@ pub const DOCX_MIME: &str =
 pub const IMAGE_UNSUPPORTED_MESSAGE: &str =
     "選択中のモデルは画像入力に対応していません。画像対応モデルを選んでください。";
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct AttachmentInputError {
     pub message: String,
 }
 impl AttachmentInputError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for AttachmentInputError {

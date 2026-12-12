@@ -1002,7 +1002,7 @@ pub fn normalize(text: String) -> String {
     .to_lowercase()
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct InsiderGame {
     pub players: Vec<i64>,
     pub topic: Option<Value>,
@@ -1014,6 +1014,18 @@ pub struct InsiderGame {
     pub result: Option<String>,
 }
 impl InsiderGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: Vec::new(),
+            topic: None,
+            question_limit: 0i64,
+            answers_used: 0i64,
+            phase: String::new(),
+            guesser: None,
+            votes: std::collections::HashMap::new(),
+            result: None,
+        }
+    }
     pub fn new(
         players: Vec<i64>,
         topic: Option<String>,

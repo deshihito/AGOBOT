@@ -268,7 +268,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_karaoke")))
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct SessionMixin {}
 impl SessionMixin {
     pub fn __xlate_placeholder() -> Self {

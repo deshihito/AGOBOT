@@ -1256,10 +1256,10 @@ pub const REACTION_COLLISION: &str = "💥";
 
 pub const REACTION_WRONG: &str = "❌";
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct _Match {
     pub channel: Option<Value>,
-    pub session: NyokkiSession,
+    pub session: crate::core::game::nyokki::nyokki::NyokkiSession,
     pub lock: Option<Value>,
     pub panel_msg: Option<Value>,
     pub pending_message: Option<Value>,
@@ -1268,14 +1268,22 @@ pub struct _Match {
     pub over: bool,
 }
 impl _Match {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            channel: None,
+            session: NyokkiSession::__xlate_placeholder(),
+            lock: None,
+            panel_msg: None,
+            pending_message: None,
+            forced_end: false,
+            eliminated_now: Vec::new(),
+            over: false,
+        }
+    }
     pub fn new(channel: Value, session: NyokkiSession) -> Self {
         let mut __this = Self {
             channel: None,
-            session: crate::core::game::nyokki::nyokki::NyokkiSession::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                None,
-            ),
+            session: NyokkiSession::__xlate_placeholder(),
             lock: None,
             panel_msg: None,
             pending_message: None,
@@ -1285,7 +1293,10 @@ impl _Match {
         };
         __this.channel = Some(channel);
         __this.session = session;
-        __this.lock = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap());
+        __this.lock = Some({
+            let _ = (todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"));
+            serde_json::Value::Null
+        });
         __this.panel_msg = None;
         __this.pending_message = None;
         __this.forced_end = false;

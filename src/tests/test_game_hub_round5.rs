@@ -4638,6 +4638,11 @@ pub struct Round5HubTest {
     pub __base: __XlateTestCase,
 }
 impl Round5HubTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

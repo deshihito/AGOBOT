@@ -2,9 +2,9 @@
  "source": "core/game/doubt/cog.py",
  "from": "python",
  "to": "rust",
- "total": 255,
- "full": 208,
- "partial": 12,
+ "total": 333,
+ "full": 271,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/game/doubt/cog.py:5:0",
@@ -115,10 +115,22 @@
    "reason": "inheritance from LobbyView is not supported in v1"
   },
   {
-   "src": "core/game/doubt/cog.py:274:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `send_main_screen` has unannotated parameter(s): channel, game"
+   "src": "core/game/doubt/cog.py:279:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `safe_delete` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/doubt/cog.py:289:12",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/game/doubt/cog.py:292:21",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/game/doubt/cog.py:299:19",
@@ -285,6 +297,24 @@
    "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/game/doubt/cog.py:274:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `send_main_screen` inferred from same-module call sites/defaults: channel: __XlateNamespace, game: __XlateNamespace"
+  },
+  {
+   "src": "core/game/doubt/cog.py:280:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "core/game/doubt/cog.py:296:4",
    "node": "Function",
    "rule": "param-type-inference",
@@ -294,6 +324,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

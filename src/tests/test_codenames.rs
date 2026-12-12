@@ -5196,6 +5196,11 @@ pub struct BankAndSetupTest {
     pub __base: __XlateTestCase,
 }
 impl BankAndSetupTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5349,6 +5354,11 @@ pub struct HintTest {
     pub __base: __XlateTestCase,
 }
 impl HintTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5440,6 +5450,11 @@ pub struct GuessTest {
     pub __base: __XlateTestCase,
 }
 impl GuessTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5494,7 +5509,7 @@ impl GuessTest {
         }
         __errs
     }
-    pub fn make(&mut self, seed: i64) -> CodenamesGame {
+    pub fn make(&mut self, seed: i64) -> crate::core::game::codenames::codenames::CodenamesGame {
         let mut game = CodenamesGame::new("red".to_string(), __XlateRandom::new_seeded(seed));
         game.give_hint("red".to_string(), "ヒント".to_string(), 9);
         game

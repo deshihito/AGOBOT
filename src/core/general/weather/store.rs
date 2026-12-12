@@ -9,6 +9,8 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
@@ -346,14 +348,42 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("core.general.weather.store"))
 }
 
+#[derive(Clone)]
 pub struct WeatherUserStore {
     pub _path: PathBuf,
     pub _lock: std::sync::Arc<__XlateRLock>,
     pub _entries: HashMap<String, String>,
 }
 impl WeatherUserStore {
-    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/general/weather/store.py:28:4)
-    pub fn _load(&self) -> HashMap<String, String> {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _path: std::path::PathBuf::new(),
+            _lock: __XlateRLock::new(),
+            _entries: std::collections::HashMap::new(),
+        }
+    }
+    pub fn new(path: Value) -> Self {
+        let mut __this = Self {
+            _path: std::path::PathBuf::new(),
+            _lock: __XlateRLock::new(),
+            _entries: std::collections::HashMap::new(),
+        };
+        if path.is_none() {
+            path = {
+                let __v = (std::env::var(&"WEATHER_DATA_PATH").ok()).clone();
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                    __v.unwrap()
+                } else {
+                    _DEFAULT_PATH
+                }
+            };
+        }
+        __this._path = std::path::PathBuf::from(path);
+        __this._lock = __XlateRLock::new();
+        __this._entries = __this._load();
+        __this
+    }
+    pub fn _load(&mut self) -> HashMap<String, String> {
         let mut raw = crate::core::support::data_paths::read_json(&(self._path));
         if (raw).as_ref().map_or(false, |__v| (__v.is_object()))
             && ({
@@ -382,7 +412,7 @@ impl WeatherUserStore {
         }
         HashMap::new()
     }
-    pub fn _save(&self) {
+    pub fn _save(&mut self) {
         let mut payload = serde_json::Value::Object(
             vec![
                 (("version").to_string(), serde_json::to_value(&(1)).unwrap()),
@@ -489,7 +519,7 @@ impl WeatherUserStore {
             }
         }
     }
-    pub fn last_area(&self, user_id: i64) -> Option<String> {
+    pub fn last_area(&mut self, user_id: i64) -> Option<String> {
         let __lock_4 = {
             let __l = (self._lock).clone();
             __l.acquire();
@@ -498,7 +528,7 @@ impl WeatherUserStore {
         return self._entries.get(&format!("{}", user_id)).cloned();
         drop(__lock_4);
     }
-    pub fn remember(&self, user_id: i64, office_code: String) {
+    pub fn remember(&mut self, user_id: i64, office_code: String) {
         let __lock_5 = {
             let __l = (self._lock).clone();
             __l.acquire();

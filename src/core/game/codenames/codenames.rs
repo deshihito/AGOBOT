@@ -967,7 +967,7 @@ pub fn other_team(team: String) -> String {
     .to_string()
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct CodenamesGame {
     pub rng: __XlateRandom,
     pub words: Option<Value>,
@@ -981,6 +981,20 @@ pub struct CodenamesGame {
     pub last_hint: (String, i64),
 }
 impl CodenamesGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            rng: __XlateRandom::new_seeded(0),
+            words: None,
+            key: None,
+            revealed: Vec::new(),
+            turn: String::new(),
+            phase: String::new(),
+            guesses_left: 0i64,
+            winner: None,
+            loser_reason: String::new(),
+            last_hint: (String::new(), 0i64),
+        }
+    }
     pub fn new(first_team: String, rng: __XlateRandom) -> Self {
         let mut __this = Self {
             rng: __XlateRandom::new_seeded(0),

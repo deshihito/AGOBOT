@@ -2,9 +2,9 @@
  "source": "tests/test_loop_silent_death.py",
  "from": "python",
  "to": "rust",
- "total": 187,
- "full": 150,
- "partial": 11,
+ "total": 206,
+ "full": 166,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_loop_silent_death.py:15:0",
@@ -19,22 +19,10 @@
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_loop_silent_death.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.radio` has unresolved symbol(s): RadioCog"
-  },
-  {
    "src": "tests/test_loop_silent_death.py:31:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `tests.test_radio` has unresolved symbol(s): use_temp_settings"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:32:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.test_voice_session` has unresolved symbol(s): make_bot"
   },
   {
    "src": "tests/test_loop_silent_death.py:35:0",
@@ -49,12 +37,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_loop_silent_death.py:65:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_cog` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_loop_silent_death.py:74:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -67,10 +49,10 @@
    "reason": "method `coro` has no rule"
   },
   {
-   "src": "tests/test_loop_silent_death.py:79:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_cog` cannot be determined uniquely from its return statements"
+   "src": "tests/test_loop_silent_death.py:82:21",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_loop_silent_death.py:89:8",
@@ -183,6 +165,42 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_loop_silent_death.py:65:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_cog` inferred as `SnsSupportMixin`"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:66:14",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:67:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:79:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_cog` inferred as `QuestSupportMixin`"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:80:14",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:81:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_loop_silent_death.py:111:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -223,6 +241,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

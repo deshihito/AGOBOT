@@ -872,11 +872,14 @@ pub const MIN_PLAYERS: i64 = 5;
 
 // UNIMPLEMENTED: class ReplayView: inheritance from GamePanelView is not supported in v1 (core/game/jinrou/views.py:361:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct GlobalChannelProxy {
     pub game: Option<Value>,
 }
 impl GlobalChannelProxy {
+    pub fn __xlate_placeholder() -> Self {
+        Self { game: None }
+    }
     pub fn new(game: Value) -> Self {
         let mut __this = Self { game: None };
         __this.game = Some(game);

@@ -1512,13 +1512,18 @@ pub fn quantize_tokens(amount: f64) -> f64 {
     )
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct TradeError {
     pub message: String,
 }
 impl TradeError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for TradeError {

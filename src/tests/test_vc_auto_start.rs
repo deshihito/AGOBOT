@@ -311,6 +311,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4710,7 +4720,7 @@ pub use crate::core::vc::auto_start::get_vc_auto_start_settings;
 pub use crate::core::vc::auto_start::plan_auto_start;
 pub use crate::core::vc::auto_start::VC_AUTO_START_SECTION;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeKV {
     pub data: Value,
 }
@@ -4735,7 +4745,7 @@ impl FakeKV {
     // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key (tests/test_vc_auto_start.py:44:4)
 }
 
-pub fn make_store() -> GuildSettings {
+pub fn make_store() -> crate::core::support::guild_settings::GuildSettings {
     crate::core::support::guild_settings::GuildSettings::new(FakeKV::new())
 }
 
@@ -4743,6 +4753,11 @@ pub struct SettingsTest {
     pub __base: __XlateTestCase,
 }
 impl SettingsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4957,6 +4972,11 @@ pub struct PlanTest {
     pub __base: __XlateTestCase,
 }
 impl PlanTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5047,7 +5067,7 @@ impl PlanTest {
     }
     pub fn test_all_off_plans_nothing(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            &(self.base(serde_json::Value::Object(vec![].into_iter().collect()))),
+            &(self.base(HashMap::new())),
             std::collections::HashSet::from(["music".to_string()]),
         );
         __xlate_assert_eq(
@@ -5081,11 +5101,10 @@ impl PlanTest {
     }
     pub fn test_active_feature_is_skipped_idempotently(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            &(self.base(serde_json::Value::Object(
-                vec![(("tts").to_string(), serde_json::to_value(&(true)).unwrap())]
-                    .into_iter()
-                    .collect(),
-            ))),
+            &(self.base(HashMap::from([(
+                "tts".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]))),
             std::collections::HashSet::from(["tts".to_string()]),
         );
         __xlate_assert_eq(
@@ -5119,14 +5138,10 @@ impl PlanTest {
     }
     pub fn test_music_panel_planned_even_when_music_is_owner(&mut self) {
         let (mut start, _) = plan_auto_start(
-            &(self.base(serde_json::Value::Object(
-                vec![(
-                    ("music_panel").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
-            ))),
+            &(self.base(HashMap::from([(
+                "music_panel".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]))),
             std::collections::HashSet::from(["music".to_string()]),
         );
         __xlate_assert_eq(
@@ -5143,14 +5158,10 @@ impl PlanTest {
     }
     pub fn test_global_without_room_is_reported_not_started(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            &(self.base(serde_json::Value::Object(
-                vec![(
-                    ("global").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
-            ))),
+            &(self.base(HashMap::from([(
+                "global".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]))),
             std::collections::HashSet::from(["music".to_string()]),
         );
         __xlate_assert_eq(
@@ -5187,20 +5198,13 @@ impl PlanTest {
     }
     pub fn test_global_with_room_is_planned(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            &(self.base(serde_json::Value::Object(
-                vec![
-                    (
-                        ("global").to_string(),
-                        serde_json::to_value(&(true)).unwrap(),
-                    ),
-                    (
-                        ("global_room").to_string(),
-                        serde_json::to_value(&("r")).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            ))),
+            &(self.base(HashMap::from([
+                ("global".to_string(), serde_json::to_value(&(true)).unwrap()),
+                (
+                    "global_room".to_string(),
+                    serde_json::Value::String(("r").to_string()),
+                ),
+            ]))),
             std::collections::HashSet::from(["music".to_string()]),
         );
         __xlate_assert_eq(
@@ -5234,7 +5238,7 @@ impl PlanTest {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMember {
     pub id: i64,
     pub bot: bool,
@@ -5258,7 +5262,7 @@ impl FakeMember {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeVoiceChannel {
     pub id: i64,
     pub guild: Option<Value>,
@@ -5266,6 +5270,14 @@ pub struct FakeVoiceChannel {
     pub members: Vec<FakeMember>,
 }
 impl FakeVoiceChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            guild: None,
+            name: String::new(),
+            members: Vec::new(),
+        }
+    }
     pub fn new(guild: Value, channel_id: i64) -> Self {
         let mut __this = Self {
             id: 0i64,
@@ -5294,7 +5306,7 @@ pub fn _view_text(view: &Value) -> String {
     out.join("\n")
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeTextChannel {
     pub id: i64,
     pub guild: Option<Value>,
@@ -5302,6 +5314,14 @@ pub struct FakeTextChannel {
     pub plain_contents: Vec<Value>,
 }
 impl FakeTextChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            guild: None,
+            sent: Vec::new(),
+            plain_contents: Vec::new(),
+        }
+    }
     pub fn new(guild: Value, channel_id: i64) -> Self {
         let mut __this = Self {
             id: 0i64,
@@ -5325,7 +5345,7 @@ impl FakeTextChannel {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub voice_client: Option<Value>,
@@ -5333,12 +5353,20 @@ pub struct FakeGuild {
     pub text_channel: FakeTextChannel,
 }
 impl FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            voice_client: None,
+            vc_channel: FakeVoiceChannel::__xlate_placeholder(),
+            text_channel: FakeTextChannel::__xlate_placeholder(),
+        }
+    }
     pub fn new(guild_id: i64) -> Self {
         let mut __this = Self {
             id: 0i64,
             voice_client: None,
-            vc_channel: FakeVoiceChannel::new(serde_json::Value::Null, 0i64),
-            text_channel: FakeTextChannel::new(serde_json::Value::Null, 0i64),
+            vc_channel: FakeVoiceChannel::__xlate_placeholder(),
+            text_channel: FakeTextChannel::__xlate_placeholder(),
         };
         __this.id = guild_id;
         __this.voice_client = None;
@@ -5351,7 +5379,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeSession {
     pub guild: Option<Value>,
     pub guild_id: Option<Value>,
@@ -5360,6 +5388,15 @@ pub struct FakeSession {
     pub channel_id: Option<Value>,
 }
 impl FakeSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            guild: None,
+            guild_id: None,
+            feature: String::new(),
+            shared_leases: serde_json::Value::Null,
+            channel_id: None,
+        }
+    }
     pub fn new(guild: Value, feature: String) -> Self {
         let mut __this = Self {
             guild: None,
@@ -5377,7 +5414,7 @@ impl FakeSession {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeTTSCog {
     pub read_channels: Value,
     pub calls: i64,
@@ -5401,7 +5438,7 @@ impl FakeTTSCog {
     // UNIMPLEMENTED: function `_start_impl` has unannotated parameter(s): r, channel (tests/test_vc_auto_start.py:190:4)
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeTranscriptionCog {
     pub sessions: Value,
     pub calls: i64,
@@ -5422,7 +5459,7 @@ impl FakeTranscriptionCog {
     // UNIMPLEMENTED: function `_transcribe_impl` has unannotated parameter(s): r, action, channel (tests/test_vc_auto_start.py:202:4)
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMusicCog {
     pub state: Value,
     pub calls: i64,
@@ -5444,12 +5481,18 @@ impl FakeMusicCog {
     // UNIMPLEMENTED: function `_panel_impl` has unannotated parameter(s): r (tests/test_vc_auto_start.py:215:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGlobalCog {
     pub manager: Option<Value>,
     pub calls: Vec<Value>,
 }
 impl FakeGlobalCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            manager: None,
+            calls: Vec::new(),
+        }
+    }
     pub fn new(manager: Value) -> Self {
         let mut __this = Self {
             manager: None,
@@ -5470,11 +5513,14 @@ impl FakeGlobalCog {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeManager {
     pub _session: Option<Value>,
 }
 impl FakeManager {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _session: None }
+    }
     pub fn new(session: Value) -> Self {
         let mut __this = Self { _session: None };
         __this._session = Some(session);
@@ -5485,12 +5531,18 @@ impl FakeManager {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeBot {
     pub _cogs: Option<Value>,
     pub voice_sessions: Option<Value>,
 }
 impl FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _cogs: None,
+            voice_sessions: None,
+        }
+    }
     pub fn new(cogs: Value, manager: Value) -> Self {
         let mut __this = Self {
             _cogs: None,
@@ -5519,19 +5571,34 @@ pub struct RunnerTest {
     pub user: FakeMember,
 }
 impl RunnerTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            store: None,
+            guild: FakeGuild::__xlate_placeholder(),
+            session: FakeSession::__xlate_placeholder(),
+            manager: FakeManager::__xlate_placeholder(),
+            tts: FakeTTSCog::__xlate_placeholder(),
+            transcribe: FakeTranscriptionCog::__xlate_placeholder(),
+            music: FakeMusicCog::__xlate_placeholder(),
+            global_cog: FakeGlobalCog::__xlate_placeholder(),
+            bot: FakeBot::__xlate_placeholder(),
+            user: FakeMember::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             store: None,
-            guild: FakeGuild::new(0i64),
-            session: FakeSession::new(serde_json::Value::Null, String::new()),
-            manager: FakeManager::new(serde_json::Value::Null),
-            tts: FakeTTSCog::new(serde_json::Value::Null, false),
-            transcribe: FakeTranscriptionCog::new(),
-            music: FakeMusicCog::new(),
-            global_cog: FakeGlobalCog::new(serde_json::Value::Null),
-            bot: FakeBot::new(serde_json::Value::Null, serde_json::Value::Null),
-            user: FakeMember::new(0i64, serde_json::Value::Null, false),
+            guild: FakeGuild::__xlate_placeholder(),
+            session: FakeSession::__xlate_placeholder(),
+            manager: FakeManager::__xlate_placeholder(),
+            tts: FakeTTSCog::__xlate_placeholder(),
+            transcribe: FakeTranscriptionCog::__xlate_placeholder(),
+            music: FakeMusicCog::__xlate_placeholder(),
+            global_cog: FakeGlobalCog::__xlate_placeholder(),
+            bot: FakeBot::__xlate_placeholder(),
+            user: FakeMember::__xlate_placeholder(),
         };
         __this
     }
@@ -5838,17 +5905,13 @@ impl RunnerTest {
         );
     }
     pub async fn test_starts_enabled_features_and_reports(&mut self) {
-        (self.enable(serde_json::Value::Object(
-            vec![
-                (("tts").to_string(), serde_json::to_value(&(true)).unwrap()),
-                (
-                    ("transcribe").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )))
+        (self.enable(HashMap::from([
+            ("tts".to_string(), serde_json::to_value(&(true)).unwrap()),
+            (
+                "transcribe".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+        ])))
         .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
@@ -5883,17 +5946,13 @@ impl RunnerTest {
     }
     pub async fn test_failure_is_isolated(&mut self) {
         self.tts.fail = true;
-        (self.enable(serde_json::Value::Object(
-            vec![
-                (("tts").to_string(), serde_json::to_value(&(true)).unwrap()),
-                (
-                    ("transcribe").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )))
+        (self.enable(HashMap::from([
+            ("tts".to_string(), serde_json::to_value(&(true)).unwrap()),
+            (
+                "transcribe".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+        ])))
         .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
@@ -5918,17 +5977,13 @@ impl RunnerTest {
     }
     pub async fn test_already_active_feature_not_restarted(&mut self) {
         self.session.feature = "tts".to_string();
-        (self.enable(serde_json::Value::Object(
-            vec![
-                (("tts").to_string(), serde_json::to_value(&(true)).unwrap()),
-                (
-                    ("transcribe").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )))
+        (self.enable(HashMap::from([
+            ("tts".to_string(), serde_json::to_value(&(true)).unwrap()),
+            (
+                "transcribe".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+        ])))
         .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
@@ -5946,11 +6001,10 @@ impl RunnerTest {
     }
     pub async fn test_no_humans_in_vc_skips(&mut self) {
         self.guild.vc_channel.members = vec![FakeMember::new(1, true)];
-        (self.enable(serde_json::Value::Object(
-            vec![(("tts").to_string(), serde_json::to_value(&(true)).unwrap())]
-                .into_iter()
-                .collect(),
-        )))
+        (self.enable(HashMap::from([(
+            "tts".to_string(),
+            serde_json::to_value(&(true)).unwrap(),
+        )])))
         .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
@@ -5962,11 +6016,10 @@ impl RunnerTest {
     }
     pub async fn test_exclusive_session_skips(&mut self) {
         self.session.feature = "record".to_string();
-        (self.enable(serde_json::Value::Object(
-            vec![(("tts").to_string(), serde_json::to_value(&(true)).unwrap())]
-                .into_iter()
-                .collect(),
-        )))
+        (self.enable(HashMap::from([(
+            "tts".to_string(),
+            serde_json::to_value(&(true)).unwrap(),
+        )])))
         .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
@@ -5977,11 +6030,10 @@ impl RunnerTest {
         );
     }
     pub async fn test_restore_suppression(&mut self) {
-        (self.enable(serde_json::Value::Object(
-            vec![(("tts").to_string(), serde_json::to_value(&(true)).unwrap())]
-                .into_iter()
-                .collect(),
-        )))
+        (self.enable(HashMap::from([(
+            "tts".to_string(),
+            serde_json::to_value(&(true)).unwrap(),
+        )])))
         .await;
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_vc_auto_start.py:323:8)
         __xlate_assert_eq(
@@ -5992,14 +6044,10 @@ impl RunnerTest {
         );
     }
     pub async fn test_global_without_room_reports_reason(&mut self) {
-        (self.enable(serde_json::Value::Object(
-            vec![(
-                ("global").to_string(),
-                serde_json::to_value(&(true)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        )))
+        (self.enable(HashMap::from([(
+            "global".to_string(),
+            serde_json::to_value(&(true)).unwrap(),
+        )])))
         .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
@@ -6021,20 +6069,13 @@ impl RunnerTest {
         );
     }
     pub async fn test_global_with_room_starts(&mut self) {
-        (self.enable(serde_json::Value::Object(
-            vec![
-                (
-                    ("global").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-                (
-                    ("global_room").to_string(),
-                    serde_json::to_value(&("room1")).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )))
+        (self.enable(HashMap::from([
+            ("global".to_string(), serde_json::to_value(&(true)).unwrap()),
+            (
+                "global_room".to_string(),
+                serde_json::Value::String(("room1").to_string()),
+            ),
+        ])))
         .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
@@ -6060,14 +6101,10 @@ impl RunnerTest {
     }
     pub async fn test_music_panel_self_started_is_not_duplicated(&mut self) {
         crate::core::vc::auto_start::note_self_started(42, "music_panel".to_string());
-        (self.enable(serde_json::Value::Object(
-            vec![(
-                ("music_panel").to_string(),
-                serde_json::to_value(&(true)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        )))
+        (self.enable(HashMap::from([(
+            "music_panel".to_string(),
+            serde_json::to_value(&(true)).unwrap(),
+        )])))
         .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
@@ -6078,14 +6115,10 @@ impl RunnerTest {
         );
     }
     pub async fn test_music_panel_posts_via_channel(&mut self) {
-        (self.enable(serde_json::Value::Object(
-            vec![(
-                ("music_panel").to_string(),
-                serde_json::to_value(&(true)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        )))
+        (self.enable(HashMap::from([(
+            "music_panel".to_string(),
+            serde_json::to_value(&(true)).unwrap(),
+        )])))
         .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
@@ -6101,6 +6134,11 @@ pub struct AcquireHookTest {
     pub __base: __XlateTestCase,
 }
 impl AcquireHookTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6200,7 +6238,7 @@ impl AcquireHookTest {
             guild.text_channel,
             false,
             30.0,
-            ((false) as f64),
+            (if (false) { 1.0 } else { 0.0 }),
             true,
         ))
         .await;
@@ -6217,7 +6255,7 @@ impl AcquireHookTest {
             guild.text_channel,
             false,
             30.0,
-            ((false) as f64),
+            (if (false) { 1.0 } else { 0.0 }),
             true,
         ))
         .await;

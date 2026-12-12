@@ -2,7 +2,7 @@
  "source": "core/vc/rec/deliver.py",
  "from": "python",
  "to": "rust",
- "total": 215,
+ "total": 214,
  "full": 175,
  "partial": 15,
  "unsupported": [
@@ -107,12 +107,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `discord.File` has no rule"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:122:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
   },
   {
    "src": "core/vc/rec/deliver.py:132:15",
@@ -247,6 +241,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

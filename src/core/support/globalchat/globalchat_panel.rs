@@ -168,13 +168,13 @@ pub const _PERMISSION_LABELS: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: class GlobalChatSettingsView: inheritance from discord.ui.View is not supported in v1 (core/support/globalchat/globalchat_panel.py:112:0)
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct GlobalChatSupportMixin {}
 impl GlobalChatSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: return type of `show_globalchat_settings` cannot be determined uniquely from its return statements (core/support/globalchat/globalchat_panel.py:210:4)
+    // UNIMPLEMENTED: function `show_globalchat_settings` has unannotated parameter(s): interaction (core/support/globalchat/globalchat_panel.py:210:4)
     // UNIMPLEMENTED: return type of `show_globalchat_moderation` cannot be determined uniquely from its return statements (core/support/globalchat/globalchat_panel.py:219:4)
 }
 

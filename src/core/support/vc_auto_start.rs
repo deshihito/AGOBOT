@@ -18,7 +18,7 @@ pub use crate::core::vc::auto_start::VC_AUTO_START_SECTION;
 
 // UNIMPLEMENTED: class VcAutoStartPanel: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/vc_auto_start.py:62:0)
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct VcAutoStartSupportMixin {}
 impl VcAutoStartSupportMixin {
     pub fn __xlate_placeholder() -> Self {

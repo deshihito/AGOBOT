@@ -771,7 +771,7 @@ pub fn __data_DIFFICULTIES() -> &'static Value {
     })
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct MinesweeperBoard {
     pub difficulty: String,
     pub rng: __XlateRandom,
@@ -783,6 +783,18 @@ pub struct MinesweeperBoard {
     pub cleared: bool,
 }
 impl MinesweeperBoard {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            difficulty: String::new(),
+            rng: __XlateRandom::new_seeded(0),
+            mines: std::collections::HashSet::new(),
+            opened: std::collections::HashSet::new(),
+            flags: std::collections::HashSet::new(),
+            started: false,
+            exploded: (),
+            cleared: false,
+        }
+    }
     pub fn new(difficulty: String, rng: __XlateRandom) -> Self {
         if !__data_DIFFICULTIES().get(&difficulty).is_some() {
             __xlate_raise(

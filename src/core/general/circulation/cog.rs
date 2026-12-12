@@ -2375,7 +2375,10 @@ pub fn _mining_embed(cog: CirculationCog, user_id: i64, result: Option<String>) 
 pub fn lottery_panel_content(
     cog: CirculationCog,
     user_id: i64,
-) -> (PanelHero, Vec<((), Vec<PanelRow>)>) {
+) -> (
+    crate::core::economy_image::PanelHero,
+    Vec<((), Vec<crate::core::economy_image::PanelRow>)>,
+) {
     let mut store = cog.lottery_store;
     let mut current = store.current_round();
     let mut closes_at = __XlateDatetime::fromisoformat(&current["closes_at"]);

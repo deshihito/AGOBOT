@@ -997,13 +997,18 @@ pub fn select_pending(records: &Value, now_ms: i64, limit: i64) -> Vec<(String, 
         .collect::<Vec<_>>()
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _OpFailed {
     pub message: String,
 }
 impl _OpFailed {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for _OpFailed {

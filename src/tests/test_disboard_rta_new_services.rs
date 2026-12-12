@@ -740,6 +740,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2782,6 +2792,11 @@ pub struct DicoallDetectionTest {
     pub __base: __XlateTestCase,
 }
 impl DicoallDetectionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2830,7 +2845,6 @@ impl DicoallDetectionTest {
         }
         __errs
     }
-    pub const DESCRIPTION: &'static str = "🎉 サーバーがリストの最上段に更新されました！\nサーバーリストのトップに正常に表示されています。\n以下のリンクから他の機能もご確認ください。";
     pub fn test_up_detected(&mut self) {
         let mut event = detect_event(make_message(
             DICOALL_BOT_ID,
@@ -2942,12 +2956,18 @@ impl DicoallDetectionTest {
             None,
         );
     }
+    pub const DESCRIPTION: &'static str = "🎉 サーバーがリストの最上段に更新されました！\nサーバーリストのトップに正常に表示されています。\n以下のリンクから他の機能もご確認ください。";
 }
 
 pub struct DCafeDetectionTest {
     pub __base: __XlateTestCase,
 }
 impl DCafeDetectionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2987,8 +3007,6 @@ impl DCafeDetectionTest {
         }
         __errs
     }
-    pub const TITLE: &'static str = "Discord Cafe | Discord掲示板";
-    pub const DESCRIPTION: &'static str = "サーバーの表示順位を上げました！";
     pub fn test_up_detected(&mut self) {
         let mut event = detect_event(make_message(
             DCAFE_BOT_ID,
@@ -3044,12 +3062,19 @@ impl DCafeDetectionTest {
             None,
         );
     }
+    pub const TITLE: &'static str = "Discord Cafe | Discord掲示板";
+    pub const DESCRIPTION: &'static str = "サーバーの表示順位を上げました！";
 }
 
 pub struct SharkBotDetectionTest {
     pub __base: __XlateTestCase,
 }
 impl SharkBotDetectionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3089,7 +3114,6 @@ impl SharkBotDetectionTest {
         }
         __errs
     }
-    pub const DESCRIPTION: &'static str = "✅ サーバーをUpしました！\n2時間後に再度Upできます。";
     pub fn test_up_detected(&mut self) {
         let mut event = detect_event(make_message(
             SHARKBOT_BOT_ID,
@@ -3142,12 +3166,18 @@ impl SharkBotDetectionTest {
             None,
         );
     }
+    pub const DESCRIPTION: &'static str = "✅ サーバーをUpしました！\n2時間後に再度Upできます。";
 }
 
 pub struct DsioDetectionTest {
     pub __base: __XlateTestCase,
 }
 impl DsioDetectionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3193,8 +3223,6 @@ impl DsioDetectionTest {
         }
         __errs
     }
-    pub const TITLE: &'static str = "Server Bumped!";
-    pub const DESCRIPTION: &'static str = "テストサーバー has been successfully bumped on discordservers.io\nNext bump available: 2時間後";
     pub fn test_bump_detected(&mut self) {
         let mut event = detect_event(make_message(
             DSIO_BOT_ID,
@@ -3263,12 +3291,19 @@ impl DsioDetectionTest {
             None,
         );
     }
+    pub const TITLE: &'static str = "Server Bumped!";
+    pub const DESCRIPTION: &'static str = "テストサーバー has been successfully bumped on discordservers.io\nNext bump available: 2時間後";
 }
 
 pub struct DiscomDetectionTest {
     pub __base: __XlateTestCase,
 }
 impl DiscomDetectionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3314,9 +3349,6 @@ impl DiscomDetectionTest {
         }
         __errs
     }
-    pub const TITLE: &'static str = "Discomサーバー掲示板";
-    pub const DESCRIPTION: &'static str =
-        "UPが成功しました！\nUPに成功しました！\n次回UP可能まで 約45分後";
     pub fn test_up_detected(&mut self) {
         let mut event = detect_event(make_message(
             DISCOM_BOT_ID,
@@ -3385,12 +3417,20 @@ impl DiscomDetectionTest {
             None,
         );
     }
+    pub const TITLE: &'static str = "Discomサーバー掲示板";
+    pub const DESCRIPTION: &'static str =
+        "UPが成功しました！\nUPに成功しました！\n次回UP可能まで 約45分後";
 }
 
 pub struct UnrelatedMessageTest {
     pub __base: __XlateTestCase,
 }
 impl UnrelatedMessageTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

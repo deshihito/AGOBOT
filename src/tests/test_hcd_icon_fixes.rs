@@ -4733,6 +4733,11 @@ pub struct IconUnificationTest {
     pub __base: __XlateTestCase,
 }
 impl IconUnificationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

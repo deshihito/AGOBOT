@@ -500,7 +500,7 @@ pub fn normalize(text: String) -> String {
 
 // UNIMPLEMENTED: function `eliminate_duplicates` has unannotated parameter(s): hints (core/game/justone/justone.py:40:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct JustOneSession {
     pub players: Vec<i64>,
     pub words: Vec<String>,
@@ -510,6 +510,16 @@ pub struct JustOneSession {
     pub guess: Option<String>,
 }
 impl JustOneSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: Vec::new(),
+            words: Vec::new(),
+            round_index: 0i64,
+            successes: 0i64,
+            hints: std::collections::HashMap::new(),
+            guess: None,
+        }
+    }
     pub fn new(players: Vec<i64>, words: Vec<String>) -> Self {
         let mut __this = Self {
             players: Vec::new(),

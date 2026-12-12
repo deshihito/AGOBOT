@@ -16,7 +16,9 @@ pub use crate::core::general::quick::cog::palette_actions;
 pub use crate::core::general::quick::cog::setup;
 pub use crate::core::general::quick::cog::QuickCog;
 pub use crate::core::general::quick::cog::QuickError;
+pub use crate::core::general::quick::cog::QuickParamModal;
+pub use crate::core::general::quick::cog::QuickParamPromptView;
 pub use crate::core::general::quick::cog::AUTOCOMPLETE_LIMIT;
-// UNIMPLEMENTED: project import `core.general.quick.cog` has unresolved symbol(s): annotations, logging, Any, discord, app_commands, commands, _send_ephemeral, dispatch_action, QuickParamModal, QuickParamPromptView (cogs/quick.py:10:0)
+// UNIMPLEMENTED: project import `core.general.quick.cog` has unresolved symbol(s): annotations, logging, Any, discord, app_commands, commands, _send_ephemeral, dispatch_action (cogs/quick.py:10:0)
 
 fn main() {}

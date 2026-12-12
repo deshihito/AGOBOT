@@ -2354,6 +2354,11 @@ pub struct VoiceGuidanceTest {
     pub __base: __XlateTestCase,
 }
 impl VoiceGuidanceTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2425,6 +2430,11 @@ pub struct GameHubEmbedTest {
     pub __base: __XlateTestCase,
 }
 impl GameHubEmbedTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2474,6 +2484,11 @@ pub struct QuickDeadEndTest {
     pub __base: __XlateTestCase,
 }
 impl QuickDeadEndTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2518,6 +2533,11 @@ pub struct GameGenreDescriptionTest {
     pub __base: __XlateTestCase,
 }
 impl GameGenreDescriptionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2560,6 +2580,11 @@ pub struct RootPanelTimeoutTest {
     pub __base: __XlateTestCase,
 }
 impl RootPanelTimeoutTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2601,6 +2626,11 @@ pub struct ContextMenuNameTest {
     pub __base: __XlateTestCase,
 }
 impl ContextMenuNameTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

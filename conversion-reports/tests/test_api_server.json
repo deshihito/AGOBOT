@@ -2,8 +2,8 @@
  "source": "tests/test_api_server.py",
  "from": "python",
  "to": "rust",
- "total": 213,
- "full": 152,
+ "total": 211,
+ "full": 150,
  "partial": 9,
  "unsupported": [
   {
@@ -379,6 +379,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

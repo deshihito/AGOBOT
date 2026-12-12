@@ -110,13 +110,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 
 // import threading (mapped)
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct APIError {
     pub message: String,
 }
 impl APIError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for APIError {
@@ -125,11 +130,14 @@ impl std::fmt::Display for APIError {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Result {
     pub data: Option<Value>,
 }
 impl _Result {
+    pub fn __xlate_placeholder() -> Self {
+        Self { data: None }
+    }
     pub fn new(data: Value) -> Self {
         let mut __this = Self { data: None };
         __this.data = Some(data);
@@ -137,13 +145,20 @@ impl _Result {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Query {
     pub contains_filters: Vec<Value>,
     pub op: String,
     pub window: Option<Value>,
 }
 impl _Query {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            contains_filters: Vec::new(),
+            op: String::new(),
+            window: None,
+        }
+    }
     pub fn new(db: Value, table: Value) -> Self {
         let mut __this = Self {
             contains_filters: Vec::new(),
@@ -238,7 +253,7 @@ impl _Query {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeKVSupabase {
     pub rows: Option<Value>,
     pub error: Option<Value>,
@@ -249,6 +264,17 @@ pub struct FakeKVSupabase {
     pub gate_started: Option<Value>,
 }
 impl FakeKVSupabase {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            rows: None,
+            error: None,
+            calls: Vec::new(),
+            gate: None,
+            gate_used: false,
+            gate_ops: serde_json::Value::Null,
+            gate_started: None,
+        }
+    }
     pub fn new(rows: Value, error: Value) -> Self {
         let mut __this = Self {
             rows: None,

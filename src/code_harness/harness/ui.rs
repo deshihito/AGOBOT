@@ -712,7 +712,7 @@ pub fn __data__RUNS_LOCK() -> &'static std::sync::Arc<__XlateLock> {
 }
 
 pub fn _start_run(
-    cfg: HarnessConfig,
+    cfg: crate::code_harness::harness::config::HarnessConfig,
     project: &PathBuf,
     task: String,
     profile_name: String,
@@ -851,7 +851,12 @@ pub fn _start_run(
     run_id
 }
 
-pub fn serve(cfg: HarnessConfig, cfg_path: &PathBuf, project: &PathBuf, port: i64) {
+pub fn serve(
+    cfg: crate::code_harness::harness::config::HarnessConfig,
+    cfg_path: &PathBuf,
+    project: &PathBuf,
+    port: i64,
+) {
     let mut state = serde_json::Value::Object(
         vec![
             (("cfg").to_string(), serde_json::to_value(&(cfg)).unwrap()),

@@ -5192,6 +5192,11 @@ pub struct DeckTest {
     pub __base: __XlateTestCase,
 }
 impl DeckTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5272,6 +5277,11 @@ pub struct GuessTest {
     pub __base: __XlateTestCase,
 }
 impl GuessTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

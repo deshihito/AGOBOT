@@ -2,7 +2,7 @@
  "source": "core/game/gambling/cog.py",
  "from": "python",
  "to": "rust",
- "total": 803,
+ "total": 801,
  "full": 751,
  "partial": 12,
  "unsupported": [
@@ -53,18 +53,6 @@
    "node": "Try",
    "rule": "py-try-await",
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "core/game/gambling/cog.py:150:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `cog` without a value is unsupported"
-  },
-  {
-   "src": "core/game/gambling/cog.py:151:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `user_id` without a value is unsupported"
   },
   {
    "src": "core/game/gambling/cog.py:159:4",

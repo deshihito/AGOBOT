@@ -917,7 +917,7 @@ pub fn normalize(text: String) -> String {
     .to_lowercase()
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct LieQuizSession {
     pub players: Vec<i64>,
     pub questions: Vec<(String, String)>,
@@ -929,6 +929,18 @@ pub struct LieQuizSession {
     pub votes: HashMap<i64, i64>,
 }
 impl LieQuizSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: Vec::new(),
+            questions: Vec::new(),
+            rng: __XlateRandom::new_seeded(0),
+            round_index: 0i64,
+            scores: std::collections::HashMap::new(),
+            lies: std::collections::HashMap::new(),
+            choices: Vec::new(),
+            votes: std::collections::HashMap::new(),
+        }
+    }
     pub fn new(
         players: Vec<i64>,
         questions: Vec<(String, String)>,

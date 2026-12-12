@@ -5946,6 +5946,11 @@ pub struct UsageStatsStoreTest {
     pub __base: __XlateTestCase,
 }
 impl UsageStatsStoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6397,6 +6402,11 @@ pub struct UsageStatsHelpersTest {
     pub __base: __XlateTestCase,
 }
 impl UsageStatsHelpersTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6578,6 +6588,11 @@ pub struct UsageStatsSafelyTest {
     pub __base: __XlateTestCase,
 }
 impl UsageStatsSafelyTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6622,6 +6637,11 @@ pub struct UsageStatsRegistrationTest {
     pub __base: __XlateTestCase,
 }
 impl UsageStatsRegistrationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

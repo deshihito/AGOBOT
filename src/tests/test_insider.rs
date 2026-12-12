@@ -5183,7 +5183,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 pub use crate::core::game::insider::insider::InsiderGame;
 pub use crate::core::game::insider::insider::TOPICS;
 
-pub fn make_game(seed: i64) -> InsiderGame {
+pub fn make_game(seed: i64) -> crate::core::game::insider::insider::InsiderGame {
     InsiderGame::new(
         vec![10, 20, 30, 40, 50],
         Some("ねこ".to_string()),
@@ -5196,6 +5196,11 @@ pub struct InsiderBankTest {
     pub __base: __XlateTestCase,
 }
 impl InsiderBankTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5271,6 +5276,11 @@ pub struct InsiderGameTest {
     pub __base: __XlateTestCase,
 }
 impl InsiderGameTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

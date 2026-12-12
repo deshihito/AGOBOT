@@ -1086,7 +1086,7 @@ pub const DIRECTIONS: (&str, &str, &str, &str) = ("up", "down", "left", "right")
 
 // UNIMPLEMENTED: function `_merge_line` has unannotated parameter(s): line (core/game/game2048/game2048.py:16:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Game2048 {
     pub rng: __XlateRandom,
     pub board: Option<Value>,
@@ -1095,6 +1095,15 @@ pub struct Game2048 {
     pub won: bool,
 }
 impl Game2048 {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            rng: __XlateRandom::new_seeded(0),
+            board: None,
+            score: 0i64,
+            moves: 0i64,
+            won: false,
+        }
+    }
     pub fn new(rng: __XlateRandom, board: Value) -> Self {
         let mut __this = Self {
             rng: __XlateRandom::new_seeded(0),

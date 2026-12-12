@@ -4653,13 +4653,20 @@ pub const SIO_COGS: (&str, &str, &str, &str) = (
 
 // UNIMPLEMENTED: return type of `_make_client` cannot be determined uniquely from its return statements (tests/test_voice_recv_patch.py:35:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeSession {
     pub behavior: Option<Value>,
     pub calls: Vec<Value>,
     pub ready: bool,
 }
 impl FakeSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            behavior: None,
+            calls: Vec::new(),
+            ready: false,
+        }
+    }
     pub fn new(behavior: Value) -> Self {
         let mut __this = Self {
             behavior: None,
@@ -4680,6 +4687,11 @@ pub struct PatchApplicationTest {
     pub __base: __XlateTestCase,
 }
 impl PatchApplicationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4782,6 +4794,11 @@ pub struct DaveMethodBehaviorTest {
     pub __base: __XlateTestCase,
 }
 impl DaveMethodBehaviorTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4871,15 +4888,13 @@ impl DaveMethodBehaviorTest {
         );
     }
     pub fn test_is_active_and_ready_with_session(&mut self) {
-        let mut session =
-            FakeSession::new(serde_json::to_value(&(|uid, args| Vec::<u8>::new())).unwrap());
+        let mut session = FakeSession::new(serde_json::Value::Null);
         let mut client = _make_client(Some(session), { None });
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_is_ready_prefers_is_e2ee_flag(&mut self) {
-        let mut session =
-            FakeSession::new(serde_json::to_value(&(|uid, args| Vec::<u8>::new())).unwrap());
+        let mut session = FakeSession::new(serde_json::Value::Null);
         let mut client = _make_client(
             Some(session),
             Some(serde_json::Value::Object(
@@ -4897,23 +4912,15 @@ impl DaveMethodBehaviorTest {
         client = _make_client(
             Some(session),
             Some(serde_json::Value::Object(
-                vec![(
-                    ("is_e2ee").to_string(),
-                    serde_json::to_value(&(|| true)).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
+                vec![(("is_e2ee").to_string(), serde_json::Value::Null)]
+                    .into_iter()
+                    .collect(),
             )),
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_silence_frame_passthrough_without_decrypt(&mut self) {
-        let mut session = FakeSession::new(
-            serde_json::to_value(
-                &(|uid, args| vec![100u8, 101u8, 99u8, 114u8, 121u8, 112u8, 116u8, 101u8, 100u8]),
-            )
-            .unwrap(),
-        );
+        let mut session = FakeSession::new(serde_json::Value::Null);
         let mut client = _make_client(Some(session), { None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

@@ -146,13 +146,20 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 
 // project import `core.general.circulation` resolved via crate::
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeKV {
     pub records: Option<Value>,
     pub deleted: Vec<Value>,
     pub set_calls: Vec<Value>,
 }
 impl FakeKV {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            records: None,
+            deleted: Vec::new(),
+            set_calls: Vec::new(),
+        }
+    }
     pub fn new(records: Value) -> Self {
         let mut __this = Self {
             records: None,
@@ -372,7 +379,7 @@ pub fn test_poll_cleans_broken_and_expired() {
 }
 
 pub fn test_poll_kv_failure_returns_zero() {
-    #[derive(Clone)]
+    #[derive(Clone, Debug, serde::Serialize)]
     pub struct DownKV {}
     impl DownKV {
         pub fn __xlate_placeholder() -> Self {

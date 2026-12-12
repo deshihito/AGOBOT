@@ -4719,6 +4719,11 @@ pub struct LogPointerRemovalTest {
     pub __base: __XlateTestCase,
 }
 impl LogPointerRemovalTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4786,6 +4791,11 @@ pub struct NotLoadedRecoveryTest {
     pub __base: __XlateTestCase,
 }
 impl NotLoadedRecoveryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4846,6 +4856,11 @@ pub struct CoinHelpTest {
     pub __base: __XlateTestCase,
 }
 impl CoinHelpTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4948,6 +4963,11 @@ pub struct ServerAssistHubRemovedTest {
     pub __base: __XlateTestCase,
 }
 impl ServerAssistHubRemovedTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5008,6 +5028,11 @@ pub struct GameCopyTest {
     pub __base: __XlateTestCase,
 }
 impl GameCopyTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5068,6 +5093,11 @@ pub struct SupportGenreTest {
     pub __base: __XlateTestCase,
 }
 impl SupportGenreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5126,6 +5156,11 @@ pub struct LanguageNoteTest {
     pub __base: __XlateTestCase,
 }
 impl LanguageNoteTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

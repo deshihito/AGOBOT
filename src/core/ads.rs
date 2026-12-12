@@ -428,7 +428,7 @@ pub const CACHE_TTL_SECONDS: f64 = 60.0;
 
 pub const HOUSE_SLOT_INTERVAL: i64 = 4;
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct Creative {
     pub name: String,
     pub text: String,

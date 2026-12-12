@@ -163,6 +163,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -2322,12 +2331,17 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `core.vc.globalvc` resolved via crate::
 
-// UNIMPLEMENTED: project import `tests.test_voice_session` has unresolved symbol(s): make_bot (tests/test_globalvc_watchdog.py:23:0)
+pub use crate::tests::test_voice_session::make_bot;
 
 pub struct IntervalDecisionTest {
     pub __base: __XlateTestCase,
 }
 impl IntervalDecisionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

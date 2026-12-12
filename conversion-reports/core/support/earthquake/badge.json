@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 102,
- "full": 95,
+ "full": 96,
  "partial": 4,
  "unsupported": [
-  {
-   "src": "core/support/earthquake/badge.py:15:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): FONT_PATH"
-  },
   {
    "src": "core/support/earthquake/badge.py:25:0",
    "node": "Function",

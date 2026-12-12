@@ -1,5 +1,7 @@
 //! ハイ＆ローの同点フロー（2026-11-07）: 同点→選択パネル→続ける/やめる/時間切れ。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -290,6 +292,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -2326,31 +2338,49 @@ pub use crate::core::game::highlow::highlow::HighLowGame;
 pub use crate::core::game::highlow::cog::HighLow;
 // UNIMPLEMENTED: project import `core.game.highlow.cog` has unresolved symbol(s): HighLowPanel (tests/test_highlow_tie_flow.py:8:0)
 
-// UNIMPLEMENTED: return type of `make_game` cannot be determined uniquely from its return statements (tests/test_highlow_tie_flow.py:11:0)
+pub fn make_game() -> crate::core::game::highlow::highlow::HighLowGame {
+    let mut game = crate::core::game::highlow::highlow::HighLowGame::__xlate_placeholder();
+    game.deck =
+        Some(serde_json::to_value(&(vec![(9, "♥".to_string()), (7, "♥".to_string())])).unwrap());
+    game.current = Some(serde_json::to_value(&((7, "♠".to_string()))).unwrap());
+    game.streak = 0;
+    game.finished = false;
+    game.cleared = false;
+    game.last_drawn = {
+        let _ = (());
+        None
+    };
+    game.last_outcome = {
+        let _ = (());
+        None
+    };
+    game
+}
 
 pub struct HighLowTieFlowTest {
     pub __base: __XlateTestCase,
-    pub guild: FakeGuild,
-    pub channel: FakeChannel,
-    pub owner: FakeMember,
-    pub cog: HighLow,
+    pub guild: crate::tests::game_fakes::FakeGuild,
+    pub channel: crate::tests::game_fakes::FakeChannel,
+    pub owner: crate::tests::game_fakes::FakeMember,
+    pub cog: crate::core::game::highlow::cog::HighLow,
 }
 impl HighLowTieFlowTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: FakeChannel::__xlate_placeholder(),
+            owner: FakeMember::__xlate_placeholder(),
+            cog: HighLow::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             guild: crate::tests::game_fakes::FakeGuild::new(0i64),
-            channel: crate::tests::game_fakes::FakeChannel::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                String::new(),
-            ),
-            owner: crate::tests::game_fakes::FakeMember::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-            ),
-            cog: crate::core::game::highlow::cog::HighLow::new(serde_json::Value::Null),
+            channel: FakeChannel::__xlate_placeholder(),
+            owner: FakeMember::__xlate_placeholder(),
+            cog: HighLow::__xlate_placeholder(),
         };
         __this
     }
@@ -2475,26 +2505,96 @@ impl HighLowTieFlowTest {
         });
         self.cog = HighLow::new(__XlateNamespace::new(vec![]));
     }
-    // UNIMPLEMENTED: return type of `_tie_panel` cannot be determined uniquely from its return statements (tests/test_highlow_tie_flow.py:30:4)
-    pub async fn test_tie_shows_choice_buttons_and_streak_kept(&mut self) {
-        let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
-        __xlate_assert_true(
-            __XlatePyVal::Bool((hasattr(tie_panel, "keep_going"))),
-            self.__base.long_message,
-            None,
+    pub async fn _tie_panel(
+        &mut self,
+    ) -> (
+        crate::core::game::highlow::highlow::HighLowGame,
+        crate::tests::game_fakes::FakeMessage,
+        Option<Value>,
+    ) {
+        let mut game = make_game();
+        let mut panel = HighLowPanel::new(self.cog, self.owner, game, "", (), "play");
+        let mut message = FakeMessage::new(
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
         );
-        __xlate_assert_true(
-            __XlatePyVal::Bool((hasattr(tie_panel, "stop_here"))),
-            self.__base.long_message,
-            None,
-        );
+        panel.message = message.clone();
+        let mut inter = FakeInteraction::new(self.owner, self.channel, message, {
+            let _ = (());
+            serde_json::Value::Null
+        });
+        (panel.high.callback(inter)).await;
+        let mut tie_panel = message.view;
+        {
+            let __v = match &(tie_panel) {
+                Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        (game, message, tie_panel)
+    }
+    pub async fn test_tie_shows_choice_buttons_and_streak_kept(&mut self) {
+        let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                ((tie_panel)
+                    .as_ref()
+                    .is_some_and(|__v| __v.get("keep_going").is_some())),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                ((tie_panel)
+                    .as_ref()
+                    .is_some_and(|__v| __v.get("stop_here").is_some())),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.streak) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((game.finished)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("同点").to_string()),
+            __XlatePyVal::Str((message.text()).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_tie_continue_resumes_play(&mut self) {
         let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
@@ -2511,8 +2611,11 @@ impl HighLowTieFlowTest {
             serde_json::Value::Null
         });
         (message.view.high.callback(inter2)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.streak) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_tie_stop_here_finishes(&mut self) {
@@ -2525,17 +2628,35 @@ impl HighLowTieFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.finished)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("ここでやめました").to_string()),
+            __XlatePyVal::Str((message.text()).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_tie_timeout_finishes_as_stop(&mut self) {
         let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
         (tie_panel.on_timeout()).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.finished)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("時間切れ").to_string()),
+            __XlatePyVal::Str((message.text()).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

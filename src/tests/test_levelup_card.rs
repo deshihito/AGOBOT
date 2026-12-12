@@ -5186,6 +5186,11 @@ pub struct LevelupCardThemeTest {
     pub __base: __XlateTestCase,
 }
 impl LevelupCardThemeTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5256,22 +5261,21 @@ impl LevelupCardThemeTest {
 pub struct LevelupCardPrefsTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub store: KVStore,
+    pub store: crate::core::support::storage::KVStore,
 }
 impl LevelupCardPrefsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: KVStore::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             tmp: __XlateTempDir::new(None, None, None, true, true),
-            store: crate::core::support::storage::KVStore::new(
-                String::new(),
-                serde_json::Value::Null,
-                None,
-                0.0f64,
-                0.0f64,
-                0.0f64,
-                false,
-            ),
+            store: KVStore::__xlate_placeholder(),
         };
         __this
     }
@@ -5381,7 +5385,7 @@ impl LevelupCardPrefsTest {
             10.0,
             5.0,
             60.0,
-            ((false) as f64),
+            (if (false) { 1.0 } else { 0.0 }),
         );
         crate::core::general::exp::levelup_card::set_store_for_tests(self.store);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
@@ -5444,6 +5448,11 @@ pub struct LevelupCardRenderThemeTest {
     pub __base: __XlateTestCase,
 }
 impl LevelupCardRenderThemeTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5571,6 +5580,11 @@ pub struct LevelupCardXpBarTest {
     pub __base: __XlateTestCase,
 }
 impl LevelupCardXpBarTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

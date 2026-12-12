@@ -319,6 +319,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4724,7 +4734,7 @@ pub use crate::core::support::command_control::IMAKITA_ACTION_ID;
 pub use crate::core::support::command_control::OMIKUJI_ACTION_ID;
 // UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): guard, guard_message (tests/test_command_control.py:23:0)
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeKV {
     pub data: Value,
 }
@@ -4749,7 +4759,7 @@ impl FakeKV {
     // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key (tests/test_command_control.py:53:4)
 }
 
-pub fn make_store() -> GuildSettings {
+pub fn make_store() -> crate::core::support::guild_settings::GuildSettings {
     crate::core::support::guild_settings::GuildSettings::new(FakeKV::new())
 }
 
@@ -4779,6 +4789,11 @@ pub struct SettingsTest {
     pub __base: __XlateTestCase,
 }
 impl SettingsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5106,6 +5121,11 @@ pub struct ModeTest {
     pub __base: __XlateTestCase,
 }
 impl ModeTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5272,6 +5292,11 @@ pub struct CheckTest {
     pub __base: __XlateTestCase,
 }
 impl CheckTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5691,11 +5716,14 @@ impl CheckTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeResponse {
     pub sent: Vec<Value>,
 }
 impl FakeResponse {
+    pub fn __xlate_placeholder() -> Self {
+        Self { sent: Vec::new() }
+    }
     pub fn new() -> Self {
         let mut __this = Self { sent: Vec::new() };
         __this.sent = Vec::<serde_json::Value>::new();
@@ -5709,18 +5737,25 @@ impl FakeResponse {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeInteraction {
     pub guild_id: i64,
     pub user: Option<Value>,
     pub response: FakeResponse,
 }
 impl FakeInteraction {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            guild_id: 0i64,
+            user: None,
+            response: FakeResponse::__xlate_placeholder(),
+        }
+    }
     pub fn new(guild_id: i64, user: Value) -> Self {
         let mut __this = Self {
             guild_id: 0i64,
             user: None,
-            response: FakeResponse::new(),
+            response: FakeResponse::__xlate_placeholder(),
         };
         __this.guild_id = guild_id;
         __this.user = Some(
@@ -5746,6 +5781,12 @@ pub struct GuardTest {
     pub store: Option<Value>,
 }
 impl GuardTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            store: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6021,6 +6062,12 @@ pub struct GuardMessageTest {
     pub store: Option<Value>,
 }
 impl GuardMessageTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            store: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6262,6 +6309,11 @@ pub struct PanelTest {
     pub __base: __XlateTestCase,
 }
 impl PanelTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6425,6 +6477,11 @@ pub struct RegistryTest {
     pub __base: __XlateTestCase,
 }
 impl RegistryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

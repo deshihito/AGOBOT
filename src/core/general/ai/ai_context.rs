@@ -1260,13 +1260,18 @@ pub fn __data__NOLINK_RE() -> &'static __XlatePattern {
 
 pub const _TRAILING: &str = ".,;:!?、。，．！？]}";
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ContextError {
     pub message: String,
 }
 impl ContextError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for ContextError {
@@ -1275,13 +1280,18 @@ impl std::fmt::Display for ContextError {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct LinkFetchError {
     pub message: String,
 }
 impl LinkFetchError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for LinkFetchError {
@@ -1290,7 +1300,7 @@ impl std::fmt::Display for LinkFetchError {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct ContextOptions {
     pub prompt: String,
     pub history: i64,
@@ -1332,7 +1342,7 @@ impl ContextOptions {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct LinkResult {
     pub url: String,
     pub final_url: String,
@@ -1408,7 +1418,7 @@ impl LinkResult {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct ContextResult {
     pub text: String,
     pub links: Vec<LinkResult>,
@@ -1493,9 +1503,9 @@ pub fn parse_options(prompt: String) -> ContextOptions {
     let mut history = 0;
     let mut r#match = __data__HISTORY_RE().search(&prompt);
     if (r#match).as_ref().is_some_and(|__x| true) {
-        history = if !(r#match.as_ref().unwrap().group(1)).is_empty() {
+        history = if !(r#match.clone().unwrap().group(1)).is_empty() {
             std::cmp::min(
-                __xlate_parse_int(&r#match.as_ref().unwrap().group(1)),
+                __xlate_parse_int(&r#match.clone().unwrap().group(1)),
                 MAX_HISTORY,
             )
         } else {
@@ -1783,7 +1793,7 @@ pub fn _decode(body: Vec<u8>, header_charset: Option<String>) -> String {
         re.IGNORECASE,
     );
     if (meta).as_ref().is_some_and(|__x| true) {
-        candidates.push(meta.as_ref().unwrap().group(1).decode("ascii", "ignore"));
+        candidates.push(meta.clone().unwrap().group(1).decode("ascii", "ignore"));
     }
     candidates.extend(vec![
         "utf-8".to_string(),

@@ -1523,7 +1523,7 @@ pub fn youtube_video_id(url: Option<String>) -> Option<String> {
         }
     });
     if (r#match).as_ref().is_some_and(|__x| true) {
-        Some(r#match.as_ref().unwrap().group(1))
+        Some(r#match.clone().unwrap().group(1))
     } else {
         {
             let _ = (());
@@ -1532,7 +1532,7 @@ pub fn youtube_video_id(url: Option<String>) -> Option<String> {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct AutoplayMixin {}
 impl AutoplayMixin {
     pub fn __xlate_placeholder() -> Self {
@@ -1603,7 +1603,7 @@ impl AutoplayMixin {
         }
     }
     // UNIMPLEMENTED: function `_autoplay_toggle_impl` has unannotated parameter(s): interaction (core/vc/music/autoplay.py:108:4)
-    pub async fn _autoplay_panel_impl(&self, r: Responder) {
+    pub async fn _autoplay_panel_impl(&self, r: crate::core::support::legacy::Responder) {
         // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): AutoplayHistoryView (core/vc/music/autoplay.py:137:8)
         let mut state = self.get_state(r.guild().id);
         let mut enabled = state.get("autoplay_enabled", false);
@@ -1671,7 +1671,7 @@ impl AutoplayMixin {
             return false;
         }
         let mut store = crate::core::vc::music::history::get_store();
-        store.maybe_flush();
+        store.__base.maybe_flush();
         let mut histories = members
             .iter()
             .map(|m| ((*m).id, store.user_tracks((*m).id)))

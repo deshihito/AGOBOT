@@ -4711,13 +4711,20 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 pub use crate::core::support::guild_settings::GuildSettings;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeKV {
     pub remote: Option<Value>,
     pub load_calls: i64,
     pub fail_loads: bool,
 }
 impl FakeKV {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            remote: None,
+            load_calls: 0i64,
+            fail_loads: false,
+        }
+    }
     pub fn new(remote: Value) -> Self {
         let mut __this = Self {
             remote: None,
@@ -4757,6 +4764,11 @@ pub struct ReloadTest {
     pub __base: __XlateTestCase,
 }
 impl ReloadTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

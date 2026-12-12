@@ -896,7 +896,7 @@ pub fn d1_endpoint() -> String {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct AutoplayResult {
     pub action: Value,
     pub source: String,

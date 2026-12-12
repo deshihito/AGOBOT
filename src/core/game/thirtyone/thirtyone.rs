@@ -119,7 +119,7 @@ pub const TARGET: i64 = 31;
 
 pub const MAX_STEP: i64 = 3;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ThirtyOneGame {
     pub players: Option<Value>,
     pub alive: Option<Value>,
@@ -131,6 +131,18 @@ pub struct ThirtyOneGame {
     pub winner: Option<Value>,
 }
 impl ThirtyOneGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: None,
+            alive: None,
+            total: 0i64,
+            turn_index: None,
+            eliminated: Vec::new(),
+            last_said: None,
+            finished: false,
+            winner: None,
+        }
+    }
     pub fn new(player_ids: Value) -> Self {
         let mut __this = Self {
             players: None,

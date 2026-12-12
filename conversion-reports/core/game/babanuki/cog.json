@@ -2,8 +2,8 @@
  "source": "core/game/babanuki/cog.py",
  "from": "python",
  "to": "rust",
- "total": 301,
- "full": 255,
+ "total": 327,
+ "full": 279,
  "partial": 13,
  "unsupported": [
   {
@@ -91,10 +91,22 @@
    "reason": "method `draw` has unannotated parameter `uid`"
   },
   {
-   "src": "core/game/babanuki/cog.py:169:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from LobbyView is not supported in v1"
+   "src": "core/game/babanuki/cog.py:173:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:173:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .game attribute is unsupported"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:183:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_members_changed` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/babanuki/cog.py:191:0",
@@ -282,6 +294,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

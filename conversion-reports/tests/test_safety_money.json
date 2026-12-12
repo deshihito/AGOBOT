@@ -244,7 +244,7 @@
    "src": "tests/test_safety_money.py:452:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (kwargs, args, cog, interaction, modal) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (interaction, kwargs, modal, args, cog) escape into enclosing scope"
   },
   {
    "src": "tests/test_safety_money.py:468:8",
@@ -607,6 +607,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

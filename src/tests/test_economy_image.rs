@@ -2538,6 +2538,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -6958,6 +6968,11 @@ pub struct RendererBasicsTest {
     pub __base: __XlateTestCase,
 }
 impl RendererBasicsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7243,6 +7258,11 @@ pub struct MoneyPanelImageTest {
     pub __base: __XlateTestCase,
 }
 impl MoneyPanelImageTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7387,6 +7407,11 @@ pub struct ItemsImageTest {
     pub __base: __XlateTestCase,
 }
 impl ItemsImageTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7568,6 +7593,11 @@ pub struct WorkshopImageTest {
     pub __base: __XlateTestCase,
 }
 impl WorkshopImageTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7604,7 +7634,13 @@ impl WorkshopImageTest {
         }
         __errs
     }
-    pub fn _cog(&mut self, tmp: String) -> (WorkshopCog, WorkshopStore) {
+    pub fn _cog(
+        &mut self,
+        tmp: String,
+    ) -> (
+        crate::core::general::workshop::cog::WorkshopCog,
+        crate::core::general::workshop::workshop::WorkshopStore,
+    ) {
         let mut item_store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -7618,10 +7654,7 @@ impl WorkshopImageTest {
             60.0,
         );
         let mut cog = crate::core::general::workshop::cog::WorkshopCog::new(
-            __XlateNamespace::new(vec![(
-                "get_cog".to_string(),
-                serde_json::to_value(&(|name| ())).unwrap(),
-            )]),
+            __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]),
             Some(workshop_store),
             Some(item_store),
         );
@@ -7712,6 +7745,11 @@ pub struct LotteryImageTest {
     pub __base: __XlateTestCase,
 }
 impl LotteryImageTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7748,7 +7786,10 @@ impl LotteryImageTest {
         }
         __errs
     }
-    pub fn _cog(&mut self, tmp: String) -> (__XlateNamespace, LotteryStore) {
+    pub fn _cog(
+        &mut self,
+        tmp: String,
+    ) -> (__XlateNamespace, crate::core::game::lottery::LotteryStore) {
         let mut store = crate::core::game::lottery::LotteryStore::new(
             std::path::PathBuf::from(tmp).join("lottery.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -7872,6 +7913,11 @@ pub struct RoleShopImageTest {
     pub __base: __XlateTestCase,
 }
 impl RoleShopImageTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

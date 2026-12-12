@@ -233,11 +233,18 @@ pub fn __data_FRAME_BYTES() -> &'static i64 {
     DATA.get_or_init(|| __floordiv(SAMPLE_RATE * FRAME_MS, 1000) * 2)
 }
 
+#[derive(Clone, serde::Serialize)]
 pub struct SpeechDetector {
     pub _vad: Option<Value>,
     pub _pending: Vec<u8>,
 }
 impl SpeechDetector {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _vad: None,
+            _pending: Vec::new(),
+        }
+    }
     pub fn new(aggressiveness: i64) -> Self {
         let mut __this = Self {
             _vad: None,

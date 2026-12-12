@@ -5610,11 +5610,14 @@ pub const _STATE_KEYS: (&str, &str, &str, &str, &str, &str, &str, &str, &str) = 
     "last_release_date",
 );
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Response {
     pub data: Option<Value>,
 }
 impl _Response {
+    pub fn __xlate_placeholder() -> Self {
+        Self { data: None }
+    }
     pub fn new(data: Value) -> Self {
         let mut __this = Self { data: None };
         __this.data = Some(data);
@@ -5622,13 +5625,20 @@ impl _Response {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _RpcCall {
     pub _client: Option<Value>,
     pub _name: Option<Value>,
     pub _params: Option<Value>,
 }
 impl _RpcCall {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _client: None,
+            _name: None,
+            _params: None,
+        }
+    }
     pub fn new(client: Value, name: Value, params: Value) -> Self {
         let mut __this = Self {
             _client: None,
@@ -5647,7 +5657,7 @@ impl _RpcCall {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _TableQuery {
     pub _client: Option<Value>,
     pub _table: Option<Value>,
@@ -5655,6 +5665,14 @@ pub struct _TableQuery {
     pub _filters: Vec<Value>,
 }
 impl _TableQuery {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _client: None,
+            _table: None,
+            _values: None,
+            _filters: Vec::new(),
+        }
+    }
     pub fn new(client: Value, table: Value) -> Self {
         let mut __this = Self {
             _client: None,
@@ -5714,7 +5732,7 @@ impl _TableQuery {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeDbClient {
     pub row: Option<Value>,
     pub fail_rpc: bool,
@@ -5786,6 +5804,15 @@ pub struct EconomyPoolDbTest {
     pub _env: Option<Value>,
 }
 impl EconomyPoolDbTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            _tmp: __XlateTempDir::new(None, None, None, true, true),
+            json_path: std::path::PathBuf::new(),
+            seed: serde_json::Value::Null,
+            _env: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5892,7 +5919,10 @@ impl EconomyPoolDbTest {
             std::fs::write(&self.json_path, __s).unwrap();
             __s.chars().count() as i64
         };
-        self._env = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        self._env = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         self._env.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }

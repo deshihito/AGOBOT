@@ -308,6 +308,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -4717,6 +4727,11 @@ pub struct GlobalBestRecordsTest {
     pub __base: __XlateTestCase,
 }
 impl GlobalBestRecordsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5027,6 +5042,11 @@ pub struct AllSectionsTest {
     pub __base: __XlateTestCase,
 }
 impl AllSectionsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5060,7 +5080,7 @@ impl AllSectionsTest {
         __errs
     }
     pub fn test_returns_only_matching_dict_sections_as_copies(&mut self) {
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct StubKV {}
         impl StubKV {
             pub fn __xlate_placeholder() -> Self {
@@ -5191,11 +5211,14 @@ impl AllSectionsTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeStore {
     pub _by_guild: Option<Value>,
 }
 impl FakeStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _by_guild: None }
+    }
     pub fn new(by_guild: Value) -> Self {
         let mut __this = Self { _by_guild: None };
         __this._by_guild = Some(by_guild);
@@ -5217,10 +5240,16 @@ pub struct GlobalLeaderboardTest {
     pub store: FakeStore,
 }
 impl GlobalLeaderboardTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            store: FakeStore::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            store: FakeStore::new(serde_json::Value::Null),
+            store: FakeStore::__xlate_placeholder(),
         };
         __this
     }
@@ -5378,7 +5407,10 @@ impl GlobalLeaderboardTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
     pub async fn test_global_board_uses_all_guilds(&mut self) {
-        let mut followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut followup = __XlateNamespace::new(vec![("send".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut interaction = __XlateNamespace::new(vec![
             ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
@@ -5431,7 +5463,10 @@ impl GlobalLeaderboardTest {
             .into_iter()
             .collect(),
         ));
-        let mut followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut followup = __XlateNamespace::new(vec![("send".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut interaction = __XlateNamespace::new(vec![
             ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (

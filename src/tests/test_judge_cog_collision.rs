@@ -2800,6 +2800,11 @@ pub struct JudgeCogCollisionTest {
     pub __base: __XlateTestCase,
 }
 impl JudgeCogCollisionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2965,7 +2970,10 @@ impl JudgeCogCollisionTest {
                         let mut judge = bot.get_cog_meta("JudgeCog");
                         let mut comment = bot.get_cog_meta("JudgeCommentCog");
                         self.assertIsInstance(judge, judgement.JudgeCog);
-                        self.assertIsInstance(comment, judge_comment.JudgeCommentCog);
+                        self.assertIsInstance(
+                            comment,
+                            crate::core::general::judge_comment::cog::JudgeCommentCog,
+                        );
                         let mut listener_names = comment
                             .get_listeners()
                             .into_iter()
@@ -3017,7 +3025,7 @@ impl JudgeCogCollisionTest {
                         self.assertIsInstance(bot.get_cog_meta("JudgeCog"), judgement.JudgeCog);
                         self.assertIsInstance(
                             bot.get_cog_meta("JudgeCommentCog"),
-                            judge_comment.JudgeCommentCog,
+                            crate::core::general::judge_comment::cog::JudgeCommentCog,
                         );
                         None
                     }));

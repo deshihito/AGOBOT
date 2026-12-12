@@ -1102,7 +1102,7 @@ pub const NAMESPACE: &str = "muted";
 pub struct Muted {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
-    pub store: KVStore,
+    pub store: crate::core::support::storage::KVStore,
     pub mute_tasks: HashMap<(i64, i64), __XlateDatetime>,
     pub admin_roles: HashMap<i64, i64>,
     pub embed_color: i64,

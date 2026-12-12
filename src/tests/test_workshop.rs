@@ -6171,7 +6171,7 @@ pub fn __data_T0() -> &'static __XlateDatetime {
     })
 }
 
-pub fn _item_store(tmp: String) -> ItemStore {
+pub fn _item_store(tmp: String) -> crate::core::general::items::items::ItemStore {
     crate::core::general::items::items::ItemStore::new(
         std::path::PathBuf::from(tmp).join("items.json"),
         Some(__XlateRandom::new_seeded(42)),
@@ -6188,6 +6188,11 @@ pub struct TierDefinitionTest {
     pub __base: __XlateTestCase,
 }
 impl TierDefinitionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6558,6 +6563,11 @@ pub struct ProductionTest {
     pub __base: __XlateTestCase,
 }
 impl ProductionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6819,6 +6829,11 @@ pub struct StreakTest {
     pub __base: __XlateTestCase,
 }
 impl StreakTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7037,6 +7052,11 @@ pub struct CommissionTest {
     pub __base: __XlateTestCase,
 }
 impl CommissionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7084,7 +7104,14 @@ impl CommissionTest {
         }
         __errs
     }
-    pub fn _setup(&mut self, tmp: String, tier: String) -> (ItemStore, WorkshopStore) {
+    pub fn _setup(
+        &mut self,
+        tmp: String,
+        tier: String,
+    ) -> (
+        crate::core::general::items::items::ItemStore,
+        crate::core::general::workshop::workshop::WorkshopStore,
+    ) {
         let mut item_store = _item_store(tmp);
         let mut store = _ws_store(tmp, ());
         store.add_machine("1".to_string(), tier, Some(__data_T0()));
@@ -7380,7 +7407,10 @@ impl CommissionTest {
     }
 }
 
-pub fn _raw_store(tmp: String, machines: Vec<Value>) -> WorkshopStore {
+pub fn _raw_store(
+    tmp: String,
+    machines: Vec<Value>,
+) -> crate::core::general::workshop::workshop::WorkshopStore {
     let mut path = std::path::PathBuf::from(tmp).join("workshop.json");
     {
         let __s = &serde_json::to_string(&serde_json::Value::Object(
@@ -7448,6 +7478,11 @@ pub struct DurabilityTest {
     pub __base: __XlateTestCase,
 }
 impl DurabilityTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7810,6 +7845,11 @@ pub struct MigrationTest {
     pub __base: __XlateTestCase,
 }
 impl MigrationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8059,6 +8099,11 @@ pub struct PersistenceTest {
     pub __base: __XlateTestCase,
 }
 impl PersistenceTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8202,11 +8247,16 @@ impl PersistenceTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeWallet {
     pub balances: HashMap<String, i64>,
 }
 impl _FakeWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            balances: std::collections::HashMap::new(),
+        }
+    }
     pub fn new(balances: HashMap<String, i64>) -> Self {
         let mut __this = Self {
             balances: std::collections::HashMap::new(),
@@ -8225,11 +8275,14 @@ impl _FakeWallet {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
     pub _cogs: Option<Value>,
 }
 impl _FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _cogs: None }
+    }
     pub fn new(cogs: Value) -> Self {
         let mut __this = Self { _cogs: None };
         __this._cogs = Some(cogs);
@@ -8244,6 +8297,11 @@ pub struct BuyMachineFlowTest {
     pub __base: __XlateTestCase,
 }
 impl BuyMachineFlowTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8290,7 +8348,11 @@ impl BuyMachineFlowTest {
         &mut self,
         tmp: String,
         balances: HashMap<String, i64>,
-    ) -> (WorkshopCog, _FakeWallet, WorkshopStore) {
+    ) -> (
+        crate::cogs::general::WorkshopCog,
+        _FakeWallet,
+        crate::core::general::workshop::workshop::WorkshopStore,
+    ) {
         let mut wallet = _FakeWallet::new(balances);
         let mut item_store = _item_store(tmp);
         let mut ws_store = _ws_store(tmp, ());
@@ -8485,6 +8547,11 @@ pub struct RegistryTest {
     pub __base: __XlateTestCase,
 }
 impl RegistryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

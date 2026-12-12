@@ -4616,13 +4616,20 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 pub use crate::core::general::user_names::display_name;
 // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): cached_display_name, fallback_name, resolve_display_names (tests/test_user_names.py:7:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeBot {
     pub _cached: Option<Value>,
     pub _fetched: Option<Value>,
     pub fetch_calls: Vec<Value>,
 }
 impl FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _cached: None,
+            _fetched: None,
+            fetch_calls: Vec::new(),
+        }
+    }
     pub fn new(cached: Value, fetched: Value) -> Self {
         let mut __this = Self {
             _cached: None,
@@ -4664,6 +4671,11 @@ pub struct UserNamesTest {
     pub __base: __XlateTestCase,
 }
 impl UserNamesTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

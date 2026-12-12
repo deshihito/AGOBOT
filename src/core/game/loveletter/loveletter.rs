@@ -767,7 +767,7 @@ pub fn card_name(rank: i64) -> String {
 
 // UNIMPLEMENTED: function build_deck: return type annotation has no Rust equivalent in v1 (core/game/loveletter/loveletter.py:44:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct LoveLetterGame {
     pub players: Option<Value>,
     pub rng: __XlateRandom,
@@ -788,6 +788,27 @@ pub struct LoveLetterGame {
     pub drawn: Option<Value>,
 }
 impl LoveLetterGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: None,
+            rng: __XlateRandom::new_seeded(0),
+            tokens: None,
+            round_no: 0i64,
+            game_winner: None,
+            last_round_winners: None,
+            burn: None,
+            removed: None,
+            deck: None,
+            hands: None,
+            discards: None,
+            alive: None,
+            protected: std::collections::HashSet::new(),
+            turn_index: None,
+            round_over: false,
+            round_winners: None,
+            drawn: None,
+        }
+    }
     pub fn new(player_ids: Value, rng: __XlateRandom) -> Self {
         let mut __this = Self {
             players: None,

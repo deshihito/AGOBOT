@@ -185,7 +185,336 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateColor {
+    value: i64,
+}
+impl __XlateColor {
+    fn new(value: i64) -> Self {
+        Self { value }
+    }
+    fn from_rgb(r: i64, g: i64, b: i64) -> Self {
+        Self {
+            value: (r << 16) + (g << 8) + b,
+        }
+    }
+    fn teal() -> Self {
+        Self::new(0x1abc9c)
+    }
+    fn dark_teal() -> Self {
+        Self::new(0x11806a)
+    }
+    fn green() -> Self {
+        Self::new(0x2ecc71)
+    }
+    fn dark_green() -> Self {
+        Self::new(0x1f8b4c)
+    }
+    fn blue() -> Self {
+        Self::new(0x3498db)
+    }
+    fn dark_blue() -> Self {
+        Self::new(0x206694)
+    }
+    fn purple() -> Self {
+        Self::new(0x9b59b6)
+    }
+    fn dark_purple() -> Self {
+        Self::new(0x71368a)
+    }
+    fn magenta() -> Self {
+        Self::new(0xe91e63)
+    }
+    fn dark_magenta() -> Self {
+        Self::new(0xad1457)
+    }
+    fn gold() -> Self {
+        Self::new(0xf1c40f)
+    }
+    fn dark_gold() -> Self {
+        Self::new(0xc27c0e)
+    }
+    fn orange() -> Self {
+        Self::new(0xe67e22)
+    }
+    fn dark_orange() -> Self {
+        Self::new(0xa84300)
+    }
+    fn red() -> Self {
+        Self::new(0xe74c3c)
+    }
+    fn dark_red() -> Self {
+        Self::new(0x992d22)
+    }
+    fn lighter_grey() -> Self {
+        Self::new(0x95a5a6)
+    }
+    fn dark_grey() -> Self {
+        Self::new(0x607d8b)
+    }
+    fn light_grey() -> Self {
+        Self::new(0x979c9f)
+    }
+    fn darker_grey() -> Self {
+        Self::new(0x546e7a)
+    }
+    fn og_blurple() -> Self {
+        Self::new(0x7289da)
+    }
+    fn blurple() -> Self {
+        Self::new(0x5865f2)
+    }
+    fn greyple() -> Self {
+        Self::new(0x99aab5)
+    }
+    fn dark_theme() -> Self {
+        Self::new(0x1a1a1e)
+    }
+    fn fuchsia() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn yellow() -> Self {
+        Self::new(0xfee75c)
+    }
+    fn brand_green() -> Self {
+        Self::new(0x57f287)
+    }
+    fn brand_red() -> Self {
+        Self::new(0xed4245)
+    }
+    fn pink() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn default() -> Self {
+        Self::new(0)
+    }
+    fn random() -> Self {
+        Self::new(0)
+    }
+}
+impl std::fmt::Display for __XlateColor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "#{:06x}", self.value)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateEmbed {
+    title: Option<String>,
+    description: Option<String>,
+    url: Option<String>,
+    color: Option<i64>,
+    timestamp: Option<String>,
+    footer: Option<serde_json::Value>,
+    image: Option<serde_json::Value>,
+    thumbnail: Option<serde_json::Value>,
+    author: Option<serde_json::Value>,
+    fields: Vec<serde_json::Value>,
+}
+impl __XlateEmbed {
+    fn new(
+        title: Option<String>,
+        description: Option<String>,
+        url: Option<String>,
+        color: Option<i64>,
+        timestamp: Option<String>,
+    ) -> Self {
+        Self {
+            title,
+            description,
+            url,
+            color,
+            timestamp,
+            footer: None,
+            image: None,
+            thumbnail: None,
+            author: None,
+            fields: Vec::new(),
+        }
+    }
+    fn add_field(&mut self, name: String, value: String, inline: bool) -> Self {
+        self.fields
+            .push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
+        self.clone()
+    }
+    fn insert_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index).max(0) as usize
+        } else {
+            (index as usize).min(self.fields.len())
+        };
+        self.fields.insert(
+            i,
+            serde_json::json!({ "inline": inline, "name": name, "value": value }),
+        );
+        self.clone()
+    }
+    fn set_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        self.fields[i] = serde_json::json!({ "inline": inline, "name": name, "value": value });
+        self.clone()
+    }
+    fn remove_field(&mut self, index: i64) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        if i < self.fields.len() {
+            self.fields.remove(i);
+        }
+        self.clone()
+    }
+    fn clear_fields(&mut self) -> Self {
+        self.fields.clear();
+        self.clone()
+    }
+    fn set_footer(&mut self, text: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        if let Some(t) = text {
+            m.insert("text".to_string(), serde_json::Value::String(t));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.footer = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn set_image(&mut self, url: String) -> Self {
+        self.image = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_thumbnail(&mut self, url: String) -> Self {
+        self.thumbnail = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_author(&mut self, name: String, url: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        m.insert("name".to_string(), serde_json::Value::String(name));
+        if let Some(u) = url {
+            m.insert("url".to_string(), serde_json::Value::String(u));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.author = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        if let Some(v) = &self.footer {
+            m.insert("footer".to_string(), v.clone());
+        }
+        if let Some(v) = &self.image {
+            m.insert("image".to_string(), v.clone());
+        }
+        if let Some(v) = &self.thumbnail {
+            m.insert("thumbnail".to_string(), v.clone());
+        }
+        if let Some(v) = &self.author {
+            m.insert("author".to_string(), v.clone());
+        }
+        if !self.fields.is_empty() {
+            m.insert(
+                "fields".to_string(),
+                serde_json::Value::Array(self.fields.clone()),
+            );
+        }
+        m.insert("flags".to_string(), serde_json::json!(0));
+        if let Some(c) = self.color {
+            m.insert("color".to_string(), serde_json::json!(c));
+        }
+        if let Some(t) = &self.timestamp {
+            m.insert(
+                "timestamp".to_string(),
+                serde_json::Value::String(t.clone()),
+            );
+        }
+        m.insert(
+            "type".to_string(),
+            serde_json::Value::String("rich".to_string()),
+        );
+        if let Some(d) = &self.description {
+            if !d.is_empty() {
+                m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String(d.clone()),
+                );
+            }
+        }
+        if let Some(u) = &self.url {
+            if !u.is_empty() {
+                m.insert("url".to_string(), serde_json::Value::String(u.clone()));
+            }
+        }
+        if let Some(t) = &self.title {
+            if !t.is_empty() {
+                m.insert("title".to_string(), serde_json::Value::String(t.clone()));
+            }
+        }
+        serde_json::Value::Object(m)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateSelectOption {
+    label: String,
+    value: String,
+    description: Option<String>,
+    emoji: Option<serde_json::Value>,
+    default: bool,
+}
+impl __XlateSelectOption {
+    fn new(
+        label: String,
+        value: String,
+        description: Option<String>,
+        emoji: Option<serde_json::Value>,
+        default: bool,
+    ) -> Self {
+        Self {
+            label,
+            value,
+            description,
+            emoji,
+            default,
+        }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        m.insert(
+            "label".to_string(),
+            serde_json::Value::String(self.label.clone()),
+        );
+        m.insert(
+            "value".to_string(),
+            serde_json::Value::String(self.value.clone()),
+        );
+        m.insert("default".to_string(), serde_json::json!(self.default));
+        if let Some(d) = &self.description {
+            m.insert(
+                "description".to_string(),
+                serde_json::Value::String(d.clone()),
+            );
+        }
+        if let Some(e) = &self.emoji {
+            m.insert("emoji".to_string(), e.clone());
+        }
+        serde_json::Value::Object(m)
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1414,6 +1743,1824 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
+
+// ===== discord.py UI runtime (2.7.1 payload semantics) =====
+pub fn __xlate_discord_auto_id() -> String {
+    use std::io::Read;
+    let mut __b = [0u8; 16];
+    let __ok = std::fs::File::open("/dev/urandom")
+        .and_then(|mut __f| __f.read_exact(&mut __b))
+        .is_ok();
+    if !__ok {
+        let __ns = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|__d| __d.as_nanos())
+            .unwrap_or(0);
+        __b[..16].copy_from_slice(&__ns.to_le_bytes());
+    }
+    __b.iter().map(|__x| format!("{:02x}", __x)).collect()
+}
+pub fn __xlate_discord_check_row(__row: Option<i64>) {
+    if let Some(__r) = __row {
+        if !(0..5).contains(&__r) {
+            __xlate_raise(
+                "ValueError",
+                "row cannot be negative or greater than or equal to 5".to_string(),
+            );
+        }
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+pub struct __XlatePartialEmoji {
+    name: String,
+    id: Option<i64>,
+    animated: bool,
+}
+#[allow(dead_code)]
+impl __XlatePartialEmoji {
+    pub fn new(name: String, animated: bool, id: Option<i64>) -> Self {
+        Self { name, id, animated }
+    }
+    pub fn from_str(__s: String) -> Self {
+        // PartialEmoji.from_str does not parse <:name:id> in 2.7.1;
+        // the whole string becomes the name (oracle-measured).
+        Self {
+            name: __s,
+            id: None,
+            animated: false,
+        }
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        let mut __m = serde_json::Map::new();
+        __m.insert(
+            "id".to_string(),
+            match self.id {
+                Some(__i) => serde_json::json!(__i),
+                None => serde_json::Value::Null,
+            },
+        );
+        __m.insert(
+            "name".to_string(),
+            serde_json::Value::String(self.name.clone()),
+        );
+        if self.animated {
+            __m.insert("animated".to_string(), serde_json::json!(true));
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_name(&self) -> String {
+        self.name.clone()
+    }
+    pub fn set_name(&mut self, __v: String) {
+        self.name = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.id
+    }
+    pub fn set_id(&mut self, __v: Option<i64>) {
+        self.id = __v;
+    }
+    pub fn get_animated(&self) -> bool {
+        self.animated
+    }
+    pub fn set_animated(&mut self, __v: bool) {
+        self.animated = __v;
+    }
+}
+impl std::fmt::Display for __XlatePartialEmoji {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self.id {
+            Some(__i) => {
+                if self.animated {
+                    write!(__f, "<a:{}:{}>", self.name, __i)
+                } else {
+                    write!(__f, "<:{}:{}>", self.name, __i)
+                }
+            }
+            None => write!(__f, "{}", self.name),
+        }
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+pub struct __XlateSelectDefaultValue {
+    id: i64,
+    kind: String,
+}
+#[allow(dead_code)]
+impl __XlateSelectDefaultValue {
+    pub fn new(id: i64, kind: String) -> Self {
+        Self { id, kind }
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        let mut __m = serde_json::Map::new();
+        __m.insert("id".to_string(), serde_json::json!(self.id));
+        __m.insert(
+            "type".to_string(),
+            serde_json::Value::String(self.kind.clone()),
+        );
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_id(&self) -> i64 {
+        self.id
+    }
+    pub fn set_id(&mut self, __v: i64) {
+        self.id = __v;
+    }
+    pub fn get_type(&self) -> String {
+        self.kind.clone()
+    }
+    pub fn set_type(&mut self, __v: String) {
+        self.kind = __v;
+    }
+}
+
+// ---- Button ----
+#[allow(dead_code)]
+pub struct __XlateButtonInner {
+    style: i64,
+    label: Option<String>,
+    disabled: bool,
+    custom_id: Option<String>,
+    url: Option<String>,
+    emoji: Option<__XlatePartialEmoji>,
+    row: Option<i64>,
+    rendered_row: Option<i64>,
+    sku_id: Option<i64>,
+    id: Option<i64>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateButton(std::rc::Rc<std::cell::RefCell<__XlateButtonInner>>);
+#[allow(dead_code)]
+impl __XlateButton {
+    pub fn new(
+        mut style: i64,
+        label: Option<String>,
+        disabled: bool,
+        mut custom_id: Option<String>,
+        url: Option<String>,
+        emoji: Option<__XlatePartialEmoji>,
+        row: Option<i64>,
+        sku_id: Option<i64>,
+        id: Option<i64>,
+    ) -> Self {
+        if custom_id.is_some() && (url.is_some() || sku_id.is_some()) {
+            __xlate_raise(
+                "TypeError",
+                "cannot mix both url or sku_id and custom_id with Button".to_string(),
+            );
+        }
+        if url.is_some() && sku_id.is_some() {
+            __xlate_raise("TypeError", "cannot mix both url and sku_id".to_string());
+        }
+        if url.is_none() && sku_id.is_none() && custom_id.is_none() {
+            custom_id = Some(__xlate_discord_auto_id());
+        }
+        if url.is_some() {
+            style = 5;
+        }
+        if sku_id.is_some() {
+            style = 6;
+        }
+        __xlate_discord_check_row(row);
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateButtonInner {
+                style,
+                label,
+                disabled,
+                custom_id,
+                url,
+                emoji,
+                row,
+                rendered_row: None,
+                sku_id,
+                id,
+            },
+        )))
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(2));
+        __m.insert("style".to_string(), serde_json::json!(__b.style));
+        __m.insert("disabled".to_string(), serde_json::json!(__b.disabled));
+        if let Some(__id) = __b.id {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        if let Some(__sku) = __b.sku_id {
+            if __sku != 0 {
+                __m.insert(
+                    "sku_id".to_string(),
+                    serde_json::Value::String(__sku.to_string()),
+                );
+            }
+        }
+        if let Some(__label) = &__b.label {
+            if !__label.is_empty() {
+                __m.insert(
+                    "label".to_string(),
+                    serde_json::Value::String(__label.clone()),
+                );
+            }
+        }
+        if let Some(__cid) = &__b.custom_id {
+            if !__cid.is_empty() {
+                __m.insert(
+                    "custom_id".to_string(),
+                    serde_json::Value::String(__cid.clone()),
+                );
+            }
+        }
+        if let Some(__url) = &__b.url {
+            if !__url.is_empty() {
+                __m.insert("url".to_string(), serde_json::Value::String(__url.clone()));
+            }
+        }
+        if let Some(__emoji) = &__b.emoji {
+            __m.insert("emoji".to_string(), __emoji.to_dict());
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_style(&self) -> i64 {
+        self.0.borrow().style
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.0.borrow_mut().style = __v;
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.0.borrow().label.clone()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.0.borrow_mut().label = __v;
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.0.borrow().disabled
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.0.borrow_mut().disabled = __v;
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        self.0.borrow().custom_id.clone()
+    }
+    pub fn set_custom_id(&self, __v: Option<String>) {
+        self.0.borrow_mut().custom_id = __v;
+    }
+    pub fn get_url(&self) -> Option<String> {
+        self.0.borrow().url.clone()
+    }
+    pub fn set_url(&self, __v: Option<String>) {
+        self.0.borrow_mut().url = __v;
+    }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
+        self.0.borrow().emoji.clone()
+    }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
+        self.0.borrow_mut().emoji = __v;
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.0.borrow().row
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        __xlate_discord_check_row(__v);
+        self.0.borrow_mut().row = __v;
+    }
+    pub fn get_sku_id(&self) -> Option<i64> {
+        self.0.borrow().sku_id
+    }
+    pub fn set_sku_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().sku_id = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().id
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().id = __v;
+    }
+    pub fn width(&self) -> i64 {
+        1
+    }
+    pub fn get_width(&self) -> i64 {
+        1
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Button(self)
+    }
+}
+impl PartialEq for __XlateButton {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateButton {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateButton {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __b = self.0.borrow();
+        write!(
+            __f,
+            "<Button style={} url={:?} disabled={} label={:?} emoji={:?} row={:?} sku_id={:?} id={:?}>",
+            __b.style,
+            __b.url,
+            if __b.disabled { "True" } else { "False" },
+            __b.label,
+            __b.emoji.as_ref().map(|__e| __e.to_string()),
+            __b.row,
+            __b.sku_id,
+            __b.id
+        )
+    }
+}
+
+// ---- Select (string / user / role / mentionable / channel) ----
+#[allow(dead_code)]
+pub struct __XlateSelectInner {
+    type_value: i64,
+    custom_id: String,
+    placeholder: Option<String>,
+    min_values: i64,
+    max_values: i64,
+    disabled: bool,
+    required: bool,
+    options: Vec<__XlateSelectOption>,
+    channel_types: Vec<i64>,
+    default_values: Vec<__XlateSelectDefaultValue>,
+    row: Option<i64>,
+    rendered_row: Option<i64>,
+    values: Vec<String>,
+    id: Option<i64>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateSelect(std::rc::Rc<std::cell::RefCell<__XlateSelectInner>>);
+#[allow(dead_code)]
+impl __XlateSelect {
+    pub fn new(
+        type_value: i64,
+        custom_id: Option<String>,
+        placeholder: Option<String>,
+        min_values: i64,
+        max_values: i64,
+        disabled: bool,
+        required: bool,
+        options: Vec<__XlateSelectOption>,
+        channel_types: Vec<i64>,
+        default_values: Vec<__XlateSelectDefaultValue>,
+        row: Option<i64>,
+        id: Option<i64>,
+    ) -> Self {
+        // discord.py Select stores row in a __slots__ attribute,
+        // bypassing the Item.row validation (oracle-measured:
+        // row=5 / row=-1 construct fine, add_item then errors).
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateSelectInner {
+                type_value,
+                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+                placeholder,
+                min_values,
+                max_values,
+                disabled,
+                required,
+                options,
+                channel_types,
+                default_values,
+                row,
+                rendered_row: None,
+                values: Vec::new(),
+                id,
+            },
+        )))
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __s = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(__s.type_value));
+        __m.insert(
+            "custom_id".to_string(),
+            serde_json::Value::String(__s.custom_id.clone()),
+        );
+        __m.insert("min_values".to_string(), serde_json::json!(__s.min_values));
+        __m.insert("max_values".to_string(), serde_json::json!(__s.max_values));
+        __m.insert("disabled".to_string(), serde_json::json!(__s.disabled));
+        __m.insert("required".to_string(), serde_json::json!(__s.required));
+        if let Some(__id) = __s.id {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        if let Some(__ph) = &__s.placeholder {
+            if !__ph.is_empty() {
+                __m.insert(
+                    "placeholder".to_string(),
+                    serde_json::Value::String(__ph.clone()),
+                );
+            }
+        }
+        if !__s.options.is_empty() {
+            __m.insert(
+                "options".to_string(),
+                serde_json::Value::Array(__s.options.iter().map(|__o| __o.to_dict()).collect()),
+            );
+        }
+        if !__s.channel_types.is_empty() {
+            __m.insert(
+                "channel_types".to_string(),
+                serde_json::Value::Array(
+                    __s.channel_types
+                        .iter()
+                        .map(|__t| serde_json::json!(__t))
+                        .collect(),
+                ),
+            );
+        }
+        if !__s.default_values.is_empty() {
+            __m.insert(
+                "default_values".to_string(),
+                serde_json::Value::Array(
+                    __s.default_values.iter().map(|__v| __v.to_dict()).collect(),
+                ),
+            );
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn append_option(&self, __option: __XlateSelectOption) {
+        let mut __s = self.0.borrow_mut();
+        if __s.options.len() >= 25 {
+            __xlate_raise(
+                "ValueError",
+                "maximum number of options already provided (25)".to_string(),
+            );
+        }
+        __s.options.push(__option);
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.0.borrow().custom_id.clone()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.0.borrow_mut().custom_id = __v;
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.0.borrow().placeholder.clone()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.0.borrow_mut().placeholder = __v;
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.0.borrow().min_values
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.0.borrow_mut().min_values = __v;
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.0.borrow().max_values
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.0.borrow_mut().max_values = __v;
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.0.borrow().disabled
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.0.borrow_mut().disabled = __v;
+    }
+    pub fn get_required(&self) -> bool {
+        self.0.borrow().required
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.0.borrow_mut().required = __v;
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.0.borrow().options.clone()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.0.borrow_mut().options = __v;
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.0.borrow().channel_types.clone()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.0.borrow_mut().channel_types = __v;
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.0.borrow().default_values.clone()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.0.borrow_mut().default_values = __v;
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.0.borrow().values.clone()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.0.borrow().row
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.0.borrow_mut().row = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().id
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().id = __v;
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Select(self)
+    }
+}
+impl PartialEq for __XlateSelect {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateSelect {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateSelect {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __s = self.0.borrow();
+        write!(
+            __f,
+            "<Select placeholder={:?} min_values={} max_values={} disabled={} id={:?}>",
+            __s.placeholder,
+            __s.min_values,
+            __s.max_values,
+            if __s.disabled { "True" } else { "False" },
+            __s.id
+        )
+    }
+}
+
+// ---- TextInput ----
+#[allow(dead_code)]
+pub struct __XlateTextInputInner {
+    style: i64,
+    label: Option<String>,
+    custom_id: String,
+    placeholder: Option<String>,
+    value: Option<String>,
+    required: bool,
+    min_length: Option<i64>,
+    max_length: Option<i64>,
+    row: Option<i64>,
+    rendered_row: Option<i64>,
+    id: Option<i64>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateTextInput(std::rc::Rc<std::cell::RefCell<__XlateTextInputInner>>);
+#[allow(dead_code)]
+impl __XlateTextInput {
+    pub fn new(
+        label: Option<String>,
+        style: i64,
+        custom_id: Option<String>,
+        placeholder: Option<String>,
+        default: Option<String>,
+        required: bool,
+        min_length: Option<i64>,
+        max_length: Option<i64>,
+        row: Option<i64>,
+        id: Option<i64>,
+    ) -> Self {
+        __xlate_discord_check_row(row);
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateTextInputInner {
+                style,
+                label,
+                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+                placeholder,
+                value: default,
+                required,
+                min_length,
+                max_length,
+                row,
+                rendered_row: None,
+                id,
+            },
+        )))
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(4));
+        __m.insert("style".to_string(), serde_json::json!(__t.style));
+        __m.insert(
+            "label".to_string(),
+            match &__t.label {
+                Some(__l) => serde_json::Value::String(__l.clone()),
+                None => serde_json::Value::Null,
+            },
+        );
+        __m.insert(
+            "custom_id".to_string(),
+            serde_json::Value::String(__t.custom_id.clone()),
+        );
+        __m.insert("required".to_string(), serde_json::json!(__t.required));
+        if let Some(__id) = __t.id {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        if let Some(__ph) = &__t.placeholder {
+            if !__ph.is_empty() {
+                __m.insert(
+                    "placeholder".to_string(),
+                    serde_json::Value::String(__ph.clone()),
+                );
+            }
+        }
+        if let Some(__v) = &__t.value {
+            if !__v.is_empty() {
+                __m.insert("value".to_string(), serde_json::Value::String(__v.clone()));
+            }
+        }
+        if let Some(__min) = __t.min_length {
+            if __min != 0 {
+                __m.insert("min_length".to_string(), serde_json::json!(__min));
+            }
+        }
+        if let Some(__max) = __t.max_length {
+            if __max != 0 {
+                __m.insert("max_length".to_string(), serde_json::json!(__max));
+            }
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.0.borrow().label.clone()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.0.borrow_mut().label = __v;
+    }
+    pub fn get_style(&self) -> i64 {
+        self.0.borrow().style
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.0.borrow_mut().style = __v;
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.0.borrow().custom_id.clone()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.0.borrow_mut().custom_id = __v;
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.0.borrow().placeholder.clone()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.0.borrow_mut().placeholder = __v;
+    }
+    pub fn get_default(&self) -> Option<String> {
+        self.0.borrow().value.clone()
+    }
+    pub fn set_default(&self, __v: Option<String>) {
+        self.0.borrow_mut().value = __v;
+    }
+    pub fn get_value(&self) -> Option<String> {
+        self.0.borrow().value.clone()
+    }
+    pub fn get_required(&self) -> bool {
+        self.0.borrow().required
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.0.borrow_mut().required = __v;
+    }
+    pub fn get_min_length(&self) -> Option<i64> {
+        self.0.borrow().min_length
+    }
+    pub fn set_min_length(&self, __v: Option<i64>) {
+        self.0.borrow_mut().min_length = __v;
+    }
+    pub fn get_max_length(&self) -> Option<i64> {
+        self.0.borrow().max_length
+    }
+    pub fn set_max_length(&self, __v: Option<i64>) {
+        self.0.borrow_mut().max_length = __v;
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.0.borrow().row
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        __xlate_discord_check_row(__v);
+        self.0.borrow_mut().row = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().id
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().id = __v;
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::TextInput(self)
+    }
+}
+impl PartialEq for __XlateTextInput {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateTextInput {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateTextInput {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __t = self.0.borrow();
+        write!(
+            __f,
+            "<TextInput label={:?} placeholder={:?} required={} id={:?}>",
+            __t.label,
+            __t.placeholder,
+            if __t.required { "True" } else { "False" },
+            __t.id
+        )
+    }
+}
+
+// ---- Components V2 value objects (discord.py 2.7.1 payloads) ----
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateTextDisplay(std::rc::Rc<std::cell::RefCell<(String, Option<i64>)>>);
+#[allow(dead_code)]
+impl __XlateTextDisplay {
+    pub fn new(content: String, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((content, id))))
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(10));
+        __m.insert(
+            "content".to_string(),
+            serde_json::Value::String(__t.0.clone()),
+        );
+        if let Some(__id) = __t.1 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_content(&self) -> String {
+        self.0.borrow().0.clone()
+    }
+    pub fn set_content(&self, __v: String) {
+        self.0.borrow_mut().0 = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::TextDisplay(self)
+    }
+}
+impl PartialEq for __XlateTextDisplay {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateTextDisplay {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateTextDisplay {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<TextDisplay content={:?}>", self.0.borrow().0)
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateSeparator(std::rc::Rc<std::cell::RefCell<(bool, i64, Option<i64>)>>);
+#[allow(dead_code)]
+impl __XlateSeparator {
+    pub fn new(visible: bool, spacing: i64, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((
+            visible, spacing, id,
+        ))))
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(14));
+        __m.insert("divider".to_string(), serde_json::json!(__t.0));
+        __m.insert("spacing".to_string(), serde_json::json!(__t.1));
+        if let Some(__id) = __t.2 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_visible(&self) -> bool {
+        self.0.borrow().0
+    }
+    pub fn set_visible(&self, __v: bool) {
+        self.0.borrow_mut().0 = __v;
+    }
+    pub fn get_spacing(&self) -> i64 {
+        self.0.borrow().1
+    }
+    pub fn set_spacing(&self, __v: i64) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().2
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().2 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Separator(self)
+    }
+}
+impl PartialEq for __XlateSeparator {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateSeparator {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateSeparator {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __t = self.0.borrow();
+        write!(__f, "<Separator visible={} spacing={}>", __t.0, __t.1)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+pub struct __XlateMediaGalleryItem {
+    media: String,
+    description: Option<String>,
+    spoiler: bool,
+}
+#[allow(dead_code)]
+impl __XlateMediaGalleryItem {
+    pub fn new(media: String, description: Option<String>, spoiler: bool) -> Self {
+        Self {
+            media,
+            description,
+            spoiler,
+        }
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        let mut __media = serde_json::Map::new();
+        __media.insert(
+            "url".to_string(),
+            serde_json::Value::String(self.media.clone()),
+        );
+        let mut __m = serde_json::Map::new();
+        __m.insert("media".to_string(), serde_json::Value::Object(__media));
+        __m.insert("spoiler".to_string(), serde_json::json!(self.spoiler));
+        if let Some(__d) = &self.description {
+            __m.insert(
+                "description".to_string(),
+                serde_json::Value::String(__d.clone()),
+            );
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn get_media(&self) -> String {
+        self.media.clone()
+    }
+    pub fn set_media(&mut self, __v: String) {
+        self.media = __v;
+    }
+    pub fn get_description(&self) -> Option<String> {
+        self.description.clone()
+    }
+    pub fn set_description(&mut self, __v: Option<String>) {
+        self.description = __v;
+    }
+    pub fn get_spoiler(&self) -> bool {
+        self.spoiler
+    }
+    pub fn set_spoiler(&mut self, __v: bool) {
+        self.spoiler = __v;
+    }
+}
+impl std::fmt::Display for __XlateMediaGalleryItem {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<MediaGalleryItem media={:?}>", self.media)
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateMediaGallery(
+    std::rc::Rc<std::cell::RefCell<(Vec<__XlateMediaGalleryItem>, Option<i64>)>>,
+);
+#[allow(dead_code)]
+impl __XlateMediaGallery {
+    pub fn new(items: Vec<__XlateMediaGalleryItem>, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((items, id))))
+    }
+    pub fn add_item(&self, media: String, description: Option<String>, spoiler: bool) -> Self {
+        self.0
+            .borrow_mut()
+            .0
+            .push(__XlateMediaGalleryItem::new(media, description, spoiler));
+        self.clone()
+    }
+    pub fn append_item(&self, __item: __XlateMediaGalleryItem) -> Self {
+        self.0.borrow_mut().0.push(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.0.borrow_mut().0.clear();
+        self.clone()
+    }
+    pub fn get_items(&self) -> Vec<__XlateMediaGalleryItem> {
+        self.0.borrow().0.clone()
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(12));
+        __m.insert(
+            "items".to_string(),
+            serde_json::Value::Array(__t.0.iter().map(|__i| __i.to_dict()).collect()),
+        );
+        if let Some(__id) = __t.1 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::MediaGallery(self)
+    }
+}
+impl PartialEq for __XlateMediaGallery {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateMediaGallery {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateMediaGallery {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<MediaGallery items={}>", self.0.borrow().0.len())
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateActionRow(std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>)>>);
+#[allow(dead_code)]
+impl __XlateActionRow {
+    pub fn new(children: Vec<__XlateUiItem>, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((children, id))))
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.0.borrow_mut().0.push(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        let mut __t = self.0.borrow_mut();
+        if let Some(__pos) = __t.0.iter().position(|__c| __c == __item) {
+            __t.0.remove(__pos);
+        }
+        drop(__t);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.0.borrow_mut().0.clear();
+        self.clone()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().0.clone()
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(1));
+        __m.insert(
+            "components".to_string(),
+            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
+        );
+        if let Some(__id) = __t.1 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::ActionRow(self)
+    }
+}
+impl PartialEq for __XlateActionRow {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateActionRow {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateActionRow {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<ActionRow children={}>", self.0.borrow().0.len())
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateContainer(
+    std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>, bool, Option<i64>)>>,
+);
+#[allow(dead_code)]
+impl __XlateContainer {
+    pub fn new(
+        children: Vec<__XlateUiItem>,
+        accent: Option<i64>,
+        spoiler: bool,
+        id: Option<i64>,
+    ) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((
+            children, accent, spoiler, id,
+        ))))
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.0.borrow_mut().0.push(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        let mut __t = self.0.borrow_mut();
+        if let Some(__pos) = __t.0.iter().position(|__c| __c == __item) {
+            __t.0.remove(__pos);
+        }
+        drop(__t);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.0.borrow_mut().0.clear();
+        self.clone()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().0.clone()
+    }
+    pub fn get_accent_colour(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn get_accent_color(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn set_accent_colour(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn set_accent_color(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_spoiler(&self) -> bool {
+        self.0.borrow().2
+    }
+    pub fn set_spoiler(&self, __v: bool) {
+        self.0.borrow_mut().2 = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().3
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().3 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(17));
+        __m.insert(
+            "accent_color".to_string(),
+            match __t.1 {
+                Some(__c) => serde_json::json!(__c),
+                None => serde_json::Value::Null,
+            },
+        );
+        __m.insert("spoiler".to_string(), serde_json::json!(__t.2));
+        __m.insert(
+            "components".to_string(),
+            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
+        );
+        if let Some(__id) = __t.3 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Container(self)
+    }
+}
+impl PartialEq for __XlateContainer {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateContainer {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateContainer {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Container children={}>", self.0.borrow().0.len())
+    }
+}
+
+// ---- Item union (View / Modal children) ----
+#[derive(Clone)]
+#[allow(dead_code)]
+pub enum __XlateUiItem {
+    Button(__XlateButton),
+    Select(__XlateSelect),
+    TextInput(__XlateTextInput),
+    TextDisplay(__XlateTextDisplay),
+    Separator(__XlateSeparator),
+    MediaGallery(__XlateMediaGallery),
+    ActionRow(__XlateActionRow),
+    Container(__XlateContainer),
+}
+#[allow(dead_code)]
+impl __XlateUiItem {
+    pub fn width(&self) -> i64 {
+        match self {
+            __XlateUiItem::Button(__b) => __b.width(),
+            __XlateUiItem::Select(__s) => __s.width(),
+            __XlateUiItem::TextInput(__t) => __t.width(),
+            __XlateUiItem::TextDisplay(__t) => __t.width(),
+            __XlateUiItem::Separator(__t) => __t.width(),
+            __XlateUiItem::MediaGallery(__t) => __t.width(),
+            __XlateUiItem::ActionRow(__t) => __t.width(),
+            __XlateUiItem::Container(__t) => __t.width(),
+        }
+    }
+    pub fn row(&self) -> Option<i64> {
+        match self {
+            __XlateUiItem::Button(__b) => __b.get_row(),
+            __XlateUiItem::Select(__s) => __s.get_row(),
+            __XlateUiItem::TextInput(__t) => __t.get_row(),
+            _ => None,
+        }
+    }
+    pub fn rendered_row(&self) -> Option<i64> {
+        match self {
+            __XlateUiItem::Button(__b) => __b.0.borrow().rendered_row,
+            __XlateUiItem::Select(__s) => __s.0.borrow().rendered_row,
+            __XlateUiItem::TextInput(__t) => __t.0.borrow().rendered_row,
+            _ => None,
+        }
+    }
+    pub fn set_rendered_row(&self, __v: Option<i64>) {
+        match self {
+            __XlateUiItem::Button(__b) => __b.0.borrow_mut().rendered_row = __v,
+            __XlateUiItem::Select(__s) => __s.0.borrow_mut().rendered_row = __v,
+            __XlateUiItem::TextInput(__t) => __t.0.borrow_mut().rendered_row = __v,
+            _ => {}
+        }
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        match self {
+            __XlateUiItem::Button(__b) => __b.to_component_dict(),
+            __XlateUiItem::Select(__s) => __s.to_component_dict(),
+            __XlateUiItem::TextInput(__t) => __t.to_component_dict(),
+            __XlateUiItem::TextDisplay(__t) => __t.to_component_dict(),
+            __XlateUiItem::Separator(__t) => __t.to_component_dict(),
+            __XlateUiItem::MediaGallery(__t) => __t.to_component_dict(),
+            __XlateUiItem::ActionRow(__t) => __t.to_component_dict(),
+            __XlateUiItem::Container(__t) => __t.to_component_dict(),
+        }
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        match self {
+            __XlateUiItem::Button(__b) => __b.get_custom_id(),
+            __XlateUiItem::Select(__s) => Some(__s.get_custom_id()),
+            __XlateUiItem::TextInput(__t) => Some(__t.get_custom_id()),
+            _ => None,
+        }
+    }
+    pub fn get_label(&self) -> Option<String> {
+        match self {
+            __XlateUiItem::Button(__b) => __b.get_label(),
+            __XlateUiItem::Select(_) => None,
+            __XlateUiItem::TextInput(__t) => __t.get_label(),
+            _ => None,
+        }
+    }
+    pub fn get_disabled(&self) -> bool {
+        match self {
+            __XlateUiItem::Button(__b) => __b.get_disabled(),
+            __XlateUiItem::Select(__s) => __s.get_disabled(),
+            _ => false,
+        }
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        match self {
+            __XlateUiItem::Button(__b) => __b.set_disabled(__v),
+            __XlateUiItem::Select(__s) => __s.set_disabled(__v),
+            _ => {}
+        }
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.row()
+    }
+    pub fn get_width(&self) -> i64 {
+        self.width()
+    }
+    pub fn get_value(&self) -> Option<String> {
+        match self {
+            __XlateUiItem::TextInput(__t) => __t.get_value(),
+            _ => None,
+        }
+    }
+    pub fn get_default(&self) -> Option<String> {
+        self.get_value()
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        match self {
+            __XlateUiItem::Select(__s) => __s.get_placeholder(),
+            __XlateUiItem::TextInput(__t) => __t.get_placeholder(),
+            _ => None,
+        }
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        self
+    }
+}
+impl PartialEq for __XlateUiItem {
+    fn eq(&self, __other: &Self) -> bool {
+        match (self, __other) {
+            (__XlateUiItem::Button(__a), __XlateUiItem::Button(__b)) => __a == __b,
+            (__XlateUiItem::Select(__a), __XlateUiItem::Select(__b)) => __a == __b,
+            (__XlateUiItem::TextInput(__a), __XlateUiItem::TextInput(__b)) => __a == __b,
+            (__XlateUiItem::TextDisplay(__a), __XlateUiItem::TextDisplay(__b)) => __a == __b,
+            (__XlateUiItem::Separator(__a), __XlateUiItem::Separator(__b)) => __a == __b,
+            (__XlateUiItem::MediaGallery(__a), __XlateUiItem::MediaGallery(__b)) => __a == __b,
+            (__XlateUiItem::ActionRow(__a), __XlateUiItem::ActionRow(__b)) => __a == __b,
+            (__XlateUiItem::Container(__a), __XlateUiItem::Container(__b)) => __a == __b,
+            _ => false,
+        }
+    }
+}
+impl std::fmt::Debug for __XlateUiItem {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateUiItem {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            __XlateUiItem::Button(__b) => write!(__f, "{}", __b),
+            __XlateUiItem::Select(__s) => write!(__f, "{}", __s),
+            __XlateUiItem::TextInput(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::TextDisplay(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::Separator(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::MediaGallery(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::ActionRow(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::Container(__t) => write!(__f, "{}", __t),
+        }
+    }
+}
+
+// ---- View / LayoutView ----
+#[allow(dead_code)]
+pub struct __XlateViewInner {
+    timeout: Option<f64>,
+    children: Vec<__XlateUiItem>,
+    weights: [i64; 5],
+    layout: bool,
+    stopped: Option<bool>,
+    wait_started: bool,
+    id: String,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateView(std::rc::Rc<std::cell::RefCell<__XlateViewInner>>);
+#[allow(dead_code)]
+impl __XlateView {
+    pub fn new(timeout: Option<f64>) -> Self {
+        Self::with_layout(timeout, false)
+    }
+    pub fn new_layout(timeout: Option<f64>) -> Self {
+        Self::with_layout(timeout, true)
+    }
+    pub fn with_layout(timeout: Option<f64>, layout: bool) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateViewInner {
+                timeout,
+                children: Vec::new(),
+                weights: [0; 5],
+                layout,
+                stopped: None,
+                wait_started: false,
+                id: __xlate_discord_auto_id(),
+            },
+        )))
+    }
+    // Initial (decorator / class-attribute) children: discord.py
+    // computes row weights over children sorted by row (None last,
+    // stable), while children order stays definition order.
+    pub fn init_children(&self, __items: Vec<__XlateUiItem>) {
+        {
+            let mut __v = self.0.borrow_mut();
+            if !__v.layout && __items.len() > 25 {
+                __xlate_raise(
+                    "TypeError",
+                    "View cannot have more than 25 children".to_string(),
+                );
+            }
+            if __v.layout && __items.len() > 40 {
+                __xlate_raise(
+                    "ValueError",
+                    "maximum number of children exceeded (40)".to_string(),
+                );
+            }
+            __v.children = __items;
+        }
+        if !self.0.borrow().layout {
+            let mut __sorted: Vec<__XlateUiItem> = self.0.borrow().children.clone();
+            __sorted.sort_by_key(|__i| __i.row().unwrap_or(i64::MAX));
+            for __item in &__sorted {
+                self.weights_add(__item);
+            }
+        }
+    }
+    pub fn weights_add(&self, __item: &__XlateUiItem) {
+        let mut __v = self.0.borrow_mut();
+        match __item.row() {
+            Some(__r) => {
+                // Python list indexing: negative wraps, >=5 IndexError
+                // (reachable via Select row, which skips validation).
+                let __idx = if __r < 0 { __r + 5 } else { __r };
+                if !(0..5).contains(&__idx) {
+                    drop(__v);
+                    __xlate_raise("IndexError", "list index out of range".to_string());
+                }
+                let __total = __v.weights[__idx as usize] + __item.width();
+                if __total > 5 {
+                    drop(__v);
+                    __xlate_raise(
+                        "ValueError",
+                        format!("item would not fit at row {} ({} > 5 width)", __r, __total),
+                    );
+                }
+                __v.weights[__idx as usize] = __total;
+                drop(__v);
+                __item.set_rendered_row(Some(__r));
+            }
+            None => {
+                let mut __found: Option<usize> = None;
+                for (__i, __w) in __v.weights.iter().enumerate() {
+                    if __w + __item.width() <= 5 {
+                        __found = Some(__i);
+                        break;
+                    }
+                }
+                match __found {
+                    Some(__i) => {
+                        __v.weights[__i] += __item.width();
+                        drop(__v);
+                        __item.set_rendered_row(Some(__i as i64));
+                    }
+                    None => {
+                        drop(__v);
+                        __xlate_raise(
+                            "ValueError",
+                            "could not find open space for item".to_string(),
+                        );
+                    }
+                }
+            }
+        }
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        {
+            let __v = self.0.borrow();
+            if __v.layout {
+                if __v.children.len() >= 40 {
+                    drop(__v);
+                    __xlate_raise(
+                        "ValueError",
+                        "maximum number of children exceeded (40)".to_string(),
+                    );
+                }
+            } else if __v.children.len() >= 25 {
+                drop(__v);
+                __xlate_raise(
+                    "ValueError",
+                    "maximum number of children exceeded".to_string(),
+                );
+            }
+        }
+        self.0.borrow_mut().children.push(__item.clone());
+        if !self.0.borrow().layout {
+            // On weights error discord.py removes the item again.
+            let __result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                self.weights_add(&__item)
+            }));
+            if let Err(__e) = __result {
+                let mut __v = self.0.borrow_mut();
+                if let Some(__pos) = __v.children.iter().position(|__c| __c == &__item) {
+                    __v.children.remove(__pos);
+                }
+                drop(__v);
+                std::panic::resume_unwind(__e);
+            }
+        }
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        let __removed = {
+            let mut __v = self.0.borrow_mut();
+            match __v.children.iter().position(|__c| __c == __item) {
+                Some(__pos) => {
+                    __v.children.remove(__pos);
+                    true
+                }
+                None => false,
+            }
+        };
+        if __removed && !self.0.borrow().layout {
+            if let Some(__r) = __item.rendered_row() {
+                let __idx = if __r < 0 { __r + 5 } else { __r };
+                if (0..5).contains(&__idx) {
+                    self.0.borrow_mut().weights[__idx as usize] -= __item.width();
+                }
+                __item.set_rendered_row(None);
+            }
+        }
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        let mut __v = self.0.borrow_mut();
+        __v.children.clear();
+        __v.weights = [0; 5];
+        drop(__v);
+        self.clone()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().children.clone()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.0.borrow().timeout
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.0.borrow_mut().timeout = __v;
+    }
+    pub fn get_id(&self) -> String {
+        self.0.borrow().id.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        let __v = self.0.borrow();
+        if __v.layout {
+            return serde_json::Value::Array(
+                __v.children
+                    .iter()
+                    .map(|__c| __c.to_component_dict())
+                    .collect(),
+            );
+        }
+        let mut __children: Vec<__XlateUiItem> = __v.children.clone();
+        drop(__v);
+        __children.sort_by_key(|__c| __c.rendered_row().filter(|__r| *__r != 0).unwrap_or(0));
+        let mut __out: Vec<serde_json::Value> = Vec::new();
+        let mut __cur_row: Option<i64> = None;
+        let mut __cur: Vec<serde_json::Value> = Vec::new();
+        for __child in &__children {
+            let __row = __child.rendered_row().filter(|__r| *__r != 0).unwrap_or(0);
+            if __cur_row != Some(__row) {
+                if !__cur.is_empty() {
+                    let mut __m = serde_json::Map::new();
+                    __m.insert("type".to_string(), serde_json::json!(1));
+                    __m.insert(
+                        "components".to_string(),
+                        serde_json::Value::Array(std::mem::take(&mut __cur)),
+                    );
+                    __out.push(serde_json::Value::Object(__m));
+                }
+                __cur_row = Some(__row);
+            }
+            __cur.push(__child.to_component_dict());
+        }
+        if !__cur.is_empty() {
+            let mut __m = serde_json::Map::new();
+            __m.insert("type".to_string(), serde_json::json!(1));
+            __m.insert("components".to_string(), serde_json::Value::Array(__cur));
+            __out.push(serde_json::Value::Object(__m));
+        }
+        serde_json::Value::Array(__out)
+    }
+    pub fn stop(&self) {
+        let mut __v = self.0.borrow_mut();
+        if __v.wait_started && __v.stopped.is_none() {
+            __v.stopped = Some(false);
+        }
+    }
+    pub fn is_finished(&self) -> bool {
+        self.0.borrow().stopped.is_some()
+    }
+    pub fn wait(&self) -> bool {
+        // Partial: no transport, so the timeout task discord.py
+        // starts on send is modelled by sleeping here. stop() before
+        // wait() has no effect, matching discord.py without a
+        // running loop future (oracle-measured).
+        {
+            let mut __v = self.0.borrow_mut();
+            if let Some(__done) = __v.stopped {
+                return __done;
+            }
+            __v.wait_started = true;
+        }
+        match self.0.borrow().timeout {
+            Some(__t) => {
+                if __t > 0.0 {
+                    std::thread::sleep(std::time::Duration::from_secs_f64(__t));
+                }
+                let mut __v = self.0.borrow_mut();
+                if __v.stopped.is_none() {
+                    __v.stopped = Some(true);
+                }
+                __v.stopped.unwrap_or(true)
+            }
+            None => loop {
+                std::thread::sleep(std::time::Duration::from_secs(3600));
+            },
+        }
+    }
+}
+impl PartialEq for __XlateView {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateView {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateView {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __v = self.0.borrow();
+        write!(
+            __f,
+            "<{} timeout={} children={}>",
+            if __v.layout { "LayoutView" } else { "View" },
+            match __v.timeout {
+                Some(__t) => format!("{}", __t),
+                None => "None".to_string(),
+            },
+            __v.children.len()
+        )
+    }
+}
+
+// ---- Modal ----
+#[allow(dead_code)]
+pub struct __XlateModalInner {
+    title: String,
+    custom_id: String,
+    timeout: Option<f64>,
+    children: Vec<__XlateUiItem>,
+    stopped: Option<bool>,
+    wait_started: bool,
+    id: String,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+pub struct __XlateModal(std::rc::Rc<std::cell::RefCell<__XlateModalInner>>);
+#[allow(dead_code)]
+impl __XlateModal {
+    pub fn new(title: Option<String>, timeout: Option<f64>, custom_id: Option<String>) -> Self {
+        let title = match title {
+            Some(__t) => __t,
+            None => __xlate_raise("ValueError", "Modal must have a title".to_string()),
+        };
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateModalInner {
+                title,
+                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+                timeout,
+                children: Vec::new(),
+                stopped: None,
+                wait_started: false,
+                id: __xlate_discord_auto_id(),
+            },
+        )))
+    }
+    pub fn init_children(&self, __items: Vec<__XlateUiItem>) {
+        self.0.borrow_mut().children = __items;
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        {
+            let __m = self.0.borrow();
+            if __m.children.len() >= 5 {
+                drop(__m);
+                __xlate_raise(
+                    "ValueError",
+                    "maximum number of children exceeded (5)".to_string(),
+                );
+            }
+        }
+        self.0.borrow_mut().children.push(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        let mut __m = self.0.borrow_mut();
+        if let Some(__pos) = __m.children.iter().position(|__c| __c == __item) {
+            __m.children.remove(__pos);
+        }
+        drop(__m);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.0.borrow_mut().children.clear();
+        self.clone()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().children.clone()
+    }
+    pub fn get_title(&self) -> String {
+        self.0.borrow().title.clone()
+    }
+    pub fn set_title(&self, __v: String) {
+        self.0.borrow_mut().title = __v;
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.0.borrow().custom_id.clone()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.0.borrow_mut().custom_id = __v;
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.0.borrow().timeout
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.0.borrow_mut().timeout = __v;
+    }
+    pub fn get_id(&self) -> String {
+        self.0.borrow().id.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        let mut __children: Vec<__XlateUiItem> = self.0.borrow().children.clone();
+        // key: item._rendered_row or item.row or 0 (stable sort)
+        __children.sort_by_key(|__c| {
+            __c.rendered_row()
+                .filter(|__r| *__r != 0)
+                .or_else(|| __c.row())
+                .unwrap_or(0)
+        });
+        let mut __out: Vec<serde_json::Value> = Vec::new();
+        for __child in &__children {
+            match __child {
+                __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_) => {
+                    let mut __m = serde_json::Map::new();
+                    __m.insert("type".to_string(), serde_json::json!(1));
+                    __m.insert(
+                        "components".to_string(),
+                        serde_json::Value::Array(vec![__child.to_component_dict()]),
+                    );
+                    __out.push(serde_json::Value::Object(__m));
+                }
+                _ => {
+                    __out.push(__child.to_component_dict());
+                }
+            }
+        }
+        serde_json::Value::Array(__out)
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        let (__cid, __title) = {
+            let __m = self.0.borrow();
+            (__m.custom_id.clone(), __m.title.clone())
+        };
+        let mut __out = serde_json::Map::new();
+        __out.insert("custom_id".to_string(), serde_json::Value::String(__cid));
+        __out.insert("title".to_string(), serde_json::Value::String(__title));
+        __out.insert("components".to_string(), self.to_components());
+        serde_json::Value::Object(__out)
+    }
+    pub fn stop(&self) {
+        let mut __m = self.0.borrow_mut();
+        if __m.wait_started && __m.stopped.is_none() {
+            __m.stopped = Some(false);
+        }
+    }
+    pub fn is_finished(&self) -> bool {
+        self.0.borrow().stopped.is_some()
+    }
+    pub fn wait(&self) -> bool {
+        {
+            let mut __m = self.0.borrow_mut();
+            if let Some(__done) = __m.stopped {
+                return __done;
+            }
+            __m.wait_started = true;
+        }
+        match self.0.borrow().timeout {
+            Some(__t) => {
+                if __t > 0.0 {
+                    std::thread::sleep(std::time::Duration::from_secs_f64(__t));
+                }
+                let mut __m = self.0.borrow_mut();
+                if __m.stopped.is_none() {
+                    __m.stopped = Some(true);
+                }
+                __m.stopped.unwrap_or(true)
+            }
+            None => loop {
+                std::thread::sleep(std::time::Duration::from_secs(3600));
+            },
+        }
+    }
+}
+impl PartialEq for __XlateModal {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateModal {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateModal {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __m = self.0.borrow();
+        write!(
+            __f,
+            "<Modal timeout={} children={}>",
+            match __m.timeout {
+                Some(__t) => format!("{}", __t),
+                None => "None".to_string(),
+            },
+            __m.children.len()
+        )
     }
 }
 
@@ -5884,6 +8031,11 @@ pub struct NormalizeSettingsTest {
     pub __base: __XlateTestCase,
 }
 impl NormalizeSettingsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6186,6 +8338,11 @@ pub struct CustomPersonaTest {
     pub __base: __XlateTestCase,
 }
 impl CustomPersonaTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6608,6 +8765,11 @@ pub struct ClassifyMessageTest {
     pub __base: __XlateTestCase,
 }
 impl ClassifyMessageTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6656,7 +8818,152 @@ impl ClassifyMessageTest {
         }
         __errs
     }
-    fn __classvar_BASE() -> Value {
+    pub fn classify(&mut self, overrides: HashMap<String, Value>) -> String {
+        let mut kwargs = serde_json::to_value(&(ClassifyMessageTest::__classvar_BASE()))
+            .unwrap_or(serde_json::Value::Null);
+        {
+            let __src = serde_json::to_value(&(overrides)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (kwargs)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        todo!("UNIMPLEMENTED: keyword arguments are not supported")
+    }
+    pub fn test_human_message_in_target_channel_triggers(&mut self) {
+        __xlate_assert_eq(
+            __XlatePyVal::Str((self.classify(HashMap::new())).to_string()),
+            __XlatePyVal::Str(("trigger").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_bot_and_webhook_are_excluded(&mut self) {
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (self.classify(HashMap::from([(
+                    "is_bot".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                )])))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("bot").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (self.classify(HashMap::from([(
+                    "is_webhook".to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                )])))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("webhook").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_disabled_and_other_channel(&mut self) {
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (self.classify(HashMap::from([(
+                    "enabled".to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                )])))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("disabled").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (self.classify(HashMap::from([(
+                    "channel_id".to_string(),
+                    serde_json::to_value(&(99)).unwrap(),
+                )])))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("not_target").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_commands_are_excluded(&mut self) {
+        for content in {
+            let __t = ((
+                ("!ai 質問").to_string(),
+                "/game".to_string(),
+                "！テスト".to_string(),
+            ));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    (self.classify(HashMap::from([(
+                        "content".to_string(),
+                        serde_json::to_value(&(content)).unwrap(),
+                    )])))
+                    .to_string(),
+                ),
+                __XlatePyVal::Str(("command").to_string()),
+                self.__base.long_message,
+                Some(format!("{}", content)),
+            );
+        }
+    }
+    pub fn test_empty_is_ignored_but_image_only_triggers(&mut self) {
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (self.classify(HashMap::from([(
+                    "content".to_string(),
+                    serde_json::Value::String(("").to_string()),
+                )])))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("empty").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (self.classify(HashMap::from([
+                    (
+                        "content".to_string(),
+                        serde_json::Value::String(("").to_string()),
+                    ),
+                    (
+                        "has_attachment".to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                ])))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("trigger").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_mention_or_name_is_not_required(&mut self) {
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (self.classify(HashMap::from([(
+                    "content".to_string(),
+                    serde_json::Value::String(("ただの雑談").to_string()),
+                )])))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("trigger").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn __classvar_BASE() -> Value {
         static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
         DATA.get_or_init(|| {
             serde_json::Value::Object(
@@ -6696,192 +9003,17 @@ impl ClassifyMessageTest {
         })
         .clone()
     }
-    pub fn classify(&mut self, overrides: HashMap<String, Value>) -> String {
-        let mut kwargs = serde_json::to_value(&(ClassifyMessageTest::__classvar_BASE()))
-            .unwrap_or(serde_json::Value::Null);
-        {
-            let __src = serde_json::to_value(&(overrides)).unwrap();
-            if let Some(__o) = __src.as_object() {
-                for (__k, __v) in __o {
-                    (kwargs)
-                        .as_object_mut()
-                        .unwrap()
-                        .insert(__k.clone(), __v.clone());
-                }
-            }
-        };
-        todo!("UNIMPLEMENTED: keyword arguments are not supported")
-    }
-    pub fn test_human_message_in_target_channel_triggers(&mut self) {
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (self.classify(serde_json::Value::Object(vec![].into_iter().collect())))
-                    .to_string(),
-            ),
-            __XlatePyVal::Str(("trigger").to_string()),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub fn test_bot_and_webhook_are_excluded(&mut self) {
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (self.classify(serde_json::Value::Object(
-                    vec![(
-                        ("is_bot").to_string(),
-                        serde_json::to_value(&(true)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )))
-                .to_string(),
-            ),
-            __XlatePyVal::Str(("bot").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (self.classify(serde_json::Value::Object(
-                    vec![(
-                        ("is_webhook").to_string(),
-                        serde_json::to_value(&(true)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )))
-                .to_string(),
-            ),
-            __XlatePyVal::Str(("webhook").to_string()),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub fn test_disabled_and_other_channel(&mut self) {
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (self.classify(serde_json::Value::Object(
-                    vec![(
-                        ("enabled").to_string(),
-                        serde_json::to_value(&(false)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )))
-                .to_string(),
-            ),
-            __XlatePyVal::Str(("disabled").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (self.classify(serde_json::Value::Object(
-                    vec![(
-                        ("channel_id").to_string(),
-                        serde_json::to_value(&(99)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )))
-                .to_string(),
-            ),
-            __XlatePyVal::Str(("not_target").to_string()),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub fn test_commands_are_excluded(&mut self) {
-        for content in {
-            let __t = ((
-                ("!ai 質問").to_string(),
-                "/game".to_string(),
-                "！テスト".to_string(),
-            ));
-            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
-        } {
-            __xlate_assert_eq(
-                __XlatePyVal::Str(
-                    (self.classify(serde_json::Value::Object(
-                        vec![(
-                            ("content").to_string(),
-                            serde_json::to_value(&(content)).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )))
-                    .to_string(),
-                ),
-                __XlatePyVal::Str(("command").to_string()),
-                self.__base.long_message,
-                Some(format!("{}", content)),
-            );
-        }
-    }
-    pub fn test_empty_is_ignored_but_image_only_triggers(&mut self) {
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (self.classify(serde_json::Value::Object(
-                    vec![(
-                        ("content").to_string(),
-                        serde_json::to_value(&("")).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )))
-                .to_string(),
-            ),
-            __XlatePyVal::Str(("empty").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (self.classify(serde_json::Value::Object(
-                    vec![
-                        (
-                            ("content").to_string(),
-                            serde_json::to_value(&("")).unwrap(),
-                        ),
-                        (
-                            ("has_attachment").to_string(),
-                            serde_json::to_value(&(true)).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                )))
-                .to_string(),
-            ),
-            __XlatePyVal::Str(("trigger").to_string()),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub fn test_mention_or_name_is_not_required(&mut self) {
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (self.classify(serde_json::Value::Object(
-                    vec![(
-                        ("content").to_string(),
-                        serde_json::to_value(&("ただの雑談")).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )))
-                .to_string(),
-            ),
-            __XlatePyVal::Str(("trigger").to_string()),
-            self.__base.long_message,
-            None,
-        );
-    }
 }
 
 pub struct GateStateTest {
     pub __base: __XlateTestCase,
 }
 impl GateStateTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7109,6 +9241,11 @@ pub struct SplitResponseTest {
     pub __base: __XlateTestCase,
 }
 impl SplitResponseTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7313,6 +9450,11 @@ pub struct PersonaPromptTest {
     pub __base: __XlateTestCase,
 }
 impl PersonaPromptTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7429,6 +9571,11 @@ pub struct RagCorpusTest {
     pub __base: __XlateTestCase,
 }
 impl RagCorpusTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7574,6 +9721,11 @@ pub struct RagSearchTest {
     pub __base: __XlateTestCase,
 }
 impl RagSearchTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7752,6 +9904,11 @@ pub struct MemoryPureTest {
     pub __base: __XlateTestCase,
 }
 impl MemoryPureTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8313,9 +10470,581 @@ impl MemoryPureTest {
     }
 }
 
-// UNIMPLEMENTED: class LunaSettingsStoreTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_luna_ai.py:307:0)
+pub struct LunaSettingsStoreTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::support::guild_settings::GuildSettings,
+}
+impl LunaSettingsStoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_feature_is_discovered" => __xlate_catch(|| {
+                            self.test_feature_is_discovered();
+                        }),
+                        "test_settings_round_trip" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_settings_round_trip()).await;
+                            });
+                        }),
+                        "test_delete_custom_persona_clears_settings" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_delete_custom_persona_clears_settings()).await;
+                            });
+                        }),
+                        "test_support_registration" => __xlate_catch(|| {
+                            self.test_support_registration();
+                        }),
+                        "test_action_registry_spec" => __xlate_catch(|| {
+                            self.test_action_registry_spec();
+                        }),
+                        "test_view_builds_with_expected_controls" => __xlate_catch(|| {
+                            self.test_view_builds_with_expected_controls();
+                        }),
+                        "test_on_message_groups_fragmented_sends_into_one_reply" => {
+                            __xlate_catch(|| {
+                                __xlate_block_on(async {
+                                    (self.test_on_message_groups_fragmented_sends_into_one_reply())
+                                        .await;
+                                });
+                            })
+                        }
+                        "test_on_message_probability_zero_never_replies" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_on_message_probability_zero_never_replies()).await;
+                            });
+                        }),
+                        "test_on_message_ignores_bots_commands_and_other_channels" => {
+                            __xlate_catch(|| {
+                                __xlate_block_on(async {
+                                    (self
+                                        .test_on_message_ignores_bots_commands_and_other_channels(
+                                        ))
+                                    .await;
+                                });
+                            })
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_feature_is_discovered" => __xlate_catch(|| {
+                            self.test_feature_is_discovered();
+                        }),
+                        "test_settings_round_trip" => {
+                            __xlate_catch_future(async {
+                                (self.test_settings_round_trip()).await;
+                            })
+                            .await
+                        }
+                        "test_delete_custom_persona_clears_settings" => {
+                            __xlate_catch_future(async {
+                                (self.test_delete_custom_persona_clears_settings()).await;
+                            })
+                            .await
+                        }
+                        "test_support_registration" => __xlate_catch(|| {
+                            self.test_support_registration();
+                        }),
+                        "test_action_registry_spec" => __xlate_catch(|| {
+                            self.test_action_registry_spec();
+                        }),
+                        "test_view_builds_with_expected_controls" => __xlate_catch(|| {
+                            self.test_view_builds_with_expected_controls();
+                        }),
+                        "test_on_message_groups_fragmented_sends_into_one_reply" => {
+                            __xlate_catch_future(async {
+                                (self.test_on_message_groups_fragmented_sends_into_one_reply())
+                                    .await;
+                            })
+                            .await
+                        }
+                        "test_on_message_probability_zero_never_replies" => {
+                            __xlate_catch_future(async {
+                                (self.test_on_message_probability_zero_never_replies()).await;
+                            })
+                            .await
+                        }
+                        "test_on_message_ignores_bots_commands_and_other_channels" => {
+                            __xlate_catch_future(async {
+                                (self.test_on_message_ignores_bots_commands_and_other_channels())
+                                    .await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new(
+            "guild_settings".to_string(),
+            FakeKVSupabase::new(
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+            ),
+            serde_json::to_value(
+                &(std::path::PathBuf::from(&self.tmp.name())
+                    .join(&"bot_kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )));
+        crate::core::support::guild_settings::set_store(Some(self.store));
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+    }
+    pub fn test_feature_is_discovered(&mut self) {
+        let mut features = discover_features(true)
+            .iter()
+            .map(|feature| (((*feature).key).clone(), (*feature)))
+            .collect::<std::collections::HashMap<_, _>>();
+        __xlate_assert_in(
+            __XlatePyVal::Str(("luna_ai").to_string()),
+            __XlatePyVal::Dict(
+                (features)
+                    .iter()
+                    .map(|(__pyk_131, __pyv_132)| {
+                        (
+                            __XlatePyVal::Str((__pyk_131).to_string()),
+                            __XlatePyVal::Repr(format!("{:?}", (__pyv_132)), "Feature".to_string()),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (features
+                    .get("luna_ai")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "luna_ai")))
+                    .clone()
+                    .label)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("Luna AI").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_settings_round_trip(&mut self) {
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::support::server_assist::features::luna_ai::settings(1)),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+                (
+                    __XlatePyVal::Str(("channel_id").to_string()),
+                    __XlatePyVal::Null,
+                ),
+                (
+                    __XlatePyVal::Str(("custom").to_string()),
+                    __XlatePyVal::Null,
+                ),
+                (
+                    __XlatePyVal::Str(("reply_probability").to_string()),
+                    __XlatePyVal::Int((100) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        (crate::core::support::server_assist::features::luna_ai::_save_channel(1, Some(10))).await;
+        (update_settings(
+            1,
+            crate::core::support::server_assist::features::luna_ai::KEY,
+            HashMap::from([(
+                "enabled".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]),
+        ))
+        .await;
+        let mut current = crate::core::support::server_assist::features::luna_ai::settings(1);
+        __xlate_assert_true(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(current)),
+                __XlatePyVal::Str(("enabled").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(current)),
+                __XlatePyVal::Str(("channel_id").to_string()),
+            ),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
+        );
+        let mut custom = serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("ミオ")).unwrap(),
+                ),
+                (
+                    ("persona").to_string(),
+                    serde_json::to_value(&("世話焼き")).unwrap(),
+                ),
+                (
+                    ("icon_url").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        (update_settings(
+            1,
+            crate::core::support::server_assist::features::luna_ai::KEY,
+            HashMap::from([("custom".to_string(), custom)]),
+        ))
+        .await;
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &(crate::core::support::server_assist::features::luna_ai::settings(1)),
+                ),
+                __XlatePyVal::Str(("custom").to_string()),
+            ),
+            __xlate_py_from_json(&(custom)),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_delete_custom_persona_clears_settings(&mut self) {
+        let mut custom = serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("ミオ")).unwrap(),
+                ),
+                (
+                    ("persona").to_string(),
+                    serde_json::to_value(&("世話焼き")).unwrap(),
+                ),
+                (
+                    ("icon_url").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+                (
+                    ("id").to_string(),
+                    serde_json::to_value(&("cust-del-test")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        (update_settings(
+            1,
+            crate::core::support::server_assist::features::luna_ai::KEY,
+            HashMap::from([("custom".to_string(), custom)]),
+        ))
+        .await;
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __xlate_py_from_json(
+                        &(crate::core::support::server_assist::features::luna_ai::settings(1)),
+                    ),
+                    __XlatePyVal::Str(("custom").to_string()),
+                ),
+                __XlatePyVal::Str(("id").to_string()),
+            ),
+            __XlatePyVal::Str(("cust-del-test").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        (crate::core::support::server_assist::features::luna_ai::delete_custom_persona(1)).await;
+        {
+            let __v = __xlate_py_subscript(
+                __xlate_py_from_json(
+                    &(crate::core::support::server_assist::features::luna_ai::settings(1)),
+                ),
+                __XlatePyVal::Str(("custom").to_string()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+    }
+    pub fn test_support_registration(&mut self) {
+        // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_luna_ai.py:345:8)
+        let mut names = crate::core::support::common::__data_SUPPORT_ACTIONS()
+            .iter()
+            .map(|choice| (((*choice).value).clone(), ((*choice).name).clone()))
+            .collect::<std::collections::HashMap<_, _>>();
+        __xlate_assert_eq(
+            __xlate_py_method(
+                __XlatePyVal::Dict(
+                    (names)
+                        .iter()
+                        .map(|(__pyk_137, __pyv_138)| {
+                            (
+                                __xlate_py_from_json((__pyk_137)),
+                                __XlatePyVal::Str((__pyv_138).to_string()),
+                            )
+                        })
+                        .collect(),
+                ),
+                "get",
+                vec![__XlatePyVal::Str(("assist_luna_ai").to_string())],
+            ),
+            __XlatePyVal::Str(("Luna AI").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        let mut automation_values = SUPPORT_ACTIONS_BY_GENRE["automation"]
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (_label, value) = __comp_item.clone();
+                Some(value)
+            })
+            .collect::<Vec<_>>();
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+    }
+    pub fn test_action_registry_spec(&mut self) {
+        use crate::core::general::action_registry::default_action_specs;
+        let mut specs = default_action_specs()
+            .iter()
+            .map(|spec| (((*spec).id).clone(), (*spec)))
+            .collect::<std::collections::HashMap<_, _>>();
+        let mut spec = specs
+            .get("support:assist_luna_ai")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "support:assist_luna_ai")))
+            .clone();
+        __xlate_assert_eq(
+            __XlatePyVal::Str((spec.label).to_string()),
+            __XlatePyVal::Str(("Luna AI").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_view_builds_with_expected_controls(&mut self) {
+        let mut view = crate::core::support::server_assist::features::luna_ai::build_view(
+            __XlateNamespace::new(vec![(
+                "bot".to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            )]),
+            1,
+        );
+        let mut kinds = view
+            .clone()
+            .get_children()
+            .iter()
+            .map(|item| (r#type((*item)).__name__).clone())
+            .collect::<Vec<_>>();
+        __xlate_assert_in(
+            __XlatePyVal::Str(("AssistChannelSelect").to_string()),
+            __XlatePyVal::List(
+                (kinds)
+                    .iter()
+                    .map(|__pyv_140| __XlatePyVal::Str((__pyv_140).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("LunaCustomButton").to_string()),
+            __XlatePyVal::List(
+                (kinds)
+                    .iter()
+                    .map(|__pyv_142| __XlatePyVal::Str((__pyv_142).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("LunaCustomDeleteButton").to_string()),
+            __XlatePyVal::List(
+                (kinds)
+                    .iter()
+                    .map(|__pyv_144| __XlatePyVal::Str((__pyv_144).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("LunaProbabilitySelect").to_string()),
+            __XlatePyVal::List(
+                (kinds)
+                    .iter()
+                    .map(|__pyv_146| __XlatePyVal::Str((__pyv_146).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("LunaResetButton").to_string()),
+            __XlatePyVal::List(
+                (kinds)
+                    .iter()
+                    .map(|__pyv_148| __XlatePyVal::Str((__pyv_148).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("AssistToggleButton").to_string()),
+            __XlatePyVal::List(
+                (kinds)
+                    .iter()
+                    .map(|__pyv_150| __XlatePyVal::Str((__pyv_150).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(view.embed().title) {
+                Some(__pyv_152) => __XlatePyVal::Str((__pyv_152).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("Luna AI").to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_on_message_groups_fragmented_sends_into_one_reply(&mut self) {
+        (crate::core::support::server_assist::features::luna_ai::_save_channel(1, Some(10))).await;
+        (update_settings(
+            1,
+            crate::core::support::server_assist::features::luna_ai::KEY,
+            HashMap::from([(
+                "enabled".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]),
+        ))
+        .await;
+        let mut captured = serde_json::Value::Object(vec![].into_iter().collect());
+        // UNIMPLEMENTED: function `fake_generate` has unannotated parameter(s): runtime, batch (tests/test_luna_ai.py:376:8)
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:379:8)
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub async fn test_on_message_probability_zero_never_replies(&mut self) {
+        (crate::core::support::server_assist::features::luna_ai::_save_channel(1, Some(10))).await;
+        (update_settings(
+            1,
+            crate::core::support::server_assist::features::luna_ai::KEY,
+            HashMap::from([(
+                "enabled".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]),
+        ))
+        .await;
+        (update_settings(
+            1,
+            crate::core::support::server_assist::features::luna_ai::KEY,
+            HashMap::from([(
+                "reply_probability".to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            )]),
+        ))
+        .await;
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:390:8)
+    }
+    pub async fn test_on_message_ignores_bots_commands_and_other_channels(&mut self) {
+        (crate::core::support::server_assist::features::luna_ai::_save_channel(1, Some(10))).await;
+        (update_settings(
+            1,
+            crate::core::support::server_assist::features::luna_ai::KEY,
+            HashMap::from([(
+                "enabled".to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]),
+        ))
+        .await;
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:399:8)
+    }
+}
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeWebhook {
     pub name: Option<Value>,
     pub avatar: Option<Value>,
@@ -8323,6 +11052,14 @@ pub struct FakeWebhook {
     pub sent: Vec<Value>,
 }
 impl FakeWebhook {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: None,
+            avatar: None,
+            edit: None,
+            sent: Vec::new(),
+        }
+    }
     pub fn new(name: Value, avatar: Value) -> Self {
         let mut __this = Self {
             name: None,
@@ -8332,7 +11069,10 @@ impl FakeWebhook {
         };
         __this.name = Some(name);
         __this.avatar = Some(avatar);
-        __this.edit = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.edit = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         __this.sent = Vec::<serde_json::Value>::new();
         __this
     }
@@ -8346,12 +11086,18 @@ impl FakeWebhook {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeTextChannel {
     pub _webhooks: Option<Value>,
     pub created: Vec<Value>,
 }
 impl FakeTextChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _webhooks: None,
+            created: Vec::new(),
+        }
+    }
     pub fn new(webhooks: Value) -> Self {
         let mut __this = Self {
             _webhooks: None,
@@ -8401,6 +11147,11 @@ pub struct IconTest {
     pub __base: __XlateTestCase,
 }
 impl IconTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8515,7 +11266,7 @@ impl IconTest {
         let mut data = crate::core::support::server_assist::features::luna_ai::icon_bytes();
         {
             let __v = match &(data) {
-                Some(__pyv_130) => __XlatePyVal::Bytes((__pyv_130).clone()),
+                Some(__pyv_154) => __XlatePyVal::Bytes((__pyv_154).clone()),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -8529,7 +11280,7 @@ impl IconTest {
         __xlate_assert_true(
             __xlate_py_method(
                 match &(data) {
-                    Some(__pyv_133) => __XlatePyVal::Bytes((__pyv_133).clone()),
+                    Some(__pyv_157) => __XlatePyVal::Bytes((__pyv_157).clone()),
                     None => __XlatePyVal::Null,
                 },
                 "startswith",
@@ -8542,7 +11293,7 @@ impl IconTest {
             __xlate_py_builtin(
                 "len",
                 vec![match &(data) {
-                    Some(__pyv_136) => __XlatePyVal::Bytes((__pyv_136).clone()),
+                    Some(__pyv_160) => __XlatePyVal::Bytes((__pyv_160).clone()),
                     None => __XlatePyVal::Null,
                 }],
             ),
@@ -8561,7 +11312,7 @@ impl IconTest {
                 vec![__XlatePyVal::List(
                     (channel.created)
                         .iter()
-                        .map(|__pyv_139| __xlate_py_from_json((__pyv_139)))
+                        .map(|__pyv_163| __xlate_py_from_json((__pyv_163)))
                         .collect(),
                 )],
             ),
@@ -8575,7 +11326,7 @@ impl IconTest {
                     __XlatePyVal::List(
                         (channel.created)
                             .iter()
-                            .map(|__pyv_143| __xlate_py_from_json((__pyv_143)))
+                            .map(|__pyv_167| __xlate_py_from_json((__pyv_167)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -8594,7 +11345,7 @@ impl IconTest {
                     __XlatePyVal::List(
                         (channel.created)
                             .iter()
-                            .map(|__pyv_147| __xlate_py_from_json((__pyv_147)))
+                            .map(|__pyv_171| __xlate_py_from_json((__pyv_171)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -8602,7 +11353,7 @@ impl IconTest {
                 __XlatePyVal::Str(("avatar").to_string()),
             ),
             match &(crate::core::support::server_assist::features::luna_ai::icon_bytes()) {
-                Some(__pyv_149) => __XlatePyVal::Bytes((__pyv_149).clone()),
+                Some(__pyv_173) => __XlatePyVal::Bytes((__pyv_173).clone()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -8625,7 +11376,7 @@ impl IconTest {
             __XlatePyVal::List(
                 (channel.created)
                     .iter()
-                    .map(|__pyv_151| __xlate_py_from_json((__pyv_151)))
+                    .map(|__pyv_175| __xlate_py_from_json((__pyv_175)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -8714,7 +11465,7 @@ impl IconTest {
                     __XlatePyVal::List(
                         (webhook.sent)
                             .iter()
-                            .map(|__pyv_155| __xlate_py_from_json((__pyv_155)))
+                            .map(|__pyv_179| __xlate_py_from_json((__pyv_179)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -8731,7 +11482,7 @@ impl IconTest {
                 __XlatePyVal::List(
                     (webhook.sent)
                         .iter()
-                        .map(|__pyv_158| __xlate_py_from_json((__pyv_158)))
+                        .map(|__pyv_182| __xlate_py_from_json((__pyv_182)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -8747,7 +11498,7 @@ impl IconTest {
                     __XlatePyVal::List(
                         (webhook.sent)
                             .iter()
-                            .map(|__pyv_162| __xlate_py_from_json((__pyv_162)))
+                            .map(|__pyv_186| __xlate_py_from_json((__pyv_186)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -8765,6 +11516,11 @@ pub struct ReplyProbabilityTest {
     pub __base: __XlateTestCase,
 }
 impl ReplyProbabilityTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8963,6 +11719,11 @@ pub struct PersonaKeyTest {
     pub __base: __XlateTestCase,
 }
 impl PersonaKeyTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -9373,7 +12134,7 @@ impl PersonaKeyTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakePostgrestQuery {
     pub store: Option<Value>,
     pub table: Option<Value>,
@@ -9383,6 +12144,16 @@ pub struct FakePostgrestQuery {
     pub conflict: String,
 }
 impl FakePostgrestQuery {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            store: None,
+            table: None,
+            filters: serde_json::Value::Null,
+            op: String::new(),
+            payload: None,
+            conflict: String::new(),
+        }
+    }
     pub fn new(store: Value, table: Value) -> Self {
         let mut __this = Self {
             store: None,
@@ -9481,7 +12252,7 @@ impl FakePostgrestQuery {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakePostgrestClient {
     pub store: Value,
 }
@@ -9504,10 +12275,16 @@ pub struct PersonaMemoryDbTest {
     pub client: FakePostgrestClient,
 }
 impl PersonaMemoryDbTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            client: FakePostgrestClient::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            client: FakePostgrestClient::new(),
+            client: FakePostgrestClient::__xlate_placeholder(),
         };
         __this
     }
@@ -9743,6 +12520,11 @@ pub struct SpeakerAttributionTest {
     pub __base: __XlateTestCase,
 }
 impl SpeakerAttributionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -10039,7 +12821,7 @@ impl SpeakerAttributionTest {
     }
     pub fn test_append_turn_stores_author_id(&mut self) {
         let mut captured = serde_json::Value::Object(vec![].into_iter().collect());
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct StubQuery {}
         impl StubQuery {
             pub fn __xlate_placeholder() -> Self {
@@ -10053,7 +12835,7 @@ impl SpeakerAttributionTest {
                 )])
             }
         }
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct StubClient {}
         impl StubClient {
             pub fn __xlate_placeholder() -> Self {
@@ -10140,6 +12922,11 @@ pub struct WebSearchCueTest {
     pub __base: __XlateTestCase,
 }
 impl WebSearchCueTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -10185,7 +12972,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "○○の新作について調べて",
                 )) {
-                    Some(__pyv_164) => __XlatePyVal::Str((__pyv_164).to_string()),
+                    Some(__pyv_188) => __XlatePyVal::Str((__pyv_188).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if matches!(__v, __XlatePyVal::Null) {
@@ -10201,7 +12988,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "これ検索して",
                 )) {
-                    Some(__pyv_166) => __XlatePyVal::Str((__pyv_166).to_string()),
+                    Some(__pyv_190) => __XlatePyVal::Str((__pyv_190).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if matches!(__v, __XlatePyVal::Null) {
@@ -10217,7 +13004,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "ググってくれる",
                 )) {
-                    Some(__pyv_168) => __XlatePyVal::Str((__pyv_168).to_string()),
+                    Some(__pyv_192) => __XlatePyVal::Str((__pyv_192).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if matches!(__v, __XlatePyVal::Null) {
@@ -10235,7 +13022,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "最新のニュース教えて",
                 )) {
-                    Some(__pyv_170) => __XlatePyVal::Str((__pyv_170).to_string()),
+                    Some(__pyv_194) => __XlatePyVal::Str((__pyv_194).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if matches!(__v, __XlatePyVal::Null) {
@@ -10251,7 +13038,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "明日の天気はどう？",
                 )) {
-                    Some(__pyv_172) => __XlatePyVal::Str((__pyv_172).to_string()),
+                    Some(__pyv_196) => __XlatePyVal::Str((__pyv_196).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if matches!(__v, __XlatePyVal::Null) {
@@ -10267,7 +13054,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "最新刊やっと買えた",
                 )) {
-                    Some(__pyv_174) => __XlatePyVal::Str((__pyv_174).to_string()),
+                    Some(__pyv_198) => __XlatePyVal::Str((__pyv_198).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -10283,7 +13070,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "ニュース見たわ",
                 )) {
-                    Some(__pyv_176) => __XlatePyVal::Str((__pyv_176).to_string()),
+                    Some(__pyv_200) => __XlatePyVal::Str((__pyv_200).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -10301,7 +13088,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "おはよう",
                 )) {
-                    Some(__pyv_178) => __XlatePyVal::Str((__pyv_178).to_string()),
+                    Some(__pyv_202) => __XlatePyVal::Str((__pyv_202).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -10317,7 +13104,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "それな、ほんと笑う",
                 )) {
-                    Some(__pyv_180) => __XlatePyVal::Str((__pyv_180).to_string()),
+                    Some(__pyv_204) => __XlatePyVal::Str((__pyv_204).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -10333,7 +13120,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "",
                 )) {
-                    Some(__pyv_182) => __XlatePyVal::Str((__pyv_182).to_string()),
+                    Some(__pyv_206) => __XlatePyVal::Str((__pyv_206).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -10348,7 +13135,7 @@ impl WebSearchCueTest {
             let __v =
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(()))
                 {
-                    Some(__pyv_184) => __XlatePyVal::Str((__pyv_184).to_string()),
+                    Some(__pyv_208) => __XlatePyVal::Str((__pyv_208).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -10450,6 +13237,11 @@ pub struct WebSearchFetchTest {
     pub __base: __XlateTestCase,
 }
 impl WebSearchFetchTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -10550,6 +13342,11 @@ pub struct SanitizeOutputTest {
     pub __base: __XlateTestCase,
 }
 impl SanitizeOutputTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -10724,6 +13521,11 @@ pub struct SpeakerNameSanitizeTest {
     pub __base: __XlateTestCase,
 }
 impl SpeakerNameSanitizeTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -10905,6 +13707,11 @@ pub struct GuardPromptTest {
     pub __base: __XlateTestCase,
 }
 impl GuardPromptTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -11039,6 +13846,11 @@ pub struct SendSanitizeTest {
     pub __base: __XlateTestCase,
 }
 impl SendSanitizeTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -11134,6 +13946,11 @@ pub struct SlimContextTest {
     pub __base: __XlateTestCase,
 }
 impl SlimContextTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -11194,7 +14011,7 @@ impl SlimContextTest {
         );
     }
     pub fn test_integration_model_is_nano_on_sarashina(&mut self) {
-        let __envpatch_185 = __XlateEnvPatch::new(
+        let __envpatch_209 = __XlateEnvPatch::new(
             vec![("LUNA_AI_PROVIDER".to_string(), "sarashina".to_string())],
             false,
         );
@@ -11209,10 +14026,10 @@ impl SlimContextTest {
             }
         };
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::integration_model_name()).to_string()), __XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::SARASHINA_INTEGRATION_MODEL).to_string()), self.__base.long_message, None);
-        drop(__envpatch_185);
+        drop(__envpatch_209);
     }
     pub fn test_integration_model_falls_back_to_reply_model_on_kiosapi(&mut self) {
-        let __envpatch_186 = __XlateEnvPatch::new(
+        let __envpatch_210 = __XlateEnvPatch::new(
             vec![("LUNA_AI_PROVIDER".to_string(), "kiosapi".to_string())],
             false,
         );
@@ -11237,10 +14054,10 @@ impl SlimContextTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_186);
+        drop(__envpatch_210);
     }
     pub fn test_integration_model_env_override_wins(&mut self) {
-        let __envpatch_187 = __XlateEnvPatch::new(
+        let __envpatch_211 = __XlateEnvPatch::new(
             vec![(
                 "LUNA_AI_INTEGRATION_MODEL".to_string(),
                 "custom-1".to_string(),
@@ -11256,11 +14073,11 @@ impl SlimContextTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_187);
+        drop(__envpatch_211);
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeLoadingMessage {
     pub deleted: bool,
 }
@@ -11276,7 +14093,7 @@ impl FakeLoadingMessage {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeLoadingChannel {
     pub id: i64,
     pub sent_texts: Vec<String>,
@@ -11304,6 +14121,11 @@ pub struct LoadingPlaceholderTest {
     pub __base: __XlateTestCase,
 }
 impl LoadingPlaceholderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -11415,7 +14237,7 @@ impl LoadingPlaceholderTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_189| __XlatePyVal::Str((__pyv_189).to_string()))
+                    .map(|__pyv_213| __XlatePyVal::Str((__pyv_213).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -11429,7 +14251,7 @@ impl LoadingPlaceholderTest {
         (crate::core::support::server_assist::features::luna_ai::_delete_loading({ None })).await;
     }
     pub async fn test_send_loading_failure_is_soft(&mut self) {
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct BrokenChannel {}
         impl BrokenChannel {
             pub fn __xlate_placeholder() -> Self {
@@ -11445,7 +14267,7 @@ impl LoadingPlaceholderTest {
                 ))
                 .await)
                 {
-                    Some(__pyv_191) => __xlate_py_from_json((__pyv_191)),
+                    Some(__pyv_215) => __xlate_py_from_json((__pyv_215)),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -11480,7 +14302,7 @@ impl LoadingPlaceholderTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_193| __XlatePyVal::Str((__pyv_193).to_string()))
+                    .map(|__pyv_217| __XlatePyVal::Str((__pyv_217).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -11515,7 +14337,7 @@ impl LoadingPlaceholderTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_195| __XlatePyVal::Str((__pyv_195).to_string()))
+                    .map(|__pyv_219| __XlatePyVal::Str((__pyv_219).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -11536,6 +14358,11 @@ pub struct LoggerLevelTest {
     pub __base: __XlateTestCase,
 }
 impl LoggerLevelTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -11578,6 +14405,11 @@ pub struct ModelSelectionTest {
     pub __base: __XlateTestCase,
 }
 impl ModelSelectionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -11649,7 +14481,7 @@ impl ModelSelectionTest {
         );
     }
     pub fn test_provider_name_defaults_to_deepai_and_env_selects_kiosapi(&mut self) {
-        let __envpatch_196 = __XlateEnvPatch::new(vec![], false);
+        let __envpatch_220 = __XlateEnvPatch::new(vec![], false);
         {
             let __k = "LUNA_AI_PROVIDER".to_string();
             match std::env::var(&__k) {
@@ -11669,8 +14501,8 @@ impl ModelSelectionTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_196);
-        let __envpatch_197 = __XlateEnvPatch::new(
+        drop(__envpatch_220);
+        let __envpatch_221 = __XlateEnvPatch::new(
             vec![("LUNA_AI_PROVIDER".to_string(), "kiosapi".to_string())],
             false,
         );
@@ -11683,8 +14515,8 @@ impl ModelSelectionTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_197);
-        let __envpatch_198 = __XlateEnvPatch::new(
+        drop(__envpatch_221);
+        let __envpatch_222 = __XlateEnvPatch::new(
             vec![("LUNA_AI_PROVIDER".to_string(), "KIOSAPI".to_string())],
             false,
         );
@@ -11697,7 +14529,7 @@ impl ModelSelectionTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_198);
+        drop(__envpatch_222);
     }
 }
 
@@ -11705,6 +14537,11 @@ pub struct KiosapiTest {
     pub __base: __XlateTestCase,
 }
 impl KiosapiTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -11817,7 +14654,7 @@ impl KiosapiTest {
             .into_iter()
             .collect(),
         );
-        let __envpatch_199 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_223 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         {
             let __k = "AI_KIOSAPI_BASE_URL".to_string();
             match std::env::var(&__k) {
@@ -11830,7 +14667,7 @@ impl KiosapiTest {
         };
         let (mut key, mut base_url) =
             crate::core::support::server_assist::features::luna_ai::_kiosapi_config();
-        drop(__envpatch_199);
+        drop(__envpatch_223);
         __xlate_assert_eq(
             __XlatePyVal::Str((key).to_string()),
             __XlatePyVal::Str(("key-a").to_string()),
@@ -11845,7 +14682,7 @@ impl KiosapiTest {
         );
     }
     pub fn test_config_falls_back_to_plain_key(&mut self) {
-        let __envpatch_200 = __XlateEnvPatch::new(
+        let __envpatch_224 = __XlateEnvPatch::new(
             vec![("KIOSAPI_API_KEY".to_string(), "key-b".to_string())],
             false,
         );
@@ -11861,7 +14698,7 @@ impl KiosapiTest {
         };
         let (mut key, mut _base_url) =
             crate::core::support::server_assist::features::luna_ai::_kiosapi_config();
-        drop(__envpatch_200);
+        drop(__envpatch_224);
         __xlate_assert_eq(
             __XlatePyVal::Str((key).to_string()),
             __XlatePyVal::Str(("key-b").to_string()),
@@ -11891,7 +14728,7 @@ impl KiosapiTest {
         todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_kiosapi_stream_requires_key(&mut self) {
-        let __envpatch_201 = __XlateEnvPatch::new(vec![], false);
+        let __envpatch_225 = __XlateEnvPatch::new(vec![], false);
         {
             let __k = "AI_KIOSAPI_API_KEY".to_string();
             match std::env::var(&__k) {
@@ -11912,18 +14749,18 @@ impl KiosapiTest {
                 Err(_) => None,
             }
         };
-        let __ut_res_202 = __xlate_catch(|| {
+        let __ut_res_226 = __xlate_catch(|| {
             // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (tests/test_luna_ai.py:1043:16)
         });
         let _ = __xlate_check_raises(
-            __ut_res_202,
+            __ut_res_226,
             "RuntimeError",
             "RuntimeError",
             None,
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_201);
+        drop(__envpatch_225);
     }
 }
 
@@ -11931,6 +14768,11 @@ pub struct ChatTextTest {
     pub __base: __XlateTestCase,
 }
 impl ChatTextTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -12016,11 +14858,14 @@ impl ChatTextTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeSarashinaContent {
     pub _lines: Option<Value>,
 }
 impl _FakeSarashinaContent {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _lines: None }
+    }
     pub fn new(lines: Value) -> Self {
         let mut __this = Self { _lines: None };
         __this._lines = Some(lines);
@@ -12029,18 +14874,25 @@ impl _FakeSarashinaContent {
     // UNIMPLEMENTED: return type of `__aiter__` cannot be determined uniquely from its return statements (tests/test_luna_ai.py:1078:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeSarashinaResponse {
     pub status: Option<Value>,
     pub headers: Option<Value>,
     pub content: _FakeSarashinaContent,
 }
 impl FakeSarashinaResponse {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            status: None,
+            headers: None,
+            content: _FakeSarashinaContent::__xlate_placeholder(),
+        }
+    }
     pub fn new(status: Value, lines: Value, headers: Value) -> Self {
         let mut __this = Self {
             status: None,
             headers: None,
-            content: _FakeSarashinaContent::new(serde_json::Value::Null),
+            content: _FakeSarashinaContent::__xlate_placeholder(),
         };
         __this.status = Some(status);
         __this.headers = Some(
@@ -12064,18 +14916,21 @@ impl FakeSarashinaResponse {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeSarashinaSession {}
 impl FakeSarashinaSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub fn new(timeout: Value) -> Self {
         let mut __this = Self {};
         __this
     }
-    fn __classvar_responses() -> Vec<String> {
+    pub fn __classvar_responses() -> Vec<String> {
         static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
         DATA.get_or_init(|| Vec::<String>::new()).clone()
     }
-    fn __classvar_captured() -> Vec<String> {
+    pub fn __classvar_captured() -> Vec<String> {
         static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
         DATA.get_or_init(|| Vec::<String>::new()).clone()
     }
@@ -12094,6 +14949,11 @@ pub struct SarashinaTest {
     pub __base: __XlateTestCase,
 }
 impl SarashinaTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -12383,7 +15243,7 @@ impl SarashinaTest {
                 }
             }
         };
-        let __envpatch_203 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_227 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::support::server_assist::features::luna_ai::provider_name())
@@ -12393,8 +15253,8 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_203);
-        let __envpatch_204 = __XlateEnvPatch::new(
+        drop(__envpatch_227);
+        let __envpatch_228 = __XlateEnvPatch::new(
             vec![("LUNA_AI_PROVIDER".to_string(), "SARASHINA".to_string())],
             false,
         );
@@ -12407,7 +15267,7 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_204);
+        drop(__envpatch_228);
     }
     pub fn test_default_models_on_sarashina(&mut self) {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
@@ -12430,7 +15290,7 @@ impl SarashinaTest {
                 }
             }
         };
-        let __envpatch_205 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_229 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_sarashina_env();
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -12449,7 +15309,7 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_205);
+        drop(__envpatch_229);
     }
     pub fn test_model_env_overrides_win_on_sarashina(&mut self) {
         let mut extra = serde_json::Value::Object(
@@ -12485,7 +15345,7 @@ impl SarashinaTest {
                 }
             }
         };
-        let __envpatch_206 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_230 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::support::server_assist::features::luna_ai::model_name()).to_string(),
@@ -12503,27 +15363,27 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_206);
+        drop(__envpatch_230);
     }
     pub fn test_api_keys_single(&mut self) {
-        let __envpatch_207 = __XlateEnvPatch::new(vec![], false);
+        let __envpatch_231 = __XlateEnvPatch::new(vec![], false);
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys())
                     .iter()
-                    .map(|__pyv_209| __XlatePyVal::Str((__pyv_209).to_string()))
+                    .map(|__pyv_233| __XlatePyVal::Str((__pyv_233).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string())]),
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_207);
+        drop(__envpatch_231);
     }
     pub fn test_api_keys_numbered_and_comma_list_deduped(&mut self) {
-        let __envpatch_210 = __XlateEnvPatch::new(vec![], false);
+        let __envpatch_234 = __XlateEnvPatch::new(vec![], false);
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &" key-1 ");
         std::env::set_var(&"SARASHINA_API_KEY_2", &"key-2");
@@ -12533,7 +15393,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys())
                     .iter()
-                    .map(|__pyv_212| __XlatePyVal::Str((__pyv_212).to_string()))
+                    .map(|__pyv_236| __XlatePyVal::Str((__pyv_236).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -12545,10 +15405,10 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_210);
+        drop(__envpatch_234);
     }
     pub fn test_api_keys_numbered_up_to_10(&mut self) {
-        let __envpatch_213 = __XlateEnvPatch::new(vec![], false);
+        let __envpatch_237 = __XlateEnvPatch::new(vec![], false);
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
         std::env::set_var(&"SARASHINA_API_KEY_5", &"key-5");
@@ -12557,7 +15417,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys())
                     .iter()
-                    .map(|__pyv_215| __XlatePyVal::Str((__pyv_215).to_string()))
+                    .map(|__pyv_239| __XlatePyVal::Str((__pyv_239).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -12568,26 +15428,26 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_213);
+        drop(__envpatch_237);
     }
     pub fn test_api_keys_empty_when_unset(&mut self) {
-        let __envpatch_216 = __XlateEnvPatch::new(vec![], false);
+        let __envpatch_240 = __XlateEnvPatch::new(vec![], false);
         self._pop_sarashina_env();
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys())
                     .iter()
-                    .map(|__pyv_218| __XlatePyVal::Str((__pyv_218).to_string()))
+                    .map(|__pyv_242| __XlatePyVal::Str((__pyv_242).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_216);
+        drop(__envpatch_240);
     }
     pub fn test_key_order_rotates_per_call(&mut self) {
-        let __envpatch_219 = __XlateEnvPatch::new(vec![], false);
+        let __envpatch_243 = __XlateEnvPatch::new(vec![], false);
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
         std::env::set_var(&"SARASHINA_API_KEY_2", &"key-2");
@@ -12615,7 +15475,7 @@ impl SarashinaTest {
                     Some(key)
                 })
                 .collect::<Vec<_>>();
-        drop(__envpatch_219);
+        drop(__envpatch_243);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -12627,7 +15487,7 @@ impl SarashinaTest {
         );
     }
     pub fn test_config_default_and_custom_base_url(&mut self) {
-        let __envpatch_220 = __XlateEnvPatch::new(vec![], false);
+        let __envpatch_244 = __XlateEnvPatch::new(vec![], false);
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
         let (mut keys, mut base_url) =
@@ -12636,7 +15496,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (keys)
                     .iter()
-                    .map(|__pyv_222| __XlatePyVal::Str((__pyv_222).to_string()))
+                    .map(|__pyv_246| __XlatePyVal::Str((__pyv_246).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string())]),
@@ -12658,7 +15518,7 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_220);
+        drop(__envpatch_244);
     }
     pub fn test_payload_thinking_model_widens_budget_and_sets_effort(&mut self) {
         let mut payload =
@@ -12839,20 +15699,20 @@ impl SarashinaTest {
         );
     }
     pub async fn test_stream_requires_key(&mut self) {
-        let __envpatch_224 = __XlateEnvPatch::new(vec![], false);
+        let __envpatch_248 = __XlateEnvPatch::new(vec![], false);
         self._pop_sarashina_env();
-        let __ut_res_225 = __xlate_catch(|| {
+        let __ut_res_249 = __xlate_catch(|| {
             // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (tests/test_luna_ai.py:1268:16)
         });
         let _ = __xlate_check_raises(
-            __ut_res_225,
+            __ut_res_249,
             "RuntimeError",
             "RuntimeError",
             None,
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_224);
+        drop(__envpatch_248);
     }
     pub async fn test_stream_failover_to_next_key_on_429(&mut self) {
         let mut lines = vec![
@@ -12899,7 +15759,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (auths)
                     .iter()
-                    .map(|__pyv_228| __XlatePyVal::Str((__pyv_228).to_string()))
+                    .map(|__pyv_252| __XlatePyVal::Str((__pyv_252).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -12933,7 +15793,7 @@ impl SarashinaTest {
                 vec![__XlatePyVal::List(
                     (FakeSarashinaSession::__classvar_captured())
                         .iter()
-                        .map(|__pyv_232| __XlatePyVal::Str((__pyv_232).to_string()))
+                        .map(|__pyv_256| __XlatePyVal::Str((__pyv_256).to_string()))
                         .collect(),
                 )],
             ),
@@ -12958,7 +15818,7 @@ impl SarashinaTest {
                 vec![__XlatePyVal::List(
                     (FakeSarashinaSession::__classvar_captured())
                         .iter()
-                        .map(|__pyv_236| __XlatePyVal::Str((__pyv_236).to_string()))
+                        .map(|__pyv_260| __XlatePyVal::Str((__pyv_260).to_string()))
                         .collect(),
                 )],
             ),
@@ -13005,7 +15865,7 @@ impl SarashinaTest {
                 }
             }
         };
-        let __envpatch_238 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_262 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 ((crate::core::support::server_assist::features::luna_ai::_images_supported())
@@ -13030,7 +15890,7 @@ impl SarashinaTest {
                 vec![attachment],
             ))
             .await;
-        drop(__envpatch_238);
+        drop(__envpatch_262);
         __xlate_assert_in(
             __XlatePyVal::Str(("見ることはできない").to_string()),
             __xlate_py_from_json(&(content)),
@@ -13069,7 +15929,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_240| __XlatePyVal::Str((__pyv_240).to_string()))
+                    .map(|__pyv_264| __XlatePyVal::Str((__pyv_264).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -13127,6 +15987,11 @@ pub struct DeepaiTest {
     pub __base: __XlateTestCase,
 }
 impl DeepaiTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -13346,7 +16211,7 @@ impl DeepaiTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            let __envpatch_241 =
+            let __envpatch_265 =
                 __XlateEnvPatch::new(vec![("LUNA_AI_PROVIDER".to_string(), raw)], false);
             __xlate_assert_eq(
                 __XlatePyVal::Str(
@@ -13357,9 +16222,9 @@ impl DeepaiTest {
                 self.__base.long_message,
                 None,
             );
-            drop(__envpatch_241);
+            drop(__envpatch_265);
         }
-        let __envpatch_242 = __XlateEnvPatch::new(
+        let __envpatch_266 = __XlateEnvPatch::new(
             vec![("LUNA_AI_PROVIDER".to_string(), "unknown-x".to_string())],
             false,
         );
@@ -13372,8 +16237,8 @@ impl DeepaiTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_242);
-        let __envpatch_243 = __XlateEnvPatch::new(
+        drop(__envpatch_266);
+        let __envpatch_267 = __XlateEnvPatch::new(
             vec![("LUNA_AI_PROVIDER".to_string(), "sarashina".to_string())],
             false,
         );
@@ -13386,8 +16251,8 @@ impl DeepaiTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_243);
-        let __envpatch_244 = __XlateEnvPatch::new(
+        drop(__envpatch_267);
+        let __envpatch_268 = __XlateEnvPatch::new(
             vec![("LUNA_AI_PROVIDER".to_string(), "logfare".to_string())],
             false,
         );
@@ -13400,7 +16265,7 @@ impl DeepaiTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_244);
+        drop(__envpatch_268);
     }
     pub fn test_default_models_on_deepai(&mut self) {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
@@ -13423,7 +16288,7 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_245 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_269 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_model_env();
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -13442,7 +16307,7 @@ impl DeepaiTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_245);
+        drop(__envpatch_269);
     }
     pub fn test_model_env_override_wins_on_deepai(&mut self) {
         let mut extra = serde_json::Value::Object(
@@ -13472,7 +16337,7 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_246 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_270 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::support::server_assist::features::luna_ai::model_name()).to_string(),
@@ -13481,7 +16346,7 @@ impl DeepaiTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_246);
+        drop(__envpatch_270);
     }
     pub async fn test_deepai_stream_widens_token_floor_and_timeout(&mut self) {
         let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
@@ -13506,10 +16371,10 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_247 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_271 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_model_env();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1416:12)
-        drop(__envpatch_247);
+        drop(__envpatch_271);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -13558,9 +16423,9 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_248 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_272 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1433:12)
-        drop(__envpatch_248);
+        drop(__envpatch_272);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -13626,11 +16491,11 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_250 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_274 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_model_env();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1460:12)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1464:12)
-        drop(__envpatch_250);
+        drop(__envpatch_274);
     }
     pub async fn test_images_unsupported_when_catalog_fetch_fails(&mut self) {
         async fn failing_fetch() {
@@ -13664,9 +16529,9 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_251 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_275 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1474:12)
-        drop(__envpatch_251);
+        drop(__envpatch_275);
     }
     pub fn test_deepai_budget_uses_catalog_cap(&mut self) {
         let mut entry = serde_json::Value::Object(
@@ -13805,10 +16670,10 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_252 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_276 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_model_env();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1519:12)
-        drop(__envpatch_252);
+        drop(__envpatch_276);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -13853,7 +16718,7 @@ impl DeepaiTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_254| __XlatePyVal::Str((__pyv_254).to_string()))
+                    .map(|__pyv_278| __XlatePyVal::Str((__pyv_278).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -14000,6 +16865,20 @@ pub fn main() {
                                 "test_message_to_turn_skips_empty",
                                 "test_message_to_turn_unresolved_reference_has_no_prefix",
                                 "test_prune_keep_from_id",
+                            ],
+                        ),
+                        (
+                            "LunaSettingsStoreTest",
+                            &[
+                                "test_action_registry_spec",
+                                "test_delete_custom_persona_clears_settings",
+                                "test_feature_is_discovered",
+                                "test_on_message_groups_fragmented_sends_into_one_reply",
+                                "test_on_message_ignores_bots_commands_and_other_channels",
+                                "test_on_message_probability_zero_never_replies",
+                                "test_settings_round_trip",
+                                "test_support_registration",
+                                "test_view_builds_with_expected_controls",
                             ],
                         ),
                         (
@@ -18632,6 +21511,920 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_logger_passes_info_for_log_buffer (tests.test_luna_ai.LoggerLevelTest.test_logger_passes_info_for_log_buffer)", "tests.test_luna_ai.LoggerLevelTest.test_logger_passes_info_for_log_buffer", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_luna_ai",
+                "LunaSettingsStoreTest",
+                "test_action_registry_spec",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_luna_ai",
+                "LunaSettingsStoreTest",
+                "test_delete_custom_persona_clears_settings",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_luna_ai",
+                "LunaSettingsStoreTest",
+                "test_feature_is_discovered",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_luna_ai",
+                "LunaSettingsStoreTest",
+                "test_on_message_groups_fragmented_sends_into_one_reply",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_luna_ai",
+                "LunaSettingsStoreTest",
+                "test_on_message_ignores_bots_commands_and_other_channels",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_luna_ai",
+                "LunaSettingsStoreTest",
+                "test_on_message_probability_zero_never_replies",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_luna_ai",
+                "LunaSettingsStoreTest",
+                "test_settings_round_trip",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_luna_ai",
+                "LunaSettingsStoreTest",
+                "test_support_registration",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_luna_ai",
+                "LunaSettingsStoreTest",
+                "test_view_builds_with_expected_controls",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_luna_ai",
+                        "LunaSettingsStoreTest",
+                        "test_action_registry_spec",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_action_registry_spec (tests.test_luna_ai.LunaSettingsStoreTest.test_action_registry_spec)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_action_registry_spec (tests.test_luna_ai.LunaSettingsStoreTest.test_action_registry_spec)", "tests.test_luna_ai.LunaSettingsStoreTest.test_action_registry_spec", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = LunaSettingsStoreTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_luna_ai.LunaSettingsStoreTest.test_action_registry_spec"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_action_registry_spec();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_action_registry_spec (tests.test_luna_ai.LunaSettingsStoreTest.test_action_registry_spec)", "tests.test_luna_ai.LunaSettingsStoreTest.test_action_registry_spec", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_luna_ai",
+                        "LunaSettingsStoreTest",
+                        "test_delete_custom_persona_clears_settings",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_delete_custom_persona_clears_settings (tests.test_luna_ai.LunaSettingsStoreTest.test_delete_custom_persona_clears_settings)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_delete_custom_persona_clears_settings (tests.test_luna_ai.LunaSettingsStoreTest.test_delete_custom_persona_clears_settings)", "tests.test_luna_ai.LunaSettingsStoreTest.test_delete_custom_persona_clears_settings", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = LunaSettingsStoreTest::new();
+                        __ut_case.__base.test_id = "tests.test_luna_ai.LunaSettingsStoreTest.test_delete_custom_persona_clears_settings".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_delete_custom_persona_clears_settings(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_delete_custom_persona_clears_settings (tests.test_luna_ai.LunaSettingsStoreTest.test_delete_custom_persona_clears_settings)", "tests.test_luna_ai.LunaSettingsStoreTest.test_delete_custom_persona_clears_settings", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_luna_ai",
+                        "LunaSettingsStoreTest",
+                        "test_feature_is_discovered",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_feature_is_discovered (tests.test_luna_ai.LunaSettingsStoreTest.test_feature_is_discovered)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_feature_is_discovered (tests.test_luna_ai.LunaSettingsStoreTest.test_feature_is_discovered)", "tests.test_luna_ai.LunaSettingsStoreTest.test_feature_is_discovered", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = LunaSettingsStoreTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_luna_ai.LunaSettingsStoreTest.test_feature_is_discovered"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_feature_is_discovered();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_feature_is_discovered (tests.test_luna_ai.LunaSettingsStoreTest.test_feature_is_discovered)", "tests.test_luna_ai.LunaSettingsStoreTest.test_feature_is_discovered", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_luna_ai",
+                        "LunaSettingsStoreTest",
+                        "test_on_message_groups_fragmented_sends_into_one_reply",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_on_message_groups_fragmented_sends_into_one_reply (tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_groups_fragmented_sends_into_one_reply)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_on_message_groups_fragmented_sends_into_one_reply (tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_groups_fragmented_sends_into_one_reply)", "tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_groups_fragmented_sends_into_one_reply", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = LunaSettingsStoreTest::new();
+                        __ut_case.__base.test_id = "tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_groups_fragmented_sends_into_one_reply".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_on_message_groups_fragmented_sends_into_one_reply(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_on_message_groups_fragmented_sends_into_one_reply (tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_groups_fragmented_sends_into_one_reply)", "tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_groups_fragmented_sends_into_one_reply", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_luna_ai",
+                        "LunaSettingsStoreTest",
+                        "test_on_message_ignores_bots_commands_and_other_channels",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_on_message_ignores_bots_commands_and_other_channels (tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_ignores_bots_commands_and_other_channels)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_on_message_ignores_bots_commands_and_other_channels (tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_ignores_bots_commands_and_other_channels)", "tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_ignores_bots_commands_and_other_channels", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = LunaSettingsStoreTest::new();
+                        __ut_case.__base.test_id = "tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_ignores_bots_commands_and_other_channels".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case
+                                    .test_on_message_ignores_bots_commands_and_other_channels(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_on_message_ignores_bots_commands_and_other_channels (tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_ignores_bots_commands_and_other_channels)", "tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_ignores_bots_commands_and_other_channels", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_luna_ai",
+                        "LunaSettingsStoreTest",
+                        "test_on_message_probability_zero_never_replies",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_on_message_probability_zero_never_replies (tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_probability_zero_never_replies)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_on_message_probability_zero_never_replies (tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_probability_zero_never_replies)", "tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_probability_zero_never_replies", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = LunaSettingsStoreTest::new();
+                        __ut_case.__base.test_id = "tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_probability_zero_never_replies".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_on_message_probability_zero_never_replies(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_on_message_probability_zero_never_replies (tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_probability_zero_never_replies)", "tests.test_luna_ai.LunaSettingsStoreTest.test_on_message_probability_zero_never_replies", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_luna_ai",
+                        "LunaSettingsStoreTest",
+                        "test_settings_round_trip",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_settings_round_trip (tests.test_luna_ai.LunaSettingsStoreTest.test_settings_round_trip)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_settings_round_trip (tests.test_luna_ai.LunaSettingsStoreTest.test_settings_round_trip)", "tests.test_luna_ai.LunaSettingsStoreTest.test_settings_round_trip", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = LunaSettingsStoreTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_luna_ai.LunaSettingsStoreTest.test_settings_round_trip"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_settings_round_trip(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_settings_round_trip (tests.test_luna_ai.LunaSettingsStoreTest.test_settings_round_trip)", "tests.test_luna_ai.LunaSettingsStoreTest.test_settings_round_trip", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_luna_ai",
+                        "LunaSettingsStoreTest",
+                        "test_support_registration",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_support_registration (tests.test_luna_ai.LunaSettingsStoreTest.test_support_registration)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_support_registration (tests.test_luna_ai.LunaSettingsStoreTest.test_support_registration)", "tests.test_luna_ai.LunaSettingsStoreTest.test_support_registration", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = LunaSettingsStoreTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_luna_ai.LunaSettingsStoreTest.test_support_registration"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_support_registration();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_support_registration (tests.test_luna_ai.LunaSettingsStoreTest.test_support_registration)", "tests.test_luna_ai.LunaSettingsStoreTest.test_support_registration", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_luna_ai",
+                        "LunaSettingsStoreTest",
+                        "test_view_builds_with_expected_controls",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_view_builds_with_expected_controls (tests.test_luna_ai.LunaSettingsStoreTest.test_view_builds_with_expected_controls)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_view_builds_with_expected_controls (tests.test_luna_ai.LunaSettingsStoreTest.test_view_builds_with_expected_controls)", "tests.test_luna_ai.LunaSettingsStoreTest.test_view_builds_with_expected_controls", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = LunaSettingsStoreTest::new();
+                        __ut_case.__base.test_id = "tests.test_luna_ai.LunaSettingsStoreTest.test_view_builds_with_expected_controls".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_view_builds_with_expected_controls();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_view_builds_with_expected_controls (tests.test_luna_ai.LunaSettingsStoreTest.test_view_builds_with_expected_controls)", "tests.test_luna_ai.LunaSettingsStoreTest.test_view_builds_with_expected_controls", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

@@ -2,9 +2,9 @@
  "source": "core/game/clan/cog.py",
  "from": "python",
  "to": "rust",
- "total": 644,
- "full": 575,
- "partial": 11,
+ "total": 857,
+ "full": 771,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/game/clan/cog.py:19:0",
@@ -121,16 +121,106 @@
    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/game/clan/cog.py:102:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/game/clan/cog.py:112:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/game/clan/cog.py:244:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/game/clan/cog.py:122:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clan_of` has no rule"
+  },
+  {
+   "src": "core/game/clan/cog.py:139:21",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/game/clan/cog.py:140:12",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:143:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_refresh_panel` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/clan/cog.py:159:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): interaction, coro"
+  },
+  {
+   "src": "core/game/clan/cog.py:169:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_create` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/clan/cog.py:172:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_join` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/clan/cog.py:181:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_members` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/clan/cog.py:199:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_leave` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/clan/cog.py:202:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_disband` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/clan/cog.py:205:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_join_code` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/clan/cog.py:208:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_bonus` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/clan/cog.py:212:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_invite` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/clan/cog.py:224:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_rename` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/clan/cog.py:227:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_kick` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/clan/cog.py:253:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/clan/cog.py:259:0",
@@ -139,22 +229,28 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/game/clan/cog.py:284:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/game/clan/cog.py:292:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/game/clan/cog.py:298:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/game/clan/cog.py:307:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/game/clan/cog.py:313:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/game/clan/cog.py:321:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/clan/cog.py:325:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `regenerate` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/clan/cog.py:339:0",
@@ -388,6 +484,12 @@
   },
   {
    "src": "core/game/clan/cog.py:90:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/cog.py:138:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

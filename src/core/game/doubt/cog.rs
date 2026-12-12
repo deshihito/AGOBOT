@@ -8,6 +8,22 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -826,6 +842,79 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 // ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
 #[derive(Clone, Debug)]
@@ -1286,7 +1375,7 @@ pub const _RANK_LABELS: &[(i64, &str)] = &[(1, "A"), (11, "J"), (12, "Q"), (13, 
 
 // UNIMPLEMENTED: function `field_file` has unannotated parameter(s): filename (core/game/doubt/cog.py:66:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct DoubtEngine {
     pub players: Option<Value>,
     pub hands: Option<Value>,
@@ -1300,6 +1389,20 @@ pub struct DoubtEngine {
     pub pass_count: i64,
 }
 impl DoubtEngine {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: None,
+            hands: None,
+            field: Vec::new(),
+            current_turn_idx: 0i64,
+            last_claimed_num: None,
+            last_player_id: None,
+            is_accepting_doubt: false,
+            last_panel_msg: None,
+            next_required_num: 0i64,
+            pass_count: 0i64,
+        }
+    }
     pub fn new(player_ids: Value) -> Self {
         let mut __this = Self {
             players: None,
@@ -1470,7 +1573,82 @@ impl Doubt {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: function `send_main_screen` has unannotated parameter(s): channel, game (core/game/doubt/cog.py:274:4)
+    pub async fn send_main_screen(
+        &self,
+        channel: __XlateNamespace,
+        mut game: __XlateNamespace,
+        note: String,
+    ) {
+        let mut announce = game
+            .attrs
+            .iter()
+            .find(|(k, _)| k == "last_announce")
+            .map(|(_, v)| v.clone())
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        if announce.is_some() {
+            game.set_attr("last_announce", serde_json::to_value(&(())).unwrap());
+            (safe_delete(announce)).await;
+        }
+        let mut status_list = {
+            let __v = (game.get_attr("players"));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|p_id| {
+            format!(
+                "<@{}>: 残り {}枚",
+                __str_of(&p_id),
+                __len(&__get_or(
+                    &game.get_attr("hands"),
+                    p_id,
+                    serde_json::to_value(&(vec![])).unwrap()
+                ))
+            )
+        })
+        .collect::<Vec<_>>();
+        let mut lines: Vec<String> = Vec::new();
+        if !(note).is_empty() {
+            lines.push(note.clone());
+        }
+        lines.extend(vec![
+            format!(
+                "現在の手番: <@{}>",
+                __str_of(&game.get_attr("current_player_id"))
+            ),
+            format!(
+                "出すべき数字: **{}**",
+                __str_of(&game.get_attr("next_required_num"))
+            ),
+            format!("場の状況: 合計 {}枚", __len(&game.get_attr("field"))),
+            "プレイヤー:",
+            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+        ]);
+        let mut view = GameControlView::new(game, self, lines.join("\n"));
+        let mut file = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        game.set_attr(
+            "last_panel_msg",
+            serde_json::to_value(
+                &((crate::core::game::hub::game_panels::replace(
+                    channel,
+                    "party".to_string(),
+                    Vec::<serde_json::Value>::new(),
+                    HashMap::from([("view".to_string(), view), ("file".to_string(), file)]),
+                ))
+                .await),
+            )
+            .unwrap(),
+        );
+    }
     pub async fn declare_winner(
         &self,
         channel: FakeChannel,

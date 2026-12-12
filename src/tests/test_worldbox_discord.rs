@@ -428,11 +428,14 @@ pub const CID2: &str = "333333333333333333";
 
 pub const GLOBAL_CID: &str = "444444444444444444";
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeKV {
     pub records: Option<Value>,
 }
 impl FakeKV {
+    pub fn __xlate_placeholder() -> Self {
+        Self { records: None }
+    }
     pub fn new(records: Value) -> Self {
         let mut __this = Self { records: None };
         __this.records = Some(
@@ -465,7 +468,10 @@ pub fn make_worker(
     board: Option<Value>,
     guild_channels: Option<Vec<(String, Vec<Value>)>>,
     global_ids: Option<HashSet<String>>,
-) -> (WorldBoxDiscordWorker, HashMap<String, FakeKV>) {
+) -> (
+    crate::core::general::circulation::worldbox_discord::WorldBoxDiscordWorker,
+    HashMap<String, FakeKV>,
+) {
     let mut kvs = HashMap::from([
         (
             "directory".to_string(),

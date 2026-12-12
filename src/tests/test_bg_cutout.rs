@@ -5269,6 +5269,11 @@ pub struct TokenTest {
     pub __base: __XlateTestCase,
 }
 impl TokenTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5595,12 +5600,18 @@ impl TokenTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeUser {
     pub id: Option<Value>,
     pub display_name: String,
 }
 impl _FakeUser {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: None,
+            display_name: String::new(),
+        }
+    }
     pub fn new(user_id: Value, name: String) -> Self {
         let mut __this = Self {
             id: None,
@@ -5612,12 +5623,18 @@ impl _FakeUser {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeChannel {
     pub id: Option<Value>,
     pub sent: Vec<(Vec<Value>, HashMap<String, Value>)>,
 }
 impl _FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: None,
+            sent: Vec::new(),
+        }
+    }
     pub fn new(channel_id: Value) -> Self {
         let mut __this = Self {
             id: None,
@@ -5630,7 +5647,7 @@ impl _FakeChannel {
     // UNIMPLEMENTED: return type of `send` cannot be determined uniquely from its return statements (tests/test_bg_cutout.py:131:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeInteraction {
     pub user: _FakeUser,
     pub channel: _FakeChannel,
@@ -5639,10 +5656,19 @@ pub struct _FakeInteraction {
     pub followup: Option<Value>,
 }
 impl _FakeInteraction {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            user: _FakeUser::__xlate_placeholder(),
+            channel: _FakeChannel::__xlate_placeholder(),
+            guild_id: 0i64,
+            response: None,
+            followup: None,
+        }
+    }
     pub fn new(user_id: i64, channel_id: i64, guild_id: i64) -> Self {
         let mut __this = Self {
-            user: _FakeUser::new(serde_json::Value::Null, String::new()),
-            channel: _FakeChannel::new(serde_json::Value::Null),
+            user: _FakeUser::__xlate_placeholder(),
+            channel: _FakeChannel::__xlate_placeholder(),
             guild_id: 0i64,
             response: None,
             followup: None,
@@ -5653,16 +5679,22 @@ impl _FakeInteraction {
         );
         __this.channel = _FakeChannel::new(serde_json::to_value(&(channel_id)).unwrap());
         __this.guild_id = guild_id;
-        __this.response = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.response = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         __this.response.send_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         __this.response.edit_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        __this.followup = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.followup = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         __this.followup.send = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         __this
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct _Harness {
     pub __base: BgCutoutMixin,
     pub bot: _FakeBot,
@@ -5688,6 +5720,11 @@ pub struct FlowTest {
     pub __base: __XlateTestCase,
 }
 impl FlowTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5786,7 +5823,7 @@ impl FlowTest {
     pub async fn test_start_shows_purpose_panel_publicly(&mut self) {
         let mut harness = _Harness::new(());
         let mut interaction = _FakeInteraction::new(42, 7, 100);
-        (harness._bgcut_start(interaction)).await;
+        (harness.__base._bgcut_start(interaction)).await;
         let (mut args, mut kwargs) = interaction.response.send_message.call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -5805,7 +5842,10 @@ impl FlowTest {
             vec![("BOT_API_KEY".to_string(), _TEST_KEY.to_string())],
             false,
         );
-        (harness._bgcut_choose(interaction, "sticker".to_string(), view)).await;
+        (harness
+            .__base
+            ._bgcut_choose(interaction, "sticker".to_string(), view))
+        .await;
         drop(__envpatch_30);
         let (mut _args, mut ekwargs) = interaction.response.edit_message.call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -5894,7 +5934,10 @@ impl FlowTest {
         let mut interaction = _FakeInteraction::new(42, 7, 100);
         let mut view = crate::core::general::bg_cutout::BgCutoutStartView::new(harness, 42);
         let __envpatch_44 = __XlateEnvPatch::new(vec![], true);
-        (harness._bgcut_choose(interaction, "emoji".to_string(), view)).await;
+        (harness
+            .__base
+            ._bgcut_choose(interaction, "emoji".to_string(), view))
+        .await;
         drop(__envpatch_44);
         let (mut _fargs, mut fkwargs) = interaction.followup.send.call_args;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -5909,7 +5952,7 @@ impl FlowTest {
         let mut harness = _Harness::new(());
         harness._bgcut_last_issue[42] = serde_json::to_value(&(__xlate_monotonic())).unwrap();
         let mut interaction = _FakeInteraction::new(42, 7, 100);
-        (harness._bgcut_start(interaction)).await;
+        (harness.__base._bgcut_start(interaction)).await;
         let (mut _args, mut kwargs) = interaction.response.send_message.call_args;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -6003,12 +6046,18 @@ pub fn _record(overrides: HashMap<String, Value>) -> Value {
     record
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeKv {
     pub records: Option<Value>,
     pub deleted: Vec<Value>,
 }
 impl _FakeKv {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            records: None,
+            deleted: Vec::new(),
+        }
+    }
     pub fn new(records: Value) -> Self {
         let mut __this = Self {
             records: None,
@@ -6028,6 +6077,11 @@ pub struct PostPlanTest {
     pub __base: __XlateTestCase,
 }
 impl PostPlanTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6125,11 +6179,14 @@ impl PostPlanTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
     pub _channel: Option<Value>,
 }
 impl _FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _channel: None }
+    }
     pub fn new(channel: Value) -> Self {
         let mut __this = Self { _channel: None };
         __this._channel = Some(channel);
@@ -6149,11 +6206,18 @@ pub struct PollerTest {
     pub harness: _Harness,
 }
 impl PollerTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            channel: _FakeChannel::__xlate_placeholder(),
+            harness: _Harness::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            channel: _FakeChannel::new(serde_json::Value::Null),
-            harness: _Harness::new(serde_json::Value::Null),
+            channel: _FakeChannel::__xlate_placeholder(),
+            harness: _Harness::__xlate_placeholder(),
         };
         __this
     }
@@ -6271,7 +6335,7 @@ impl PollerTest {
                 .into_iter()
                 .collect(),
         ));
-        (self.harness._bgcut_post_pending_results(_NOW)).await;
+        (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
         __xlate_assert_eq(
             __xlate_py_builtin(
                 "len",
@@ -6385,7 +6449,7 @@ impl PollerTest {
             .into_iter()
             .collect(),
         ));
-        (self.harness._bgcut_post_pending_results(_NOW)).await;
+        (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (self.channel.sent)
@@ -6440,7 +6504,7 @@ impl PollerTest {
                 .into_iter()
                 .collect(),
         ));
-        (self.harness._bgcut_post_pending_results(_NOW)).await;
+        (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (kv.deleted)
@@ -6468,6 +6532,11 @@ pub struct RegistryTest {
     pub __base: __XlateTestCase,
 }
 impl RegistryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

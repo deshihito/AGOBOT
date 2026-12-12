@@ -6180,13 +6180,20 @@ pub fn _write_state(tmp: String, name: String, payload: &Value) -> PathBuf {
     path
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _StubRng {
     pub _ints: Option<Value>,
     pub _floats: Option<Value>,
     pub _uniform_value: Option<Value>,
 }
 impl _StubRng {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _ints: None,
+            _floats: None,
+            _uniform_value: None,
+        }
+    }
     pub fn new(ints: Value, floats: Value, uniform_value: Value) -> Self {
         let mut __this = Self {
             _ints: None,
@@ -6251,6 +6258,11 @@ pub struct MiningDefinitionTest {
     pub __base: __XlateTestCase,
 }
 impl MiningDefinitionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6371,6 +6383,11 @@ pub struct MiningStoreTest {
     pub __base: __XlateTestCase,
 }
 impl MiningStoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6979,6 +6996,11 @@ pub struct LotteryDefinitionTest {
     pub __base: __XlateTestCase,
 }
 impl LotteryDefinitionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7106,6 +7128,11 @@ pub struct LotteryStoreTest {
     pub __base: __XlateTestCase,
 }
 impl LotteryStoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8031,6 +8058,11 @@ pub struct StealDefinitionTest {
     pub __base: __XlateTestCase,
 }
 impl StealDefinitionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8175,6 +8207,11 @@ pub struct StealStoreTest {
     pub __base: __XlateTestCase,
 }
 impl StealStoreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -8359,12 +8396,18 @@ impl StealStoreTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeWallet {
     pub balances: HashMap<String, i64>,
     pub fail_credit: bool,
 }
 impl _FakeWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            balances: std::collections::HashMap::new(),
+            fail_credit: false,
+        }
+    }
     pub fn new(balances: HashMap<String, i64>, fail_credit: bool) -> Self {
         let mut __this = Self {
             balances: std::collections::HashMap::new(),
@@ -8385,11 +8428,14 @@ impl _FakeWallet {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
     pub _cogs: Option<Value>,
 }
 impl _FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _cogs: None }
+    }
     pub fn new(cogs: Value) -> Self {
         let mut __this = Self { _cogs: None };
         __this._cogs = Some(cogs);
@@ -8404,6 +8450,11 @@ pub struct CogFlowTest {
     pub __base: __XlateTestCase,
 }
 impl CogFlowTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -9327,6 +9378,11 @@ pub struct RegistryTest {
     pub __base: __XlateTestCase,
 }
 impl RegistryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

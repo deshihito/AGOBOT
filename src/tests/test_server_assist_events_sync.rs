@@ -3301,13 +3301,20 @@ pub fn __data_NOW() -> &'static __XlateDatetime {
     DATA.get_or_init(|| __XlateDatetime::new(2026, 10, 26, 12, 0, 0, 0, Some(__data_JST())))
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeScheduledEvent {
     pub id: i64,
     pub delete: Option<Value>,
     pub edit: Option<Value>,
 }
 impl FakeScheduledEvent {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            delete: None,
+            edit: None,
+        }
+    }
     pub fn new(event_id: i64) -> Self {
         let mut __this = Self {
             id: 0i64,
@@ -3315,13 +3322,19 @@ impl FakeScheduledEvent {
             edit: None,
         };
         __this.id = event_id;
-        __this.delete = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
-        __this.edit = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.delete = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
+        __this.edit = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         __this
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub scheduled: FakeScheduledEvent,
@@ -3329,17 +3342,31 @@ pub struct FakeGuild {
     pub fetch_scheduled_event: Option<Value>,
 }
 impl FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            scheduled: FakeScheduledEvent::__xlate_placeholder(),
+            create_scheduled_event: None,
+            fetch_scheduled_event: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             id: 0i64,
-            scheduled: FakeScheduledEvent::new(0i64),
+            scheduled: FakeScheduledEvent::__xlate_placeholder(),
             create_scheduled_event: None,
             fetch_scheduled_event: None,
         };
         __this.id = 1;
         __this.scheduled = FakeScheduledEvent::new(777);
-        __this.create_scheduled_event = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
-        __this.fetch_scheduled_event = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.create_scheduled_event = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
+        __this.fetch_scheduled_event = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         __this
     }
 }
@@ -3418,6 +3445,11 @@ pub struct ParseStartTimeTest {
     pub __base: __XlateTestCase,
 }
 impl ParseStartTimeTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -3608,7 +3640,328 @@ impl ParseStartTimeTest {
     }
 }
 
-// UNIMPLEMENTED: class SyncTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_events_sync.py:81:0)
+pub struct SyncTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub db: crate::tests::fake_kv_supabase::FakeKVSupabase,
+    pub store: crate::core::support::guild_settings::GuildSettings,
+}
+impl SyncTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            db: FakeKVSupabase::__xlate_placeholder(),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            db: FakeKVSupabase::__xlate_placeholder(),
+            store: crate::core::support::guild_settings::GuildSettings::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_sync_create_passes_schedule" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_sync_create_passes_schedule()).await;
+                            });
+                        }),
+                        "test_sync_create_skips_unparseable_date" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_sync_create_skips_unparseable_date()).await;
+                            });
+                        }),
+                        "test_sync_create_failure_returns_none" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_sync_create_failure_returns_none()).await;
+                            });
+                        }),
+                        "test_sync_delete_removes_event" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_sync_delete_removes_event()).await;
+                            });
+                        }),
+                        "test_sync_delete_noop_without_id" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_sync_delete_noop_without_id()).await;
+                            });
+                        }),
+                        "test_sync_delete_cancels_when_delete_forbidden" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_sync_delete_cancels_when_delete_forbidden()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_sync_create_passes_schedule" => {
+                            __xlate_catch_future(async {
+                                (self.test_sync_create_passes_schedule()).await;
+                            })
+                            .await
+                        }
+                        "test_sync_create_skips_unparseable_date" => {
+                            __xlate_catch_future(async {
+                                (self.test_sync_create_skips_unparseable_date()).await;
+                            })
+                            .await
+                        }
+                        "test_sync_create_failure_returns_none" => {
+                            __xlate_catch_future(async {
+                                (self.test_sync_create_failure_returns_none()).await;
+                            })
+                            .await
+                        }
+                        "test_sync_delete_removes_event" => {
+                            __xlate_catch_future(async {
+                                (self.test_sync_delete_removes_event()).await;
+                            })
+                            .await
+                        }
+                        "test_sync_delete_noop_without_id" => {
+                            __xlate_catch_future(async {
+                                (self.test_sync_delete_noop_without_id()).await;
+                            })
+                            .await
+                        }
+                        "test_sync_delete_cancels_when_delete_forbidden" => {
+                            __xlate_catch_future(async {
+                                (self.test_sync_delete_cancels_when_delete_forbidden()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.db = FakeKVSupabase::new(
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new(
+            "guild_settings".to_string(),
+            self.db,
+            serde_json::to_value(
+                &(std::path::PathBuf::from(&self.tmp.name())
+                    .join(&"bot_kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )));
+        crate::core::support::guild_settings::set_store(Some(self.store));
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        crate::core::support::server_assist::features::events::reset_cache();
+        {
+            let __v = KVStore::new(
+                "server_assist_events".to_string(),
+                self.db,
+                serde_json::to_value(
+                    &(std::path::PathBuf::from(&self.tmp.name())
+                        .join(&"events.json")
+                        .to_string_lossy()
+                        .into_owned()),
+                )
+                .unwrap(),
+                10.0,
+                5.0,
+                60.0,
+                (if (false) { 1.0 } else { 0.0 }),
+            );
+            *crate::core::support::server_assist::features::events::__global__entries()
+                .lock()
+                .unwrap() = __v;
+        }
+    }
+    pub async fn test_sync_create_passes_schedule(&mut self) {
+        let mut guild = FakeGuild::new();
+        let mut future_text = ((__XlateDatetime::now(Some(__data_JST())))
+            + (__XlateTimedelta::from_parts(3, 0, 0, 0, 0, 0, 0)))
+        .strftime(&"%Y/%m/%d 20:00");
+        let mut scheduled_id =
+            (crate::core::support::server_assist::features::events::_sync_create(
+                guild,
+                &(entry(HashMap::from([(
+                    "when_text".to_string(),
+                    serde_json::to_value(&(future_text)).unwrap(),
+                )]))),
+            ))
+            .await;
+        __xlate_assert_eq(
+            match &(scheduled_id) {
+                Some(__pyv_15) => __XlatePyVal::Int((*(__pyv_15)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((777) as i128),
+            self.__base.long_message,
+            None,
+        );
+        let mut kwargs = guild.create_scheduled_event.await_args.kwargs;
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub async fn test_sync_create_skips_unparseable_date(&mut self) {
+        let mut guild = FakeGuild::new();
+        {
+            let __v = match &((crate::core::support::server_assist::features::events::_sync_create(
+                guild,
+                &(entry(HashMap::from([(
+                    "when_text".to_string(),
+                    serde_json::Value::String(("未定").to_string()),
+                )]))),
+            ))
+            .await)
+            {
+                Some(__pyv_17) => __XlatePyVal::Int((*(__pyv_17)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        guild.create_scheduled_event.assert_not_awaited();
+    }
+    pub async fn test_sync_create_failure_returns_none(&mut self) {
+        let mut guild = FakeGuild::new();
+        guild.create_scheduled_event = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
+        let mut future_text = ((__XlateDatetime::now(Some(__data_JST())))
+            + (__XlateTimedelta::from_parts(3, 0, 0, 0, 0, 0, 0)))
+        .strftime(&"%Y/%m/%d 20:00");
+        {
+            let __v = match &((crate::core::support::server_assist::features::events::_sync_create(
+                guild,
+                &(entry(HashMap::from([(
+                    "when_text".to_string(),
+                    serde_json::to_value(&(future_text)).unwrap(),
+                )]))),
+            ))
+            .await)
+            {
+                Some(__pyv_19) => __XlatePyVal::Int((*(__pyv_19)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+    }
+    pub async fn test_sync_delete_removes_event(&mut self) {
+        let mut guild = FakeGuild::new();
+        (crate::core::support::server_assist::features::events::_sync_delete(
+            guild,
+            &(entry(HashMap::from([(
+                "scheduled_event_id".to_string(),
+                serde_json::to_value(&(777)).unwrap(),
+            )]))),
+        ))
+        .await;
+        guild.fetch_scheduled_event.assert_awaited_once_with(777);
+        guild.scheduled.delete.assert_awaited_once();
+    }
+    pub async fn test_sync_delete_noop_without_id(&mut self) {
+        let mut guild = FakeGuild::new();
+        (crate::core::support::server_assist::features::events::_sync_delete(
+            guild,
+            &(entry(HashMap::new())),
+        ))
+        .await;
+        guild.fetch_scheduled_event.assert_not_awaited();
+    }
+    pub async fn test_sync_delete_cancels_when_delete_forbidden(&mut self) {
+        let mut guild = FakeGuild::new();
+        guild.scheduled.delete = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
+        (crate::core::support::server_assist::features::events::_sync_delete(
+            guild,
+            &(entry(HashMap::from([(
+                "scheduled_event_id".to_string(),
+                serde_json::to_value(&(777)).unwrap(),
+            )]))),
+        ))
+        .await;
+        guild.scheduled.edit.assert_awaited_once();
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -3636,16 +3989,29 @@ pub fn main() {
                     &__ut_opts,
                     &__ut_name,
                     "tests.test_server_assist_events_sync",
-                    &[(
-                        "ParseStartTimeTest",
-                        &[
-                            "test_full_date",
-                            "test_japanese_date_rolls_to_next_year",
-                            "test_past_full_date_is_none",
-                            "test_short_date_this_year",
-                            "test_unparseable_is_none",
-                        ],
-                    )],
+                    &[
+                        (
+                            "ParseStartTimeTest",
+                            &[
+                                "test_full_date",
+                                "test_japanese_date_rolls_to_next_year",
+                                "test_past_full_date_is_none",
+                                "test_short_date_this_year",
+                                "test_unparseable_is_none",
+                            ],
+                        ),
+                        (
+                            "SyncTest",
+                            &[
+                                "test_sync_create_failure_returns_none",
+                                "test_sync_create_passes_schedule",
+                                "test_sync_create_skips_unparseable_date",
+                                "test_sync_delete_cancels_when_delete_forbidden",
+                                "test_sync_delete_noop_without_id",
+                                "test_sync_delete_removes_event",
+                            ],
+                        ),
+                    ],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_server_assist_events_sync");
                 }
@@ -4087,6 +4453,611 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_unparseable_is_none (tests.test_server_assist_events_sync.ParseStartTimeTest.test_unparseable_is_none)", "tests.test_server_assist_events_sync.ParseStartTimeTest.test_unparseable_is_none", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_events_sync",
+                "SyncTest",
+                "test_sync_create_failure_returns_none",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_events_sync",
+                "SyncTest",
+                "test_sync_create_passes_schedule",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_events_sync",
+                "SyncTest",
+                "test_sync_create_skips_unparseable_date",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_events_sync",
+                "SyncTest",
+                "test_sync_delete_cancels_when_delete_forbidden",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_events_sync",
+                "SyncTest",
+                "test_sync_delete_noop_without_id",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_server_assist_events_sync",
+                "SyncTest",
+                "test_sync_delete_removes_event",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_events_sync",
+                        "SyncTest",
+                        "test_sync_create_failure_returns_none",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_sync_create_failure_returns_none (tests.test_server_assist_events_sync.SyncTest.test_sync_create_failure_returns_none)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_sync_create_failure_returns_none (tests.test_server_assist_events_sync.SyncTest.test_sync_create_failure_returns_none)", "tests.test_server_assist_events_sync.SyncTest.test_sync_create_failure_returns_none", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SyncTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_events_sync.SyncTest.test_sync_create_failure_returns_none".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_sync_create_failure_returns_none(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_sync_create_failure_returns_none (tests.test_server_assist_events_sync.SyncTest.test_sync_create_failure_returns_none)", "tests.test_server_assist_events_sync.SyncTest.test_sync_create_failure_returns_none", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_events_sync",
+                        "SyncTest",
+                        "test_sync_create_passes_schedule",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_sync_create_passes_schedule (tests.test_server_assist_events_sync.SyncTest.test_sync_create_passes_schedule)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_sync_create_passes_schedule (tests.test_server_assist_events_sync.SyncTest.test_sync_create_passes_schedule)", "tests.test_server_assist_events_sync.SyncTest.test_sync_create_passes_schedule", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SyncTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_events_sync.SyncTest.test_sync_create_passes_schedule".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_sync_create_passes_schedule(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_sync_create_passes_schedule (tests.test_server_assist_events_sync.SyncTest.test_sync_create_passes_schedule)", "tests.test_server_assist_events_sync.SyncTest.test_sync_create_passes_schedule", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_events_sync",
+                        "SyncTest",
+                        "test_sync_create_skips_unparseable_date",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_sync_create_skips_unparseable_date (tests.test_server_assist_events_sync.SyncTest.test_sync_create_skips_unparseable_date)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_sync_create_skips_unparseable_date (tests.test_server_assist_events_sync.SyncTest.test_sync_create_skips_unparseable_date)", "tests.test_server_assist_events_sync.SyncTest.test_sync_create_skips_unparseable_date", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SyncTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_events_sync.SyncTest.test_sync_create_skips_unparseable_date".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_sync_create_skips_unparseable_date(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_sync_create_skips_unparseable_date (tests.test_server_assist_events_sync.SyncTest.test_sync_create_skips_unparseable_date)", "tests.test_server_assist_events_sync.SyncTest.test_sync_create_skips_unparseable_date", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_events_sync",
+                        "SyncTest",
+                        "test_sync_delete_cancels_when_delete_forbidden",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_sync_delete_cancels_when_delete_forbidden (tests.test_server_assist_events_sync.SyncTest.test_sync_delete_cancels_when_delete_forbidden)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_sync_delete_cancels_when_delete_forbidden (tests.test_server_assist_events_sync.SyncTest.test_sync_delete_cancels_when_delete_forbidden)", "tests.test_server_assist_events_sync.SyncTest.test_sync_delete_cancels_when_delete_forbidden", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SyncTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_events_sync.SyncTest.test_sync_delete_cancels_when_delete_forbidden".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_sync_delete_cancels_when_delete_forbidden(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_sync_delete_cancels_when_delete_forbidden (tests.test_server_assist_events_sync.SyncTest.test_sync_delete_cancels_when_delete_forbidden)", "tests.test_server_assist_events_sync.SyncTest.test_sync_delete_cancels_when_delete_forbidden", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_events_sync",
+                        "SyncTest",
+                        "test_sync_delete_noop_without_id",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_sync_delete_noop_without_id (tests.test_server_assist_events_sync.SyncTest.test_sync_delete_noop_without_id)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_sync_delete_noop_without_id (tests.test_server_assist_events_sync.SyncTest.test_sync_delete_noop_without_id)", "tests.test_server_assist_events_sync.SyncTest.test_sync_delete_noop_without_id", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SyncTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_events_sync.SyncTest.test_sync_delete_noop_without_id".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_sync_delete_noop_without_id(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_sync_delete_noop_without_id (tests.test_server_assist_events_sync.SyncTest.test_sync_delete_noop_without_id)", "tests.test_server_assist_events_sync.SyncTest.test_sync_delete_noop_without_id", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_server_assist_events_sync",
+                        "SyncTest",
+                        "test_sync_delete_removes_event",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_sync_delete_removes_event (tests.test_server_assist_events_sync.SyncTest.test_sync_delete_removes_event)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_sync_delete_removes_event (tests.test_server_assist_events_sync.SyncTest.test_sync_delete_removes_event)", "tests.test_server_assist_events_sync.SyncTest.test_sync_delete_removes_event", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = SyncTest::new();
+                        __ut_case.__base.test_id = "tests.test_server_assist_events_sync.SyncTest.test_sync_delete_removes_event".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_sync_delete_removes_event(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_sync_delete_removes_event (tests.test_server_assist_events_sync.SyncTest.test_sync_delete_removes_event)", "tests.test_server_assist_events_sync.SyncTest.test_sync_delete_removes_event", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

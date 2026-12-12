@@ -2,9 +2,9 @@
  "source": "tests/test_levelup_notify.py",
  "from": "python",
  "to": "rust",
- "total": 624,
- "full": 543,
- "partial": 41,
+ "total": 633,
+ "full": 550,
+ "partial": 44,
  "unsupported": [
   {
    "src": "tests/test_levelup_notify.py:17:0",
@@ -47,12 +47,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `store_with` has unannotated parameter(s): raw"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:110:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_levelup_notify.py:115:4",
@@ -327,6 +321,24 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_levelup_notify.py:110:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_cog` inferred as `LevelUpMixin`"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:111:14",
+   "node": "Call",
+   "rule": "py-class-new",
+   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:112:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_levelup_notify.py:132:27",
    "node": "DictLit",
    "rule": "py-dict",
@@ -403,6 +415,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

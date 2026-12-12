@@ -40,7 +40,7 @@
    "src": "core/game/zeta/entry.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.zeta.custom_ui` has unresolved symbol(s): CustomPersonaModal, CustomEntrySelect, CustomManageView, CustomDeleteConfirmView, ZetaInfoView"
+   "reason": "project import `core.game.zeta.custom_ui` has unresolved symbol(s): CustomPersonaModal, CustomEntrySelect, CustomManageView, CustomDeleteConfirmView"
   },
   {
    "src": "core/game/zeta/entry.py:35:0",

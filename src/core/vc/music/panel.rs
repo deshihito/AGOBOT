@@ -2029,6 +2029,79 @@ fn __xlate_chr(__n: i64) -> String {
         None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/panel.py:1:0)
 
@@ -2117,13 +2190,56 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct PanelMixin {}
 impl PanelMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function `_delete_superseded_panel` has unannotated parameter(s): message (core/vc/music/panel.py:43:4)
+    pub async fn _delete_superseded_panel(&self, message: Option<__XlateNamespace>) {
+        if message.is_none() {
+            return;
+        }
+        let mut delete = message
+            .clone()
+            .unwrap()
+            .attrs
+            .iter()
+            .find(|(k, _)| k == "delete")
+            .map(|(_, v)| v.clone())
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        if !({
+            let _ = &delete;
+            false
+        }) {
+            return;
+        }
+        let mut author = message
+            .clone()
+            .unwrap()
+            .attrs
+            .iter()
+            .find(|(k, _)| k == "author")
+            .map(|(_, v)| v.clone())
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        let mut bot_user = {
+            let _ = &{
+                let _ = &self;
+                ()
+            };
+            ()
+        };
+        if author.is_some() && bot_user.is_some() && {
+            let _ = &author;
+            ()
+        } != {
+            let _ = &bot_user;
+            ()
+        } {
+            return;
+        }
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/music/panel.py:61:8)
+    }
     pub async fn update_panel(&self, guild_id: i64) {
         let mut state = self.get_state(guild_id);
         let mut msg = state["panel_message"];
@@ -2290,7 +2406,7 @@ impl PanelMixin {
     // UNIMPLEMENTED: return type of `_volume_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:206:4)
     // UNIMPLEMENTED: return type of `_speed_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:217:4)
     // UNIMPLEMENTED: return type of `_spatial_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:229:4)
-    pub async fn _spatial_panel(&self, r: Responder, guild_id: i64) {
+    pub async fn _spatial_panel(&self, r: crate::core::support::legacy::Responder, guild_id: i64) {
         let mut view = SpatialControlView(self, guild_id);
         (r.send((), (), wrap_panel_view(view), (), false, false, false, ())).await;
     }

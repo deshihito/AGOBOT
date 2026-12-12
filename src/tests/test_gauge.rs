@@ -5188,6 +5188,11 @@ pub struct GaugeBankTest {
     pub __base: __XlateTestCase,
 }
 impl GaugeBankTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5264,6 +5269,11 @@ pub struct PointsTest {
     pub __base: __XlateTestCase,
 }
 impl PointsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5324,13 +5334,19 @@ impl PointsTest {
 
 pub struct GaugeGameTest {
     pub __base: __XlateTestCase,
-    pub game: GaugeGame,
+    pub game: crate::core::general::gauge::gauge::GaugeGame,
 }
 impl GaugeGameTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            game: GaugeGame::__xlate_placeholder(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            game: crate::core::general::gauge::gauge::GaugeGame::new(Vec::new(), Vec::new(), None),
+            game: GaugeGame::__xlate_placeholder(),
         };
         __this
     }

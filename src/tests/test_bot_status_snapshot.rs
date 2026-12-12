@@ -5472,13 +5472,20 @@ pub fn __data_STARTED() -> &'static __XlateDatetime {
     DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 5, 9, 30, 0, 0, Some(datetime.timezone.utc)))
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: Option<Value>,
     pub name: Option<Value>,
     pub member_count: Option<Value>,
 }
 impl FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: None,
+            name: None,
+            member_count: None,
+        }
+    }
     pub fn new(guild_id: Value, name: Value, member_count: Value) -> Self {
         let mut __this = Self {
             id: None,
@@ -5492,12 +5499,18 @@ impl FakeGuild {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeBot {
     pub guilds: Option<Value>,
     pub latency: Option<Value>,
 }
 impl FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            guilds: None,
+            latency: None,
+        }
+    }
     pub fn new(guilds: Value, latency: Value) -> Self {
         let mut __this = Self {
             guilds: None,
@@ -5513,6 +5526,11 @@ pub struct BuildHistoryTest {
     pub __base: __XlateTestCase,
 }
 impl BuildHistoryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5773,6 +5791,11 @@ pub struct BuildSnapshotTest {
     pub __base: __XlateTestCase,
 }
 impl BuildSnapshotTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5931,6 +5954,11 @@ pub struct CollectSnapshotTest {
     pub __base: __XlateTestCase,
 }
 impl CollectSnapshotTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6058,13 +6086,13 @@ impl CollectSnapshotTest {
         );
     }
     pub fn test_missing_member_count_counts_as_zero(&mut self) {
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct NoCountGuild {}
         impl NoCountGuild {
             pub fn __xlate_placeholder() -> Self {
                 Self {}
             }
-            fn __classvar_member_count() -> () {
+            pub fn __classvar_member_count() -> () {
                 static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
                 DATA.get_or_init(|| ()).clone()
             }

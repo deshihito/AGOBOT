@@ -2430,7 +2430,7 @@ pub fn __data__ids() -> &'static __XlateCount {
 // UNIMPLEMENTED: decorator `@contextlib.contextmanager` is unsupported by default (tests/game_fakes.py:38:0)
 // UNIMPLEMENTED: function `fast_time` has unannotated parameter(s): scale (tests/game_fakes.py:38:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMessage {
     pub id: Option<Value>,
     pub channel: Option<Value>,
@@ -2441,6 +2441,17 @@ pub struct FakeMessage {
     pub edits: Vec<HashMap<String, Value>>,
 }
 impl FakeMessage {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: None,
+            channel: None,
+            content: None,
+            embeds: None,
+            view: None,
+            deleted: false,
+            edits: Vec::new(),
+        }
+    }
     pub fn new(channel: Value, content: Value, embed: Value, embeds: Value, view: Value) -> Self {
         let mut __this = Self {
             id: None,
@@ -2592,9 +2603,12 @@ impl FakeMessage {
 
 // UNIMPLEMENTED: function `_view_texts` has unannotated parameter(s): view (tests/game_fakes.py:80:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeRole {}
 impl FakeRole {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub fn new(role_id: Value, name: Value) -> Self {
         let mut __this = Self {};
         __this.id = role_id.clone();
@@ -2604,7 +2618,7 @@ impl FakeRole {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub name: String,
@@ -2613,13 +2627,22 @@ pub struct FakeGuild {
     pub default_role: FakeRole,
 }
 impl FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            name: String::new(),
+            _members: serde_json::Value::Null,
+            roles: Vec::new(),
+            default_role: FakeRole::__xlate_placeholder(),
+        }
+    }
     pub fn new(guild_id: i64) -> Self {
         let mut __this = Self {
             id: 0i64,
             name: String::new(),
             _members: serde_json::Value::Null,
             roles: Vec::new(),
-            default_role: FakeRole::new(serde_json::Value::Null, serde_json::Value::Null),
+            default_role: FakeRole::__xlate_placeholder(),
         };
         __this.id = guild_id;
         __this.name = format!("guild{}", guild_id);
@@ -2653,7 +2676,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMember {
     pub id: Option<Value>,
     pub mention: String,
@@ -2664,6 +2687,17 @@ pub struct FakeMember {
     pub guild_permissions: Option<Value>,
 }
 impl FakeMember {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: None,
+            mention: String::new(),
+            bot: false,
+            guild: None,
+            roles: None,
+            dms: Vec::new(),
+            guild_permissions: None,
+        }
+    }
     pub fn new(user_id: Value, guild: Value, name: Value) -> Self {
         let mut __this = Self {
             id: None,
@@ -2713,7 +2747,7 @@ impl FakeMember {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub id: Option<Value>,
     pub guild: Option<Value>,
@@ -2723,6 +2757,16 @@ pub struct FakeChannel {
     pub overwrites: Value,
 }
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: None,
+            guild: None,
+            name: String::new(),
+            mention: String::new(),
+            sent: Vec::new(),
+            overwrites: serde_json::Value::Null,
+        }
+    }
     pub fn new(channel_id: Value, guild: Value, name: String) -> Self {
         let mut __this = Self {
             id: None,
@@ -2754,7 +2798,7 @@ impl FakeChannel {
     // UNIMPLEMENTED: return type of `texts` cannot be determined uniquely from its return statements (tests/game_fakes.py:170:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeResponse {
     pub interaction: Option<Value>,
     pub sent: Vec<Value>,
@@ -2762,6 +2806,14 @@ pub struct FakeResponse {
     pub modal: Option<Value>,
 }
 impl FakeResponse {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            interaction: None,
+            sent: Vec::new(),
+            _done: false,
+            modal: None,
+        }
+    }
     pub fn new(interaction: Value) -> Self {
         let mut __this = Self {
             interaction: None,
@@ -2803,12 +2855,18 @@ impl FakeResponse {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeFollowup {
     pub channel: Option<Value>,
     pub sent: Vec<Value>,
 }
 impl FakeFollowup {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            channel: None,
+            sent: Vec::new(),
+        }
+    }
     pub fn new(channel: Value) -> Self {
         let mut __this = Self {
             channel: None,
@@ -2823,7 +2881,7 @@ impl FakeFollowup {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeInteraction {
     pub user: Option<Value>,
     pub channel: Option<Value>,
@@ -2836,6 +2894,19 @@ pub struct FakeInteraction {
     pub followup: FakeFollowup,
 }
 impl FakeInteraction {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            user: None,
+            channel: None,
+            channel_id: None,
+            guild: None,
+            guild_id: None,
+            message: None,
+            client: None,
+            response: FakeResponse::__xlate_placeholder(),
+            followup: FakeFollowup::__xlate_placeholder(),
+        }
+    }
     pub fn new(user: Value, channel: Value, message: Value, client: Value) -> Self {
         let mut __this = Self {
             user: None,
@@ -2845,8 +2916,8 @@ impl FakeInteraction {
             guild_id: None,
             message: None,
             client: None,
-            response: FakeResponse::new(serde_json::Value::Null),
-            followup: FakeFollowup::new(serde_json::Value::Null),
+            response: FakeResponse::__xlate_placeholder(),
+            followup: FakeFollowup::__xlate_placeholder(),
         };
         __this.user = Some(user);
         __this.channel = Some(channel);
@@ -2864,7 +2935,7 @@ impl FakeInteraction {
 
 // UNIMPLEMENTED: class FakeBot: field `channels` has no usable type annotation (from the __init__ parameter) (tests/game_fakes.py:234:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChatMessage {
     pub author: Option<Value>,
     pub channel: Option<Value>,
@@ -2874,6 +2945,16 @@ pub struct FakeChatMessage {
     pub deleted: bool,
 }
 impl FakeChatMessage {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            author: None,
+            channel: None,
+            guild: None,
+            content: String::new(),
+            mentions: None,
+            deleted: false,
+        }
+    }
     pub fn new(author: Value, channel: Value, content: String, mentions: Value) -> Self {
         let mut __this = Self {
             author: None,

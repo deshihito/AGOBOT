@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_warnings_escalation.py",
  "from": "python",
  "to": "rust",
- "total": 201,
- "full": 173,
- "partial": 19,
+ "total": 316,
+ "full": 283,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_server_assist_warnings_escalation.py:10:0",
@@ -55,10 +55,16 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_server_assist_warnings_escalation.py:96:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_server_assist_warnings_escalation.py:99:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:104:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
   }
  ],
  "partial_notes": [
@@ -147,6 +153,24 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_server_assist_warnings_escalation.py:98:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_server_assist_warnings_escalation.py:13:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -163,6 +187,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

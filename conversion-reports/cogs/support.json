@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 113,
- "full": 83,
+ "full": 86,
  "partial": 10,
  "unsupported": [
   {
@@ -37,12 +37,6 @@
    "reason": "project import `core.support.daily_report.cog` has unresolved symbol(s): DailyReportCog"
   },
   {
-   "src": "cogs/support.py:119:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.earthquake.cog` has unresolved symbol(s): EarthquakeCog"
-  },
-  {
    "src": "cogs/support.py:124:0",
    "node": "Import",
    "rule": "project-import",
@@ -58,13 +52,13 @@
    "src": "cogs/support.py:167:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.muted.cog` has unresolved symbol(s): parse_guild, Muted"
+   "reason": "project import `core.support.muted.cog` has unresolved symbol(s): parse_guild"
   },
   {
    "src": "cogs/support.py:172:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.ngword.cog` has unresolved symbol(s): _SMALL, PlayPanel, PlayView"
+   "reason": "project import `core.support.ngword.cog` has unresolved symbol(s): _SMALL, PlayView"
   },
   {
    "src": "cogs/support.py:197:0",
@@ -76,19 +70,7 @@
    "src": "cogs/support.py:208:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.person_analysis.cog` has unresolved symbol(s): PersonAnalysisCog, PersonAnalysisView, message_targets"
-  },
-  {
-   "src": "cogs/support.py:217:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_analytics.cog` has unresolved symbol(s): ServerAnalyticsCog, ServerAnalyticsView"
-  },
-  {
-   "src": "cogs/support.py:225:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_assist.cog` has unresolved symbol(s): ServerAssistCog"
+   "reason": "project import `core.support.person_analysis.cog` has unresolved symbol(s): message_targets"
   },
   {
    "src": "cogs/support.py:234:0",

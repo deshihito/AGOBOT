@@ -598,13 +598,20 @@ fn __xlate_uuid4() -> String {
 
 pub const SCHEMA: &str = "\nCREATE TABLE IF NOT EXISTS users (\n    id INTEGER PRIMARY KEY,\n    discord_id TEXT UNIQUE NOT NULL,\n    username TEXT NOT NULL,\n    avatar TEXT,\n    created_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS sessions (\n    token TEXT PRIMARY KEY,\n    user_id INTEGER NOT NULL,\n    expires_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS github_connections (\n    user_id INTEGER PRIMARY KEY,\n    access_token TEXT NOT NULL,\n    github_login TEXT,\n    connected_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS projects (\n    id TEXT PRIMARY KEY,\n    user_id INTEGER NOT NULL,\n    name TEXT NOT NULL,\n    source TEXT NOT NULL,\n    github_full_name TEXT,\n    workspace TEXT NOT NULL,\n    created_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS jobs (\n    id TEXT PRIMARY KEY,\n    user_id INTEGER NOT NULL,\n    project_id TEXT NOT NULL,\n    task TEXT NOT NULL,\n    profile TEXT NOT NULL,\n    mode TEXT NOT NULL,\n    status TEXT NOT NULL,\n    branch TEXT,\n    run_dir TEXT,\n    diff_stat TEXT,\n    final_text TEXT,\n    pr_url TEXT,\n    error TEXT,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL\n);\n";
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct Store {
     pub db_path: PathBuf,
     pub _lock: Option<Value>,
     pub conn: Option<Value>,
 }
 impl Store {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            db_path: std::path::PathBuf::new(),
+            _lock: None,
+            conn: None,
+        }
+    }
     pub fn new(db_path: Value) -> Self {
         let mut __this = Self {
             db_path: std::path::PathBuf::new(),

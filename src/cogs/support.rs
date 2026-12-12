@@ -794,7 +794,7 @@ pub use crate::core::support::entry::*;
 
 // UNIMPLEMENTED: project import `core.support.daily_report.cog` has unresolved symbol(s): DailyReportCog (cogs/support.py:114:0)
 
-// UNIMPLEMENTED: project import `core.support.earthquake.cog` has unresolved symbol(s): EarthquakeCog (cogs/support.py:119:0)
+pub use crate::core::support::earthquake::cog::EarthquakeCog;
 
 pub use crate::core::help::help::command_catalog::permission_label;
 pub use crate::core::support::errorhandler::cog::_cog_overrides;
@@ -819,14 +819,16 @@ pub use crate::core::support::localization::cog::_PATCHED;
 pub use crate::core::support::log_viewer::cog::is_log_allowed;
 pub use crate::core::support::log_viewer::cog::LogViewer;
 
+pub use crate::core::support::muted::cog::Muted;
 pub use crate::core::support::muted::cog::NAMESPACE;
-// UNIMPLEMENTED: project import `core.support.muted.cog` has unresolved symbol(s): parse_guild, Muted (cogs/support.py:167:0)
+// UNIMPLEMENTED: project import `core.support.muted.cog` has unresolved symbol(s): parse_guild (cogs/support.py:167:0)
 
 pub use crate::core::support::ngword::cog::contains_ng;
 pub use crate::core::support::ngword::cog::contains_ng_char;
 pub use crate::core::support::ngword::cog::normalize_kana;
 pub use crate::core::support::ngword::cog::NGGame;
 pub use crate::core::support::ngword::cog::NGWord;
+pub use crate::core::support::ngword::cog::PlayPanel;
 pub use crate::core::support::ngword::cog::COLOR;
 pub use crate::core::support::ngword::cog::DEFAULT_MINUTES;
 pub use crate::core::support::ngword::cog::GAME_SECONDS;
@@ -836,20 +838,23 @@ pub use crate::core::support::ngword::cog::MODES;
 pub use crate::core::support::ngword::cog::NG_WORDS;
 pub use crate::core::support::ngword::cog::RECRUIT_SECONDS;
 pub use crate::core::support::ngword::cog::TIME_CHOICES;
-// UNIMPLEMENTED: project import `core.support.ngword.cog` has unresolved symbol(s): _SMALL, PlayPanel, PlayView (cogs/support.py:172:0)
+// UNIMPLEMENTED: project import `core.support.ngword.cog` has unresolved symbol(s): _SMALL, PlayView (cogs/support.py:172:0)
 
 pub use crate::core::support::panel_recovery::cog::PanelRecoveryCog;
 pub use crate::core::support::panel_recovery::cog::CUSTOM_ID_PREFIX;
 pub use crate::core::support::panel_recovery::cog::FALLBACK_MESSAGE;
 // UNIMPLEMENTED: project import `core.support.panel_recovery.cog` has unresolved symbol(s): build_panel (cogs/support.py:197:0)
 
-// UNIMPLEMENTED: project import `core.support.person_analysis.cog` has unresolved symbol(s): PersonAnalysisCog, PersonAnalysisView, message_targets (cogs/support.py:208:0)
+pub use crate::core::support::person_analysis::cog::PersonAnalysisCog;
+pub use crate::core::support::person_analysis::cog::PersonAnalysisView;
+// UNIMPLEMENTED: project import `core.support.person_analysis.cog` has unresolved symbol(s): message_targets (cogs/support.py:208:0)
 
-// UNIMPLEMENTED: project import `core.support.server_analytics.cog` has unresolved symbol(s): ServerAnalyticsCog, ServerAnalyticsView (cogs/support.py:217:0)
+pub use crate::core::support::server_analytics::cog::ServerAnalyticsCog;
+pub use crate::core::support::server_analytics::cog::ServerAnalyticsView;
 
+pub use crate::core::support::server_assist::cog::ServerAssistCog;
 pub use crate::core::support::server_assist::discover_features;
 pub use crate::core::support::server_assist::has_manage_permission;
-// UNIMPLEMENTED: project import `core.support.server_assist.cog` has unresolved symbol(s): ServerAssistCog (cogs/support.py:225:0)
 
 pub use crate::core::support::server_setup::cog::build_welcome_view;
 pub use crate::core::support::server_setup::cog::format_onboarding_report;

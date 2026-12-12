@@ -744,6 +744,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -5124,6 +5134,11 @@ pub struct ParseOptionsHistoryTest {
     pub __base: __XlateTestCase,
 }
 impl ParseOptionsHistoryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5225,6 +5240,11 @@ pub struct ParseHistoryDecisionTest {
     pub __base: __XlateTestCase,
 }
 impl ParseHistoryDecisionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5442,6 +5462,11 @@ pub struct JudgeHistoryTest {
     pub __base: __XlateTestCase,
 }
 impl JudgeHistoryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5641,11 +5666,14 @@ pub fn _message(index: i64, text: String) -> __XlateNamespace {
     ])
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeChannel {
     pub _messages: Option<Value>,
 }
 impl _FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _messages: None }
+    }
     pub fn new(messages: Value) -> Self {
         let mut __this = Self { _messages: None };
         __this._messages = Some(messages);
@@ -5660,6 +5688,11 @@ pub struct CollectHistoryTest {
     pub __base: __XlateTestCase,
 }
 impl CollectHistoryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

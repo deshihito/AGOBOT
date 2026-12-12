@@ -2,9 +2,9 @@
  "source": "core/game/jinrou/results.py",
  "from": "python",
  "to": "rust",
- "total": 36,
- "full": 12,
- "partial": 8,
+ "total": 61,
+ "full": 33,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/jinrou/results.py:7:0",
@@ -79,12 +79,6 @@
    "reason": "function `_notify_reibai` has unannotated parameter(s): game, executed_id"
   },
   {
-   "src": "core/game/jinrou/results.py:134:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `apply_forced_execution` has unannotated parameter(s): game, target_id"
-  },
-  {
    "src": "core/game/jinrou/results.py:141:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -151,11 +145,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/jinrou/results.py:134:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `apply_forced_execution` inferred from same-module call sites/defaults: game: __XlateNamespace, target_id: i64"
+  },
+  {
+   "src": "core/game/jinrou/results.py:136:20",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

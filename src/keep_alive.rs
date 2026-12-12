@@ -1985,13 +1985,18 @@ pub async fn _fetch_activity_music_snapshot(
     cog.activity_snapshot(guild_id)
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _HlsFailed {
     pub message: String,
 }
 impl _HlsFailed {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for _HlsFailed {

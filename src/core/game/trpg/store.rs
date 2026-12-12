@@ -350,14 +350,36 @@ pub fn default_path() -> PathBuf {
     })
 }
 
+#[derive(Clone)]
 pub struct CharacterStore {
     pub _path: PathBuf,
     pub _lock: std::sync::Arc<__XlateRLock>,
     pub _data: Value,
 }
 impl CharacterStore {
-    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/game/trpg/store.py:28:4)
-    pub fn _load(&self) -> Value {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _path: std::path::PathBuf::new(),
+            _lock: __XlateRLock::new(),
+            _data: serde_json::Value::Null,
+        }
+    }
+    pub fn new(path: Value) -> Self {
+        let mut __this = Self {
+            _path: std::path::PathBuf::new(),
+            _lock: __XlateRLock::new(),
+            _data: serde_json::Value::Null,
+        };
+        __this._path = if path.is_some() {
+            std::path::PathBuf::from(path)
+        } else {
+            default_path()
+        };
+        __this._lock = __XlateRLock::new();
+        __this._data = __this._load();
+        __this
+    }
+    pub fn _load(&mut self) -> Value {
         let mut raw: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
@@ -452,7 +474,7 @@ impl CharacterStore {
                 .collect::<serde_json::Map<_, _>>(),
         )
     }
-    pub fn _save(&self) {
+    pub fn _save(&mut self) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_6: Option<()> = None;
@@ -554,7 +576,7 @@ impl CharacterStore {
     pub fn _key(user_id: i64, pack_id: String) -> String {
         format!("{}:{}", (user_id as i64), pack_id)
     }
-    pub fn get(&self, user_id: i64, pack_id: String) -> Option<Value> {
+    pub fn get(&mut self, user_id: i64, pack_id: String) -> Option<Value> {
         let __lock_9 = {
             let __l = (self._lock).clone();
             __l.acquire();
@@ -574,8 +596,10 @@ impl CharacterStore {
         };
         drop(__lock_9);
     }
-    // UNIMPLEMENTED: function `put` has unannotated parameter(s): character (core/game/trpg/store.py:63:4)
-    pub fn delete(&self, user_id: i64, pack_id: String) -> bool {
+    pub fn put<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `put` has unannotated parameter `character`")
+    }
+    pub fn delete(&mut self, user_id: i64, pack_id: String) -> bool {
         let __lock_10 = {
             let __l = (self._lock).clone();
             __l.acquire();
@@ -613,7 +637,7 @@ pub fn get_store() -> CharacterStore {
         __XlateLockGuard { lock: __l }
     };
     if __global__store().lock().unwrap().clone().is_none() {
-        *__global__store().lock().unwrap() = Some(CharacterStore::new(()));
+        *__global__store().lock().unwrap() = Some(CharacterStore::new(serde_json::Value::Null));
     }
     return (__global__store().lock().unwrap().clone()).unwrap();
     drop(__lock_11);

@@ -1255,7 +1255,7 @@ pub const CELL: i64 = 64;
 
 // UNIMPLEMENTED: function `record_result` has unannotated parameter(s): g (core/game/connect4/cog.py:85:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct Connect4Game {
     pub players: Value,
     pub board: Option<Value>,
@@ -1267,6 +1267,18 @@ pub struct Connect4Game {
     pub last_move: Option<Value>,
 }
 impl Connect4Game {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: serde_json::Value::Null,
+            board: None,
+            turn: None,
+            acted_col: None,
+            phase: String::new(),
+            mode: String::new(),
+            difficulty: 0i64,
+            last_move: None,
+        }
+    }
     pub fn new(
         channel_id: Value,
         guild_id: Value,
@@ -1304,7 +1316,7 @@ impl Connect4Game {
 
 // UNIMPLEMENTED: class MovePanel: inheritance from GamePanelView is not supported in v1 (core/game/connect4/cog.py:119:0)
 
-pub fn board_panel(title: String, body: String) -> GamePanelView {
+pub fn board_panel(title: String, body: String) -> crate::core::game::hub::game_v2::GamePanelView {
     board_image_panel(title, body, "connect4_board.png", ())
 }
 

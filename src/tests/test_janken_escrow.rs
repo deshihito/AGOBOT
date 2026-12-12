@@ -769,6 +769,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2805,12 +2815,18 @@ pub use crate::tests::game_fakes::FakeMember;
 
 // project import `cogs.general` resolved via crate::
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeWallet {
     pub balances: Value,
     pub fail_credit: bool,
 }
 impl FakeWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            balances: serde_json::Value::Null,
+            fail_credit: false,
+        }
+    }
     pub fn new(balances: Value) -> Self {
         let mut __this = Self {
             balances: serde_json::Value::Null,
@@ -2852,13 +2868,22 @@ pub struct JankenEscrowTest {
     pub bot: __XlateNamespace,
 }
 impl JankenEscrowTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            path: std::path::PathBuf::new(),
+            wallet: FakeWallet::__xlate_placeholder(),
+            bot: __XlateNamespace::new(Vec::new()),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             tmp: __XlateTempDir::new(None, None, None, true, true),
             path: std::path::PathBuf::new(),
-            wallet: FakeWallet::new(serde_json::Value::Null),
-            bot: __XlateNamespace::new(),
+            wallet: FakeWallet::__xlate_placeholder(),
+            bot: __XlateNamespace::new(Vec::new()),
         };
         __this
     }
@@ -3013,24 +3038,9 @@ impl JankenEscrowTest {
             )
             .unwrap(),
         );
-        self.bot = __XlateNamespace::new(vec![(
-            "get_cog".to_string(),
-            serde_json::to_value(
-                &(|name| {
-                    if name == "WalletCog" {
-                        Some(self.wallet)
-                    } else {
-                        {
-                            let _ = (());
-                            None
-                        }
-                    }
-                }),
-            )
-            .unwrap(),
-        )]);
+        self.bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
     }
-    pub fn make_cog(&mut self) -> Janken {
+    pub fn make_cog(&mut self) -> crate::core::game::janken::cog::Janken {
         let mut cog = crate::core::game::janken::cog::Janken::new(self.bot);
         cog.escrow_ledger = crate::core::game::janken::cog::EscrowLedger::new(self.path);
         cog

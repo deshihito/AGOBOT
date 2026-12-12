@@ -5122,12 +5122,18 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // project import `tools` resolved via crate::
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Cursor {
     pub _row: Option<Value>,
     pub rowcount: i64,
 }
 impl _Cursor {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _row: None,
+            rowcount: 0i64,
+        }
+    }
     pub fn new(row: Value, rowcount: i64) -> Self {
         let mut __this = Self {
             _row: None,
@@ -5142,7 +5148,7 @@ impl _Cursor {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Transaction {}
 impl _Transaction {
     pub fn __xlate_placeholder() -> Self {
@@ -5156,11 +5162,16 @@ impl _Transaction {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Connection {
     pub statements: Vec<Value>,
 }
 impl _Connection {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            statements: Vec::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             statements: Vec::new(),
@@ -5188,6 +5199,13 @@ pub struct ImportBotKVTest {
     pub snapshot: PathBuf,
 }
 impl ImportBotKVTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            temp: __XlateTempDir::new(None, None, None, true, true),
+            snapshot: std::path::PathBuf::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

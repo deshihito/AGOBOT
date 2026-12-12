@@ -660,7 +660,7 @@ pub const MIN_PLAYERS: i64 = 3;
 
 pub const MAX_PLAYERS: i64 = 6;
 
-pub fn status_text(game: HoshiGame) -> String {
+pub fn status_text(game: crate::core::game::hoshi::hoshi::HoshiGame) -> String {
     let mut lines: Vec<String> = Vec::new();
     for uid in game.players {
         let mut mark = if game.eliminated.contains(&uid) {
@@ -705,7 +705,7 @@ pub fn status_text(game: HoshiGame) -> String {
     lines.join("\n")
 }
 
-pub fn board_rows(game: HoshiGame) -> Vec<Value> {
+pub fn board_rows(game: crate::core::game::hoshi::hoshi::HoshiGame) -> Vec<Value> {
     let mut rows: Vec<Value> = Vec::new();
     for (i, uid) in game
         .players
@@ -781,7 +781,7 @@ pub fn board_rows(game: HoshiGame) -> Vec<Value> {
 pub struct Hoshi {
     pub __base: __XlateCog,
     pub bot: __XlateBot,
-    pub channels: HashMap<i64, Option<HoshiGame>>,
+    pub channels: HashMap<i64, Option<crate::core::game::hoshi::hoshi::HoshiGame>>,
     pub messages: Value,
 }
 impl Hoshi {

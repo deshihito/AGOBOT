@@ -4603,6 +4603,11 @@ pub struct GlobalVcGenreTest {
     pub __base: __XlateTestCase,
 }
 impl GlobalVcGenreTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4712,6 +4717,11 @@ pub struct SupportScopeLabelTest {
     pub __base: __XlateTestCase,
 }
 impl SupportScopeLabelTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

@@ -1961,7 +1961,7 @@ pub fn _wood_base() -> __XlateImage {
 
 // UNIMPLEMENTED: function `record_result` has unannotated parameter(s): g (core/game/gomoku/cog.py:121:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct GomokuGame {
     pub players: Value,
     pub board: Option<Value>,
@@ -1973,6 +1973,18 @@ pub struct GomokuGame {
     pub last_move: Option<Value>,
 }
 impl GomokuGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: serde_json::Value::Null,
+            board: None,
+            turn: None,
+            acted: false,
+            phase: String::new(),
+            mode: String::new(),
+            difficulty: 0i64,
+            last_move: None,
+        }
+    }
     pub fn new(
         channel_id: Value,
         guild_id: Value,
@@ -2010,7 +2022,7 @@ impl GomokuGame {
 
 // UNIMPLEMENTED: class MovePanel: inheritance from GamePanelView is not supported in v1 (core/game/gomoku/cog.py:155:0)
 
-pub fn board_panel(title: String, body: String) -> GamePanelView {
+pub fn board_panel(title: String, body: String) -> crate::core::game::hub::game_v2::GamePanelView {
     board_image_panel(title, body, "gomoku_board.png", ())
 }
 

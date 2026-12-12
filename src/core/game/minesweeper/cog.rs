@@ -624,7 +624,10 @@ pub fn coord(col: i64, row: i64) -> String {
     format!("X={}, Y={}", __xlate_chr(__xlate_ord(&"A") + col), row + 1)
 }
 
-pub fn board_states(board: MinesweeperBoard, reveal: bool) -> Vec<String> {
+pub fn board_states(
+    board: crate::core::game::minesweeper::minesweeper::MinesweeperBoard,
+    reveal: bool,
+) -> Vec<String> {
     let mut states = vec![];
     for r in 0..board.rows {
         let mut row = vec![];

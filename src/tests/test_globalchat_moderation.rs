@@ -160,6 +160,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -801,6 +810,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -5208,6 +5227,11 @@ pub struct NormalizeTest {
     pub __base: __XlateTestCase,
 }
 impl NormalizeTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5368,6 +5392,11 @@ pub struct RateLimiterTest {
     pub __base: __XlateTestCase,
 }
 impl RateLimiterTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5566,18 +5595,32 @@ impl RateLimiterTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
     pub hook: __XlateNamespace,
 }
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            hook: __XlateNamespace::new(Vec::new()),
+        }
+    }
     pub fn new(cid: Value, guild: Value) -> Self {
         let mut __this = Self {
-            hook: __XlateNamespace::new(),
+            hook: __XlateNamespace::new(Vec::new()),
         };
         __this.id = cid.clone();
         __this.guild = guild.clone();
-        __this.hook = __XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("GlobalChat-Webhook")).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        __this.hook = __XlateNamespace::new(vec![
+            (
+                "name".to_string(),
+                serde_json::to_value(&("GlobalChat-Webhook")).unwrap(),
+            ),
+            ("send".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         __this
     }
     pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
@@ -5607,6 +5650,12 @@ pub struct CogTest {
     pub cog: Option<Value>,
 }
 impl CogTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            cog: None,
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5782,7 +5831,7 @@ impl CogTest {
                 10.0,
                 5.0,
                 60.0,
-                ((false) as f64),
+                (if (false) { 1.0 } else { 0.0 }),
             ))),
         ));
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
@@ -5813,7 +5862,7 @@ impl CogTest {
             serde_json::to_value(&(globalchat.GlobalChatCog.__new__(globalchat.GlobalChatCog)))
                 .unwrap(),
         );
-        self.cog.bot = bot;
+        self.cog.bot = bot.clone();
         self.cog.save_file = std::path::PathBuf::from(&tmp.name())
             .join(&"gc.json")
             .to_string_lossy()

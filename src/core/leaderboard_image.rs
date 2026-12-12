@@ -943,7 +943,7 @@ fn __xlate_chr(__n: i64) -> String {
 
 // PIL import (subset mapped)
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): FONT_PATH, render_cached (core/leaderboard_image.py:24:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached (core/leaderboard_image.py:24:0)
 
 pub const BOARD_W: i64 = 1000;
 
@@ -985,7 +985,7 @@ pub const RANK_INKS: &[(i64, (i64, i64, i64))] = &[
 
 pub const DEFAULT_ACCENT: (i64, i64, i64) = (88, 101, 242);
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct BoardRow {
     pub name: String,
     pub value: String,
@@ -1052,7 +1052,7 @@ impl BoardRow {
 pub fn __data__BOARD_FONT_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
-        FONT_PATH
+        crate::core::game::hub::board_image::__data_FONT_PATH()
             .parent()
             .unwrap_or(std::path::Path::new(""))
             .to_path_buf()

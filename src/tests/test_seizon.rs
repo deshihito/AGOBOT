@@ -757,6 +757,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -5138,13 +5148,18 @@ pub fn __data_JST() -> &'static __XlateTimezone {
     DATA.get_or_init(|| crate::core::game::seizon::cog::__data_JST())
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _HtmlError {
     pub message: String,
 }
 impl _HtmlError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for _HtmlError {
@@ -5153,13 +5168,18 @@ impl std::fmt::Display for _HtmlError {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _ApiUnavailableError {
     pub message: String,
 }
 impl _ApiUnavailableError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for _ApiUnavailableError {
@@ -5174,6 +5194,11 @@ pub struct TransientErrorTests {
     pub __base: __XlateTestCase,
 }
 impl TransientErrorTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5310,6 +5335,11 @@ pub struct ParseTsTests {
     pub __base: __XlateTestCase,
 }
 impl ParseTsTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5364,7 +5394,19 @@ impl ParseTsTests {
     }
 }
 
-// UNIMPLEMENTED: return type of `_cog` cannot be determined uniquely from its return statements (tests/test_seizon.py:70:0)
+pub fn _cog(users: Option<Value>) -> crate::cogs::game::FujoSurvival {
+    let mut cog = crate::core::game::seizon::cog::FujoSurvival::__xlate_placeholder();
+    cog.bot = __XlateNamespace::new(vec![("get_user".to_string(), serde_json::Value::Null)]);
+    cog.users = if users.is_some() {
+        users.clone().unwrap()
+    } else {
+        serde_json::Value::Object(vec![].into_iter().collect())
+    };
+    cog.users_loaded = true;
+    cog._last_record = serde_json::Value::Object(vec![].into_iter().collect());
+    cog._bg_tasks = std::collections::HashSet::new();
+    cog
+}
 
 pub fn _record(ts: __XlateDatetime, signal: String) -> Value {
     serde_json::Value::Object(
@@ -5389,6 +5431,13 @@ pub struct CalculateTitleTests {
     pub noon: __XlateDatetime,
 }
 impl CalculateTitleTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            cog: None,
+            noon: __XlateDatetime::from_timestamp(0.0, None),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5516,6 +5565,11 @@ pub struct StreakUpdateTests {
     pub __base: __XlateTestCase,
 }
 impl StreakUpdateTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5653,11 +5707,23 @@ impl StreakUpdateTests {
             .collect(),
         )))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(user)),
+                __XlatePyVal::Str(("streak_count").to_string()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(user)),
+                __XlatePyVal::Str(("last_streak_date").to_string()),
+            ),
+            __XlatePyVal::Str((crate::core::game::seizon::cog::_today().isoformat()).to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_yesterday_continues_streak(&mut self) {
@@ -5685,8 +5751,14 @@ impl StreakUpdateTests {
             .collect(),
         )))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(user)),
+                __XlatePyVal::Str(("streak_count").to_string()),
+            ),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_gap_resets_streak(&mut self) {
@@ -5714,8 +5786,14 @@ impl StreakUpdateTests {
             .collect(),
         )))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(user)),
+                __XlatePyVal::Str(("streak_count").to_string()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_freeze_covers_one_day_gap_and_is_consumed(&mut self) {
@@ -5743,11 +5821,22 @@ impl StreakUpdateTests {
             .collect(),
         )))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(user)),
+                __XlatePyVal::Str(("streak_count").to_string()),
+            ),
+            __XlatePyVal::Int((6) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(user)),
+                __XlatePyVal::Str(("is_frozen").to_string()),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_same_day_keeps_streak_and_clears_pester(&mut self) {
@@ -5775,18 +5864,33 @@ impl StreakUpdateTests {
             .collect(),
         )))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(user)),
+                __XlatePyVal::Str(("streak_count").to_string()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(user)),
+                __XlatePyVal::Str(("last_pester_level").to_string()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
             __xlate_py_builtin(
                 "any",
                 vec![__XlatePyVal::List(
-                    ((updates.into_iter().map(|u| u.get("last_pester_level") == 0))
-                        .collect::<Vec<_>>())
+                    ((updates
+                        .iter()
+                        .cloned()
+                        .map(|u| u.get("last_pester_level") == 0))
+                    .collect::<Vec<_>>())
                     .iter()
                     .map(|__pyv_2| __XlatePyVal::Bool(*(__pyv_2)))
                     .collect(),
@@ -5802,6 +5906,11 @@ pub struct RecordActivityGateTests {
     pub __base: __XlateTestCase,
 }
 impl RecordActivityGateTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5889,7 +5998,7 @@ impl RecordActivityGateTests {
         )));
         let mut spawned = vec![];
         cog._spawn = spawned.append;
-        (cog.record_activity(123, "MESSAGE", "online")).await;
+        (cog.record_activity(123, "MESSAGE".to_string(), "online".to_string())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5903,10 +6012,11 @@ impl RecordActivityGateTests {
             .into_iter()
             .collect(),
         )));
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_seizon.py:177:8)
+        cog._last_record
+            .insert(5, __XlateDatetime::now(Some(__XlateTimezone::utc())));
         let mut spawned = vec![];
         cog._spawn = spawned.append;
-        (cog.record_activity(5, "MESSAGE", "online")).await;
+        (cog.record_activity(5, "MESSAGE".to_string(), "online".to_string())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5922,7 +6032,7 @@ impl RecordActivityGateTests {
         )));
         let mut spawned = vec![];
         cog._spawn = spawned.append;
-        (cog.record_activity(5, "VOICE", "online")).await;
+        (cog.record_activity(5, "VOICE".to_string(), "online".to_string())).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((spawned).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -5937,6 +6047,11 @@ pub struct StatusEmbedTests {
     pub __base: __XlateTestCase,
 }
 impl StatusEmbedTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6081,9 +6196,21 @@ impl StatusEmbedTests {
                 .unwrap(),
             ),
         ]);
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &((cog.status_embed_for(target)).await) {
+                Some(__pyv_6) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_6)), "Embed".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub async fn test_no_activity_yet(&mut self) {
         let mut cog = _cog(Some(serde_json::Value::Object(
@@ -6128,6 +6255,12 @@ pub struct AltitudeModelTests {
     pub now: __XlateDatetime,
 }
 impl AltitudeModelTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            now: __XlateDatetime::from_timestamp(0.0, None),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6349,10 +6482,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_7 = (altitude_band(5000)).clone();
+                    let __pyt_9 = (altitude_band(5000)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_7.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_7.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_9.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_9.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -6364,10 +6497,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_10 = (altitude_band(1500)).clone();
+                    let __pyt_12 = (altitude_band(1500)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_10.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_10.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_12.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_12.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -6379,10 +6512,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_13 = (altitude_band(400)).clone();
+                    let __pyt_15 = (altitude_band(400)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_13.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_13.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_15.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_15.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -6394,10 +6527,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_16 = (altitude_band(100)).clone();
+                    let __pyt_18 = (altitude_band(100)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_16.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_16.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_18.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_18.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -6409,10 +6542,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_19 = (altitude_band(10)).clone();
+                    let __pyt_21 = (altitude_band(10)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_19.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_19.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_21.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_21.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -6424,10 +6557,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_22 = (altitude_band(0.5)).clone();
+                    let __pyt_24 = (altitude_band(0.5)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_22.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_22.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_24.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_24.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -6439,10 +6572,10 @@ impl AltitudeModelTests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 {
-                    let __pyt_25 = (altitude_band(0)).clone();
+                    let __pyt_27 = (altitude_band(0)).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_25.0).to_string()),
-                        __XlatePyVal::Int((*(&__pyt_25.1)) as i128),
+                        __XlatePyVal::Str((&__pyt_27.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_27.1)) as i128),
                     ])
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -6455,7 +6588,7 @@ impl AltitudeModelTests {
     pub fn test_hours_until_crash(&mut self) {
         {
             let __v = match &(hours_until_crash(0.5)) {
-                Some(__pyv_27) => __XlatePyVal::Float(*(__pyv_27)),
+                Some(__pyv_29) => __XlatePyVal::Float(*(__pyv_29)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6469,7 +6602,7 @@ impl AltitudeModelTests {
         let mut hl = crate::core::game::seizon::cog::ALTITUDE_HALF_LIFE_HOURS;
         __xlate_assert_almost_eq(
             match &(hours_until_crash(1024.0)) {
-                Some(__pyv_29) => __XlatePyVal::Float(*(__pyv_29)),
+                Some(__pyv_31) => __XlatePyVal::Float(*(__pyv_31)),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_binop(
@@ -6485,7 +6618,7 @@ impl AltitudeModelTests {
         );
         __xlate_assert_almost_eq(
             match &(hours_until_crash(1.0)) {
-                Some(__pyv_31) => __XlatePyVal::Float(*(__pyv_31)),
+                Some(__pyv_33) => __XlatePyVal::Float(*(__pyv_33)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Float((0.0)),
@@ -6502,6 +6635,11 @@ pub struct HindoAltitudeDisplayTests {
     pub __base: __XlateTestCase,
 }
 impl HindoAltitudeDisplayTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6601,7 +6739,7 @@ impl HindoAltitudeDisplayTests {
                 vec![__XlatePyVal::List(
                     (replies)
                         .iter()
-                        .map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string()))
+                        .map(|__pyv_36| __XlatePyVal::Str((__pyv_36).to_string()))
                         .collect(),
                 )],
             ),
@@ -6645,6 +6783,11 @@ pub struct RankingAltitudeTests {
     pub __base: __XlateTestCase,
 }
 impl RankingAltitudeTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6762,8 +6905,8 @@ impl RankingAltitudeTests {
         // UNIMPLEMENTED: return type of `spy_render` cannot be determined uniquely from its return statements (tests/test_seizon.py:351:8)
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         seizon_cog.render_leaderboard_png = spy_render;
-        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
-        (cog.ranking(interaction, "active")).await;
+        let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
+        (cog.ranking(interaction, "active".to_string())).await;
         let (mut embed, mut file) = __xlate_index(&replies, 0 as i64);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6820,6 +6963,13 @@ pub struct HourlyProfileTests {
     pub now: __XlateDatetime,
 }
 impl HourlyProfileTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            analysis: None,
+            now: __XlateDatetime::from_timestamp(0.0, None),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7178,6 +7328,11 @@ pub struct AnalysisActionTests {
     pub __base: __XlateTestCase,
 }
 impl AnalysisActionTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7293,7 +7448,7 @@ impl AnalysisActionTests {
                 serde_json::to_value(
                     &(__XlateNamespace::new(vec![(
                         "is_done".to_string(),
-                        serde_json::to_value(&(|| true)).unwrap(),
+                        serde_json::Value::Null,
                     )])),
                 )
                 .unwrap(),
@@ -7380,7 +7535,7 @@ impl AnalysisActionTests {
                 serde_json::to_value(
                     &(__XlateNamespace::new(vec![(
                         "is_done".to_string(),
-                        serde_json::to_value(&(|| true)).unwrap(),
+                        serde_json::Value::Null,
                     )])),
                 )
                 .unwrap(),
@@ -7403,6 +7558,11 @@ pub struct SimpleEmbedTests {
     pub __base: __XlateTestCase,
 }
 impl SimpleEmbedTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7434,7 +7594,11 @@ impl SimpleEmbedTests {
         __errs
     }
     pub fn test_footer_and_color(&mut self) {
-        let mut embed = FujoSurvival.create_simple_embed("題", "文", 1193046);
+        let mut embed = crate::core::game::seizon::cog::FujoSurvival::create_simple_embed(
+            "題".to_string(),
+            "文".to_string(),
+            1193046,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

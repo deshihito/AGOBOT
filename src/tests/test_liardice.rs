@@ -5200,6 +5200,11 @@ pub struct RaiseRuleTest {
     pub __base: __XlateTestCase,
 }
 impl RaiseRuleTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5346,6 +5351,11 @@ pub struct LiarDiceGameTest {
     pub __base: __XlateTestCase,
 }
 impl LiarDiceGameTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5394,7 +5404,7 @@ impl LiarDiceGameTest {
         }
         __errs
     }
-    pub fn make(&mut self) -> LiarDiceGame {
+    pub fn make(&mut self) -> crate::core::game::liardice::liardice::LiarDiceGame {
         LiarDiceGame::new(vec![1, 2, 3], __XlateRandom::new_seeded(1234))
     }
     pub fn test_initial_hands(&mut self) {

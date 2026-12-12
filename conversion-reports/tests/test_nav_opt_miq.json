@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 84,
- "full": 75,
+ "full": 77,
  "partial": 4,
  "unsupported": [
   {
@@ -23,18 +23,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_miq.py:31:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.miq.miq_ui` has unresolved symbol(s): MiqSettingsView"
-  },
-  {
-   "src": "tests/test_nav_opt_miq.py:33:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MiqSettingsView` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -67,6 +55,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

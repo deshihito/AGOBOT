@@ -1003,7 +1003,7 @@ pub const LOSE_TOKENS: i64 = 2;
 
 // UNIMPLEMENTED: function `code_label` has unannotated parameter(s): code (core/game/cipher/cipher.py:42:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct CipherGame {
     pub teams: Vec<Vec<i64>>,
     pub keywords: HashMap<i64, Vec<String>>,
@@ -1020,6 +1020,23 @@ pub struct CipherGame {
     pub phase: String,
 }
 impl CipherGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            teams: Vec::new(),
+            keywords: std::collections::HashMap::new(),
+            rng: None,
+            round_index: 0i64,
+            codes: None,
+            hints: std::collections::HashMap::new(),
+            intercepts: serde_json::Value::Null,
+            decodes: serde_json::Value::Null,
+            intercept_tokens: Vec::new(),
+            miscom_tokens: Vec::new(),
+            history: std::collections::HashMap::new(),
+            winner: None,
+            phase: String::new(),
+        }
+    }
     pub fn new(teams: Vec<Vec<i64>>, keywords: HashMap<i64, Vec<String>>, rng: Value) -> Self {
         let mut __this = Self {
             teams: Vec::new(),

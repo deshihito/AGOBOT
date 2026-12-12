@@ -1042,7 +1042,7 @@ pub const SIZES: (&str, &str) = ("5x5", "8x8");
 
 // UNIMPLEMENTED: function `clues_for` has unannotated parameter(s): line (core/game/nonogram/nonogram.py:39:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct NonogramPuzzle {
     pub size_key: String,
     pub name: String,
@@ -1052,6 +1052,16 @@ pub struct NonogramPuzzle {
     pub col_clues: Option<Value>,
 }
 impl NonogramPuzzle {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            size_key: String::new(),
+            name: String::new(),
+            solution: Vec::new(),
+            n: 0i64,
+            row_clues: None,
+            col_clues: None,
+        }
+    }
     pub fn new(size_key: String, name: String, rows: Value) -> Self {
         let mut __this = Self {
             size_key: String::new(),
@@ -1164,16 +1174,23 @@ impl NonogramPuzzle {
     // UNIMPLEMENTED: return type of `pick` cannot be determined uniquely from its return statements (core/game/nonogram/nonogram.py:64:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct NonogramBoard {
     pub puzzle: NonogramPuzzle,
     pub n: i64,
     pub grid: Option<Value>,
 }
 impl NonogramBoard {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            puzzle: NonogramPuzzle::__xlate_placeholder(),
+            n: 0i64,
+            grid: None,
+        }
+    }
     pub fn new(puzzle: NonogramPuzzle) -> Self {
         let mut __this = Self {
-            puzzle: NonogramPuzzle::new(String::new(), String::new(), serde_json::Value::Null),
+            puzzle: NonogramPuzzle::__xlate_placeholder(),
             n: 0i64,
             grid: None,
         };

@@ -764,6 +764,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -5145,11 +5155,14 @@ pub fn __data_T0() -> &'static __XlateDatetime {
     DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 1, 0, 0, 0, 0, Some(__XlateTimezone::utc())))
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeResponse {
     pub data: Option<Value>,
 }
 impl FakeResponse {
+    pub fn __xlate_placeholder() -> Self {
+        Self { data: None }
+    }
     pub fn new(data: Value) -> Self {
         let mut __this = Self { data: None };
         __this.data = Some(data);
@@ -5157,7 +5170,7 @@ impl FakeResponse {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeQuery {
     pub filters: Value,
     pub orders: Vec<Value>,
@@ -5167,6 +5180,16 @@ pub struct FakeQuery {
     pub payload: Option<Value>,
 }
 impl FakeQuery {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            filters: serde_json::Value::Null,
+            orders: Vec::new(),
+            limit_n: None,
+            range_span: None,
+            op: String::new(),
+            payload: None,
+        }
+    }
     pub fn new(db: Value, table: Value) -> Self {
         let mut __this = Self {
             filters: serde_json::Value::Null,
@@ -5215,9 +5238,12 @@ impl FakeQuery {
     // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_record_ranks.py:75:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeRpcCall {}
 impl FakeRpcCall {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub fn new(db: Value, name: Value, params: Value) -> Self {
         let mut __this = Self {};
         __this.db = db.clone();
@@ -5228,7 +5254,7 @@ impl FakeRpcCall {
     // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_record_ranks.py:83:4)
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeDb {
     pub combined_ranks: bool,
     pub fail_combined_save: bool,
@@ -5287,32 +5313,10 @@ impl FakeDb {
     // UNIMPLEMENTED: function `run_rpc` has unannotated parameter(s): name, params (tests/test_bump_rta_record_ranks.py:139:4)
 }
 
-pub fn make_cog(db: FakeDb) -> BumpRta {
+pub fn make_cog(db: FakeDb) -> crate::cogs::game::BumpRta {
     let mut bot = __XlateNamespace::new(vec![
         ("db_api".to_string(), serde_json::to_value(&(db)).unwrap()),
-        (
-            "get_user".to_string(),
-            serde_json::to_value(
-                &(|uid| {
-                    __XlateNamespace::new(vec![
-                        ("id".to_string(), serde_json::to_value(&(uid)).unwrap()),
-                        (
-                            "name".to_string(),
-                            serde_json::to_value(&(format!("user-{}", uid))).unwrap(),
-                        ),
-                        (
-                            "display_name".to_string(),
-                            serde_json::to_value(&(format!("user-{}", uid))).unwrap(),
-                        ),
-                        (
-                            "global_name".to_string(),
-                            serde_json::to_value(&(())).unwrap(),
-                        ),
-                    ])
-                }),
-            )
-            .unwrap(),
-        ),
+        ("get_user".to_string(), serde_json::Value::Null),
     ]);
     let mut cog = BumpRta(bot);
     cog._send_timed = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
@@ -5353,6 +5357,11 @@ pub struct RecordRanksTest {
     pub __base: __XlateTestCase,
 }
 impl RecordRanksTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -7237,6 +7246,11 @@ pub struct RankLineTest {
     pub __base: __XlateTestCase,
 }
 impl RankLineTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

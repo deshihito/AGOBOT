@@ -1450,9 +1450,9 @@ pub fn block_message(
     mut store: Option<PrisonStore>,
 ) -> Option<String> {
     store = if store.is_some() {
-        store
+        store.clone().unwrap()
     } else {
-        Some(shared_store())
+        shared_store()
     };
     let mut remaining = store.remaining_seconds(format!("{}", user_id), now);
     if remaining <= 0 {

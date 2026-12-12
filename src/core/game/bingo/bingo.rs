@@ -966,12 +966,18 @@ pub const COLUMN_RANGES: &[(i64, i64)] = &[(1, 15), (16, 30), (31, 45), (46, 60)
 
 pub const SIZE: i64 = 5;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct BingoCard {
     pub grid: Option<Value>,
     pub marked: Vec<Vec<bool>>,
 }
 impl BingoCard {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            grid: None,
+            marked: Vec::new(),
+        }
+    }
     pub fn new(grid: Value) -> Self {
         let mut __this = Self {
             grid: None,

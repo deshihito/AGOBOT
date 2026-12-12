@@ -911,7 +911,7 @@ pub const ROTATION_LABELS: (&str, &str, &str, &str) = ("そのまま", "右へ90
 
 // UNIMPLEMENTED: function `placed_words` has unannotated parameter(s): card_words (core/game/yotsuba/yotsuba.py:44:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct YotsubaGame {
     pub players: Vec<i64>,
     pub boards: Option<Value>,
@@ -924,6 +924,19 @@ pub struct YotsubaGame {
     pub solve_index: i64,
 }
 impl YotsubaGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: Vec::new(),
+            boards: None,
+            rng: None,
+            hints: std::collections::HashMap::new(),
+            pool: None,
+            used: std::collections::HashSet::new(),
+            placements: std::collections::HashMap::new(),
+            solve_order: None,
+            solve_index: 0i64,
+        }
+    }
     pub fn new(players: Vec<i64>, boards: Value, dummy_words: Value, rng: Value) -> Self {
         let mut __this = Self {
             players: Vec::new(),

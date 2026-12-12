@@ -5720,11 +5720,16 @@ pub use crate::core::game::gambling::cog::_double_status_text;
 
 // project import `tools` resolved via crate::
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeWallet {
     pub balances: HashMap<String, i64>,
 }
 impl _FakeWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            balances: std::collections::HashMap::new(),
+        }
+    }
     pub fn new(balances: HashMap<String, i64>) -> Self {
         let mut __this = Self {
             balances: std::collections::HashMap::new(),
@@ -5743,7 +5748,7 @@ impl _FakeWallet {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _CreditFailWallet {
     pub __base: _FakeWallet,
 }
@@ -5761,11 +5766,14 @@ impl _CreditFailWallet {
     // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, create_with (tests/test_economy_inflation_plan_a.py:61:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
     pub _cogs: Option<Value>,
 }
 impl _FakeBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self { _cogs: None }
+    }
     pub fn new(cogs: Value) -> Self {
         let mut __this = Self { _cogs: None };
         __this._cogs = Some(cogs);
@@ -5778,7 +5786,11 @@ impl _FakeBot {
 
 // UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_economy_inflation_plan_a.py:78:0)
 
-pub fn _economy(tmp: String, pool: i64, treasury: i64) -> EconomyPoolStore {
+pub fn _economy(
+    tmp: String,
+    pool: i64,
+    treasury: i64,
+) -> crate::core::general::circulation::economy_pool::EconomyPoolStore {
     let mut path = std::path::PathBuf::from(tmp).join("economy.json");
     {
         let __s = &serde_json::to_string(&serde_json::Value::Object(
@@ -5801,7 +5813,10 @@ pub fn _economy(tmp: String, pool: i64, treasury: i64) -> EconomyPoolStore {
 
 // UNIMPLEMENTED: function `_cog` has unannotated parameter(s): wallet, rng, item_store (tests/test_economy_inflation_plan_a.py:115:0)
 
-pub fn _total(wallet: _FakeWallet, economy: EconomyPoolStore) -> i64 {
+pub fn _total(
+    wallet: _FakeWallet,
+    economy: crate::core::general::circulation::economy_pool::EconomyPoolStore,
+) -> i64 {
     let mut snap = economy.snapshot();
     wallet
         .balances
@@ -5825,6 +5840,11 @@ pub struct PayHouseTest {
     pub __base: __XlateTestCase,
 }
 impl PayHouseTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6119,7 +6139,7 @@ impl PayHouseTest {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _JackpotRng {
     pub _uniform_value: f64,
     pub _randoms: Vec<f64>,
@@ -6160,6 +6180,11 @@ pub struct JackpotCapTest {
     pub __base: __XlateTestCase,
 }
 impl JackpotCapTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6259,6 +6284,11 @@ pub struct DoubleMultiplierTest {
     pub __base: __XlateTestCase,
 }
 impl DoubleMultiplierTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6325,6 +6355,11 @@ pub struct BankrollPayoutTest {
     pub __base: __XlateTestCase,
 }
 impl BankrollPayoutTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6632,7 +6667,7 @@ impl BankrollPayoutTest {
         __td_17.exit();
     }
     pub fn test_devil_reward_is_funded_and_capped_by_bankroll(&mut self) {
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct _ItemStore {}
         impl _ItemStore {
             pub fn __xlate_placeholder() -> Self {
@@ -6641,7 +6676,7 @@ impl BankrollPayoutTest {
             // UNIMPLEMENTED: function `count` has unannotated parameter(s): uid, item_id (tests/test_economy_inflation_plan_a.py:335:12)
             // UNIMPLEMENTED: function `remove` has unannotated parameter(s): uid, item_id, count (tests/test_economy_inflation_plan_a.py:338:12)
         }
-        #[derive(Clone, Debug)]
+        #[derive(Clone, Debug, serde::Serialize)]
         pub struct _StubRng {}
         impl _StubRng {
             pub fn __xlate_placeholder() -> Self {
@@ -6690,6 +6725,11 @@ pub struct ConservationTest {
     pub __base: __XlateTestCase,
 }
 impl ConservationTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6829,6 +6869,11 @@ pub struct NewUserBalanceTest {
     pub __base: __XlateTestCase,
 }
 impl NewUserBalanceTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6869,11 +6914,14 @@ impl NewUserBalanceTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeUsersIO {
     pub rows: Option<Value>,
 }
 impl _FakeUsersIO {
+    pub fn __xlate_placeholder() -> Self {
+        Self { rows: None }
+    }
     pub fn new(rows: Value) -> Self {
         let mut __this = Self { rows: None };
         __this.rows = Some(
@@ -7070,6 +7118,11 @@ pub struct EconomyResetTest {
     pub __base: __XlateTestCase,
 }
 impl EconomyResetTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

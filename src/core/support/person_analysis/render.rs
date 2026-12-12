@@ -1239,7 +1239,7 @@ pub const HISTOGRAM_H: i64 = 168;
 
 pub const PARTNER_ROW_H: i64 = 76;
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct PartnerRow {
     pub name: String,
     pub user_id: Option<i64>,
@@ -1282,7 +1282,7 @@ impl PartnerRow {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct PersonCard {
     pub name: String,
     pub username: String,

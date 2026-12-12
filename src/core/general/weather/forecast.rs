@@ -844,13 +844,18 @@ pub const FORECAST_URL: &str = "https://www.jma.go.jp/bosai/forecast/data/foreca
 
 pub const USER_AGENT: &str = "AGOBOT/1.0 (+https://agobot.app; weather)";
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct WeatherFetchError {
     pub message: String,
 }
 impl WeatherFetchError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for WeatherFetchError {
@@ -859,7 +864,7 @@ impl std::fmt::Display for WeatherFetchError {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct DayForecast {
     pub date: String,
     pub weather_code: String,
@@ -927,7 +932,7 @@ impl DayForecast {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct WeeklyDay {
     pub date: String,
     pub weather_code: String,
@@ -1046,6 +1051,18 @@ impl std::fmt::Display for AreaForecast {
     }
 }
 impl AreaForecast {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            office_code: String::new(),
+            area_name: String::new(),
+            point_name: String::new(),
+            publishing_office: String::new(),
+            report_datetime: None,
+            fetched_at: __XlateDatetime::from_timestamp(0.0, None),
+            days: Vec::new(),
+            weekly: Vec::new(),
+        }
+    }
     pub fn new(
         office_code: String,
         area_name: String,

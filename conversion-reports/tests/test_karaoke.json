@@ -2,9 +2,9 @@
  "source": "tests/test_karaoke.py",
  "from": "python",
  "to": "rust",
- "total": 322,
- "full": 267,
- "partial": 10,
+ "total": 349,
+ "full": 296,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_karaoke.py:10:0",
@@ -127,10 +127,16 @@
    "reason": "method `send` has unannotated parameter `embed`"
   },
   {
-   "src": "tests/test_karaoke.py:84:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
+   "src": "tests/test_karaoke.py:85:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "attribute `__new__` of class `KaraokeCog` is not a proven associated item (nested classes are not emitted as Rust types)"
+  },
+  {
+   "src": "tests/test_karaoke.py:88:55",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_karaoke.py:93:0",
@@ -139,22 +145,10 @@
    "reason": "function `_fake_sink` has unannotated parameter(s): user_buffers"
   },
   {
-   "src": "tests/test_karaoke.py:101:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_karaoke_impl` has no rule"
-  },
-  {
    "src": "tests/test_karaoke.py:102:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_karaoke.py:108:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_karaoke_impl` has no rule"
   },
   {
    "src": "tests/test_karaoke.py:109:8",
@@ -163,46 +157,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_karaoke.py:114:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_karaoke.py:114:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_karaoke_impl` has no rule"
-  },
-  {
    "src": "tests/test_karaoke.py:115:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_karaoke.py:117:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_karaoke.py:117:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_karaoke_impl` has no rule"
-  },
-  {
    "src": "tests/test_karaoke.py:118:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_karaoke.py:123:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_karaoke_impl` has no rule"
   },
   {
    "src": "tests/test_karaoke.py:124:8",
@@ -331,12 +295,37 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_karaoke.py:84:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_cog` inferred from same-module call sites/defaults: sessions: Option<Value>"
+  },
+  {
+   "src": "tests/test_karaoke.py:84:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_cog` inferred as `KaraokeCog`"
+  },
+  {
+   "src": "tests/test_karaoke.py:86:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_karaoke.py:88:25",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

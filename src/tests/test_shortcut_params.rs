@@ -8,6 +8,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -315,6 +317,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -4716,7 +4728,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 pub use crate::core::general::action_registry::ParamSpec;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct MemoryStore {
     pub data: Value,
 }
@@ -4742,6 +4754,11 @@ pub struct ShortcutStorageV2Test {
     pub __base: __XlateTestCase,
 }
 impl ShortcutStorageV2Test {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5269,6 +5286,11 @@ pub struct EffectiveParamsTest {
     pub __base: __XlateTestCase,
 }
 impl EffectiveParamsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5473,15 +5495,528 @@ impl EffectiveParamsTest {
     }
 }
 
-// UNIMPLEMENTED: class ValidateParamsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_shortcut_params.py:115:0)
-
-// UNIMPLEMENTED: class VcParamSpecConsistencyTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_shortcut_params.py:152:0)
-
-pub fn _message(user_id: i64) -> __XlateNamespace {
-    __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(55)).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("トリガー")).unwrap()), ("reference".to_string(), serde_json::to_value(&(())).unwrap())])
+pub struct ValidateParamsTest {
+    pub __base: __XlateTestCase,
+}
+impl ValidateParamsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_valid_values_are_normalized" => __xlate_catch(|| {
+                            self.test_valid_values_are_normalized();
+                        }),
+                        "test_unknown_key_and_wrong_type_and_out_of_range" => __xlate_catch(|| {
+                            self.test_unknown_key_and_wrong_type_and_out_of_range();
+                        }),
+                        "test_choice_outside_choices" => __xlate_catch(|| {
+                            self.test_choice_outside_choices();
+                        }),
+                        "test_empty_params_pass" => __xlate_catch(|| {
+                            self.test_empty_params_pass();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> =
+            std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            std::sync::Mutex::new(
+                crate::core::general::action_registry::ActionRegistry::__xlate_placeholder(),
+            )
+        })
+    }
+    pub fn setUpClass() {
+        *ValidateParamsTest::__classvar_registry().lock().unwrap() =
+            crate::core::general::action_registry::default_registry();
+    }
+    pub fn test_valid_values_are_normalized(&mut self) {
+        let mut spec = ValidateParamsTest::__classvar_registry()
+            .lock()
+            .unwrap()
+            .clone()
+            .get("vc:changer_start".to_string(), { None });
+        let mut cleaned = crate::core::general::action_registry::validate_params(
+            (spec).unwrap(),
+            Some(serde_json::Value::Object(
+                vec![
+                    (("pitch").to_string(), serde_json::to_value(&(3)).unwrap()),
+                    (
+                        ("buffer_ms").to_string(),
+                        serde_json::to_value(&(100.5)).unwrap(),
+                    ),
+                    (
+                        ("max_ms").to_string(),
+                        serde_json::to_value(&(500)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(cleaned)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("pitch").to_string()),
+                    __XlatePyVal::Float((3.0)),
+                ),
+                (
+                    __XlatePyVal::Str(("buffer_ms").to_string()),
+                    __XlatePyVal::Float((100.5)),
+                ),
+                (
+                    __XlatePyVal::Str(("max_ms").to_string()),
+                    __XlatePyVal::Float((500.0)),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_unknown_key_and_wrong_type_and_out_of_range(&mut self) {
+        let mut spec = ValidateParamsTest::__classvar_registry()
+            .lock()
+            .unwrap()
+            .clone()
+            .get("vc:echo_start".to_string(), { None });
+        let __ut_res_9 = __xlate_catch(|| {
+            crate::core::general::action_registry::validate_params(
+                (spec).unwrap(),
+                Some(serde_json::Value::Object(
+                    vec![(("speed").to_string(), serde_json::to_value(&(1)).unwrap())]
+                        .into_iter()
+                        .collect(),
+                )),
+            );
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_9,
+            "ValueError",
+            "ValueError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        let __ut_res_10 = __xlate_catch(|| {
+            crate::core::general::action_registry::validate_params(
+                (spec).unwrap(),
+                Some(serde_json::Value::Object(
+                    vec![(
+                        ("delay").to_string(),
+                        serde_json::to_value(&("fast")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            );
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_10,
+            "ValueError",
+            "ValueError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        let __ut_res_11 = __xlate_catch(|| {
+            crate::core::general::action_registry::validate_params(
+                (spec).unwrap(),
+                Some(serde_json::Value::Object(
+                    vec![(
+                        ("delay").to_string(),
+                        serde_json::to_value(&(0.01)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            );
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_11,
+            "ValueError",
+            "ValueError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        let __ut_res_12 = __xlate_catch(|| {
+            crate::core::general::action_registry::validate_params(
+                (spec).unwrap(),
+                Some(serde_json::Value::Object(
+                    vec![(("delay").to_string(), serde_json::to_value(&(31)).unwrap())]
+                        .into_iter()
+                        .collect(),
+                )),
+            );
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_12,
+            "ValueError",
+            "ValueError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_choice_outside_choices(&mut self) {
+        let mut spec = crate::core::general::action_registry::make_action(
+            "general".to_string(),
+            "mode".to_string(),
+            "モード".to_string(),
+            "economy".to_string(),
+            "経済".to_string(),
+            HashMap::from([("params".to_string(), (ParamSpec::new(),))]),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::general::action_registry::validate_params(
+                    spec,
+                    Some(serde_json::Value::Object(
+                        vec![(("mode").to_string(), serde_json::to_value(&("a")).unwrap())]
+                            .into_iter()
+                            .collect(),
+                    )),
+                )),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("mode").to_string()),
+                __XlatePyVal::Str(("a").to_string()),
+            )]),
+            self.__base.long_message,
+            None,
+        );
+        let __ut_res_13 = __xlate_catch(|| {
+            crate::core::general::action_registry::validate_params(
+                spec,
+                Some(serde_json::Value::Object(
+                    vec![(("mode").to_string(), serde_json::to_value(&("z")).unwrap())]
+                        .into_iter()
+                        .collect(),
+                )),
+            );
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_13,
+            "ValueError",
+            "ValueError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_empty_params_pass(&mut self) {
+        let mut spec = ValidateParamsTest::__classvar_registry()
+            .lock()
+            .unwrap()
+            .clone()
+            .get("vc:global_start".to_string(), { None });
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::general::action_registry::validate_params(
+                    (spec).unwrap(),
+                    Some(serde_json::Value::Object(vec![].into_iter().collect())),
+                )),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::general::action_registry::validate_params((spec).unwrap(), {
+                    None
+                })),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
+        );
+    }
 }
 
-pub fn _cog(cogs_by_name: HashMap<String, __XlateNamespace>) -> GeneralCog {
+pub struct VcParamSpecConsistencyTest {
+    pub __base: __XlateTestCase,
+}
+impl VcParamSpecConsistencyTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_param_names_match_expected_actions" => __xlate_catch(|| {
+                            self.test_param_names_match_expected_actions();
+                        }),
+                        "test_param_names_exist_in_dispatch_signature" => __xlate_catch(|| {
+                            self.test_param_names_exist_in_dispatch_signature();
+                        }),
+                        "test_ranges_match_dispatch_ranges" => __xlate_catch(|| {
+                            self.test_ranges_match_dispatch_ranges();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> =
+            std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            std::sync::Mutex::new(
+                crate::core::general::action_registry::ActionRegistry::__xlate_placeholder(),
+            )
+        })
+    }
+    pub fn setUpClass() {
+        *VcParamSpecConsistencyTest::__classvar_registry()
+            .lock()
+            .unwrap() = crate::core::general::action_registry::default_registry();
+    }
+    pub fn test_param_names_match_expected_actions(&mut self) {
+        for spec in VcParamSpecConsistencyTest::__classvar_registry()
+            .lock()
+            .unwrap()
+            .clone()
+            .by_root("vc".to_string())
+        {
+            let mut names = spec
+                .params
+                .into_iter()
+                .map(|param| param.name)
+                .collect::<std::collections::HashSet<_>>();
+            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        }
+    }
+    pub fn test_param_names_exist_in_dispatch_signature(&mut self) {
+        // UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): VoiceHub (tests/test_shortcut_params.py:183:8)
+        let mut signature =
+            inspect.signature(crate::core::vc::hub::VoiceHub::dispatch_voice_action);
+        let mut dispatch_params = signature
+            .parameters
+            .into_iter()
+            .copied()
+            .collect::<std::collections::HashSet<_>>();
+        for spec in VcParamSpecConsistencyTest::__classvar_registry()
+            .lock()
+            .unwrap()
+            .clone()
+            .by_root("vc".to_string())
+        {
+            for param in spec.params {
+                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+            }
+        }
+    }
+    pub fn test_ranges_match_dispatch_ranges(&mut self) {
+        let mut delay = VcParamSpecConsistencyTest::__classvar_registry()
+            .lock()
+            .unwrap()
+            .clone()
+            .get("vc:echo_start".to_string(), { None })
+            .params[0 as usize];
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        let mut changer = VcParamSpecConsistencyTest::__classvar_registry()
+            .lock()
+            .unwrap()
+            .clone()
+            .get("vc:changer_start".to_string(), { None })
+            .params
+            .into_iter()
+            .map(|p| (p.name, p))
+            .collect::<std::collections::HashMap<_, _>>();
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn __classvar_EXPECTED() -> Value {
+        static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| {
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("echo_start").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from(["delay".to_string()])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("karaoke_start").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from(["lyrics".to_string()])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("changer_start").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from([
+                                "pitch".to_string(),
+                                "buffer_ms".to_string(),
+                                "max_ms".to_string(),
+                            ])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("changer_status").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from([
+                                "pitch".to_string(),
+                                "buffer_ms".to_string(),
+                                "max_ms".to_string(),
+                            ])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("global_start").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from([
+                                "room".to_string(),
+                                "password".to_string(),
+                            ])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("echo_delay").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from(["delay".to_string()])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("gvc_room_create").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from([
+                                "name".to_string(),
+                                "max_servers".to_string(),
+                                "password".to_string(),
+                                "desc".to_string(),
+                                "theme".to_string(),
+                            ])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("gvc_room_theme").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from([
+                                "name".to_string(),
+                                "theme".to_string(),
+                            ])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("gvc_lang_setting").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from(["lang".to_string()])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("gvc_room_info").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from(["name".to_string()])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("gvc_room_delete").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from(["name".to_string()])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("gvc_chat_connect").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from([
+                                "name".to_string(),
+                                "password".to_string(),
+                            ])),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("gvc_auto_connect").to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from(["name".to_string()])),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )
+        })
+        .clone()
+    }
+}
+
+pub fn _message(user_id: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(55)).unwrap()), ("send".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("トリガー")).unwrap()), ("reference".to_string(), serde_json::to_value(&(())).unwrap())])
+}
+
+pub fn _cog(cogs_by_name: HashMap<String, __XlateNamespace>) -> crate::cogs::general::GeneralCog {
     let mut bot = __XlateNamespace::new(vec![
         (
             "user".to_string(),
@@ -5493,10 +6028,7 @@ pub fn _cog(cogs_by_name: HashMap<String, __XlateNamespace>) -> GeneralCog {
             )
             .unwrap(),
         ),
-        (
-            "get_cog".to_string(),
-            serde_json::to_value(&(|name| cogs_by_name.get(&name).cloned())).unwrap(),
-        ),
+        ("get_cog".to_string(), serde_json::Value::Null),
     ]);
     GeneralCog(bot)
 }
@@ -5505,6 +6037,11 @@ pub struct ExecuteShortcutParamsTest {
     pub __base: __XlateTestCase,
 }
 impl ExecuteShortcutParamsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5620,7 +6157,10 @@ impl ExecuteShortcutParamsTest {
         __errs
     }
     pub async fn test_vc_receives_only_filtered_valid_params(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut cog = _cog(HashMap::from([("VoiceHub".to_string(), hub)]));
         let mut item = serde_json::Value::Object(
             vec![
@@ -5673,7 +6213,10 @@ impl ExecuteShortcutParamsTest {
         );
     }
     pub async fn test_vc_invalid_values_are_dropped_not_fatal(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut cog = _cog(HashMap::from([("VoiceHub".to_string(), hub)]));
         let mut item = serde_json::Value::Object(
             vec![
@@ -5719,7 +6262,10 @@ impl ExecuteShortcutParamsTest {
         );
     }
     pub async fn test_vc_without_params_calls_as_before(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut cog = _cog(HashMap::from([("VoiceHub".to_string(), hub)]));
         let mut item = serde_json::Value::Object(
             vec![
@@ -5753,7 +6299,10 @@ impl ExecuteShortcutParamsTest {
         );
     }
     pub async fn test_game_legacy_options_are_passed(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("start_game".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut hub = __XlateNamespace::new(vec![("start_game".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut cog = _cog(HashMap::from([("GameHub".to_string(), hub)]));
         let mut item = serde_json::Value::Object(
             vec![
@@ -5808,7 +6357,10 @@ impl ExecuteShortcutParamsTest {
         );
     }
     pub async fn test_game_v2_params_are_passed(&mut self) {
-        let mut hub = __XlateNamespace::new(vec![("start_game".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut hub = __XlateNamespace::new(vec![("start_game".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut cog = _cog(HashMap::from([("GameHub".to_string(), hub)]));
         let mut item = serde_json::Value::Object(
             vec![
@@ -5857,7 +6409,10 @@ impl ExecuteShortcutParamsTest {
         );
     }
     pub async fn test_general_and_support_called_without_params(&mut self) {
-        let mut support = __XlateNamespace::new(vec![("dispatch".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut support = __XlateNamespace::new(vec![("dispatch".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut cog = _cog(HashMap::from([("SupportCog".to_string(), support)]));
         cog.dispatch_general = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut general_item = serde_json::Value::Object(
@@ -5991,6 +6546,23 @@ pub fn main() {
                                 "test_legacy_options_become_params",
                                 "test_missing_or_broken_shapes_yield_empty",
                                 "test_v2_params_override_options_on_same_key",
+                            ],
+                        ),
+                        (
+                            "ValidateParamsTest",
+                            &[
+                                "test_choice_outside_choices",
+                                "test_empty_params_pass",
+                                "test_unknown_key_and_wrong_type_and_out_of_range",
+                                "test_valid_values_are_normalized",
+                            ],
+                        ),
+                        (
+                            "VcParamSpecConsistencyTest",
+                            &[
+                                "test_param_names_exist_in_dispatch_signature",
+                                "test_param_names_match_expected_actions",
+                                "test_ranges_match_dispatch_ranges",
                             ],
                         ),
                         (
@@ -7250,6 +7822,653 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_update_params_replace_clear_and_preserve (tests.test_shortcut_params.ShortcutStorageV2Test.test_update_params_replace_clear_and_preserve)", "tests.test_shortcut_params.ShortcutStorageV2Test.test_update_params_replace_clear_and_preserve", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_shortcut_params",
+                "ValidateParamsTest",
+                "test_choice_outside_choices",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_shortcut_params",
+                "ValidateParamsTest",
+                "test_empty_params_pass",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_shortcut_params",
+                "ValidateParamsTest",
+                "test_unknown_key_and_wrong_type_and_out_of_range",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_shortcut_params",
+                "ValidateParamsTest",
+                "test_valid_values_are_normalized",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_skip.is_none() {
+                    let __ut_res = __xlate_catch(|| {
+                        ValidateParamsTest::setUpClass();
+                    });
+                    if let Err((__kind, __msg)) = __ut_res {
+                        __ut_result.class_error(
+                            "setUpClass (tests.test_shortcut_params.ValidateParamsTest)",
+                            &__kind,
+                            &__msg,
+                        );
+                        __ut_class_ok = false;
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_shortcut_params",
+                        "ValidateParamsTest",
+                        "test_choice_outside_choices",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_choice_outside_choices (tests.test_shortcut_params.ValidateParamsTest.test_choice_outside_choices)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_choice_outside_choices (tests.test_shortcut_params.ValidateParamsTest.test_choice_outside_choices)", "tests.test_shortcut_params.ValidateParamsTest.test_choice_outside_choices", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ValidateParamsTest::new();
+                        __ut_case.__base.test_id = "tests.test_shortcut_params.ValidateParamsTest.test_choice_outside_choices".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_choice_outside_choices();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_choice_outside_choices (tests.test_shortcut_params.ValidateParamsTest.test_choice_outside_choices)", "tests.test_shortcut_params.ValidateParamsTest.test_choice_outside_choices", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_shortcut_params",
+                        "ValidateParamsTest",
+                        "test_empty_params_pass",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_empty_params_pass (tests.test_shortcut_params.ValidateParamsTest.test_empty_params_pass)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_empty_params_pass (tests.test_shortcut_params.ValidateParamsTest.test_empty_params_pass)", "tests.test_shortcut_params.ValidateParamsTest.test_empty_params_pass", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ValidateParamsTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_shortcut_params.ValidateParamsTest.test_empty_params_pass"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_empty_params_pass();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_empty_params_pass (tests.test_shortcut_params.ValidateParamsTest.test_empty_params_pass)", "tests.test_shortcut_params.ValidateParamsTest.test_empty_params_pass", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_shortcut_params",
+                        "ValidateParamsTest",
+                        "test_unknown_key_and_wrong_type_and_out_of_range",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_unknown_key_and_wrong_type_and_out_of_range (tests.test_shortcut_params.ValidateParamsTest.test_unknown_key_and_wrong_type_and_out_of_range)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_unknown_key_and_wrong_type_and_out_of_range (tests.test_shortcut_params.ValidateParamsTest.test_unknown_key_and_wrong_type_and_out_of_range)", "tests.test_shortcut_params.ValidateParamsTest.test_unknown_key_and_wrong_type_and_out_of_range", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ValidateParamsTest::new();
+                        __ut_case.__base.test_id = "tests.test_shortcut_params.ValidateParamsTest.test_unknown_key_and_wrong_type_and_out_of_range".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_unknown_key_and_wrong_type_and_out_of_range();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_unknown_key_and_wrong_type_and_out_of_range (tests.test_shortcut_params.ValidateParamsTest.test_unknown_key_and_wrong_type_and_out_of_range)", "tests.test_shortcut_params.ValidateParamsTest.test_unknown_key_and_wrong_type_and_out_of_range", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_shortcut_params",
+                        "ValidateParamsTest",
+                        "test_valid_values_are_normalized",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_valid_values_are_normalized (tests.test_shortcut_params.ValidateParamsTest.test_valid_values_are_normalized)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_valid_values_are_normalized (tests.test_shortcut_params.ValidateParamsTest.test_valid_values_are_normalized)", "tests.test_shortcut_params.ValidateParamsTest.test_valid_values_are_normalized", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ValidateParamsTest::new();
+                        __ut_case.__base.test_id = "tests.test_shortcut_params.ValidateParamsTest.test_valid_values_are_normalized".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_valid_values_are_normalized();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_valid_values_are_normalized (tests.test_shortcut_params.ValidateParamsTest.test_valid_values_are_normalized)", "tests.test_shortcut_params.ValidateParamsTest.test_valid_values_are_normalized", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_shortcut_params",
+                "VcParamSpecConsistencyTest",
+                "test_param_names_exist_in_dispatch_signature",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_shortcut_params",
+                "VcParamSpecConsistencyTest",
+                "test_param_names_match_expected_actions",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_shortcut_params",
+                "VcParamSpecConsistencyTest",
+                "test_ranges_match_dispatch_ranges",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_skip.is_none() {
+                    let __ut_res = __xlate_catch(|| {
+                        VcParamSpecConsistencyTest::setUpClass();
+                    });
+                    if let Err((__kind, __msg)) = __ut_res {
+                        __ut_result.class_error(
+                            "setUpClass (tests.test_shortcut_params.VcParamSpecConsistencyTest)",
+                            &__kind,
+                            &__msg,
+                        );
+                        __ut_class_ok = false;
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_shortcut_params",
+                        "VcParamSpecConsistencyTest",
+                        "test_param_names_exist_in_dispatch_signature",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_param_names_exist_in_dispatch_signature (tests.test_shortcut_params.VcParamSpecConsistencyTest.test_param_names_exist_in_dispatch_signature)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_param_names_exist_in_dispatch_signature (tests.test_shortcut_params.VcParamSpecConsistencyTest.test_param_names_exist_in_dispatch_signature)", "tests.test_shortcut_params.VcParamSpecConsistencyTest.test_param_names_exist_in_dispatch_signature", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = VcParamSpecConsistencyTest::new();
+                        __ut_case.__base.test_id = "tests.test_shortcut_params.VcParamSpecConsistencyTest.test_param_names_exist_in_dispatch_signature".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_param_names_exist_in_dispatch_signature();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_param_names_exist_in_dispatch_signature (tests.test_shortcut_params.VcParamSpecConsistencyTest.test_param_names_exist_in_dispatch_signature)", "tests.test_shortcut_params.VcParamSpecConsistencyTest.test_param_names_exist_in_dispatch_signature", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_shortcut_params",
+                        "VcParamSpecConsistencyTest",
+                        "test_param_names_match_expected_actions",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_param_names_match_expected_actions (tests.test_shortcut_params.VcParamSpecConsistencyTest.test_param_names_match_expected_actions)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_param_names_match_expected_actions (tests.test_shortcut_params.VcParamSpecConsistencyTest.test_param_names_match_expected_actions)", "tests.test_shortcut_params.VcParamSpecConsistencyTest.test_param_names_match_expected_actions", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = VcParamSpecConsistencyTest::new();
+                        __ut_case.__base.test_id = "tests.test_shortcut_params.VcParamSpecConsistencyTest.test_param_names_match_expected_actions".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_param_names_match_expected_actions();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_param_names_match_expected_actions (tests.test_shortcut_params.VcParamSpecConsistencyTest.test_param_names_match_expected_actions)", "tests.test_shortcut_params.VcParamSpecConsistencyTest.test_param_names_match_expected_actions", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_shortcut_params",
+                        "VcParamSpecConsistencyTest",
+                        "test_ranges_match_dispatch_ranges",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_ranges_match_dispatch_ranges (tests.test_shortcut_params.VcParamSpecConsistencyTest.test_ranges_match_dispatch_ranges)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_ranges_match_dispatch_ranges (tests.test_shortcut_params.VcParamSpecConsistencyTest.test_ranges_match_dispatch_ranges)", "tests.test_shortcut_params.VcParamSpecConsistencyTest.test_ranges_match_dispatch_ranges", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = VcParamSpecConsistencyTest::new();
+                        __ut_case.__base.test_id = "tests.test_shortcut_params.VcParamSpecConsistencyTest.test_ranges_match_dispatch_ranges".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_ranges_match_dispatch_ranges();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_ranges_match_dispatch_ranges (tests.test_shortcut_params.VcParamSpecConsistencyTest.test_ranges_match_dispatch_ranges)", "tests.test_shortcut_params.VcParamSpecConsistencyTest.test_ranges_match_dispatch_ranges", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

@@ -380,13 +380,18 @@ pub fn _base_url() -> String {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct SarashinaHTTPError {
     pub message: String,
 }
 impl SarashinaHTTPError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for SarashinaHTTPError {

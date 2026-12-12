@@ -4726,6 +4726,11 @@ pub struct ParseYoutubeLiveTest {
     pub __base: __XlateTestCase,
 }
 impl ParseYoutubeLiveTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -4814,6 +4819,11 @@ pub struct KindFilterTest {
     pub __base: __XlateTestCase,
 }
 impl KindFilterTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5019,11 +5029,14 @@ impl KindFilterTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeStore {
     pub raw: Option<Value>,
 }
 impl FakeStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self { raw: None }
+    }
     pub fn new(raw: Value) -> Self {
         let mut __this = Self { raw: None };
         __this.raw = Some(raw);
@@ -5038,6 +5051,11 @@ pub struct SettingsTest {
     pub __base: __XlateTestCase,
 }
 impl SettingsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5158,6 +5176,11 @@ pub struct LiveMessageTest {
     pub __base: __XlateTestCase,
 }
 impl LiveMessageTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

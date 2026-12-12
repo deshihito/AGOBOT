@@ -3298,7 +3298,7 @@ pub const SHARED_FILES: (&str, &str, &str, &str, &str) = (
     "global_channels.json",
 );
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct OfflineDBAPI {}
 impl OfflineDBAPI {
     pub fn __xlate_placeholder() -> Self {
@@ -3313,13 +3313,13 @@ impl OfflineDBAPI {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _Result {}
 impl _Result {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    fn __classvar_data() -> Vec<String> {
+    pub fn __classvar_data() -> Vec<String> {
         static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
         DATA.get_or_init(|| Vec::<String>::new()).clone()
     }

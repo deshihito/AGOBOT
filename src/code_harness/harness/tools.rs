@@ -1563,13 +1563,18 @@ pub fn _truncate(text: String, limit: i64) -> String {
     )
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct GuardError {
     pub message: String,
 }
 impl GuardError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for GuardError {
@@ -1578,7 +1583,7 @@ impl std::fmt::Display for GuardError {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ToolExecutor {
     pub root: PathBuf,
     pub command_timeout: i64,
@@ -1586,6 +1591,14 @@ pub struct ToolExecutor {
     pub git_backend: Option<Value>,
 }
 impl ToolExecutor {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            root: std::path::PathBuf::new(),
+            command_timeout: 0i64,
+            web_enabled: false,
+            git_backend: None,
+        }
+    }
     pub fn new(root: Value, command_timeout: i64, web_enabled: bool, git_backend: Value) -> Self {
         let mut __this = Self {
             root: std::path::PathBuf::new(),
@@ -1896,7 +1909,7 @@ impl ToolExecutor {
             if {
                 let __v = (m).clone();
                 if (__v).as_ref().is_some_and(|__x| true) {
-                    is_denied(&(std::path::PathBuf::from(m.as_ref().unwrap().group(1))))
+                    is_denied(&(std::path::PathBuf::from(m.clone().unwrap().group(1))))
                 } else {
                     __v
                 }

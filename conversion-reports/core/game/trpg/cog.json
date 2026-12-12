@@ -2,9 +2,9 @@
  "source": "core/game/trpg/cog.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 19,
- "partial": 3,
+ "total": 170,
+ "full": 137,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/trpg/cog.py:16:0",
@@ -73,10 +73,100 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/game/trpg/cog.py:301:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/game/trpg/cog.py:311:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/trpg/cog.py:379:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_pack` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/trpg/cog.py:385:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_lobby_panel` has unannotated parameter(s): lobby"
+  },
+  {
+   "src": "core/game/trpg/cog.py:392:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_start_session` has unannotated parameter(s): interaction, channel"
+  },
+  {
+   "src": "core/game/trpg/cog.py:436:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/trpg/cog.py:438:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/trpg/cog.py:440:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/trpg/cog.py:442:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/trpg/cog.py:444:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .trpg_session_key attribute is unsupported"
+  },
+  {
+   "src": "core/game/trpg/cog.py:447:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_session_for` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/trpg/cog.py:455:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_message` has unannotated parameter(s): message"
+  },
+  {
+   "src": "core/game/trpg/cog.py:462:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_on_resolve` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/trpg/cog.py:517:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_on_roll` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/trpg/cog.py:528:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_on_status` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/trpg/cog.py:538:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_on_end` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/trpg/cog.py:564:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   }
  ],
  "partial_notes": [
@@ -97,6 +187,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/trpg/cog.py:306:19",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
+  },
+  {
+   "src": "core/game/trpg/cog.py:378:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_lobby_body` inferred from same-module call sites/defaults: lobby: Value"
+  },
+  {
+   "src": "core/game/trpg/cog.py:561:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

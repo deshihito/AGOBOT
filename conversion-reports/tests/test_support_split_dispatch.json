@@ -2,8 +2,8 @@
  "source": "tests/test_support_split_dispatch.py",
  "from": "python",
  "to": "rust",
- "total": 711,
- "full": 585,
+ "total": 710,
+ "full": 584,
  "partial": 63,
  "unsupported": [
   {
@@ -655,6 +655,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -1275,7 +1275,7 @@ pub fn parse_dice_message(content: String) -> Option<(i64, String, Option<i64>, 
         return { None };
     }
     let (mut count_text, mut operator, mut sides_text, mut int8_text) =
-        r#match.as_ref().unwrap().groups();
+        r#match.clone().unwrap().groups();
     let mut int8 = int8_text.as_str() == "int8";
     let mut count = __xlate_parse_int(&count_text);
     if count < 1 || count > MAX_DICE_COUNT {

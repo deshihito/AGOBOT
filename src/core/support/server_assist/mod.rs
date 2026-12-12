@@ -352,7 +352,7 @@ pub const SECTION_PREFIX: &str = "assist_";
 
 pub const FEATURE_PACKAGE: &str = "core.support.server_assist.features";
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct Feature {
     pub key: String,
     pub label: String,

@@ -2,8 +2,8 @@
  "source": "tests/test_money_panel.py",
  "from": "python",
  "to": "rust",
- "total": 845,
- "full": 700,
+ "total": 849,
+ "full": 704,
  "partial": 80,
  "unsupported": [
   {
@@ -273,8 +273,8 @@
   {
    "src": "tests/test_money_panel.py:249:22",
    "node": "MethodCall",
-   "rule": "py-discord-ui",
-   "reason": "discord UI method callback has no rule"
+   "rule": null,
+   "reason": "method `callback` has no rule"
   },
   {
    "src": "tests/test_money_panel.py:269:24",
@@ -733,6 +733,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

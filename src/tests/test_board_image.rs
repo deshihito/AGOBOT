@@ -827,6 +827,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -5316,7 +5325,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): FONT_PATH, render_2048, render_bingo_card, render_cached, render_minesweeper, render_nonogram, render_sudoku, render_wirecut_board (tests/test_board_image.py:15:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_2048, render_bingo_card, render_cached, render_minesweeper, render_nonogram, render_sudoku, render_wirecut_board (tests/test_board_image.py:15:0)
 
 // UNIMPLEMENTED: return type of `png_size` cannot be determined uniquely from its return statements (tests/test_board_image.py:21:0)
 
@@ -5324,6 +5333,11 @@ pub struct FontPathTest {
     pub __base: __XlateTestCase,
 }
 impl FontPathTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5356,9 +5370,12 @@ impl FontPathTest {
     }
     pub fn test_bundled_font_is_found(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool((FONT_PATH.exists())),
+            __XlatePyVal::Bool((crate::core::game::hub::board_image::__data_FONT_PATH().exists())),
             self.__base.long_message,
-            Some(format!("{}", FONT_PATH)),
+            Some(format!(
+                "{}",
+                crate::core::game::hub::board_image::__data_FONT_PATH()
+            )),
         );
     }
 }
@@ -5367,6 +5384,11 @@ pub struct RenderCacheTest {
     pub __base: __XlateTestCase,
 }
 impl RenderCacheTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5440,6 +5462,11 @@ pub struct MinesweeperRenderTest {
     pub __base: __XlateTestCase,
 }
 impl MinesweeperRenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5562,6 +5589,11 @@ pub struct Render2048Test {
     pub __base: __XlateTestCase,
 }
 impl Render2048Test {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5651,6 +5683,11 @@ pub struct SudokuRenderTest {
     pub __base: __XlateTestCase,
 }
 impl SudokuRenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5739,6 +5776,11 @@ pub struct NonogramRenderTest {
     pub __base: __XlateTestCase,
 }
 impl NonogramRenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5792,6 +5834,11 @@ pub struct BingoCardRenderTest {
     pub __base: __XlateTestCase,
 }
 impl BingoCardRenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5859,6 +5906,11 @@ pub struct WirecutRenderTest {
     pub __base: __XlateTestCase,
 }
 impl WirecutRenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6185,6 +6237,11 @@ pub struct VersusRenderTest {
     pub __base: __XlateTestCase,
 }
 impl VersusRenderTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6266,6 +6323,11 @@ pub struct PanelConstructionTest {
     pub __base: __XlateTestCase,
 }
 impl PanelConstructionTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6350,7 +6412,10 @@ impl PanelConstructionTest {
         // project import `core.game.nonogram.cog` resolved via crate::
         // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits (tests/test_board_image.py:233:8)
         use crate::core::game::nonogram::nonogram::NonogramPuzzle;
-        let mut puzzle = NonogramPuzzle.pick("8x8");
+        let mut puzzle = crate::core::game::nonogram::nonogram::NonogramPuzzle::pick(
+            "8x8".to_string(),
+            __XlateRandom::new_seeded(0),
+        );
         let mut view = crate::core::game::nonogram::cog::NonogramView::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner(), puzzle);
         assert_within_limits(view);
         assert_within_limits(crate::core::game::nonogram::cog::SizeView::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner()));

@@ -5199,6 +5199,11 @@ pub struct CardTableTest {
     pub __base: __XlateTestCase,
 }
 impl CardTableTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5283,6 +5288,11 @@ pub struct EvaluateTest {
     pub __base: __XlateTestCase,
 }
 impl EvaluateTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5861,6 +5871,11 @@ pub struct MatchFlowTest {
     pub __base: __XlateTestCase,
 }
 impl MatchFlowTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

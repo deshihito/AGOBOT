@@ -2,9 +2,9 @@
  "source": "tests/test_panel_recovery.py",
  "from": "python",
  "to": "rust",
- "total": 693,
- "full": 554,
- "partial": 75,
+ "total": 819,
+ "full": 659,
+ "partial": 85,
  "unsupported": [
   {
    "src": "tests/test_panel_recovery.py:10:0",
@@ -217,10 +217,76 @@
    "reason": "function `make_interaction` has unannotated parameter(s): custom_id, type_"
   },
   {
-   "src": "tests/test_panel_recovery.py:196:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_panel_recovery.py:207:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `dispatch` has unannotated parameter `interaction`"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:212:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `reopened_panel` has unannotated parameter `calls`"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:233:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (panel_type, calls) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:239:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:240:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:245:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (calls) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:253:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:257:36",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:260:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:261:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:262:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:265:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_panel_recovery.py:281:0",
@@ -519,6 +585,42 @@
    "reason": "return type of `catalog` inferred as `Option<Value>`"
   },
   {
+   "src": "tests/test_panel_recovery.py:199:26",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:200:24",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:201:26",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:202:23",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:232:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:243:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "tests/test_panel_recovery.py:305:0",
    "node": "Function",
    "rule": "param-type-inference",
@@ -699,6 +801,12 @@
    "reason": "return type of `make_recovery` inferred as `PanelRecoveryCog`"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_panel_recovery.py:389:16",
    "node": "DictLit",
    "rule": "py-dict",
@@ -777,22 +885,41 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_panel_recovery.py:445:12",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_panel_recovery.py:460:12",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

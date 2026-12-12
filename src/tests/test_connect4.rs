@@ -2269,6 +2269,11 @@ pub struct DropTest {
     pub __base: __XlateTestCase,
 }
 impl DropTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2353,6 +2358,11 @@ pub struct WinTest {
     pub __base: __XlateTestCase,
 }
 impl WinTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -2427,6 +2437,11 @@ pub struct AiTest {
     pub __base: __XlateTestCase,
 }
 impl AiTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

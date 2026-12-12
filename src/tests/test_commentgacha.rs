@@ -1,7 +1,5 @@
 //! Tests for the comment gacha easter egg (always-on, keyword-triggered).
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -398,6 +396,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -4784,14 +4792,20 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: function `make_author` has unannotated parameter(s): bot (tests/test_commentgacha.py:20:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeWebhook {
     pub send: Option<Value>,
 }
 impl FakeWebhook {
+    pub fn __xlate_placeholder() -> Self {
+        Self { send: None }
+    }
     pub fn new() -> Self {
         let mut __this = Self { send: None };
-        __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
+        __this.send = Some({
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        });
         __this
     }
 }
@@ -4821,19 +4835,7 @@ pub fn make_guild(channels: Vec<Value>) -> __XlateNamespace {
             "threads".to_string(),
             serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
         ),
-        (
-            "get_channel".to_string(),
-            serde_json::to_value(
-                &(|cid| {
-                    channels
-                        .iter()
-                        .map(|c| ((*c).id, (*c).clone()))
-                        .collect::<std::collections::HashMap<_, _>>()
-                        .get(cid)
-                }),
-            )
-            .unwrap(),
-        ),
+        ("get_channel".to_string(), serde_json::Value::Null),
     ])
 }
 
@@ -4843,6 +4845,11 @@ pub struct CommentGachaCogTest {
     pub __base: __XlateTestCase,
 }
 impl CommentGachaCogTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

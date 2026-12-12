@@ -1432,7 +1432,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct PlaybackMixin {}
 impl PlaybackMixin {
     pub fn __xlate_placeholder() -> Self {
@@ -1449,7 +1449,7 @@ impl PlaybackMixin {
     // UNIMPLEMENTED: function `_skip_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:603:4)
     // UNIMPLEMENTED: function `_loop_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:620:4)
     // UNIMPLEMENTED: function `_shuffle_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:629:4)
-    pub async fn _files_impl(&self, r: Responder, mut limit: i64) {
+    pub async fn _files_impl(&self, r: crate::core::support::legacy::Responder, mut limit: i64) {
         limit = std::cmp::max(
             1,
             std::cmp::min(

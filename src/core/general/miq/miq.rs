@@ -2773,7 +2773,7 @@ pub fn miq_is_refusing(user_id: Option<i64>) -> bool {
 
 // UNIMPLEMENTED: function `is_miq_trigger` has unannotated parameter(s): message, bot_user (core/general/miq/miq.py:1112:0)
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct MiqMixin {}
 impl MiqMixin {
     pub fn __xlate_placeholder() -> Self {

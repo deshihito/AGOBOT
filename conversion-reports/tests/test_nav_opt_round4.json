@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 218,
- "full": 173,
+ "full": 176,
  "partial": 19,
  "unsupported": [
   {
@@ -109,28 +109,10 @@
    "reason": "project import `cogs.general` has unresolved symbol(s): WorkshopView"
   },
   {
-   "src": "tests/test_nav_opt_round4.py:81:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.items.cog` has unresolved symbol(s): ItemsView"
-  },
-  {
-   "src": "tests/test_nav_opt_round4.py:83:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ItemsView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nav_opt_round4.py:83:41",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `WorkshopView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nav_opt_round4.py:83:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ItemsView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nav_opt_round4.py:83:41",
@@ -283,6 +265,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

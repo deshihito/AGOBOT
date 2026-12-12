@@ -1339,7 +1339,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct SearchMixin {}
 impl SearchMixin {
     pub fn __xlate_placeholder() -> Self {

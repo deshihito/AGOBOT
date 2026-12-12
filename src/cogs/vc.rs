@@ -527,7 +527,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // UNIMPLEMENTED: project import `core.vc.music.entry` has unresolved symbol(s): VoiceCog (cogs/vc.py:33:0)
 
-// UNIMPLEMENTED: project import `core.vc.radio` has unresolved symbol(s): RadioCog (cogs/vc.py:34:0)
+pub use crate::core::vc::radio::RadioCog;
 
 pub use crate::core::vc::music::common::niconico_url_kind;
 
@@ -539,7 +539,7 @@ pub use crate::core::vc::common::VOICE_GENRES;
 pub use crate::core::vc::rec::entry::ensure_opus;
 // UNIMPLEMENTED: project import `core.vc.rec.entry` has unresolved symbol(s): RecordingCog (cogs/vc.py:61:0)
 
-// UNIMPLEMENTED: project import `core.vc.saito` has unresolved symbol(s): SaitoRelay (cogs/vc.py:67:0)
+pub use crate::core::vc::saito::SaitoRelay;
 
 // UNIMPLEMENTED: project import `core.vc.transcription.entry` has unresolved symbol(s): TranscriptionCog (cogs/vc.py:73:0)
 
@@ -549,7 +549,7 @@ pub use crate::core::vc::transcription::buffer::UserAudioBuffer;
 
 // project import `core.vc.voicechanger.common` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): AdaptiveWSOLAPitchShifter (cogs/vc.py:82:0)
+pub use crate::core::vc::voicechanger::shifter::AdaptiveWSOLAPitchShifter;
 
 // UNIMPLEMENTED: project import `core.vc.voicechanger.source` has unresolved symbol(s): WaitAndConnectAudioSource (cogs/vc.py:83:0)
 

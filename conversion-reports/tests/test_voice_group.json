@@ -40,7 +40,7 @@
    "src": "tests/test_voice_group.py:51:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `tests.test_voice_session` has unresolved symbol(s): make_bot, make_world"
+   "reason": "project import `tests.test_voice_session` has unresolved symbol(s): make_world"
   },
   {
    "src": "tests/test_voice_group.py:54:0",

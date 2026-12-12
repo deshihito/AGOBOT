@@ -13,7 +13,7 @@ pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
 // UNIMPLEMENTED: class StickySettingsView: inheritance from discord.ui.View is not supported in v1 (core/support/sticky.py:128:0)
 
-#[derive(Clone)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct StickySupportMixin {}
 impl StickySupportMixin {
     pub fn __xlate_placeholder() -> Self {

@@ -858,6 +858,16 @@ impl std::fmt::Display for __XlateNamespace {
         write!(f, "{}", self.py_repr())
     }
 }
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -5237,12 +5247,18 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 pub use crate::core::support::guild_registry::count_recent_joins;
 pub use crate::core::support::guild_registry::GuildRegistry;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeKV {
     pub rows: Option<Value>,
     pub set_calls: Vec<Value>,
 }
 impl FakeKV {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            rows: None,
+            set_calls: Vec::new(),
+        }
+    }
     pub fn new(rows: Value) -> Self {
         let mut __this = Self {
             rows: None,
@@ -5289,6 +5305,11 @@ pub struct GuildHistoryTest {
     pub __base: __XlateTestCase,
 }
 impl GuildHistoryTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5541,6 +5562,11 @@ pub struct CountRecentJoinsTest {
     pub __base: __XlateTestCase,
 }
 impl CountRecentJoinsTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),

@@ -155,6 +155,15 @@ impl std::fmt::Debug for __XlateObject {
         )
     }
 }
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
 
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -796,6 +805,16 @@ impl __XlateNamespace {
 impl std::fmt::Display for __XlateNamespace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -5204,6 +5223,11 @@ pub struct JinrouRatingLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl JinrouRatingLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5364,6 +5388,11 @@ pub struct JinrouGlobalProxyLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl JinrouGlobalProxyLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5424,7 +5453,13 @@ impl JinrouGlobalProxyLoggingTests {
         __errs
     }
     pub async fn test_send_failure_logs_debug_and_returns_none(&mut self) {
-        let mut chan = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut chan = __XlateNamespace::new(vec![
+            ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
+            ("send".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         let mut game = __XlateNamespace::new(vec![
             (
                 "is_global".to_string(),
@@ -5468,6 +5503,11 @@ pub struct GeneralStoreFetchLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl GeneralStoreFetchLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5501,7 +5541,10 @@ impl GeneralStoreFetchLoggingTests {
         __errs
     }
     pub fn test_store_fetch_failure_logs_warning_and_returns_none(&mut self) {
-        let mut store = __XlateNamespace::new(vec![("get".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut store = __XlateNamespace::new(vec![("get".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (result) escape into enclosing scope (tests/test_silent_except_logging.py:87:8)
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -5530,6 +5573,11 @@ pub struct GeneralLevelupUserLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl GeneralLevelupUserLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5591,8 +5639,17 @@ impl GeneralLevelupUserLoggingTests {
     }
     pub async fn test_fetch_failures_log_debug_and_return_none(&mut self) {
         let mut cog = object.__new__(general_module.GeneralCog);
-        cog.bot = __XlateNamespace::new(vec![("fetch_user".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut guild = __XlateNamespace::new(vec![("get_member".to_string(), serde_json::to_value(&(|user_id| ())).unwrap()), ("fetch_member".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        cog.bot = __XlateNamespace::new(vec![("fetch_user".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
+        let mut guild = __XlateNamespace::new(vec![
+            ("get_member".to_string(), serde_json::Value::Null),
+            ("fetch_member".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (result) escape into enclosing scope (tests/test_silent_except_logging.py:105:8)
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -5638,6 +5695,11 @@ pub struct SupportBulkRoleLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl SupportBulkRoleLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5719,7 +5781,21 @@ impl SupportBulkRoleLoggingTests {
                 serde_json::to_value(&(__XlateObject::new())).unwrap(),
             ),
         ]);
-        let mut member = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("roles".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("add_roles".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("remove_roles".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut member = __XlateNamespace::new(vec![
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+            (
+                "roles".to_string(),
+                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+            ),
+            ("add_roles".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            ("remove_roles".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         let mut guild = __XlateNamespace::new(vec![
             ("me".to_string(), serde_json::to_value(&(me)).unwrap()),
             (
@@ -5755,6 +5831,11 @@ pub struct SupportEditAuthPanelLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl SupportEditAuthPanelLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5818,7 +5899,7 @@ impl SupportEditAuthPanelLoggingTests {
         __errs
     }
     pub async fn test_edit_failure_logs_debug_and_falls_back_to_send(&mut self) {
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| true)).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("is_done".to_string(), serde_json::Value::Null), ("send_message".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_silent_except_logging.py:152:8)
         interaction.get_attr("followup").send.assert_awaited_once();
         __xlate_assert_true(
@@ -5845,6 +5926,11 @@ pub struct MusicGetDurationLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl MusicGetDurationLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5934,6 +6020,11 @@ pub struct DoubtPanelDeleteLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl DoubtPanelDeleteLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5994,8 +6085,11 @@ impl DoubtPanelDeleteLoggingTests {
         __errs
     }
     pub async fn test_delete_failure_logs_debug_and_continues(&mut self) {
-        let mut cog = object.__new__(crate::core::game::doubt::cog::Doubt);
-        let mut old_msg = __XlateNamespace::new(vec![("delete".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut cog = crate::core::game::doubt::cog::Doubt::__xlate_placeholder();
+        let mut old_msg = __XlateNamespace::new(vec![("delete".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut new_msg = __XlateNamespace::new(vec![(
             "id".to_string(),
             serde_json::to_value(&(100)).unwrap(),
@@ -6026,7 +6120,13 @@ impl DoubtPanelDeleteLoggingTests {
                 serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
             ),
         ]);
-        let mut channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(99)).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut channel = __XlateNamespace::new(vec![
+            ("id".to_string(), serde_json::to_value(&(99)).unwrap()),
+            ("send".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         doubt_module.game_panels._active[(99, "party".to_string())] =
             serde_json::to_value(&(old_msg)).unwrap();
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_silent_except_logging.py:200:8)
@@ -6055,6 +6155,11 @@ pub struct MutedSyncLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl MutedSyncLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6118,11 +6223,23 @@ impl MutedSyncLoggingTests {
         __errs
     }
     pub async fn test_channel_failure_logs_debug_and_counts_failed(&mut self) {
-        let mut fake_cog = __XlateNamespace::new(vec![("embed_color".to_string(), serde_json::to_value(&(16777215)).unwrap()), ("get_or_create_muted_role".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut view = muted_module.Muted.MuteSettingView(fake_cog);
+        let mut fake_cog = __XlateNamespace::new(vec![
+            (
+                "embed_color".to_string(),
+                serde_json::to_value(&(16777215)).unwrap(),
+            ),
+            ("get_or_create_muted_role".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
+        let mut view = crate::core::support::muted::cog::Muted.MuteSettingView(fake_cog);
         let mut raw_callback = view.children[0 as usize].callback.callback;
-        let mut channel = __XlateNamespace::new(vec![("set_permissions".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channels".to_string(), serde_json::to_value(&(vec![channel])).unwrap()), ("text_channels".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut channel = __XlateNamespace::new(vec![("set_permissions".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channels".to_string(), serde_json::to_value(&(vec![channel])).unwrap()), ("text_channels".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]))).unwrap()), ("edit_original_response".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]);
         let mut select = __XlateNamespace::new(vec![(
             "values".to_string(),
             serde_json::to_value(&(vec![serde_json::Value::String(("link").to_string())])).unwrap(),
@@ -6178,12 +6295,18 @@ impl MutedSyncLoggingTests {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeGuessTable {
     pub _name: Option<Value>,
     pub _op: Option<String>,
 }
 impl _FakeGuessTable {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _name: None,
+            _op: None,
+        }
+    }
     pub fn new(name: Value) -> Self {
         let mut __this = Self {
             _name: None,
@@ -6249,6 +6372,11 @@ pub struct GuessHistoryLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl GuessHistoryLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6312,14 +6440,9 @@ impl GuessHistoryLoggingTests {
         __errs
     }
     pub async fn test_history_failure_logs_warning_and_returns_result(&mut self) {
-        let mut cog = object.__new__(crate::core::game::guess::cog::Guess);
-        let mut fake_db = __XlateNamespace::new(vec![(
-            "table".to_string(),
-            serde_json::to_value(
-                &(|name| _FakeGuessTable::new(serde_json::to_value(&(name)).unwrap())),
-            )
-            .unwrap(),
-        )]);
+        let mut cog = crate::core::game::guess::cog::Guess::__xlate_placeholder();
+        let mut fake_db =
+            __XlateNamespace::new(vec![("table".to_string(), serde_json::Value::Null)]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_silent_except_logging.py:273:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6348,6 +6471,11 @@ pub struct ZetaBackupLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl ZetaBackupLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6416,6 +6544,11 @@ pub struct UnoEndGameLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl UnoEndGameLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6476,13 +6609,13 @@ impl UnoEndGameLoggingTests {
         __errs
     }
     pub async fn test_panel_delete_failure_logs_debug(&mut self) {
-        let mut cog = object.__new__(crate::core::game::uno::cog::Uno);
+        let mut cog = crate::core::game::uno::cog::Uno::__xlate_placeholder();
         cog.games = serde_json::Value::Object(vec![].into_iter().collect());
-        cog.bot = __XlateNamespace::new(vec![(
-            "get_channel".to_string(),
-            serde_json::to_value(&(|channel_id| ())).unwrap(),
-        )]);
-        let mut msg = __XlateNamespace::new(vec![("delete".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        cog.bot = __XlateNamespace::new(vec![("get_channel".to_string(), serde_json::Value::Null)]);
+        let mut msg = __XlateNamespace::new(vec![("delete".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut game = __XlateNamespace::new(vec![
             (
                 "channel_id".to_string(),
@@ -6499,7 +6632,7 @@ impl UnoEndGameLoggingTests {
         ]);
         __xlate_log_capture_begin(Some("cogs.uno".to_string()), 10i64);
         let __ut_res_45 = __xlate_catch_future(async {
-            (cog.end_game(game, "reason")).await;
+            (cog.end_game(game, "reason".to_string(), ())).await;
         })
         .await;
         let __ut_records_46 = __xlate_log_capture_end();
@@ -6536,6 +6669,11 @@ pub struct LogViewerErrorLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl LogViewerErrorLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6596,8 +6734,11 @@ impl LogViewerErrorLoggingTests {
         __errs
     }
     pub async fn test_notify_failure_logs_debug(&mut self) {
-        let mut cog = object.__new__(crate::core::support::log_viewer::cog::LogViewer);
-        let mut ctx = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut cog = crate::core::support::log_viewer::cog::LogViewer::__xlate_placeholder();
+        let mut ctx = __XlateNamespace::new(vec![("send".to_string(), {
+            let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
+            serde_json::Value::Null
+        })]);
         let mut error = log_viewer_module.commands.CheckFailure("not allowed");
         __xlate_log_capture_begin(Some("cogs.log_viewer".to_string()), 10i64);
         let __ut_res_50 = __xlate_catch_future(async {
@@ -6638,6 +6779,11 @@ pub struct GlobalChatNotifyLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl GlobalChatNotifyLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6699,7 +6845,7 @@ impl GlobalChatNotifyLoggingTests {
     }
     pub async fn test_both_notification_failures_log_debug(&mut self) {
         let mut cog = object.__new__(globalchat_module.GlobalChatCog);
-        let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("add_reaction".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("reply".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap()), ("add_reaction".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null }), ("reply".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]);
         __xlate_log_capture_begin(Some("cogs.globalchat".to_string()), 10i64);
         let __ut_res_55 = __xlate_catch_future(async {
             (cog.notify_sender(message, "text")).await;
@@ -6757,6 +6903,11 @@ pub struct SioVoiceRemoveLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl SioVoiceRemoveLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6813,6 +6964,11 @@ pub struct PanelV2OnErrorLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl PanelV2OnErrorLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6873,11 +7029,11 @@ impl PanelV2OnErrorLoggingTests {
         __errs
     }
     pub async fn test_error_notification_failure_logs_debug(&mut self) {
-        let mut view = object.__new__(crate::core::support::panel_v2::PanelLayoutView);
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| true)).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
+        let mut view = crate::core::support::panel_v2::PanelLayoutView::__xlate_placeholder();
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null)]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), { let _ = (todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")); serde_json::Value::Null })]))).unwrap())]);
         __xlate_log_capture_begin(Some("core.support.panel_v2".to_string()), 10i64);
         let __ut_res_66 = __xlate_catch_future(async {
-            (view.on_error(interaction, RuntimeError("boom"))).await;
+            (view.on_error(interaction, RuntimeError("boom"), ())).await;
         })
         .await;
         let __ut_records_67 = __xlate_log_capture_end();
@@ -6914,6 +7070,11 @@ pub struct SioRecEchoCleanupLoggingTests {
     pub __base: __XlateTestCase,
 }
 impl SioRecEchoCleanupLoggingTests {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -6946,17 +7107,23 @@ impl SioRecEchoCleanupLoggingTests {
     }
     pub fn test_cleanup_failures_log_debug(&mut self) {
         let mut cog = object.__new__(rec_module.RecordingCog);
-        let mut vc = __XlateNamespace::new(vec![("stop_listening".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("stop".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut vc = __XlateNamespace::new(vec![
+            ("stop_listening".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+            ("stop".to_string(), {
+                let _ = (todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
+                serde_json::Value::Null
+            }),
+        ]);
         cog.echo_sessions = HashMap::from([(
             7,
             HashMap::from([
                 ("vc".to_string(), vc),
                 (
                     "sink".to_string(),
-                    __XlateNamespace::new(vec![(
-                        "cleanup".to_string(),
-                        serde_json::to_value(&(|| ())).unwrap(),
-                    )]),
+                    __XlateNamespace::new(vec![("cleanup".to_string(), serde_json::Value::Null)]),
                 ),
             ]),
         )]);

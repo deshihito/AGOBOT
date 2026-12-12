@@ -455,7 +455,7 @@ pub fn __data__cooldown_until() -> &'static HashMap<String, f64> {
     DATA.get_or_init(|| HashMap::new())
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct Route {
     pub name: String,
     pub model: String,
@@ -510,7 +510,7 @@ impl Route {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct Answer {
     pub text: String,
     pub provider: String,
@@ -556,13 +556,18 @@ impl Answer {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ProviderHTTPError {
     pub message: String,
 }
 impl ProviderHTTPError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for ProviderHTTPError {
@@ -571,13 +576,18 @@ impl std::fmt::Display for ProviderHTTPError {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct ModelNotAllowedError {
     pub message: String,
 }
 impl ModelNotAllowedError {
     pub fn new(message: String) -> Self {
         Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
     }
 }
 impl std::fmt::Display for ModelNotAllowedError {

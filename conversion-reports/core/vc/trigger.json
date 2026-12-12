@@ -2,9 +2,9 @@
  "source": "core/vc/trigger.py",
  "from": "python",
  "to": "rust",
- "total": 166,
- "full": 114,
- "partial": 19,
+ "total": 292,
+ "full": 220,
+ "partial": 33,
  "unsupported": [
   {
    "src": "core/vc/trigger.py:7:0",
@@ -163,10 +163,46 @@
    "reason": "method `write` has no rule"
   },
   {
-   "src": "core/vc/trigger.py:103:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/vc/trigger.py:106:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_manager` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/trigger.py:117:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/vc/trigger.py:142:12",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/vc/trigger.py:164:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `register` has unannotated parameter(s): guild, attachment"
+  },
+  {
+   "src": "core/vc/trigger.py:211:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `unregister` has unannotated parameter(s): guild"
+  },
+  {
+   "src": "core/vc/trigger.py:226:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play` has unannotated parameter(s): guild, meta"
+  },
+  {
+   "src": "core/vc/trigger.py:258:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_message` has unannotated parameter(s): message"
   },
   {
    "src": "core/vc/trigger.py:275:0",
@@ -295,12 +331,55 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_get_encodec_model` inferred as `()`"
+  },
+  {
+   "src": "core/vc/trigger.py:125:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "core/vc/trigger.py:135:27",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "directory iteration order is OS-dependent in both languages"
+  },
+  {
+   "src": "core/vc/trigger.py:137:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/vc/trigger.py:139:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/trigger.py:149:57",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "core/vc/trigger.py:151:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/trigger.py:158:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

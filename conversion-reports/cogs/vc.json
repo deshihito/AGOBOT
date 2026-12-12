@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 64,
- "full": 49,
+ "full": 52,
  "partial": 1,
  "unsupported": [
   {
@@ -25,12 +25,6 @@
    "reason": "project import `core.vc.music.entry` has unresolved symbol(s): VoiceCog"
   },
   {
-   "src": "cogs/vc.py:34:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.radio` has unresolved symbol(s): RadioCog"
-  },
-  {
    "src": "cogs/vc.py:42:0",
    "node": "Import",
    "rule": "project-import",
@@ -49,12 +43,6 @@
    "reason": "project import `core.vc.rec.entry` has unresolved symbol(s): RecordingCog"
   },
   {
-   "src": "cogs/vc.py:67:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.saito` has unresolved symbol(s): SaitoRelay"
-  },
-  {
    "src": "cogs/vc.py:73:0",
    "node": "Import",
    "rule": "project-import",
@@ -65,12 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voicechanger.entry` has unresolved symbol(s): VoiceChangerCog"
-  },
-  {
-   "src": "cogs/vc.py:82:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.shifter` has unresolved symbol(s): AdaptiveWSOLAPitchShifter"
   },
   {
    "src": "cogs/vc.py:83:0",

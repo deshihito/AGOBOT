@@ -2,9 +2,9 @@
  "source": "tests/test_wordle_daily.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 43,
- "partial": 4,
+ "total": 184,
+ "full": 171,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_wordle_daily.py:6:0",
@@ -43,10 +43,10 @@
    "reason": "unknown function `daily_answer` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_wordle_daily.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_wordle_daily.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -73,6 +73,12 @@
    "node": "SetComp",
    "rule": "py-setcomp",
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:26:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   }
  ],
  "llm_filled": 0,

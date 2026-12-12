@@ -1935,7 +1935,7 @@ pub fn _resolve_source_channel(message: &Value) -> Option<Value> {
         .get("guild")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    let mut name = r#match.as_ref().unwrap().group(1);
+    let mut name = r#match.clone().unwrap().group(1);
     let mut candidates = ({
         let __v = ({
             let _ = &guild;

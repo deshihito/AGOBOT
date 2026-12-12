@@ -1274,7 +1274,7 @@ pub const SELECT_PAGE_SIZE: i64 = 25;
 
 // UNIMPLEMENTED: function `render` has unannotated parameter(s): board (core/game/othello/cog.py:193:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct OthelloGame {
     pub players: Value,
     pub board: Option<Value>,
@@ -1286,6 +1286,18 @@ pub struct OthelloGame {
     pub difficulty: i64,
 }
 impl OthelloGame {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            players: serde_json::Value::Null,
+            board: None,
+            turn: None,
+            pass_count: 0i64,
+            acted: false,
+            phase: String::new(),
+            mode: String::new(),
+            difficulty: 0i64,
+        }
+    }
     pub fn new(
         channel_id: Value,
         guild_id: Value,
@@ -1325,7 +1337,11 @@ impl OthelloGame {
     // UNIMPLEMENTED: return type of `score` cannot be determined uniquely from its return statements (core/game/othello/cog.py:214:4)
 }
 
-pub fn board_panel(title: String, body: String, filename: String) -> GamePanelView {
+pub fn board_panel(
+    title: String,
+    body: String,
+    filename: String,
+) -> crate::core::game::hub::game_v2::GamePanelView {
     board_image_panel(title, body, filename, ())
 }
 

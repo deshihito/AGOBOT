@@ -2,6 +2,8 @@
 
 use std::collections::HashSet;
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -5341,6 +5343,11 @@ pub struct DailyAnswerTest {
     pub __base: __XlateTestCase,
 }
 impl DailyAnswerTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+        }
+    }
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
@@ -5436,7 +5443,133 @@ impl DailyAnswerTest {
     }
 }
 
-// UNIMPLEMENTED: class DailyRecordTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_wordle_daily.py:24:0)
+pub struct DailyRecordTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub store: crate::core::game::hub::game_records::GameRecordsStore,
+}
+impl DailyRecordTest {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::game::hub::game_records::GameRecordsStore::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            store: crate::core::game::hub::game_records::GameRecordsStore::__xlate_placeholder(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "tearDown" => __xlate_catch(|| {
+                            self.tearDown();
+                        }),
+                        "test_best_result_is_kept" => __xlate_catch(|| {
+                            self.test_best_result_is_kept();
+                        }),
+                        "test_daily_for_filters_guild_and_sorts" => __xlate_catch(|| {
+                            self.test_daily_for_filters_guild_and_sorts();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        self.store = crate::core::game::hub::game_records::GameRecordsStore::new(
+            std::path::PathBuf::from(self.tmp.name()).join("records.json"),
+            20,
+            60.0,
+        );
+    }
+    pub fn tearDown(&mut self) {
+        self.tmp.cleanup();
+    }
+    pub fn test_best_result_is_kept(&mut self) {
+        self.store
+            .record_wordle_daily(1, 100, "2026-11-06".to_string(), 6, false, false);
+        let mut entry =
+            self.store
+                .record_wordle_daily(1, 100, "2026-11-06".to_string(), 4, true, false);
+        __xlate_assert_true(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(entry)),
+                __XlatePyVal::Str(("won").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(entry)),
+                __XlatePyVal::Str(("attempts").to_string()),
+            ),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
+        );
+        entry = self
+            .store
+            .record_wordle_daily(1, 100, "2026-11-06".to_string(), 6, false, false);
+        __xlate_assert_true(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(entry)),
+                __XlatePyVal::Str(("won").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        entry = self
+            .store
+            .record_wordle_daily(1, 100, "2026-11-06".to_string(), 3, true, false);
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(entry)),
+                __XlatePyVal::Str(("attempts").to_string()),
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_daily_for_filters_guild_and_sorts(&mut self) {
+        self.store
+            .record_wordle_daily(1, 100, "2026-11-06".to_string(), 5, true, false);
+        self.store
+            .record_wordle_daily(2, 100, "2026-11-06".to_string(), 3, true, false);
+        self.store
+            .record_wordle_daily(3, 100, "2026-11-06".to_string(), 6, false, false);
+        self.store
+            .record_wordle_daily(4, 200, "2026-11-06".to_string(), 2, true, false);
+        let mut rows = self.store.wordle_daily_for("2026-11-06".to_string(), 100);
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -5449,15 +5582,24 @@ pub fn main() {
                     &__ut_opts,
                     &__ut_name,
                     "tests.test_wordle_daily",
-                    &[(
-                        "DailyAnswerTest",
-                        &[
-                            "test_answer_is_from_answers",
-                            "test_daily_key_format",
-                            "test_same_date_same_answer",
-                            "test_varies_across_dates",
-                        ],
-                    )],
+                    &[
+                        (
+                            "DailyAnswerTest",
+                            &[
+                                "test_answer_is_from_answers",
+                                "test_daily_key_format",
+                                "test_same_date_same_answer",
+                                "test_varies_across_dates",
+                            ],
+                        ),
+                        (
+                            "DailyRecordTest",
+                            &[
+                                "test_best_result_is_kept",
+                                "test_daily_for_filters_guild_and_sorts",
+                            ],
+                        ),
+                    ],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_wordle_daily");
                 }
@@ -5820,6 +5962,235 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_varies_across_dates (tests.test_wordle_daily.DailyAnswerTest.test_varies_across_dates)", "tests.test_wordle_daily.DailyAnswerTest.test_varies_across_dates", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_wordle_daily",
+                "DailyRecordTest",
+                "test_best_result_is_kept",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_wordle_daily",
+                "DailyRecordTest",
+                "test_daily_for_filters_guild_and_sorts",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_wordle_daily",
+                        "DailyRecordTest",
+                        "test_best_result_is_kept",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_best_result_is_kept (tests.test_wordle_daily.DailyRecordTest.test_best_result_is_kept)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_best_result_is_kept (tests.test_wordle_daily.DailyRecordTest.test_best_result_is_kept)", "tests.test_wordle_daily.DailyRecordTest.test_best_result_is_kept", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = DailyRecordTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_wordle_daily.DailyRecordTest.test_best_result_is_kept"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_best_result_is_kept();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_best_result_is_kept (tests.test_wordle_daily.DailyRecordTest.test_best_result_is_kept)", "tests.test_wordle_daily.DailyRecordTest.test_best_result_is_kept", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_wordle_daily",
+                        "DailyRecordTest",
+                        "test_daily_for_filters_guild_and_sorts",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_daily_for_filters_guild_and_sorts (tests.test_wordle_daily.DailyRecordTest.test_daily_for_filters_guild_and_sorts)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_daily_for_filters_guild_and_sorts (tests.test_wordle_daily.DailyRecordTest.test_daily_for_filters_guild_and_sorts)", "tests.test_wordle_daily.DailyRecordTest.test_daily_for_filters_guild_and_sorts", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = DailyRecordTest::new();
+                        __ut_case.__base.test_id = "tests.test_wordle_daily.DailyRecordTest.test_daily_for_filters_guild_and_sorts".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_daily_for_filters_guild_and_sorts();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.tearDown();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_daily_for_filters_guild_and_sorts (tests.test_wordle_daily.DailyRecordTest.test_daily_for_filters_guild_and_sorts)", "tests.test_wordle_daily.DailyRecordTest.test_daily_for_filters_guild_and_sorts", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

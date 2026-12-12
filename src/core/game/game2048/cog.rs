@@ -528,7 +528,7 @@ pub use crate::core::game::hub::game_v2::GamePanelView;
 
 pub const GAME_ID: &str = "game2048";
 
-pub fn board_png(game: Game2048) -> Vec<u8> {
+pub fn board_png(game: crate::core::game::game2048::game2048::Game2048) -> Vec<u8> {
     let mut key = (
         "2048".to_string(),
         game.board

@@ -983,8 +983,8 @@ pub fn _git(cwd: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
 pub struct WebApp {
     pub port: i64,
     pub data: PathBuf,
-    pub store: Store,
-    pub gateway: ModelGateway,
+    pub store: crate::code_harness::harness::web::store::Store,
+    pub gateway: crate::code_harness::harness::web::gateway::ModelGateway,
     pub base_url: String,
     pub base_path: String,
     pub dev_login: bool,
@@ -999,69 +999,163 @@ pub struct WebApp {
     pub _stop: bool,
 }
 impl WebApp {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            port: 0i64,
+            data: std::path::PathBuf::new(),
+            store: Store::__xlate_placeholder(),
+            gateway: ModelGateway::__xlate_placeholder(),
+            base_url: String::new(),
+            base_path: String::new(),
+            dev_login: false,
+            max_concurrent: 0i64,
+            per_user: 0i64,
+            daily_tasks: 0i64,
+            config_file: String::new(),
+            _procs: std::collections::HashMap::new(),
+            _tokens: std::collections::HashMap::new(),
+            _oauth_states: std::collections::HashMap::new(),
+            _lock: __XlateLock::new(),
+            _stop: false,
+        }
+    }
     pub fn new(port: i64) -> Self {
-        self.data.mkdir();
-        __truediv((self.data as f64), ("jobs" as f64)).mkdir();
-        __truediv((self.data as f64), ("projects" as f64)).mkdir();
+        let mut __this = Self {
+            port: 0i64,
+            data: std::path::PathBuf::new(),
+            store: Store::__xlate_placeholder(),
+            gateway: ModelGateway::__xlate_placeholder(),
+            base_url: String::new(),
+            base_path: String::new(),
+            dev_login: false,
+            max_concurrent: 0i64,
+            per_user: 0i64,
+            daily_tasks: 0i64,
+            config_file: String::new(),
+            _procs: std::collections::HashMap::new(),
+            _tokens: std::collections::HashMap::new(),
+            _oauth_states: std::collections::HashMap::new(),
+            _lock: __XlateLock::new(),
+            _stop: false,
+        };
+        __this.port = port;
+        __this.data = std::path::PathBuf::from({
+            let __d = "./web-data".to_string();
+            std::env::var(&"AGO_WEB_DATA").unwrap_or(__d)
+        })
+        .canonicalize()
+        .unwrap_or_else(|_| {
+            std::path::PathBuf::from({
+                let __d = "./web-data".to_string();
+                std::env::var(&"AGO_WEB_DATA").unwrap_or(__d)
+            })
+            .to_path_buf()
+        });
+        {
+            let __r = if true {
+                std::fs::create_dir_all(&__this.data)
+            } else {
+                std::fs::create_dir(&__this.data)
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
+        {
+            let __r = if false {
+                std::fs::create_dir_all(&__this.data.join("jobs"))
+            } else {
+                std::fs::create_dir(&__this.data.join("jobs"))
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
+        {
+            let __r = if false {
+                std::fs::create_dir_all(&__this.data.join("projects"))
+            } else {
+                std::fs::create_dir(&__this.data.join("projects"))
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
+        __this.store = Store::new(__this.data.join("app.db"));
+        __this.gateway = ModelGateway::new();
+        __this.base_url = {
+            let __d = format!("http://127.0.0.1:{}", port).to_string();
+            std::env::var(&"AGO_WEB_BASE_URL").unwrap_or(__d)
+        };
         let mut bp = {
             let __d = "".to_string();
             std::env::var(&"AGO_WEB_BASE_PATH").unwrap_or(__d)
         }
         .trim()
         .to_string();
-        Self {
-            port,
-            data: std::path::PathBuf::from({
-                let __d = "./web-data".to_string();
-                std::env::var(&"AGO_WEB_DATA").unwrap_or(__d)
+        __this.base_path = if !({
+            let __chars = "/";
+            bp.trim_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        })
+        .is_empty()
+        {
+            format!("{}{}", "/", {
+                let __chars = "/";
+                bp.trim_matches(|__c: char| __chars.contains(__c))
+                    .to_string()
             })
-            .canonicalize()
-            .unwrap_or_else(|_| {
-                std::path::PathBuf::from({
-                    let __d = "./web-data".to_string();
-                    std::env::var(&"AGO_WEB_DATA").unwrap_or(__d)
-                })
-                .to_path_buf()
-            }),
-            store: Store::new(__truediv((self.data as f64), ("app.db" as f64))),
-            gateway: ModelGateway::new(),
-            base_url: {
-                let __d = format!("http://127.0.0.1:{}", port).to_string();
-                std::env::var(&"AGO_WEB_BASE_URL").unwrap_or(__d)
-            },
-            base_path: if bp.strip("/") {
-                format!("{}{}", "/", bp.strip("/"))
-            } else {
-                "".to_string()
-            },
-            dev_login: (std::env::var(&"AGO_HARNESS_DEV_LOGIN").ok())
-                .as_ref()
-                .is_some_and(|__x| !__x.is_empty()),
-            max_concurrent: _env_int("AGO_WEB_MAX_CONCURRENT".to_string(), 10),
-            per_user: _env_int("AGO_WEB_PER_USER".to_string(), 3),
-            daily_tasks: _env_int("AGO_WEB_DAILY_TASKS".to_string(), 20),
-            config_file: format!(
-                "{}",
-                __truediv((self.data as f64), ("harness-config.json" as f64))
-            ),
-            _procs: HashMap::new(),
-            _tokens: HashMap::new(),
-            _oauth_states: HashMap::new(),
-            _lock: __XlateLock::new(),
-            _stop: false,
-        }
+        } else {
+            "".to_string()
+        };
+        __this.dev_login = (std::env::var(&"AGO_HARNESS_DEV_LOGIN").ok())
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty());
+        __this.max_concurrent = _env_int("AGO_WEB_MAX_CONCURRENT".to_string(), 10);
+        __this.per_user = _env_int("AGO_WEB_PER_USER".to_string(), 3);
+        __this.daily_tasks = _env_int("AGO_WEB_DAILY_TASKS".to_string(), 20);
+        __this.config_file = __this
+            .data
+            .join("harness-config.json")
+            .to_string_lossy()
+            .into_owned();
+        __this._procs = HashMap::new();
+        __this._tokens = HashMap::new();
+        __this._oauth_states = HashMap::new();
+        __this._lock = __XlateLock::new();
+        __this._stop = false;
+        __this
     }
-    pub fn public_url(&self, path: String) -> String {
+    pub fn public_url(&mut self, path: String) -> String {
         format!("{}{}{}", self.base_url, self.base_path, path)
     }
-    pub fn harness_config(&self) -> HarnessConfig {
+    pub fn harness_config(&mut self) -> crate::code_harness::harness::config::HarnessConfig {
         let (mut cfg, _) = load_config(Some(self.config_file));
         cfg
     }
-    // UNIMPLEMENTED: function `repo_units` has unannotated parameter(s): project (code-harness/harness/web/app.py:144:4)
-    // UNIMPLEMENTED: function `submit_job` has unannotated parameter(s): user (code-harness/harness/web/app.py:166:4)
-    // UNIMPLEMENTED: function `_start_job` has unannotated parameter(s): job (code-harness/harness/web/app.py:172:4)
-    pub fn _poll_jobs(&self) {
+    pub fn repo_units<__T0>(&mut self, __arg0: __T0) -> Vec<Value> {
+        todo!("UNIMPLEMENTED: method `repo_units` has unannotated parameter `project`")
+    }
+    pub fn submit_job<__T0, __T1, __T2, __T3, __T4>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+        __arg4: __T4,
+    ) {
+        todo!("UNIMPLEMENTED: method `submit_job` has unannotated parameter `user`")
+    }
+    pub fn _start_job<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `_start_job` has unannotated parameter `job`")
+    }
+    pub fn _poll_jobs(&mut self) {
         for (jid, proc) in self
             ._procs
             .iter()
@@ -1090,25 +1184,21 @@ impl WebApp {
             if __get(&result, "status").as_str() == Some("completed") {
                 self.store.update_job(
                     jid,
-                    serde_json::Value::Object(
-                        vec![
-                            (
-                                ("status").to_string(),
-                                serde_json::to_value(&("done")).unwrap(),
-                            ),
-                            (("run_dir").to_string(), (__get(&result, "run_dir")).clone()),
-                            (
-                                ("diff_stat").to_string(),
-                                (__get(&result, "diff_stat")).clone(),
-                            ),
-                            (
-                                ("final_text").to_string(),
-                                (__get(&result, "final_text")).clone(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ),
+                    HashMap::from([
+                        (
+                            "status".to_string(),
+                            serde_json::Value::String(("done").to_string()),
+                        ),
+                        ("run_dir".to_string(), (__get(&result, "run_dir")).clone()),
+                        (
+                            "diff_stat".to_string(),
+                            (__get(&result, "diff_stat")).clone(),
+                        ),
+                        (
+                            "final_text".to_string(),
+                            (__get(&result, "final_text")).clone(),
+                        ),
+                    ]),
                 );
             } else if __truthy(&(result)) {
                 let mut note = {
@@ -1124,65 +1214,56 @@ impl WebApp {
                 };
                 self.store.update_job(
                     jid,
-                    serde_json::Value::Object(
-                        vec![
-                            (
-                                ("status").to_string(),
-                                serde_json::to_value(
-                                    &(if __truthy(&(__get(&result, "final_text"))) {
-                                        serde_json::Value::String(("done").to_string())
-                                    } else {
-                                        serde_json::Value::String(("failed").to_string())
-                                    }),
-                                )
-                                .unwrap(),
+                    HashMap::from([
+                        (
+                            "status".to_string(),
+                            serde_json::Value::String(
+                                (if __truthy(&(__get(&result, "final_text"))) {
+                                    serde_json::Value::String(("done").to_string())
+                                } else {
+                                    serde_json::Value::String(("failed").to_string())
+                                })
+                                .to_string(),
                             ),
-                            (("run_dir").to_string(), (__get(&result, "run_dir")).clone()),
-                            (
-                                ("diff_stat").to_string(),
-                                (__get(&result, "diff_stat")).clone(),
-                            ),
-                            (
-                                ("final_text").to_string(),
-                                (__get(&result, "final_text")).clone(),
-                            ),
-                            (("error").to_string(), (note).clone()),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ),
+                        ),
+                        ("run_dir".to_string(), (__get(&result, "run_dir")).clone()),
+                        (
+                            "diff_stat".to_string(),
+                            (__get(&result, "diff_stat")).clone(),
+                        ),
+                        (
+                            "final_text".to_string(),
+                            (__get(&result, "final_text")).clone(),
+                        ),
+                        ("error".to_string(), note),
+                    ]),
                 );
             } else {
                 self.store.update_job(
                     jid,
-                    serde_json::Value::Object(
-                        vec![
-                            (
-                                ("status").to_string(),
-                                serde_json::to_value(&("failed")).unwrap(),
+                    HashMap::from([
+                        (
+                            "status".to_string(),
+                            serde_json::Value::String(("failed").to_string()),
+                        ),
+                        (
+                            "error".to_string(),
+                            serde_json::Value::String(
+                                ("worker exited without a result (see worker.out)").to_string(),
                             ),
-                            (
-                                ("error").to_string(),
-                                serde_json::to_value(
-                                    &("worker exited without a result (see worker.out)"),
-                                )
-                                .unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ),
+                        ),
+                    ]),
                 );
             }
         }
     }
-    pub fn dispatcher(&self) {
+    pub fn dispatcher(&mut self) {
         while !(self._stop) {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (active, busy_projects, j, job, par_cache, user_counts) escape into enclosing scope (code-harness/harness/web/app.py:284:12)
             __xlate_time_sleep(1.0);
         }
     }
-    pub fn _project_parallel_ok(&self, project_id: String) -> bool {
+    pub fn _project_parallel_ok(&mut self, project_id: String) -> bool {
         let mut project = self.store.project(project_id);
         if !((project).as_ref().is_some_and(|__x| __truthy(__x))) {
             return false;
@@ -1198,8 +1279,10 @@ impl WebApp {
             .exists()
         })
     }
-    // UNIMPLEMENTED: function `_job_units` has unannotated parameter(s): job, project (code-harness/harness/web/app.py:326:4)
-    pub fn _unit_changes(&self, d: &PathBuf) -> Vec<String> {
+    pub fn _job_units<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Vec<Value> {
+        todo!("UNIMPLEMENTED: method `_job_units` has unannotated parameter `job`")
+    }
+    pub fn _unit_changes(&mut self, d: &PathBuf) -> Vec<String> {
         let (_, mut status_out) = _git(
             d,
             vec!["status".to_string(), "--porcelain".to_string()],
@@ -1226,7 +1309,7 @@ impl WebApp {
             })
             .collect::<Vec<_>>()
     }
-    pub fn _guard_push(&self, d: &PathBuf, changed: Vec<String>) {
+    pub fn _guard_push(&mut self, d: &PathBuf, changed: Vec<String>) {
         for path in changed {
             if path.starts_with(&".github/workflows/") {
                 __xlate_raise(
@@ -1280,10 +1363,37 @@ impl WebApp {
             }
         }
     }
-    // UNIMPLEMENTED: function `_push_unit` has unannotated parameter(s): unit (code-harness/harness/web/app.py:365:4)
-    // UNIMPLEMENTED: function `_create_pr` has unannotated parameter(s): conn, unit (code-harness/harness/web/app.py:385:4)
-    // UNIMPLEMENTED: function `ship` has unannotated parameter(s): user, job (code-harness/harness/web/app.py:405:4)
-    // UNIMPLEMENTED: function `agent_git` has unannotated parameter(s): payload (code-harness/harness/web/app.py:434:4)
+    pub fn _push_unit<__T0, __T1, __T2, __T3>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+    ) -> bool {
+        todo!("UNIMPLEMENTED: method `_push_unit` has unannotated parameter `unit`")
+    }
+    pub fn _create_pr<__T0, __T1, __T2, __T3, __T4, __T5>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+        __arg4: __T4,
+        __arg5: __T5,
+    ) -> String {
+        todo!("UNIMPLEMENTED: method `_create_pr` has unannotated parameter `conn`")
+    }
+    pub fn ship<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `ship` has unannotated parameter `user`")
+    }
+    pub fn agent_git<__T0, __T1, __T2>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+    ) -> (i64, Value) {
+        todo!("UNIMPLEMENTED: method `agent_git` has unannotated parameter `payload`")
+    }
 }
 
 // UNIMPLEMENTED: return type of `make_handler` cannot be determined uniquely from its return statements (code-harness/harness/web/app.py:486:0)
