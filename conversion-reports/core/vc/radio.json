@@ -2,8 +2,8 @@
  "source": "core/vc/radio.py",
  "from": "python",
  "to": "rust",
- "total": 165,
- "full": 148,
+ "total": 164,
+ "full": 150,
  "partial": 5,
  "unsupported": [
   {
@@ -31,34 +31,16 @@
    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
   },
   {
-   "src": "core/vc/radio.py:88:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/vc/radio.py:92:17",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `update` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/vc/radio.py:95:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function make_stream_source: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/vc/radio.py:107:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/vc/radio.py:110:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
    "src": "core/vc/radio.py:111:4",

@@ -2468,7 +2468,7 @@ impl FakeResponse {
     pub async fn edit_message(&mut self, kwargs: HashMap<String, Value>) {
         self._mark();
         if self.interaction.message.is_some() {
-            (self.interaction.message.edit()).await;
+            (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         }
     }
     pub async fn defer(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {

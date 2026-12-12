@@ -483,7 +483,7 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("elo_ratings.json".to_string());
-        let mut _STRAY_PATH = data_paths.stray_path(
+        let mut _STRAY_PATH = crate::core::support::data_paths::stray_path(
             std::env::current_exe()
                 .unwrap()
                 .parent()
@@ -493,7 +493,7 @@ pub fn main() {
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
                 .join("elo.py"),
-            "elo_ratings.json",
+            "elo_ratings.json".to_string(),
         );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

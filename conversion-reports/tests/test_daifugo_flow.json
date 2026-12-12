@@ -2,8 +2,8 @@
  "source": "tests/test_daifugo_flow.py",
  "from": "python",
  "to": "rust",
- "total": 321,
- "full": 257,
+ "total": 325,
+ "full": 271,
  "partial": 12,
  "unsupported": [
   {
@@ -25,12 +25,6 @@
    "reason": "function `game` has unannotated parameter(s): hands, turn"
   },
   {
-   "src": "tests/test_daifugo_flow.py:36:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `d.legal_plays` has no rule"
-  },
-  {
    "src": "tests/test_daifugo_flow.py:40:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -43,34 +37,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_daifugo_flow.py:42:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `d.legal_plays` has no rule"
-  },
-  {
    "src": "tests/test_daifugo_flow.py:43:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_daifugo_flow.py:45:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `d.legal_plays` has no rule"
-  },
-  {
    "src": "tests/test_daifugo_flow.py:46:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daifugo_flow.py:47:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `d.legal_plays` has no rule"
   },
   {
    "src": "tests/test_daifugo_flow.py:49:8",
@@ -175,28 +151,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_daifugo_flow.py:75:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play` has no rule"
-  },
-  {
    "src": "tests/test_daifugo_flow.py:76:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daifugo_flow.py:77:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pass_turn` has no rule"
-  },
-  {
-   "src": "tests/test_daifugo_flow.py:78:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pass_turn` has no rule"
   },
   {
    "src": "tests/test_daifugo_flow.py:79:8",
@@ -205,28 +163,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_daifugo_flow.py:80:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play` has no rule"
-  },
-  {
-   "src": "tests/test_daifugo_flow.py:81:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play` has no rule"
-  },
-  {
    "src": "tests/test_daifugo_flow.py:82:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daifugo_flow.py:83:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play` has no rule"
   },
   {
    "src": "tests/test_daifugo_flow.py:84:8",

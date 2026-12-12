@@ -2536,7 +2536,10 @@ impl TextLinkTestCase {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.path = std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json");
-        self.store = Some(serde_json::to_value(&(voice_restore.reset_store(self.path))).unwrap());
+        self.store = Some(
+            serde_json::to_value(&(crate::core::vc::voice_restore::reset_store(self.path)))
+                .unwrap(),
+        );
         self.saved_rooms = Some(serde_json::to_value(&(dict(gvc.ROOMS))).unwrap());
         self.saved_links = Some(
             serde_json::to_value(
@@ -2566,7 +2569,7 @@ impl TextLinkTestCase {
         textlink.ROOM_TEXT_LINKS.extend(self.saved_links);
         textlink.CHANNEL_TO_ROOM.clear();
         textlink.CHANNEL_TO_ROOM.extend(self.saved_c2r);
-        voice_restore.reset_store();
+        crate::core::vc::voice_restore::reset_store(());
         self.tmp.cleanup();
     }
     pub fn add_room(&mut self, name: String) {

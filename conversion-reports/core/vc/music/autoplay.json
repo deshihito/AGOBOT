@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 384,
- "full": 297,
+ "full": 302,
  "partial": 21,
  "unsupported": [
   {
@@ -131,18 +131,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:101:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:101:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_outcome` has no rule"
   },
   {
    "src": "core/vc/music/autoplay.py:108:4",
@@ -293,24 +281,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `full` has no rule"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:217:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_flush` has no rule"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:218:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `user_tracks` has no rule"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:220:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `all_tracks` has no rule"
   },
   {
    "src": "core/vc/music/autoplay.py:234:29",

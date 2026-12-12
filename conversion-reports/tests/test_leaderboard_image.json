@@ -2,8 +2,8 @@
  "source": "tests/test_leaderboard_image.py",
  "from": "python",
  "to": "rust",
- "total": 295,
- "full": 218,
+ "total": 380,
+ "full": 319,
  "partial": 11,
  "unsupported": [
   {
@@ -23,18 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_rows` has unannotated parameter(s): n"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:28:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:28:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render_leaderboard_png` has no rule"
   },
   {
    "src": "tests/test_leaderboard_image.py:31:25",
@@ -67,18 +55,6 @@
    "reason": "method `getpixel` has no rule"
   },
   {
-   "src": "tests/test_leaderboard_image.py:39:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:39:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render_leaderboard_png` has no rule"
-  },
-  {
    "src": "tests/test_leaderboard_image.py:42:25",
    "node": "Call",
    "rule": null,
@@ -95,18 +71,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:46:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:46:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render_leaderboard_png` has no rule"
   },
   {
    "src": "tests/test_leaderboard_image.py:49:25",
@@ -127,34 +91,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_leaderboard_image.py:55:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:55:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render_leaderboard_png` has no rule"
-  },
-  {
    "src": "tests/test_leaderboard_image.py:59:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:62:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:62:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render_leaderboard_png` has no rule"
   },
   {
    "src": "tests/test_leaderboard_image.py:65:25",
@@ -205,18 +145,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_leaderboard_image.py:78:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:78:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render_leaderboard_png` has no rule"
-  },
-  {
    "src": "tests/test_leaderboard_image.py:81:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -239,18 +167,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:101:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:101:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `game.monthly_board` has no rule"
   },
   {
    "src": "tests/test_leaderboard_image.py:102:8",
@@ -287,18 +203,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `record_win` has no rule"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:109:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:109:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `game.monthly_board` has no rule"
   },
   {
    "src": "tests/test_leaderboard_image.py:110:8",

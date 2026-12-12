@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 58,
- "full": 28,
+ "full": 29,
  "partial": 13,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "Try",
    "rule": "py-try-await",
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "core/vc/globalvc/restore.py:68:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
   },
   {
    "src": "core/vc/globalvc/restore.py:73:4",

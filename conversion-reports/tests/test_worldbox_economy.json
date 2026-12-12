@@ -2,9 +2,9 @@
  "source": "tests/test_worldbox_economy.py",
  "from": "python",
  "to": "rust",
- "total": 1766,
- "full": 1647,
- "partial": 29,
+ "total": 680,
+ "full": 614,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_worldbox_economy.py:33:4",
@@ -43,28 +43,10 @@
    "reason": "function `refund_house` has unannotated parameter(s): breakdown"
   },
   {
-   "src": "tests/test_worldbox_economy.py:131:8",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `record` has unannotated parameter(s): sender, receiver, amount, reason"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:134:8",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `read_balance` has unannotated parameter(s): user_id"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:137:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:137:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxEconomyWorker` has no rule"
+   "src": "tests/test_worldbox_economy.py:121:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_worldbox_economy.py:193:42",
@@ -139,136 +121,16 @@
    "reason": "inheritance from WorkerCase is not supported in v1"
   },
   {
-   "src": "tests/test_worldbox_economy.py:708:8",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `record` has unannotated parameter(s): sender, receiver, amount, reason"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:713:8",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `read_balance` has unannotated parameter(s): user_id"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:716:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:716:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxEconomyWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:755:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:762:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:777:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:793:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:802:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:815:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:825:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:830:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:837:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:846:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:856:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:862:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:874:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:879:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:879:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxEconomyWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:890:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_worldbox_economy.py:691:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_worldbox_economy.py:898:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:901:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_parse_applied` has no rule"
   },
   {
    "src": "tests/test_worldbox_economy.py:904:8",
@@ -313,28 +175,10 @@
    "reason": "unknown function `FlakyWorker` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_worldbox_economy.py:948:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `AdaptiveEconomyLoop` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:949:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:950:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:951:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
   },
   {
    "src": "tests/test_worldbox_economy.py:952:8",
@@ -353,12 +197,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:960:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel` has no rule"
   },
   {
    "src": "tests/test_worldbox_economy.py:961:8",
@@ -403,24 +241,6 @@
    "reason": "unknown function `Worker` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_worldbox_economy.py:978:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:978:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `AdaptiveEconomyLoop` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:979:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:980:14",
    "node": "Call",
    "rule": "py-asyncio-runtime",
@@ -451,12 +271,6 @@
    "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "tests/test_worldbox_economy.py:984:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:1046:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -481,70 +295,10 @@
    "reason": "function `set` has unannotated parameter(s): key, value"
   },
   {
-   "src": "tests/test_worldbox_economy.py:1083:8",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `record` has unannotated parameter(s): sender, receiver, amount, reason"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1086:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1086:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxEconomyWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1121:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1122:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1131:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1140:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1151:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1152:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1155:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1155:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_flush_metrics` has no rule"
+   "src": "tests/test_worldbox_economy.py:1074:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -603,24 +357,6 @@
    "reason": "return type of `add_loss` inferred as `Value`"
   },
   {
-   "src": "tests/test_worldbox_economy.py:150:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `add_op` inferred as `Value`"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:162:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:166:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `record` inferred as `Value`"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:178:8",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -631,42 +367,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:729:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `add_op` inferred as `Value`"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:741:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:754:40",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:760:40",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:855:45",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:860:45",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_worldbox_economy.py:937:8",
@@ -691,18 +391,6 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `poll_once` inferred as `i64`"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1097:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `add_op` inferred as `Value`"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1109:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
   }
  ],
  "llm_filled": 0,

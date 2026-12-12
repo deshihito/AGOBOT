@@ -224,7 +224,7 @@ pub fn text(key: String, locale: String, values: HashMap<String, Value>) -> Stri
             .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()));
         result = translations.get(locale, translations.get(DEFAULT_LOCALE, key));
     }
-    result.format()
+    todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
 
 pub fn tr(
@@ -292,7 +292,7 @@ pub fn tr(
             .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
             .get(DEFAULT_LOCALE)
         || !(key).is_empty();
-    result.format()
+    todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
 
 pub fn translate_text(value: String, locale: String) -> String {

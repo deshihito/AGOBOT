@@ -945,8 +945,10 @@ pub fn render_levelup_card(
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Vec<u8>> {
-                                    logger
-                                        .debug("レベルアップカード: アバターの取得に失敗しました");
+                                    logger.debug(&format!(
+                                        "{}",
+                                        "レベルアップカード: アバターの取得に失敗しました"
+                                    ));
                                     avatar = ();
                                     None
                                 },
@@ -1183,17 +1185,13 @@ pub fn main() {
                     "".to_string()
                 }
             },
-            format!(
-                "{}",
-                __truediv(
-                    (__truediv(
-                        (__truediv((_REPO_ROOT as f64), ("assets" as f64)) as f64),
-                        ("fonts" as f64)
-                    ) as f64),
-                    ("MPLUSRounded1c-Regular.ttf" as f64)
-                )
-            ),
-            format!("{}", __truediv((_REPO_ROOT as f64), ("font.ttf" as f64))),
+            _REPO_ROOT
+                .join("assets")
+                .join("fonts")
+                .join("MPLUSRounded1c-Regular.ttf")
+                .to_string_lossy()
+                .into_owned(),
+            _REPO_ROOT.join("font.ttf").to_string_lossy().into_owned(),
             "C:/Windows/Fonts/meiryob.ttc".to_string(),
             "C:/Windows/Fonts/YuGothB.ttc".to_string(),
             "C:/Windows/Fonts/msgothic.ttc".to_string(),
@@ -1218,16 +1216,12 @@ pub fn main() {
                     "".to_string()
                 }
             },
-            format!(
-                "{}",
-                __truediv(
-                    (__truediv(
-                        (__truediv((_REPO_ROOT as f64), ("assets" as f64)) as f64),
-                        ("fonts" as f64)
-                    ) as f64),
-                    ("DelaGothicOne-Regular.ttf" as f64)
-                )
-            ),
+            _REPO_ROOT
+                .join("assets")
+                .join("fonts")
+                .join("DelaGothicOne-Regular.ttf")
+                .to_string_lossy()
+                .into_owned(),
             "/usr/share/fonts/truetype/bahnschrift/bahnschrift.ttf".to_string(),
             "/usr/share/fonts/truetype/oswald/Oswald-Medium.ttf".to_string(),
             "/usr/share/fonts/truetype/oswald/Oswald-SemiBold.ttf".to_string(),

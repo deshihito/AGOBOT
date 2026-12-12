@@ -2061,8 +2061,8 @@ impl RankingsBundleTest {
             self.__base.long_message,
             None,
         );
-        let mut spec =
-            crate::core::general::action_registry::default_registry().get("general:rankings");
+        let mut spec = crate::core::general::action_registry::default_registry()
+            .get("general:rankings".to_string(), { None });
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

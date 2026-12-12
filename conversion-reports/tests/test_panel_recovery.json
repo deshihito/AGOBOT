@@ -2,8 +2,8 @@
  "source": "tests/test_panel_recovery.py",
  "from": "python",
  "to": "rust",
- "total": 656,
- "full": 517,
+ "total": 666,
+ "full": 532,
  "partial": 67,
  "unsupported": [
   {
@@ -139,18 +139,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:96:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GameHubView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:98:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `refresh` has no rule"
-  },
-  {
    "src": "tests/test_panel_recovery.py:99:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -163,28 +151,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:104:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `refresh` has no rule"
-  },
-  {
    "src": "tests/test_panel_recovery.py:105:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:106:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GameHubView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:108:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `refresh` has no rule"
   },
   {
    "src": "tests/test_panel_recovery.py:110:8",
@@ -215,12 +185,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:135:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `HelpView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_panel_recovery.py:139:8",
@@ -335,6 +299,12 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:374:47",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_panel_recovery.py:381:8",

@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/ui.py",
  "from": "python",
  "to": "rust",
- "total": 137,
- "full": 125,
+ "total": 136,
+ "full": 124,
  "partial": 0,
  "unsupported": [
   {
@@ -58,7 +58,7 @@
    "src": "core/support/server_assist/ui.py:77:0",
    "node": "Call",
    "rule": "py-discord-ui",
-   "reason": "discord.ui.ChannelSelect keyword 'channel_types' type is not provable"
+   "reason": "discord.ui.ChannelSelect got an unexpected keyword argument '**'"
   },
   {
    "src": "core/support/server_assist/ui.py:128:4",

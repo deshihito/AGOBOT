@@ -2,8 +2,8 @@
  "source": "core/general/market/cog.py",
  "from": "python",
  "to": "rust",
- "total": 91,
- "full": 67,
+ "total": 95,
+ "full": 73,
  "partial": 10,
  "unsupported": [
   {
@@ -59,18 +59,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_market_embed` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/market/cog.py:154:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/market/cog.py:154:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_market_chart_png` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/market/cog.py:162:0",

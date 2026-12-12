@@ -2086,13 +2086,12 @@ impl SarashinaTestCase {
         for name in ENV_NAMES {
             {
                 let __k = name.to_string();
-                let __d = ().to_string();
                 match std::env::var(&__k) {
                     Ok(__v) => {
                         std::env::remove_var(&__k);
-                        __v
+                        Some(__v)
                     }
-                    Err(_) => __d,
+                    Err(_) => None,
                 }
             };
         }
@@ -2103,13 +2102,12 @@ impl SarashinaTestCase {
             if value.is_none() {
                 {
                     let __k = name.to_string();
-                    let __d = ().to_string();
                     match std::env::var(&__k) {
                         Ok(__v) => {
                             std::env::remove_var(&__k);
-                            __v
+                            Some(__v)
                         }
-                        Err(_) => __d,
+                        Err(_) => None,
                     }
                 };
             } else {
@@ -2123,13 +2121,12 @@ impl SarashinaTestCase {
             if value.is_none() {
                 {
                     let __k = name.to_string();
-                    let __d = ().to_string();
                     match std::env::var(&__k) {
                         Ok(__v) => {
                             std::env::remove_var(&__k);
-                            __v
+                            Some(__v)
                         }
-                        Err(_) => __d,
+                        Err(_) => None,
                     }
                 };
             } else {

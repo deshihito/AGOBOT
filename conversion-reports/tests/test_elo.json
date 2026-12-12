@@ -2,16 +2,10 @@
  "source": "tests/test_elo.py",
  "from": "python",
  "to": "rust",
- "total": 55,
+ "total": 50,
  "full": 40,
  "partial": 2,
  "unsupported": [
-  {
-   "src": "tests/test_elo.py:9:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `match_changes` has no rule"
-  },
   {
    "src": "tests/test_elo.py:10:8",
    "node": "Call",
@@ -25,28 +19,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_elo.py:14:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `match_changes` has no rule"
-  },
-  {
-   "src": "tests/test_elo.py:15:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `match_changes` has no rule"
-  },
-  {
    "src": "tests/test_elo.py:16:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_elo.py:19:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `draw_changes` has no rule"
   },
   {
    "src": "tests/test_elo.py:20:8",
@@ -59,12 +35,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_elo.py:24:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `draw_changes` has no rule"
   },
   {
    "src": "tests/test_elo.py:25:8",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 664,
- "full": 614,
- "partial": 5,
+ "full": 613,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/uno/board.py:14:0",
@@ -289,6 +289,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/uno/board.py:21:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_FONT_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/uno/board.py:69:4",

@@ -737,11 +737,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -3043,8 +3075,8 @@ impl JailbreakStoreTest {
                 serde_json::to_value(&(vec![serde_json::to_value(&(0.0)).unwrap()])).unwrap(),
             ),
         );
-        store.imprison("1");
-        let mut result = store.attempt_jailbreak("1");
+        store.imprison("1".to_string(), 30, 0.0, "", __data_T0());
+        let mut result = store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3062,8 +3094,8 @@ impl JailbreakStoreTest {
                 serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap()])).unwrap(),
             ),
         );
-        store.imprison("1");
-        let mut result = store.attempt_jailbreak("1");
+        store.imprison("1".to_string(), 30, 0.0, "", __data_T0());
+        let mut result = store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3088,15 +3120,24 @@ impl JailbreakStoreTest {
                 .unwrap(),
             ),
         );
-        store.imprison("1");
-        store.attempt_jailbreak("1");
-        store.attempt_jailbreak("1");
-        store.attempt_jailbreak("1");
-        let mut result = store.attempt_jailbreak("1");
+        store.imprison("1".to_string(), 30, 0.0, "", __data_T0());
+        store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
+        store.attempt_jailbreak(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 10, 0, 0)))),
+        );
+        store.attempt_jailbreak(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 20, 0, 0)))),
+        );
+        let mut result = store.attempt_jailbreak(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 30, 0, 0)))),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut status = store.status("1", __data_T0());
+        let mut status = store.status("1".to_string(), Some(__data_T0()));
         todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
         __td_2.exit();
     }
@@ -3115,12 +3156,15 @@ impl JailbreakStoreTest {
                 .unwrap(),
             ),
         );
-        store.imprison("1");
-        let mut first = store.attempt_jailbreak("1");
+        store.imprison("1".to_string(), 60, 0.0, "", __data_T0());
+        let mut first = store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut second = store.attempt_jailbreak("1");
+        let mut second = store.attempt_jailbreak(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 5, 0, 0)))),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3128,7 +3172,10 @@ impl JailbreakStoreTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut third = store.attempt_jailbreak("1");
+        let mut third = store.attempt_jailbreak(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 10, 0, 0)))),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3143,7 +3190,7 @@ impl JailbreakStoreTest {
                 serde_json::to_value(&(vec![serde_json::to_value(&(0.0)).unwrap()])).unwrap(),
             ),
         );
-        let mut result = store.attempt_jailbreak("1");
+        let mut result = store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3156,12 +3203,26 @@ impl JailbreakStoreTest {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
         let mut path = std::path::PathBuf::from(tmp).join("prison.json");
-        let mut store = prison_core.PrisonStore(path);
-        store.imprison("1");
-        store.attempt_jailbreak("1");
+        let mut store = crate::core::game::hub::prison::PrisonStore::new(
+            path,
+            _ScriptedRandom::new(
+                serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap()])).unwrap(),
+            ),
+            20,
+            60.0,
+        );
+        store.imprison("1".to_string(), 30, 0.0, "", __data_T0());
+        store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
         store.flush();
-        let mut reloaded = prison_core.PrisonStore(path);
-        let mut status = reloaded.jailbreak_status("1", __data_T0());
+        let mut reloaded = crate::core::game::hub::prison::PrisonStore::new(
+            path,
+            _ScriptedRandom::new(
+                serde_json::to_value(&(vec![serde_json::to_value(&(0.0)).unwrap()])).unwrap(),
+            ),
+            20,
+            60.0,
+        );
+        let mut status = reloaded.jailbreak_status("1".to_string(), Some(__data_T0()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3186,13 +3247,19 @@ impl JailbreakStoreTest {
                 .unwrap(),
             ),
         );
-        store.imprison("1");
-        store.attempt_jailbreak("1");
-        store.release("1");
-        store.imprison("1");
-        let mut status = store.jailbreak_status(
-            "1",
+        store.imprison("1".to_string(), 30, 0.0, "", __data_T0());
+        store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
+        store.release("1".to_string());
+        store.imprison(
+            "1".to_string(),
+            30,
+            0.0,
+            "",
             ((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0))),
+        );
+        let mut status = store.jailbreak_status(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)))),
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

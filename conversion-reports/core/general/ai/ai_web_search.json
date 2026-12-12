@@ -2,23 +2,11 @@
  "source": "core/general/ai/ai_web_search.py",
  "from": "python",
  "to": "rust",
- "total": 226,
- "full": 208,
+ "total": 231,
+ "full": 217,
  "partial": 5,
  "unsupported": [
   {
-   "src": "core/general/ai/ai_web_search.py:78:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/ai/ai_web_search.py:78:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `chat_completion` has no rule"
-  },
-  {
    "src": "core/general/ai/ai_web_search.py:83:18",
    "node": "MethodCall",
    "rule": null,
@@ -29,18 +17,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_web_search.py:87:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/ai/ai_web_search.py:87:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `chat_completion` has no rule"
   },
   {
    "src": "core/general/ai/ai_web_search.py:94:18",

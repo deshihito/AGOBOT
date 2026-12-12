@@ -2,8 +2,8 @@
  "source": "tests/test_disboard_rta.py",
  "from": "python",
  "to": "rust",
- "total": 167,
- "full": 109,
+ "total": 163,
+ "full": 106,
  "partial": 11,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_disboard_rta.py:60:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_message` has no rule"
   },
   {
    "src": "tests/test_disboard_rta.py:68:8",

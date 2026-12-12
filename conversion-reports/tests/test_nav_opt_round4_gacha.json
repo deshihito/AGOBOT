@@ -2,9 +2,9 @@
  "source": "tests/test_nav_opt_round4_gacha.py",
  "from": "python",
  "to": "rust",
- "total": 75,
- "full": 57,
- "partial": 9,
+ "total": 79,
+ "full": 64,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_round4_gacha.py:17:8",
@@ -17,30 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.game` has unresolved symbol(s): PartyView"
-  },
-  {
-   "src": "tests/test_nav_opt_round4_gacha.py:22:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nav_opt_round4_gacha.py:22:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GachaStore` has no rule"
-  },
-  {
-   "src": "tests/test_nav_opt_round4_gacha.py:26:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_nav_opt_round4_gacha.py:29:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_party` has no rule"
   },
   {
    "src": "tests/test_nav_opt_round4_gacha.py:31:19",

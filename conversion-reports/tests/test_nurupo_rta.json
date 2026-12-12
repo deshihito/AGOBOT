@@ -2,9 +2,9 @@
  "source": "tests/test_nurupo_rta.py",
  "from": "python",
  "to": "rust",
- "total": 562,
- "full": 432,
- "partial": 38,
+ "total": 588,
+ "full": 468,
+ "partial": 41,
  "unsupported": [
   {
    "src": "tests/test_nurupo_rta.py:16:0",
@@ -175,24 +175,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nurupo_rta.py:107:23",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:111:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:111:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:112:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -259,40 +241,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nurupo_rta.py:168:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_pair_records` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:169:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nurupo_rta.py:174:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:174:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_pair_records` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:175:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:188:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_global_pair_records` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nurupo_rta.py:189:8",
@@ -349,16 +307,16 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_nurupo_rta.py:405:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_view` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:415:8",
+   "src": "tests/test_nurupo_rta.py:408:24",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:409:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_nurupo_rta.py:417:8",
@@ -379,28 +337,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nurupo_rta.py:423:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load` has no rule"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:427:35",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:428:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_make_scope` has no rule"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:429:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_nurupo_rta.py:430:8",
@@ -427,28 +367,10 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_nurupo_rta.py:441:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_make_speed` has no rule"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:442:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:443:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:450:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_nurupo_rta.py:451:8",
@@ -631,6 +553,18 @@
    "node": "Assign",
    "rule": "py-class-var",
    "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:405:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_view` inferred as `(NurupoBoardView, __XlateNamespace)`"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:407:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_nurupo_rta.py:414:17",

@@ -9,6 +9,8 @@
 
 use std::collections::HashSet;
 
+use std::path::PathBuf;
+
 use serde_json::Value;
 
 fn __str_of(v: &serde_json::Value) -> String {
@@ -355,6 +357,11 @@ pub use crate::core::paths::font_path;
 
 // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/uno/board.py:18:0)
 
+pub fn __data__FONT_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| DEFAULT_FONT_PATH)
+}
+
 pub const _SS: i64 = 2;
 
 pub const BG: (i64, i64, i64) = (24, 26, 32);
@@ -663,7 +670,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _ROOT = REPO_ROOT;
-        let mut _FONT_PATH = DEFAULT_FONT_PATH;
         let mut _DISPLAY_FONT_PATH = font_path("DelaGothicOne-Regular.ttf".to_string());
         let (mut BOARD_W, mut BOARD_H) = (1000, 600);
     })) {

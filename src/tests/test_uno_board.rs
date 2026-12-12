@@ -2538,17 +2538,37 @@ impl DrawCardTest {
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
-            board.draw_card(
+            crate::core::game::uno::board::draw_card(
                 img,
                 __pymod(i, 12) * 100,
                 __floordiv(i, 12) * 100,
                 90,
                 126,
                 card,
+                false,
+                false,
             );
         }
-        board.draw_card(img, 1100, 300, 90, 126, "Wild");
-        board.draw_card(img, 1000, 300, 90, 126, "緑の7");
+        crate::core::game::uno::board::draw_card(
+            img,
+            1100,
+            300,
+            90,
+            126,
+            "Wild".to_string(),
+            true,
+            false,
+        );
+        crate::core::game::uno::board::draw_card(
+            img,
+            1000,
+            300,
+            90,
+            126,
+            "緑の7".to_string(),
+            false,
+            true,
+        );
     }
 }
 

@@ -288,6 +288,74 @@ impl __XlateLock {
         *self.state.lock().unwrap()
     }
 }
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -409,15 +477,15 @@ pub fn __data__store_lock() -> &'static std::sync::Arc<__XlateLock> {
 
 pub fn get_store() -> GameRestoreStore {
     let __lock_0 = {
-        let __l = __data__store_lock();
+        let __l = (__data__store_lock()).clone();
         __l.acquire();
-        __l
+        __XlateLockGuard { lock: __l }
     };
     if __global__store().lock().unwrap().clone().is_none() {
-        *__global__store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+        *__global__store().lock().unwrap() = Some(GameRestoreStore::new((), 5, 10.0));
     }
     return (__global__store().lock().unwrap().clone()).unwrap();
-    __lock_0.release();
+    drop(__lock_0);
 }
 
 // UNIMPLEMENTED: function `reset_store` has unannotated parameter(s): path (core/game/hub/game_restore.py:209:0)
@@ -475,7 +543,7 @@ pub fn save_session(
                 );
                 let mut store = get_store();
                 store.set_entry(game_id, (channel_id as i64), Some(entry));
-                store.__base.maybe_flush();
+                store.maybe_flush();
                 return Some(true);
                 None
             }));
@@ -532,7 +600,7 @@ pub fn clear_session(game_id: String, channel_id: i64) -> bool {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                 let mut store = get_store();
                 store.set_entry(game_id, (channel_id as i64), { None });
-                store.__base.maybe_flush();
+                store.maybe_flush();
                 return Some(true);
                 None
             }));
@@ -659,7 +727,7 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("game_restore.json".to_string());
-        let mut _STRAY_PATH = data_paths.stray_path(
+        let mut _STRAY_PATH = crate::core::support::data_paths::stray_path(
             std::env::current_exe()
                 .unwrap()
                 .parent()
@@ -669,7 +737,7 @@ pub fn main() {
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
                 .join("game_restore.py"),
-            "game_restore.json",
+            "game_restore.json".to_string(),
         );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

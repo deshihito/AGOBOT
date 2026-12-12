@@ -209,7 +209,7 @@ pub fn main() {
                 .unwrap_or_default();
         };
         {
-            eprintln!("{}", main());
+            eprintln!("{}", main(()));
             std::process::exit(1);
         }
     })) {

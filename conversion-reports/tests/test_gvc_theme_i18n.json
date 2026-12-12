@@ -2,8 +2,8 @@
  "source": "tests/test_gvc_theme_i18n.py",
  "from": "python",
  "to": "rust",
- "total": 218,
- "full": 185,
+ "total": 252,
+ "full": 228,
  "partial": 19,
  "unsupported": [
   {
@@ -31,64 +31,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gvc_theme_i18n.py:49:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `theme_for` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_theme_i18n.py:52:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_theme_i18n.py:56:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_theme_i18n.py:58:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_theme_i18n.py:62:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `theme_for` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_theme_i18n.py:64:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_theme_i18n.py:68:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_theme_i18n.py:74:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset_store` has no rule"
-  },
-  {
    "src": "tests/test_gvc_theme_i18n.py:81:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_add_auto_room` has unannotated parameter `name`"
-  },
-  {
-   "src": "tests/test_gvc_theme_i18n.py:90:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rotate_room_themes` has no rule"
   }
  ],
  "partial_notes": [

@@ -1947,9 +1947,9 @@ pub fn test_coder_runs_harness_in_plan_mode_and_returns_reply() {
     // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_coder_service.py:8:4)
     if !(result
         == crate::core::general::ai::coder_service::CoderReply::new(
-            "調査結果の回答",
-            "ago-code",
-            "main",
+            "調査結果の回答".to_string(),
+            "ago-code".to_string(),
+            "main".to_string(),
         ))
     {
         __xlate_raise("AssertionError", String::new());

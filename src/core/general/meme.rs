@@ -246,12 +246,9 @@ pub const MEME_IMAGE_EXTS: (&str, &str, &str, &str, &str, &str) =
 
 pub fn _meme_font_path() -> Option<String> {
     let mut fonts = _miq_available_fonts();
-    let mut bold_file = __truediv(
-        (_MIQ_ASSET_FONTS as f64),
-        ("MPLUSRounded1c-Bold.ttf" as f64),
-    );
+    let mut bold_file = _MIQ_ASSET_FONTS.join("MPLUSRounded1c-Bold.ttf");
     if bold_file.exists() {
-        return Some(format!("{}", bold_file));
+        return Some(bold_file.to_string_lossy().into_owned());
     }
     for needle in {
         let __t = ((
@@ -458,7 +455,10 @@ impl MemeMixin {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Option<Vec<u8>>> {
-                                    logger.debug("meme: URLからの画像取得に失敗しました");
+                                    logger.debug(&format!(
+                                        "{}",
+                                        "meme: URLからの画像取得に失敗しました"
+                                    ));
                                     return Some({ None });
                                     None
                                 },

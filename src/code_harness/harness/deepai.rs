@@ -22,6 +22,16 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -958,13 +968,17 @@ impl GatewayClient {
                 .collect(),
             ),
         );
-        if !(body.get("free")) {
+        if !(__truthy(&(__get(&body, "free")))) {
             __xlate_raise(
                 "NotFreeModelError|DeepAIError|RuntimeError|Exception",
-                format!(
-                    "{}",
-                    body.get("error") || !(format!("{} is not a free model", model)).is_empty()
-                ),
+                format!("{}", {
+                    let __v = (__get(&body, "error")).clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(format!("{} is not a free model", model))).unwrap()
+                    }
+                }),
             );
         }
     }

@@ -2,8 +2,8 @@
  "source": "tests/test_bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total": 613,
- "full": 512,
+ "total": 802,
+ "full": 714,
  "partial": 33,
  "unsupported": [
   {
@@ -25,40 +25,40 @@
    "reason": "return type of `_with_key` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_bg_cutout.py:47:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_bg_cutout.py:53:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bg_cutout.py:63:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_bg_cutout.py:54:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bg_cutout.py:73:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_bg_cutout.py:55:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
   },
   {
-   "src": "tests/test_bg_cutout.py:81:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_bg_cutout.py:57:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bg_cutout.py:95:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_bg_cutout.py:70:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bg_cutout.py:105:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_bg_cutout.py:85:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
   },
   {
    "src": "tests/test_bg_cutout.py:109:40",
@@ -139,12 +139,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bg_cutout.py:169:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
    "src": "tests/test_bg_cutout.py:173:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -187,46 +181,10 @@
    "reason": "method `rsplit` has no rule"
   },
   {
-   "src": "tests/test_bg_cutout.py:182:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:184:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:185:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:186:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:187:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_bg_cutout.py:190:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:199:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "tests/test_bg_cutout.py:202:8",
@@ -265,18 +223,6 @@
    "reason": "method `delete` has unannotated parameter `key`"
   },
   {
-   "src": "tests/test_bg_cutout.py:263:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:263:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bgcut_result_post_plan` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_bg_cutout.py:264:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -287,18 +233,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:275:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:275:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bgcut_result_post_plan` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_bg_cutout.py:276:8",
@@ -331,12 +265,6 @@
    "reason": "method `_install_kv` has unannotated parameter `records`"
   },
   {
-   "src": "tests/test_bg_cutout.py:304:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_kv_factory` has no rule"
-  },
-  {
    "src": "tests/test_bg_cutout.py:315:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -365,12 +293,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:350:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_bg_cutout.py:351:8",

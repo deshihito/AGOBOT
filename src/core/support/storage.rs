@@ -761,6 +761,200 @@ impl __XlateTempFile {
     }
 }
 
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+fn __xlate_normpath(__p: &str) -> String {
+    if __p.is_empty() {
+        return ".".to_string();
+    }
+    let __absolute = __p.starts_with('/');
+    let mut __parts: Vec<&str> = Vec::new();
+    for __part in __p.split('/') {
+        match __part {
+            "" | "." => {}
+            ".." => {
+                if __parts.last().is_some_and(|__x| *__x != "..") {
+                    __parts.pop();
+                } else if !__absolute {
+                    __parts.push("..");
+                }
+            }
+            _ => __parts.push(__part),
+        }
+    }
+    let mut __out = if __absolute {
+        format!("/{}", __parts.join("/"))
+    } else if __parts.is_empty() {
+        ".".to_string()
+    } else {
+        __parts.join("/")
+    };
+    if __out.is_empty() {
+        __out = "/".to_string();
+    }
+    __out
+}
+fn __xlate_abspath(__p: &str) -> String {
+    if __p.starts_with('/') {
+        return __xlate_normpath(__p);
+    }
+    let __cwd = std::env::current_dir()
+        .map(|__d| __d.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    __xlate_normpath(&format!("{}/{}", __cwd.trim_end_matches('/'), __p))
+}
+fn __xlate_expanduser(__p: &str) -> String {
+    if __p == "~" || __p.starts_with("~/") {
+        if let Ok(__home) = std::env::var("HOME") {
+            if !__home.is_empty() {
+                return format!("{}{}", __home.trim_end_matches('/'), &__p[1..]);
+            }
+        }
+    }
+    __p.to_string()
+}
+fn __xlate_expandvars(__p: &str) -> String {
+    let mut __out = String::new();
+    let __bytes: Vec<char> = __p.chars().collect();
+    let mut __i = 0usize;
+    while __i < __bytes.len() {
+        if __bytes[__i] == '$' && __i + 1 < __bytes.len() {
+            if __bytes[__i + 1] == '{' {
+                if let Some(__end) = __bytes[__i + 2..].iter().position(|__c| *__c == '}') {
+                    let __name: String = __bytes[__i + 2..__i + 2 + __end].iter().collect();
+                    match std::env::var(&__name) {
+                        Ok(__v) => __out.push_str(&__v),
+                        Err(_) => {
+                            __out.push_str("${");
+                            __out.push_str(&__name);
+                            __out.push('}');
+                        }
+                    }
+                    __i += 2 + __end + 1;
+                    continue;
+                }
+            } else if __bytes[__i + 1].is_ascii_alphabetic() || __bytes[__i + 1] == '_' {
+                let mut __j = __i + 1;
+                while __j < __bytes.len()
+                    && (__bytes[__j].is_ascii_alphanumeric() || __bytes[__j] == '_')
+                {
+                    __j += 1;
+                }
+                let __name: String = __bytes[__i + 1..__j].iter().collect();
+                match std::env::var(&__name) {
+                    Ok(__v) => __out.push_str(&__v),
+                    Err(_) => {
+                        __out.push('$');
+                        __out.push_str(&__name);
+                    }
+                }
+                __i = __j;
+                continue;
+            }
+        }
+        __out.push(__bytes[__i]);
+        __i += 1;
+    }
+    __out
+}
+
 // from __future__ import annotations (compile-time only)
 
 // import asyncio (mapped)
@@ -807,7 +1001,18 @@ pub fn __data__MISSING() -> &'static __XlateObject {
     DATA.get_or_init(|| __XlateObject::new())
 }
 
-// UNIMPLEMENTED: function _lock_for: return type annotation has no Rust equivalent in v1 (core/support/storage.py:46:0)
+pub fn __data__file_locks() -> &'static HashMap<String, std::sync::Arc<__XlateLock>> {
+    static DATA: std::sync::OnceLock<HashMap<String, std::sync::Arc<__XlateLock>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
+}
+
+pub fn _lock_for(path: String) -> std::sync::Arc<__XlateLock> {
+    __data__file_locks()
+        .entry(__xlate_abspath(&path))
+        .or_insert(__XlateLock::new())
+        .clone()
+}
 
 pub fn _value_matches(value: &Value, r#match: &Value) -> bool {
     if (value.is_string()) {
@@ -1264,7 +1469,13 @@ impl KVStore {
     // UNIMPLEMENTED: function _read_file: return type annotation has no Rust equivalent in v1 (core/support/storage.py:318:4)
     // UNIMPLEMENTED: function `_write_file` has unannotated parameter(s): data (core/support/storage.py:329:4)
     pub fn load_local(&self) -> Value {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/support/storage.py:340:8)
+        let __lock_8 = {
+            let __l = (_lock_for(self.path)).clone();
+            __l.acquire();
+            __XlateLockGuard { lock: __l }
+        };
+        let mut section = self._read_file().get(self.namespace);
+        drop(__lock_8);
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             dict(section)
         } else {
@@ -1273,7 +1484,13 @@ impl KVStore {
     }
     // UNIMPLEMENTED: function `_update_local` has unannotated parameter(s): change (core/support/storage.py:344:4)
     pub fn _load_pending(&self) -> Value {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/support/storage.py:358:8)
+        let __lock_9 = {
+            let __l = (_lock_for(self.path)).clone();
+            __l.acquire();
+            __XlateLockGuard { lock: __l }
+        };
+        let mut data = self._read_file();
+        drop(__lock_9);
         let mut group = data.get(PENDING_SECTION);
         let mut raw = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             group.get(self.namespace)
@@ -1316,7 +1533,28 @@ impl KVStore {
         pending
     }
     pub fn _persist_pending(&self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/support/storage.py:374:8)
+        let __lock_10 = {
+            let __l = (_lock_for(self.path)).clone();
+            __l.acquire();
+            __XlateLockGuard { lock: __l }
+        };
+        let mut data = self._read_file();
+        let mut group = data.get(PENDING_SECTION);
+        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+            group = serde_json::Value::Object(vec![].into_iter().collect());
+        }
+        if __truthy(&(self._pending)) {
+            // UNIMPLEMENTED: assignment target is unsupported (core/support/storage.py:380:16)
+        } else {
+            group.pop(self.namespace, ());
+        }
+        if group {
+            // UNIMPLEMENTED: assignment target is unsupported (core/support/storage.py:384:16)
+        } else {
+            data.pop(PENDING_SECTION, ());
+        }
+        self._write_file(data);
+        drop(__lock_10);
     }
     pub fn _record_pending(&self, key: String, item: &Value) -> bool {
         if self.client.is_none() && !(__truthy(&(self._pending))) {
@@ -1505,7 +1743,6 @@ pub async fn flush_all(timeout: f64) -> bool {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `_file_locks` has an unsupported type annotation (core/support/storage.py:42:0)
         // UNIMPLEMENTED: annotated assignment `_instances` has an unsupported type annotation (core/support/storage.py:43:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

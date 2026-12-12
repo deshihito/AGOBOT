@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 57,
- "full": 20,
+ "full": 21,
  "partial": 10,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, ROOMS, _can_delete_room, _disconnect_and_cleanup, _room_members"
-  },
-  {
-   "src": "core/vc/globalvc/manage.py:35:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.themes` has unresolved symbol(s): theme_day, theme_for"
   },
   {
    "src": "core/vc/globalvc/manage.py:36:0",

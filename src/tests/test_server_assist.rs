@@ -8,6 +8,14 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2815,23 +2823,31 @@ impl ServerAssistPanelTest {
     }
     pub fn test_support_panel_exposes_assist_features_in_genres(&mut self) {
         let mut values = SUPPORT_ACTIONS
-            .into_iter()
-            .map(|choice| choice.value)
+            .iter()
+            .map(|choice| (*choice).value)
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("server_assist").to_string()),
+            __XlatePyVal::List(
+                (values)
+                    .iter()
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_not_in(
             __XlatePyVal::Str(("assist").to_string()),
             __XlatePyVal::Dict(
                 SUPPORT_GENRES
                     .iter()
-                    .map(|__pyv_0| {
-                        (__XlatePyVal::Str((&__pyv_0.0).to_string()), {
-                            let __pyt_1 = (&__pyv_0.1);
+                    .map(|__pyv_2| {
+                        (__XlatePyVal::Str((&__pyv_2.0).to_string()), {
+                            let __pyt_3 = (&__pyv_2.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_1.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                                __XlatePyVal::Str((&__pyt_3.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_3.1).to_string()),
                             ])
                         })
                     })
@@ -2895,16 +2911,24 @@ impl ServerAssistPanelTest {
             .collect(),
         );
         for (value, genre) in expected_genres.as_object().unwrap().iter() {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str((value).to_string()),
+                __XlatePyVal::List(
+                    (values)
+                        .iter()
+                        .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
             );
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
         }
-        for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.iter() {
+        for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.as_object().unwrap().iter() {
             __xlate_assert_cmp(
-                __XlatePyVal::Int(((items).len() as i64) as i128),
+                __XlatePyVal::Int((__len(&items)) as i128),
                 __XlatePyVal::Int((25) as i128),
                 "less_equal",
                 self.__base.long_message,
@@ -2912,13 +2936,27 @@ impl ServerAssistPanelTest {
             );
         }
         __xlate_assert_eq(
-            __XlatePyVal::Int(((SUPPORT_ACTIONS_BY_GENRE["automation"]).len() as i64) as i128),
+            __XlatePyVal::Int(
+                (__len(
+                    &(SUPPORT_ACTIONS_BY_GENRE)
+                        .get("automation")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "automation")))
+                        .clone(),
+                )) as i128,
+            ),
             __XlatePyVal::Int((23) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((SUPPORT_ACTIONS_BY_GENRE["notices"]).len() as i64) as i128),
+            __XlatePyVal::Int(
+                (__len(
+                    &(SUPPORT_ACTIONS_BY_GENRE)
+                        .get("notices")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notices")))
+                        .clone(),
+                )) as i128,
+            ),
             __XlatePyVal::Int((15) as i128),
             self.__base.long_message,
             None,
@@ -2933,19 +2971,22 @@ impl ServerAssistPanelTest {
             .map(|feature| ((*feature).key, *feature))
             .collect::<std::collections::HashMap<_, _>>();
         let mut names = SUPPORT_ACTIONS
-            .into_iter()
-            .map(|choice| (choice.value, choice.name))
+            .iter()
+            .map(|choice| ((*choice).value, (*choice).name))
             .collect::<std::collections::HashMap<_, _>>();
-        let mut assist_values = names
+        let mut assist_values = (names)
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
             .into_iter()
             .filter(|value| value.startswith("assist_"))
             .map(|value| value)
             .collect::<Vec<_>>();
         use crate::core::support::entry::ASSIST_PRESET_ACTIONS;
         let mut feature_values = assist_values
-            .into_iter()
-            .filter(|value| !ASSIST_PRESET_ACTIONS.iter().any(|(__k, _)| *__k == value))
-            .map(|value| value)
+            .iter()
+            .filter(|value| !ASSIST_PRESET_ACTIONS.iter().any(|(__k, _)| *__k == **value))
+            .map(|value| *value)
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(((feature_values).len() as i64) as i128),
@@ -2961,8 +3002,8 @@ impl ServerAssistPanelTest {
                     .cloned()
                     .collect::<std::collections::HashSet<_>>()
                     <= assist_values
-                        .into_iter()
-                        .copied()
+                        .iter()
+                        .cloned()
                         .collect::<std::collections::HashSet<_>>()),
             ),
             self.__base.long_message,
@@ -2993,7 +3034,7 @@ impl ServerAssistPanelTest {
         )]);
         let mut cog = SupportCog(bot);
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
-        (cog.dispatch(interaction, "assist_welcome")).await;
+        (cog.dispatch(interaction, "assist_welcome".to_string())).await;
         assistant
             .get_attr("show_feature")
             .assert_awaited_once_with(interaction, "welcome");
@@ -3005,7 +3046,7 @@ impl ServerAssistPanelTest {
         )]);
         let mut cog = SupportCog(bot);
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
-        (cog.dispatch(interaction, "server_assist")).await;
+        (cog.dispatch(interaction, "server_assist".to_string())).await;
         interaction
             .get_attr("response")
             .send_message

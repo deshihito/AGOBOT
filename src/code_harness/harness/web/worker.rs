@@ -173,7 +173,15 @@ pub fn __py_main(spec_path: String) -> i64 {
         }
     };
     fn _log(line: String) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/web/worker.py:32:8)
+        let mut fh = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(&log_path)
+            .unwrap();
+        {
+            use std::io::Write;
+            write!(fh, "{}", format!("{}{}", format!("{}", line), "\n")).unwrap();
+        };
     }
     {
         __xlate_install_exc_hook();

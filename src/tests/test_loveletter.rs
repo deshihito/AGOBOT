@@ -2766,7 +2766,17 @@ impl CardEffectTest {
         );
         game.begin_turn();
         let mut ev = game.play(1, 2, 5);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Int((2) as i128),
+            __xlate_py_from_json(
+                &((ev)
+                    .get("eliminated")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "eliminated")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_not_in(
             __XlatePyVal::Int((2) as i128),
             match &(game.alive) {
@@ -2786,8 +2796,16 @@ impl CardEffectTest {
         );
         game.begin_turn();
         let mut ev = game.play(1, 2, 3);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((ev)
+                    .get("eliminated")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "eliminated")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_in(
             __XlatePyVal::Int((2) as i128),
@@ -2839,8 +2857,21 @@ impl CardEffectTest {
         );
         game.begin_turn();
         let mut ev = game.play(2, 2, ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((ev)
+                    .get("peek")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "peek")))
+                    .clone())
+                .get((1) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((6) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_knight_lower_loses(&mut self) {
@@ -2852,12 +2883,48 @@ impl CardEffectTest {
         );
         game.begin_turn();
         let mut ev = game.play(3, 2, ());
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Int((2) as i128),
+            __xlate_py_from_json(
+                &((ev)
+                    .get("eliminated")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "eliminated")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((ev)
+                    .get("peek")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "peek")))
+                    .clone())
+                .get((1) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((ev)
+                    .get("peek")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "peek")))
+                    .clone())
+                .get((2) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_knight_tie_no_elimination(&mut self) {
@@ -2870,8 +2937,16 @@ impl CardEffectTest {
         game.begin_turn();
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_loveletter.py:81:8)
         let mut ev = game.play(3, 2, ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((ev)
+                    .get("eliminated")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "eliminated")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_handmaid_protects_and_expires(&mut self) {
@@ -2923,10 +2998,28 @@ impl CardEffectTest {
         );
         game.begin_turn();
         let mut ev = game.play(5, 2, ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((ev)
+                    .get("dropped")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dropped")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((8) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Int((2) as i128),
+            __xlate_py_from_json(
+                &((ev)
+                    .get("eliminated")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "eliminated")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_jester_drops_and_redraws(&mut self) {
         let mut game = make_game(
@@ -2937,8 +3030,16 @@ impl CardEffectTest {
         );
         game.begin_turn();
         let mut ev = game.play(5, 2, ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((ev)
+                    .get("dropped")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dropped")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(&(game.hands[2 as usize])),
@@ -3044,8 +3145,16 @@ impl CardEffectTest {
         };
         game.begin_turn();
         let mut ev = game.play(1, (), ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((ev)
+                    .get("note")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "note")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("no_target").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

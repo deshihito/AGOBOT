@@ -1511,16 +1511,14 @@ impl BabanukiGame {
             }
         }
         if ((self.active()).len() as i64) <= 1 {
-            self.loser = Some(
-                serde_json::to_value(
-                    &(if self.active() {
-                        self.active()[0 as usize]
-                    } else {
-                        ()
-                    }),
-                )
-                .unwrap(),
-            );
+            self.loser = if !(self.active()).is_empty() {
+                Some(__xlate_index(&self.active(), 0 as i64))
+            } else {
+                {
+                    let _ = (());
+                    None
+                }
+            };
             self.phase = "done".to_string();
         }
     }
@@ -1644,7 +1642,7 @@ impl Babanuki {
                                 Some(vec![
                                     serde_json::to_value(&(uid)).unwrap(),
                                     if m.is_some() {
-                                        game_restore.member_ref(m)
+                                        crate::core::game::hub::game_restore::member_ref(m)
                                     } else {
                                         ()
                                     },

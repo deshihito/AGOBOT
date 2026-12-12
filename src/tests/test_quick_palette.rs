@@ -2089,7 +2089,8 @@ impl AutocompleteFilterTest {
         __errs
     }
     pub fn test_empty_query_returns_up_to_25(&mut self) {
-        let mut choices = quick.autocomplete_choices("");
+        let mut choices =
+            crate::core::general::quick::cog::autocomplete_choices("".to_string(), ());
         __xlate_assert_eq(
             __XlatePyVal::Int(((choices).len() as i64) as i128),
             __XlatePyVal::Int((25) as i128),
@@ -2103,30 +2104,32 @@ impl AutocompleteFilterTest {
         );
     }
     pub fn test_label_substring_match(&mut self) {
-        let mut values = quick
-            .autocomplete_choices("翻訳")
-            .into_iter()
-            .map(|c| c.value)
-            .collect::<Vec<_>>();
+        let mut values =
+            crate::core::general::quick::cog::autocomplete_choices("翻訳".to_string(), ())
+                .into_iter()
+                .map(|c| c.value)
+                .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_id_substring_match(&mut self) {
-        let mut values = quick
-            .autocomplete_choices("sns")
-            .into_iter()
-            .map(|c| c.value)
-            .collect::<Vec<_>>();
+        let mut values =
+            crate::core::general::quick::cog::autocomplete_choices("sns".to_string(), ())
+                .into_iter()
+                .map(|c| c.value)
+                .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_genre_match(&mut self) {
-        let mut values = quick
-            .autocomplete_choices("モデレーション")
-            .into_iter()
-            .map(|c| c.value)
-            .collect::<Vec<_>>();
+        let mut values = crate::core::general::quick::cog::autocomplete_choices(
+            "モデレーション".to_string(),
+            (),
+        )
+        .into_iter()
+        .map(|c| c.value)
+        .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool((values.into_iter().all(|v| *v.startswith("support:")))),
@@ -2135,7 +2138,8 @@ impl AutocompleteFilterTest {
         );
     }
     pub fn test_choice_display_format_is_genre_slash_label(&mut self) {
-        let mut choices = quick.autocomplete_choices("翻訳");
+        let mut choices =
+            crate::core::general::quick::cog::autocomplete_choices("翻訳".to_string(), ());
         let mut choice = choices
             .into_iter()
             .filter(|c| c.value == "general:translation_settings")
@@ -2148,7 +2152,7 @@ impl AutocompleteFilterTest {
         );
     }
     pub fn test_only_palette_surface_is_listed(&mut self) {
-        let mut specs = quick.palette_actions();
+        let mut specs = crate::core::general::quick::cog::palette_actions(());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool(
@@ -2165,7 +2169,10 @@ impl AutocompleteFilterTest {
     }
     pub fn test_filter_limit(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int(((quick.filter_palette_actions("")).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::general::quick::cog::filter_palette_actions("".to_string(), (), 5))
+                    .len() as i64) as i128,
+            ),
             __XlatePyVal::Int((5) as i128),
             self.__base.long_message,
             None,
@@ -2294,8 +2301,12 @@ impl DispatchDelegationTest {
     pub async fn test_general_delegates_to_dispatch_general(&mut self) {
         let mut general = __XlateNamespace::new(vec![("dispatch_general".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut bot = fake_bot(HashMap::from([("GeneralCog".to_string(), general)]));
-        let mut spec = registry().by_id("general:status");
-        let mut result = (quick.dispatch_action(bot, fake_interaction(42), spec)).await;
+        let mut spec = registry().by_id("general:status".to_string());
+        let mut result =
+            (crate::core::general::quick::cog::dispatch_action(bot, fake_interaction(42), spec, {
+                None
+            }))
+            .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2308,12 +2319,12 @@ impl DispatchDelegationTest {
     pub async fn test_vc_delegates_with_filtered_params(&mut self) {
         let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut bot = fake_bot(HashMap::from([("VoiceHub".to_string(), hub)]));
-        let mut spec = registry().by_id("vc:changer_status");
-        (quick.dispatch_action(
+        let mut spec = registry().by_id("vc:changer_status".to_string());
+        (crate::core::general::quick::cog::dispatch_action(
             bot,
             fake_interaction(42),
             spec,
-            serde_json::Value::Object(
+            Some(serde_json::Value::Object(
                 vec![
                     (("pitch").to_string(), serde_json::to_value(&(3.0)).unwrap()),
                     (
@@ -2323,7 +2334,7 @@ impl DispatchDelegationTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         ))
         .await;
         hub.get_attr("dispatch_voice_action").assert_awaited_once();
@@ -2338,8 +2349,11 @@ impl DispatchDelegationTest {
     pub async fn test_support_delegates_to_dispatch(&mut self) {
         let mut support = __XlateNamespace::new(vec![("dispatch".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut bot = fake_bot(HashMap::from([("SupportCog".to_string(), support)]));
-        let mut spec = registry().by_id("support:muted");
-        (quick.dispatch_action(bot, fake_interaction(42), spec)).await;
+        let mut spec = registry().by_id("support:muted".to_string());
+        (crate::core::general::quick::cog::dispatch_action(bot, fake_interaction(42), spec, {
+            None
+        }))
+        .await;
         support.get_attr("dispatch").assert_awaited_once();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2348,8 +2362,11 @@ impl DispatchDelegationTest {
     pub async fn test_game_delegates_with_bare_game_id(&mut self) {
         let mut hub = __XlateNamespace::new(vec![("start_game".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut bot = fake_bot(HashMap::from([("GameHub".to_string(), hub)]));
-        let mut spec = registry().by_id("game:game:uno");
-        (quick.dispatch_action(bot, fake_interaction(42), spec)).await;
+        let mut spec = registry().by_id("game:game:uno".to_string());
+        (crate::core::general::quick::cog::dispatch_action(bot, fake_interaction(42), spec, {
+            None
+        }))
+        .await;
         hub.get_attr("start_game").assert_awaited_once();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2357,8 +2374,14 @@ impl DispatchDelegationTest {
     }
     pub async fn test_help_points_to_help_command(&mut self) {
         let mut interaction = fake_interaction(42);
-        let mut spec = registry().by_id("help:overview");
-        (quick.dispatch_action(fake_bot(HashMap::new()), interaction, spec)).await;
+        let mut spec = registry().by_id("help:overview".to_string());
+        (crate::core::general::quick::cog::dispatch_action(
+            fake_bot(HashMap::new()),
+            interaction,
+            spec,
+            { None },
+        ))
+        .await;
         interaction
             .get_attr("response")
             .send_message
@@ -2371,9 +2394,15 @@ impl DispatchDelegationTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_missing_cog_raises_quick_error(&mut self) {
-        let mut spec = registry().by_id("general:status");
+        let mut spec = registry().by_id("general:status".to_string());
         let __ut_res_0 = __xlate_catch_future(async {
-            (quick.dispatch_action(fake_bot(HashMap::new()), fake_interaction(42), spec)).await;
+            (crate::core::general::quick::cog::dispatch_action(
+                fake_bot(HashMap::new()),
+                fake_interaction(42),
+                spec,
+                { None },
+            ))
+            .await;
         })
         .await;
         let _ = __xlate_check_raises(
@@ -2536,7 +2565,9 @@ impl QuickCommandFlowTest {
         __errs
     }
     pub fn make_cog(&mut self, cogs: HashMap<String, Value>) -> QuickCog {
-        crate::core::general::quick::cog::QuickCog::new(fake_bot(HashMap::new()))
+        crate::core::general::quick::cog::QuickCog::new(todo!(
+            "UNIMPLEMENTED: keyword arguments are not supported"
+        ))
     }
     pub async fn run_quick<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `run_quick` has unannotated parameter `cog`")
@@ -2579,15 +2610,15 @@ impl QuickCommandFlowTest {
         );
     }
     pub async fn test_missing_required_params_helper(&mut self) {
-        let mut karaoke = registry().by_id("vc:karaoke_start");
+        let mut karaoke = registry().by_id("vc:karaoke_start".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut global_start = registry().by_id("vc:global_start");
+        let mut global_start = registry().by_id("vc:global_start".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut changer = registry().by_id("vc:changer_status");
+        let mut changer = registry().by_id("vc:changer_status".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2595,9 +2626,9 @@ impl QuickCommandFlowTest {
     pub async fn test_param_modal_submit_validates_and_dispatches(&mut self) {
         let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = self.make_cog(HashMap::from([("VoiceHub".to_string(), hub)]));
-        let mut spec = registry().by_id("vc:karaoke_start");
-        let mut missing = quick.missing_required_params(spec);
-        let mut modal = quick.QuickParamModal(cog, spec, missing);
+        let mut spec = registry().by_id("vc:karaoke_start".to_string());
+        let mut missing = crate::core::general::quick::cog::missing_required_params(spec);
+        let mut modal = crate::core::general::quick::cog::QuickParamModal::new(cog, spec, missing);
         modal.inputs["lyrics"]._value = "サンプル歌詞";
         let mut interaction = fake_interaction(42);
         (modal.on_submit(interaction)).await;
@@ -2609,7 +2640,8 @@ impl QuickCommandFlowTest {
     }
     pub async fn test_autocomplete_callback_returns_choices(&mut self) {
         let mut cog = self.make_cog(serde_json::Value::Object(vec![].into_iter().collect()));
-        let mut choices = (cog.quick_action_autocomplete(fake_interaction(42), "翻訳")).await;
+        let mut choices =
+            (cog.quick_action_autocomplete(fake_interaction(42), "翻訳".to_string())).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
 }

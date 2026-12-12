@@ -745,11 +745,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -2981,10 +3013,47 @@ impl ThemeForTest {
     }
     pub fn test_deterministic(&mut self) {
         let mut day = __data_DAY1().date();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "雑談部屋".to_string(),
+                    day,
+                    Some("ja".to_string()),
+                    { None },
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "雑談部屋".to_string(),
+                    day,
+                    Some("ja".to_string()),
+                    { None },
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "雑談部屋".to_string(),
+                    day,
+                    Some("ja".to_string()),
+                    { None },
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::List(
+                (themes.THEME_POOL)
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_rotates_daily_through_pool(&mut self) {
         let mut start = __data_DAY1().date();
@@ -2992,17 +3061,19 @@ impl ThemeForTest {
             .collect::<Vec<i64>>()
             .iter()
             .map(|i| {
-                themes.theme_for(
-                    "雑談部屋",
+                crate::core::vc::globalvc::themes::theme_for(
+                    "雑談部屋".to_string(),
                     ((start) + (__XlateTimedelta::from_parts(*i, 0, 0, 0, 0, 0, 0))),
+                    Some("ja".to_string()),
+                    { None },
                 )
             })
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 ((seen
-                    .into_iter()
-                    .copied()
+                    .iter()
+                    .cloned()
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
             ),
@@ -3010,13 +3081,30 @@ impl ThemeForTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Str((__xlate_index(&seen, 0 as i64)).to_string()),
+            __XlatePyVal::Str((__xlate_index(&seen, 1 as i64)).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_theme_day_uses_jst(&mut self) {
         let mut utc_evening =
             __XlateDatetime::new(2026, 11, 7, 20, 0, 0, 0, Some(datetime.timezone.utc));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Repr(
+                format!(
+                    "{:?}",
+                    (crate::core::vc::globalvc::themes::theme_day(Some(utc_evening)))
+                ),
+                "date".to_string(),
+            ),
+            __XlatePyVal::Repr(
+                format!("{:?}", (__XlateDate::new(2026, 11, 8))),
+                "date".to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3072,7 +3160,7 @@ impl RoomPersistenceTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.store = Some(
             serde_json::to_value(
-                &(voice_restore.reset_store(
+                &(crate::core::vc::voice_restore::reset_store(
                     std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
                 )),
             )
@@ -3085,9 +3173,27 @@ impl RoomPersistenceTest {
         self.tmp.cleanup();
     }
     pub fn test_round_trip_with_new_fields(&mut self) {
-        rooms_mod
-            .ROOMS
-            .insert("常設部屋".to_string(), RoomConfig::new());
+        rooms_mod.ROOMS.insert(
+            "常設部屋".to_string(),
+            RoomConfig::new(
+                "常設部屋".to_string(),
+                110,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "好きな食べ物".to_string(),
+                true,
+                false,
+                "".to_string(),
+            ),
+        );
         crate::core::vc::globalvc::rooms::_persist_rooms();
         rooms_mod.ROOMS.clear();
         crate::core::vc::globalvc::rooms::_load_rooms();
@@ -3114,44 +3220,45 @@ impl RoomPersistenceTest {
         );
     }
     pub fn test_old_format_loads_with_defaults(&mut self) {
-        let mut room = rooms_mod._room_from_dict(serde_json::Value::Object(
-            vec![
-                (
-                    ("name").to_string(),
-                    serde_json::to_value(&("旧ルーム")).unwrap(),
-                ),
-                (
-                    ("owner_id").to_string(),
-                    serde_json::to_value(&(110)).unwrap(),
-                ),
-                (
-                    ("owner_guild_id").to_string(),
-                    serde_json::to_value(&(10)).unwrap(),
-                ),
-                (
-                    ("max_servers").to_string(),
-                    serde_json::to_value(&(0)).unwrap(),
-                ),
-                (
-                    ("private").to_string(),
-                    serde_json::to_value(&(false)).unwrap(),
-                ),
-                (
-                    ("password").to_string(),
-                    serde_json::to_value(&("")).unwrap(),
-                ),
-                (
-                    ("description").to_string(),
-                    serde_json::to_value(&("")).unwrap(),
-                ),
-                (
-                    ("created_at").to_string(),
-                    serde_json::to_value(&(1700000000.0)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut room =
+            crate::core::vc::globalvc::rooms::_room_from_dict(serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("旧ルーム")).unwrap(),
+                    ),
+                    (
+                        ("owner_id").to_string(),
+                        serde_json::to_value(&(110)).unwrap(),
+                    ),
+                    (
+                        ("owner_guild_id").to_string(),
+                        serde_json::to_value(&(10)).unwrap(),
+                    ),
+                    (
+                        ("max_servers").to_string(),
+                        serde_json::to_value(&(0)).unwrap(),
+                    ),
+                    (
+                        ("private").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("password").to_string(),
+                        serde_json::to_value(&("")).unwrap(),
+                    ),
+                    (
+                        ("description").to_string(),
+                        serde_json::to_value(&("")).unwrap(),
+                    ),
+                    (
+                        ("created_at").to_string(),
+                        serde_json::to_value(&(1700000000.0)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -3216,34 +3323,107 @@ impl RotateRoomThemesTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.store = Some(
             serde_json::to_value(
-                &(voice_restore.reset_store(
+                &(crate::core::vc::voice_restore::reset_store(
                     std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
                 )),
             )
             .unwrap(),
         );
         rooms_mod.ROOMS.clear();
-        rooms_mod
-            .ROOMS
-            .insert("auto".to_string(), RoomConfig::new());
-        rooms_mod
-            .ROOMS
-            .insert("fixed".to_string(), RoomConfig::new());
-        rooms_mod
-            .ROOMS
-            .insert("plain".to_string(), RoomConfig::new());
+        rooms_mod.ROOMS.insert(
+            "auto".to_string(),
+            RoomConfig::new(
+                "auto".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "".to_string(),
+                true,
+                false,
+                "".to_string(),
+            ),
+        );
+        rooms_mod.ROOMS.insert(
+            "fixed".to_string(),
+            RoomConfig::new(
+                "fixed".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "固定テーマ".to_string(),
+                false,
+                false,
+                "".to_string(),
+            ),
+        );
+        rooms_mod.ROOMS.insert(
+            "plain".to_string(),
+            RoomConfig::new(
+                "plain".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "通常テーマ".to_string(),
+                false,
+                false,
+                "".to_string(),
+            ),
+        );
     }
     pub fn tearDown(&mut self) {
         rooms_mod.ROOMS.clear();
         self.tmp.cleanup();
     }
     pub fn test_only_auto_permanent_rooms_rotate(&mut self) {
-        let mut changed = rooms_mod.rotate_room_themes(__data_DAY1());
+        let mut changed = crate::core::vc::globalvc::rooms::rotate_room_themes(__data_DAY1());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (rooms_mod
+                    .ROOMS
+                    .get("auto")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
+                    .clone()
+                    .theme)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "auto".to_string(),
+                    __data_DAY1().date(),
+                    Some("ja".to_string()),
+                    { None },
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -3275,7 +3455,7 @@ impl RotateRoomThemesTest {
         );
     }
     pub fn test_same_day_is_stable_next_day_rotates(&mut self) {
-        rooms_mod.rotate_room_themes(__data_DAY1());
+        crate::core::vc::globalvc::rooms::rotate_room_themes(__data_DAY1());
         let mut first = rooms_mod
             .ROOMS
             .get("auto")
@@ -3299,7 +3479,7 @@ impl RotateRoomThemesTest {
             self.__base.long_message,
             None,
         );
-        let mut changed = rooms_mod.rotate_room_themes(__data_DAY2());
+        let mut changed = crate::core::vc::globalvc::rooms::rotate_room_themes(__data_DAY2());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3555,7 +3735,7 @@ impl AdminGateTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.store = Some(
             serde_json::to_value(
-                &(voice_restore.reset_store(
+                &(crate::core::vc::voice_restore::reset_store(
                     std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
                 )),
             )
@@ -3619,8 +3799,19 @@ impl AdminGateTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((room.theme).to_string()),
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "常設".to_string(),
+                    crate::core::vc::globalvc::themes::theme_day({ None }),
+                    Some("ja".to_string()),
+                    { None },
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_normal_user_can_create_normal_room_with_theme(&mut self) {
@@ -3653,9 +3844,27 @@ impl AdminGateTest {
         );
     }
     pub async fn test_admin_theme_change_modes(&mut self) {
-        rooms_mod
-            .ROOMS
-            .insert("常設".to_string(), RoomConfig::new());
+        rooms_mod.ROOMS.insert(
+            "常設".to_string(),
+            RoomConfig::new(
+                "常設".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "".to_string(),
+                true,
+                false,
+                "".to_string(),
+            ),
+        );
         let mut r = FakeResponder::new(serde_json::to_value(&(ADMIN_ID)).unwrap());
         (self
             .mixin
@@ -3687,8 +3896,19 @@ impl AdminGateTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((room.theme).to_string()),
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "常設".to_string(),
+                    crate::core::vc::globalvc::themes::theme_day({ None }),
+                    Some("ja".to_string()),
+                    { None },
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
         (self
             .mixin
@@ -3708,9 +3928,27 @@ impl AdminGateTest {
         );
     }
     pub async fn test_normal_user_cannot_change_theme(&mut self) {
-        rooms_mod
-            .ROOMS
-            .insert("常設".to_string(), RoomConfig::new());
+        rooms_mod.ROOMS.insert(
+            "常設".to_string(),
+            RoomConfig::new(
+                "常設".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "元のテーマ".to_string(),
+                false,
+                false,
+                "".to_string(),
+            ),
+        );
         let mut r = FakeResponder::new(serde_json::to_value(&(111)).unwrap());
         (self
             .mixin
@@ -3732,9 +3970,27 @@ impl AdminGateTest {
         );
     }
     pub async fn test_theme_change_rejects_normal_room_and_missing_room(&mut self) {
-        rooms_mod
-            .ROOMS
-            .insert("通常".to_string(), RoomConfig::new());
+        rooms_mod.ROOMS.insert(
+            "通常".to_string(),
+            RoomConfig::new(
+                "通常".to_string(),
+                1,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            ),
+        );
         let mut r = FakeResponder::new(serde_json::to_value(&(ADMIN_ID)).unwrap());
         (self
             .mixin
@@ -3916,7 +4172,7 @@ impl AdminDeleteTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.store = Some(
             serde_json::to_value(
-                &(voice_restore.reset_store(
+                &(crate::core::vc::voice_restore::reset_store(
                     std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
                 )),
             )
@@ -3939,27 +4195,81 @@ impl AdminDeleteTest {
         todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `user_id`")
     }
     pub async fn test_admin_deletes_permanent_room_of_other(&mut self) {
-        rooms_mod
-            .ROOMS
-            .insert("常設".to_string(), RoomConfig::new());
+        rooms_mod.ROOMS.insert(
+            "常設".to_string(),
+            RoomConfig::new(
+                "常設".to_string(),
+                555,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            ),
+        );
         (self.delete(ADMIN_ID, "常設")).await;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_admin_deletes_normal_room_of_other(&mut self) {
-        rooms_mod
-            .ROOMS
-            .insert("通常".to_string(), RoomConfig::new());
+        rooms_mod.ROOMS.insert(
+            "通常".to_string(),
+            RoomConfig::new(
+                "通常".to_string(),
+                555,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            ),
+        );
         (self.delete(ADMIN_ID, "通常")).await;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_non_admin_cannot_delete_permanent_room(&mut self) {
-        rooms_mod
-            .ROOMS
-            .insert("常設".to_string(), RoomConfig::new());
+        rooms_mod.ROOMS.insert(
+            "常設".to_string(),
+            RoomConfig::new(
+                "常設".to_string(),
+                555,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                true,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            ),
+        );
         let mut r = (self.delete(111, "常設")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(
@@ -3970,16 +4280,52 @@ impl AdminDeleteTest {
         );
     }
     pub async fn test_non_admin_cannot_delete_normal_room_of_other(&mut self) {
-        rooms_mod
-            .ROOMS
-            .insert("通常".to_string(), RoomConfig::new());
+        rooms_mod.ROOMS.insert(
+            "通常".to_string(),
+            RoomConfig::new(
+                "通常".to_string(),
+                555,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            ),
+        );
         (self.delete(111, "通常")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_creator_still_deletes_own_normal_room(&mut self) {
-        rooms_mod
-            .ROOMS
-            .insert("通常".to_string(), RoomConfig::new());
+        rooms_mod.ROOMS.insert(
+            "通常".to_string(),
+            RoomConfig::new(
+                "通常".to_string(),
+                111,
+                10,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            ),
+        );
         (self.delete(111, "通常")).await;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -4051,14 +4397,29 @@ impl ThemePoolExpansionTest {
             .collect::<Vec<i64>>()
             .iter()
             .map(|i| {
-                themes.theme_for(
-                    "room",
+                crate::core::vc::globalvc::themes::theme_for(
+                    "room".to_string(),
                     ((base) + (__XlateTimedelta::from_parts(*i, 0, 0, 0, 0, 0, 0))),
+                    Some("ja".to_string()),
+                    { None },
                 )
             })
             .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (seen)
+                    .iter()
+                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                    .collect(),
+            ),
+            __xlate_py_set_of(__XlatePyVal::List(
+                (themes.THEME_POOL)
+                    .iter()
+                    .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
+                    .collect(),
+            )),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -4201,7 +4562,7 @@ impl GvcPermCommandTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.store = Some(
             serde_json::to_value(
-                &(voice_restore.reset_store(
+                &(crate::core::vc::voice_restore::reset_store(
                     std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
                 )),
             )

@@ -1442,13 +1442,16 @@ impl Uno {
             todo!("UNIMPLEMENTED: discord transport method .get_channel() is unsupported");
         let mut guild = getattr(channel, "guild", ());
         if self.games.get(&channel_id).is_some() && guild.is_some() {
-            (crate::core::game::hub::party_ranking::shared()
-                .record_win(guild.id, winner_id, "uno"))
+            (crate::core::game::hub::party_ranking::shared().record_win(
+                guild.id,
+                winner_id,
+                "uno".to_string(),
+            ))
             .await;
         }
         let mut body = format!(
             "*** {} さんが手札をすべて使い切り、見事勝利しました！ ***",
-            cached_display_name(self.bot, winner_id)
+            cached_display_name(self.bot, winner_id, ())
         );
         if self.games.get(&channel_id).is_some() {
             let mut game = (self.games)

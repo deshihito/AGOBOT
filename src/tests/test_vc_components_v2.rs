@@ -2392,7 +2392,11 @@ impl EmbedV2Test {
     pub fn test_we_embed_becomes_layout_view_with_text(&mut self) {
         use crate::core::support::embeds::we;
         use crate::core::support::panel_v2::as_embed_v2;
-        let mut view = as_embed_v2(Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")));
+        let mut view = as_embed_v2(Some(we(
+            Some("テスト本文です".to_string()),
+            { None },
+            16777215,
+        )));
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut texts = all_items(view)
             .iter()

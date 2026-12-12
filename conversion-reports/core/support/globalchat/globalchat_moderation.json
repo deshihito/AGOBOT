@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 366,
- "full": 338,
+ "full": 339,
  "partial": 17,
  "unsupported": [
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:76:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:77:12",
    "node": "MethodCall",

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 261,
  "full": 238,
- "partial": 6,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/general/omikuji/render.py:22:0",
@@ -23,12 +23,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `colorsys.hsv_to_rgb` has no rule"
-  },
-  {
-   "src": "core/general/omikuji/render.py:108:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
   },
   {
    "src": "core/general/omikuji/render.py:124:0",

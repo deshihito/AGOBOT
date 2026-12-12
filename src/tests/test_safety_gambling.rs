@@ -3177,7 +3177,12 @@ impl DefaultRngTest {
     pub fn test_default_rng_is_system_random(&mut self) {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store = gambling.GamblingStore(std::path::PathBuf::from(tmp).join("gambling.json"));
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            { None },
+            20,
+            60.0,
+        );
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         __td_0.exit();
     }
@@ -3185,7 +3190,12 @@ impl DefaultRngTest {
         let __td_1 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_1.name();
         let mut rng = __XlateRandom::new_seeded(42);
-        let mut store = gambling.GamblingStore(std::path::PathBuf::from(tmp).join("gambling.json"));
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            Some(rng),
+            20,
+            60.0,
+        );
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         __td_1.exit();
     }
@@ -3236,9 +3246,14 @@ impl CancelDuelStoreTest {
     pub fn test_waiting_cancel_refunds_creator_only(&mut self) {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_2.name();
-        let mut store = gambling.GamblingStore(std::path::PathBuf::from(tmp).join("gambling.json"));
-        store.create_duel("1", 500);
-        let mut result = store.cancel_duel("1");
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            _CardRng::new(serde_json::to_value(&(vec![])).unwrap()),
+            20,
+            60.0,
+        );
+        store.create_duel("1".to_string(), 500);
+        let mut result = store.cancel_duel("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3253,10 +3268,25 @@ impl CancelDuelStoreTest {
     pub fn test_playing_cancel_by_creator_forfeits_creator(&mut self) {
         let __td_3 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_3.name();
-        let mut store = gambling.GamblingStore(std::path::PathBuf::from(tmp).join("gambling.json"));
-        store.create_duel("1", 500);
-        store.join_duel("1", "2");
-        let mut result = store.cancel_duel("1");
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            _CardRng::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(10)).unwrap(),
+                        serde_json::to_value(&(9)).unwrap(),
+                        serde_json::to_value(&(10)).unwrap(),
+                        serde_json::to_value(&(6)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
+            20,
+            60.0,
+        );
+        store.create_duel("1".to_string(), 500);
+        store.join_duel("1".to_string(), "2".to_string());
+        let mut result = store.cancel_duel("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3283,10 +3313,25 @@ impl CancelDuelStoreTest {
     pub fn test_playing_cancel_by_challenger_forfeits_challenger(&mut self) {
         let __td_4 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_4.name();
-        let mut store = gambling.GamblingStore(std::path::PathBuf::from(tmp).join("gambling.json"));
-        store.create_duel("1", 500);
-        store.join_duel("1", "2");
-        let mut result = store.cancel_duel("2");
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            _CardRng::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(10)).unwrap(),
+                        serde_json::to_value(&(9)).unwrap(),
+                        serde_json::to_value(&(10)).unwrap(),
+                        serde_json::to_value(&(6)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+            ),
+            20,
+            60.0,
+        );
+        store.create_duel("1".to_string(), 500);
+        store.join_duel("1".to_string(), "2".to_string());
+        let mut result = store.cancel_duel("2".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3356,7 +3401,7 @@ impl CancelDuelCogTest {
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut _store) = _cog(tmp, wallet, (), vec![]);
         __xlate_block_on(cog.execute_duel_create(1, 500));
-        let mut message = __xlate_block_on(cog.cancel_duel_for(1));
+        let mut message = __xlate_block_on(cog.cancel_duel_for(1, false));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -3380,7 +3425,7 @@ impl CancelDuelCogTest {
             ("2".to_string(), 10000),
         ]));
         let (mut cog, mut _store) = _playing_duel(tmp, wallet);
-        let mut message = __xlate_block_on(cog.cancel_duel_for(2));
+        let mut message = __xlate_block_on(cog.cancel_duel_for(2, false));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -3416,7 +3461,7 @@ impl CancelDuelCogTest {
             ("2".to_string(), 10000),
         ]));
         let (mut cog, mut _store) = _playing_duel(tmp, wallet);
-        let mut message = __xlate_block_on(cog.cancel_duel_for(1));
+        let mut message = __xlate_block_on(cog.cancel_duel_for(1, true));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
@@ -3451,7 +3496,7 @@ impl CancelDuelCogTest {
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut _store) = _cog(tmp, wallet, (), vec![]);
         __xlate_block_on(cog.execute_duel_create(1, 500));
-        __xlate_block_on(cog.cancel_duel_for(1));
+        __xlate_block_on(cog.cancel_duel_for(1, true));
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (wallet
@@ -3474,9 +3519,9 @@ impl CancelDuelCogTest {
             ("2".to_string(), 10000),
         ]));
         let (mut cog, mut _store) = _playing_duel(tmp, wallet);
-        __xlate_block_on(cog.cancel_duel_for(2));
+        __xlate_block_on(cog.cancel_duel_for(2, false));
         let mut balances = wallet.balances.clone();
-        let mut message = __xlate_block_on(cog.cancel_duel_for(1));
+        let mut message = __xlate_block_on(cog.cancel_duel_for(1, true));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
@@ -3515,7 +3560,7 @@ impl CancelDuelCogTest {
         ]));
         let (mut cog, mut store) = _playing_duel(tmp, wallet);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_gambling.py:239:12)
-        let mut message = __xlate_block_on(cog.cancel_duel_for(2));
+        let mut message = __xlate_block_on(cog.cancel_duel_for(2, true));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -3850,7 +3895,12 @@ impl RefundOrphanedFlushOrderTest {
             .collect(),
         );
         std::fs::write(&path, &serde_json::to_string(&state).unwrap()).unwrap();
-        let mut store = gambling.GamblingStore(path);
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
+            path,
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
         let mut seen: HashMap<String, bool> = HashMap::new();
         // UNIMPLEMENTED: class _CheckingWallet: inheritance from _FakeWallet is not supported in v1 (tests/test_safety_gambling.py:343:12)
         let mut wallet = _CheckingWallet(serde_json::Value::Object(
@@ -3866,7 +3916,7 @@ impl RefundOrphanedFlushOrderTest {
             .into_iter()
             .collect(),
         ));
-        let mut cog = GamblingCog(bot);
+        let mut cog = GamblingCog::new(bot, store, |uid| wallet.balances.get(uid, 0), (), ());
         __xlate_block_on(cog._refund_orphaned());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

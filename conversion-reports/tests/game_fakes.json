@@ -2,8 +2,8 @@
  "source": "tests/game_fakes.py",
  "from": "python",
  "to": "rust",
- "total": 380,
- "full": 318,
+ "total": 377,
+ "full": 315,
  "partial": 33,
  "unsupported": [
   {
@@ -134,9 +134,9 @@
   },
   {
    "src": "tests/game_fakes.py:194:18",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `edit` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/game_fakes.py:199:4",

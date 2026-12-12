@@ -2181,7 +2181,11 @@ impl GameFooterTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_ranking_embed_has_no_footer(&mut self) {
-        let mut embed = __xlate_block_on(game_module.ranking_embed((), GAME_ORDER[0 as usize]));
+        let mut embed = __xlate_block_on(crate::core::game::hub::cog::ranking_embed(
+            (),
+            GAME_ORDER[0 as usize].to_string(),
+            (),
+        ));
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
@@ -2263,7 +2267,7 @@ impl UnoLobbyFooterTest {
             let _ = (());
             serde_json::Value::Null
         });
-        let mut cog = crate::core::game::uno::cog::Uno::new(FakeBot(channel));
+        let mut cog = crate::core::game::uno::cog::Uno::new(FakeBot::new(vec![channel]));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_static_footers.py:84:8)
     }
 }

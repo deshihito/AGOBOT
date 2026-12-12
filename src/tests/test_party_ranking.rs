@@ -2164,9 +2164,9 @@ impl PartyRankingTest {
     pub async fn test_records_remote_and_memory(&mut self) {
         let mut client = FakeRPCClient::new(false);
         let mut r = crate::core::game::hub::party_ranking::PartyRanking::new(client, 5.0);
-        (r.record_win(1, 10, "ngword")).await;
-        (r.record_win(1, 10, "ngword")).await;
-        (r.record_win(1, 20, "ngword")).await;
+        (r.record_win(1, 10, "ngword".to_string())).await;
+        (r.record_win(1, 10, "ngword".to_string())).await;
+        (r.record_win(1, 20, "ngword".to_string())).await;
         __xlate_assert_eq(
             __xlate_py_from_json(&(__xlate_index(&client.calls, 0 as i64))),
             __XlatePyVal::Tuple(vec![
@@ -2201,7 +2201,7 @@ impl PartyRankingTest {
         let mut r = crate::core::game::hub::party_ranking::PartyRanking::new(client, 5.0);
         __xlate_log_capture_begin(Some("core.game.hub.party_ranking".to_string()), 30i64);
         let __ut_res_0 = __xlate_catch_future(async {
-            (r.record_win(1, 10, "ngword")).await;
+            (r.record_win(1, 10, "ngword".to_string())).await;
         })
         .await;
         let __ut_records_1 = __xlate_log_capture_end();
@@ -2214,7 +2214,7 @@ impl PartyRankingTest {
             self.__base.long_message,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        (r.record_win(1, 10, "ngword")).await;
+        (r.record_win(1, 10, "ngword".to_string())).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((client.calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -2228,8 +2228,8 @@ impl PartyRankingTest {
     pub async fn test_unknown_game_and_bad_ids_ignored(&mut self) {
         let mut client = FakeRPCClient::new(false);
         let mut r = crate::core::game::hub::party_ranking::PartyRanking::new(client, 5.0);
-        (r.record_win(1, 10, "mahjong")).await;
-        (r.record_win((), 10, "ngword")).await;
+        (r.record_win(1, 10, "mahjong".to_string())).await;
+        (r.record_win((), 10, "ngword".to_string())).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (client.calls)
@@ -2247,7 +2247,7 @@ impl PartyRankingTest {
     }
     pub async fn test_no_client(&mut self) {
         let mut r = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
-        (r.record_win(1, 10, "ngword")).await;
+        (r.record_win(1, 10, "ngword".to_string())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2364,21 +2364,28 @@ impl RankingButtonTest {
     }
     pub async fn test_ranking_embed(&mut self) {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        (crate::core::game::hub::party_ranking::shared().record_win(1, 7, "ngword")).await;
-        (crate::core::game::hub::party_ranking::shared().record_win(1, 7, "ngword")).await;
-        (crate::core::game::hub::party_ranking::shared().record_win(1, 8, "ngword")).await;
-        let (mut embed, mut png) = (game.ranking_board(1, "ngword")).await;
+        (crate::core::game::hub::party_ranking::shared().record_win(1, 7, "ngword".to_string()))
+            .await;
+        (crate::core::game::hub::party_ranking::shared().record_win(1, 7, "ngword".to_string()))
+            .await;
+        (crate::core::game::hub::party_ranking::shared().record_win(1, 8, "ngword".to_string()))
+            .await;
+        let (mut embed, mut png) =
+            (crate::core::game::hub::cog::ranking_board(1, "ngword".to_string(), ())).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut rows = (crate::core::game::hub::party_ranking::shared().top(1, "ngword")).await;
+        let mut rows =
+            (crate::core::game::hub::party_ranking::shared().top(1, "ngword".to_string(), 10))
+                .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut embed_only = (game.ranking_embed(1, "ngword")).await;
+        let mut embed_only =
+            (crate::core::game::hub::cog::ranking_embed(1, "ngword".to_string(), ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2397,7 +2404,13 @@ impl RankingButtonTest {
             let _ = (());
             serde_json::Value::Null
         });
-        let mut view = game.GameDetailView(__XlateNamespace::new(vec![]), "ngword");
+        let mut view = crate::core::game::hub::cog::GameDetailView::new(
+            __XlateNamespace::new(vec![]),
+            "ngword".to_string(),
+            false,
+            { None },
+            { None },
+        );
         let mut inter = FakeInteraction::new(
             host,
             channel,
@@ -2410,7 +2423,7 @@ impl RankingButtonTest {
                 serde_json::Value::Null
             },
         );
-        (game_fakes.press(view, "ranking", inter)).await;
+        (crate::tests::game_fakes::press(view, "ranking", inter)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

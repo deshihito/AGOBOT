@@ -2,8 +2,8 @@
  "source": "tests/test_shortcut_params.py",
  "from": "python",
  "to": "rust",
- "total": 563,
- "full": 468,
+ "total": 579,
+ "full": 512,
  "partial": 26,
  "unsupported": [
   {
@@ -37,18 +37,6 @@
    "reason": "function `update` has unannotated parameter(s): guild_id, section"
   },
   {
-   "src": "tests/test_shortcut_params.py:44:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:44:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
    "src": "tests/test_shortcut_params.py:47:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -61,22 +49,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_shortcut_params.py:49:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `for_user` has no rule"
-  },
-  {
    "src": "tests/test_shortcut_params.py:50:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:54:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
   },
   {
    "src": "tests/test_shortcut_params.py:55:8",
@@ -85,58 +61,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_shortcut_params.py:59:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:59:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:62:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:62:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:63:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `for_user` has no rule"
-  },
-  {
    "src": "tests/test_shortcut_params.py:64:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:66:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:66:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:67:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `for_user` has no rule"
   },
   {
    "src": "tests/test_shortcut_params.py:68:8",
@@ -145,82 +73,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_shortcut_params.py:70:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:70:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:71:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `for_user` has no rule"
-  },
-  {
    "src": "tests/test_shortcut_params.py:72:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_shortcut_params.py:77:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:77:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:80:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:80:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:83:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:83:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
    "src": "tests/test_shortcut_params.py:85:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:90:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:90:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
   },
   {
    "src": "tests/test_shortcut_params.py:93:8",
@@ -259,12 +121,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_shortcut_params.py:227:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_shortcut` has no rule"
-  },
-  {
    "src": "tests/test_shortcut_params.py:228:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -289,12 +145,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_shortcut_params.py:238:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_shortcut` has no rule"
-  },
-  {
    "src": "tests/test_shortcut_params.py:239:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -313,12 +163,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_shortcut_params.py:247:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_shortcut` has no rule"
-  },
-  {
    "src": "tests/test_shortcut_params.py:249:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -329,12 +173,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:256:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_shortcut` has no rule"
   },
   {
    "src": "tests/test_shortcut_params.py:257:8",
@@ -359,12 +197,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:267:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_shortcut` has no rule"
   },
   {
    "src": "tests/test_shortcut_params.py:269:8",

@@ -21,6 +21,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -813,6 +817,105 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
     total_us: i128,
@@ -844,11 +947,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -1295,35 +1430,14 @@ pub fn jst_day(now: Option<__XlateDatetime>) -> String {
     .strftime(&"%Y-%m-%d")
 }
 
-#[derive(Debug)]
 pub struct OmikujiStore {
     pub _path: PathBuf,
-    pub _lock: Option<Value>,
+    pub _lock: std::sync::Arc<__XlateRLock>,
     pub _entries: Value,
 }
 impl OmikujiStore {
-    pub fn new(path: Value) -> Self {
-        let mut __this = Self {
-            _path: std::path::PathBuf::new(),
-            _lock: None,
-            _entries: serde_json::Value::Null,
-        };
-        if path.is_none() {
-            path = {
-                let __v = (std::env::var(&"OMIKUJI_DATA_PATH").ok()).clone();
-                if __v.is_some() {
-                    __v.unwrap()
-                } else {
-                    _DEFAULT_PATH
-                }
-            };
-        }
-        __this._path = std::path::PathBuf::from(path);
-        __this._lock = Some(serde_json::to_value(&(threading.RLock())).unwrap());
-        __this._entries = __this._load();
-        __this
-    }
-    pub fn _load(&mut self) -> Value {
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/general/omikuji/store.py:59:4)
+    pub fn _load(&self) -> Value {
         let mut raw = crate::core::support::data_paths::read_json(&(self._path));
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
@@ -1349,7 +1463,7 @@ impl OmikujiStore {
         }
         serde_json::Value::Object(vec![].into_iter().collect())
     }
-    pub fn _save(&mut self) {
+    pub fn _save(&self) {
         let mut payload = serde_json::Value::Object(
             vec![
                 (("version").to_string(), serde_json::to_value(&(1)).unwrap()),
@@ -1439,12 +1553,7 @@ impl OmikujiStore {
     pub fn _key(guild_id: i64, user_id: i64) -> String {
         format!("{}:{}", guild_id, user_id)
     }
-    pub fn get_or_draw(
-        &mut self,
-        guild_id: i64,
-        user_id: i64,
-        day: Option<String>,
-    ) -> (Fortune, bool) {
+    pub fn get_or_draw(&self, guild_id: i64, user_id: i64, day: Option<String>) -> (Fortune, bool) {
         day = Some({
             let __v = (day).clone();
             if __v.is_some() {
@@ -1460,7 +1569,95 @@ impl OmikujiStore {
             let _ = &self;
             OmikujiStore::_key(guild_id, user_id)
         };
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/general/omikuji/store.py:102:8)
+        let __lock_4 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        let mut entry = __get(&self._entries, &key);
+        if entry.is_some() && __get(&entry, "date") == day {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_6: Option<(Fortune, bool)> = None;
+                let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<(Fortune, bool)> {
+                        return Some((
+                            Fortune.from_dict(
+                                (entry)
+                                    .get("fortune")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "fortune"))
+                                    })
+                                    .clone(),
+                            ),
+                            false,
+                        ));
+                        None
+                    },
+                ));
+                match __try_res_5 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_6 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(
+                                &__exc,
+                                "KeyError|TypeError|ValueError|IndexError",
+                            ) {
+                                let __h_res_8 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<(Fortune, bool)> {
+                                        __data_logger().warning(&format!(
+                                            "omikuji: 保存済み結果が壊れています key={}",
+                                            key
+                                        ));
+                                        None
+                                    }),
+                                );
+                                match __h_res_8 {
+                                    Ok(__hr) => {
+                                        __try_ret_6 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_7 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_7 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_7 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_7 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_6 {
+                    return __v;
+                }
+            }
+        }
+        let mut fortune = draw_fortune(seeded_rng(guild_id, user_id, (day).unwrap()));
+        self._entries[key] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![
+                    (("date").to_string(), serde_json::to_value(&(day)).unwrap()),
+                    (("fortune").to_string(), (fortune.to_dict()).clone()),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
+        self._save();
+        return (fortune, true);
+        drop(__lock_4);
     }
 }
 

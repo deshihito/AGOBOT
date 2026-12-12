@@ -2,8 +2,8 @@
  "source": "tests/test_usage_stats.py",
  "from": "python",
  "to": "rust",
- "total": 469,
- "full": 361,
+ "total": 496,
+ "full": 417,
  "partial": 46,
  "unsupported": [
   {
@@ -17,36 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_store` has unannotated parameter(s): tmpdir"
-  },
-  {
-   "src": "tests/test_usage_stats.py:30:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_command` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:31:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_command` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:32:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_command` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:33:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_action` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:34:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
   },
   {
    "src": "tests/test_usage_stats.py:35:12",
@@ -73,24 +43,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_usage_stats.py:48:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_usage_stats.py:48:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_command` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:49:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
    "src": "tests/test_usage_stats.py:51:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -109,48 +61,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_usage_stats.py:62:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_usage_stats.py:62:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_command` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:63:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_usage_stats.py:63:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_command` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:64:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_usage_stats.py:64:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_action` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:65:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
    "src": "tests/test_usage_stats.py:66:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -161,24 +71,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_usage_stats.py:69:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_usage_stats.py:69:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_command` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:70:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
   },
   {
    "src": "tests/test_usage_stats.py:71:12",
@@ -193,30 +85,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_usage_stats.py:80:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_command` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:81:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_command` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:83:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_command` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:88:21",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
    "src": "tests/test_usage_stats.py:89:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -227,42 +95,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_usage_stats.py:97:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_usage_stats.py:98:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_action` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:99:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:103:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_usage_stats.py:103:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset` has no rule"
-  },
-  {
-   "src": "tests/test_usage_stats.py:104:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
   },
   {
    "src": "tests/test_usage_stats.py:105:12",
@@ -287,12 +119,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_usage_stats.py:119:20",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_usage_stats.py:120:12",

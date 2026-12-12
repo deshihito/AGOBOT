@@ -1600,7 +1600,7 @@ impl RestoreMixin {
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     let mut store = crate::core::vc::voice_restore::get_store();
                     store.set_entry(
-                        "music",
+                        "music".to_string(),
                         format!("{}", guild_id),
                         self._serialize_music_state(guild_id),
                     );
@@ -1659,7 +1659,7 @@ impl RestoreMixin {
             let __try_res_8 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     let mut store = crate::core::vc::voice_restore::get_store();
-                    store.set_entry("music", format!("{}", guild_id), ());
+                    store.set_entry("music".to_string(), format!("{}", guild_id), { None });
                     store.maybe_flush();
                     None
                 }));

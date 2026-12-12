@@ -557,7 +557,7 @@ pub fn build_rows(
         .iter()
         .cloned()
         .enumerate()
-        .map(|(__i, __x)| (__i as i64 + 0, __x))
+        .map(|(__i, __x)| (__i as i64 + 1, __x))
     {
         row["rank"] = serde_json::to_value(&(i)).unwrap();
     }

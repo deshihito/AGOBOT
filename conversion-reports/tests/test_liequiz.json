@@ -2,29 +2,10 @@
  "source": "tests/test_liequiz.py",
  "from": "python",
  "to": "rust",
- "total": 166,
- "full": 160,
+ "total": 186,
+ "full": 183,
  "partial": 3,
- "unsupported": [
-  {
-   "src": "tests/test_liequiz.py:43:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_liequiz.py:44:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_liequiz.py:45:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "tests/test_liequiz.py:2:0",

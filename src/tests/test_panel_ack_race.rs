@@ -4413,7 +4413,12 @@ impl BackgroundRecordTest {
     pub async fn test_background_record_eventually_writes(&mut self) {
         use crate::tests::test_action_usage::MemoryStore;
         let mut store = MemoryStore::new();
-        let mut task = action_usage.record_safely_in_background(111, 222, "general:status");
+        let mut task = crate::core::general::action_usage::record_safely_in_background(
+            Some(111),
+            Some(222),
+            "general:status".to_string(),
+            store,
+        );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         (task).await;
         todo!(
@@ -4423,7 +4428,12 @@ impl BackgroundRecordTest {
     pub async fn test_background_record_swallows_store_errors(&mut self) {
         use crate::tests::test_action_usage::MemoryStore;
         // UNIMPLEMENTED: class BrokenStore: inheritance from MemoryStore is not supported in v1 (tests/test_panel_ack_race.py:133:8)
-        let mut task = action_usage.record_safely_in_background(111, 222, "general:status");
+        let mut task = crate::core::general::action_usage::record_safely_in_background(
+            Some(111),
+            Some(222),
+            "general:status".to_string(),
+            BrokenStore(),
+        );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         (task).await;
     }

@@ -1532,14 +1532,14 @@ impl DaifugoGame {
         }
         let mut active = self.active();
         let mut humans = active
-            .into_iter()
-            .filter(|u| !(self.is_bot(u)))
-            .map(|u| u)
+            .iter()
+            .filter(|u| !(self.is_bot(**u)))
+            .map(|u| *u)
             .collect::<Vec<_>>();
-        if !(humans) {
+        if !(!(humans).is_empty()) {
             return;
         }
-        if !(humans.into_iter().all(|u| {
+        if !(humans.iter().all(|u| {
             __get_or(
                 &self.human_pass_streak,
                 *u,
@@ -1745,7 +1745,7 @@ impl Daifugo {
                                 Some(vec![
                                     serde_json::to_value(&(uid)).unwrap(),
                                     if m.is_some() {
-                                        game_restore.member_ref(m)
+                                        crate::core::game::hub::game_restore::member_ref(m)
                                     } else {
                                         ()
                                     },

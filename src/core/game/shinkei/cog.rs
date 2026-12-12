@@ -156,6 +156,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1467,7 +1475,19 @@ impl ShinkeiGame {
     pub fn order(&mut self) {
         todo!("UNIMPLEMENTED: method `order` return type annotation has no Rust equivalent")
     }
-    // UNIMPLEMENTED: return type of `current` cannot be determined uniquely from its return statements (core/game/shinkei/cog.py:74:4)
+    pub fn current(&mut self) -> Option<Value> {
+        if __truthy(&(self.players)) {
+            Some(__xlate_index(
+                &self.order(),
+                __pymod(self.turn_index, ((self.order()).len() as i64)) as i64,
+            ))
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        }
+    }
     pub fn finished(&mut self) -> bool {
         __len(&self.matched) == ((self.cards).len() as i64)
     }
@@ -1626,7 +1646,7 @@ impl Shinkei {
                                 Some(vec![
                                     serde_json::to_value(&(uid)).unwrap(),
                                     if m.is_some() {
-                                        game_restore.member_ref(m)
+                                        crate::core::game::hub::game_restore::member_ref(m)
                                     } else {
                                         ()
                                     },

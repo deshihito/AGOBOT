@@ -2,8 +2,8 @@
  "source": "tests/test_command_control.py",
  "from": "python",
  "to": "rust",
- "total": 707,
- "full": 610,
+ "total": 723,
+ "full": 630,
  "partial": 21,
  "unsupported": [
   {
@@ -35,18 +35,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_command_control.py:77:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_command_control.py:77:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_command_control.py:80:17",
@@ -409,12 +397,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_command_control.py:300:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_command_control.py:308:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -431,12 +413,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_command_control.py:318:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_command_control.py:319:8",

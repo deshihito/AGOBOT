@@ -2,8 +2,8 @@
  "source": "core/support/localization/localization.py",
  "from": "python",
  "to": "rust",
- "total": 630,
- "full": 569,
+ "total": 628,
+ "full": 567,
  "partial": 26,
  "unsupported": [
   {
@@ -38,9 +38,9 @@
   },
   {
    "src": "core/support/localization/localization.py:110:11",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `format` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/localization/localization.py:121:17",
@@ -56,9 +56,9 @@
   },
   {
    "src": "core/support/localization/localization.py:124:11",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `format` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/localization/localization.py:150:16",

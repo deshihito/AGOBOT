@@ -12,6 +12,14 @@
 
 use std::path::PathBuf;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3450,13 +3458,14 @@ pub fn main() {
             )
             .unwrap();
             let mut total = data
+                .as_object()
+                .unwrap()
                 .values()
-                .into_iter()
-                .map(|v| ((v).len() as i64))
+                .map(|v| __len(&v))
                 .sum::<i64>();
             println!(
                 "dump: {} namespaces, {} keys -> {}",
-                ((data).len() as i64),
+                __len(&data),
                 total,
                 args.clone().get_string("out")
             );

@@ -2265,7 +2265,7 @@ impl AiInputTest {
             )
             .unwrap(),
         );
-        let mut content = (build_user_content("これ何？", vec![image])).await;
+        let mut content = (build_user_content("これ何？", vec![image], true)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2289,7 +2289,7 @@ impl AiInputTest {
             None,
         );
         let __ut_res_0 = __xlate_catch_future(async {
-            (build_user_content("説明して", vec![image])).await;
+            (build_user_content("説明して", vec![image], false)).await;
         })
         .await;
         let _ = __xlate_check_raises(
@@ -2307,7 +2307,7 @@ impl AiInputTest {
             serde_json::to_value(&("text/markdown")).unwrap(),
             serde_json::to_value(&("内容です".as_bytes().to_vec())).unwrap(),
         );
-        let mut content = (build_user_content("要約", vec![text_file])).await;
+        let mut content = (build_user_content("要約", vec![text_file], false)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_docx_text_is_extracted_locally(&mut self) {
@@ -2319,7 +2319,7 @@ impl AiInputTest {
             serde_json::Value::Null,
             serde_json::to_value(&(buffer.getvalue())).unwrap(),
         );
-        let mut content = (build_user_content("要約", vec![attachment])).await;
+        let mut content = (build_user_content("要約", vec![attachment], false)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_unsupported_binary_is_rejected(&mut self) {
@@ -2329,7 +2329,7 @@ impl AiInputTest {
             serde_json::to_value(&(vec![122u8, 105u8, 112u8])).unwrap(),
         );
         let __ut_res_1 = __xlate_catch_future(async {
-            (build_user_content("見て", vec![attachment])).await;
+            (build_user_content("見て", vec![attachment], false)).await;
         })
         .await;
         let _ = __xlate_check_raises(

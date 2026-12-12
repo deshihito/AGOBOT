@@ -559,7 +559,8 @@ pub use crate::core::vc::globalvc::common::PLAYBACK_WATCHDOG_IDLE_SECONDS;
 pub use crate::core::vc::globalvc::common::PLAYBACK_WATCHDOG_SECONDS;
 pub use crate::core::vc::globalvc::common::STALE_VC_GRACE_SECONDS;
 
-// UNIMPLEMENTED: project import `core.vc.globalvc.themes` has unresolved symbol(s): theme_day, theme_for (core/vc/globalvc/rooms.py:30:0)
+pub use crate::core::vc::globalvc::themes::theme_day;
+pub use crate::core::vc::globalvc::themes::theme_for;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -800,7 +801,27 @@ pub fn ensure_official_rooms() -> Vec<String> {
             if __data_ROOMS().contains_key(&name) {
                 continue;
             }
-            __data_ROOMS().insert(name, RoomConfig::new());
+            __data_ROOMS().insert(
+                name,
+                RoomConfig::new(
+                    name,
+                    0,
+                    0,
+                    0,
+                    false,
+                    "".to_string(),
+                    desc,
+                    std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .unwrap()
+                        .as_secs_f64(),
+                    true,
+                    "".to_string(),
+                    auto,
+                    false,
+                    code,
+                ),
+            );
             created.push(name);
         }
     }
@@ -825,7 +846,7 @@ pub fn _persist_rooms() {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 let mut store = crate::core::vc::voice_restore::get_store();
                 store.set_section(
-                    "gvc_rooms",
+                    "gvc_rooms".to_string(),
                     serde_json::Value::Object(
                         __data_ROOMS()
                             .iter()
@@ -834,7 +855,7 @@ pub fn _persist_rooms() {
                             .iter()
                             .filter_map(|__comp_item| {
                                 let (name, room) = __comp_item.clone();
-                                Some((name, serde_json::to_value(&(_room_to_dict(room))).unwrap()))
+                                Some((name, (_room_to_dict(room)).clone()))
                             })
                             .collect::<serde_json::Map<_, _>>(),
                     ),
@@ -907,7 +928,7 @@ pub fn _clear_join(guild_id: i64) {
         let __try_res_4 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 let mut store = crate::core::vc::voice_restore::get_store();
-                store.set_entry("gvc_joins", format!("{}", guild_id), ());
+                store.set_entry("gvc_joins".to_string(), format!("{}", guild_id), { None });
                 store.flush();
                 None
             }));

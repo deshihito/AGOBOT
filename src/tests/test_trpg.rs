@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 fn __pymod(a: i64, b: i64) -> i64 {
@@ -3186,7 +3188,30 @@ impl CharacterTest {
     }
     pub fn test_create_character_applies_pack_and_bonuses(&mut self) {
         let mut pack = get_pack("fantasy");
-        let mut character = system.create_character();
+        let mut character = crate::core::game::trpg::system::create_character(
+            "アレン".to_string(),
+            "魔術師".to_string(),
+            "塔の弟子".to_string(),
+            pack,
+            vec!["説得".to_string()],
+            Some(__XlateRandom::new_seeded(7)),
+            Some(
+                {
+                    let __t = (crate::core::game::trpg::system::ABILITIES);
+                    vec![
+                        __t.0.clone(),
+                        __t.1.clone(),
+                        __t.2.clone(),
+                        __t.3.clone(),
+                        __t.4.clone(),
+                        __t.5.clone(),
+                    ]
+                    .into_iter()
+                }
+                .map(|name| (name.to_string(), 50))
+                .collect::<std::collections::HashMap<_, _>>(),
+            ),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3212,7 +3237,30 @@ impl CharacterTest {
     }
     pub fn test_horror_pack_has_mental(&mut self) {
         let mut pack = get_pack("modern_horror");
-        let mut character = system.create_character();
+        let mut character = crate::core::game::trpg::system::create_character(
+            "ユイ".to_string(),
+            "高校生".to_string(),
+            "".to_string(),
+            pack,
+            (),
+            { None },
+            Some(
+                {
+                    let __t = (crate::core::game::trpg::system::ABILITIES);
+                    vec![
+                        __t.0.clone(),
+                        __t.1.clone(),
+                        __t.2.clone(),
+                        __t.3.clone(),
+                        __t.4.clone(),
+                        __t.5.clone(),
+                    ]
+                    .into_iter()
+                }
+                .map(|name| (name.to_string(), 60))
+                .collect::<std::collections::HashMap<_, _>>(),
+            ),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3265,7 +3313,15 @@ impl CharacterTest {
             .into_iter()
             .collect(),
         );
-        let mut character = system.create_character();
+        let mut character = crate::core::game::trpg::system::create_character(
+            "レン".to_string(),
+            "看護師".to_string(),
+            "".to_string(),
+            pack,
+            (),
+            { None },
+            given,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3281,8 +3337,31 @@ impl CharacterTest {
     }
     pub fn test_full_sheet_text_includes_all_skills(&mut self) {
         let mut pack = get_pack("fantasy");
-        let mut character = system.create_character();
-        let mut text = system.full_sheet_text(character);
+        let mut character = crate::core::game::trpg::system::create_character(
+            "アレン".to_string(),
+            "戦士".to_string(),
+            "村育ち".to_string(),
+            pack,
+            (),
+            { None },
+            Some(
+                {
+                    let __t = (crate::core::game::trpg::system::ABILITIES);
+                    vec![
+                        __t.0.clone(),
+                        __t.1.clone(),
+                        __t.2.clone(),
+                        __t.3.clone(),
+                        __t.4.clone(),
+                        __t.5.clone(),
+                    ]
+                    .into_iter()
+                }
+                .map(|name| (name.to_string(), 50))
+                .collect::<std::collections::HashMap<_, _>>(),
+            ),
+        );
+        let mut text = crate::core::game::trpg::system::full_sheet_text(character);
         for (skill, value) in character["skills"].iter() {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
@@ -3346,8 +3425,8 @@ impl PackTest {
         __errs
     }
     pub fn test_packs_shape(&mut self) {
-        for pack in PACKS.values() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (key, table, skills, scenario, skill) escape into enclosing scope (tests/test_trpg.py:91:12)
+        for pack in PACKS.as_object().unwrap().values() {
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (scenario, key, table, skills, skill) escape into enclosing scope (tests/test_trpg.py:91:12)
         }
     }
 }
@@ -3404,12 +3483,22 @@ impl SessionTest {
     }
     pub fn test_declarations_skip_ooc_and_strangers(&mut self) {
         let mut session = _session("modern_mystery");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (session.add_declaration(111, "マスターに封筒のことを聞く".to_string())),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((session.add_declaration(111, ("// これは相談").to_string()))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((session.add_declaration(333, "部外者".to_string()))),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((session.declarations).len() as i64) as i128),
@@ -3478,19 +3567,54 @@ impl SessionTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(session.roll_pending_check(222, Some(__XlateRandom::new_seeded(1)))) {
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        let mut result = session.roll_pending_check(111, Some(__XlateRandom::new_seeded(1)));
+        {
+            let __v = match &(result) {
+                Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result["base"])),
+            __XlatePyVal::Int((25 + crate::core::game::trpg::system::OCCUPATION_BONUS) as i128),
+            self.__base.long_message,
+            None,
         );
-        let mut result = session.roll_pending_check(111, __XlateRandom::new_seeded(1));
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result["level"])),
+            __XlatePyVal::Str(
+                (crate::core::game::trpg::system::success_level(
+                    result["roll"],
+                    result["effective"],
+                    false,
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((session.check_results).len() as i64) as i128),
@@ -3498,8 +3622,16 @@ impl SessionTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (session.pending_checks)
+                    .iter()
+                    .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_deltas_whitelist_and_clamp(&mut self) {
@@ -3596,16 +3728,31 @@ impl SessionTest {
                 .collect(),
             ),
         ]);
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(character["hp"])),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("鍵").to_string()),
+            __xlate_py_from_json(&(character["items"])),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::List(
+                (applied)
+                    .iter()
+                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_reveal_only_once(&mut self) {
         let mut session = _session("modern_mystery");
@@ -3617,11 +3764,27 @@ impl SessionTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (session.reveal(vec!["envelope".to_string()]))
+                    .iter()
+                    .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (session.reveal(vec!["nope".to_string()]))
+                    .iter()
+                    .map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_serialization_roundtrip(&mut self) {
@@ -3702,7 +3865,7 @@ impl GmParseTest {
             match &(crate::core::game::trpg::gm::parse_gm_json(Some(
                 ("{\"narration\": \"x\"}").to_string(),
             ))) {
-                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
+                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Dict(vec![(
@@ -3716,7 +3879,7 @@ impl GmParseTest {
             match &(crate::core::game::trpg::gm::parse_gm_json(Some(
                 ("前置き\n```json\n{\"a\": 1}\n```").to_string(),
             ))) {
-                Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
+                Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Dict(vec![(
@@ -3730,7 +3893,7 @@ impl GmParseTest {
             let __v = match &(crate::core::game::trpg::gm::parse_gm_json(Some(
                 ("json ではない").to_string(),
             ))) {
-                Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
+                Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -3743,7 +3906,7 @@ impl GmParseTest {
         };
         {
             let __v = match &(crate::core::game::trpg::gm::parse_gm_json({ None })) {
-                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
+                Some(__pyv_27) => __xlate_py_from_json((__pyv_27)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -3757,7 +3920,8 @@ impl GmParseTest {
     }
     pub fn test_fallback_resolution_shape(&mut self) {
         let mut session = _session("modern_mystery");
-        let mut outcome = gm.fallback_resolution(session, session.declarations);
+        let mut outcome =
+            crate::core::game::trpg::gm::fallback_resolution(session, session.declarations);
         for key in {
             let __t = ((
                 "narration".to_string(),
@@ -3784,7 +3948,8 @@ impl GmParseTest {
     }
     pub fn test_resolve_context_hides_locked_clue_text_and_npc_secrets(&mut self) {
         let mut session = _session("modern_mystery");
-        let mut messages = gm.build_resolve_messages(session, vec![], vec![]);
+        let mut messages =
+            crate::core::game::trpg::gm::build_resolve_messages(session, vec![], vec![]);
         let mut context = messages[1 as usize]["content"];
         let mut scenario = session.scenario;
         let mut locked_text = scenario["clues"][0 as usize]["text"];
@@ -3839,11 +4004,34 @@ impl StoreTest {
     pub fn test_roundtrip(&mut self) {
         // import tempfile (mapped)
         // import pathlib (mapped)
-        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_16.name();
+        let __td_28 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_28.name();
         let mut store = CharacterStore::new(std::path::PathBuf::from(tmp).join("chars.json"));
         let mut pack = get_pack("modern_mystery");
-        let mut character = system.create_character();
+        let mut character = crate::core::game::trpg::system::create_character(
+            "A".to_string(),
+            "探偵".to_string(),
+            "".to_string(),
+            pack,
+            (),
+            { None },
+            Some(
+                {
+                    let __t = (crate::core::game::trpg::system::ABILITIES);
+                    vec![
+                        __t.0.clone(),
+                        __t.1.clone(),
+                        __t.2.clone(),
+                        __t.3.clone(),
+                        __t.4.clone(),
+                        __t.5.clone(),
+                    ]
+                    .into_iter()
+                }
+                .map(|name| (name.to_string(), 50))
+                .collect::<std::collections::HashMap<_, _>>(),
+            ),
+        );
         store.put(111, character);
         let mut reloaded = CharacterStore::new(std::path::PathBuf::from(tmp).join("chars.json"));
         __xlate_assert_eq(
@@ -3854,7 +4042,7 @@ impl StoreTest {
         );
         {
             let __v = match &(reloaded.get(111, "fantasy".to_string())) {
-                Some(__pyv_18) => __xlate_py_from_json((__pyv_18)),
+                Some(__pyv_30) => __xlate_py_from_json((__pyv_30)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -3865,17 +4053,40 @@ impl StoreTest {
                 );
             }
         };
-        __td_16.exit();
+        __td_28.exit();
     }
     pub fn test_delete_roundtrip(&mut self) {
         // import tempfile (mapped)
         // import pathlib (mapped)
-        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_19.name();
+        let __td_31 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_31.name();
         let mut path = std::path::PathBuf::from(tmp).join("chars.json");
         let mut store = CharacterStore::new(path);
         let mut pack = get_pack("modern_mystery");
-        let mut character = system.create_character();
+        let mut character = crate::core::game::trpg::system::create_character(
+            "A".to_string(),
+            "探偵".to_string(),
+            "".to_string(),
+            pack,
+            (),
+            { None },
+            Some(
+                {
+                    let __t = (crate::core::game::trpg::system::ABILITIES);
+                    vec![
+                        __t.0.clone(),
+                        __t.1.clone(),
+                        __t.2.clone(),
+                        __t.3.clone(),
+                        __t.4.clone(),
+                        __t.5.clone(),
+                    ]
+                    .into_iter()
+                }
+                .map(|name| (name.to_string(), 50))
+                .collect::<std::collections::HashMap<_, _>>(),
+            ),
+        );
         __xlate_assert_false(
             __XlatePyVal::Bool((store.delete(111, "modern_mystery".to_string()))),
             self.__base.long_message,
@@ -3889,7 +4100,7 @@ impl StoreTest {
         );
         {
             let __v = match &(store.get(111, "modern_mystery".to_string())) {
-                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
+                Some(__pyv_33) => __xlate_py_from_json((__pyv_33)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -3907,7 +4118,7 @@ impl StoreTest {
         );
         {
             let __v = match &(CharacterStore::new(path).get(111, "modern_mystery".to_string())) {
-                Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
+                Some(__pyv_35) => __xlate_py_from_json((__pyv_35)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -3918,7 +4129,7 @@ impl StoreTest {
                 );
             }
         };
-        __td_19.exit();
+        __td_31.exit();
     }
 }
 

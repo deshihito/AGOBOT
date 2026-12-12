@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 256,
- "full": 209,
+ "full": 216,
  "partial": 6,
  "unsupported": [
   {
@@ -49,12 +49,6 @@
    "reason": "function _make_worker: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "tests/test_periodic_api_error_logging.py:63:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reminder_worker` has no rule"
-  },
-  {
    "src": "tests/test_periodic_api_error_logging.py:65:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -73,12 +67,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_periodic_api_error_logging.py:72:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reminder_worker` has no rule"
-  },
-  {
    "src": "tests/test_periodic_api_error_logging.py:74:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -95,12 +83,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_periodic_api_error_logging.py:80:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reminder_worker` has no rule"
   },
   {
    "src": "tests/test_periodic_api_error_logging.py:82:8",
@@ -127,12 +109,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_periodic_api_error_logging.py:99:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `check_panic_alerts` has no rule"
-  },
-  {
    "src": "tests/test_periodic_api_error_logging.py:101:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -151,12 +127,6 @@
    "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_periodic_api_error_logging.py:107:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `check_panic_alerts` has no rule"
-  },
-  {
    "src": "tests/test_periodic_api_error_logging.py:109:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -169,12 +139,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_periodic_api_error_logging.py:115:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `check_duo_pester` has no rule"
-  },
-  {
    "src": "tests/test_periodic_api_error_logging.py:117:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -185,12 +149,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_periodic_api_error_logging.py:123:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `check_duo_pester` has no rule"
   },
   {
    "src": "tests/test_periodic_api_error_logging.py:125:8",

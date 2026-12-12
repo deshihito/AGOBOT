@@ -18,6 +18,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -298,6 +300,11 @@ impl __XlateBytesIO {
 // UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH (core/game/hub/board_image.py:23:0)
 
 // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/hub/board_image.py:25:0)
+
+pub fn __data_FONT_PATH() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| DEFAULT_FONT_PATH)
+}
 
 pub const TILE: i64 = 64;
 
@@ -820,7 +827,6 @@ pub const LOVELETTER_COLORS: &[(i64, (i64, i64, i64))] = &[
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FONT_PATH = DEFAULT_FONT_PATH;
         let (mut MENDOU_TILE_W, mut MENDOU_TILE_H) = (104, 64);
         let (mut LOVELETTER_W, mut LOVELETTER_H) = (132, 184);
     })) {

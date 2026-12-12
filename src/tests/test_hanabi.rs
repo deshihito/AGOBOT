@@ -2736,9 +2736,26 @@ impl HanabiFlowTest {
     pub fn test_hint_marks_all_matching_and_costs_token(&mut self) {
         let mut g = rigged_game();
         let mut result = g.hint(10, 20, "number".to_string(), 1);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("ok")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ok")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("count")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((g.hints) as i128),
@@ -2797,8 +2814,15 @@ impl HanabiFlowTest {
     pub fn test_hint_no_match_rejected_without_cost(&mut self) {
         let mut g = rigged_game();
         let mut result = g.hint(10, 20, "number".to_string(), 4);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((result)
+                    .get("ok")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ok")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((g.hints) as i128),
@@ -2813,7 +2837,16 @@ impl HanabiFlowTest {
     pub fn test_play_success_and_miss(&mut self) {
         let mut g = rigged_game();
         let mut result = g.play(10, 0);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("success")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "success")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (g.piles
@@ -2826,11 +2859,27 @@ impl HanabiFlowTest {
             None,
         );
         result = g.play(20, 0);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("success")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "success")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut g2 = rigged_game();
         result = g2.play(10, 1);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((result)
+                    .get("success")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "success")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((g2.fuse) as i128),
@@ -2841,12 +2890,28 @@ impl HanabiFlowTest {
     }
     pub fn test_discard_restores_hint_and_blocked_when_full(&mut self) {
         let mut g = rigged_game();
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((g.discard(10, 0))
+                    .get("ok")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ok")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
         g.hints = 5;
         let mut result = g.discard(10, 0);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("ok")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ok")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int((g.hints) as i128),
             __XlatePyVal::Int((6) as i128),
@@ -2863,7 +2928,16 @@ impl HanabiFlowTest {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
                 .clone()[0 as usize] = ("青".to_string(), 5);
             let mut result = g.play(actor, 0);
-            todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
+            __xlate_assert_false(
+                __xlate_py_from_json(
+                    &((result)
+                        .get("success")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "success")))
+                        .clone()),
+                ),
+                self.__base.long_message,
+                None,
+            );
         }
         __xlate_assert_eq(
             __XlatePyVal::Int((g.fuse) as i128),

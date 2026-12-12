@@ -2,8 +2,8 @@
  "source": "tests/test_uno_board.py",
  "from": "python",
  "to": "rust",
- "total": 314,
- "full": 296,
+ "total": 315,
+ "full": 302,
  "partial": 10,
  "unsupported": [
   {
@@ -23,36 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `new` has no rule"
-  },
-  {
-   "src": "tests/test_uno_board.py:94:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `draw_card` has no rule"
-  },
-  {
-   "src": "tests/test_uno_board.py:95:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_uno_board.py:95:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `draw_card` has no rule"
-  },
-  {
-   "src": "tests/test_uno_board.py:96:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_uno_board.py:96:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `draw_card` has no rule"
   }
  ],
  "partial_notes": [

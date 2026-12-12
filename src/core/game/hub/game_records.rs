@@ -260,6 +260,105 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
     let __digits = if __neg { &__int_part[1..] } else { __int_part };
@@ -1375,14 +1474,14 @@ impl GameRecordsStore {
     }
     pub fn flush(&self) {
         let __lock_0 = {
-            let __l = self._lock;
+            let __l = (self._lock).clone();
             __l.acquire();
-            __l
+            __XlateLockGuard { lock: __l }
         };
         let mut payload = self._data.clone();
         self._dirty = 0;
         self._last_flush = __xlate_monotonic();
-        __lock_0.release();
+        drop(__lock_0);
         {
             match std::fs::create_dir_all(
                 &self
@@ -1603,7 +1702,7 @@ pub fn __global__shared() -> &'static std::sync::Mutex<Option<GameRecordsStore>>
 
 pub fn shared() -> GameRecordsStore {
     if __global__shared().lock().unwrap().clone().is_none() {
-        *__global__shared().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+        *__global__shared().lock().unwrap() = Some(GameRecordsStore::new((), 20, 60.0));
     }
     (__global__shared().lock().unwrap().clone()).unwrap()
 }
@@ -1770,7 +1869,7 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("game_records.json".to_string());
-        let mut _STRAY_PATH = data_paths.stray_path(
+        let mut _STRAY_PATH = crate::core::support::data_paths::stray_path(
             std::env::current_exe()
                 .unwrap()
                 .parent()
@@ -1780,7 +1879,7 @@ pub fn main() {
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
                 .join("game_records.py"),
-            "game_records.json",
+            "game_records.json".to_string(),
         );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

@@ -2176,8 +2176,11 @@ impl SpeechDetectorTest {
             let _ = &self;
             SpeechDetectorTest::pcm_frame(700, 180)
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((frame).len() as i64) as i128),
+            __XlatePyVal::Int((FRAME_BYTES * 6) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut detector = SpeechDetector::new(2);
         __xlate_assert_false(

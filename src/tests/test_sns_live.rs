@@ -2406,6 +2406,7 @@ impl LiveMessageTest {
             { None },
             { None },
             { None },
+            (),
         );
         let mut view = SnsNotifyMessage(sub, item, 777);
         let mut texts = self._texts(view);
@@ -2450,6 +2451,7 @@ impl LiveMessageTest {
             { None },
             { None },
             { None },
+            (),
         );
         let mut view = SnsNotifyMessage(sub, item, ());
         let mut texts = self._texts(view);

@@ -2,8 +2,8 @@
  "source": "tests/test_quiz.py",
  "from": "python",
  "to": "rust",
- "total": 291,
- "full": 270,
+ "total": 326,
+ "full": 314,
  "partial": 6,
  "unsupported": [
   {
@@ -13,55 +13,7 @@
    "reason": "project import `core.game.quiz.quiz_bank` has unresolved symbol(s): BankQuizSource"
   },
   {
-   "src": "tests/test_quiz.py:18:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `BankQuizSource` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_quiz.py:19:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_quiz.py:19:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_questions` has no rule"
-  },
-  {
-   "src": "tests/test_quiz.py:23:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_quiz.py:25:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_quiz.py:26:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_quiz.py:54:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_quiz.py:55:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_quiz.py:60:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -80,12 +32,6 @@
   },
   {
    "src": "tests/test_quiz.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_quiz.py:75:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -2,9 +2,9 @@
  "source": "tests/test_ai_provider_router.py",
  "from": "python",
  "to": "rust",
- "total": 535,
- "full": 475,
- "partial": 12,
+ "total": 695,
+ "full": 639,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_ai_provider_router.py:7:0",
@@ -163,10 +163,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ai_provider_router.py:102:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_ai_provider_router.py:109:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_ai_provider_router.py:111:8",
@@ -199,31 +199,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ai_provider_router.py:133:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:141:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_ai_provider_router.py:142:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:150:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:169:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -242,18 +218,6 @@
   },
   {
    "src": "tests/test_ai_provider_router.py:173:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:186:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:196:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -281,18 +245,6 @@
    "node": "DictLit",
    "rule": "py-dict-unpack",
    "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:228:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:242:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
   }
  ],
  "partial_notes": [
@@ -333,7 +285,19 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_ai_provider_router.py:108:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_ai_provider_router.py:112:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:141:25",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
@@ -345,7 +309,19 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_ai_provider_router.py:169:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_ai_provider_router.py:174:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:196:25",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

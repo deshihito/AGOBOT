@@ -360,6 +360,105 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
     total_us: i128,
@@ -391,11 +490,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -1301,14 +1432,14 @@ impl UsageStatsStore {
     }
     pub fn flush(&self) {
         let __lock_0 = {
-            let __l = self._lock;
+            let __l = (self._lock).clone();
             __l.acquire();
-            __l
+            __XlateLockGuard { lock: __l }
         };
         let mut payload = self._data.clone();
         self._dirty = 0;
         self._last_flush = __xlate_monotonic();
-        __lock_0.release();
+        drop(__lock_0);
         {
             match std::fs::create_dir_all(
                 &self
@@ -1405,9 +1536,9 @@ impl UsageStatsStore {
             }
         });
         let __lock_5 = {
-            let __l = self._lock;
+            let __l = (self._lock).clone();
             __l.acquire();
-            __l
+            __XlateLockGuard { lock: __l }
         };
         let mut bucket = if kind.as_str() == "commands" {
             (self._data)
@@ -1519,7 +1650,7 @@ impl UsageStatsStore {
             // UNIMPLEMENTED: statement Delete is not supported in v1 (core/support/usage_stats/usage_stats.py:189:16)
         }
         self._dirty += 1;
-        __lock_5.release();
+        drop(__lock_5);
         self._maybe_flush();
     }
     pub fn record_command(&self, name: String, now: Option<__XlateDatetime>) {
@@ -1530,9 +1661,9 @@ impl UsageStatsStore {
     }
     pub fn reset(&self, now: Option<__XlateDatetime>) {
         let __lock_6 = {
-            let __l = self._lock;
+            let __l = (self._lock).clone();
             __l.acquire();
-            __l
+            __XlateLockGuard { lock: __l }
         };
         self._data = _empty_data({
             let __v = (now).clone();
@@ -1543,17 +1674,17 @@ impl UsageStatsStore {
             }
         });
         self._dirty = 0;
-        __lock_6.release();
+        drop(__lock_6);
         self.flush();
     }
     pub fn snapshot(&self) -> Value {
         let __lock_7 = {
-            let __l = self._lock;
+            let __l = (self._lock).clone();
             __l.acquire();
-            __l
+            __XlateLockGuard { lock: __l }
         };
         return self._data.clone();
-        __lock_7.release();
+        drop(__lock_7);
     }
 }
 
@@ -1605,7 +1736,7 @@ pub fn format_top_lines(counts: HashMap<String, i64>, limit: i64, label_for: &Va
         .iter()
         .cloned()
         .enumerate()
-        .map(|(__i, __x)| (__i as i64 + 0, __x))
+        .map(|(__i, __x)| (__i as i64 + 1, __x))
     {
         let mut label = "";
         if label_for.is_some() {
@@ -1634,7 +1765,7 @@ pub fn __global__default_store() -> &'static std::sync::Mutex<Option<UsageStatsS
 
 pub fn get_store() -> UsageStatsStore {
     if __global__default_store().lock().unwrap().clone().is_none() {
-        *__global__default_store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+        *__global__default_store().lock().unwrap() = Some(UsageStatsStore::new((), 100, 300.0));
     }
     (__global__default_store().lock().unwrap().clone()).unwrap()
 }
@@ -1858,7 +1989,7 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("usage_stats.json".to_string());
-        let mut _STRAY_PATH = data_paths.stray_path(
+        let mut _STRAY_PATH = crate::core::support::data_paths::stray_path(
             std::env::current_exe()
                 .unwrap()
                 .parent()
@@ -1868,7 +1999,7 @@ pub fn main() {
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
                 .join("usage_stats.py"),
-            "usage_stats.json",
+            "usage_stats.json".to_string(),
         );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

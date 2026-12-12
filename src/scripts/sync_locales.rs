@@ -3767,8 +3767,9 @@ pub fn commit_and_push(paths: Vec<PathBuf>, message: String, push: bool, remote:
             true,
         )
         .stdout
-        .strip();
-        if !(branch) {
+        .trim()
+        .to_string();
+        if !(!(branch).is_empty()) {
             __xlate_raise(
                 "RuntimeError",
                 format!("{}", "Refusing to push from a detached HEAD"),

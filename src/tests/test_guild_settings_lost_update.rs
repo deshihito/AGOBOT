@@ -3250,7 +3250,7 @@ impl LoadOneTest {
             None,
         );
         db.release();
-        (store.flush()).await;
+        (store.flush(5.0)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

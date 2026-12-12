@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 314,
- "full": 264,
+ "full": 267,
  "partial": 7,
  "unsupported": [
   {
@@ -37,22 +37,10 @@
    "reason": "function `owner` has unannotated parameter(s): uid"
   },
   {
-   "src": "tests/test_coordinate_order.py:47:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `cog.BoardPanel` has no rule"
-  },
-  {
    "src": "tests/test_coordinate_order.py:47:31",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:67:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `cog.SudokuView` has no rule"
   },
   {
    "src": "tests/test_coordinate_order.py:67:30",
@@ -71,12 +59,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pick` has no rule"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:80:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `cog.NonogramView` has no rule"
   },
   {
    "src": "tests/test_coordinate_order.py:80:32",

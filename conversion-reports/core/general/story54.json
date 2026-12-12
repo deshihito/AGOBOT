@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 317,
  "full": 291,
- "partial": 2,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/general/story54.py:12:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _miq_load_font"
-  },
-  {
-   "src": "core/general/story54.py:43:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
   },
   {
    "src": "core/general/story54.py:62:4",

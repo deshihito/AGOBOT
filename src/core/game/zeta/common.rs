@@ -407,8 +407,10 @@ pub fn main() {
                 crate::core::support::data_paths::data_path("zetamodoki_custom.json".to_string())
             }
         });
-        let mut STRAY_CUSTOM_FILE =
-            data_paths.stray_path(std::path::PathBuf::from(file!()), "zetamodoki_custom.json");
+        let mut STRAY_CUSTOM_FILE = crate::core::support::data_paths::stray_path(
+            std::path::PathBuf::from(file!()),
+            "zetamodoki_custom.json".to_string(),
+        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

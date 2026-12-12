@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 201,
- "full": 162,
+ "full": 168,
  "partial": 11,
  "unsupported": [
   {
@@ -19,12 +19,6 @@
    "reason": "project import `game_fakes` has unresolved symbol(s): fast_time, real_sleep"
   },
   {
-   "src": "tests/test_babanuki_flow.py:19:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `b.make_deck` has no rule"
-  },
-  {
    "src": "tests/test_babanuki_flow.py:21:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -35,12 +29,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_babanuki_flow.py:27:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `b.discard_pairs` has no rule"
   },
   {
    "src": "tests/test_babanuki_flow.py:28:8",
@@ -55,22 +43,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_babanuki_flow.py:30:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `b.discard_pairs` has no rule"
-  },
-  {
    "src": "tests/test_babanuki_flow.py:31:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_babanuki_flow.py:37:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
   },
   {
    "src": "tests/test_babanuki_flow.py:38:49",
@@ -109,12 +85,6 @@
    "reason": "method `index` has no rule"
   },
   {
-   "src": "tests/test_babanuki_flow.py:50:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `draw` has no rule"
-  },
-  {
    "src": "tests/test_babanuki_flow.py:51:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -137,12 +107,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_babanuki_flow.py:55:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `draw` has no rule"
   },
   {
    "src": "tests/test_babanuki_flow.py:56:8",

@@ -2,8 +2,8 @@
  "source": "tests/test_game_v2.py",
  "from": "python",
  "to": "rust",
- "total": 250,
- "full": 224,
+ "total": 252,
+ "full": 228,
  "partial": 10,
  "unsupported": [
   {
@@ -61,19 +61,7 @@
    "reason": "unknown function `assert_within_limits` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game_v2.py:35:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_game_v2.py:52:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_v2.py:53:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

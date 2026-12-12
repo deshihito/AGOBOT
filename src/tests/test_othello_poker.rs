@@ -2114,7 +2114,7 @@ impl OthelloTest {
     pub fn test_legal_moves_are_drawn_on_board(&mut self) {
         let mut board = new_board();
         let mut r#move = legal_moves(board, BLACK)[0 as usize];
-        let mut plain = Image.open(render_board_image(board)).convert("RGBA");
+        let mut plain = Image.open(render_board_image(board, ())).convert("RGBA");
         let mut labelled = Image
             .open(render_board_image(board, vec![r#move]))
             .convert("RGBA");
@@ -2198,7 +2198,7 @@ impl OthelloSelectTest {
         __errs
     }
     pub async fn test_select_places_the_corresponding_legal_move(&mut self) {
-        let mut game = OthelloGame(1, 1, 1);
+        let mut game = OthelloGame::new(1, 1, 1, "human", 5);
         let mut black = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
@@ -2256,7 +2256,7 @@ impl OthelloSelectTest {
         );
     }
     pub async fn test_other_players_cannot_use_select(&mut self) {
-        let mut game = OthelloGame(1, 1, 1);
+        let mut game = OthelloGame::new(1, 1, 1, "human", 5);
         let mut black = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
@@ -2307,7 +2307,7 @@ impl OthelloSelectTest {
         );
     }
     pub async fn test_stale_select_during_cpu_turn_is_rejected_without_exception(&mut self) {
-        let mut game = OthelloGame(1, 1, 1);
+        let mut game = OthelloGame::new(1, 1, 1, "cpu", 5);
         let mut black = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (

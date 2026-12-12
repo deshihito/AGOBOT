@@ -2704,7 +2704,7 @@ impl FillAndRolesTest {
         __errs
     }
     pub fn test_virtual_player_is_clearly_ai(&mut self) {
-        let mut vp = crate::core::game::jinrou::ai_fill::VirtualPlayer::new(-5, "ルル");
+        let mut vp = crate::core::game::jinrou::ai_fill::VirtualPlayer::new(-5, "ルル".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2885,7 +2885,7 @@ impl ContextIsolationTest {
             .iter()
             .cloned()
             .filter(|p| {
-                ai_fill.is_ai(game, p.id)
+                crate::core::game::jinrou::ai_fill::is_ai(game, p.id)
                     && (game.roles)
                         .get((p.id) as usize)
                         .unwrap_or_else(|| {
@@ -2900,7 +2900,11 @@ impl ContextIsolationTest {
             .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut ctx = ai_fill.build_context(game, villager.id, "discussion");
+        let mut ctx = crate::core::game::jinrou::ai_fill::build_context(
+            game,
+            villager.id,
+            "discussion".to_string(),
+        );
         __xlate_assert_not_in(
             __XlatePyVal::Str(("roles").to_string()),
             __XlatePyVal::Set(
@@ -2926,7 +2930,7 @@ impl ContextIsolationTest {
         let mut game = make_ai_game(2, 7);
         let mut seer = role_of(game, "占い師");
         let mut wolf = role_of(game, "人狼");
-        ai_fill._set_seer_action(game, seer.id, wolf.id);
+        crate::core::game::jinrou::ai_fill::_set_seer_action(game, seer.id, wolf.id);
         let mut villager = game
             .players
             .iter()
@@ -2948,14 +2952,23 @@ impl ContextIsolationTest {
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut ctx_text =
-            serde_json::to_string(&ai_fill.build_context(game, villager.id, "vote")).unwrap();
+            serde_json::to_string(&crate::core::game::jinrou::ai_fill::build_context(
+                game,
+                villager.id,
+                "vote".to_string(),
+            ))
+            .unwrap();
         __xlate_assert_not_in(
             __XlatePyVal::Str(("divine_results\": [{\"day\"").to_string()),
             __XlatePyVal::Str((ctx_text.replace(&" ", &"")).to_string()),
             self.__base.long_message,
             None,
         );
-        let mut seer_ctx = ai_fill.build_context(game, seer.id, "discussion");
+        let mut seer_ctx = crate::core::game::jinrou::ai_fill::build_context(
+            game,
+            seer.id,
+            "discussion".to_string(),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2980,7 +2993,11 @@ impl ContextIsolationTest {
             })
             .map(|p| *p)
             .collect::<Vec<_>>();
-        let mut ctx = ai_fill.build_context(game, __xlate_index(&wolves, 0 as i64).id, "night");
+        let mut ctx = crate::core::game::jinrou::ai_fill::build_context(
+            game,
+            __xlate_index(&wolves, 0 as i64).id,
+            "night".to_string(),
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -3032,9 +3049,9 @@ impl ParseResponseTest {
         __errs
     }
     pub fn test_valid_json(&mut self) {
-        let mut out = ai_fill.parse_response(
-            "{\"speech\": \"あの人が怪しい\", \"memo\": \"様子見\"}",
-            "discussion",
+        let mut out = crate::core::game::jinrou::ai_fill::parse_response(
+            Some(("{\"speech\": \"あの人が怪しい\", \"memo\": \"様子見\"}").to_string()),
+            "discussion".to_string(),
             vec!["A".to_string(), "B".to_string()],
         );
         todo!(
@@ -3042,8 +3059,8 @@ impl ParseResponseTest {
         );
     }
     pub fn test_fenced_json_and_truncation(&mut self) {
-        let mut out = ai_fill.parse_response(
-            format!(
+        let mut out = crate::core::game::jinrou::ai_fill::parse_response(
+            Some(format!(
                 "{}{}",
                 format!(
                     "{}{}",
@@ -3051,8 +3068,8 @@ impl ParseResponseTest {
                     ("あ").repeat((200).max(0) as usize)
                 ),
                 "\"}\n```"
-            ),
-            "discussion",
+            )),
+            "discussion".to_string(),
             vec![],
         );
         __xlate_assert_eq(
@@ -3066,9 +3083,9 @@ impl ParseResponseTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        let mut out = ai_fill.parse_response(
-            "{\"target_name\": \"B\"}",
-            "vote",
+        let mut out = crate::core::game::jinrou::ai_fill::parse_response(
+            Some(("{\"target_name\": \"B\"}").to_string()),
+            "vote".to_string(),
             vec!["A".to_string(), "B".to_string()],
         );
         todo!(
@@ -3128,7 +3145,11 @@ impl FallbackTest {
     pub fn test_fallback_speech_names_a_suspect(&mut self) {
         let mut game = make_ai_game(2, 7);
         let mut speaker = __xlate_index(&game.alive_players, 2 as i64);
-        let mut speech = ai_fill.fallback_speech(game, speaker.id);
+        let mut speech = crate::core::game::jinrou::ai_fill::fallback_speech(
+            game,
+            speaker.id,
+            Some(__XlateRandom::new_seeded(3)),
+        );
         let mut others = game
             .alive_players
             .iter()
@@ -3324,7 +3345,7 @@ impl OrchestrationFallbackTest {
             None,
         );
         for p in game.players {
-            if ai_fill.is_ai(game, p.id)
+            if crate::core::game::jinrou::ai_fill::is_ai(game, p.id)
                 && ("占い師".to_string(), "騎士".to_string()).contains(
                     &(game.roles)
                         .get((p.id) as usize)
@@ -3338,7 +3359,7 @@ impl OrchestrationFallbackTest {
             }
         }
         for p in game.players {
-            if ai_fill.is_ai(game, p.id) {
+            if crate::core::game::jinrou::ai_fill::is_ai(game, p.id) {
                 let mut voted = ((game.voted_count)
                     .get((p.id) as usize)
                     .unwrap_or_else(|| {
@@ -3548,8 +3569,9 @@ impl SnapshotAiTest {
         ]);
         let mut seer = role_of(game, "占い師");
         let mut wolf = role_of(game, "人狼");
-        ai_fill._set_seer_action(game, seer.id, wolf.id);
-        let mut state = jinrou_snapshot.build_state(game, "day_start");
+        crate::core::game::jinrou::ai_fill::_set_seer_action(game, seer.id, wolf.id);
+        let mut state =
+            crate::core::game::jinrou::jinrou_snapshot::build_state(game, "day_start".to_string());
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         serde_json::to_string(&state).unwrap();
         let mut ai_refs = state["players"]

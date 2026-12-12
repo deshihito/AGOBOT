@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 1253,
- "full": 1193,
+ "full": 1194,
  "partial": 19,
  "unsupported": [
   {
@@ -221,12 +221,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:497:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_record_rta_event` has no rule"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:500:8",

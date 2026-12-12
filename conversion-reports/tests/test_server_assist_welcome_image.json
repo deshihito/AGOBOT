@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_welcome_image.py",
  "from": "python",
  "to": "rust",
- "total": 305,
- "full": 266,
+ "total": 314,
+ "full": 278,
  "partial": 19,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:148:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_card_font` has no rule"
   },
   {
    "src": "tests/test_server_assist_welcome_image.py:149:8",
@@ -95,18 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `tobytes` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:168:17",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:169:17",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_server_assist_welcome_image.py:176:0",

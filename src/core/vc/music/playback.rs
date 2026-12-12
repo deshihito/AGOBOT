@@ -1465,7 +1465,11 @@ impl PlaybackMixin {
             ),
         );
         (r.defer(false)).await;
-        let mut embed = we();
+        let mut embed = we(
+            { None },
+            Some("チャンネル内音声リスト".to_string()),
+            16777215,
+        );
         let mut lines = vec![];
         // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (core/vc/music/playback.py:644:8)
         let mut desc = format!(

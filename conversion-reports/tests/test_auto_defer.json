@@ -2,8 +2,8 @@
  "source": "tests/test_auto_defer.py",
  "from": "python",
  "to": "rust",
- "total": 349,
- "full": 277,
+ "total": 353,
+ "full": 283,
  "partial": 23,
  "unsupported": [
   {
@@ -259,18 +259,6 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_auto_defer.py:236:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `send_or_followup` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_auto_defer.py:238:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `send_or_followup` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_auto_defer.py:247:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -280,7 +268,7 @@
    "src": "tests/test_auto_defer.py:255:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope"
   },
   {
    "src": "tests/test_auto_defer.py:265:22",

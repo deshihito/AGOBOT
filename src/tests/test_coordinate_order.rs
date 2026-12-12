@@ -2656,7 +2656,7 @@ impl MinesweeperOrderTest {
     pub fn test_x_select_above_y_select(&mut self) {
         // project import `core.game.minesweeper.cog` resolved via crate::
         use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
-        let mut panel = cog.BoardPanel(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), owner(4242), MinesweeperBoard::new("easy".to_string(), __XlateRandom::new_seeded(0)));
+        let mut panel = crate::core::game::minesweeper::cog::BoardPanel::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), owner(4242), MinesweeperBoard::new("easy".to_string(), __XlateRandom::new_seeded(0)));
         let mut placeholders = select_placeholders(panel);
         __xlate_assert_true(
             __XlatePyVal::Bool((__xlate_index(&placeholders, 0 as i64).starts_with(&"X"))),
@@ -2743,7 +2743,7 @@ impl SudokuOrderTest {
         // project import `core.game.sudoku.cog` resolved via crate::
         use crate::core::game::sudoku::sudoku::generate;
         let (mut puzzle, mut solution) = generate(__XlateRandom::new_seeded(1), "easy".to_string());
-        let mut view = cog.SudokuView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), owner(4242), puzzle, solution, "easy");
+        let mut view = crate::core::game::sudoku::cog::SudokuView::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), owner(4242), puzzle, solution, "easy".to_string());
         let mut placeholders = select_placeholders(view);
         __xlate_assert_true(
             __XlatePyVal::Bool((__xlate_index(&placeholders, 0 as i64).starts_with(&"X"))),
@@ -2802,7 +2802,7 @@ impl NonogramOrderTest {
         // project import `core.game.nonogram.cog` resolved via crate::
         use crate::core::game::nonogram::nonogram::NonogramPuzzle;
         let mut puzzle = NonogramPuzzle.pick("5x5");
-        let mut view = cog.NonogramView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), owner(4242), puzzle);
+        let mut view = crate::core::game::nonogram::cog::NonogramView::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), owner(4242), puzzle);
         let mut placeholders = select_placeholders(view);
         __xlate_assert_true(
             __XlatePyVal::Bool((__xlate_index(&placeholders, 0 as i64).starts_with(&"X"))),

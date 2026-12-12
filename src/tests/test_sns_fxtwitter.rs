@@ -2522,6 +2522,7 @@ impl SnsMetricsTextTest {
             Some(131668),
             Some(333),
             Some(32),
+            (),
         );
         __xlate_assert_eq(
             match &(sns_metrics_text(item)) {
@@ -2545,6 +2546,7 @@ impl SnsMetricsTextTest {
             Some(5),
             Some(0),
             Some(0),
+            (),
         );
         __xlate_assert_eq(
             match &(sns_metrics_text(item)) {
@@ -2568,6 +2570,7 @@ impl SnsMetricsTextTest {
             Some(12),
             { None },
             { None },
+            (),
         );
         __xlate_assert_eq(
             match &(sns_metrics_text(item)) {
@@ -2592,6 +2595,7 @@ impl SnsMetricsTextTest {
                 { None },
                 { None },
                 { None },
+                (),
             ))) {
                 Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                 None => __XlatePyVal::Null,
@@ -2617,6 +2621,7 @@ impl SnsMetricsTextTest {
             Some(0),
             Some(0),
             Some(0),
+            (),
         );
         {
             let __v = match &(sns_metrics_text(item)) {
@@ -2709,7 +2714,40 @@ impl XNotifyMessageTest {
         todo!("UNIMPLEMENTED: method `_gallery_urls` has unannotated parameter `view`")
     }
     pub fn test_message_with_photos_and_metrics(&mut self) {
-        let mut item = SnsItem::new();
+        let mut item = SnsItem::new(
+            "3001".to_string(),
+            ("with photos").to_string(),
+            "https://x.com/jack/status/3001".to_string(),
+            "".to_string(),
+            { None },
+            { None },
+            false,
+            Some(131668),
+            Some(333),
+            Some(32),
+            (
+                SnsMedia::new(
+                    "photo".to_string(),
+                    FX_PHOTO1
+                        .iter()
+                        .find(|(__k, _)| *__k == "url")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url")))
+                        .to_string(),
+                    { None },
+                ),
+                SnsMedia::new(
+                    "photo".to_string(),
+                    FX_PHOTO2
+                        .iter()
+                        .find(|(__k, _)| *__k == "url")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url")))
+                        .to_string(),
+                    { None },
+                ),
+            ),
+        );
         let mut view = SnsNotifyMessage(XNotifyMessageTest::__classvar_SUB(), item, ());
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -2756,7 +2794,37 @@ impl XNotifyMessageTest {
         );
     }
     pub fn test_message_with_video_uses_playable_url(&mut self) {
-        let mut item = SnsItem::new();
+        let mut item = SnsItem::new(
+            "3002".to_string(),
+            ("with video").to_string(),
+            "https://x.com/jack/status/3002".to_string(),
+            "".to_string(),
+            { None },
+            { None },
+            false,
+            Some(5),
+            Some(0),
+            Some(0),
+            (SnsMedia::new(
+                "video".to_string(),
+                FX_VIDEO
+                    .iter()
+                    .find(|(__k, _)| *__k == "url")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url")))
+                    .to_string(),
+                Some(
+                    FX_VIDEO
+                        .iter()
+                        .find(|(__k, _)| *__k == "thumbnail_url")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("{:?}", "thumbnail_url"))
+                        })
+                        .to_string(),
+                ),
+            ),),
+        );
         let mut view = SnsNotifyMessage(XNotifyMessageTest::__classvar_SUB(), item, ());
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -2789,6 +2857,7 @@ impl XNotifyMessageTest {
             { None },
             { None },
             { None },
+            (),
         );
         let mut view = SnsNotifyMessage(XNotifyMessageTest::__classvar_SUB(), item, ());
         __xlate_assert_eq(
@@ -3123,14 +3192,38 @@ impl FxFetcherTest {
             .unwrap(),
         ));
         let mut found = (fetcher.lookup("x".to_string(), "@Jack".to_string())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((found)
+                    .get("key")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("jack").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((found)
+                    .get("uid")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "uid")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("12").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((found)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("jack dorsey").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3330,13 +3423,12 @@ impl FxBaseTest {
     pub fn test_default_base(&mut self) {
         let mut old = {
             let __k = "FXTWITTER_API_BASE".to_string();
-            let __d = ().to_string();
             match std::env::var(&__k) {
                 Ok(__v) => {
                     std::env::remove_var(&__k);
-                    __v
+                    Some(__v)
                 }
-                Err(_) => __d,
+                Err(_) => None,
             }
         };
         {
@@ -3374,13 +3466,12 @@ impl FxBaseTest {
             if old.is_none() {
                 {
                     let __k = "FXTWITTER_API_BASE".to_string();
-                    let __d = ().to_string();
                     match std::env::var(&__k) {
                         Ok(__v) => {
                             std::env::remove_var(&__k);
-                            __v
+                            Some(__v)
                         }
-                        Err(_) => __d,
+                        Err(_) => None,
                     }
                 };
             } else {

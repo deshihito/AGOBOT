@@ -2,34 +2,10 @@
  "source": "tests/test_gacha.py",
  "from": "python",
  "to": "rust",
- "total": 440,
- "full": 369,
+ "total": 447,
+ "full": 388,
  "partial": 31,
  "unsupported": [
-  {
-   "src": "tests/test_gacha.py:72:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GachaStore` has no rule"
-  },
-  {
-   "src": "tests/test_gacha.py:73:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_gacha.py:74:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_gacha.py:75:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
   {
    "src": "tests/test_gacha.py:76:12",
    "node": "Call",
@@ -41,36 +17,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gacha.py:80:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_party` has no rule"
-  },
-  {
-   "src": "tests/test_gacha.py:82:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_party` has no rule"
-  },
-  {
-   "src": "tests/test_gacha.py:83:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_pulls` has no rule"
-  },
-  {
-   "src": "tests/test_gacha.py:84:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "tests/test_gacha.py:85:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GachaStore` has no rule"
   },
   {
    "src": "tests/test_gacha.py:86:12",
@@ -215,24 +161,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gacha.py:189:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `PrisonStore` has no rule"
-  },
-  {
-   "src": "tests/test_gacha.py:190:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gacha.py:190:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `imprison` has no rule"
   },
   {
    "src": "tests/test_gacha.py:193:12",

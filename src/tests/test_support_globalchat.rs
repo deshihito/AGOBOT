@@ -7,6 +7,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2555,19 +2557,48 @@ impl RegistryTest {
         __errs
     }
     pub fn test_action_registered_in_notices_genre(&mut self) {
-        let mut values = SUPPORT_ACTIONS_BY_GENRE["notices"]
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (_label, value) = __comp_item.clone();
-                Some(value)
-            })
-            .collect::<Vec<_>>();
+        let mut values = {
+            let __v = ((SUPPORT_ACTIONS_BY_GENRE)
+                .get("notices")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notices")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter_map(|__comp_item| {
+            let (_label, value) = __comp_item.clone();
+            Some(value)
+        })
+        .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("globalchat").to_string()),
+            __XlatePyVal::List(
+                (SUPPORT_ACTIONS
+                    .iter()
+                    .map(|c| (*c).value)
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_registry_spec(&mut self) {
-        let mut spec =
-            crate::core::general::action_registry::default_registry().by_id("support:globalchat");
+        let mut spec = crate::core::general::action_registry::default_registry()
+            .by_id("support:globalchat".to_string());
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2625,7 +2656,7 @@ impl ConnectionTest {
     }
     pub fn test_toggle_uses_existing_store(&mut self) {
         let mut gc = _gc_cog(());
-        gp.set_globalchat_connection(gc, 55, true);
+        crate::core::support::globalchat::globalchat_panel::set_globalchat_connection(gc, 55, true);
         __xlate_assert_eq(
             __xlate_py_from_json(&(gc.get_attr("active_channels"))),
             __XlatePyVal::Set(vec![__XlatePyVal::Int((55) as i128)]),
@@ -2633,7 +2664,9 @@ impl ConnectionTest {
             None,
         );
         gc.get_attr("save_channels").assert_called_once();
-        gp.set_globalchat_connection(gc, 55, false);
+        crate::core::support::globalchat::globalchat_panel::set_globalchat_connection(
+            gc, 55, false,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(gc.get_attr("active_channels"))),
             __XlatePyVal::Set(vec![]),
@@ -2729,9 +2762,24 @@ impl _StoreTestCase {
         let mut tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         crate::core::support::guild_settings::set_store(Some(
-            crate::core::support::guild_settings::GuildSettings::new(KVStore::new(
+            crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new(
                 "guild_settings".to_string(),
-            )),
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                serde_json::to_value(
+                    &(std::path::PathBuf::from(&tmp.name())
+                        .join(&"kv.json")
+                        .to_string_lossy()
+                        .into_owned()),
+                )
+                .unwrap(),
+                10.0,
+                5.0,
+                60.0,
+                ((false) as f64),
+            ))),
         ));
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }

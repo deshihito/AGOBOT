@@ -2,8 +2,8 @@
  "source": "tests/test_omikuji.py",
  "from": "python",
  "to": "rust",
- "total": 1664,
- "full": 1518,
+ "total": 1665,
+ "full": 1522,
  "partial": 56,
  "unsupported": [
   {
@@ -28,7 +28,7 @@
    "src": "tests/test_omikuji.py:65:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (name, pools) escape into enclosing scope"
   },
   {
    "src": "tests/test_omikuji.py:119:8",
@@ -331,12 +331,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_omikuji.py:500:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `to_dict` has no rule"
-  },
-  {
    "src": "tests/test_omikuji.py:501:8",
    "node": "Delete",
    "rule": null,
@@ -347,12 +341,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_omikuji.py:505:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `to_dict` has no rule"
   },
   {
    "src": "tests/test_omikuji.py:506:8",
@@ -503,12 +491,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_omikuji.py:617:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_omikuji.py:618:8",

@@ -266,6 +266,50 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+struct __XlateEnvPatch {
+    saved: Vec<(String, String)>,
+}
+impl __XlateEnvPatch {
+    fn new(values: Vec<(String, String)>, clear: bool) -> Self {
+        let saved: Vec<(String, String)> = std::env::vars().collect();
+        if clear {
+            for (k, _) in &saved {
+                std::env::remove_var(k);
+            }
+        }
+        for (k, v) in &values {
+            std::env::set_var(k, v);
+        }
+        Self { saved }
+    }
+}
+fn __xlate_env_values(v: &serde_json::Value) -> Vec<(String, String)> {
+    let Some(obj) = v.as_object() else {
+        __xlate_raise(
+            "TypeError",
+            "patch.dict values must be a mapping".to_string(),
+        );
+    };
+    obj.iter()
+        .map(|(k, val)| {
+            let Some(s) = val.as_str() else {
+                __xlate_raise("TypeError", "str expected, not other type".to_string());
+            };
+            (k.clone(), s.to_string())
+        })
+        .collect()
+}
+impl Drop for __XlateEnvPatch {
+    fn drop(&mut self) {
+        let current: Vec<String> = std::env::vars().map(|(k, _)| k).collect();
+        for k in &current {
+            std::env::remove_var(k);
+        }
+        for (k, v) in &self.saved {
+            std::env::set_var(k, v);
+        }
+    }
+}
 fn __xlate_bytes_hex(__b: &[u8]) -> String {
     __b.iter().map(|__c| format!("{:02x}", __c)).collect()
 }
@@ -2602,24 +2646,241 @@ impl TokenTest {
         __errs
     }
     pub fn test_create_and_verify_roundtrip(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bg_cutout.py:47:8)
+        let __envpatch_0 = __XlateEnvPatch::new(
+            vec![("BOT_API_KEY".to_string(), _TEST_KEY.to_string())],
+            false,
+        );
+        let mut created = create_bgcut_token(
+            42,
+            "sticker".to_string(),
+            100,
+            7,
+            Some(((1700000000) as f64)),
+            Some("job123".to_string()),
+        );
+        {
+            let __v = match &(created) {
+                Some(__pyv_3) => {
+                    let __pyt_4 = (__pyv_3);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_4.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_4.1)) as i128),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        let (mut token, mut expires_at) = created;
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((token.split(".")).len() as i64) as i128),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
+        );
+        let mut payload = verify_bgcut_token(token, Some(((1700000100) as f64)));
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        drop(__envpatch_0);
     }
     pub fn test_job_id_is_random_when_omitted(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bg_cutout.py:63:8)
+        let __envpatch_7 = __XlateEnvPatch::new(
+            vec![("BOT_API_KEY".to_string(), _TEST_KEY.to_string())],
+            false,
+        );
+        let (mut t1, _) =
+            create_bgcut_token(1, "emoji".to_string(), 2, 3, Some(((1700000000) as f64)), {
+                None
+            });
+        let (mut t2, _) =
+            create_bgcut_token(1, "emoji".to_string(), 2, 3, Some(((1700000000) as f64)), {
+                None
+            });
+        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        drop(__envpatch_7);
     }
     pub fn test_expired_token_rejected(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bg_cutout.py:73:8)
+        let __envpatch_8 = __XlateEnvPatch::new(
+            vec![("BOT_API_KEY".to_string(), _TEST_KEY.to_string())],
+            false,
+        );
+        let (mut token, mut expires_at) =
+            create_bgcut_token(1, "emoji".to_string(), 2, 3, Some(((1700000000) as f64)), {
+                None
+            });
+        {
+            let __v = match &(verify_bgcut_token(token, expires_at)) {
+                Some(__pyv_10) => __xlate_py_from_json((__pyv_10)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(verify_bgcut_token(token, expires_at + 1)) {
+                Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        drop(__envpatch_8);
     }
     pub fn test_tampered_token_rejected(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bg_cutout.py:81:8)
+        let __envpatch_13 = __XlateEnvPatch::new(
+            vec![("BOT_API_KEY".to_string(), _TEST_KEY.to_string())],
+            false,
+        );
+        let (mut token, _) =
+            create_bgcut_token(1, "emoji".to_string(), 2, 3, Some(((1700000000) as f64)), {
+                None
+            });
+        let (mut head, mut payload, mut sig) = token.split(".");
+        let mut forged_payload = crate::core::general::bg_cutout::_b64url_encode(vec![
+            123u8, 34u8, 117u8, 34u8, 58u8, 57u8, 57u8, 57u8, 44u8, 34u8, 101u8, 120u8, 112u8,
+            34u8, 58u8, 57u8, 57u8, 57u8, 57u8, 57u8, 57u8, 57u8, 57u8, 57u8, 57u8, 125u8,
+        ]);
+        {
+            let __v = match &(verify_bgcut_token(
+                format!("{}.{}.{}", head, forged_payload, sig),
+                Some(((1700000100) as f64)),
+            )) {
+                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(verify_bgcut_token(
+                format!("{}.{}.AAAA", head, payload),
+                Some(((1700000100) as f64)),
+            )) {
+                Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(verify_bgcut_token("not-a-token".to_string(), { None })) {
+                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(verify_bgcut_token(
+                format!(
+                    "{}{}",
+                    format!("{}{}", format!("{}{}", "v2.", payload), "."),
+                    sig
+                ),
+                { None },
+            )) {
+                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        drop(__envpatch_13);
     }
     pub fn test_missing_key_disables_issuance(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bg_cutout.py:95:8)
+        let __envpatch_22 = __XlateEnvPatch::new(vec![], true);
+        {
+            let __v = match &(create_bgcut_token(1, "emoji".to_string(), 2, 3, { None }, { None }))
+            {
+                Some(__pyv_25) => {
+                    let __pyt_26 = (__pyv_25);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_26.0).to_string()),
+                        __XlatePyVal::Int((*(&__pyt_26.1)) as i128),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(verify_bgcut_token("v1.x.y".to_string(), { None })) {
+                Some(__pyv_28) => __xlate_py_from_json((__pyv_28)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        drop(__envpatch_22);
     }
     pub fn test_signature_matches_fast_html_scheme(&mut self) {
         // import hashlib (mapped)
         // import hmac (mapped)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bg_cutout.py:105:8)
+        let __envpatch_29 = __XlateEnvPatch::new(
+            vec![("BOT_API_KEY".to_string(), _TEST_KEY.to_string())],
+            false,
+        );
+        let (mut token, _) = create_bgcut_token(
+            5,
+            "emoji".to_string(),
+            6,
+            7,
+            Some(((1700000000) as f64)),
+            Some("j".to_string()),
+        );
+        drop(__envpatch_29);
         let (mut version, mut payload_b64, mut sig_b64) = token.split(".");
         let mut expected = hmac_mod
             .new(
@@ -2825,7 +3086,7 @@ impl FlowTest {
     pub async fn test_start_shows_purpose_panel_publicly(&mut self) {
         let mut harness = _Harness::new(());
         let mut interaction = _FakeInteraction::new(42, 7, 100);
-        (harness.__base._bgcut_start(interaction)).await;
+        (harness._bgcut_start(interaction)).await;
         let (mut args, mut kwargs) = interaction.response.send_message.call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2840,7 +3101,12 @@ impl FlowTest {
         let mut harness = _Harness::new(());
         let mut interaction = _FakeInteraction::new(42, 7, 100);
         let mut view = crate::core::general::bg_cutout::BgCutoutStartView::new(harness, 42);
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bg_cutout.py:169:8)
+        let __envpatch_30 = __XlateEnvPatch::new(
+            vec![("BOT_API_KEY".to_string(), _TEST_KEY.to_string())],
+            false,
+        );
+        (harness._bgcut_choose(interaction, "sticker".to_string(), view)).await;
+        drop(__envpatch_30);
         let (mut _args, mut ekwargs) = interaction.response.edit_message.call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2858,18 +3124,35 @@ impl FlowTest {
         };
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut token = content.split("`")[1 as usize].rsplit("/", 1)[-1 as usize];
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bg_cutout.py:182:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let __envpatch_31 = __XlateEnvPatch::new(
+            vec![("BOT_API_KEY".to_string(), _TEST_KEY.to_string())],
+            false,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut payload = verify_bgcut_token(token, { None });
+        drop(__envpatch_31);
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(payload["u"])),
+            __XlatePyVal::Int((42) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(payload["p"])),
+            __XlatePyVal::Str(("sticker").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(payload["g"])),
+            __XlatePyVal::Int((100) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(payload["c"])),
+            __XlatePyVal::Int((7) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut link_view = fkwargs["view"];
         todo!(
@@ -2886,7 +3169,9 @@ impl FlowTest {
         let mut harness = _Harness::new(());
         let mut interaction = _FakeInteraction::new(42, 7, 100);
         let mut view = crate::core::general::bg_cutout::BgCutoutStartView::new(harness, 42);
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bg_cutout.py:199:8)
+        let __envpatch_32 = __XlateEnvPatch::new(vec![], true);
+        (harness._bgcut_choose(interaction, "emoji".to_string(), view)).await;
+        drop(__envpatch_32);
         let (mut _fargs, mut fkwargs) = interaction.followup.send.call_args;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut content = if fkwargs.contains(&"content") {
@@ -2900,7 +3185,7 @@ impl FlowTest {
         let mut harness = _Harness::new(());
         harness._bgcut_last_issue[42] = serde_json::to_value(&(__xlate_monotonic())).unwrap();
         let mut interaction = _FakeInteraction::new(42, 7, 100);
-        (harness.__base._bgcut_start(interaction)).await;
+        (harness._bgcut_start(interaction)).await;
         let (mut _args, mut kwargs) = interaction.response.send_message.call_args;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -3075,7 +3360,7 @@ impl PostPlanTest {
             .into_iter()
             .collect(),
         );
-        let (mut posts, mut discards) = bgcut_result_post_plan(records);
+        let (mut posts, mut discards) = bgcut_result_post_plan(records, _NOW);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3122,7 +3407,7 @@ impl PostPlanTest {
             .into_iter()
             .collect(),
         );
-        let (mut posts, mut discards) = bgcut_result_post_plan(records);
+        let (mut posts, mut discards) = bgcut_result_post_plan(records, _NOW);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3270,7 +3555,7 @@ impl PollerTest {
         todo!("UNIMPLEMENTED: method `_install_kv` has unannotated parameter `records`")
     }
     pub fn tearDown(&mut self) {
-        bg_cutout.set_kv_factory(());
+        crate::core::general::bg_cutout::set_kv_factory(());
     }
     pub async fn test_posts_result_and_deletes_record(&mut self) {
         let mut kv = self._install_kv(serde_json::Value::Object(
@@ -3278,7 +3563,7 @@ impl PollerTest {
                 .into_iter()
                 .collect(),
         ));
-        (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
+        (self.harness._bgcut_post_pending_results(_NOW)).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.channel.sent).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -3333,7 +3618,7 @@ impl PollerTest {
             __XlatePyVal::List(
                 (kv.deleted)
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .map(|__pyv_34| __xlate_py_from_json((__pyv_34)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("job1").to_string())]),
@@ -3342,7 +3627,7 @@ impl PollerTest {
         );
         __xlate_assert_eq(
             match &(kv.records) {
-                Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
+                Some(__pyv_36) => __xlate_py_from_json((__pyv_36)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Dict(vec![]),
@@ -3363,27 +3648,27 @@ impl PollerTest {
             .into_iter()
             .collect(),
         ));
-        (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
+        (self.harness._bgcut_post_pending_results(_NOW)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (self.channel.sent)
                     .iter()
-                    .map(|__pyv_9| {
-                        let __pyt_10 = (__pyv_9);
+                    .map(|__pyv_42| {
+                        let __pyt_43 = (__pyv_42);
                         __XlatePyVal::Tuple(vec![
                             __XlatePyVal::List(
-                                (&__pyt_10.0)
+                                (&__pyt_43.0)
                                     .iter()
-                                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                                    .map(|__pyv_44| __xlate_py_from_json((__pyv_44)))
                                     .collect(),
                             ),
                             __XlatePyVal::Dict(
-                                (&__pyt_10.1)
+                                (&__pyt_43.1)
                                     .iter()
-                                    .map(|(__pyk_12, __pyv_13)| {
+                                    .map(|(__pyk_45, __pyv_46)| {
                                         (
-                                            __XlatePyVal::Str((__pyk_12).to_string()),
-                                            __xlate_py_from_json((__pyv_13)),
+                                            __XlatePyVal::Str((__pyk_45).to_string()),
+                                            __xlate_py_from_json((__pyv_46)),
                                         )
                                     })
                                     .collect(),
@@ -3400,7 +3685,7 @@ impl PollerTest {
             __XlatePyVal::List(
                 (kv.deleted)
                     .iter()
-                    .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
+                    .map(|__pyv_48| __xlate_py_from_json((__pyv_48)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("job1").to_string())]),
@@ -3418,12 +3703,12 @@ impl PollerTest {
                 .into_iter()
                 .collect(),
         ));
-        (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
+        (self.harness._bgcut_post_pending_results(_NOW)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (kv.deleted)
                     .iter()
-                    .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
+                    .map(|__pyv_50| __xlate_py_from_json((__pyv_50)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3433,7 +3718,7 @@ impl PollerTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("job1").to_string()),
             match &(kv.records) {
-                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
+                Some(__pyv_52) => __xlate_py_from_json((__pyv_52)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -3517,7 +3802,7 @@ impl RegistryTest {
     pub fn test_registry_spec_is_ai_blocked(&mut self) {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
-        let mut spec = registry.get("general:bg_cutout");
+        let mut spec = registry.get("general:bg_cutout".to_string(), { None });
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3530,7 +3815,7 @@ impl RegistryTest {
             __XlatePyVal::Set(
                 (action_registry.AI_BLOCKED_IDS)
                     .iter()
-                    .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
+                    .map(|__pyv_54| __XlatePyVal::Str((__pyv_54).to_string()))
                     .collect(),
             ),
             self.__base.long_message,

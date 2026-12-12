@@ -2,8 +2,8 @@
  "source": "code-harness/harness/cli.py",
  "from": "python",
  "to": "rust",
- "total": 403,
- "full": 353,
+ "total": 400,
+ "full": 352,
  "partial": 34,
  "unsupported": [
   {
@@ -31,12 +31,6 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "code-harness/harness/cli.py:29:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `profile` has no rule"
-  },
-  {
    "src": "code-harness/harness/cli.py:40:58",
    "node": "MethodCall",
    "rule": null,
@@ -45,8 +39,8 @@
   {
    "src": "code-harness/harness/cli.py:46:13",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AgentRunner` (no rule; not defined in this module)"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "code-harness/harness/cli.py:47:4",
@@ -95,12 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:86:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `to_dict` has no rule"
   }
  ],
  "partial_notes": [

@@ -907,6 +907,9 @@ pub fn render_blackjack_png(
         BOARD_W - 110,
         105,
         dealer_badge_text(dealer, dealer_hidden),
+        (10, 14, 28),
+        (240, 244, 252),
+        28,
     );
     let mut dealer_y = 128;
     if dealer_hidden {
@@ -1018,7 +1021,15 @@ pub fn render_blackjack_png(
         name = format!("{}{}", name, "…");
     }
     draw.text((102, BOARD_H - 62), name);
-    _draw_badge(draw, BOARD_W - 110, BOARD_H - 40, player_badge_text(player));
+    _draw_badge(
+        draw,
+        BOARD_W - 110,
+        BOARD_H - 40,
+        player_badge_text(player),
+        (10, 14, 28),
+        (240, 244, 252),
+        28,
+    );
     let mut buf = __XlateBytesIO::new(Vec::new());
     img.save(buf);
     buf.getvalue()

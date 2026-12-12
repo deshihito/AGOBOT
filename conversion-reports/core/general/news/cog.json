@@ -2,8 +2,8 @@
  "source": "core/general/news/cog.py",
  "from": "python",
  "to": "rust",
- "total": 157,
- "full": 134,
+ "total": 156,
+ "full": 133,
  "partial": 7,
  "unsupported": [
   {

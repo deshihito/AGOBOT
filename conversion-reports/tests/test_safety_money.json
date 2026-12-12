@@ -2,9 +2,9 @@
  "source": "tests/test_safety_money.py",
  "from": "python",
  "to": "rust",
- "total": 1049,
- "full": 881,
- "partial": 59,
+ "total": 1077,
+ "full": 950,
+ "partial": 60,
  "unsupported": [
   {
    "src": "tests/test_safety_money.py:21:0",
@@ -85,30 +85,6 @@
    "reason": "function `_panel_cog` has unannotated parameter(s): tmp, wallet, prison_store"
   },
   {
-   "src": "tests/test_safety_money.py:168:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `PrisonStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:169:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_money.py:169:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `imprison` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:171:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `claim_starter` has no rule"
-  },
-  {
    "src": "tests/test_safety_money.py:172:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -121,28 +97,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_money.py:177:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `release` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:178:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `claim_starter` has no rule"
-  },
-  {
    "src": "tests/test_safety_money.py:179:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:185:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `claim_starter` has no rule"
   },
   {
    "src": "tests/test_safety_money.py:186:12",
@@ -151,22 +109,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_money.py:189:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `StarterStore` has no rule"
-  },
-  {
    "src": "tests/test_safety_money.py:190:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:193:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `claim_starter` has no rule"
   },
   {
    "src": "tests/test_safety_money.py:194:12",
@@ -181,40 +127,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_money.py:203:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `StarterStore` has no rule"
-  },
-  {
    "src": "tests/test_safety_money.py:204:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_money.py:205:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cog_unload` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:206:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `StarterStore` has no rule"
-  },
-  {
    "src": "tests/test_safety_money.py:207:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:216:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_money.py:220:8",
@@ -245,42 +167,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:232:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `PrisonStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:233:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_money.py:233:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `imprison` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:236:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `show_panel` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:249:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `PrisonStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:252:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `show_panel` has no rule"
   },
   {
    "src": "tests/test_safety_money.py:269:8",
@@ -325,10 +211,16 @@
    "reason": "unknown function `PayModal` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_money.py:325:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_submit` has no rule"
+   "src": "tests/test_safety_money.py:322:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI ._value attribute is unsupported"
+  },
+  {
+   "src": "tests/test_safety_money.py:323:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI ._value attribute is unsupported"
   },
   {
    "src": "tests/test_safety_money.py:338:15",
@@ -379,24 +271,6 @@
    "reason": "unknown function `PayConfirmView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_money.py:365:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_timeout` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:379:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ItemStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:380:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
    "src": "tests/test_safety_money.py:385:16",
    "node": "Call",
    "rule": null,
@@ -407,24 +281,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `tracked_change` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_safety_money.py:396:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_money.py:396:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ItemsCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_money.py:397:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_sell` has no rule"
   },
   {
    "src": "tests/test_safety_money.py:398:12",
@@ -439,40 +295,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_money.py:401:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ItemStore` has no rule"
-  },
-  {
    "src": "tests/test_safety_money.py:402:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:407:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_money.py:407:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MarketStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:409:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply_buy` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:410:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
   },
   {
    "src": "tests/test_safety_money.py:415:16",
@@ -487,30 +313,6 @@
    "reason": "return type of `tracked_change` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_safety_money.py:426:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_money.py:426:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MarketCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_money.py:427:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `token_balance` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:428:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_sell` has no rule"
-  },
-  {
    "src": "tests/test_safety_money.py:429:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -521,18 +323,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:431:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_money.py:431:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MarketStore` has no rule"
   },
   {
    "src": "tests/test_safety_money.py:433:12",
@@ -550,25 +340,13 @@
    "src": "tests/test_safety_money.py:452:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (args, modal, interaction, kwargs, cog) escape into enclosing scope"
-  },
-  {
-   "src": "tests/test_safety_money.py:467:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_submit` has no rule"
+   "reason": "variable(s) assigned inside `with self.subTest` (args, cog, modal, interaction, kwargs) escape into enclosing scope"
   },
   {
    "src": "tests/test_safety_money.py:468:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_called_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_safety_money.py:478:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ItemStore` has no rule"
   },
   {
    "src": "tests/test_safety_money.py:482:16",
@@ -581,18 +359,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_Wallet` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_money.py:491:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_money.py:491:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ItemsCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_money.py:492:12",
@@ -613,12 +379,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_money.py:503:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ItemStore` has no rule"
-  },
-  {
    "src": "tests/test_safety_money.py:506:16",
    "node": "Function",
    "rule": "py-fn-def",
@@ -629,18 +389,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_Wallet` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_money.py:512:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_money.py:512:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ItemsCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_money.py:513:12",

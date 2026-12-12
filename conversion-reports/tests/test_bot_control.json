@@ -2,8 +2,8 @@
  "source": "tests/test_bot_control.py",
  "from": "python",
  "to": "rust",
- "total": 646,
- "full": 566,
+ "total": 677,
+ "full": 610,
  "partial": 19,
  "unsupported": [
   {
@@ -32,9 +32,9 @@
   },
   {
    "src": "tests/test_bot_control.py:66:14",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `update` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_bot_control.py:70:17",
@@ -104,12 +104,6 @@
   },
   {
    "src": "tests/test_bot_control.py:160:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_bot_control.py:165:18",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
@@ -121,12 +115,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bot_control.py:170:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_bot_control.py:171:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -134,9 +122,9 @@
   },
   {
    "src": "tests/test_bot_control.py:175:14",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `update` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_bot_control.py:179:8",
@@ -145,34 +133,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bot_control.py:184:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_bot_control.py:185:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bot_control.py:191:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_bot_control.py:193:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:197:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_bot_control.py:199:8",
@@ -182,9 +152,9 @@
   },
   {
    "src": "tests/test_bot_control.py:204:14",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `update` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_bot_control.py:208:8",
@@ -193,22 +163,10 @@
    "reason": "method `reset` has no rule"
   },
   {
-   "src": "tests/test_bot_control.py:209:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_bot_control.py:211:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:213:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_bot_control.py:215:8",
@@ -218,9 +176,9 @@
   },
   {
    "src": "tests/test_bot_control.py:222:14",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `update` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_bot_control.py:227:8",
@@ -230,9 +188,9 @@
   },
   {
    "src": "tests/test_bot_control.py:232:14",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `update` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_bot_control.py:237:8",
@@ -241,22 +199,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bot_control.py:241:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_bot_control.py:242:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:245:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_bot_control.py:246:8",
@@ -266,9 +212,9 @@
   },
   {
    "src": "tests/test_bot_control.py:250:14",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `update` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_bot_control.py:254:8",
@@ -277,22 +223,10 @@
    "reason": "method `reset` has no rule"
   },
   {
-   "src": "tests/test_bot_control.py:255:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_bot_control.py:256:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:258:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_bot_control.py:259:8",
@@ -301,22 +235,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bot_control.py:263:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_bot_control.py:264:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:267:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_bot_control.py:268:8",

@@ -4476,13 +4476,18 @@ impl PanelV2StateTest {
         // UNIMPLEMENTED: assignment to discord UI .refresh attribute is unsupported (tests/test_panel_v2.py:18:8)
         let mut wrapped = as_panel_v2(panel);
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
-        (wrapped.refresh(interaction, "保存しました")).await;
+        (wrapped.refresh(
+            interaction,
+            vec![serde_json::Value::String(("保存しました").to_string())],
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         panel
             .refresh
             .assert_awaited_once_with(interaction, "保存しました");
     }
     pub async fn test_v2_edit_payload_is_accepted_by_discord_py_serializer(&mut self) {
-        let mut wrapped = as_panel_v2(VoicePanelView(()));
+        let mut wrapped = as_panel_v2(VoicePanelView::new((), (), false, (), (), ()));
         let mut params = interaction_message_response_params();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4496,8 +4501,8 @@ impl PanelV2StateTest {
     }
     pub async fn test_normal_message_v2_edit_clears_legacy_payloads(&mut self) {
         let mut message = __XlateNamespace::new(vec![("edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut wrapped = as_panel_v2(VoicePanelView(()));
-        (edit_message_v2(message, wrapped)).await;
+        let mut wrapped = as_panel_v2(VoicePanelView::new((), (), false, (), (), ()));
+        (edit_message_v2(message, wrapped, ())).await;
         let mut payload = message.get_attr("edit").call_args.kwargs;
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -4511,7 +4516,7 @@ impl PanelV2StateTest {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_game_selection_writes_through_to_wrapped_panel(&mut self) {
-        let mut panel = GameDetailView((), "othello");
+        let mut panel = GameDetailView::new((), "othello", false, (), ());
         let mut wrapped = as_panel_v2(panel);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4522,7 +4527,7 @@ impl PanelV2StateTest {
         );
     }
     pub async fn test_voice_genre_dropdown_keeps_v2_wrapper(&mut self) {
-        let mut panel = VoicePanelView(());
+        let mut panel = VoicePanelView::new((), (), false, (), (), ());
         let mut wrapped = as_panel_v2(panel);
         let mut select = wrapped.children[0 as usize].children[1 as usize].children[0 as usize];
         select._values = vec!["connection".to_string()];
@@ -4548,7 +4553,7 @@ impl PanelV2StateTest {
         );
     }
     pub async fn test_voice_genre_dropdown_wraps_legacy_owner_fallback(&mut self) {
-        let mut panel = VoicePanelView(());
+        let mut panel = VoicePanelView::new((), (), false, (), (), ());
         let mut wrapped = as_panel_v2(panel);
         let mut select = wrapped.children[0 as usize].children[1 as usize].children[0 as usize];
         select._view = panel;
@@ -4566,7 +4571,7 @@ impl PanelV2StateTest {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_voice_action_dropdown_keeps_shortcut_builder_open(&mut self) {
-        let mut panel = VoicePanelView(());
+        let mut panel = VoicePanelView::new((), "connection", true, (), (), ());
         let mut wrapped = as_panel_v2(panel);
         let mut select = wrapped.children[0 as usize].children[2 as usize].children[0 as usize];
         select._values = vec![select.options[0 as usize].value];
@@ -4578,7 +4583,7 @@ impl PanelV2StateTest {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_support_action_dropdown_keeps_shortcut_builder_open(&mut self) {
-        let mut panel = SupportPanelView(());
+        let mut panel = SupportPanelView::new((), "moderation", true, (), (), ());
         let mut wrapped = as_panel_v2(panel);
         let mut select = wrapped.children[0 as usize].children[2 as usize].children[0 as usize];
         select._values = vec![select.options[0 as usize].value];
@@ -4858,7 +4863,7 @@ impl PanelV2MediaAndTruncationTest {
             __XlateView::new_layout(__ui_1)
         };
         let mut file = discord.File(__XlateBytesIO::new(vec![112u8, 110u8, 103u8]));
-        (edit_message_v2(message, view)).await;
+        (edit_message_v2(message, view, vec![file])).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

@@ -2,9 +2,9 @@
  "source": "tests/test_items.py",
  "from": "python",
  "to": "rust",
- "total": 791,
- "full": 640,
- "partial": 50,
+ "total": 882,
+ "full": 777,
+ "partial": 51,
  "unsupported": [
   {
    "src": "tests/test_items.py:26:0",
@@ -73,40 +73,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items.py:91:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:93:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `remove` has no rule"
-  },
-  {
    "src": "tests/test_items.py:94:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items.py:96:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `remove` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:102:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items.py:102:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
   },
   {
    "src": "tests/test_items.py:103:12",
@@ -121,46 +91,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items.py:106:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items.py:106:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
    "src": "tests/test_items.py:107:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items.py:114:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `use_item` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:115:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:116:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:117:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `use_item` has no rule"
   },
   {
    "src": "tests/test_items.py:118:12",
@@ -181,12 +115,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items.py:121:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `effect_expires` has no rule"
-  },
-  {
    "src": "tests/test_items.py:122:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -199,40 +127,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items.py:128:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `use_item` has no rule"
-  },
-  {
    "src": "tests/test_items.py:129:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items.py:135:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:136:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:137:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `use_item` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:138:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
   },
   {
    "src": "tests/test_items.py:140:12",
@@ -259,25 +157,7 @@
    "reason": "method `get_cog` has unannotated parameter `name`"
   },
   {
-   "src": "tests/test_items.py:168:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_items.py:177:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_buy` has no rule"
-  },
-  {
    "src": "tests/test_items.py:178:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items.py:179:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -289,19 +169,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items.py:185:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_buy` has no rule"
-  },
-  {
    "src": "tests/test_items.py:186:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items.py:187:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -311,12 +179,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items.py:193:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_buy` has no rule"
   },
   {
    "src": "tests/test_items.py:194:12",
@@ -331,25 +193,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items.py:200:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:201:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_sell` has no rule"
-  },
-  {
    "src": "tests/test_items.py:202:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items.py:203:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -359,18 +203,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items.py:206:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:208:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_sell` has no rule"
   },
   {
    "src": "tests/test_items.py:209:12",
@@ -391,48 +223,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items.py:220:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items.py:220:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MarketStore` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:223:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items.py:223:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ItemsCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_items.py:225:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items.py:225:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MarketCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_items.py:228:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_buy` has no rule"
-  },
-  {
    "src": "tests/test_items.py:229:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -443,24 +233,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items.py:233:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:234:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `use_item` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:235:37",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_buy` has no rule"
   },
   {
    "src": "tests/test_items.py:236:12",
@@ -475,34 +247,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items.py:240:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items.py:240:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `quote_sell` has no rule"
-  },
-  {
    "src": "tests/test_items.py:241:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items.py:248:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:249:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open_boxes` has no rule"
   },
   {
    "src": "tests/test_items.py:250:12",
@@ -541,46 +289,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items.py:259:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open_boxes` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:266:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items.py:267:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open_boxes` has no rule"
-  },
-  {
    "src": "tests/test_items.py:268:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items.py:274:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `roll_box` has no rule"
-  },
-  {
    "src": "tests/test_items.py:275:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items.py:282:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_general_actions` has no rule"
   },
   {
    "src": "tests/test_items.py:286:12",
@@ -739,6 +457,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_items.py:168:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_cog` inferred as `(ItemsCog, _FakeWallet, ItemStore)`"
   },
   {
    "src": "tests/test_items.py:175:8",

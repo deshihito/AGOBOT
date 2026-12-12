@@ -275,21 +275,42 @@ pub fn load_use_slug(path: &PathBuf) -> bool {
 
 pub fn build_roles(path: &PathBuf) -> Vec<Value> {
     let mut help_roles = load_help_roles(path);
-    jinrou_guide.register_roles(help_roles);
+    crate::core::game::jinrou::jinrou_guide::register_roles(help_roles);
     let mut roles = vec![];
     for e in help_roles {
         let mut r = normalize(e, USE_SLUG);
-        let mut src = if r["asset"] {
-            Some(__data_ASSETS().join(r.pop("asset")))
+        let mut src = if __truthy(
+            &((r)
+                .get("asset")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "asset")))
+                .clone()),
+        ) {
+            Some(__data_ASSETS().join({
+                let __k = ("asset").to_string();
+                (r).as_object_mut()
+                    .unwrap()
+                    .shift_remove(&__k)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", __k)))
+            }))
         } else {
             {
                 let _ = (());
                 None
             }
         };
-        // UNIMPLEMENTED: assignment target is unsupported (scripts/export_jinrou_roles.py:83:8)
-        // UNIMPLEMENTED: assignment target is unsupported (scripts/export_jinrou_roles.py:84:8)
-        roles.push(r);
+        r["image"] = serde_json::to_value(
+            &(if (src).is_some() && src.exists() {
+                Some(format!("/img/jinrou/{}.png", src.stem.lower()))
+            } else {
+                {
+                    let _ = (());
+                    None
+                }
+            }),
+        )
+        .unwrap();
+        r["_src"] = serde_json::to_value(&(src)).unwrap();
+        roles.push(r.clone());
     }
     roles
 }

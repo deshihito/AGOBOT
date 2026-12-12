@@ -2,9 +2,9 @@
  "source": "tests/test_giveaway.py",
  "from": "python",
  "to": "rust",
- "total": 112,
- "full": 80,
- "partial": 19,
+ "total": 134,
+ "full": 101,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_giveaway.py:10:0",
@@ -49,10 +49,10 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_giveaway.py:58:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `new_cog` cannot be determined uniquely from its return statements"
+   "src": "tests/test_giveaway.py:60:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
   },
   {
    "src": "tests/test_giveaway.py:63:4",
@@ -157,6 +157,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_giveaway.py:58:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `new_cog` inferred as `GiveawayCog`"
   },
   {
    "src": "tests/test_giveaway.py:13:0",

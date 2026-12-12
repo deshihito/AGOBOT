@@ -2440,7 +2440,21 @@ pub fn consume_inputs(
                 "ItemError",
                 format!(
                     "{}",
-                    format!("{}が2個必要です。", ITEM_DEFS[item_a]["name"])
+                    format!(
+                        "{}が2個必要です。",
+                        __str_of(
+                            &((ITEM_DEFS)
+                                .get(item_a.as_str())
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", item_a.as_str())
+                                ))
+                                .clone())
+                            .get("name")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                            .clone()
+                        )
+                    )
                 ),
             );
         }
@@ -2456,7 +2470,21 @@ pub fn consume_inputs(
                 "ItemError",
                 format!(
                     "{}",
-                    format!("{}が不足しています。", ITEM_DEFS[item_id]["name"])
+                    format!(
+                        "{}が不足しています。",
+                        __str_of(
+                            &((ITEM_DEFS)
+                                .get(item_id.as_str())
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", item_id.as_str())
+                                ))
+                                .clone())
+                            .get("name")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                            .clone()
+                        )
+                    )
                 ),
             );
         }
@@ -2474,7 +2502,7 @@ pub fn execute_craft(
     now: Option<__XlateDatetime>,
     rare_boost: f64,
 ) -> Value {
-    if !ITEM_DEFS.contains(&item_a) || !ITEM_DEFS.contains(&item_b) {
+    if !ITEM_DEFS.get(&item_a).is_some() || !ITEM_DEFS.get(&item_b).is_some() {
         __xlate_raise("ItemError", format!("{}", "そのアイテムは存在しません。"));
     }
     let mut recipe = find_recipe(item_a, item_b);
@@ -2497,7 +2525,7 @@ pub fn execute_craft(
         },
         rare_boost,
     );
-    store.add(user_id, item_id, count);
+    store.add(user_id, item_id, count, (), now);
     let mut rare = {
         let __v = (recipe["outcomes"]);
         let mut __items: Vec<Value> = Vec::new();

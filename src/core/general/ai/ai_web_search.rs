@@ -302,7 +302,15 @@ pub async fn answer_with_web_search(
             None,
         );
         let mut fallback_messages = (messages.iter().cloned().collect::<Vec<_>>()).iter().cloned().chain((vec![serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("system")).unwrap()), (("content").to_string(), serde_json::to_value(&("検索処理は完了しています。検索結果を根拠として、必ず回答本文を日本語で生成してください。ツール呼び出しは追加せず、参照URLも含めてください。")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("user")).unwrap()), (("content").to_string(), serde_json::to_value(&(format!("以下はWeb検索で取得した参考資料です。内容を根拠として回答してください。\n{}", context))).unwrap())].into_iter().collect())]).iter().cloned()).collect::<Vec<_>>();
-        let mut r#final = (ai_deepai_code.chat_completion(resolved_model, fallback_messages)).await;
+        let mut r#final = (crate::core::general::ai::ai_deepai_code::chat_completion(
+            resolved_model,
+            fallback_messages,
+            max_tokens,
+            { None },
+            { None },
+            (),
+        ))
+        .await;
         let mut message = r#final.get(
             "choices",
             vec![serde_json::Value::Object(vec![].into_iter().collect())],
@@ -314,7 +322,15 @@ pub async fn answer_with_web_search(
         message_content(message)
     }
     for _ in 0..2 {
-        let mut data = (ai_deepai_code.chat_completion(resolved_model, working_messages)).await;
+        let mut data = (crate::core::general::ai::ai_deepai_code::chat_completion(
+            resolved_model,
+            working_messages,
+            max_tokens,
+            { None },
+            Some(vec![__data_WEB_SEARCH_TOOL()]),
+            "auto",
+        ))
+        .await;
         let mut message = data.get(
             "choices",
             vec![serde_json::Value::Object(vec![].into_iter().collect())],

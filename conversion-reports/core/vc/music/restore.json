@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 379,
- "full": 303,
+ "full": 309,
  "partial": 22,
  "unsupported": [
   {
@@ -125,12 +125,6 @@
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@tasks.loop(seconds=SNAPSHOT_INTERVAL_SECONDS)` is unsupported by default"
-  },
-  {
-   "src": "core/vc/music/restore.py:57:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_flush` has no rule"
   },
   {
    "src": "core/vc/music/restore.py:73:16",
@@ -271,30 +265,6 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/vc/music/restore.py:137:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_entry` has no rule"
-  },
-  {
-   "src": "core/vc/music/restore.py:138:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_flush` has no rule"
-  },
-  {
-   "src": "core/vc/music/restore.py:146:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_entry` has no rule"
-  },
-  {
-   "src": "core/vc/music/restore.py:147:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_flush` has no rule"
-  },
-  {
    "src": "core/vc/music/restore.py:159:8",
    "node": "Try",
    "rule": "py-try-var-escape",
@@ -311,12 +281,6 @@
    "node": "Try",
    "rule": "py-try-await",
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "core/vc/music/restore.py:177:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
   },
   {
    "src": "core/vc/music/restore.py:182:4",

@@ -275,7 +275,8 @@ pub fn test_poll_sends_and_deletes() {
             .into_iter()
             .collect(),
     ));
-    let mut worker = chat.WorldBoxChatWorker();
+    let mut worker =
+        crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
     let mut handled = __xlate_block_on(worker.poll_once());
     if !(handled == 1) {
         __xlate_raise("AssertionError", String::new());
@@ -301,7 +302,8 @@ pub fn test_poll_keeps_failed_for_retry() {
             .into_iter()
             .collect(),
     ));
-    let mut worker = chat.WorldBoxChatWorker();
+    let mut worker =
+        crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
     let mut handled = __xlate_block_on(worker.poll_once());
     if !(handled == 0) {
         __xlate_raise("AssertionError", String::new());
@@ -349,7 +351,8 @@ pub fn test_poll_cleans_broken_and_expired() {
         .into_iter()
         .collect(),
     ));
-    let mut worker = chat.WorldBoxChatWorker();
+    let mut worker =
+        crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
     let mut handled = __xlate_block_on(worker.poll_once());
     if !(handled == 2) {
         __xlate_raise("AssertionError", String::new());
@@ -379,7 +382,11 @@ pub fn test_poll_kv_failure_returns_zero() {
         }
     }
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:100:4)
-    let mut worker = chat.WorldBoxChatWorker();
+    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(
+        DownKV(),
+        sender,
+        (),
+    );
     if !(__xlate_block_on(worker.poll_once()) == 0) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -393,7 +400,8 @@ pub fn test_poll_claims_before_send() {
             .into_iter()
             .collect(),
     ));
-    let mut worker = chat.WorldBoxChatWorker();
+    let mut worker =
+        crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
     if !(__xlate_block_on(worker.poll_once()) == 1) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -443,7 +451,8 @@ pub fn test_poll_no_resend_when_delete_fails() {
             .into_iter()
             .collect(),
     ));
-    let mut worker = chat.WorldBoxChatWorker();
+    let mut worker =
+        crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
     __xlate_block_on(worker.poll_once());
     if !(sent == vec!["こんにちは".to_string()]) {
         __xlate_raise("AssertionError", String::new());
@@ -492,7 +501,8 @@ pub fn test_poll_drops_stale_claim_without_resend() {
         .into_iter()
         .collect(),
     ));
-    let mut worker = chat.WorldBoxChatWorker();
+    let mut worker =
+        crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
     if !(__xlate_block_on(worker.poll_once()) == 1) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -540,7 +550,8 @@ pub fn test_poll_skips_fresh_claim_from_other_worker() {
         .into_iter()
         .collect(),
     ));
-    let mut worker = chat.WorldBoxChatWorker();
+    let mut worker =
+        crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
     if !(__xlate_block_on(worker.poll_once()) == 0) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -567,7 +578,8 @@ pub fn test_poll_releases_claim_on_send_failure() {
             .into_iter()
             .collect(),
     ));
-    let mut worker = chat.WorldBoxChatWorker();
+    let mut worker =
+        crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
     if !(__xlate_block_on(worker.poll_once()) == 0) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -604,7 +616,8 @@ pub fn test_poll_claim_lost_race_skips_send() {
             .into_iter()
             .collect(),
     ));
-    let mut worker = chat.WorldBoxChatWorker();
+    let mut worker =
+        crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(kv, sender, ());
     if !(__xlate_block_on(worker.poll_once()) == 0) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -715,7 +728,11 @@ pub fn test_event_entry_length_and_event_sender_dispatch() {
         .into_iter()
         .collect(),
     ));
-    let mut worker = chat.WorldBoxChatWorker();
+    let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(
+        kv,
+        chat_sender,
+        event_sender,
+    );
     if !(__xlate_block_on(worker.poll_once()) == 2) {
         __xlate_raise("AssertionError", String::new());
     }

@@ -2,9 +2,9 @@
  "source": "tests/test_ai_deepai_code.py",
  "from": "python",
  "to": "rust",
- "total": 749,
- "full": 646,
- "partial": 35,
+ "total": 791,
+ "full": 691,
+ "partial": 37,
  "unsupported": [
   {
    "src": "tests/test_ai_deepai_code.py:9:0",
@@ -65,18 +65,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:99:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:102:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "tests/test_ai_deepai_code.py:111:8",
@@ -143,24 +131,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:191:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:201:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:201:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_request` has no rule"
   },
   {
    "src": "tests/test_ai_deepai_code.py:203:8",
@@ -507,6 +477,12 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
+   "src": "tests/test_ai_deepai_code.py:103:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
    "src": "tests/test_ai_deepai_code.py:115:21",
    "node": "Call",
    "rule": "py-dict-method",
@@ -565,6 +541,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_ai_deepai_code.py:319:14",

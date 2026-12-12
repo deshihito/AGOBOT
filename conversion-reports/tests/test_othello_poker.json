@@ -2,8 +2,8 @@
  "source": "tests/test_othello_poker.py",
  "from": "python",
  "to": "rust",
- "total": 322,
- "full": 253,
+ "total": 328,
+ "full": 264,
  "partial": 15,
  "unsupported": [
   {
@@ -103,12 +103,6 @@
    "reason": "unknown function `legal_moves` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_othello_poker.py:37:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_board_image` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_othello_poker.py:37:16",
    "node": "MethodCall",
    "rule": null,
@@ -151,12 +145,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_othello_poker.py:45:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `OthelloGame` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_othello_poker.py:50:16",
    "node": "Call",
    "rule": null,
@@ -191,12 +179,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_othello_poker.py:69:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `OthelloGame` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_othello_poker.py:74:16",
@@ -245,18 +227,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_othello_poker.py:98:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_othello_poker.py:98:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `OthelloGame` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_othello_poker.py:102:16",

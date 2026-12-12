@@ -2,9 +2,9 @@
  "source": "tests/test_items_expansion.py",
  "from": "python",
  "to": "rust",
- "total": 1431,
- "full": 1173,
- "partial": 90,
+ "total": 1484,
+ "full": 1305,
+ "partial": 91,
  "unsupported": [
   {
    "src": "tests/test_items_expansion.py:19:0",
@@ -103,12 +103,6 @@
    "reason": "function `_activate` has unannotated parameter(s): store"
   },
   {
-   "src": "tests/test_items_expansion.py:151:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_loss` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:152:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -119,18 +113,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:155:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_loss` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:156:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
   },
   {
    "src": "tests/test_items_expansion.py:157:12",
@@ -157,12 +139,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:166:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_loss` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:167:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -181,34 +157,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:170:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `refund` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:171:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:176:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_loss` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:177:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pay` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:178:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
   },
   {
    "src": "tests/test_items_expansion.py:180:12",
@@ -283,12 +235,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:273:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:275:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -299,24 +245,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_cog` has unannotated parameter `tmp`"
-  },
-  {
-   "src": "tests/test_items_expansion.py:301:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_loss` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:302:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:302:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_mining` has no rule"
   },
   {
    "src": "tests/test_items_expansion.py:303:12",
@@ -337,46 +265,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:316:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_loss` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:317:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:317:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_mining` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:318:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:340:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:356:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:356:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `WorkshopCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_items_expansion.py:359:12",
@@ -391,106 +283,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_items_expansion.py:374:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:377:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:377:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorkshopStore` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:379:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:379:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_machine` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:380:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:380:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_machine` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:381:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:381:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_commission` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:382:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:383:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:383:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_commission` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:385:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:385:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `claim_commissions` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:386:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:387:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:387:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `claim_commissions` has no rule"
   },
   {
    "src": "tests/test_items_expansion.py:390:12",
@@ -505,18 +301,6 @@
    "reason": "method `_cog` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_items_expansion.py:420:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:420:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_steal` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:421:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -529,18 +313,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:434:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:434:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_steal` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:435:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -551,18 +323,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_cog` has unannotated parameter `tmp`"
-  },
-  {
-   "src": "tests/test_items_expansion.py:461:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_start` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:462:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_spin` has no rule"
   },
   {
    "src": "tests/test_items_expansion.py:463:12",
@@ -583,18 +343,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:476:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_start` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:477:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_spin` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:478:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -605,18 +353,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:487:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_double_start` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:488:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_double_go` has no rule"
   },
   {
    "src": "tests/test_items_expansion.py:489:12",
@@ -631,12 +367,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:497:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_dice` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:498:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -647,18 +377,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:506:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_blackjack_start` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:507:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_blackjack_hit` has no rule"
   },
   {
    "src": "tests/test_items_expansion.py:508:12",
@@ -685,18 +403,6 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_items_expansion.py:525:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_start` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:526:41",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_spin_bulk` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:527:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -707,36 +413,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:541:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:541:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorkshopStore` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:543:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:543:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_machine` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:544:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `machines` has no rule"
   },
   {
    "src": "tests/test_items_expansion.py:546:12",
@@ -751,18 +427,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:551:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:551:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `claim_production` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:554:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -775,58 +439,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:561:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:561:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorkshopStore` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:564:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:564:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `WorkshopCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_items_expansion.py:567:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:567:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_machine` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:569:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_claim` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:570:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:572:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_claim` has no rule"
   },
   {
    "src": "tests/test_items_expansion.py:573:12",
@@ -841,18 +457,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:585:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:585:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MarketStore` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:587:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -863,66 +467,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:591:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `validate_buy` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:592:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:592:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `validate_buy` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:597:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:597:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MarketStore` has no rule"
-  },
-  {
-   "src": "tests/test_items_expansion.py:601:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:601:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ItemsCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_items_expansion.py:604:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:604:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MarketCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_items_expansion.py:607:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_buy` has no rule"
   },
   {
    "src": "tests/test_items_expansion.py:608:12",
@@ -937,12 +481,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:612:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_buy` has no rule"
-  },
-  {
    "src": "tests/test_items_expansion.py:613:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -953,12 +491,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:615:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
   },
   {
    "src": "tests/test_items_expansion.py:616:12",
@@ -977,18 +509,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:630:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:630:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `CirculationCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_items_expansion.py:638:12",

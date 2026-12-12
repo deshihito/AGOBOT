@@ -2,8 +2,8 @@
  "source": "tests/test_tts_sarashina_engine.py",
  "from": "python",
  "to": "rust",
- "total": 364,
- "full": 286,
+ "total": 386,
+ "full": 314,
  "partial": 21,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_tts_sarashina_engine.py:65:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_tts_sarashina_engine.py:65:8",
@@ -271,12 +265,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_tts_sarashina_engine.py:172:29",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
    "src": "tests/test_tts_sarashina_engine.py:173:31",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -313,12 +301,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_tts_sarashina_engine.py:186:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "tests/test_tts_sarashina_engine.py:186:8",
    "node": "Assign",
    "rule": "py-assign-target",
@@ -329,24 +311,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `TTSSettingsModal` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_tts_sarashina_engine.py:188:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_tts_sarashina_engine.py:189:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_tts_sarashina_engine.py:190:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

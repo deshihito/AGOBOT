@@ -2,9 +2,9 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3005,
- "full": 2730,
- "partial": 87,
+ "total": 3607,
+ "full": 3354,
+ "partial": 127,
  "unsupported": [
   {
    "src": "tests/test_luna_ai.py:11:0",
@@ -21,170 +21,8 @@
   {
    "src": "tests/test_luna_ai.py:103:15",
    "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:130:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:133:22",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:136:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:140:23",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:145:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:148:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:149:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:150:24",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:155:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:159:16",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:168:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:169:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:172:16",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:212:17",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:217:17",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:221:32",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:225:29",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:229:37",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:232:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:233:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:274:15",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:283:15",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:295:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:296:24",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:297:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:298:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:299:24",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_luna_ai.py:307:0",
@@ -337,12 +175,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_luna_ai.py:538:15",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
    "src": "tests/test_luna_ai.py:603:4",
    "node": "Function",
    "rule": "py-class-data",
@@ -409,30 +241,6 @@
    "reason": "function `table` has unannotated parameter(s): name"
   },
   {
-   "src": "tests/test_luna_ai.py:682:15",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:691:15",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:700:15",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:709:15",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
    "src": "tests/test_luna_ai.py:717:12",
    "node": "Function",
    "rule": "py-fn-def",
@@ -455,18 +263,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `StubClient` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_luna_ai.py:760:15",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_luna_ai.py:764:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_luna_ai.py:769:8",
@@ -512,24 +308,6 @@
   },
   {
    "src": "tests/test_luna_ai.py:867:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:882:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:887:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:892:8",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
@@ -607,54 +385,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_luna_ai.py:990:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:993:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:995:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1002:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1005:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1006:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1009:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1012:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_luna_ai.py:1016:12",
    "node": "Yield",
    "rule": null,
@@ -721,10 +451,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_luna_ai.py:1039:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_luna_ai.py:1043:16",
+   "node": "AsyncFor",
+   "rule": null,
+   "reason": "statement AsyncFor is not supported in v1"
   },
   {
    "src": "tests/test_luna_ai.py:1050:8",
@@ -787,60 +517,6 @@
    "reason": "return type of `_env` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_luna_ai.py:1149:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1151:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1155:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1163:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1171:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1177:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1187:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1196:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1201:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
    "src": "tests/test_luna_ai.py:1208:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -859,12 +535,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_luna_ai.py:1213:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
    "src": "tests/test_luna_ai.py:1252:8",
    "node": "With",
    "rule": "py-with",
@@ -877,10 +547,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_luna_ai.py:1265:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_luna_ai.py:1268:16",
+   "node": "AsyncFor",
+   "rule": null,
+   "reason": "statement AsyncFor is not supported in v1"
   },
   {
    "src": "tests/test_luna_ai.py:1279:8",
@@ -937,18 +607,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_luna_ai.py:1330:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1335:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_luna_ai.py:1342:8",
    "node": "Function",
    "rule": "py-fn-def",
@@ -997,49 +655,13 @@
    "reason": "return type of `_env` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_luna_ai.py:1384:12",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1386:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1388:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1390:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1395:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1403:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
    "src": "tests/test_luna_ai.py:1409:8",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `fake_chat` has unannotated parameter(s): model, messages, max_tokens, timeout_seconds"
   },
   {
-   "src": "tests/test_luna_ai.py:1414:8",
+   "src": "tests/test_luna_ai.py:1416:12",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
@@ -1057,7 +679,7 @@
    "reason": "function `fake_chat` has unannotated parameter(s): model, messages, max_tokens, timeout_seconds"
   },
   {
-   "src": "tests/test_luna_ai.py:1432:8",
+   "src": "tests/test_luna_ai.py:1433:12",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
@@ -1087,13 +709,19 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_luna_ai.py:1458:8",
+   "src": "tests/test_luna_ai.py:1460:12",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_luna_ai.py:1473:8",
+   "src": "tests/test_luna_ai.py:1464:12",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1474:12",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
@@ -1105,7 +733,7 @@
    "reason": "function `fake_chat` has unannotated parameter(s): model, messages, max_tokens, timeout_seconds"
   },
   {
-   "src": "tests/test_luna_ai.py:1517:8",
+   "src": "tests/test_luna_ai.py:1519:12",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
@@ -1443,6 +1071,18 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_luna_ai.py:883:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:888:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
    "src": "tests/test_luna_ai.py:942:17",
    "node": "Call",
    "rule": "py-import-types",
@@ -1459,6 +1099,36 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_luna_ai.py:991:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1003:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1010:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1040:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1041:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
    "src": "tests/test_luna_ai.py:1074:0",
@@ -1527,10 +1197,160 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1173:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1179:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1180:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1181:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1182:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1189:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1190:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1191:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1203:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1204:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1205:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1206:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1207:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1215:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1219:12",
+   "node": "Assign",
+   "rule": "py-stdlib-os",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
    "src": "tests/test_luna_ai.py:1284:16",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1332:25",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_luna_ai.py:1340:17",
@@ -1557,16 +1377,64 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
    "src": "tests/test_luna_ai.py:1455:8",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `fake_fetch` inferred as `Vec<Value>`"
   },
   {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
    "src": "tests/test_luna_ai.py:1509:8",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `fake_fetch` inferred as `Vec<Value>`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_luna_ai.py:1529:17",

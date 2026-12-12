@@ -3525,7 +3525,7 @@ impl StoreFetchGuildSettingsTests {
             .into_iter()
             .collect(),
         ));
-        let mut result = general_module._store_fetch(store, "exp");
+        let mut result = crate::core::general::exp::exp::_store_fetch(store, "exp".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

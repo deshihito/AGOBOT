@@ -711,6 +711,50 @@ impl __XlateTempFile {
     }
 }
 
+struct __XlateEnvPatch {
+    saved: Vec<(String, String)>,
+}
+impl __XlateEnvPatch {
+    fn new(values: Vec<(String, String)>, clear: bool) -> Self {
+        let saved: Vec<(String, String)> = std::env::vars().collect();
+        if clear {
+            for (k, _) in &saved {
+                std::env::remove_var(k);
+            }
+        }
+        for (k, v) in &values {
+            std::env::set_var(k, v);
+        }
+        Self { saved }
+    }
+}
+fn __xlate_env_values(v: &serde_json::Value) -> Vec<(String, String)> {
+    let Some(obj) = v.as_object() else {
+        __xlate_raise(
+            "TypeError",
+            "patch.dict values must be a mapping".to_string(),
+        );
+    };
+    obj.iter()
+        .map(|(k, val)| {
+            let Some(s) = val.as_str() else {
+                __xlate_raise("TypeError", "str expected, not other type".to_string());
+            };
+            (k.clone(), s.to_string())
+        })
+        .collect()
+}
+impl Drop for __XlateEnvPatch {
+    fn drop(&mut self) {
+        let current: Vec<String> = std::env::vars().map(|(k, _)| k).collect();
+        for k in &current {
+            std::env::remove_var(k);
+        }
+        for (k, v) in &self.saved {
+            std::env::set_var(k, v);
+        }
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
     total_us: i128,
@@ -742,11 +786,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -3370,7 +3446,7 @@ impl EconomyPoolDbTest {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_economy_pool_db.py:232:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_economy_pool_db.py:233:8)
         let mut now = __XlateDatetime::new(2026, 11, 17, 0, 0, 0, 0, Some(__data_JST()));
-        let mut moved = store.maybe_weekly_release();
+        let mut moved = store.maybe_weekly_release(Some(now));
         __xlate_assert_eq(
             __XlatePyVal::Int((moved) as i128),
             __XlatePyVal::Int((2000) as i128),
@@ -3396,7 +3472,7 @@ impl EconomyPoolDbTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((store.maybe_weekly_release()) as i128),
+            __XlatePyVal::Int((store.maybe_weekly_release(Some(now))) as i128),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
             None,
@@ -3506,12 +3582,29 @@ impl EconomyPoolDbTest {
     }
     pub fn test_explicit_json_backend_never_touches_db(&mut self) {
         let mut client = _FakeDbClient::new(false);
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_economy_pool_db.py:265:8)
+        let __envpatch_20 = __XlateEnvPatch::new(
+            vec![("ECONOMY_POOL_BACKEND".to_string(), "json".to_string())],
+            false,
+        );
+        let mut store = self._store(client);
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (store
+                    .pay_house(100)
+                    .get("paid")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "paid")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((100) as i128),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_20);
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (client.rpc_calls)
                     .iter()
-                    .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
+                    .map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3520,7 +3613,7 @@ impl EconomyPoolDbTest {
         );
         {
             let __v = match &(client.row) {
-                Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
+                Some(__pyv_24) => __xlate_py_from_json((__pyv_24)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {

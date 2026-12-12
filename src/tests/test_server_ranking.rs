@@ -12,6 +12,14 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -739,11 +747,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -3400,7 +3440,7 @@ impl BuildRowsTest {
             __data_TODAY(),
             (),
         );
-        let mut top = scoring.rival_info(rows, 300);
+        let mut top = crate::core::general::server_ranking::scoring::rival_info(rows, 300);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3410,7 +3450,7 @@ impl BuildRowsTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut second = scoring.rival_info(rows, 100);
+        let mut second = crate::core::general::server_ranking::scoring::rival_info(rows, 100);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3431,7 +3471,8 @@ impl BuildRowsTest {
             __data_TODAY(),
             (),
         );
-        let (mut page_rows, mut total, mut page) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let (mut page_rows, mut total, mut page) =
+            crate::core::general::server_ranking::scoring::paginate(rows, 5, 10);
         __xlate_assert_eq(
             __XlatePyVal::Int((total) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -3804,7 +3845,16 @@ impl BoardRenderTest {
             (3, ("うどんの広場(完全招待制)").to_string()),
             (4, ("とても長いサーバー名").repeat((6).max(0) as usize)),
         ]);
-        let mut png = render_board_png(rows);
+        let mut png = render_board_png(
+            rows,
+            "today",
+            0,
+            1,
+            names,
+            HashMap::from([(1, ()), (2, ())]),
+            2,
+            1937,
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_cmp(
             __XlatePyVal::Int(((png).len() as i64) as i128),
@@ -3815,7 +3865,7 @@ impl BoardRenderTest {
         );
     }
     pub fn test_render_empty(&mut self) {
-        let mut png = render_board_png(vec![]);
+        let mut png = render_board_png(vec![], "week", 0, 1, (), (), (), 0);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
 }
@@ -3861,7 +3911,7 @@ impl SnapshotServersTest {
         __errs
     }
     pub fn test_build_snapshot_includes_servers(&mut self) {
-        // UNIMPLEMENTED: project import `core.support.public_ranking.snapshot` has unresolved symbol(s): build_snapshot (tests/test_server_ranking.py:247:8)
+        use crate::core::support::public_ranking::snapshot::build_snapshot;
         let mut boards = serde_json::Value::Object(
             vec![(
                 ("today").to_string(),
@@ -3959,50 +4009,177 @@ impl SnapshotServersTest {
         let mut snap = build_snapshot(
             vec![],
             vec![],
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            HashMap::new(),
+            { None },
+            (),
+            (),
+            { None },
+            boards,
+            info,
         );
-        let mut today = snap["servers"]["today"];
+        let mut today = ((snap)
+            .get("servers")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "servers")))
+            .clone())
+        .get("today")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "today")))
+        .clone();
         __xlate_assert_eq(
-            __XlatePyVal::Int(((today).len() as i64) as i128),
+            __XlatePyVal::Int((__len(&today)) as i128),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((today)
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get("name")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("サーバーA").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((today)
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get("points")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                .clone()),
+            ),
+            __XlatePyVal::Int((100) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((today)
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get("icon")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "icon")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("https://cdn.example/a.png").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v = __xlate_py_from_json(
+                &(((today)
+                    .get((1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get("icon")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "icon")))
+                .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("guild_id").to_string()),
+            __xlate_py_from_json(
+                &((today)
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((snap)
+                    .get("servers")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "servers")))
+                    .clone())
+                .get("week")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "week")))
+                .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((snap)
+                    .get("servers")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "servers")))
+                    .clone())
+                .get("month")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month")))
+                .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_build_snapshot_default_servers_empty(&mut self) {
-        // UNIMPLEMENTED: project import `core.support.public_ranking.snapshot` has unresolved symbol(s): build_snapshot (tests/test_server_ranking.py:274:8)
+        use crate::core::support::public_ranking::snapshot::build_snapshot;
         let mut snap = build_snapshot(
             vec![],
             vec![],
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            HashMap::new(),
+            { None },
+            (),
+            (),
+            { None },
+            { None },
+            { None },
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snap)
+                    .get("servers")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "servers")))
+                    .clone()),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("today").to_string()),
+                    __XlatePyVal::List(vec![]),
+                ),
+                (
+                    __XlatePyVal::Str(("week").to_string()),
+                    __XlatePyVal::List(vec![]),
+                ),
+                (
+                    __XlatePyVal::Str(("month").to_string()),
+                    __XlatePyVal::List(vec![]),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_unknown_guild_dropped(&mut self) {
-        // UNIMPLEMENTED: project import `core.support.public_ranking.snapshot` has unresolved symbol(s): build_snapshot (tests/test_server_ranking.py:281:8)
+        use crate::core::support::public_ranking::snapshot::build_snapshot;
         let mut boards = serde_json::Value::Object(
             vec![(
                 ("today").to_string(),
@@ -4036,10 +4213,27 @@ impl SnapshotServersTest {
         let mut snap = build_snapshot(
             vec![],
             vec![],
+            HashMap::new(),
+            { None },
+            (),
+            (),
+            { None },
+            boards,
             serde_json::Value::Object(vec![].into_iter().collect()),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((snap)
+                    .get("servers")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "servers")))
+                    .clone())
+                .get("today")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "today")))
+                .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -4081,7 +4275,7 @@ impl RegistryTest {
     pub fn test_server_ranking_registered(&mut self) {
         use crate::core::general::action_registry::default_registry;
         let mut registry = default_registry();
-        let mut spec = registry.get("general:server_ranking");
+        let mut spec = registry.get("general:server_ranking".to_string(), { None });
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

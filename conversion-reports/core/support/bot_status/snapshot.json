@@ -2,15 +2,27 @@
  "source": "core/support/bot_status/snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 128,
- "full": 103,
- "partial": 9,
+ "total": 413,
+ "full": 370,
+ "partial": 21,
  "unsupported": [
   {
-   "src": "core/support/bot_status/snapshot.py:41:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_snapshot` has unannotated parameter(s): started_at, now"
+   "src": "core/support/bot_status/snapshot.py:58:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `now` has no rule"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:60:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:61:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
   },
   {
    "src": "core/support/bot_status/snapshot.py:78:8",
@@ -43,22 +55,40 @@
    "reason": "module function `resource.getrusage` has no rule"
   },
   {
-   "src": "core/support/bot_status/snapshot.py:92:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `collect_snapshot` has unannotated parameter(s): started_at, now"
-  },
-  {
-   "src": "core/support/bot_status/snapshot.py:146:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_history` has unannotated parameter(s): now"
-  },
-  {
-   "src": "core/support/bot_status/snapshot.py:188:17",
+   "src": "core/support/bot_status/snapshot.py:160:17",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `snapshot` has no rule"
+   "reason": "method `now` has no rule"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:161:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:161:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `date` has no rule"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:166:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:172:14",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:172:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
   },
   {
    "src": "core/support/bot_status/snapshot.py:188:17",
@@ -97,10 +127,16 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/bot_status/snapshot.py:198:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `write_snapshot` has unannotated parameter(s): started_at"
+   "src": "core/support/bot_status/snapshot.py:205:18",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:207:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   }
  ],
  "partial_notes": [
@@ -135,6 +171,12 @@
    "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/support/bot_status/snapshot.py:106:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/support/bot_status/snapshot.py:138:15",
    "node": "DictLit",
    "rule": "py-dict",
@@ -145,6 +187,48 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:162:38",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:164:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:173:29",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:173:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:174:28",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:176:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:179:16",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "core/support/bot_status/snapshot.py:189:15",

@@ -2497,8 +2497,9 @@ impl EnsureOfficialRoomsTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        voice_restore
-            .reset_store(std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"));
+        crate::core::vc::voice_restore::reset_store(
+            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+        );
         rooms_mod.ROOMS.clear();
     }
     pub fn tearDown(&mut self) {
@@ -2642,7 +2643,24 @@ impl EnsureOfficialRoomsTest {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ja")))
             .clone())
         .0;
-        let mut custom = RoomConfig::new();
+        let mut custom = RoomConfig::new(
+            theme_name,
+            123,
+            456,
+            0,
+            false,
+            "".to_string(),
+            "ユーザーの部屋".to_string(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_secs_f64(),
+            false,
+            "".to_string(),
+            false,
+            false,
+            "".to_string(),
+        );
         rooms_mod.ROOMS.insert(theme_name, custom);
         let mut created = crate::core::vc::globalvc::rooms::ensure_official_rooms();
         __xlate_assert_not_in(
@@ -2666,7 +2684,8 @@ impl EnsureOfficialRoomsTest {
     }
     pub fn test_created_rooms_are_persisted(&mut self) {
         crate::core::vc::globalvc::rooms::ensure_official_rooms();
-        let mut saved = crate::core::vc::voice_restore::get_store().section("gvc_rooms");
+        let mut saved =
+            crate::core::vc::voice_restore::get_store().section("gvc_rooms".to_string());
         __xlate_assert_eq(
             __XlatePyVal::Int(((saved).len() as i64) as i128),
             __XlatePyVal::Int((2 * ((LOCALE_LABELS).len() as i64)) as i128),
@@ -2725,7 +2744,7 @@ impl EnsureOfficialRoomsTest {
     }
     pub fn test_rotation_assigns_theme_only_to_auto_rooms(&mut self) {
         crate::core::vc::globalvc::rooms::ensure_official_rooms();
-        rooms_mod.rotate_room_themes();
+        crate::core::vc::globalvc::rooms::rotate_room_themes(());
         for (code, (theme_name, _td, free_name, _fd)) in rooms_mod.OFFICIAL_ROOMS.iter() {
             __xlate_assert_ne(
                 __XlatePyVal::Str(

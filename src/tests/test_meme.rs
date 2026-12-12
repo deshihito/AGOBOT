@@ -2806,7 +2806,7 @@ impl MemeRegistryTest {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
         let mut general_ids = registry
-            .by_root("general")
+            .by_root("general".to_string())
             .into_iter()
             .map(|spec| spec.id)
             .collect::<std::collections::HashSet<_>>();

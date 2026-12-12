@@ -2430,23 +2430,32 @@ impl RelayFormatTest {
         __errs
     }
     pub fn test_basic(&mut self) {
-        let mut text = saito.format_match_relay("たろう", "A鯖", "こんにちは", vec![]);
+        let mut text = crate::core::vc::saito::format_match_relay(
+            "たろう".to_string(),
+            "A鯖".to_string(),
+            "こんにちは".to_string(),
+            vec![],
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_attachments_appended(&mut self) {
-        let mut text = saito.format_match_relay(
-            "たろう",
-            "A鯖",
-            "",
+        let mut text = crate::core::vc::saito::format_match_relay(
+            "たろう".to_string(),
+            "A鯖".to_string(),
+            "".to_string(),
             vec!["https://example.com/a.png".to_string()],
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_truncated_to_2000(&mut self) {
-        let mut text =
-            saito.format_match_relay("t", "g", ("x").repeat((5000).max(0) as usize), vec![]);
+        let mut text = crate::core::vc::saito::format_match_relay(
+            "t".to_string(),
+            "g".to_string(),
+            ("x").repeat((5000).max(0) as usize),
+            vec![],
+        );
         __xlate_assert_cmp(
             __XlatePyVal::Int(((text).len() as i64) as i128),
             __XlatePyVal::Int((2000) as i128),
@@ -2538,10 +2547,10 @@ impl MixerTapTest {
                 .take(__seq.len() * __n)
                 .collect::<Vec<_>>()
         };
-        mixer.add("music", _FakeSource::new(music_frame));
-        mixer.add("match", _FakeSource::new(match_frame));
+        mixer.add("music".to_string(), _FakeSource::new(music_frame), ());
+        mixer.add("match".to_string(), _FakeSource::new(match_frame), ());
         let mut received = vec![];
-        mixer.add_tap("match", received.append);
+        mixer.add_tap("match".to_string(), received.append, "match");
         mixer.read();
         __xlate_assert_eq(
             __XlatePyVal::Int(((received).len() as i64) as i128),
@@ -2556,7 +2565,7 @@ impl MixerTapTest {
     pub fn test_tap_not_called_when_only_excluded_source(&mut self) {
         let mut mixer = SharedAudioSource();
         mixer.add(
-            "match",
+            "match".to_string(),
             _FakeSource::new({
                 let __seq = (vec![1u8, 0u8]);
                 let __n = (__floordiv(FRAME_BYTES, 2)).max(0) as usize;
@@ -2567,9 +2576,10 @@ impl MixerTapTest {
                     .take(__seq.len() * __n)
                     .collect::<Vec<_>>()
             }),
+            (),
         );
         let mut received = vec![];
-        mixer.add_tap("match", received.append);
+        mixer.add_tap("match".to_string(), received.append, "match");
         mixer.read();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2578,7 +2588,7 @@ impl MixerTapTest {
     pub fn test_remove_tap(&mut self) {
         let mut mixer = SharedAudioSource();
         mixer.add(
-            "music",
+            "music".to_string(),
             _FakeSource::new({
                 let __seq = (vec![16u8, 0u8]);
                 let __n = (__floordiv(FRAME_BYTES, 2)).max(0) as usize;
@@ -2589,10 +2599,15 @@ impl MixerTapTest {
                     .take(__seq.len() * __n)
                     .collect::<Vec<_>>()
             }),
+            (),
         );
         let mut received = vec![];
-        mixer.add_tap("match", received.append);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        mixer.add_tap("match".to_string(), received.append, "match");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((mixer.remove_tap("match".to_string()))),
+            self.__base.long_message,
+            None,
+        );
         mixer.read();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

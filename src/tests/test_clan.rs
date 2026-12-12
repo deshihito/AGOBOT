@@ -2479,16 +2479,16 @@ impl StoreTest {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
         let mut store = self._store(tmp);
-        let mut clan = store.create("1", "アゴ騎士団");
+        let mut clan = store.create("1".to_string(), "アゴ騎士団".to_string(), { None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.join("2", clan["id"]);
+        store.join("2".to_string(), clan["id"], { None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let __ut_res_1 = __xlate_catch(|| {
-            store.join("2", clan["id"]);
+            store.join("2".to_string(), clan["id"], { None });
         });
         let _ = __xlate_check_raises(
             __ut_res_1,
@@ -2499,7 +2499,7 @@ impl StoreTest {
             None,
         );
         let __ut_res_2 = __xlate_catch(|| {
-            store.create("2", "別のクラン");
+            store.create("2".to_string(), "別のクラン".to_string(), { None });
         });
         let _ = __xlate_check_raises(
             __ut_res_2,
@@ -2510,7 +2510,7 @@ impl StoreTest {
             None,
         );
         let __ut_res_3 = __xlate_catch(|| {
-            store.leave("1");
+            store.leave("1".to_string(), { None });
         });
         let _ = __xlate_check_raises(
             __ut_res_3,
@@ -2520,13 +2520,13 @@ impl StoreTest {
             self.__base.long_message,
             None,
         );
-        store.leave("2");
+        store.leave("2".to_string(), { None });
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        store.join("3", clan["id"]);
+        store.join("3".to_string(), clan["id"], { None });
         let __ut_res_4 = __xlate_catch(|| {
-            store.disband("3");
+            store.disband("3".to_string());
         });
         let _ = __xlate_check_raises(
             __ut_res_4,
@@ -2536,7 +2536,7 @@ impl StoreTest {
             self.__base.long_message,
             None,
         );
-        store.disband("1");
+        store.disband("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
@@ -2552,9 +2552,11 @@ impl StoreTest {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
         let mut store = self._store(tmp);
-        store.create("1", "Ago Clan");
+        store.create("1".to_string(), ("Ago Clan").to_string(), { None });
         let __ut_res_6 = __xlate_catch(|| {
-            store.create("2", "ＡＧＯ　ＣＬＡＮ");
+            store.create("2".to_string(), "ＡＧＯ　ＣＬＡＮ".to_string(), {
+                None
+            });
         });
         let _ = __xlate_check_raises(
             __ut_res_6,
@@ -2566,8 +2568,9 @@ impl StoreTest {
         );
         let __ut_res_7 = __xlate_catch(|| {
             store.create(
-                "2",
+                "2".to_string(),
                 ("x").repeat((crate::core::game::clan::clan::MAX_NAME_LENGTH + 1).max(0) as usize),
+                { None },
             );
         });
         let _ = __xlate_check_raises(
@@ -2584,13 +2587,13 @@ impl StoreTest {
         let __td_8 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_8.name();
         let mut store = self._store(tmp);
-        let mut clan = store.create("1", "ポイント団");
-        store.join("2", clan["id"]);
+        let mut clan = store.create("1".to_string(), "ポイント団".to_string(), { None });
+        store.join("2".to_string(), clan["id"], { None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.add_points("1", 30);
-        store.add_points("2", 50);
+        store.add_points("1".to_string(), 30, { None });
+        store.add_points("2".to_string(), 50, { None });
         let mut members = store.members(clan["id"]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2599,7 +2602,11 @@ impl StoreTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         store.flush();
-        let mut reloaded = clan_core.ClanStore(std::path::PathBuf::from(tmp).join("clans.json"));
+        let mut reloaded = crate::core::game::clan::clan::ClanStore::new(
+            std::path::PathBuf::from(tmp).join("clans.json"),
+            20,
+            60.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2798,10 +2805,14 @@ impl ContributionHookTest {
     pub fn test_award_points_via_shared_store(&mut self) {
         let __td_12 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_12.name();
-        let mut store = clan_core.ClanStore(std::path::PathBuf::from(tmp).join("clans.json"));
-        let mut clan = store.create("1", "貢献団");
+        let mut store = crate::core::game::clan::clan::ClanStore::new(
+            std::path::PathBuf::from(tmp).join("clans.json"),
+            20,
+            60.0,
+        );
+        let mut clan = store.create("1".to_string(), "貢献団".to_string(), { None });
         let mut original = clan_core._shared_store;
-        clan_core._shared_store = store;
+        clan_core._shared_store = Some(store);
         {
             __xlate_install_exc_hook();
             let mut __try_ret_14: Option<()> = None;

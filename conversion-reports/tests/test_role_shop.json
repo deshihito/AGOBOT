@@ -2,9 +2,9 @@
  "source": "tests/test_role_shop.py",
  "from": "python",
  "to": "rust",
- "total": 606,
- "full": 501,
- "partial": 35,
+ "total": 314,
+ "full": 263,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_role_shop.py:25:0",
@@ -67,28 +67,10 @@
    "reason": "annotated assignment `section` has an unsupported type annotation"
   },
   {
-   "src": "tests/test_role_shop.py:165:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `RoleShopStore` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:166:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `grant` has no rule"
-  },
-  {
    "src": "tests/test_role_shop.py:167:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:169:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `grant` has no rule"
   },
   {
    "src": "tests/test_role_shop.py:170:12",
@@ -121,238 +103,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_role_shop.py:183:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_role_shop.py:184:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `PrisonStore` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:188:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_role_shop.py:193:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_role_shop.py:196:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register_product` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:197:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:201:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_role_shop.py:204:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register_product` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:205:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:209:20",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_role_shop.py:214:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register_product` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:215:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:216:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:219:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_role_shop.py:219:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `buy` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:220:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:222:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:223:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `active_until` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:224:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:226:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_role_shop.py:226:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `buy` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:227:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:228:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:234:20",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_role_shop.py:238:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register_product` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:239:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_role_shop.py:239:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `buy` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:240:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:241:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:242:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:246:20",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_role_shop.py:251:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register_product` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:252:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_role_shop.py:252:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `imprison` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:253:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_role_shop.py:253:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `buy` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:254:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:256:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:262:20",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   "src": "tests/test_role_shop.py:178:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_role_shop.py:267:12",
@@ -395,12 +149,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:277:20",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_role_shop.py:282:12",
@@ -508,72 +256,6 @@
   },
   {
    "src": "tests/test_role_shop.py:164:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_role_shop.py:182:20",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_role_shop.py:192:8",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_role_shop.py:192:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_role_shop.py:200:8",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_role_shop.py:200:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_role_shop.py:208:8",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_role_shop.py:208:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_role_shop.py:233:8",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_role_shop.py:233:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_role_shop.py:245:8",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_role_shop.py:245:8",
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"

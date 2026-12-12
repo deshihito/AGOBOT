@@ -945,12 +945,12 @@ pub fn _pot_line(index: i64, plant: Option<Value>, now: i64) -> String {
     } else if status.fruit_in_seconds {
         parts.push(format!(
             "実まで{}",
-            core.format_duration(status.fruit_in_seconds)
+            crate::core::general::garden::garden::format_duration(status.fruit_in_seconds)
         ));
     } else if status.seconds_to_next_stage.is_some() {
         parts.push(format!(
             "次の段階まで{}",
-            core.format_duration(status.seconds_to_next_stage)
+            crate::core::general::garden::garden::format_duration(status.seconds_to_next_stage)
         ));
     }
     parts.join(" — ")

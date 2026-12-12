@@ -2646,15 +2646,48 @@ impl HoshiFlowTest {
             None,
         );
         let mut result = g.flip(10, 10);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("kind")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str((FLOWER).to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((result)
+                    .get("done")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "done")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
         result = g.flip(10, 20);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("done")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "done")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("success")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "success")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (g.wins
@@ -2681,9 +2714,25 @@ impl HoshiFlowTest {
         g.pass_bid(30);
         g.flip(10, 10);
         let mut result = g.flip(10, 20);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("done")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "done")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((result)
+                    .get("success")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "success")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
         let mut total = g
             .owned
@@ -2755,7 +2804,16 @@ impl HoshiFlowTest {
             g.pass_bid(20);
             g.pass_bid(30);
             let mut result = g.flip(10, 10);
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_true(
+                __xlate_py_from_json(
+                    &((result)
+                        .get("success")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "success")))
+                        .clone()),
+                ),
+                self.__base.long_message,
+                None,
+            );
         }
         __xlate_assert_eq(
             __XlatePyVal::Str((g.phase).to_string()),
@@ -2779,8 +2837,15 @@ impl HoshiFlowTest {
         g.challenge(10, 2);
         g.pass_bid(20);
         g.pass_bid(30);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((g.flip(10, 20))
+                    .get("ok")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ok")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_elimination_by_disc_loss(&mut self) {
@@ -2803,8 +2868,15 @@ impl HoshiFlowTest {
         g.flipped = vec![];
         g.flip(10, 10);
         let mut result = g.flip(10, 20);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((result)
+                    .get("success")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "success")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_in(
             __XlatePyVal::Int((10) as i128),

@@ -830,6 +830,74 @@ impl __XlateLock {
         *self.state.lock().unwrap()
     }
 }
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -1678,9 +1746,9 @@ pub fn _authorized(expected_path: String) -> bool {
     }
     let mut now = __xlate_monotonic();
     let __lock_0 = {
-        let __l = _nonce_lock;
+        let __l = (_nonce_lock).clone();
         __l.acquire();
-        __l
+        __XlateLockGuard { lock: __l }
     };
     if now >= _next_nonce_cleanup {
         for (used_nonce, expires_at) in __data__used_nonces()
@@ -1701,7 +1769,7 @@ pub fn _authorized(expected_path: String) -> bool {
         return false;
     }
     __data__used_nonces().insert(nonce, now + (_SIGNATURE_TTL_SECONDS as f64));
-    __lock_0.release();
+    drop(__lock_0);
     true
 }
 
@@ -1722,9 +1790,9 @@ pub fn _within_activity_rate_limit(user_id: String, guild_id: String, channel_id
     let mut now = __xlate_monotonic();
     let mut key = (user_id, guild_id, channel_id);
     let __lock_1 = {
-        let __l = _activity_rate_lock;
+        let __l = (_activity_rate_lock).clone();
         __l.acquire();
-        __l
+        __XlateLockGuard { lock: __l }
     };
     let mut requests = _activity_requests[key];
     while requests && now - requests[0 as usize] >= _WINDOW_SECONDS {
@@ -1734,7 +1802,7 @@ pub fn _within_activity_rate_limit(user_id: String, guild_id: String, channel_id
         return false;
     }
     requests.append(now);
-    __lock_1.release();
+    drop(__lock_1);
     true
 }
 
@@ -1948,12 +2016,12 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                 ];
                 let mut process = subprocess.Popen(command);
                 let __lock_5 = {
-                    let __l = _video_lock;
+                    let __l = (_video_lock).clone();
                     __l.acquire();
-                    __l
+                    __XlateLockGuard { lock: __l }
                 };
                 _hls_processes[video_id] = serde_json::to_value(&(process)).unwrap();
-                __lock_5.release();
+                drop(__lock_5);
                 // UNIMPLEMENTED: function `read_ffmpeg_errors` has unannotated parameter(s): proc (keep_alive.py:298:8)
                 Thread().start();
                 let mut deadline = __xlate_monotonic() + (_HLS_MANIFEST_WAIT_SECONDS as f64);
@@ -1989,12 +2057,12 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                     );
                 }
                 let __lock_6 = {
-                    let __l = _video_lock;
+                    let __l = (_video_lock).clone();
                     __l.acquire();
-                    __l
+                    __XlateLockGuard { lock: __l }
                 };
                 __data__video_status().insert(video_id, "ready".to_string());
-                __lock_6.release();
+                drop(__lock_6);
                 None
             }));
         match __try_res_2 {
@@ -2022,14 +2090,14 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                                     process.terminate();
                                 }
                                 let __lock_8 = {
-                                    let __l = _video_lock;
+                                    let __l = (_video_lock).clone();
                                     __l.acquire();
-                                    __l
+                                    __XlateLockGuard { lock: __l }
                                 };
                                 __data__video_status().insert(video_id, "error".to_string());
                                 __data__video_errors()
                                     .insert(video_id, (__xlate_monotonic(), detail));
-                                __lock_8.release();
+                                drop(__lock_8);
                                 None
                             },
                         ));
@@ -2087,9 +2155,9 @@ pub fn _hls_cleanup_worker() {
             .unwrap()
             .as_secs_f64();
         let __lock_9 = {
-            let __l = _video_lock;
+            let __l = (_video_lock).clone();
             __l.acquire();
-            __l
+            __XlateLockGuard { lock: __l }
         };
         for (vid, proc) in _hls_processes
             .as_object()
@@ -2133,7 +2201,7 @@ pub fn _hls_cleanup_worker() {
                     None
                 });
         }
-        __lock_9.release();
+        drop(__lock_9);
         if _HLS_CACHE_DIR.exists() {
             for d in std::fs::read_dir(&_HLS_CACHE_DIR)
                 .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))

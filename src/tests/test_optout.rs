@@ -2169,7 +2169,8 @@ impl StoreTest {
     }
     pub async fn test_set_and_read_back_per_user(&mut self) {
         let mut store = FakeStore::new();
-        (optout.set_optout(42, "commentgacha", true, store)).await;
+        (crate::core::general::optout::set_optout(42, "commentgacha".to_string(), true, store))
+            .await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -2180,8 +2181,8 @@ impl StoreTest {
     }
     pub async fn test_clearing_all_removes_record(&mut self) {
         let mut store = FakeStore::new();
-        (optout.set_optout(42, "imakita", true, store)).await;
-        (optout.set_optout(42, "imakita", false, store)).await;
+        (crate::core::general::optout::set_optout(42, "imakita".to_string(), true, store)).await;
+        (crate::core::general::optout::set_optout(42, "imakita".to_string(), false, store)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (store.deleted)
@@ -2202,7 +2203,13 @@ impl StoreTest {
     }
     pub async fn test_unknown_feature_rejected(&mut self) {
         let __ut_res_2 = __xlate_catch_future(async {
-            (optout.set_optout(42, "omikuji", true, FakeStore::new())).await;
+            (crate::core::general::optout::set_optout(
+                42,
+                "omikuji".to_string(),
+                true,
+                FakeStore::new(),
+            ))
+            .await;
         })
         .await;
         let _ = __xlate_check_raises(
@@ -2392,7 +2399,7 @@ impl RegistryTest {
     pub fn test_optout_settings_registered_and_ai_shortcut_excluded(&mut self) {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
-        let mut spec = registry.get("general:optout_settings");
+        let mut spec = registry.get("general:optout_settings".to_string(), { None });
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

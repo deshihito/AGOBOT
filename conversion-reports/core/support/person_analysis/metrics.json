@@ -2,8 +2,8 @@
  "source": "core/support/person_analysis/metrics.py",
  "from": "python",
  "to": "rust",
- "total": 596,
- "full": 541,
+ "total": 603,
+ "full": 550,
  "partial": 40,
  "unsupported": [
   {
@@ -77,18 +77,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:189:12",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:190:17",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/support/person_analysis/metrics.py:197:21",

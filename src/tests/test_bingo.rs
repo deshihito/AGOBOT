@@ -2914,7 +2914,7 @@ impl SessionTest {
         __errs
     }
     pub fn test_game_finishes_with_winner_within_75_draws(&mut self) {
-        let mut session = BingoSession(vec![1, 2, 3]);
+        let mut session = BingoSession::new(vec![1, 2, 3], __XlateRandom::new_seeded(11));
         let mut draws = 0;
         while !(session.finished) && draws < 75 {
             let (mut number, mut winners, mut _reach) = session.draw_next();
@@ -2924,14 +2924,27 @@ impl SessionTest {
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             }
         }
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((session.finished)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::List(
+                (session.winners)
+                    .iter()
+                    .map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         for uid in session.winners {
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         }
     }
     pub fn test_drawn_numbers_are_unique(&mut self) {
-        let mut session = BingoSession(vec![1]);
+        let mut session = BingoSession::new(vec![1], __XlateRandom::new_seeded(5));
         let mut seen = vec![];
         while !(session.finished) {
             let (mut number, mut _w, mut _r) = session.draw_next();
@@ -2952,8 +2965,8 @@ impl SessionTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (seen.iter().all(|n| {
-                    let __cmp_1 = *n;
-                    (1 <= __cmp_1) && (__cmp_1 <= 75)
+                    let __cmp_5 = *n;
+                    (1 <= __cmp_5) && (__cmp_5 <= 75)
                 })),
             ),
             self.__base.long_message,
@@ -3108,7 +3121,7 @@ impl DrawCycleTest {
             None,
         );
         let mut cog = Bingo::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
-        let mut session = BingoSession(vec![1, 2]);
+        let mut session = BingoSession::new(vec![1, 2], __XlateRandom::new_seeded(0));
         let mut channel = FakeChannel::new();
         let mut sleeps = vec![];
         // UNIMPLEMENTED: function `fake_sleep` has unannotated parameter(s): seconds (tests/test_bingo.py:126:8)
@@ -3154,8 +3167,8 @@ impl DrawCycleTest {
             __XlatePyVal::List(
                 (labels)
                     .iter()
-                    .map(|__pyv_4| {
-                        let _ = (__pyv_4);
+                    .map(|__pyv_8| {
+                        let _ = (__pyv_8);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -3166,7 +3179,7 @@ impl DrawCycleTest {
     }
     pub async fn test_card_check_sends_png_ephemerally(&mut self) {
         // UNIMPLEMENTED: project import `core.game.bingo.cog` has unresolved symbol(s): CardCheckView (tests/test_bingo.py:158:8)
-        let mut session = BingoSession(vec![1, 2]);
+        let mut session = BingoSession::new(vec![1, 2], __XlateRandom::new_seeded(0));
         let mut view = CardCheckView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), session);
         let mut button = view.check;
         let mut interaction = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
@@ -3205,8 +3218,8 @@ impl DrawCycleTest {
             __XlatePyVal::List(
                 (gallery_urls)
                     .iter()
-                    .map(|__pyv_6| {
-                        let _ = (__pyv_6);
+                    .map(|__pyv_10| {
+                        let _ = (__pyv_10);
                         __XlatePyVal::Null
                     })
                     .collect(),

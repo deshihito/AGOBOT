@@ -334,7 +334,9 @@ pub fn _validate_params(action: &Value, params: &Value) -> Value {
     }
     // project import `core.general` resolved via crate::
     let mut spec = crate::core::general::action_registry::default_registry()
-        .get(format!("vc:{}", __str_of(&__get(&action, "value"))));
+        .get(format!("vc:{}", __str_of(&__get(&action, "value"))), {
+            None
+        });
     if spec.is_none() {
         return (params).clone();
     }

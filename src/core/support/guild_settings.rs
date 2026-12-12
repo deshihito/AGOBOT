@@ -410,13 +410,10 @@ impl GuildSettings {
                 todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
             }
         };
-        __this._data = serde_json::to_value(
-            &({
-                let _ = &__this;
-                GuildSettings::_clean(__this.kv.load_local())
-            }),
-        )
-        .unwrap();
+        __this._data = ({
+            let _ = &__this;
+            GuildSettings::_clean(__this.kv.load_local())
+        });
         __this._loaded = false;
         __this._loaded_at = None;
         __this._lock = None;

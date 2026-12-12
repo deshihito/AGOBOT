@@ -2,8 +2,8 @@
  "source": "tests/test_bump_rta_slowest.py",
  "from": "python",
  "to": "rust",
- "total": 1098,
- "full": 979,
+ "total": 1099,
+ "full": 982,
  "partial": 30,
  "unsupported": [
   {
@@ -275,18 +275,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bump_rta_slowest.py:323:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bump_rta_slowest.py:323:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `leaderboard` has no rule"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:325:8",

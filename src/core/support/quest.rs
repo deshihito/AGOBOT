@@ -2786,11 +2786,17 @@ pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct QuestRegion {
+    pub include: HashSet<String>,
+    pub exclude: HashSet<String>,
     pub is_global: bool,
 }
 impl std::fmt::Display for QuestRegion {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "QuestRegion(")?;
+        write!(__f, "include={:?}", self.include)?;
+        write!(__f, ", ")?;
+        write!(__f, "exclude={:?}", self.exclude)?;
+        write!(__f, ", ")?;
         write!(
             __f,
             "is_global={}",
@@ -2801,20 +2807,27 @@ impl std::fmt::Display for QuestRegion {
 }
 impl QuestRegion {
     pub fn __xlate_placeholder() -> Self {
-        Self { is_global: false }
+        Self {
+            include: std::collections::HashSet::new(),
+            exclude: std::collections::HashSet::new(),
+            is_global: false,
+        }
     }
-    pub fn new(is_global: bool) -> Self {
-        Self { is_global }
+    pub fn new(include: HashSet<String>, exclude: HashSet<String>, is_global: bool) -> Self {
+        Self {
+            include,
+            exclude,
+            is_global,
+        }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/quest.py:56:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/quest.py:57:4)
     pub fn available_in(&self, countries: HashSet<String>) -> bool {
-        if !(self.include) && !(self.exclude) && !(self.is_global) {
+        if !(!(self.include).is_empty()) && !(!(self.exclude).is_empty()) && !(self.is_global) {
             return true;
         }
-        countries
-            .iter()
-            .any(|c| !self.exclude.contains(&*c) && (!(self.include) || self.include.contains(&*c)))
+        countries.iter().any(|c| {
+            !self.exclude.contains(&*c)
+                && (!(!(self.include).is_empty()) || self.include.contains(&*c))
+        })
     }
 }
 
@@ -2863,7 +2876,37 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
                 Some(100 as i64),
                 None,
             ),
-            QuestRegion::new(),
+            QuestRegion::new(
+                filter(
+                    (),
+                    map(
+                        _quest_country,
+                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                            include
+                        } else {
+                            vec![]
+                        },
+                    ),
+                )
+                .into_iter()
+                .copied()
+                .collect::<std::collections::HashSet<_>>(),
+                filter(
+                    (),
+                    map(
+                        _quest_country,
+                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                            exclude
+                        } else {
+                            vec![]
+                        },
+                    ),
+                )
+                .into_iter()
+                .copied()
+                .collect::<std::collections::HashSet<_>>(),
+                row.get("is_global") == true,
+            ),
         );
     }
     result
@@ -3017,7 +3060,7 @@ pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
             if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") || row.contains(&"rewards_config") || todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
                 let mut converted = _quest_from_discord(row);
                 if converted.is_some() {
-                    items.push(converted);
+                    items.push((converted.clone()).unwrap());
                 }
                 continue;
             }

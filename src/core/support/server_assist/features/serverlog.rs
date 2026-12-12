@@ -1110,7 +1110,7 @@ pub async fn on_guild_channel_create(cog: &Value, channel: &Value) {
     );
     embed.add_field(
         "名前".to_string(),
-        format!("{}", channel_display_name(channel)),
+        format!("{}", channel_display_name(channel, "（不明）")),
         true,
     );
     embed.add_field(
@@ -1147,7 +1147,7 @@ pub async fn on_guild_channel_delete(cog: &Value, channel: &Value) {
     );
     embed.add_field(
         "名前".to_string(),
-        format!("{}", channel_display_name(channel)),
+        format!("{}", channel_display_name(channel, "（不明）")),
         true,
     );
     embed.add_field(

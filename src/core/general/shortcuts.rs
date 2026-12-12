@@ -2571,7 +2571,7 @@ impl ShortcutManageSelect {
         let mut __this = Self { __base };
         // UNIMPLEMENTED: assignment to discord UI .parent_view attribute is unsupported (core/general/shortcuts.py:336:8)
         // UNIMPLEMENTED: assignment to discord UI .mode attribute is unsupported (core/general/shortcuts.py:336:8)
-        let mut rows = shortcuts.for_user(
+        let mut rows = crate::core::general::shortcut_settings::for_user(
             crate::core::support::guild_settings::get_store(),
             parent.guild_id,
             parent.user_id,
@@ -2823,7 +2823,7 @@ impl ShortcutManagerView {
     }
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/shortcuts.py:370:4)
     pub fn embed(&self, notice: Option<String>) -> __XlateEmbed {
-        let mut rows = shortcuts.for_user(
+        let mut rows = crate::core::general::shortcut_settings::for_user(
             crate::core::support::guild_settings::get_store(),
             self.guild_id,
             self.user_id,

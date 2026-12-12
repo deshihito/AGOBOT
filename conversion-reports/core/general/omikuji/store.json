@@ -2,15 +2,15 @@
  "source": "core/general/omikuji/store.py",
  "from": "python",
  "to": "rust",
- "total": 152,
- "full": 123,
- "partial": 25,
+ "total": 189,
+ "full": 162,
+ "partial": 23,
  "unsupported": [
   {
-   "src": "core/general/omikuji/store.py:63:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `threading.RLock` has no rule"
+   "src": "core/general/omikuji/store.py:59:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__init__` has unannotated parameter(s): path"
   },
   {
    "src": "core/general/omikuji/store.py:68:11",
@@ -25,10 +25,10 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/omikuji/store.py:102:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "core/general/omikuji/store.py:106:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `from_dict` has no rule"
   }
  ],
  "partial_notes": [
@@ -117,18 +117,6 @@
    "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
   },
   {
-   "src": "core/general/omikuji/store.py:56:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "core/general/omikuji/store.py:61:19",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
    "src": "core/general/omikuji/store.py:69:19",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -145,6 +133,12 @@
    "node": "Call",
    "rule": "py-stdlib-random",
    "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
+  },
+  {
+   "src": "core/general/omikuji/store.py:108:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

@@ -1334,11 +1334,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -3875,8 +3907,8 @@ impl ProductionTest {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
         let mut store = _ws_store(tmp, ());
-        store.add_machine("1", "small");
-        let mut machine = store.machines("1")[0 as usize];
+        store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
+        let mut machine = store.machines("1".to_string())[0 as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3898,10 +3930,11 @@ impl ProductionTest {
         let __td_1 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_1.name();
         let mut store = _ws_store(tmp, ());
-        store.add_machine("1", "small");
-        let mut result = store.claim_production("1");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
+        let mut result = store.claim_production(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 5, 0)))),
+            1.0,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3909,7 +3942,14 @@ impl ProductionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut again = store.claim_production("1");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        let mut again = store.claim_production(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 5, 0)))),
+            1.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3922,7 +3962,7 @@ impl ProductionTest {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_2.name();
         let mut store = _ws_store(tmp, ());
-        let mut result = store.claim_production("nobody");
+        let mut result = store.claim_production("nobody".to_string(), Some(__data_T0()), 1.0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3935,8 +3975,12 @@ impl ProductionTest {
         let __td_3 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_3.name();
         let mut store = _ws_store(tmp, _ScriptedRandom::new(vec![0.01]));
-        store.add_machine("1", "auto");
-        let mut result = store.claim_production("1");
+        store.add_machine("1".to_string(), "auto".to_string(), Some(__data_T0()));
+        let mut result = store.claim_production(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 6, 0)))),
+            1.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3946,8 +3990,12 @@ impl ProductionTest {
         let __td_4 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_4.name();
         let mut store = _ws_store(tmp, _ScriptedRandom::new(vec![0.99, 0.0]));
-        store.add_machine("1", "auto");
-        let mut result = store.claim_production("1");
+        store.add_machine("1".to_string(), "auto".to_string(), Some(__data_T0()));
+        let mut result = store.claim_production(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 6, 0)))),
+            1.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4013,12 +4061,16 @@ impl StreakTest {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
         let mut store = _ws_store(tmp, __XlateRandom::new_seeded(1));
-        store.add_machine("1", "small");
+        store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
         let mut day0 = self._claim_next_day(store, 0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut first = store.claim_production("1");
+        let mut first = store.claim_production(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 4, 0)))),
+            1.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4076,11 +4128,15 @@ impl StreakTest {
         let tmp = __td_6.name();
         let mut store = _ws_store(tmp, __XlateRandom::new_seeded(1234));
         for _ in 0..10 {
-            store.add_machine("1", "small");
+            store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
         }
         let mut result = ();
         for day in 0..6 {
-            result = store.claim_production("1");
+            result = store.claim_production(
+                "1".to_string(),
+                Some(((__data_T0()) + (__XlateTimedelta::from_parts(day, 0, 0, 0, 0, 4, 0)))),
+                1.0,
+            );
         }
         if !(result.is_some()) {
             __xlate_raise("AssertionError", String::new());
@@ -4101,10 +4157,18 @@ impl StreakTest {
         let __td_7 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_7.name();
         let mut store = _ws_store(tmp, __XlateRandom::new_seeded(1));
-        store.add_machine("1", "small");
-        store.add_machine("1", "small");
-        let mut first = store.claim_production("1");
-        let mut second = store.claim_production("1");
+        store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
+        store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
+        let mut first = store.claim_production(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 4, 0)))),
+            1.0,
+        );
+        let mut second = store.claim_production(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 8, 0)))),
+            1.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4166,15 +4230,27 @@ impl CommissionTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `_setup` cannot be determined uniquely from its return statements (tests/test_workshop.py:214:4)
+    pub fn _setup(&mut self, tmp: String, tier: String) -> (ItemStore, WorkshopStore) {
+        let mut item_store = _item_store(tmp);
+        let mut store = _ws_store(tmp, ());
+        store.add_machine("1".to_string(), tier, Some(__data_T0()));
+        item_store.add("1".to_string(), "scrap".to_string(), 4, (), { None });
+        (item_store, store)
+    }
     pub fn test_commission_requires_machine(&mut self) {
         let __td_8 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_8.name();
         let mut item_store = _item_store(tmp);
         let mut store = _ws_store(tmp, ());
-        item_store.add("1", "scrap", 2);
+        item_store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
         let __ut_res_9 = __xlate_catch(|| {
-            store.start_commission(item_store, "1", "scrap", "scrap");
+            store.start_commission(
+                item_store,
+                "1".to_string(),
+                "scrap".to_string(),
+                "scrap".to_string(),
+                Some(__data_T0()),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_9,
@@ -4193,28 +4269,39 @@ impl CommissionTest {
         let __td_10 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_10.name();
         let (mut item_store, mut store) = self._setup(tmp, "small".to_string());
-        let mut job = store.start_commission(item_store, "1", "scrap", "scrap");
+        let mut job = store.start_commission(
+            item_store,
+            "1".to_string(),
+            "scrap".to_string(),
+            "scrap".to_string(),
+            Some(__data_T0()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((store.commissions("1")).len() as i64) as i128),
+            __XlatePyVal::Int(((store.commissions("1".to_string())).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
-        let mut early = store.claim_commissions(item_store, "1");
+        let mut early = store.claim_commissions(
+            item_store,
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0)))),
+            1.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((store.commissions("1")).len() as i64) as i128),
+            __XlatePyVal::Int(((store.commissions("1".to_string())).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
         let mut ready_at = __XlateDatetime::fromisoformat(&job["ready_at"]);
-        let mut results = store.claim_commissions(item_store, "1");
+        let mut results = store.claim_commissions(item_store, "1".to_string(), Some(ready_at), 1.0);
         __xlate_assert_eq(
             __XlatePyVal::Int(((results).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -4239,9 +4326,21 @@ impl CommissionTest {
         let __td_11 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_11.name();
         let (mut item_store, mut store) = self._setup(tmp, "small".to_string());
-        store.start_commission(item_store, "1", "scrap", "scrap");
+        store.start_commission(
+            item_store,
+            "1".to_string(),
+            "scrap".to_string(),
+            "scrap".to_string(),
+            Some(__data_T0()),
+        );
         let __ut_res_12 = __xlate_catch(|| {
-            store.start_commission(item_store, "1", "scrap", "scrap");
+            store.start_commission(
+                item_store,
+                "1".to_string(),
+                "scrap".to_string(),
+                "scrap".to_string(),
+                Some(__data_T0()),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_12,
@@ -4258,10 +4357,22 @@ impl CommissionTest {
         let __td_13 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_13.name();
         let (mut item_store, mut store) = self._setup(tmp, "large".to_string());
-        store.start_commission(item_store, "1", "scrap", "scrap");
-        store.start_commission(item_store, "1", "scrap", "scrap");
+        store.start_commission(
+            item_store,
+            "1".to_string(),
+            "scrap".to_string(),
+            "scrap".to_string(),
+            Some(__data_T0()),
+        );
+        store.start_commission(
+            item_store,
+            "1".to_string(),
+            "scrap".to_string(),
+            "scrap".to_string(),
+            Some(__data_T0()),
+        );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((store.commissions("1")).len() as i64) as i128),
+            __XlatePyVal::Int(((store.commissions("1".to_string())).len() as i64) as i128),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
             None,
@@ -4275,9 +4386,15 @@ impl CommissionTest {
         let __td_14 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_14.name();
         let (mut item_store, mut store) = self._setup(tmp, "small".to_string());
-        item_store.add("1", "fee_pass", 1);
+        item_store.add("1".to_string(), "fee_pass".to_string(), 1, (), { None });
         let __ut_res_15 = __xlate_catch(|| {
-            store.start_commission(item_store, "1", "scrap", "fee_pass");
+            store.start_commission(
+                item_store,
+                "1".to_string(),
+                "scrap".to_string(),
+                "fee_pass".to_string(),
+                Some(__data_T0()),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_15,
@@ -4346,7 +4463,7 @@ impl DurabilityTest {
         let __td_16 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_16.name();
         let mut store = _ws_store(tmp, __XlateRandom::new_seeded(7));
-        store.add_machine("1", "small");
+        store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
         let mut lifespan = ((workshop.MACHINE_TIERS)
             .get("small")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
@@ -4360,9 +4477,15 @@ impl DurabilityTest {
         let mut settled = 0;
         let mut result = ();
         for i in 0..lifespan {
-            result = store.claim_production("1");
+            result = store.claim_production(
+                "1".to_string(),
+                Some(
+                    ((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 8 * (i + 1), 0))),
+                ),
+                1.0,
+            );
             settled += result["cycles"];
-            if !(store.machines("1")) {
+            if !(store.machines("1".to_string())) {
                 break;
             }
         }
@@ -4413,14 +4536,18 @@ impl DurabilityTest {
                 .collect(),
             )],
         );
-        let mut machine = store.machines("1")[0 as usize];
+        let mut machine = store.machines("1".to_string())[0 as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut result = store.claim_production("1");
+        let mut result = store.claim_production(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 100, 0)))),
+            1.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4440,12 +4567,16 @@ impl DurabilityTest {
         let tmp = __td_18.name();
         let mut store = _ws_store(tmp, __XlateRandom::new_seeded(1234));
         for _ in 0..10 {
-            store.add_machine("1", "small");
+            store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
         }
         let mut total_cycles = 0;
         let mut result = ();
         for day in 0..6 {
-            result = store.claim_production("1");
+            result = store.claim_production(
+                "1".to_string(),
+                Some(((__data_T0()) + (__XlateTimedelta::from_parts(day, 0, 0, 0, 0, 4, 0)))),
+                1.0,
+            );
             total_cycles += result["cycles"];
         }
         if !(result.is_some()) {
@@ -4462,7 +4593,7 @@ impl DurabilityTest {
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
         .clone();
         let mut remaining = store
-            .machines("1")
+            .machines("1".to_string())
             .into_iter()
             .map(|m| m["cycles_left"])
             .sum::<i64>();
@@ -4496,13 +4627,23 @@ impl DurabilityTest {
                 .collect(),
             )],
         );
-        store.claim_production("1");
+        store.claim_production(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 4, 0)))),
+            1.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        item_store.add("1", "scrap", 2);
+        item_store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
         let __ut_res_20 = __xlate_catch(|| {
-            store.start_commission(item_store, "1", "scrap", "scrap");
+            store.start_commission(
+                item_store,
+                "1".to_string(),
+                "scrap".to_string(),
+                "scrap".to_string(),
+                Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 4, 0)))),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_20,
@@ -4578,7 +4719,7 @@ impl MigrationTest {
                 .collect(),
             )],
         );
-        let mut machines = store.machines("1");
+        let mut machines = store.machines("1".to_string());
         __xlate_assert_eq(
             __XlatePyVal::Int(((machines).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -4588,7 +4729,11 @@ impl MigrationTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut result = store.claim_production("1");
+        let mut result = store.claim_production(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 6, 0)))),
+            1.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4641,7 +4786,7 @@ impl MigrationTest {
                 ),
             ],
         );
-        let mut machines = store.machines("1");
+        let mut machines = store.machines("1".to_string());
         __xlate_assert_eq(
             __XlatePyVal::Int(((machines).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -4697,13 +4842,23 @@ impl PersistenceTest {
         let tmp = __td_23.name();
         let mut item_store = _item_store(tmp);
         let mut store = _ws_store(tmp, ());
-        store.add_machine("9", "large");
-        item_store.add("9", "scrap", 2);
-        store.start_commission(item_store, "9", "scrap", "scrap");
-        store.claim_production("9");
+        store.add_machine("9".to_string(), "large".to_string(), Some(__data_T0()));
+        item_store.add("9".to_string(), "scrap".to_string(), 2, (), { None });
+        store.start_commission(
+            item_store,
+            "9".to_string(),
+            "scrap".to_string(),
+            "scrap".to_string(),
+            Some(__data_T0()),
+        );
+        store.claim_production(
+            "9".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 8, 0)))),
+            1.0,
+        );
         store.flush();
         let mut loaded = _ws_store(tmp, ());
-        let mut machines = loaded.machines("9");
+        let mut machines = loaded.machines("9".to_string());
         __xlate_assert_eq(
             __XlatePyVal::Int(((machines).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -4717,14 +4872,14 @@ impl PersistenceTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((loaded.commissions("9")).len() as i64) as i128),
+            __XlatePyVal::Int(((loaded.commissions("9".to_string())).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
         let mut status = loaded.streak_status(
-            "9",
-            ((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 8, 0))),
+            "9".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 8, 0)))),
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4817,7 +4972,30 @@ impl BuyMachineFlowTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `_cog` cannot be determined uniquely from its return statements (tests/test_workshop.py:436:4)
+    pub fn _cog(
+        &mut self,
+        tmp: String,
+        balances: HashMap<String, i64>,
+    ) -> (WorkshopCog, _FakeWallet, WorkshopStore) {
+        let mut wallet = _FakeWallet::new(balances);
+        let mut item_store = _item_store(tmp);
+        let mut ws_store = _ws_store(tmp, ());
+        let mut bot = _FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        );
+        let mut cog = WorkshopCog::new(bot, ws_store, item_store);
+        (cog, wallet, ws_store)
+    }
     pub fn test_buy_moves_coins_and_adds_machine(&mut self) {
         let __td_24 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_24.name();
@@ -4830,13 +5008,22 @@ impl BuyMachineFlowTest {
         .clone();
         let (mut cog, mut wallet, mut ws_store) =
             self._cog(tmp, HashMap::from([("1".to_string(), price + 500)]));
-        let mut message = __xlate_block_on(cog.execute_buy_machine(1, "small"));
+        let mut message = __xlate_block_on(cog.execute_buy_machine(1, "small".to_string()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (wallet
+                    .balances
+                    .get("1")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
         );
-        let mut machines = ws_store.machines("1");
+        let mut machines = ws_store.machines("1".to_string());
         __xlate_assert_eq(
             __XlatePyVal::Int(((machines).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -4853,10 +5040,19 @@ impl BuyMachineFlowTest {
         let tmp = __td_25.name();
         let (mut cog, mut wallet, mut ws_store) =
             self._cog(tmp, HashMap::from([("1".to_string(), 100)]));
-        let mut message = __xlate_block_on(cog.execute_buy_machine(1, "small"));
+        let mut message = __xlate_block_on(cog.execute_buy_machine(1, "small".to_string()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (wallet
+                    .balances
+                    .get("1")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((100) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4869,7 +5065,14 @@ impl BuyMachineFlowTest {
         let (mut cog, mut wallet, mut ws_store) =
             self._cog(tmp, HashMap::from([("1".to_string(), 0)]));
         let mut item_store = cog._item_store();
-        ws_store.add_machine("1", "small");
+        ws_store.add_machine(
+            "1".to_string(),
+            "small".to_string(),
+            Some(
+                ((__XlateDatetime::now(Some(items.JST)))
+                    - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 4, 0))),
+            ),
+        );
         let mut message = cog.execute_claim(1);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4917,7 +5120,7 @@ impl RegistryTest {
     }
     pub fn test_workshop_actions_are_registered(&mut self) {
         let mut registry = crate::core::general::action_registry::default_registry();
-        let mut panel = registry.by_id("general:workshop");
+        let mut panel = registry.by_id("general:workshop".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

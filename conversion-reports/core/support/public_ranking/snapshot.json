@@ -2,9 +2,9 @@
  "source": "core/support/public_ranking/snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 515,
- "full": 460,
- "partial": 24,
+ "total": 710,
+ "full": 644,
+ "partial": 30,
  "unsupported": [
   {
    "src": "core/support/public_ranking/snapshot.py:56:31",
@@ -19,10 +19,46 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/public_ranking/snapshot.py:177:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_snapshot` has unannotated parameter(s): now"
+   "src": "core/support/public_ranking/snapshot.py:209:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `now` has no rule"
+  },
+  {
+   "src": "core/support/public_ranking/snapshot.py:222:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/public_ranking/snapshot.py:222:59",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/public_ranking/snapshot.py:236:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/public_ranking/snapshot.py:237:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/public_ranking/snapshot.py:238:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/public_ranking/snapshot.py:260:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
   },
   {
    "src": "core/support/public_ranking/snapshot.py:274:4",
@@ -145,12 +181,6 @@
    "reason": "method `execute` has no rule"
   },
   {
-   "src": "core/support/public_ranking/snapshot.py:314:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "core/support/public_ranking/snapshot.py:323:12",
    "node": "Try",
    "rule": "py-try-await",
@@ -265,6 +295,42 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/public_ranking/snapshot.py:212:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/public_ranking/snapshot.py:225:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/public_ranking/snapshot.py:233:62",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/public_ranking/snapshot.py:234:62",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/public_ranking/snapshot.py:235:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/public_ranking/snapshot.py:253:14",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "core/support/public_ranking/snapshot.py:272:4",

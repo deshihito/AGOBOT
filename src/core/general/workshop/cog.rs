@@ -599,11 +599,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -1871,7 +1903,17 @@ pub fn workshop_panel_content(
 
 pub fn workshop_panel_png(cog: WorkshopCog, user_id: i64) -> Vec<u8> {
     let (mut banner, mut sections) = workshop_panel_content(cog, user_id);
-    render_panel_png()
+    render_panel_png(
+        "工房",
+        sections,
+        WORKSHOP_ACCENT,
+        "",
+        banner,
+        (),
+        (),
+        "データがありません。",
+        "workshop-panel",
+    )
 }
 
 pub fn craft_panel_rows(cog: WorkshopCog, user_id: i64) -> Vec<PanelRow> {
@@ -1906,7 +1948,17 @@ pub fn craft_panel_rows(cog: WorkshopCog, user_id: i64) -> Vec<PanelRow> {
 
 pub fn craft_panel_png(cog: WorkshopCog, user_id: i64) -> Vec<u8> {
     let mut rows = craft_panel_rows(cog, user_id);
-    render_panel_png()
+    render_panel_png(
+        "合成",
+        vec![("合成に使える所持素材".to_string(), rows)],
+        WORKSHOP_ACCENT,
+        "",
+        "",
+        (),
+        (),
+        "データがありません。",
+        "craft-panel",
+    )
 }
 
 pub fn _workshop_embed(cog: WorkshopCog, user_id: i64, image: bool) -> __XlateEmbed {

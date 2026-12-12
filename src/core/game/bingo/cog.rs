@@ -684,7 +684,7 @@ pub fn board_png(session: BingoSession) -> Vec<u8> {
         .cloned()
         .collect::<Vec<_>>(),
     );
-    render_cached(key, || render_bingo_board(session.drawn))
+    render_cached(key, || render_bingo_board(session.drawn, 44))
 }
 
 // UNIMPLEMENTED: function board_file: return type annotation has no Rust equivalent in v1 (core/game/bingo/cog.py:54:0)

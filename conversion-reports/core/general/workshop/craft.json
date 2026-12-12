@@ -2,8 +2,8 @@
  "source": "core/general/workshop/craft.py",
  "from": "python",
  "to": "rust",
- "total": 952,
- "full": 929,
+ "total": 953,
+ "full": 935,
  "partial": 15,
  "unsupported": [
   {
@@ -13,40 +13,10 @@
    "reason": "project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, ItemStore"
   },
   {
-   "src": "core/general/workshop/craft.py:216:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `count` has no rule"
-  },
-  {
-   "src": "core/general/workshop/craft.py:218:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `remove` has no rule"
-  },
-  {
-   "src": "core/general/workshop/craft.py:221:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `count` has no rule"
-  },
-  {
    "src": "core/general/workshop/craft.py:224:4",
    "node": "Try",
    "rule": "py-try-unmodeled-exc",
    "reason": "except handler for unmodeled exception `ItemError` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
-   "src": "core/general/workshop/craft.py:251:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/workshop/craft.py:251:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
   },
   {
    "src": "core/general/workshop/craft.py:146:4",

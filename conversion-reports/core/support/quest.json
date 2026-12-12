@@ -2,27 +2,15 @@
  "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total": 834,
- "full": 726,
- "partial": 21,
+ "total": 874,
+ "full": 754,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/support/quest.py:6:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `common` has unresolved symbol(s): _support_int"
-  },
-  {
-   "src": "core/support/quest.py:56:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/support/quest.py:57:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
    "src": "core/support/quest.py:70:0",
@@ -109,10 +97,82 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/quest.py:101:44",
+   "src": "core/support/quest.py:102:30",
    "node": "Call",
    "rule": null,
-   "reason": "keyword arguments are not supported"
+   "reason": "unknown function `filter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:102:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `map` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:102:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:102:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `filter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:102:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `map` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:102:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:103:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `filter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:103:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `map` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:103:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:103:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `filter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:103:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `map` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:103:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:104:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/quest.py:111:18",
@@ -583,6 +643,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/quest.py:102:20",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/quest.py:103:20",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/support/quest.py:111:42",

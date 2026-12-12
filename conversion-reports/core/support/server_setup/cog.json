@@ -2,8 +2,8 @@
  "source": "core/support/server_setup/cog.py",
  "from": "python",
  "to": "rust",
- "total": 396,
- "full": 338,
+ "total": 387,
+ "full": 328,
  "partial": 12,
  "unsupported": [
   {
@@ -80,9 +80,9 @@
   },
   {
    "src": "core/support/server_setup/cog.py:213:27",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `format` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/server_setup/cog.py:214:8",
@@ -167,6 +167,12 @@
    "node": "Call",
    "rule": "py-discord-ui",
    "reason": "discord.ui.Container argument types are not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:274:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/server_setup/cog.py:277:0",

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 350,
- "full": 290,
+ "full": 292,
  "partial": 17,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `DaifugoGame` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_daifugo.py:27:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play` has no rule"
   },
   {
    "src": "tests/test_daifugo.py:29:8",
@@ -209,12 +203,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `game` has unannotated parameter `hands`"
-  },
-  {
-   "src": "tests/test_daifugo.py:108:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play` has no rule"
   },
   {
    "src": "tests/test_daifugo.py:109:8",

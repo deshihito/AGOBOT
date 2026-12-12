@@ -3247,18 +3247,11 @@ impl PayHouseTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.refund_house(serde_json::Value::Object(
-            vec![
-                (("pool").to_string(), serde_json::to_value(&(10)).unwrap()),
-                (
-                    ("treasury").to_string(),
-                    serde_json::to_value(&(0)).unwrap(),
-                ),
-                (("paid").to_string(), serde_json::to_value(&(10)).unwrap()),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        store.refund_house(HashMap::from([
+            ("pool".to_string(), 10),
+            ("treasury".to_string(), 0),
+            ("paid".to_string(), 10),
+        ]));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3287,13 +3280,23 @@ impl PayHouseTest {
             .unwrap(),
         )
         .unwrap();
-        let mut store = economy_pool.EconomyPoolStore(path);
+        let mut store = crate::core::general::circulation::economy_pool::EconomyPoolStore::new(
+            path,
+            20,
+            60.0,
+            { None },
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         store.pay_house(5);
         store.flush();
-        let mut reloaded = economy_pool.EconomyPoolStore(path);
+        let mut reloaded = crate::core::general::circulation::economy_pool::EconomyPoolStore::new(
+            path,
+            20,
+            60.0,
+            { None },
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3388,7 +3391,7 @@ impl JackpotCapTest {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
         let mut store = self._store(tmp, _JackpotRng::new(0.1));
-        let mut result = store._roll(__pypow_i64(10 as i64, 9 as u32));
+        let mut result = store._roll(__pypow_i64(10 as i64, 9 as u32), false, false);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3399,12 +3402,12 @@ impl JackpotCapTest {
         let __td_6 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_6.name();
         let mut store = self._store(tmp, _JackpotRng::new(0.1));
-        let mut result = store._roll(100000);
+        let mut result = store._roll(100000, false, true);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut store2 = self._store(tmp, _JackpotRng::new(0.1));
-        let mut result2 = store2._roll(10000);
+        let mut result2 = store2._roll(10000, false, true);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3456,10 +3459,15 @@ impl DoubleMultiplierTest {
         let __td_7 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_7.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
-        let mut store = gambling.GamblingStore(std::path::PathBuf::from(tmp).join("gambling.json"));
-        store.start_double("1", 1000);
-        store.double_go("1");
-        let mut result = store.double_cashout("1");
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            rng,
+            20,
+            60.0,
+        );
+        store.start_double("1".to_string(), 1000);
+        store.double_go("1".to_string());
+        let mut result = store.double_cashout("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3724,7 +3732,7 @@ impl BankrollPayoutTest {
         let mut economy = _economy(tmp, 500, 0);
         let (mut cog, mut _store) = _cog(tmp, wallet, economy, (), _ItemStore());
         cog._rng = _StubRng();
-        let mut paid = __xlate_block_on(cog._try_devil_reward("1", 1000));
+        let mut paid = __xlate_block_on(cog._try_devil_reward("1".to_string(), 1000));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3808,15 +3816,15 @@ impl ConservationTest {
                 ));
             } else if kind == 1 {
                 __xlate_block_on(cog.execute_blackjack_start(1, 500));
-                if store.session("1").is_some() {
+                if store.session("1".to_string()).is_some() {
                     __xlate_block_on(cog.execute_blackjack_stand(1));
                 }
             } else {
                 __xlate_block_on(cog.execute_double_start(1, 500));
-                if store.session("1").is_some() {
+                if store.session("1".to_string()).is_some() {
                     __xlate_block_on(cog.execute_double_go(1));
                 }
-                if store.session("1").is_some() {
+                if store.session("1".to_string()).is_some() {
                     __xlate_block_on(cog.execute_double_cashout(1));
                 }
             }
@@ -4160,7 +4168,7 @@ impl EconomyResetTest {
         let mut backup_dir = std::path::PathBuf::from(tmp).join("backup");
         let mut before_pool = std::fs::read(&data_dir.join("economy_pool.json")).unwrap();
         let mut before_gambling = std::fs::read(&data_dir.join("gambling.json")).unwrap();
-        let mut rc = economy_reset.main(vec![]);
+        let mut rc = crate::tools::economy_reset::main(Some(vec![]), io, Some(data_dir));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

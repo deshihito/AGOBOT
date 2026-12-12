@@ -3281,7 +3281,26 @@ impl Base {
         ]);
         self.cog = Some(serde_json::to_value(&(self.new_cog())).unwrap());
     }
-    // UNIMPLEMENTED: return type of `new_cog` cannot be determined uniquely from its return statements (tests/test_giveaway.py:58:4)
+    pub fn new_cog(&mut self) -> GiveawayCog {
+        let mut cog = crate::core::game::giveaway::cog::GiveawayCog::new(
+            self.bot,
+            Some(KVStore::new(
+                "giveaway".to_string(),
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                serde_json::to_value(&(self.path)).unwrap(),
+                10.0,
+                5.0,
+                60.0,
+                ((false) as f64),
+            )),
+            || __xlate_index(&self.now, 0 as i64),
+        );
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        cog
+    }
     // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)
 }
 

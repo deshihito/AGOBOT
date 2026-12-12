@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/__init__.py",
  "from": "python",
  "to": "rust",
- "total": 308,
- "full": 264,
+ "total": 303,
+ "full": 261,
  "partial": 26,
  "unsupported": [
   {
@@ -31,22 +31,10 @@
    "reason": "return type of `build_view` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/support/server_assist/__init__.py:47:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/support/server_assist/__init__.py:51:17",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/server_assist/__init__.py:51:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "core/support/server_assist/__init__.py:71:11",

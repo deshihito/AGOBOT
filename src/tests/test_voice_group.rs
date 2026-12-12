@@ -16,11 +16,7 @@
 //! - 録音の音程解析が NameError にならず音階を返すこと
 //! - 録音を始めると、テキストチャンネルに全員に見えるお知らせが出ること
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
-
-use serde_json::Value;
 
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -2483,188 +2479,7 @@ pub use crate::tests::test_music_group::FakeInteraction;
 
 // UNIMPLEMENTED: project import `tests.test_voice_session` has unresolved symbol(s): make_bot, make_world (tests/test_voice_group.py:51:0)
 
-pub struct Base {
-    pub __base: __XlateTestCase,
-    pub w: Option<Value>,
-    pub opus: Option<Value>,
-    pub music: Option<Value>,
-    pub rec: Option<Value>,
-    pub stt: Option<Value>,
-    pub karaoke: Option<Value>,
-    pub changer: Option<Value>,
-    pub saito: Option<Value>,
-    pub gvc: Option<Value>,
-    pub hub: Option<Value>,
-}
-impl Base {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            w: None,
-            opus: None,
-            music: None,
-            rec: None,
-            stt: None,
-            karaoke: None,
-            changer: None,
-            saito: None,
-            gvc: None,
-            hub: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.asyncSetUp()).await;
-                            });
-                        }),
-                        "asyncTearDown" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.asyncTearDown()).await;
-                            });
-                        }),
-                        "interaction" => __xlate_catch(|| {
-                            self.interaction(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        "ctx" => __xlate_catch(|| {
-                            self.ctx(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        "voice" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.voice(
-                                    todo!("UNIMPLEMENTED: cleanup method argument"),
-                                    todo!("UNIMPLEMENTED: cleanup method argument"),
-                                    todo!("UNIMPLEMENTED: cleanup method argument"),
-                                ))
-                                .await;
-                            });
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => {
-                            __xlate_catch_future(async {
-                                (self.asyncSetUp()).await;
-                            })
-                            .await
-                        }
-                        "asyncTearDown" => {
-                            __xlate_catch_future(async {
-                                (self.asyncTearDown()).await;
-                            })
-                            .await
-                        }
-                        "interaction" => __xlate_catch(|| {
-                            self.interaction(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        "ctx" => __xlate_catch(|| {
-                            self.ctx(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        "voice" => {
-                            __xlate_catch_future(async {
-                                (self.voice(
-                                    todo!("UNIMPLEMENTED: cleanup method argument"),
-                                    todo!("UNIMPLEMENTED: cleanup method argument"),
-                                    todo!("UNIMPLEMENTED: cleanup method argument"),
-                                ))
-                                .await;
-                            })
-                            .await
-                        }
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn asyncSetUp(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_voice_group.py:56:8)
-        self.bot.db_api = FakeDBAPI::new();
-        self.w = Some(serde_json::to_value(&(make_world())).unwrap());
-        self.opus = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
-        self.opus.start();
-        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.music = Some(serde_json::to_value(&(sio_music.VoiceCog(self.bot))).unwrap());
-        self.rec = Some(serde_json::to_value(&(sio_rec.RecordingCog(self.bot))).unwrap());
-        self.stt =
-            Some(serde_json::to_value(&(sio_transcription.TranscriptionCog(self.bot))).unwrap());
-        self.karaoke = Some(serde_json::to_value(&(sio_karaoke.KaraokeCog(self.bot))).unwrap());
-        self.changer =
-            Some(serde_json::to_value(&(sio_voicechanger.VoiceChangerCog(self.bot))).unwrap());
-        self.saito = Some(serde_json::to_value(&(sio_saito.SaitoRelay(self.bot))).unwrap());
-        self.gvc = Some(serde_json::to_value(&(sio_globalVC.GlobalVCCog(self.bot))).unwrap());
-        let mut cogs = {
-            let __t = ((
-                self.music,
-                self.rec,
-                self.stt,
-                self.karaoke,
-                self.changer,
-                self.saito,
-                self.gvc,
-            ));
-            vec![
-                __t.0.clone(),
-                __t.1.clone(),
-                __t.2.clone(),
-                __t.3.clone(),
-                __t.4.clone(),
-                __t.5.clone(),
-                __t.6.clone(),
-            ]
-            .into_iter()
-        }
-        .map(|c| (r#type(c).__name__, c))
-        .collect::<std::collections::HashMap<_, _>>();
-        self.bot.get_cog = cogs.get;
-        self.hub = Some(serde_json::to_value(&(sio_voice.VoiceHub(self.bot))).unwrap());
-    }
-    pub async fn asyncTearDown(&mut self) {
-        (self.manager.close()).await;
-    }
-    pub fn interaction<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `interaction` has unannotated parameter `user`")
-    }
-    pub fn ctx<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `ctx` has unannotated parameter `user`")
-    }
-    pub async fn voice<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `voice` has unannotated parameter `name`")
-    }
-}
+// UNIMPLEMENTED: class Base: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_voice_group.py:54:0)
 
 // UNIMPLEMENTED: class SubcommandImplementationTest: inheritance from Base is not supported in v1 (tests/test_voice_group.py:120:0)
 
@@ -2730,12 +2545,7 @@ pub fn main() {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);
             for __ut_name in __ut_opts.names.clone() {
-                if !__xlate_test_name_known(
-                    &__ut_opts,
-                    &__ut_name,
-                    "tests.test_voice_group",
-                    &[("Base", &[])],
-                ) {
+                if !__xlate_test_name_known(&__ut_opts, &__ut_name, "tests.test_voice_group", &[]) {
                     __ut_result.failed_test(&__ut_name, "tests.test_voice_group");
                 }
             }

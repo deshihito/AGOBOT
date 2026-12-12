@@ -2,8 +2,8 @@
  "source": "tests/test_boardnotify_ad_slot.py",
  "from": "python",
  "to": "rust",
- "total": 409,
- "full": 338,
+ "total": 407,
+ "full": 336,
  "partial": 33,
  "unsupported": [
   {

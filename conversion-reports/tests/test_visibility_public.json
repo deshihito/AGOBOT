@@ -2,8 +2,8 @@
  "source": "tests/test_visibility_public.py",
  "from": "python",
  "to": "rust",
- "total": 400,
- "full": 317,
+ "total": 403,
+ "full": 322,
  "partial": 25,
  "unsupported": [
   {
@@ -137,18 +137,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `pathlib.Path` has no rule"
-  },
-  {
-   "src": "tests/test_visibility_public.py:110:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_visibility_public.py:110:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MarketStore` has no rule"
   },
   {
    "src": "tests/test_visibility_public.py:112:18",

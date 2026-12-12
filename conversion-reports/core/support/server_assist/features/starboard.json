@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 661,
- "full": 589,
+ "full": 591,
  "partial": 39,
  "unsupported": [
   {
@@ -77,18 +77,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/starboard.py:146:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/server_assist/features/starboard.py:146:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `channel_display_name` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:160:0",

@@ -2,8 +2,8 @@
  "source": "tests/test_onenight.py",
  "from": "python",
  "to": "rust",
- "total": 200,
- "full": 152,
+ "total": 201,
+ "full": 155,
  "partial": 2,
  "unsupported": [
   {
@@ -41,18 +41,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_onenight.py:34:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_onenight.py:34:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `OneNightSession` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_onenight.py:41:12",

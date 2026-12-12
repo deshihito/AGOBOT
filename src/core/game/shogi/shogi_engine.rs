@@ -109,6 +109,15 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
 
 // import dataclasses (mapped)
 
@@ -401,8 +410,8 @@ impl ShogiGame {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<bool> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                || -> Option<bool> {
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                     for r in 0..9 {
                         for f in 0..9 {
                             let mut piece =
@@ -419,9 +428,17 @@ impl ShogiGame {
                                 {
                                     return Some(true);
                                 }
-                                if self.can_promote(piece, r, todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")) && self._move_is_legal((r, f), dest, true, (), validate_uchifuzume) {
-                                return Some(true);
-                            }
+                                if self.can_promote(piece, r, __xlate_str_index(&dest, 0 as i64))
+                                    && self._move_is_legal(
+                                        (r, f),
+                                        dest,
+                                        true,
+                                        (),
+                                        validate_uchifuzume,
+                                    )
+                                {
+                                    return Some(true);
+                                }
                             }
                         }
                     }
@@ -435,8 +452,7 @@ impl ShogiGame {
                     }
                     return Some(false);
                     None
-                },
-            ));
+                }));
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {

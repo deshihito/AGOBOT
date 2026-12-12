@@ -2,8 +2,8 @@
  "source": "tests/test_board_ai.py",
  "from": "python",
  "to": "rust",
- "total": 973,
- "full": 825,
+ "total": 993,
+ "full": 872,
  "partial": 33,
  "unsupported": [
   {
@@ -58,7 +58,7 @@
    "src": "tests/test_board_ai.py:28:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (game, move, dest, promote, drop_type, source) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (game, dest, drop_type, source, promote, move) escape into enclosing scope"
   },
   {
    "src": "tests/test_board_ai.py:37:19",
@@ -79,18 +79,6 @@
    "reason": "unknown function `ShogiRenderer` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_board_ai.py:47:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_piece_img` has no rule"
-  },
-  {
-   "src": "tests/test_board_ai.py:48:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_piece_img` has no rule"
-  },
-  {
    "src": "tests/test_board_ai.py:49:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -104,36 +92,6 @@
   },
   {
    "src": "tests/test_board_ai.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:81:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:82:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:83:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:88:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:89:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -175,18 +133,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_board_ai.py:119:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_ai.py:119:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ShogiSession` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_board_ai.py:121:17",
    "node": "MethodCall",
    "rule": null,
@@ -217,22 +163,10 @@
    "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_board_ai.py:133:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_select` has no rule"
-  },
-  {
    "src": "tests/test_board_ai.py:134:54",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_ai.py:134:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_select` has no rule"
   },
   {
    "src": "tests/test_board_ai.py:136:8",
@@ -265,22 +199,10 @@
    "reason": "unknown function `Shogi` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_board_ai.py:169:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_select` has no rule"
-  },
-  {
    "src": "tests/test_board_ai.py:170:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:171:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_select` has no rule"
   },
   {
    "src": "tests/test_board_ai.py:173:8",
@@ -307,12 +229,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_ai.py:178:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_promote_choice` has no rule"
-  },
-  {
    "src": "tests/test_board_ai.py:179:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -337,22 +253,10 @@
    "reason": "unknown function `Shogi` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_board_ai.py:189:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_coordinate_input` has no rule"
-  },
-  {
    "src": "tests/test_board_ai.py:190:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:192:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_coordinate_input` has no rule"
   },
   {
    "src": "tests/test_board_ai.py:193:8",
@@ -365,12 +269,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:196:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_promote_choice` has no rule"
   },
   {
    "src": "tests/test_board_ai.py:197:8",
@@ -403,18 +301,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_board_ai.py:204:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_ai.py:204:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ShogiSession` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_board_ai.py:208:8",
    "node": "Assign",
    "rule": "py-assign-target",
@@ -439,12 +325,6 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_board_ai.py:216:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_select` has no rule"
-  },
-  {
    "src": "tests/test_board_ai.py:217:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -455,12 +335,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reset_mock` has no rule"
-  },
-  {
-   "src": "tests/test_board_ai.py:220:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_select` has no rule"
   },
   {
    "src": "tests/test_board_ai.py:222:8",
@@ -565,18 +439,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_board_ai.py:276:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_ai.py:276:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ShogiSession` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_board_ai.py:280:8",
    "node": "Assign",
    "rule": "py-assign-target",
@@ -619,18 +481,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_board_ai.py:299:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_ai.py:299:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_select` has no rule"
-  },
-  {
    "src": "tests/test_board_ai.py:301:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -665,18 +515,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `paginate_labels` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_ai.py:312:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_ai.py:312:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_select` has no rule"
   },
   {
    "src": "tests/test_board_ai.py:313:8",

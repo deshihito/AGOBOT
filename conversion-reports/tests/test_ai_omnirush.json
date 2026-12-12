@@ -2,8 +2,8 @@
  "source": "tests/test_ai_omnirush.py",
  "from": "python",
  "to": "rust",
- "total": 106,
- "full": 88,
+ "total": 131,
+ "full": 118,
  "partial": 5,
  "unsupported": [
   {
@@ -50,36 +50,6 @@
   },
   {
    "src": "tests/test_ai_omnirush.py:53:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_omnirush.py:62:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_omnirush.py:64:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_omnirush.py:66:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_omnirush.py:68:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_omnirush.py:70:8",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"

@@ -2,8 +2,8 @@
  "source": "tests/test_music_group.py",
  "from": "python",
  "to": "rust",
- "total": 243,
- "full": 195,
+ "total": 189,
+ "full": 149,
  "partial": 21,
  "unsupported": [
   {
@@ -91,58 +91,10 @@
    "reason": "function `choice` has unannotated parameter(s): value"
   },
   {
-   "src": "tests/test_music_group.py:144:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `make_bot` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_music_group.py:144:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_music_group.py:147:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `make_world` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_music_group.py:148:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `VoiceCog` has no rule"
-  },
-  {
-   "src": "tests/test_music_group.py:151:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `VoiceHub` has no rule"
-  },
-  {
-   "src": "tests/test_music_group.py:154:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `close` has no rule"
-  },
-  {
-   "src": "tests/test_music_group.py:156:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `interaction` has unannotated parameter `user`"
-  },
-  {
-   "src": "tests/test_music_group.py:159:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `ctx` has unannotated parameter `user`"
-  },
-  {
-   "src": "tests/test_music_group.py:162:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `dispatch` has unannotated parameter `value`"
+   "src": "tests/test_music_group.py:142:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_music_group.py:169:0",

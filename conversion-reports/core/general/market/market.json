@@ -2,7 +2,7 @@
  "source": "core/general/market/market.py",
  "from": "python",
  "to": "rust",
- "total": 478,
+ "total": 477,
  "full": 444,
  "partial": 30,
  "unsupported": [
@@ -23,12 +23,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/general/market/market.py:124:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stray_path` has no rule"
   }
  ],
  "partial_notes": [

@@ -2,8 +2,8 @@
  "source": "tests/test_coder_service.py",
  "from": "python",
  "to": "rust",
- "total": 77,
- "full": 70,
+ "total": 78,
+ "full": 71,
  "partial": 1,
  "unsupported": [
   {

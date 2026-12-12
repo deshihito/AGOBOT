@@ -1323,7 +1323,7 @@ impl OthelloGame {
 }
 
 pub fn board_panel(title: String, body: String, filename: String) -> GamePanelView {
-    board_image_panel(title, body, filename)
+    board_image_panel(title, body, filename, ())
 }
 
 // UNIMPLEMENTED: class OthelloMoveSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/othello/cog.py:223:0)

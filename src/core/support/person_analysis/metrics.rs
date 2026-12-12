@@ -556,7 +556,7 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
         .iter()
         .cloned()
         .enumerate()
-        .map(|(__i, __x)| (__i as i64 + 0, __x))
+        .map(|(__i, __x)| (__i as i64 + 1, __x))
     {
         for user_id in group.iter().cloned() {
             result.insert(user_id, (format!("C{}", index), ((group).len() as i64)));
@@ -710,8 +710,8 @@ impl PersonMetrics {
 }
 
 pub fn analyze(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> PersonMetrics {
-    let mut ranks = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-    let mut centrality = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+    let mut ranks = pagerank(edges, 0.85, 0.000001, 100);
+    let mut centrality = betweenness(edges, 2000);
     let mut clusters = components(edges);
     let (mut label, mut size) = clusters
         .get(&user_id)

@@ -2,15 +2,15 @@
  "source": "core/game/trpg/store.py",
  "from": "python",
  "to": "rust",
- "total": 113,
- "full": 81,
- "partial": 22,
+ "total": 138,
+ "full": 110,
+ "partial": 19,
  "unsupported": [
   {
-   "src": "core/game/trpg/store.py:30:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `threading.RLock` has no rule"
+   "src": "core/game/trpg/store.py:28:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__init__` has unannotated parameter(s): path"
   },
   {
    "src": "core/game/trpg/store.py:34:8",
@@ -43,22 +43,16 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/game/trpg/store.py:59:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
    "src": "core/game/trpg/store.py:63:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `put` has unannotated parameter `character`"
+   "rule": "py-fn-def",
+   "reason": "function `put` has unannotated parameter(s): character"
   },
   {
-   "src": "core/game/trpg/store.py:69:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "core/game/trpg/store.py:73:12",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
   },
   {
    "src": "core/game/trpg/store.py:90:0",
@@ -117,12 +111,6 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
-   "src": "core/game/trpg/store.py:27:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
    "src": "core/game/trpg/store.py:43:15",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -145,12 +133,6 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_store_lock` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/trpg/store.py:84:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   }
  ],
  "llm_filled": 0,

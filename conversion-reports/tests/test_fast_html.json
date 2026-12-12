@@ -2,8 +2,8 @@
  "source": "tests/test_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 272,
- "full": 210,
+ "total": 273,
+ "full": 212,
  "partial": 23,
  "unsupported": [
   {
@@ -215,12 +215,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_fast_html.py:381:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_fast_html.py:382:8",

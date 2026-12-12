@@ -2039,8 +2039,8 @@ impl WarpTableValidityTest {
     }
     pub fn test_all_pairs_declared(&mut self) {
         let mut pairs = PANEL_WARPS
-            .into_iter()
-            .map(|w| (w.from_root, w.from_genre, w.to_root, w.to_genre))
+            .iter()
+            .map(|w| ((*w).from_root, (*w).from_genre, (*w).to_root, (*w).to_genre))
             .collect::<std::collections::HashSet<_>>();
         let mut expected = std::collections::HashSet::from([
             (
@@ -2257,7 +2257,7 @@ impl SupportPanelPagingTest {
         use crate::core::support::panel::ACTION_PAGE_SIZE;
         // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SupportPanelView, support_action_pages (tests/test_panel_warps.py:133:8)
         for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (view, ids) escape into enclosing scope (tests/test_panel_warps.py:136:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (ids, view) escape into enclosing scope (tests/test_panel_warps.py:136:12)
         }
     }
     pub fn test_small_genre_has_no_pager(&mut self) {

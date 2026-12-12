@@ -2,8 +2,8 @@
  "source": "tests/test_safety_circulation.py",
  "from": "python",
  "to": "rust",
- "total": 899,
- "full": 670,
+ "total": 1012,
+ "full": 874,
  "partial": 66,
  "unsupported": [
   {
@@ -55,100 +55,16 @@
    "reason": "function `_make_cog` has unannotated parameter(s): tmp, wallet, mining_rng, lottery_rng, steal_rng, prison_store"
   },
   {
-   "src": "tests/test_safety_circulation.py:128:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `StealStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:129:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:129:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reserve` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:132:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:132:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reserve` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:135:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:135:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reserve` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:136:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `commit_reservation` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:138:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_circulation.py:140:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:140:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `check` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:141:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:145:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `StealStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:146:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:146:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reserve` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:147:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rollback_reservation` has no rule"
   },
   {
    "src": "tests/test_safety_circulation.py:148:12",
@@ -169,70 +85,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_circulation.py:152:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rollback_reservation` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:153:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:153:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reserve` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:154:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `commit_reservation` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:155:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:159:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `StealStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:161:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:161:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reserve` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:163:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `commit_reservation` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:165:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:165:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reserve` has no rule"
   },
   {
    "src": "tests/test_safety_circulation.py:175:12",
@@ -271,18 +127,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_circulation.py:194:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:194:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_steal` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:195:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -301,106 +145,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_circulation.py:209:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:209:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MiningStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:212:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:212:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_session` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:213:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:213:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dig` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:214:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:214:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dig` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:215:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_circulation.py:216:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rollback_dig` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:219:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:223:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:223:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MiningStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:226:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:226:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_session` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:227:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:227:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dig` has no rule"
   },
   {
    "src": "tests/test_safety_circulation.py:228:12",
@@ -415,18 +169,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_circulation.py:230:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rollback_dig` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:231:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `status` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:232:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -439,18 +181,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_circulation.py:235:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:235:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dig` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:236:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -461,18 +191,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_imprisoned_cog` has unannotated parameter `tmp`"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:257:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:257:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_mining` has no rule"
   },
   {
    "src": "tests/test_safety_circulation.py:258:12",
@@ -517,18 +235,6 @@
    "reason": "method `add_loss` has no rule"
   },
   {
-   "src": "tests/test_safety_circulation.py:271:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:271:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_mining` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:272:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -547,18 +253,6 @@
    "reason": "method `add_loss` has no rule"
   },
   {
-   "src": "tests/test_safety_circulation.py:282:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:282:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_mining` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:283:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -571,46 +265,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_circulation.py:294:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:294:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MiningStore` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:298:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:300:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:300:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dig` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:304:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:304:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_session` has no rule"
   },
   {
    "src": "tests/test_safety_circulation.py:306:12",
@@ -619,82 +277,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_circulation.py:311:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:311:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MiningStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:314:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:314:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_session` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:316:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:316:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dig` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:318:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:334:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:334:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MiningStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:337:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:337:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_session` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:338:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:338:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dig` has no rule"
   },
   {
    "src": "tests/test_safety_circulation.py:339:12",
@@ -713,42 +299,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:342:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:342:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MiningStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:346:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:346:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_session` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:347:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:347:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dig` has no rule"
   },
   {
    "src": "tests/test_safety_circulation.py:348:12",
@@ -781,18 +331,6 @@
    "reason": "method `add_loss` has no rule"
   },
   {
-   "src": "tests/test_safety_circulation.py:375:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:375:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_mining` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:376:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -803,42 +341,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `on_credit` has unannotated parameter(s): uid, delta"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:395:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:395:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_lottery_buy` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:396:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:396:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_lottery_buy` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:398:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:398:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `settle_lottery` has no rule"
   },
   {
    "src": "tests/test_safety_circulation.py:399:12",
@@ -883,18 +385,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_circulation.py:437:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:437:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_lottery_buy` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:438:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -913,28 +403,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_circulation.py:450:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
    "src": "tests/test_safety_circulation.py:452:12",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `failing_fine` has unannotated parameter(s): actor, target"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:456:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:456:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_steal` has no rule"
   },
   {
    "src": "tests/test_safety_circulation.py:457:12",
@@ -953,24 +425,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:469:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:470:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:470:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_steal` has no rule"
   },
   {
    "src": "tests/test_safety_circulation.py:471:12",

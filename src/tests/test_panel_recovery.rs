@@ -4576,7 +4576,7 @@ impl CustomIdTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut view = GameHubView(());
+        let mut view = GameHubView::new((), false, (), (), (), 0);
         view.genre = "party";
         view.refresh();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4588,7 +4588,7 @@ impl CustomIdTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        view = GameHubView(());
+        view = GameHubView::new((), false, (), (), (), 0);
         view.genre = "solo";
         view.refresh();
         todo!(
@@ -4665,7 +4665,7 @@ impl CustomIdTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut ids = child_ids(HelpView(catalog, "general"));
+        let mut ids = child_ids(HelpView::new(catalog, "general", 0, false, (), ()));
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (std::collections::HashSet::from([
@@ -5150,10 +5150,8 @@ impl RecoveryLivenessFlowTest {
         );
     }
     pub fn make_recovery(&mut self, store_kwargs: HashMap<String, Value>) -> PanelRecoveryCog {
-        crate::core::support::panel_recovery::cog::PanelRecoveryCog::new(StoreBot::new(
-            self.cogs,
-            (),
-            (),
+        crate::core::support::panel_recovery::cog::PanelRecoveryCog::new(todo!(
+            "UNIMPLEMENTED: keyword arguments are not supported"
         ))
     }
     pub async fn test_dead_panel_reopens_without_waiting(&mut self) {

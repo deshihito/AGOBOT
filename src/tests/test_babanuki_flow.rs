@@ -2765,7 +2765,7 @@ impl LogicTest {
         __errs
     }
     pub fn test_deck(&mut self) {
-        let mut deck = b.make_deck();
+        let mut deck = crate::core::game::babanuki::cog::make_deck();
         __xlate_assert_eq(
             __XlatePyVal::Int(((deck).len() as i64) as i128),
             __XlatePyVal::Int((53) as i128),
@@ -2792,7 +2792,7 @@ impl LogicTest {
         );
     }
     pub fn test_discard_pairs(&mut self) {
-        let (mut rest, mut pairs) = b.discard_pairs(vec![
+        let (mut rest, mut pairs) = crate::core::game::babanuki::cog::discard_pairs(vec![
             "S5".to_string(),
             "H5".to_string(),
             "D5".to_string(),
@@ -2807,7 +2807,7 @@ impl LogicTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let (mut rest, mut pairs) = b.discard_pairs(vec![
+        let (mut rest, mut pairs) = crate::core::game::babanuki::cog::discard_pairs(vec![
             "S5".to_string(),
             "H5".to_string(),
             "D5".to_string(),

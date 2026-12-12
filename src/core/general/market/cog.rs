@@ -716,7 +716,13 @@ pub fn _render_chart(history: Vec<Value>, stats: Option<Value>) -> Option<Vec<u8
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<Option<Vec<u8>>> {
-                return Some(render_market_chart_png());
+                return Some(render_market_chart_png(
+                    buckets,
+                    ma,
+                    crate::core::general::market::market::TOKEN_NAME,
+                    stats,
+                    "economy-market-chart",
+                ));
                 None
             },
         ));

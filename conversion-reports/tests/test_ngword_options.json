@@ -2,8 +2,8 @@
  "source": "tests/test_ngword_options.py",
  "from": "python",
  "to": "rust",
- "total": 299,
- "full": 264,
+ "total": 305,
+ "full": 273,
  "partial": 13,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_ngword_options.py:47:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `deal` has no rule"
   },
   {
    "src": "tests/test_ngword_options.py:48:58",
@@ -85,12 +79,6 @@
    "reason": "unknown function `FakeNG` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_ngword_options.py:90:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `game.GameDetailView` has no rule"
-  },
-  {
    "src": "tests/test_ngword_options.py:92:55",
    "node": "Call",
    "rule": "py-isinstance",
@@ -125,12 +113,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ngword_options.py:102:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `game.GameDetailView` has no rule"
   },
   {
    "src": "tests/test_ngword_options.py:103:29",

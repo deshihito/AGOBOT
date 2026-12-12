@@ -16,6 +16,14 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2131,9 +2139,10 @@ impl GenreListTest {
     }
     pub fn test_total_is_45(&mut self) {
         let mut total = VOICE_ACTIONS_BY_GENRE
+            .as_object()
+            .unwrap()
             .values()
-            .into_iter()
-            .map(|items| ((items).len() as i64))
+            .map(|items| __len(&items))
             .sum::<i64>();
         __xlate_assert_eq(
             __XlatePyVal::Int((total) as i128),
@@ -2143,10 +2152,21 @@ impl GenreListTest {
         );
     }
     pub fn test_echo_status_in_studio(&mut self) {
-        let mut studio = VOICE_ACTIONS_BY_GENRE["studio"];
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut studio = (VOICE_ACTIONS_BY_GENRE)
+            .get("studio")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "studio")))
+            .clone();
+        __xlate_assert_in(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("やまびこ: 状態").to_string()),
+                __XlatePyVal::Str(("echo_status").to_string()),
+            ]),
+            __xlate_py_from_json(&(studio)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((studio).len() as i64) as i128),
+            __XlatePyVal::Int((__len(&studio)) as i128),
             __XlatePyVal::Int((13) as i128),
             self.__base.long_message,
             None,
@@ -2168,8 +2188,19 @@ impl GenreListTest {
         );
     }
     pub fn test_gvc_auto_connect_registered(&mut self) {
-        let mut rooms = VOICE_ACTIONS_BY_GENRE["gvc_rooms"];
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut rooms = (VOICE_ACTIONS_BY_GENRE)
+            .get("gvc_rooms")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gvc_rooms")))
+            .clone();
+        __xlate_assert_in(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("グロチャ自動接続設定").to_string()),
+                __XlatePyVal::Str(("gvc_auto_connect").to_string()),
+            ]),
+            __xlate_py_from_json(&(rooms)),
+            self.__base.long_message,
+            None,
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let (mut title, mut fields) = GVC_ROOM_FORMS
@@ -2747,7 +2778,24 @@ impl ImplLandingTest {
         // UNIMPLEMENTED: class _Cog: inheritance from ManageMixin is not supported in v1 (tests/test_vc_split_entries.py:242:8)
         rooms_mod.ROOMS.insert(
             "split-room".to_string(),
-            crate::core::vc::globalvc::rooms::RoomConfig::new(),
+            crate::core::vc::globalvc::rooms::RoomConfig::new(
+                "split-room".to_string(),
+                42,
+                1,
+                0,
+                false,
+                "".to_string(),
+                "".to_string(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64(),
+                false,
+                "".to_string(),
+                false,
+                false,
+                "".to_string(),
+            ),
         );
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_vc_split_entries.py:247:8)
         __xlate_assert_eq(

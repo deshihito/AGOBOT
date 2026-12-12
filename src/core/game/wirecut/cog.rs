@@ -2886,7 +2886,9 @@ pub fn board_png(game: WireCutGame) -> Vec<u8> {
         fuse_left,
         game.max_miss,
     );
-    render_cached(key, || render_wirecut_board(players))
+    render_cached(key, || {
+        render_wirecut_board(players, game.remaining_numbers(), fuse_left, game.max_miss)
+    })
 }
 
 // UNIMPLEMENTED: function board_file: return type annotation has no Rust equivalent in v1 (core/game/wirecut/cog.py:68:0)

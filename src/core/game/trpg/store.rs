@@ -7,6 +7,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -245,6 +249,74 @@ impl __XlateLock {
         *self.state.lock().unwrap()
     }
 }
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -278,29 +350,14 @@ pub fn default_path() -> PathBuf {
     })
 }
 
-#[derive(Debug)]
 pub struct CharacterStore {
     pub _path: PathBuf,
-    pub _lock: Option<Value>,
+    pub _lock: std::sync::Arc<__XlateRLock>,
     pub _data: Value,
 }
 impl CharacterStore {
-    pub fn new(path: Value) -> Self {
-        let mut __this = Self {
-            _path: std::path::PathBuf::new(),
-            _lock: None,
-            _data: serde_json::Value::Null,
-        };
-        __this._path = if path.is_some() {
-            std::path::PathBuf::from(path)
-        } else {
-            default_path()
-        };
-        __this._lock = Some(serde_json::to_value(&(threading.RLock())).unwrap());
-        __this._data = __this._load();
-        __this
-    }
-    pub fn _load(&mut self) -> Value {
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/game/trpg/store.py:28:4)
+    pub fn _load(&self) -> Value {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (core/game/trpg/store.py:34:8)
         if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
             return serde_json::Value::Object(vec![].into_iter().collect());
@@ -319,7 +376,7 @@ impl CharacterStore {
                 .collect::<serde_json::Map<_, _>>(),
         )
     }
-    pub fn _save(&mut self) {
+    pub fn _save(&self) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
@@ -404,14 +461,44 @@ impl CharacterStore {
     pub fn _key(user_id: i64, pack_id: String) -> String {
         format!("{}:{}", (user_id as i64), pack_id)
     }
-    pub fn get(&mut self, user_id: i64, pack_id: String) -> Option<Value> {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/game/trpg/store.py:59:8)
+    pub fn get(&self, user_id: i64, pack_id: String) -> Option<Value> {
+        let __lock_4 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        let mut value = __get(&self._data, &{
+            let _ = &self;
+            CharacterStore::_key(user_id, pack_id)
+        });
+        return if (value.is_object()) {
+            Some((value.clone()).clone())
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        };
+        drop(__lock_4);
     }
-    pub fn put<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `put` has unannotated parameter `character`")
-    }
-    pub fn delete(&mut self, user_id: i64, pack_id: String) -> bool {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/game/trpg/store.py:69:8)
+    // UNIMPLEMENTED: function `put` has unannotated parameter(s): character (core/game/trpg/store.py:63:4)
+    pub fn delete(&self, user_id: i64, pack_id: String) -> bool {
+        let __lock_5 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        let mut key = {
+            let _ = &self;
+            CharacterStore::_key(user_id, pack_id)
+        };
+        if !self._data.get(&key).is_some() {
+            return false;
+        }
+        // UNIMPLEMENTED: statement Delete is not supported in v1 (core/game/trpg/store.py:73:12)
+        self._save();
+        return true;
+        drop(__lock_5);
     }
 }
 
@@ -427,16 +514,16 @@ pub fn __data__store_lock() -> &'static std::sync::Arc<__XlateLock> {
 }
 
 pub fn get_store() -> CharacterStore {
-    let __lock_4 = {
-        let __l = __data__store_lock();
+    let __lock_6 = {
+        let __l = (__data__store_lock()).clone();
         __l.acquire();
-        __l
+        __XlateLockGuard { lock: __l }
     };
     if __global__store().lock().unwrap().clone().is_none() {
-        *__global__store().lock().unwrap() = Some(CharacterStore::new(serde_json::Value::Null));
+        *__global__store().lock().unwrap() = Some(CharacterStore::new(()));
     }
     return (__global__store().lock().unwrap().clone()).unwrap();
-    __lock_4.release();
+    drop(__lock_6);
 }
 
 // UNIMPLEMENTED: function `reset_store` has unannotated parameter(s): path (core/game/trpg/store.py:90:0)

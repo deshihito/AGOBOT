@@ -694,6 +694,51 @@ impl __XlateTempFile {
     }
 }
 
+struct __XlateEnvPatch {
+    saved: Vec<(String, String)>,
+}
+impl __XlateEnvPatch {
+    fn new(values: Vec<(String, String)>, clear: bool) -> Self {
+        let saved: Vec<(String, String)> = std::env::vars().collect();
+        if clear {
+            for (k, _) in &saved {
+                std::env::remove_var(k);
+            }
+        }
+        for (k, v) in &values {
+            std::env::set_var(k, v);
+        }
+        Self { saved }
+    }
+}
+fn __xlate_env_values(v: &serde_json::Value) -> Vec<(String, String)> {
+    let Some(obj) = v.as_object() else {
+        __xlate_raise(
+            "TypeError",
+            "patch.dict values must be a mapping".to_string(),
+        );
+    };
+    obj.iter()
+        .map(|(k, val)| {
+            let Some(s) = val.as_str() else {
+                __xlate_raise("TypeError", "str expected, not other type".to_string());
+            };
+            (k.clone(), s.to_string())
+        })
+        .collect()
+}
+impl Drop for __XlateEnvPatch {
+    fn drop(&mut self) {
+        let current: Vec<String> = std::env::vars().map(|(k, _)| k).collect();
+        for k in &current {
+            std::env::remove_var(k);
+        }
+        for (k, v) in &self.saved {
+            std::env::set_var(k, v);
+        }
+    }
+}
+
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
 enum __XlatePyVal {
@@ -2656,11 +2701,71 @@ impl OmniRushCliTest {
         );
     }
     pub fn test_cli_timeout_defaults_and_is_bounded_by_environment_setting(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_omnirush.py:62:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_omnirush.py:64:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_omnirush.py:66:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_omnirush.py:68:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_omnirush.py:70:8)
+        let __envpatch_1 = __XlateEnvPatch::new(vec![], true);
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (crate::core::general::ai::ai_omnirush::cli_timeout_seconds()) as i128,
+            ),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_1);
+        let __envpatch_2 = __XlateEnvPatch::new(
+            vec![("OMNIRUSH_TIMEOUT_SECONDS".to_string(), "420".to_string())],
+            true,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (crate::core::general::ai::ai_omnirush::cli_timeout_seconds()) as i128,
+            ),
+            __XlatePyVal::Int((420) as i128),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_2);
+        let __envpatch_3 = __XlateEnvPatch::new(
+            vec![("OMNIRUSH_TIMEOUT_SECONDS".to_string(), "5".to_string())],
+            true,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (crate::core::general::ai::ai_omnirush::cli_timeout_seconds()) as i128,
+            ),
+            __XlatePyVal::Int((30) as i128),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_3);
+        let __envpatch_4 = __XlateEnvPatch::new(
+            vec![("OMNIRUSH_TIMEOUT_SECONDS".to_string(), "900".to_string())],
+            true,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (crate::core::general::ai::ai_omnirush::cli_timeout_seconds()) as i128,
+            ),
+            __XlatePyVal::Int((600) as i128),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_4);
+        let __envpatch_5 = __XlateEnvPatch::new(
+            vec![(
+                "OMNIRUSH_TIMEOUT_SECONDS".to_string(),
+                "invalid".to_string(),
+            )],
+            true,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (crate::core::general::ai::ai_omnirush::cli_timeout_seconds()) as i128,
+            ),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_5);
     }
 }
 

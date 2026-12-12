@@ -2,8 +2,8 @@
  "source": "tests/test_command_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 1341,
- "full": 1112,
+ "total": 1351,
+ "full": 1142,
  "partial": 77,
  "unsupported": [
   {
@@ -73,12 +73,6 @@
    "reason": "`asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "tests/test_command_catalog.py:84:63",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_offline_bot` has no rule"
-  },
-  {
    "src": "tests/test_command_catalog.py:84:35",
    "node": "MethodCall",
    "rule": null,
@@ -89,12 +83,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_command_catalog.py:85:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_catalog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_command_catalog.py:86:22",
@@ -295,12 +283,6 @@
    "reason": "variable(s) assigned inside `with self.subTest` (entries) escape into enclosing scope"
   },
   {
-   "src": "tests/test_command_catalog.py:212:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `visible_commands` has no rule"
-  },
-  {
    "src": "tests/test_command_catalog.py:214:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -373,18 +355,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_command_catalog.py:245:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_command_catalog.py:245:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `find_command` has no rule"
-  },
-  {
    "src": "tests/test_command_catalog.py:246:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -401,12 +371,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_command_catalog.py:252:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `game_guides` has no rule"
   },
   {
    "src": "tests/test_command_catalog.py:258:20",
@@ -445,46 +409,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_command_catalog.py:286:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `HelpView` has no rule"
-  },
-  {
-   "src": "tests/test_command_catalog.py:287:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `embed` has no rule"
-  },
-  {
    "src": "tests/test_command_catalog.py:287:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assertIn` has no rule"
-  },
-  {
-   "src": "tests/test_command_catalog.py:288:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `embed` has no rule"
-  },
-  {
-   "src": "tests/test_command_catalog.py:291:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `category_pages` has no rule"
-  },
-  {
-   "src": "tests/test_command_catalog.py:295:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `HelpView` has no rule"
-  },
-  {
-   "src": "tests/test_command_catalog.py:297:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `visible_commands` has no rule"
   },
   {
    "src": "tests/test_command_catalog.py:298:38",
@@ -499,28 +427,10 @@
    "reason": "method `assertIn` has no rule"
   },
   {
-   "src": "tests/test_command_catalog.py:309:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `command_embed` has no rule"
-  },
-  {
-   "src": "tests/test_command_catalog.py:310:37",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `CommandView` has no rule"
-  },
-  {
    "src": "tests/test_command_catalog.py:317:16",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:317:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `find_command` has no rule"
   },
   {
    "src": "tests/test_command_catalog.py:320:8",
@@ -533,12 +443,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:323:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `category_pages` has no rule"
   },
   {
    "src": "tests/test_command_catalog.py:331:33",
@@ -557,12 +461,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `complete` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:334:46",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `visible_commands` has no rule"
   },
   {
    "src": "tests/test_command_catalog.py:339:8",
@@ -691,18 +589,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_command_catalog.py:380:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `HelpView` has no rule"
-  },
-  {
-   "src": "tests/test_command_catalog.py:381:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `show` has no rule"
-  },
-  {
    "src": "tests/test_command_catalog.py:386:12",
    "node": "MethodCall",
    "rule": null,
@@ -803,12 +689,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assertEqual` has no rule"
-  },
-  {
-   "src": "tests/test_command_catalog.py:408:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `HelpView` has no rule"
   },
   {
    "src": "tests/test_command_catalog.py:409:66",

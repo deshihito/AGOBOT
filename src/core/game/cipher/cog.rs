@@ -3696,11 +3696,11 @@ impl CodeSelectView {
         __this.team = team;
         __this.kind = kind.clone();
         let mut options = ALL_CODES
-            .into_iter()
+            .iter()
             .map(|c| {
                 __XlateSelectOption::new(
-                    format!("{}", code_label(c)),
-                    format!("{}", code_label(c)),
+                    format!("{}", code_label(*c)),
+                    format!("{}", code_label(*c)),
                     None,
                     None,
                     false,

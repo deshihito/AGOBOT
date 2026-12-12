@@ -2,8 +2,8 @@
  "source": "tests/test_action_usage.py",
  "from": "python",
  "to": "rust",
- "total": 426,
- "full": 351,
+ "total": 407,
+ "full": 361,
  "partial": 8,
  "unsupported": [
   {
@@ -19,46 +19,10 @@
    "reason": "function `update` has unannotated parameter(s): guild_id, section"
   },
   {
-   "src": "tests/test_action_usage.py:35:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:36:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:37:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
    "src": "tests/test_action_usage.py:38:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_usage.py:44:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:45:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:46:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
   },
   {
    "src": "tests/test_action_usage.py:47:19",
@@ -67,28 +31,10 @@
    "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_action_usage.py:47:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `frequent_for` has no rule"
-  },
-  {
    "src": "tests/test_action_usage.py:48:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_usage.py:52:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `by_root` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:52:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `by_root` has no rule"
   },
   {
    "src": "tests/test_action_usage.py:55:25",
@@ -97,34 +43,10 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "tests/test_action_usage.py:56:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:57:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `recent_for` has no rule"
-  },
-  {
    "src": "tests/test_action_usage.py:59:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_usage.py:62:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:63:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
   },
   {
    "src": "tests/test_action_usage.py:64:8",
@@ -139,12 +61,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_action_usage.py:68:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
    "src": "tests/test_action_usage.py:69:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -155,36 +71,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_usage.py:74:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:75:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:76:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:77:37",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `frequent_for` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:77:37",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `frequent_for` has no rule"
   },
   {
    "src": "tests/test_action_usage.py:78:8",
@@ -217,76 +103,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_action_usage.py:102:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:103:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:104:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:106:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `history_panel_specs` has no rule"
-  },
-  {
    "src": "tests/test_action_usage.py:109:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_action_usage.py:111:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `history_panel_specs` has no rule"
-  },
-  {
    "src": "tests/test_action_usage.py:112:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_usage.py:116:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `by_root` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:116:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `by_root` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:120:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:121:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_action_usage.py:121:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `history_panel_specs` has no rule"
   },
   {
    "src": "tests/test_action_usage.py:128:4",

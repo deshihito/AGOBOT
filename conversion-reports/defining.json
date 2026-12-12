@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 11,
- "full": 9,
+ "full": 10,
  "partial": 0,
  "unsupported": [
-  {
-   "src": "defining.py:9:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `config.get_now` has no rule"
-  },
   {
    "src": "defining.py:9:10",
    "node": "MethodCall",

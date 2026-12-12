@@ -2,7 +2,7 @@
  "source": "core/general/items/items.py",
  "from": "python",
  "to": "rust",
- "total": 1238,
+ "total": 1237,
  "full": 1203,
  "partial": 29,
  "unsupported": [
@@ -35,12 +35,6 @@
    "node": "Delete",
    "rule": null,
    "reason": "statement Delete is not supported in v1"
-  },
-  {
-   "src": "core/general/items/items.py:550:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stray_path` has no rule"
   }
  ],
  "partial_notes": [

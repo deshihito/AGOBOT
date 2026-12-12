@@ -2555,7 +2555,24 @@ impl KVStoreLoopBlockingTest {
         // UNIMPLEMENTED: function `spy` has unannotated parameter(s): self, data (tests/test_db_health_regressions.py:37:8)
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store = KVStore::new("ns".to_string());
+        let mut store = KVStore::new(
+            "ns".to_string(),
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            serde_json::to_value(
+                &(std::path::PathBuf::from(tmp)
+                    .join("bot_kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            ((false) as f64),
+        );
         KVStore._write_file = spy;
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_db_health_regressions.py:44:12)
         __td_0.exit();
@@ -2855,7 +2872,21 @@ impl GuildSettingsRecoveryTest {
                 serde_json::Value::String(("API_CONNECTION_ERROR").to_string()),
             ),
         );
-        let mut kv = KVStore::new("guild_settings".to_string());
+        let mut kv = KVStore::new(
+            "guild_settings".to_string(),
+            client,
+            serde_json::to_value(
+                &(std::path::PathBuf::from(tmp)
+                    .join("bot_kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            ((false) as f64),
+        );
         let mut store = GuildSettings::new(Some(kv));
         (store.ensure_loaded()).await;
         __xlate_assert_eq(
@@ -3037,7 +3068,21 @@ impl WelcomeDispatchRefreshTest {
                 serde_json::Value::Null
             },
         );
-        let mut kv = KVStore::new("guild_settings".to_string());
+        let mut kv = KVStore::new(
+            "guild_settings".to_string(),
+            client,
+            serde_json::to_value(
+                &(std::path::PathBuf::from(tmp)
+                    .join("bot_kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            ((false) as f64),
+        );
         let mut store = GuildSettings::new(Some(kv));
         __xlate_assert_eq(
             __xlate_py_from_json(&(store.get(4242, "assist_welcome".to_string()))),
@@ -3265,7 +3310,7 @@ impl PartyRankingHealthTest {
         // project import `core.game.hub` resolved via crate::
         let mut ranking =
             crate::core::game::hub::party_ranking::PartyRanking::new(_MonthlyClient::new(), 5.0);
-        (ranking.record_win(100, 1, "uno")).await;
+        (ranking.record_win(100, 1, "uno".to_string())).await;
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (rows) escape into enclosing scope (tests/test_db_health_regressions.py:208:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3293,7 +3338,7 @@ impl PartyRankingHealthTest {
         }
         let mut ranking =
             crate::core::game::hub::party_ranking::PartyRanking::new(MissingRPC(), 5.0);
-        (ranking.record_win(100, 1, "uno")).await;
+        (ranking.record_win(100, 1, "uno".to_string())).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -3371,7 +3416,24 @@ impl SokunukeConcurrentJoinTest {
         use crate::core::game::sokunuke_rta::cog::SokuNukeRta;
         let __td_8 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_8.name();
-        let mut kv = KVStore::new("guild_settings".to_string());
+        let mut kv = KVStore::new(
+            "guild_settings".to_string(),
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            serde_json::to_value(
+                &(std::path::PathBuf::from(tmp)
+                    .join("bot_kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            ((false) as f64),
+        );
         let mut store = GuildSettings::new(Some(kv));
         crate::core::support::guild_settings::set_store(Some(store));
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_db_health_regressions.py:240:12)

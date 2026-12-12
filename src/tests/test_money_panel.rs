@@ -5783,7 +5783,7 @@ impl StatusAggregationTest {
         let mut env = _build(tmp, wallet);
         _seed(env);
         let mut status = __xlate_block_on(env.get_attr("panel_cog").collect_status(1));
-        let mut embed = status_embed(status);
+        let mut embed = status_embed(status, false);
         let mut fields = embed
             .fields
             .into_iter()
@@ -5797,12 +5797,12 @@ impl StatusAggregationTest {
     }
     pub fn test_missing_cogs_degrade_to_balance_only(&mut self) {
         let mut bot = _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect()));
-        let mut panel_cog = MoneyPanelCog(bot);
+        let mut panel_cog = MoneyPanelCog::new(bot, |uid| 777, (), (), ());
         let mut status = __xlate_block_on(panel_cog.collect_status(9));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut embed = status_embed(status);
+        let mut embed = status_embed(status, false);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5850,7 +5850,7 @@ impl ViewStructureTest {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_2.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
-        let mut view = MoneyPanelView(env.get_attr("panel_cog"), 1);
+        let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         for (value, _label) in CATEGORIES {
             view.category = value;
             view.refresh();
@@ -5901,7 +5901,7 @@ impl ViewStructureTest {
         let __td_3 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_3.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
-        let mut view = MoneyPanelView(env.get_attr("panel_cog"), 1);
+        let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         let mut interaction = _FakeInteraction::new(1);
         interaction.data = serde_json::Value::Object(
             vec![(
@@ -6006,7 +6006,16 @@ impl DispatchTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `_view` cannot be determined uniquely from its return statements (tests/test_money_panel.py:258:4)
+    pub fn _view(&mut self, tmp: String, category: String) -> (__XlateNamespace, MoneyPanelView) {
+        let mut env = _build(
+            tmp,
+            _FakeWallet::new(HashMap::from([("1".to_string(), 100000)])),
+        );
+        let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
+        view.category = category.clone();
+        view.refresh();
+        (env, view)
+    }
     pub fn test_market_buttons_dispatch_to_general(&mut self) {
         let __td_10 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_10.name();
@@ -6147,7 +6156,7 @@ impl DirectExecutionTest {
         let mut wallet = _FakeWallet::new(HashMap::new());
         let mut env = _build(tmp, wallet);
         env.get_attr("economy_store").add_loss(100000);
-        let mut view = MoneyPanelView(env.get_attr("panel_cog"), 1);
+        let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         view.message = _FakeMessage::new();
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(todo!(
@@ -6191,7 +6200,7 @@ impl DirectExecutionTest {
         let __td_17 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_17.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
-        let mut view = MoneyPanelView(env.get_attr("panel_cog"), 1);
+        let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         view.message = _FakeMessage::new();
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(todo!(
@@ -6249,7 +6258,7 @@ impl RegistryTest {
     }
     pub fn test_money_panel_is_registered_as_read_only(&mut self) {
         let mut registry = crate::core::general::action_registry::default_registry();
-        let mut spec = registry.by_id("general:money_panel");
+        let mut spec = registry.by_id("general:money_panel".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

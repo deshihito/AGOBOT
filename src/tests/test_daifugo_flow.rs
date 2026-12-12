@@ -2820,7 +2820,7 @@ impl LogicTest {
             "H2".to_string(),
             "JOKER".to_string(),
         ];
-        let mut plays = d.legal_plays(hand, (), false);
+        let mut plays = crate::core::game::daifugo::cog::legal_plays(hand, (), false, false);
         let mut ranks = plays
             .into_iter()
             .map(|p| {
@@ -2874,7 +2874,12 @@ impl LogicTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        let mut on_pair = d.legal_plays(hand, ("S4".to_string(), "H4".to_string()), false);
+        let mut on_pair = crate::core::game::daifugo::cog::legal_plays(
+            hand,
+            ("S4".to_string(), "H4".to_string()),
+            false,
+            false,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2883,11 +2888,13 @@ impl LogicTest {
             self.__base.long_message,
             None,
         );
-        let mut on_two = d.legal_plays(hand, ("S2".to_string(),), false);
+        let mut on_two =
+            crate::core::game::daifugo::cog::legal_plays(hand, ("S2".to_string(),), false, false);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut on_k_rev = d.legal_plays(hand, ("SK".to_string(),), true);
+        let mut on_k_rev =
+            crate::core::game::daifugo::cog::legal_plays(hand, ("SK".to_string(),), true, false);
         __xlate_assert_in(
             __XlatePyVal::Str(("3").to_string()),
             __XlatePyVal::List(

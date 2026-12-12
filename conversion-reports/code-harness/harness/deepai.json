@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 417,
- "full": 372,
+ "full": 374,
  "partial": 18,
  "unsupported": [
   {
@@ -119,18 +119,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `_post` has unannotated parameter `payload`"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:316:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:317:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "code-harness/harness/deepai.py:321:18",

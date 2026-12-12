@@ -2,6 +2,13 @@
 //!
 //! R4-4: 編成中のキャラが常にセレクト25件枠の先頭に入ることの固定。
 
+use std::path::PathBuf;
+
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2525,7 +2532,11 @@ impl GachaPartySelectTest {
         // project import `core.game.gacha` resolved via crate::
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store = gacha_core.GachaStore();
+        let mut store = crate::core::game::gacha::gacha::GachaStore::new(
+            std::path::PathBuf::from(tmp).join("gacha.json"),
+            20,
+            60.0,
+        );
         let mut all_ids = gacha_core
             .CHARACTERS
             .iter()
@@ -2543,13 +2554,13 @@ impl GachaPartySelectTest {
             None,
         );
         for char_id in all_ids {
-            store.add("1", char_id);
+            store.add("1".to_string(), __str_of(&(char_id)));
         }
         let mut lowest = (__xlate_index(&gacha_core.CHARACTERS, -1 as i64))
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
             .clone();
-        store.set_party("1", vec![lowest]);
+        store.set_party("1".to_string(), vec![__str_of(&(lowest))]);
         let mut cog = __XlateNamespace::new(vec![(
             "store".to_string(),
             serde_json::to_value(&(store)).unwrap(),

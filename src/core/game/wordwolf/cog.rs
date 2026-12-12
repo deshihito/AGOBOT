@@ -1646,10 +1646,14 @@ impl WordWolfSession {
         }
         let mut check_view = CheckWordPanel::new(self);
         let mut body = format!("参加者: {}\nリスト: **{}** / 各自ボタンでワードを確認してください。\n**【ルール】メンションで判定（全体で残り {} 回まで）**", self.players.into_iter().map(|p| p.display_name).collect::<Vec<_>>().join(", "), self.list_name(), self.remaining_challenges);
-        check_view
-            .__base
-            .set_content(Some("ゲーム開始！".to_string()), Some(body));
-        (game_panels.replace(self.channel, "party")).await;
+        check_view.set_content(Some("ゲーム開始！".to_string()), Some(body));
+        (crate::core::game::hub::game_panels::replace(
+            self.channel,
+            "party".to_string(),
+            vec![],
+            HashMap::from([("view".to_string(), check_view)]),
+        ))
+        .await;
         self.game_running = true;
         todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
     }

@@ -2,8 +2,8 @@
  "source": "tests/test_economy_pool_db.py",
  "from": "python",
  "to": "rust",
- "total": 543,
- "full": 484,
+ "total": 556,
+ "full": 514,
  "partial": 22,
  "unsupported": [
   {
@@ -109,54 +109,6 @@
    "reason": "method `_store` has unannotated parameter `client`"
   },
   {
-   "src": "tests/test_economy_pool_db.py:190:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pool_balance` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:192:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:202:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pay_house` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:210:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `refund_house` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:218:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_loss` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:222:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pay` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:224:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `refund` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:231:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
    "src": "tests/test_economy_pool_db.py:232:8",
    "node": "Assign",
    "rule": "py-assign-target",
@@ -169,64 +121,10 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_economy_pool_db.py:235:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:235:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_weekly_release` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:241:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:241:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_weekly_release` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:246:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
    "src": "tests/test_economy_pool_db.py:247:8",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:248:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:254:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pay_house` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:258:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:265:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
   }
  ],
  "partial_notes": [

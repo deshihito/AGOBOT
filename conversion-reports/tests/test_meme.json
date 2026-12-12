@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 445,
- "full": 379,
+ "full": 381,
  "partial": 14,
  "unsupported": [
   {
@@ -287,18 +287,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_meme.py:179:43",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `by_root` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:179:43",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `by_root` has no rule"
   },
   {
    "src": "tests/test_meme.py:180:8",

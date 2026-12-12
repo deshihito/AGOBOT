@@ -4481,10 +4481,14 @@ impl BoardImageTest {
         __errs
     }
     pub fn test_tiles_png(&mut self) {
-        let mut png = render_tiles(vec![vec![
-            ("1".to_string(), (200, 0, 0)),
-            ("2".to_string(), (0, 200, 0)),
-        ]]);
+        let mut png = render_tiles(
+            vec![vec![
+                ("1".to_string(), (200, 0, 0)),
+                ("2".to_string(), (0, 200, 0)),
+            ]],
+            64,
+            Some("t".to_string()),
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
             self.__base.long_message,
@@ -4613,8 +4617,11 @@ impl Round4RegistrationTest {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str((game).to_string()),
+                __xlate_py_from_json(&(GAME_GUIDES)),
+                self.__base.long_message,
+                None,
             );
         }
     }

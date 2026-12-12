@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1047,
- "full": 943,
- "partial": 10,
+ "full": 942,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/hub/board_image.py:23:0",
@@ -589,6 +589,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/board_image.py:30:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FONT_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/hub/board_image.py:52:0",

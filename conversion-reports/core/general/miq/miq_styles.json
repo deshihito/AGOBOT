@@ -2,8 +2,8 @@
  "source": "core/general/miq/miq_styles.py",
  "from": "python",
  "to": "rust",
- "total": 3902,
- "full": 3456,
+ "total": 3950,
+ "full": 3564,
  "partial": 26,
  "unsupported": [
   {
@@ -70,7 +70,7 @@
    "src": "core/general/miq/miq_styles.py:35:13",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `render_miq_frames` (no rule; not defined in this module)"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/miq/miq_styles.py:39:17",
@@ -283,18 +283,6 @@
    "reason": "method `ellipse` has no rule"
   },
   {
-   "src": "core/general/miq/miq_styles.py:100:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:100:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:107:12",
    "node": "Call",
    "rule": null,
@@ -323,12 +311,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rectangle` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:116:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:119:4",
@@ -509,36 +491,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:160:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:163:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:167:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:167:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:171:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:176:19",
@@ -823,30 +775,6 @@
    "reason": "method `rectangle` has no rule"
   },
   {
-   "src": "core/general/miq/miq_styles.py:239:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:239:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:240:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:240:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:242:4",
    "node": "Call",
    "rule": null,
@@ -859,24 +787,6 @@
    "reason": "method `rectangle` has no rule"
   },
   {
-   "src": "core/general/miq/miq_styles.py:243:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:243:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:250:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:254:4",
    "node": "Call",
    "rule": null,
@@ -887,30 +797,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rectangle` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:256:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:256:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:257:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:257:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:258:11",
@@ -1007,54 +893,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:288:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:288:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:289:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:289:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:291:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:294:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:294:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:298:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:303:12",
@@ -1351,18 +1189,6 @@
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:370:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:370:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:371:18",
    "node": "Call",
    "rule": null,
@@ -1379,36 +1205,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rounded_rectangle` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:374:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:374:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:377:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:377:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:384:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:389:4",
@@ -1807,24 +1603,6 @@
    "reason": "method `text` has no rule"
   },
   {
-   "src": "core/general/miq/miq_styles.py:626:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:627:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:627:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:628:4",
    "node": "Call",
    "rule": null,
@@ -1835,30 +1613,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `line` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:631:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:631:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:635:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:635:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:637:11",
@@ -1963,12 +1717,6 @@
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:680:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:681:16",
    "node": "Call",
    "rule": null,
@@ -1985,18 +1733,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rectangle` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:684:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:684:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:689:22",
@@ -2051,24 +1787,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rectangle` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:697:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:697:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:701:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:706:4",
@@ -2245,12 +1963,6 @@
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:828:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:829:9",
    "node": "Call",
    "rule": null,
@@ -2279,24 +1991,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `line` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:837:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:839:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:839:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:840:11",
@@ -2353,28 +2047,10 @@
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:867:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:868:9",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_miq_units_width` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:869:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:872:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:876:4",
@@ -2423,24 +2099,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `Draw` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:910:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:910:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_fit_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:917:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_units_line` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:923:13",
@@ -2501,24 +2159,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:933:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:933:56",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_truncate_units` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:935:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_draw_name_units` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:936:11",

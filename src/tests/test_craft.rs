@@ -3542,7 +3542,7 @@ impl ExecuteCraftTest {
         let __td_18 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_18.name();
         let mut store = _store(tmp, ());
-        store.add("1", "scrap", 2);
+        store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
         let mut result = crate::core::general::workshop::craft::execute_craft(
             store,
             "1".to_string(),
@@ -3628,7 +3628,7 @@ impl ExecuteCraftTest {
         let __td_21 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_21.name();
         let mut store = _store(tmp, ());
-        store.add("1", "scrap", 1);
+        store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
         let __ut_res_22 = __xlate_catch(|| {
             crate::core::general::workshop::craft::execute_craft(
                 store,
@@ -3657,7 +3657,7 @@ impl ExecuteCraftTest {
         let __td_23 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_23.name();
         let mut store = _store(tmp, ());
-        store.add("1", "scrap", 1);
+        store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
         let __ut_res_24 = __xlate_catch(|| {
             crate::core::general::workshop::craft::execute_craft(
                 store,
@@ -3686,8 +3686,8 @@ impl ExecuteCraftTest {
         let __td_25 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_25.name();
         let mut store = _store(tmp, ());
-        store.add("1", "scrap", 1);
-        store.add("1", "fee_pass", 1);
+        store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
+        store.add("1".to_string(), "fee_pass".to_string(), 1, (), { None });
         let __ut_res_26 = __xlate_catch(|| {
             crate::core::general::workshop::craft::execute_craft(
                 store,
@@ -3716,7 +3716,7 @@ impl ExecuteCraftTest {
         let __td_27 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_27.name();
         let mut store = _store(tmp, ());
-        store.add("1", "gold_scrap", 2);
+        store.add("1".to_string(), "gold_scrap".to_string(), 2, (), { None });
         let mut result = crate::core::general::workshop::craft::execute_craft(
             store,
             "1".to_string(),

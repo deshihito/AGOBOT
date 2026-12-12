@@ -2,8 +2,8 @@
  "source": "tests/test_seizon.py",
  "from": "python",
  "to": "rust",
- "total": 1169,
- "full": 994,
+ "total": 1171,
+ "full": 1000,
  "partial": 40,
  "unsupported": [
   {
@@ -337,34 +337,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_seizon.py:254:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_seizon.py:254:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_seizon.py:255:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_seizon.py:256:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_seizon.py:256:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_seizon.py:257:8",

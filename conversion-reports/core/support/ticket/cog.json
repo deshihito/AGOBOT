@@ -2,8 +2,8 @@
  "source": "core/support/ticket/cog.py",
  "from": "python",
  "to": "rust",
- "total": 1024,
- "full": 938,
+ "total": 1021,
+ "full": 935,
  "partial": 37,
  "unsupported": [
   {
@@ -176,9 +176,9 @@
   },
   {
    "src": "core/support/ticket/cog.py:487:14",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `update` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/ticket/cog.py:489:4",

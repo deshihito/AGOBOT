@@ -2410,7 +2410,7 @@ impl RatingTest {
             (3, ("騎士").to_string()),
         ]))))
         .await;
-        let mut top = (jinrou.get_top_ratings(10)).await;
+        let mut top = (crate::core::game::jinrou::entry::get_top_ratings(10)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

@@ -2094,8 +2094,11 @@ impl SelfDrawnPieceTest {
     }
     pub fn test_board_render_returns_png(&mut self) {
         let mut out = ShogiRenderer::new().render(ShogiGame::new(), (), ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((out.read_n(8)).clone()),
+            __XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8, 13u8, 10u8, 26u8, 10u8]).clone()),
+            self.__base.long_message,
+            None,
         );
     }
 }

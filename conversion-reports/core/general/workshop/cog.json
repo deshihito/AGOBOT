@@ -2,8 +2,8 @@
  "source": "core/general/workshop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 493,
- "full": 447,
+ "total": 512,
+ "full": 470,
  "partial": 16,
  "unsupported": [
   {
@@ -103,18 +103,6 @@
    "reason": "unknown function `_item_name` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/workshop/cog.py:139:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/workshop/cog.py:139:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/workshop/cog.py:147:16",
    "node": "MethodCall",
    "rule": null,
@@ -137,18 +125,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_item_name` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/workshop/cog.py:158:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/workshop/cog.py:158:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/workshop/cog.py:174:19",

@@ -2,9 +2,9 @@
  "source": "core/support/usage_stats/usage_stats.py",
  "from": "python",
  "to": "rust",
- "total": 605,
- "full": 540,
- "partial": 52,
+ "total": 608,
+ "full": 549,
+ "partial": 48,
  "unsupported": [
   {
    "src": "core/support/usage_stats/usage_stats.py:72:57",
@@ -71,18 +71,6 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (found) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:257:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:45:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stray_path` has no rule"
   }
  ],
  "partial_notes": [
@@ -213,12 +201,6 @@
    "reason": "naive now() modelled in UTC"
   },
   {
-   "src": "core/support/usage_stats/usage_stats.py:145:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
    "src": "core/support/usage_stats/usage_stats.py:161:16",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
@@ -229,12 +211,6 @@
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
    "reason": "naive now() modelled in UTC"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:168:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:173:20",
@@ -273,22 +249,10 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "core/support/usage_stats/usage_stats.py:203:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
    "src": "core/support/usage_stats/usage_stats.py:204:44",
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
    "reason": "naive now() modelled in UTC"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:209:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:216:18",

@@ -2738,10 +2738,13 @@ impl StoreTestCase {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.path = std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json");
-        self.store = Some(serde_json::to_value(&(voice_restore.reset_store(self.path))).unwrap());
+        self.store = Some(
+            serde_json::to_value(&(crate::core::vc::voice_restore::reset_store(self.path)))
+                .unwrap(),
+        );
     }
     pub fn tearDown(&mut self) {
-        voice_restore.reset_store();
+        crate::core::vc::voice_restore::reset_store(());
         self.tmp.cleanup();
     }
 }

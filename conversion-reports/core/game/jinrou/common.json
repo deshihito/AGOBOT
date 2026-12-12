@@ -2,7 +2,7 @@
  "source": "core/game/jinrou/common.py",
  "from": "python",
  "to": "rust",
- "total": 250,
+ "total": 249,
  "full": 234,
  "partial": 10,
  "unsupported": [
@@ -35,12 +35,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_is_wolf_side` has unannotated parameter(s): game, p_id"
-  },
-  {
-   "src": "core/game/jinrou/common.py:108:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register_roles` has no rule"
   }
  ],
  "partial_notes": [

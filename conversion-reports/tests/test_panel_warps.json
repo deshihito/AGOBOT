@@ -2,8 +2,8 @@
  "source": "tests/test_panel_warps.py",
  "from": "python",
  "to": "rust",
- "total": 190,
- "full": 158,
+ "total": 189,
+ "full": 157,
  "partial": 11,
  "unsupported": [
   {
@@ -100,7 +100,7 @@
    "src": "tests/test_panel_warps.py:136:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (view, ids) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (ids, view) escape into enclosing scope"
   },
   {
    "src": "tests/test_panel_warps.py:145:8",

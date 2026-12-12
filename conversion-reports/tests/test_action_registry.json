@@ -2,8 +2,8 @@
  "source": "tests/test_action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 678,
- "full": 607,
+ "total": 676,
+ "full": 605,
  "partial": 44,
  "unsupported": [
   {

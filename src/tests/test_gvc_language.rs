@@ -2649,7 +2649,7 @@ impl StoreResetCase {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.store = Some(
             serde_json::to_value(
-                &(voice_restore.reset_store(
+                &(crate::core::vc::voice_restore::reset_store(
                     std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
                 )),
             )

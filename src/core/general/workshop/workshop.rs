@@ -1116,8 +1116,14 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn _material_value(item_id: String) -> f64 {
-    let mut definition = ITEM_DEFS[item_id];
-    (definition["sell_price"] as f64)
+    let mut definition = (ITEM_DEFS)
+        .get(item_id.as_str())
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", item_id.as_str())))
+        .clone();
+    ((definition)
+        .get("sell_price")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sell_price")))
+        .clone() as f64)
 }
 
 pub fn production_expected_value(tier_id: String) -> f64 {
@@ -1330,8 +1336,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                 (__get(&job, "a"), __get(&job, "b"), __get(&job, "ready_at"));
             if (a.is_string())
                 && (b.is_string())
-                && ITEM_DEFS.contains(&a)
-                && ITEM_DEFS.contains(&b)
+                && ITEM_DEFS.get(&a).is_some()
+                && ITEM_DEFS.get(&b).is_some()
                 && (ready_at.is_string())
                 && crate::core::general::workshop::craft::find_recipe(a, b).is_some()
             {

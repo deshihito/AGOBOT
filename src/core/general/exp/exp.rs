@@ -289,7 +289,13 @@ pub fn _write_exp_file(payload: String) {
             .unwrap_or_default(),
         ".tmp"
     ));
-    // UNIMPLEMENTED: `with` context manager is unsupported (core/general/exp/exp.py:148:4)
+    let mut f = std::fs::File::create(&tmp).unwrap();
+    {
+        use std::io::Write;
+        write!(f, "{}", payload).unwrap();
+    };
+    f.flush();
+    os.fsync(f.fileno());
     std::fs::rename(&tmp, &EXP_FILE).unwrap();
 }
 

@@ -2659,7 +2659,7 @@ impl MoneyGenreDisplayTest {
         );
     }
     pub fn test_money_genre_lists_only_panel_categories(&mut self) {
-        let mut panel = GeneralPanel(());
+        let mut panel = GeneralPanel::new((), "money", false, (), (), ());
         let mut select = _action_select(panel);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2686,14 +2686,19 @@ impl MoneyGenreDisplayTest {
                 .map(|(_, __v)| *__v)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value)));
             if category == "home" {
-                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                __xlate_assert_eq(
+                    __XlatePyVal::Str((label).to_string()),
+                    __XlatePyVal::Str(("マネーパネル").to_string()),
+                    self.__base.long_message,
+                    None,
+                );
             } else {
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             }
         }
     }
     pub fn test_genre_select_shows_merged_counts(&mut self) {
-        let mut panel = GeneralPanel(());
+        let mut panel = GeneralPanel::new((), "money", false, (), (), ());
         let mut select = _genre_select(panel);
         let mut by_value = select
             .options
@@ -2718,7 +2723,7 @@ impl MoneyGenreDisplayTest {
             let __t = (("trade_craft".to_string(), "play".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            let mut panel = GeneralPanel(());
+            let mut panel = GeneralPanel::new((), old, false, (), (), ());
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             let mut select = _action_select(panel);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -2853,12 +2858,40 @@ impl ShortcutModeCatalogTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((general_panel_actions("money")).len() as i64) as i128),
+            __XlatePyVal::Int(((general_panel_actions("money", true)).len() as i64) as i128),
             __XlatePyVal::Int((10) as i128),
             self.__base.long_message,
             None,
         );
-        let mut panel = GeneralPanel(());
+        let mut panel = GeneralPanel::new(
+            (),
+            "play",
+            true,
+            serde_json::Value::Object(
+                vec![(
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("genre").to_string(),
+                                serde_json::to_value(&("play")).unwrap(),
+                            ),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&("slot")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            (),
+            (),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2950,7 +2983,7 @@ impl MoneyCategoryDispatchTest {
     }
     pub async fn test_each_category_value_opens_panel_at_category(&mut self) {
         for (value, category) in MONEY_PANEL_CATEGORY_VALUES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (cog, panel_cog, calls) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (cog, calls, panel_cog) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
         }
     }
 }
@@ -3092,12 +3125,12 @@ impl ShowPanelCategoryTest {
         let tmp = __td_15.name();
         let mut cog = self._panel_cog(tmp);
         let mut interaction = self._interaction();
-        (cog.show_panel(interaction)).await;
+        (cog.show_panel(interaction, "home".to_string())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         interaction = self._interaction();
-        (cog.show_panel(interaction)).await;
+        (cog.show_panel(interaction, "bogus".to_string())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

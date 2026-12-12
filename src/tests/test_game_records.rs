@@ -2611,7 +2611,11 @@ impl CogConnectionTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.saved = game_records._shared;
-        game_records._shared = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+        game_records._shared = Some(crate::core::game::hub::game_records::GameRecordsStore::new(
+            std::path::PathBuf::from(self.tmp.name()).join("records.json"),
+            20,
+            60.0,
+        ));
         self.guild = FakeGuild::new(7);
         self.channel = FakeChannel::new(
             serde_json::to_value(&(401)).unwrap(),

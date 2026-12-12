@@ -2,8 +2,8 @@
  "source": "core/game/codenames/cog.py",
  "from": "python",
  "to": "rust",
- "total": 93,
- "full": 71,
+ "total": 95,
+ "full": 74,
  "partial": 6,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/codenames/cog.py:64:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_codenames_board` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/codenames/cog.py:67:0",

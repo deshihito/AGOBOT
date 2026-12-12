@@ -2726,8 +2726,16 @@ impl RuinsFlowTest {
         g.decide(20, true);
         g.decide(30, true);
         let mut result = g.resolve_decisions(false);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("type")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "type")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("continue").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -2825,8 +2833,16 @@ impl RuinsFlowTest {
             g.decide(uid, false);
         }
         let mut result = g.resolve_decisions(false);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("type")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "type")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("round_end").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(

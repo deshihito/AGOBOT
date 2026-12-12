@@ -6,6 +6,14 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -274,11 +282,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -2477,8 +2517,8 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
+pub use crate::core::support::public_ranking::snapshot::build_snapshot;
 pub use crate::core::support::public_ranking::snapshot::TOP_N;
-// UNIMPLEMENTED: project import `core.support.public_ranking.snapshot` has unresolved symbol(s): build_snapshot (tests/test_public_ranking_snapshot.py:17:0)
 
 pub fn __data_NOW() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
@@ -2570,15 +2610,99 @@ impl BuildSnapshotTest {
             (222, ("ミリィ").to_string()),
             (333, ("キーパー").to_string()),
         ]);
-        let mut snapshot = build_snapshot(exp_rows, coin_rows, names);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut snapshot = build_snapshot(
+            exp_rows,
+            coin_rows,
+            names,
+            Some(__data_NOW()),
+            (),
+            (),
+            { None },
+            { None },
+            { None },
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("updated_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updated_at")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str((__data_NOW().isoformat()).to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("exp")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "exp")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("name").to_string()),
+                        __XlatePyVal::Str(("アゴ太郎").to_string()),
+                    ),
+                    (
+                        __XlatePyVal::Str(("value").to_string()),
+                        __XlatePyVal::Int((900) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("level").to_string()),
+                        __XlatePyVal::Int((12) as i128),
+                    ),
+                ]),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("name").to_string()),
+                        __XlatePyVal::Str(("ミリィ").to_string()),
+                    ),
+                    (
+                        __XlatePyVal::Str(("value").to_string()),
+                        __XlatePyVal::Int((800) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("level").to_string()),
+                        __XlatePyVal::Int((11) as i128),
+                    ),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("coin")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "coin")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("name").to_string()),
+                        __XlatePyVal::Str(("アゴ太郎").to_string()),
+                    ),
+                    (
+                        __XlatePyVal::Str(("value").to_string()),
+                        __XlatePyVal::Int((7000) as i128),
+                    ),
+                ]),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("name").to_string()),
+                        __XlatePyVal::Str(("キーパー").to_string()),
+                    ),
+                    (
+                        __XlatePyVal::Str(("value").to_string()),
+                        __XlatePyVal::Int((5000) as i128),
+                    ),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
         let mut text = serde_json::to_string(&snapshot).unwrap();
         for forbidden in {
@@ -2617,25 +2741,72 @@ impl BuildSnapshotTest {
             .iter()
             .map(|i| (1000 + *i, format!("u{}", *i)))
             .collect::<std::collections::HashMap<_, _>>();
-        let mut snapshot = build_snapshot(exp_rows, vec![], names);
+        let mut snapshot = build_snapshot(
+            exp_rows,
+            vec![],
+            names,
+            Some(__data_NOW()),
+            (),
+            (),
+            { None },
+            { None },
+            { None },
+        );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((snapshot["exp"]).len() as i64) as i128),
+            __XlatePyVal::Int(
+                (__len(
+                    &(snapshot)
+                        .get("exp")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "exp")))
+                        .clone(),
+                )) as i128,
+            ),
             __XlatePyVal::Int((TOP_N) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("coin")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "coin")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_missing_name_becomes_empty_string(&mut self) {
         let mut snapshot = build_snapshot(
             vec![exp_row(999, 5, 1)],
             vec![],
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            HashMap::new(),
+            Some(__data_NOW()),
+            (),
+            (),
+            { None },
+            { None },
+            { None },
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((((snapshot)
+                    .get("exp")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "exp")))
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("name")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_rta_entries_sorted_fastest_first_and_no_ids(&mut self) {
@@ -2688,12 +2859,68 @@ impl BuildSnapshotTest {
             (222, ("ミリィ").to_string()),
             (333, ("キーパー").to_string()),
         ]);
-        let mut snapshot = build_snapshot(vec![], vec![], names);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut snapshot = build_snapshot(
+            vec![],
+            vec![],
+            names,
+            Some(__data_NOW()),
+            bump_rows,
+            up_rows,
+            { None },
+            { None },
+            { None },
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("bump")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("name").to_string()),
+                        __XlatePyVal::Str(("アゴ太郎").to_string()),
+                    ),
+                    (
+                        __XlatePyVal::Str(("value").to_string()),
+                        __XlatePyVal::Int((5300) as i128),
+                    ),
+                ]),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("name").to_string()),
+                        __XlatePyVal::Str(("ミリィ").to_string()),
+                    ),
+                    (
+                        __XlatePyVal::Str(("value").to_string()),
+                        __XlatePyVal::Int((12450) as i128),
+                    ),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("up")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "up")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("name").to_string()),
+                    __XlatePyVal::Str(("キーパー").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("value").to_string()),
+                    __XlatePyVal::Int((9870) as i128),
+                ),
+            ])]),
+            self.__base.long_message,
+            None,
         );
         let mut text = serde_json::to_string(&snapshot).unwrap();
         for forbidden in {
@@ -2725,13 +2952,35 @@ impl BuildSnapshotTest {
         let mut snapshot = build_snapshot(
             vec![],
             vec![],
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            HashMap::new(),
+            Some(__data_NOW()),
+            (),
+            (),
+            { None },
+            { None },
+            { None },
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("bump")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("up")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "up")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2784,7 +3033,7 @@ impl BestRtaRowsTest {
             event(222, 4500, "2026-12-02T10:00:00+00:00"),
             event(111, 6000, "2026-12-03T10:00:00+00:00"),
         ];
-        let mut picked = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut picked = best_rta_rows(rows, false, 50);
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (picked)
@@ -3019,7 +3268,7 @@ impl PoolRtaBoardsTest {
             .into_iter()
             .collect(),
         );
-        let mut pooled = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut pooled = pool_rta_boards(boards, false, 50);
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (pooled
@@ -3147,7 +3396,7 @@ impl PoolRtaBoardsTest {
             .into_iter()
             .collect(),
         );
-        let mut pooled = pool_rta_boards(boards);
+        let mut pooled = pool_rta_boards(boards, true, 50);
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (pooled
@@ -3299,24 +3548,131 @@ impl BuildSnapshotRtaBoardsTest {
             (111, ("アゴ太郎").to_string()),
             (222, ("ミリィ").to_string()),
         ]);
-        let mut snapshot = build_snapshot(vec![], vec![], names);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut snapshot = build_snapshot(
+            vec![],
+            vec![],
+            names,
+            Some(__data_NOW()),
+            (),
+            (),
+            boards,
+            { None },
+            { None },
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((snapshot)
+                    .get("rta")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rta")))
+                    .clone())
+                .get("fast")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fast")))
+                .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("name").to_string()),
+                    __XlatePyVal::Str(("アゴ太郎").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("value").to_string()),
+                    __XlatePyVal::Int((5300) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("at").to_string()),
+                    __XlatePyVal::Str(("2026-12-25T10:00:00+00:00").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("service").to_string()),
+                    __XlatePyVal::Str(("bump").to_string()),
+                ),
+            ])]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((snapshot)
+                    .get("rta")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rta")))
+                    .clone())
+                .get("slow")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "slow")))
+                .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("name").to_string()),
+                    __XlatePyVal::Str(("ミリィ").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("value").to_string()),
+                    __XlatePyVal::Int((90000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("at").to_string()),
+                    __XlatePyVal::Str(("2026-12-26T10:00:00+00:00").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("service").to_string()),
+                    __XlatePyVal::Str(("bump").to_string()),
+                ),
+            ])]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("bump").to_string()),
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("rta")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rta")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("all").to_string()),
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("rta")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rta")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("bump")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("name").to_string()),
+                    __XlatePyVal::Str(("アゴ太郎").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("value").to_string()),
+                    __XlatePyVal::Int((5300) as i128),
+                ),
+            ])]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("up")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "up")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         let mut text = serde_json::to_string(&snapshot).unwrap();
         for forbidden in {
@@ -3421,9 +3777,67 @@ impl BuildSnapshotRtaBoardsTest {
             .collect(),
         );
         let mut names = HashMap::from([(111, ("アゴ太郎").to_string())]);
-        let mut snapshot = build_snapshot(vec![], vec![], names);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut snapshot = build_snapshot(
+            vec![],
+            vec![],
+            names,
+            Some(__data_NOW()),
+            (),
+            (),
+            boards,
+            { None },
+            { None },
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((snapshot)
+                    .get("rta")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rta")))
+                    .clone())
+                .get("fast")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fast")))
+                .clone()),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("name").to_string()),
+                        __XlatePyVal::Str(("アゴ太郎").to_string()),
+                    ),
+                    (
+                        __XlatePyVal::Str(("value").to_string()),
+                        __XlatePyVal::Int((4000) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("at").to_string()),
+                        __XlatePyVal::Str(("2026-12-24T10:00:00+00:00").to_string()),
+                    ),
+                    (
+                        __XlatePyVal::Str(("service").to_string()),
+                        __XlatePyVal::Str(("up").to_string()),
+                    ),
+                ]),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("name").to_string()),
+                        __XlatePyVal::Str(("アゴ太郎").to_string()),
+                    ),
+                    (
+                        __XlatePyVal::Str(("value").to_string()),
+                        __XlatePyVal::Int((5300) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("at").to_string()),
+                        __XlatePyVal::Str(("2026-12-25T10:00:00+00:00").to_string()),
+                    ),
+                    (
+                        __XlatePyVal::Str(("service").to_string()),
+                        __XlatePyVal::Str(("bump").to_string()),
+                    ),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }

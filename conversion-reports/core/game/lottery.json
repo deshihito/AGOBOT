@@ -2,7 +2,7 @@
  "source": "core/game/lottery.py",
  "from": "python",
  "to": "rust",
- "total": 315,
+ "total": 314,
  "full": 293,
  "partial": 17,
  "unsupported": [
@@ -29,12 +29,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "core/game/lottery.py:152:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stray_path` has no rule"
   }
  ],
  "partial_notes": [

@@ -5,12 +5,6 @@
 //! 文字数は、改行と前後の空白を取り除いた上で残りの全文字
 //! （句読点・記号・スペース含む）を各1字として数える。
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -334,12 +328,9 @@ pub const _FOOTER_Y: i64 = 1042;
 pub const _PUNCT_TOP_RIGHT: (&str, &str) = ("、", "。");
 
 pub fn _story54_font_path() -> Option<String> {
-    let mut path = __truediv(
-        (_MIQ_ASSET_FONTS as f64),
-        ("ZenOldMincho-Regular.ttf" as f64),
-    );
+    let mut path = _MIQ_ASSET_FONTS.join("ZenOldMincho-Regular.ttf");
     if path.exists() {
-        Some(format!("{}", path))
+        Some(path.to_string_lossy().into_owned())
     } else {
         {
             let _ = (());

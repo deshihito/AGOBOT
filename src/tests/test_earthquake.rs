@@ -4,20 +4,10 @@
 //! 基づく。静的サンプルは 2026/11/10 06:16 橘湾の地震（DetailScale、
 //! 実 API から取得した実データの一部）を使う。
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
 
-fn __len(v: &serde_json::Value) -> i64 {
-    match v {
-        serde_json::Value::Array(a) => a.len() as i64,
-        serde_json::Value::Object(o) => o.len() as i64,
-        serde_json::Value::String(s) => s.chars().count() as i64,
-        _ => 0,
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -753,11 +743,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -1138,69 +1160,6 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.isoformat().replace('T', " "))
-    }
-}
-#[derive(Clone, Debug, PartialEq)]
-struct __XlateNamespace {
-    attrs: Vec<(String, serde_json::Value)>,
-}
-impl __XlateNamespace {
-    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
-        Self { attrs }
-    }
-    fn get_attr(&self, name: &str) -> serde_json::Value {
-        match self.attrs.iter().find(|(k, _)| k == name) {
-            Some((_, v)) => v.clone(),
-            None => __xlate_raise(
-                "AttributeError",
-                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
-            ),
-        }
-    }
-    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
-        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
-            e.1 = value;
-        } else {
-            self.attrs.push((name.to_string(), value));
-        }
-    }
-    fn py_repr(&self) -> String {
-        fn val_repr(v: &serde_json::Value) -> String {
-            match v {
-                serde_json::Value::Null => "None".to_string(),
-                serde_json::Value::Bool(b) => {
-                    if *b {
-                        "True".to_string()
-                    } else {
-                        "False".to_string()
-                    }
-                }
-                serde_json::Value::String(s) => format!("'{}'", s),
-                serde_json::Value::Array(a) => format!(
-                    "[{}]",
-                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
-                ),
-                serde_json::Value::Object(o) => format!(
-                    "{{{}}}",
-                    o.iter()
-                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ),
-                other => other.to_string(),
-            }
-        }
-        let parts: Vec<String> = self
-            .attrs
-            .iter()
-            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
-            .collect();
-        format!("namespace({})", parts.join(", "))
-    }
-}
-impl std::fmt::Display for __XlateNamespace {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -3048,7 +3007,7 @@ impl ParseTest {
         __errs
     }
     pub fn test_parse_real_detail_scale(&mut self) {
-        let mut event = feed.parse_report(REAL_DETAIL_SCALE);
+        let mut event = crate::core::support::earthquake::feed::parse_report(REAL_DETAIL_SCALE);
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3125,7 +3084,7 @@ impl ParseTest {
             (),
             551,
         );
-        let mut event = feed.parse_report(report);
+        let mut event = crate::core::support::earthquake::feed::parse_report(report);
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
@@ -3459,7 +3418,7 @@ impl PlanPostsTest {
     }
     pub fn test_stale_event_does_not_post(&mut self) {
         let mut occurred = ((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
-        let mut events = feed.parse_history(vec![make_report(
+        let mut events = crate::core::support::earthquake::feed::parse_history(vec![make_report(
             occurred,
             ((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0))),
             "DetailScale".to_string(),
@@ -3480,7 +3439,7 @@ impl PlanPostsTest {
         );
     }
     pub fn test_unknown_scale_does_not_post(&mut self) {
-        let mut events = feed.parse_history(vec![make_report(
+        let mut events = crate::core::support::earthquake::feed::parse_history(vec![make_report(
             self.occurred,
             self.now,
             "ScaleAndDestination".to_string(),
@@ -3596,7 +3555,7 @@ impl GroupPointsTest {
     }
     pub fn test_station_points_grouped_top_by_addr_lower_by_pref(&mut self) {
         let mut now = __XlateDatetime::now(Some(__data_JST()));
-        let mut event = feed.parse_report(make_report(
+        let mut event = crate::core::support::earthquake::feed::parse_report(make_report(
             now,
             now,
             "DetailScale".to_string(),
@@ -3650,14 +3609,14 @@ impl GroupPointsTest {
     pub fn test_area_points_use_area_names(&mut self) {
         let mut points = vec![
             crate::core::support::earthquake::feed::QuakePoint::new(
-                "長崎県",
-                "長崎県北部",
+                "長崎県".to_string(),
+                "長崎県北部".to_string(),
                 20,
                 true,
             ),
             crate::core::support::earthquake::feed::QuakePoint::new(
-                "熊本県",
-                "天草・芦北",
+                "熊本県".to_string(),
+                "天草・芦北".to_string(),
                 10,
                 true,
             ),
@@ -3730,7 +3689,7 @@ impl SettingsStoreTest {
     }
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_earthquake.py:230:4)
     pub fn test_defaults_off_and_threshold_default(&mut self) {
-        let mut settings = eq_store.get_earthquake_settings(
+        let mut settings = crate::core::support::earthquake::store::get_earthquake_settings(
             todo!("UNIMPLEMENTED: TestCase method `FakeStore` is unsupported"),
             1,
         );
@@ -3740,7 +3699,8 @@ impl SettingsStoreTest {
     }
     pub fn test_invalid_values_normalized(&mut self) {
         let mut store = todo!("UNIMPLEMENTED: TestCase method `FakeStore` is unsupported");
-        let mut settings = eq_store.get_earthquake_settings(store, 7);
+        let mut settings =
+            crate::core::support::earthquake::store::get_earthquake_settings(store, 7);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3756,7 +3716,7 @@ impl SettingsStoreTest {
         let __td_14 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_14.name();
         let mut path = std::path::PathBuf::from(tmp).join("eq.json");
-        let mut store = crate::core::support::earthquake::store::PostedEvents::new(path);
+        let mut store = crate::core::support::earthquake::store::PostedEvents::new(Some(path));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3783,8 +3743,8 @@ impl SettingsStoreTest {
             .into_iter()
             .collect(),
         );
-        store.save(state);
-        let mut reloaded = crate::core::support::earthquake::store::PostedEvents::new(path);
+        store.save(&(state));
+        let mut reloaded = crate::core::support::earthquake::store::PostedEvents::new(Some(path));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3844,7 +3804,7 @@ impl RenderTest {
         let mut now = __XlateDatetime::now(Some(__data_JST()));
         self.event = Some(
             serde_json::to_value(
-                &(feed.parse_report(make_report(
+                &(crate::core::support::earthquake::feed::parse_report(make_report(
                     ((now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 3, 0, 0))),
                     now,
                     "DetailScale".to_string(),
@@ -3966,313 +3926,7 @@ impl FakeSettingsStore {
     // UNIMPLEMENTED: function `update` has unannotated parameter(s): guild_id, section (tests/test_earthquake.py:317:4)
 }
 
-pub struct CogPollTest {
-    pub __base: __XlateTestCase,
-    pub fake_settings: FakeSettingsStore,
-    pub sent: Vec<Value>,
-    pub cog: Option<Value>,
-    pub tmp: __XlateTempDir,
-    pub now: __XlateDatetime,
-    pub occurred: Option<Value>,
-}
-impl CogPollTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            fake_settings: FakeSettingsStore::new(),
-            sent: Vec::new(),
-            cog: None,
-            tmp: __XlateTempDir::new(None, None, None, true, true),
-            now: __XlateDatetime::from_timestamp(0.0, None),
-            occurred: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.asyncSetUp()).await;
-                            });
-                        }),
-                        "asyncTearDown" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.asyncTearDown()).await;
-                            });
-                        }),
-                        "_reports" => __xlate_catch(|| {
-                            self._reports(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        "test_baseline_then_new_event_posts_and_dedupes" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_baseline_then_new_event_posts_and_dedupes()).await;
-                            });
-                        }),
-                        "test_below_guild_threshold_not_delivered" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_below_guild_threshold_not_delivered()).await;
-                            });
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => {
-                            __xlate_catch_future(async {
-                                (self.asyncSetUp()).await;
-                            })
-                            .await
-                        }
-                        "asyncTearDown" => {
-                            __xlate_catch_future(async {
-                                (self.asyncTearDown()).await;
-                            })
-                            .await
-                        }
-                        "_reports" => __xlate_catch(|| {
-                            self._reports(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        "test_baseline_then_new_event_posts_and_dedupes" => {
-                            __xlate_catch_future(async {
-                                (self.test_baseline_then_new_event_posts_and_dedupes()).await;
-                            })
-                            .await
-                        }
-                        "test_below_guild_threshold_not_delivered" => {
-                            __xlate_catch_future(async {
-                                (self.test_below_guild_threshold_not_delivered()).await;
-                            })
-                            .await
-                        }
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn asyncSetUp(&mut self) {
-        self.fake_settings = FakeSettingsStore::new();
-        crate::core::support::guild_settings::set_store(self.fake_settings);
-        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.sent = vec![];
-        let mut channel = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
-        channel.id = 999;
-        async fn _send(kwargs: HashMap<String, Value>) {
-            self.sent
-                .push(serde_json::to_value(&(kwargs.clone())).unwrap());
-            ()
-        }
-        channel.send = _send;
-        channel.permissions_for = |me| {
-            __XlateNamespace::new(vec![
-                (
-                    "view_channel".to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-                (
-                    "send_messages".to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-                (
-                    "attach_files".to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-            ])
-        };
-        let mut guild = __XlateNamespace::new(vec![
-            ("id".to_string(), serde_json::to_value(&(42)).unwrap()),
-            (
-                "me".to_string(),
-                serde_json::to_value(&(__XlateNamespace::new(vec![]))).unwrap(),
-            ),
-            (
-                "get_channel".to_string(),
-                serde_json::to_value(&(|cid| if cid == 999 { channel } else { () })).unwrap(),
-            ),
-        ]);
-        let mut bot = __XlateNamespace::new(vec![(
-            "guilds".to_string(),
-            serde_json::to_value(&(vec![guild])).unwrap(),
-        )]);
-        self.cog = Some(serde_json::to_value(&(EarthquakeCog(bot))).unwrap());
-        self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.cog.posted = crate::core::support::earthquake::store::PostedEvents::new(
-            std::path::PathBuf::from(self.tmp.name()).join("eq.json"),
-        );
-        (self.fake_settings.update(
-            42,
-            crate::core::support::earthquake::store::EARTHQUAKE_SECTION,
-            serde_json::Value::Object(
-                vec![
-                    (
-                        ("enabled").to_string(),
-                        serde_json::to_value(&(true)).unwrap(),
-                    ),
-                    (
-                        ("channel_id").to_string(),
-                        serde_json::to_value(&(999)).unwrap(),
-                    ),
-                    (
-                        ("min_scale").to_string(),
-                        serde_json::to_value(&(30)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            ),
-        ))
-        .await;
-        self.now = __XlateDatetime::now(Some(__data_JST())).replace();
-        self.occurred = Some(
-            serde_json::to_value(
-                &((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 3, 0, 0))),
-            )
-            .unwrap(),
-        );
-    }
-    pub async fn asyncTearDown(&mut self) {
-        if self.cog._http.is_some() {
-            (self.cog._http.close()).await;
-        }
-    }
-    // UNIMPLEMENTED: return type of `_reports` cannot be determined uniquely from its return statements (tests/test_earthquake.py:365:4)
-    pub async fn test_baseline_then_new_event_posts_and_dedupes(&mut self) {
-        self.cog._fetch_events = || {
-            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")
-        };
-        let mut posts = (self.cog._poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (self.sent)
-                    .iter()
-                    .map(|__pyv_16| __xlate_py_from_json((__pyv_16)))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
-        let mut occurred2 = ((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0)));
-        let mut reports2 = feed.parse_history(vec![make_report(
-            occurred2,
-            self.now,
-            "ScaleAndDestination".to_string(),
-            "橘湾",
-            3.3,
-            10,
-            40,
-            "None",
-            (),
-            551,
-        )]);
-        self.cog._fetch_events = || {
-            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")
-        };
-        posts = (self.cog._poll_once()).await;
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((posts).len() as i64) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((self.sent).len() as i64) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int(
-                (__len(
-                    &(__xlate_index(&self.sent, 0 as i64))
-                        .get("files")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "files")))
-                        .clone(),
-                )) as i128,
-            ),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-        self.cog._fetch_events = || {
-            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")
-        };
-        posts = (self.cog._poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub async fn test_below_guild_threshold_not_delivered(&mut self) {
-        self.cog._baseline_done = true;
-        let mut reports = feed.parse_history(vec![make_report(
-            self.occurred,
-            self.now,
-            "ScaleAndDestination".to_string(),
-            "橘湾",
-            3.3,
-            10,
-            20,
-            "None",
-            (),
-            551,
-        )]);
-        self.cog._fetch_events = || {
-            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")
-        };
-        let mut posts = (self.cog._poll_once()).await;
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((posts).len() as i64) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (self.sent)
-                    .iter()
-                    .map(|__pyv_18| __xlate_py_from_json((__pyv_18)))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
-    }
-}
+// UNIMPLEMENTED: class CogPollTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_earthquake.py:328:0)
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -4347,245 +4001,9 @@ pub fn main() {
                                 "test_post_view_accent_matches_jma_color",
                             ],
                         ),
-                        (
-                            "CogPollTest",
-                            &[
-                                "test_baseline_then_new_event_posts_and_dedupes",
-                                "test_below_guild_threshold_not_delivered",
-                            ],
-                        ),
                     ],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_earthquake");
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_earthquake",
-                "CogPollTest",
-                "test_baseline_then_new_event_posts_and_dedupes",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_earthquake",
-                "CogPollTest",
-                "test_below_guild_threshold_not_delivered",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_earthquake",
-                        "CogPollTest",
-                        "test_baseline_then_new_event_posts_and_dedupes",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_baseline_then_new_event_posts_and_dedupes (tests.test_earthquake.CogPollTest.test_baseline_then_new_event_posts_and_dedupes)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_baseline_then_new_event_posts_and_dedupes (tests.test_earthquake.CogPollTest.test_baseline_then_new_event_posts_and_dedupes)", "tests.test_earthquake.CogPollTest.test_baseline_then_new_event_posts_and_dedupes", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = CogPollTest::new();
-                        __ut_case.__base.test_id = "tests.test_earthquake.CogPollTest.test_baseline_then_new_event_posts_and_dedupes".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_baseline_then_new_event_posts_and_dedupes(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {
-                                let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                    __ut_case.asyncTearDown(),
-                                ));
-                                if let Err((__kind, __msg)) = __ut_res {
-                                    if __xlate_is_skip(&__kind) {
-                                        __ut_outcome = "skip";
-                                        __ut_skip_reason = __msg;
-                                    } else {
-                                        __ut_outcome = "error";
-                                        __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                    }
-                                }
-                            }
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_baseline_then_new_event_posts_and_dedupes (tests.test_earthquake.CogPollTest.test_baseline_then_new_event_posts_and_dedupes)", "tests.test_earthquake.CogPollTest.test_baseline_then_new_event_posts_and_dedupes", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_earthquake",
-                        "CogPollTest",
-                        "test_below_guild_threshold_not_delivered",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_below_guild_threshold_not_delivered (tests.test_earthquake.CogPollTest.test_below_guild_threshold_not_delivered)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_below_guild_threshold_not_delivered (tests.test_earthquake.CogPollTest.test_below_guild_threshold_not_delivered)", "tests.test_earthquake.CogPollTest.test_below_guild_threshold_not_delivered", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = CogPollTest::new();
-                        __ut_case.__base.test_id = "tests.test_earthquake.CogPollTest.test_below_guild_threshold_not_delivered".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_below_guild_threshold_not_delivered(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {
-                                let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                    __ut_case.asyncTearDown(),
-                                ));
-                                if let Err((__kind, __msg)) = __ut_res {
-                                    if __xlate_is_skip(&__kind) {
-                                        __ut_outcome = "skip";
-                                        __ut_skip_reason = __msg;
-                                    } else {
-                                        __ut_outcome = "error";
-                                        __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                    }
-                                }
-                            }
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_below_guild_threshold_not_delivered (tests.test_earthquake.CogPollTest.test_below_guild_threshold_not_delivered)", "tests.test_earthquake.CogPollTest.test_below_guild_threshold_not_delivered", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
                 }
             }
             if (__xlate_test_selected(

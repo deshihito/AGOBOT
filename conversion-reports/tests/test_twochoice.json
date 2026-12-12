@@ -2,8 +2,8 @@
  "source": "tests/test_twochoice.py",
  "from": "python",
  "to": "rust",
- "total": 71,
- "full": 59,
+ "total": 72,
+ "full": 61,
  "partial": 4,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.twochoice.twochoice` has unresolved symbol(s): minority_side, pick_questions, tally"
-  },
-  {
-   "src": "tests/test_twochoice.py:18:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `pick_questions` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_twochoice.py:25:8",

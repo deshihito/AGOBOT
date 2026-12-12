@@ -4743,14 +4743,24 @@ impl HelperTest {
     }
     pub async fn test_send_or_followup_switches_after_response(&mut self) {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        (send_or_followup(interaction, "first")).await;
+        (send_or_followup(
+            interaction,
+            vec!["first".to_string()],
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.get_attr("response").sent).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
-        (send_or_followup(interaction, "second")).await;
+        (send_or_followup(
+            interaction,
+            vec!["second".to_string()],
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.get_attr("followup").sent).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -4850,7 +4860,7 @@ impl GamePanelViewOnErrorTest {
             let __t = ((true, false));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope (tests/test_auto_defer.py:255:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope (tests/test_auto_defer.py:255:12)
         }
     }
     pub async fn test_normal_error_is_shown_via_followup_when_done(&mut self) {

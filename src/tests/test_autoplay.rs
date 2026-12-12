@@ -1,9 +1,5 @@
 //! 放置したプレイヤーの代打ち（core/game/hub/autoplay.py）と、人狼・UNO への組み込みのテスト。d1 への通信はすべて差し替える。
 
-use std::collections::HashMap;
-
-use serde_json::Value;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -98,14 +94,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
-}
-fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
-    let len = xs.len() as i64;
-    let i = if idx < 0 { len + idx } else { idx };
-    if i < 0 || i >= len {
-        __xlate_raise("IndexError", "list index out of range".to_string());
-    }
-    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -704,6 +692,51 @@ impl __XlateTempFile {
                 let __p = std::path::PathBuf::from(__b.name.clone());
                 __xlate_os_error(&__e, &__p)
             }
+        }
+    }
+}
+
+struct __XlateEnvPatch {
+    saved: Vec<(String, String)>,
+}
+impl __XlateEnvPatch {
+    fn new(values: Vec<(String, String)>, clear: bool) -> Self {
+        let saved: Vec<(String, String)> = std::env::vars().collect();
+        if clear {
+            for (k, _) in &saved {
+                std::env::remove_var(k);
+            }
+        }
+        for (k, v) in &values {
+            std::env::set_var(k, v);
+        }
+        Self { saved }
+    }
+}
+fn __xlate_env_values(v: &serde_json::Value) -> Vec<(String, String)> {
+    let Some(obj) = v.as_object() else {
+        __xlate_raise(
+            "TypeError",
+            "patch.dict values must be a mapping".to_string(),
+        );
+    };
+    obj.iter()
+        .map(|(k, val)| {
+            let Some(s) = val.as_str() else {
+                __xlate_raise("TypeError", "str expected, not other type".to_string());
+            };
+            (k.clone(), s.to_string())
+        })
+        .collect()
+}
+impl Drop for __XlateEnvPatch {
+    fn drop(&mut self) {
+        let current: Vec<String> = std::env::vars().map(|(k, _)| k).collect();
+        for k in &current {
+            std::env::remove_var(k);
+        }
+        for (k, v) in &self.saved {
+            std::env::set_var(k, v);
         }
     }
 }
@@ -2659,7 +2692,20 @@ impl ChooseActionTest {
             self.__base.long_message,
             None,
         );
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_autoplay.py:74:8)
+        let __envpatch_0 = __XlateEnvPatch::new(
+            vec![(
+                "D1_ENDPOINT".to_string(),
+                "http://pi:9000/v1/systemone".to_string(),
+            )],
+            false,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((crate::core::game::hub::autoplay::d1_endpoint()).to_string()),
+            __XlatePyVal::Str(("http://pi:9000/v1/systemone").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_0);
     }
     pub async fn test_empty_and_single_choice_skip_d1(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_autoplay.py:78:8)
@@ -2779,8 +2825,19 @@ impl TakeIdleTurnTest {
             self.__base.long_message,
             None,
         );
-        (crate::core::support::guild_settings::get_store()
-            .update(5, crate::core::support::guild_settings::AUTOPLAY_SECTION))
+        (crate::core::support::guild_settings::get_store().update(
+            5,
+            crate::core::support::guild_settings::AUTOPLAY_SECTION,
+            false,
+            serde_json::Value::Object(
+                vec![(
+                    ("enabled").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+        ))
         .await;
         __xlate_assert_false(
             __XlatePyVal::Bool((crate::core::support::guild_settings::autoplay_enabled(Some(5)))),
@@ -2796,7 +2853,7 @@ impl TakeIdleTurnTest {
             __XlatePyVal::List(
                 (self.channel.sent)
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .map(|__pyv_2| __xlate_py_from_json((__pyv_2)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2808,204 +2865,7 @@ impl TakeIdleTurnTest {
 
 // UNIMPLEMENTED: class UnoAutoplayTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_autoplay.py:108:0)
 
-pub struct JinrouAutoplayTest {
-    pub __base: __XlateTestCase,
-    pub guild: FakeGuild,
-    pub channel: FakeChannel,
-    pub players: Vec<FakeMember>,
-    pub cog: Option<Value>,
-    pub game: Option<Value>,
-}
-impl JinrouAutoplayTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
-            channel: crate::tests::game_fakes::FakeChannel::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                String::new(),
-            ),
-            players: Vec::new(),
-            cog: None,
-            game: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.asyncSetUp()).await;
-                            });
-                        }),
-                        "test_night_fills_idle_wolf_and_knight" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_night_fills_idle_wolf_and_knight()).await;
-                            });
-                        }),
-                        "test_vote_falls_back_to_skip_and_uses_d1_answer" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_vote_falls_back_to_skip_and_uses_d1_answer()).await;
-                            });
-                        }),
-                        "test_off_leaves_night_and_vote_untouched" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_off_leaves_night_and_vote_untouched()).await;
-                            });
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => {
-                            __xlate_catch_future(async {
-                                (self.asyncSetUp()).await;
-                            })
-                            .await
-                        }
-                        "test_night_fills_idle_wolf_and_knight" => {
-                            __xlate_catch_future(async {
-                                (self.test_night_fills_idle_wolf_and_knight()).await;
-                            })
-                            .await
-                        }
-                        "test_vote_falls_back_to_skip_and_uses_d1_answer" => {
-                            __xlate_catch_future(async {
-                                (self.test_vote_falls_back_to_skip_and_uses_d1_answer()).await;
-                            })
-                            .await
-                        }
-                        "test_off_leaves_night_and_vote_untouched" => {
-                            __xlate_catch_future(async {
-                                (self.test_off_leaves_night_and_vote_untouched()).await;
-                            })
-                            .await
-                        }
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn asyncSetUp(&mut self) {
-        use_temp_settings(self);
-        self.guild = FakeGuild::new(1);
-        self.channel = FakeChannel::new(
-            serde_json::to_value(&(300)).unwrap(),
-            self.guild,
-            "game".to_string(),
-        );
-        self.players = (1..5)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|i| {
-                FakeMember::new(serde_json::to_value(&(*i)).unwrap(), self.guild, {
-                    let _ = (());
-                    serde_json::Value::Null
-                })
-            })
-            .collect::<Vec<_>>();
-        self.cog = Some(serde_json::to_value(&(jinrou.JinrouCog(FakeBot(self.channel)))).unwrap());
-        let mut p = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)");
-        p.start();
-        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        let mut game = self.cog.get_game(self.channel.id);
-        game.is_running = true;
-        game.started = true;
-        game.game_channel = self.channel;
-        game.players = self.players.iter().cloned().collect::<Vec<_>>();
-        game.alive_players = self.players.iter().cloned().collect::<Vec<_>>();
-        game.roles = HashMap::from([
-            (1, ("人狼").to_string()),
-            (2, ("騎士").to_string()),
-            (3, ("一般通過あごむに").to_string()),
-            (4, ("あごむに破道砲").to_string()),
-        ]);
-        game.day_count = 3;
-        self.game = Some(serde_json::to_value(&(game)).unwrap());
-    }
-    pub async fn test_night_fills_idle_wolf_and_knight(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_autoplay.py:172:8)
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_true(
-            __XlatePyVal::Bool(
-                (self
-                    .channel
-                    .sent
-                    .iter()
-                    .any(|m| *m.text().contains(&"放置したため、代わりに"))),
-            ),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_vote_falls_back_to_skip_and_uses_d1_answer(&mut self) {
-        self.game.voted_count =
-            HashMap::from([(1, ("skip").to_string()), (2, ("skip").to_string())]);
-        let mut answers = iter(vec![
-            __xlate_index(&self.players, 0 as i64).display_name,
-            "わからない",
-        ]);
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_autoplay.py:182:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub async fn test_off_leaves_night_and_vote_untouched(&mut self) {
-        (crate::core::support::guild_settings::get_store().update(
-            self.guild.id,
-            crate::core::support::guild_settings::AUTOPLAY_SECTION,
-        ))
-        .await;
-        self.game.voted_count = serde_json::Value::Object(vec![].into_iter().collect());
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_autoplay.py:190:8)
-        ask.assert_not_called();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-}
+// UNIMPLEMENTED: class JinrouAutoplayTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_autoplay.py:151:0)
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -3035,14 +2895,6 @@ pub fn main() {
                         (
                             "TakeIdleTurnTest",
                             &["test_disabled_server_returns_none", "test_posts_notice"],
-                        ),
-                        (
-                            "JinrouAutoplayTest",
-                            &[
-                                "test_night_fills_idle_wolf_and_knight",
-                                "test_off_leaves_night_and_vote_untouched",
-                                "test_vote_falls_back_to_skip_and_uses_d1_answer",
-                            ],
                         ),
                     ],
                 ) {
@@ -3765,308 +3617,6 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_valid_answer_is_used (tests.test_autoplay.ChooseActionTest.test_valid_answer_is_used)", "tests.test_autoplay.ChooseActionTest.test_valid_answer_is_used", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_autoplay",
-                "JinrouAutoplayTest",
-                "test_night_fills_idle_wolf_and_knight",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_autoplay",
-                "JinrouAutoplayTest",
-                "test_off_leaves_night_and_vote_untouched",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_autoplay",
-                "JinrouAutoplayTest",
-                "test_vote_falls_back_to_skip_and_uses_d1_answer",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_autoplay",
-                        "JinrouAutoplayTest",
-                        "test_night_fills_idle_wolf_and_knight",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_night_fills_idle_wolf_and_knight (tests.test_autoplay.JinrouAutoplayTest.test_night_fills_idle_wolf_and_knight)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_night_fills_idle_wolf_and_knight (tests.test_autoplay.JinrouAutoplayTest.test_night_fills_idle_wolf_and_knight)", "tests.test_autoplay.JinrouAutoplayTest.test_night_fills_idle_wolf_and_knight", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = JinrouAutoplayTest::new();
-                        __ut_case.__base.test_id = "tests.test_autoplay.JinrouAutoplayTest.test_night_fills_idle_wolf_and_knight".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_night_fills_idle_wolf_and_knight(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_night_fills_idle_wolf_and_knight (tests.test_autoplay.JinrouAutoplayTest.test_night_fills_idle_wolf_and_knight)", "tests.test_autoplay.JinrouAutoplayTest.test_night_fills_idle_wolf_and_knight", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_autoplay",
-                        "JinrouAutoplayTest",
-                        "test_off_leaves_night_and_vote_untouched",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_off_leaves_night_and_vote_untouched (tests.test_autoplay.JinrouAutoplayTest.test_off_leaves_night_and_vote_untouched)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_off_leaves_night_and_vote_untouched (tests.test_autoplay.JinrouAutoplayTest.test_off_leaves_night_and_vote_untouched)", "tests.test_autoplay.JinrouAutoplayTest.test_off_leaves_night_and_vote_untouched", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = JinrouAutoplayTest::new();
-                        __ut_case.__base.test_id = "tests.test_autoplay.JinrouAutoplayTest.test_off_leaves_night_and_vote_untouched".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_off_leaves_night_and_vote_untouched(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_off_leaves_night_and_vote_untouched (tests.test_autoplay.JinrouAutoplayTest.test_off_leaves_night_and_vote_untouched)", "tests.test_autoplay.JinrouAutoplayTest.test_off_leaves_night_and_vote_untouched", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_autoplay",
-                        "JinrouAutoplayTest",
-                        "test_vote_falls_back_to_skip_and_uses_d1_answer",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_vote_falls_back_to_skip_and_uses_d1_answer (tests.test_autoplay.JinrouAutoplayTest.test_vote_falls_back_to_skip_and_uses_d1_answer)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_vote_falls_back_to_skip_and_uses_d1_answer (tests.test_autoplay.JinrouAutoplayTest.test_vote_falls_back_to_skip_and_uses_d1_answer)", "tests.test_autoplay.JinrouAutoplayTest.test_vote_falls_back_to_skip_and_uses_d1_answer", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = JinrouAutoplayTest::new();
-                        __ut_case.__base.test_id = "tests.test_autoplay.JinrouAutoplayTest.test_vote_falls_back_to_skip_and_uses_d1_answer".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_vote_falls_back_to_skip_and_uses_d1_answer(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_vote_falls_back_to_skip_and_uses_d1_answer (tests.test_autoplay.JinrouAutoplayTest.test_vote_falls_back_to_skip_and_uses_d1_answer)", "tests.test_autoplay.JinrouAutoplayTest.test_vote_falls_back_to_skip_and_uses_d1_answer", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

@@ -2255,12 +2255,16 @@ impl PanelMixin {
     // UNIMPLEMENTED: function `_eq_impl` has unannotated parameter(s): interaction (core/vc/music/panel.py:173:4)
     pub fn _eq_choices(current: String) -> Vec<__XlateChoice> {
         let mut choices = EQ_SETTINGS
+            .as_object()
+            .unwrap()
             .keys()
-            .into_iter()
+            .cloned()
+            .collect::<Vec<String>>()
+            .iter()
             .map(|key| {
                 __XlateChoice::new(
-                    format!("プリセット: {}", key),
-                    serde_json::to_value(&(key)).unwrap(),
+                    format!("プリセット: {}", *key),
+                    serde_json::to_value(&(*key)).unwrap(),
                 )
             })
             .collect::<Vec<_>>();

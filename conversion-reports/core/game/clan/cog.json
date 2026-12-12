@@ -2,8 +2,8 @@
  "source": "core/game/clan/cog.py",
  "from": "python",
  "to": "rust",
- "total": 295,
- "full": 261,
+ "total": 297,
+ "full": 264,
  "partial": 6,
  "unsupported": [
   {
@@ -113,12 +113,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/game/clan/cog.py:93:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `cached_display_name` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/clan/cog.py:95:12",

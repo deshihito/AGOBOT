@@ -2102,7 +2102,7 @@ impl MiqPurificationTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        let mut spec = registry.get("general:miq_settings");
+        let mut spec = registry.get("general:miq_settings".to_string(), { None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

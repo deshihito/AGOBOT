@@ -2735,11 +2735,27 @@ impl GaugeGameTest {
             })
             .to_string(),
         ));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("points")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("counter_point")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "counter_point")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
@@ -2770,11 +2786,27 @@ impl GaugeGameTest {
         g.set_hint(g.psychic, "ど真ん中".to_string());
         g.set_guess((g.center).unwrap());
         let mut result = g.settle(Some("left".to_string()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("points")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("counter_point")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "counter_point")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_finish_by_target_score(&mut self) {

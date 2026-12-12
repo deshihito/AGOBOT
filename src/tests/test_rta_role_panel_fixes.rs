@@ -2270,7 +2270,12 @@ impl SokuNukeRtaFixTest {
                 serde_json::to_value(&(followup)).unwrap(),
             ),
         ]);
-        (SokuNukeRta(__XlateNamespace::new(vec![])).leaderboard(interaction)).await;
+        (SokuNukeRta(__XlateNamespace::new(vec![])).leaderboard(
+            interaction,
+            "local".to_string(),
+            false,
+        ))
+        .await;
         let mut allowed = followup.get_attr("send").await_args.kwargs["allowed_mentions"];
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"

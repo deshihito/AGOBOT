@@ -2004,7 +2004,10 @@ impl SnapshotTest {
     pub fn test_build_state_is_json_safe(&mut self) {
         // import json (mapped)
         let mut game = make_game(5);
-        let mut state = jinrou_snapshot.build_state(game, "night_start");
+        let mut state = crate::core::game::jinrou::jinrou_snapshot::build_state(
+            game,
+            "night_start".to_string(),
+        );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         serde_json::to_string(&state).unwrap();
         todo!(
@@ -2043,10 +2046,13 @@ impl SnapshotTest {
                 .collect::<HashSet<Value>>()
         };
         game.chairman_ketsugu_used = true;
-        let mut state = jinrou_snapshot.build_state(game, "day_start");
+        let mut state =
+            crate::core::game::jinrou::jinrou_snapshot::build_state(game, "day_start".to_string());
         let mut restored = JinrouGame::new();
-        let mut ok = jinrou_snapshot
-            .apply_state(restored, state, |r#ref| member(r#ref["id"], r#ref["name"]));
+        let mut ok =
+            crate::core::game::jinrou::jinrou_snapshot::apply_state(restored, state, |r#ref| {
+                member(r#ref["id"], r#ref["name"])
+            });
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2102,7 +2108,10 @@ impl SnapshotTest {
     }
     pub fn test_apply_state_requires_five_players(&mut self) {
         let mut game = make_game(4);
-        let mut state = jinrou_snapshot.build_state(game, "roles_assigned");
+        let mut state = crate::core::game::jinrou::jinrou_snapshot::build_state(
+            game,
+            "roles_assigned".to_string(),
+        );
         let mut restored = JinrouGame::new();
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"

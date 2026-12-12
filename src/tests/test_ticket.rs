@@ -4443,7 +4443,17 @@ impl GetTicketSettingsTests {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        for opt in TICKET_DELETE_OPTIONS {
+        for opt in {
+            let __t = (TICKET_DELETE_OPTIONS);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }

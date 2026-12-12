@@ -2,9 +2,9 @@
  "source": "tests/test_support_split_dispatch.py",
  "from": "python",
  "to": "rust",
- "total": 662,
- "full": 512,
- "partial": 56,
+ "total": 659,
+ "full": 525,
+ "partial": 57,
  "unsupported": [
   {
    "src": "tests/test_support_split_dispatch.py:7:0",
@@ -29,18 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_cog` has unannotated parameter(s): cogs"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:54:56",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:54:56",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
   },
   {
    "src": "tests/test_support_split_dispatch.py:55:8",
@@ -85,12 +73,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:86:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
-  },
-  {
    "src": "tests/test_support_split_dispatch.py:87:8",
    "node": "MethodCall",
    "rule": null,
@@ -109,12 +91,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:95:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
-  },
-  {
    "src": "tests/test_support_split_dispatch.py:96:8",
    "node": "MethodCall",
    "rule": null,
@@ -131,12 +107,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:104:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
   },
   {
    "src": "tests/test_support_split_dispatch.py:105:8",
@@ -167,12 +137,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:118:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
   },
   {
    "src": "tests/test_support_split_dispatch.py:119:8",
@@ -223,12 +187,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:136:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
-  },
-  {
    "src": "tests/test_support_split_dispatch.py:138:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -245,12 +203,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:145:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
   },
   {
    "src": "tests/test_support_split_dispatch.py:146:8",
@@ -289,12 +241,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:156:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
-  },
-  {
    "src": "tests/test_support_split_dispatch.py:158:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -311,12 +257,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:165:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
   },
   {
    "src": "tests/test_support_split_dispatch.py:166:8",
@@ -337,12 +277,6 @@
    "reason": "method `reset_mock` has no rule"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:168:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
-  },
-  {
    "src": "tests/test_support_split_dispatch.py:169:8",
    "node": "Call",
    "rule": null,
@@ -361,12 +295,6 @@
    "reason": "method `reset_mock` has no rule"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:171:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
-  },
-  {
    "src": "tests/test_support_split_dispatch.py:172:8",
    "node": "MethodCall",
    "rule": null,
@@ -377,12 +305,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:178:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
   },
   {
    "src": "tests/test_support_split_dispatch.py:179:8",
@@ -401,12 +323,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reset_mock` has no rule"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:182:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
   },
   {
    "src": "tests/test_support_split_dispatch.py:183:8",
@@ -439,34 +355,16 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:192:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
-  },
-  {
    "src": "tests/test_support_split_dispatch.py:193:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once_with` has no rule"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:194:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
-  },
-  {
    "src": "tests/test_support_split_dispatch.py:195:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:196:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
   },
   {
    "src": "tests/test_support_split_dispatch.py:197:8",

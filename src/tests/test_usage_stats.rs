@@ -734,11 +734,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -2909,10 +2941,10 @@ impl UsageStatsStoreTest {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
         let mut store = make_store(tmp, HashMap::new());
-        store.record_command("!logs");
-        store.record_command("!logs");
-        store.record_command("/vc");
-        store.record_action("general:miq");
+        store.record_command("!logs".to_string(), ());
+        store.record_command("!logs".to_string(), ());
+        store.record_command("/vc".to_string(), ());
+        store.record_action("general:miq".to_string(), ());
         let mut data = store.snapshot();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2936,7 +2968,10 @@ impl UsageStatsStoreTest {
         let mut store = make_store(tmp, HashMap::new());
         let mut base = __XlateDatetime::new(2026, 11, 1, 12, 0, 0, 0, Some(usage_stats.JST));
         for offset in 0..10 {
-            store.record_command("!logs");
+            store.record_command(
+                "!logs".to_string(),
+                ((base) + (__XlateTimedelta::from_parts(offset, 0, 0, 0, 0, 0, 0))),
+            );
         }
         let mut daily = store.snapshot()["daily"];
         __xlate_assert_eq(
@@ -2962,9 +2997,15 @@ impl UsageStatsStoreTest {
         let tmp = __td_2.name();
         let mut store = make_store(tmp, HashMap::new());
         let mut base = __XlateDatetime::new(2026, 11, 1, 12, 30, 0, 0, Some(usage_stats.JST));
-        store.record_command("!logs");
-        store.record_command("!logs");
-        store.record_action("general:miq");
+        store.record_command("!logs".to_string(), base);
+        store.record_command(
+            "!logs".to_string(),
+            ((base) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 10, 0, 0))),
+        );
+        store.record_action(
+            "general:miq".to_string(),
+            ((base) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0))),
+        );
         let mut hourly = store.snapshot()["hourly"];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2972,7 +3013,10 @@ impl UsageStatsStoreTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.record_command("!logs");
+        store.record_command(
+            "!logs".to_string(),
+            ((base) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 60, 0))),
+        );
         hourly = store.snapshot()["hourly"];
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -2987,14 +3031,14 @@ impl UsageStatsStoreTest {
         let mut path = std::path::PathBuf::from(tmp).join("usage_stats.json");
         let mut store =
             crate::core::support::usage_stats::usage_stats::UsageStatsStore::new(path, 3, 3600);
-        store.record_command("!logs");
-        store.record_command("!logs");
+        store.record_command("!logs".to_string(), ());
+        store.record_command("!logs".to_string(), ());
         __xlate_assert_false(
             __XlatePyVal::Bool((path.exists())),
             self.__base.long_message,
             Some(format!("{}", "閾値未満ではファイルに書かない")),
         );
-        store.record_command("!logs");
+        store.record_command("!logs".to_string(), ());
         __xlate_assert_true(
             __XlatePyVal::Bool((path.exists())),
             self.__base.long_message,
@@ -3017,7 +3061,8 @@ impl UsageStatsStoreTest {
             self.__base.long_message,
             None,
         );
-        let mut loaded = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut loaded =
+            crate::core::support::usage_stats::usage_stats::UsageStatsStore::new(path, 100, 300.0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3031,8 +3076,9 @@ impl UsageStatsStoreTest {
         let __td_4 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_4.name();
         let mut path = std::path::PathBuf::from(tmp).join("usage_stats.json");
-        let mut store = crate::core::support::usage_stats::usage_stats::UsageStatsStore::new(path);
-        store.record_action("vc:music_panel");
+        let mut store =
+            crate::core::support::usage_stats::usage_stats::UsageStatsStore::new(path, 1000, 300.0);
+        store.record_action("vc:music_panel".to_string(), ());
         store.flush();
         __xlate_assert_eq(
             __xlate_py_from_json(
@@ -3052,7 +3098,7 @@ impl UsageStatsStoreTest {
             None,
         );
         let mut later = __XlateDatetime::new(2026, 12, 24, 0, 0, 0, 0, Some(usage_stats.JST));
-        store.reset();
+        store.reset(later);
         let mut data = store.snapshot();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3086,7 +3132,8 @@ impl UsageStatsStoreTest {
         let tmp = __td_5.name();
         let mut path = std::path::PathBuf::from(tmp).join("usage_stats.json");
         std::fs::write(&path, &"{not json").unwrap();
-        let mut store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut store =
+            crate::core::support::usage_stats::usage_stats::UsageStatsStore::new(path, 100, 300.0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

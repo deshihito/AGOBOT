@@ -317,6 +317,8 @@ pub fn render_miq_card_png(
             sy,
             srng.choice((4, 6, 8)),
             (255, 255, 255, srng.choice((90, 140, 190))),
+            (),
+            2,
         );
         sd.ellipse(vec![sx - 1, sy - 1, sx + 1, sy + 1]);
     }
@@ -347,7 +349,7 @@ pub fn render_miq_card_png(
     let mut band = vec![ix0 + 12, iy0 + 12, ix1 - 12, iy0 + 64];
     d.rounded_rectangle(band);
     let mut name_font = _miq_load_font(font_path, 23);
-    let mut band_name = _miq_truncate_units(d, shown_name, font_path, 23, 190);
+    let mut band_name = _miq_truncate_units(d, shown_name, font_path, 23, 190, true);
     _miq_draw_name_units(
         img,
         d,
@@ -360,6 +362,8 @@ pub fn render_miq_card_png(
         23,
         font_path,
         (255, 255, 255),
+        "lm",
+        1,
     );
     let mut star_n = star_lo + _miq_hash_int(shown_text, "card-stars") % (star_hi - star_lo + 1);
     for i in 0..star_n {
@@ -398,9 +402,11 @@ pub fn render_miq_card_png(
             20,
             font_path,
             (96, 96, 108),
+            "la",
+            0,
         );
     }
-    d.text((ax0, ay1 + 50), (date_str).is_some() || _miq_date_str());
+    d.text((ax0, ay1 + 50), (date_str).is_some() || _miq_date_str(()));
     let mut atk = 100 + __pymod(_miq_hash_int(shown_text, "card-atk"), 9900);
     let mut dfn = 100 + __pymod(_miq_hash_int(shown_text, "card-def"), 9900);
     if stat_mult != 1.0 {
@@ -417,7 +423,15 @@ pub fn render_miq_card_png(
         for _ in 0..10 {
             let mut fx_x = fx.randrange(cx0 + cw + 30, W - 20);
             let mut fx_y = fx.randrange(30, H - 30);
-            _miq_star4(fd, fx_x, fx_y, fx.choice((6, 9, 12)), (245, 197, 66, 200));
+            _miq_star4(
+                fd,
+                fx_x,
+                fx_y,
+                fx.choice((6, 9, 12)),
+                (245, 197, 66, 200),
+                (),
+                2,
+            );
         }
         img = Image
             .alpha_composite(img.convert("RGBA"), fx_layer)
@@ -456,11 +470,12 @@ pub fn render_miq_card_png(
         }
     };
     let mut tx = cx0 + cw + 46;
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, serif, W - tx - 50, 300);
+    let (mut lines, mut lh, mut _size) =
+        _miq_fit_units(d, shown_text, serif, W - tx - 50, 300, 56, 22, 1.34);
     let mut ty = 150;
     for line in lines {
         if line {
-            d = _miq_draw_units_line(img, d, tx, ty, line, _size, serif, (255, 255, 255));
+            d = _miq_draw_units_line(img, d, tx, ty, line, _size, serif, (255, 255, 255), 0);
         }
         ty += lh;
     }
@@ -470,12 +485,14 @@ pub fn render_miq_card_png(
         d,
         tx,
         528,
-        _miq_truncate_units(d, format!("― {}", shown_name), serif, 27, W - tx - 50),
+        _miq_truncate_units(d, format!("― {}", shown_name), serif, 27, W - tx - 50, true),
         27,
         serif,
         (235, 230, 250),
+        "la",
+        0,
     );
-    _miq_star4(d, tx + 6, 586, 9, (255, 255, 255, 255));
+    _miq_star4(d, tx + 6, 586, 9, (255, 255, 255, 255), (), 2);
     _miq_save_png(img)
 }
 
@@ -531,7 +548,8 @@ pub fn render_miq_neon_png(
     d = ImageDraw.Draw(img);
     d.ellipse(vec![ccx - r - 9, ccy - r - 9, ccx + r + 9, ccy + r + 9]);
     d.ellipse(vec![ccx - r + 4, ccy - r + 4, ccx + r - 4, ccy + r - 4]);
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, 540, 360);
+    let (mut lines, mut lh, mut _size) =
+        _miq_fit_units(d, shown_text, font_path, 540, 360, 58, 22, 1.34);
     let mut ty = std::cmp::max(90, __floordiv(470 - ((lines).len() as i64) * lh, 2) + 40);
     img = _miq_glow_lines_units(
         img,
@@ -543,10 +561,11 @@ pub fn render_miq_neon_png(
         font_path,
         (196, 255, 255),
         (0, 224, 255),
+        9,
     );
     d = ImageDraw.Draw(img);
     let mut name_font = _miq_load_font(font_path, 30);
-    shown_name = _miq_truncate_units(d, shown_name, font_path, 30, 540);
+    shown_name = _miq_truncate_units(d, shown_name, font_path, 30, 540, true);
     let mut name_lines = _miq_wrap_units(d, shown_name, font_path, 30, 540);
     img = _miq_glow_lines_units(
         img,
@@ -558,6 +577,7 @@ pub fn render_miq_neon_png(
         font_path,
         (255, 190, 248),
         (255, 43, 214),
+        7,
     );
     d = ImageDraw.Draw(img);
     if !(shown_user).is_empty() {
@@ -570,6 +590,8 @@ pub fn render_miq_neon_png(
             22,
             font_path,
             (168, 168, 186),
+            "la",
+            0,
         );
     }
     _miq_save_png(img)
@@ -629,11 +651,12 @@ pub fn render_miq_dark_png(
         .alpha_composite(img.convert("RGBA"), shade)
         .convert("RGB");
     let mut d = ImageDraw.Draw(img);
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, 830, 290);
+    let (mut lines, mut lh, mut _size) =
+        _miq_fit_units(d, shown_text, font_path, 830, 290, 64, 24, 1.34);
     let mut ty = 472 - ((lines).len() as i64) * lh;
     for line in lines {
         if line {
-            d = _miq_draw_units_line(img, d, 56, ty, line, _size, font_path, (255, 255, 255));
+            d = _miq_draw_units_line(img, d, 56, ty, line, _size, font_path, (255, 255, 255), 2);
         }
         ty += lh;
     }
@@ -644,10 +667,12 @@ pub fn render_miq_dark_png(
         d,
         56,
         512,
-        _miq_truncate_units(d, shown_name, font_path, 29, 700),
+        _miq_truncate_units(d, shown_name, font_path, 29, 700, true),
         29,
         font_path,
         (255, 255, 255),
+        "la",
+        1,
     );
     if !(shown_user).is_empty() {
         _miq_draw_name_units(
@@ -659,6 +684,8 @@ pub fn render_miq_dark_png(
             21,
             font_path,
             (203, 203, 203),
+            "la",
+            0,
         );
     }
     _miq_save_png(img)
@@ -712,7 +739,7 @@ pub fn render_miq_pop_png(
         __xlate_index(&card, 3 as i64) + 13,
     ]);
     d.rounded_rectangle(card);
-    _miq_star4(d, 798, 56, 30, (255, 255, 255));
+    _miq_star4(d, 798, 56, 30, (255, 255, 255), (0, 0, 0), 3);
     let mut dela = {
         let __v = (_miq_special_font_path(vec!["DelaGothicOne".to_string()])).clone();
         if __v.is_some() {
@@ -721,14 +748,15 @@ pub fn render_miq_pop_png(
             font_path
         }
     };
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, dela, 684, 420);
+    let (mut lines, mut lh, mut _size) =
+        _miq_fit_units(d, shown_text, dela, 684, 420, 54, 22, 1.34);
     let mut ty = __floordiv(
         __xlate_index(&card, 1 as i64) + __xlate_index(&card, 3 as i64),
         2,
     ) - __floordiv(((lines).len() as i64) * lh, 2);
     for line in lines {
         if line {
-            d = _miq_draw_units_line(img, d, 74, ty, line, _size, dela, (10, 10, 10));
+            d = _miq_draw_units_line(img, d, 74, ty, line, _size, dela, (10, 10, 10), 0);
         }
         ty += lh;
     }
@@ -763,7 +791,7 @@ pub fn render_miq_pop_png(
     ]);
     d.rounded_rectangle(pill);
     let mut name_font = _miq_load_font(font_path, 25);
-    let mut pill_name = _miq_truncate_units(d, shown_name, font_path, 25, 252);
+    let mut pill_name = _miq_truncate_units(d, shown_name, font_path, 25, 252, true);
     _miq_draw_name_units(
         img,
         d,
@@ -779,6 +807,8 @@ pub fn render_miq_pop_png(
         25,
         font_path,
         (10, 10, 10),
+        "mm",
+        0,
     );
     if !(shown_user).is_empty() {
         _miq_draw_name_units(
@@ -789,10 +819,12 @@ pub fn render_miq_pop_png(
                 2,
             ),
             522,
-            _miq_truncate_units(d, format!("@{}", shown_user), font_path, 23, 280),
+            _miq_truncate_units(d, format!("@{}", shown_user), font_path, 23, 280, true),
             23,
             font_path,
             (10, 10, 10),
+            "ma",
+            1,
         );
     }
     _miq_save_png(img)
@@ -864,10 +896,10 @@ pub fn render_miq_pastel_png(
     let mut d = ImageDraw.Draw(img);
     _miq_heart(d, 676, 108, 46, (248, 130, 175));
     _miq_heart(d, 796, 74, 26, (250, 205, 80));
-    _miq_star4(d, 876, 156, 17, (255, 255, 255));
-    _miq_star4(d, 1078, 108, 21, (250, 205, 80));
-    _miq_star4(d, 726, 470, 19, (110, 220, 190));
-    _miq_star4(d, 1128, 500, 25, (248, 130, 175));
+    _miq_star4(d, 876, 156, 17, (255, 255, 255), (), 2);
+    _miq_star4(d, 1078, 108, 21, (250, 205, 80), (), 2);
+    _miq_star4(d, 726, 470, 19, (110, 220, 190), (), 2);
+    _miq_star4(d, 1128, 500, 25, (248, 130, 175), (), 2);
     let (mut ccx, mut ccy) = (922, 302);
     d.ellipse(vec![ccx - 180, ccy - 180, ccx + 180, ccy + 180]);
     d.ellipse(vec![ccx - 169, ccy - 169, ccx + 169, ccy + 169]);
@@ -875,7 +907,7 @@ pub fn render_miq_pastel_png(
     img.paste(av, (ccx - 159, ccy - 159), av);
     d = ImageDraw.Draw(img);
     let mut name_font = _miq_load_font(font_path, 24);
-    let mut pill_name = _miq_truncate_units(d, shown_name, font_path, 24, 300);
+    let mut pill_name = _miq_truncate_units(d, shown_name, font_path, 24, 300, true);
     let mut tw = _miq_units_width(d, pill_name, font_path, 24);
     let mut pill = vec![
         ccx - __truediv((tw as f64), 2.0) - 26,
@@ -884,7 +916,18 @@ pub fn render_miq_pastel_png(
         552,
     ];
     d.rounded_rectangle(pill);
-    _miq_draw_name_units(img, d, ccx, 529, pill_name, 24, font_path, (238, 108, 160));
+    _miq_draw_name_units(
+        img,
+        d,
+        ccx,
+        529,
+        pill_name,
+        24,
+        font_path,
+        (238, 108, 160),
+        "mm",
+        0,
+    );
     if !(shown_user).is_empty() {
         _miq_draw_name_units(
             img,
@@ -895,13 +938,16 @@ pub fn render_miq_pastel_png(
             20,
             font_path,
             (122, 126, 152),
+            "ma",
+            0,
         );
     }
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, 576, 380);
+    let (mut lines, mut lh, mut _size) =
+        _miq_fit_units(d, shown_text, font_path, 576, 380, 47, 20, 1.34);
     let mut ty = __floordiv(H - ((lines).len() as i64) * lh, 2);
     for line in lines {
         if line {
-            d = _miq_draw_units_line(img, d, 60, ty, line, _size, font_path, (76, 74, 98));
+            d = _miq_draw_units_line(img, d, 60, ty, line, _size, font_path, (76, 74, 98), 0);
         }
         ty += lh;
     }
@@ -1061,11 +1107,12 @@ pub fn render_miq_ticket_png(
         100000 + __pymod(_miq_hash_int(shown_text, "ticket-no"), 900000)
     );
     d.text((896, 178), no_str);
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, 786, 176);
+    let (mut lines, mut lh, mut _size) =
+        _miq_fit_units(d, shown_text, font_path, 786, 176, 50, 21, 1.34);
     let mut ty = 226;
     for line in lines {
         if line {
-            d = _miq_draw_units_line(img, d, 94, ty, line, _size, font_path, ink);
+            d = _miq_draw_units_line(img, d, 94, ty, line, _size, font_path, ink, 1);
         }
         ty += lh;
     }
@@ -1081,18 +1128,18 @@ pub fn render_miq_ticket_png(
         (
             94,
             "GUEST".to_string(),
-            _miq_truncate_units(d, shown_name, font_path, 22, 240),
+            _miq_truncate_units(d, shown_name, font_path, 22, 240, true),
         ),
         (
             380,
             "DATE".to_string(),
-            (date_str).is_some() || _miq_date_str(),
+            (date_str).is_some() || _miq_date_str(()),
         ),
         (640, "SEAT".to_string(), seat),
     ];
     for (col_x, label, value) in cols {
         d.text((col_x, 462), label);
-        _miq_draw_name_units(img, d, col_x, 482, value, 22, font_path, ink);
+        _miq_draw_name_units(img, d, col_x, 482, value, 22, font_path, ink, "la", 0);
     }
     let (mut scx, mut scy) = (1038, 250);
     d.ellipse(vec![scx - 69, scy - 69, scx + 69, scy + 69]);
@@ -1106,10 +1153,12 @@ pub fn render_miq_ticket_png(
             d,
             scx,
             338,
-            _miq_truncate_units(d, format!("@{}", shown_user), font_path, 20, 190),
+            _miq_truncate_units(d, format!("@{}", shown_user), font_path, 20, 190, true),
             20,
             font_path,
             ink,
+            "ma",
+            0,
         );
     }
     let mut brng = _miq_rng(shown_text, "ticket-barcode");
@@ -1177,11 +1226,12 @@ pub fn render_miq_note_png(
             font_path
         }
     };
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, hand, 586, 340);
+    let (mut lines, mut lh, mut _size) =
+        _miq_fit_units(d, shown_text, hand, 586, 340, 46, 20, 1.34);
     let mut ty = __floordiv(H - ((lines).len() as i64) * lh, 2);
     for line in lines {
         if line {
-            d = _miq_draw_units_line(img, d, 150, ty, line, _size, hand, (40, 54, 112));
+            d = _miq_draw_units_line(img, d, 150, ty, line, _size, hand, (40, 54, 112), 0);
         }
         ty += lh;
     }
@@ -1206,12 +1256,12 @@ pub fn render_miq_note_png(
     tape = tape.rotate(8);
     img.paste(tape, (872, 48), tape);
     d = ImageDraw.Draw(img, "RGBA");
-    _miq_star4(d, 758, 452, 14, (40, 54, 112));
+    _miq_star4(d, 758, 452, 14, (40, 54, 112), (), 2);
     let mut name_font = _miq_load_font(hand, 26);
-    let mut disp_name = _miq_truncate_units(d, shown_name, hand, 26, 330);
+    let mut disp_name = _miq_truncate_units(d, shown_name, hand, 26, 330, true);
     let mut tw = _miq_units_width(d, disp_name, hand, 26);
     d.rectangle(vec![800, 470, 800 + tw + 16, 506]);
-    _miq_draw_name_units(img, d, 808, 474, disp_name, 26, hand, (32, 36, 60));
+    _miq_draw_name_units(img, d, 808, 474, disp_name, 26, hand, (32, 36, 60), "la", 0);
     if !(shown_user).is_empty() {
         _miq_draw_name_units(
             img,
@@ -1222,6 +1272,8 @@ pub fn render_miq_note_png(
             19,
             font_path,
             (115, 115, 125),
+            "la",
+            0,
         );
     }
     _miq_save_png(if img.mode == "RGBA" {
@@ -1304,7 +1356,7 @@ pub fn render_miq_glass_png(
     img.paste(av, (ax, ay), av);
     d = ImageDraw.Draw(img);
     let mut name_font = _miq_load_font(font_path, 34);
-    let mut disp_name = _miq_truncate_units(d, shown_name, font_path, 34, 760);
+    let mut disp_name = _miq_truncate_units(d, shown_name, font_path, 34, 760, true);
     _miq_draw_name_units(
         img,
         d,
@@ -1314,6 +1366,8 @@ pub fn render_miq_glass_png(
         34,
         font_path,
         (255, 255, 255),
+        "la",
+        1,
     );
     if !(shown_user).is_empty() {
         _miq_draw_name_units(
@@ -1325,6 +1379,8 @@ pub fn render_miq_glass_png(
             23,
             font_path,
             (235, 238, 250),
+            "la",
+            0,
         );
     }
     let mut emoji_path = ();
@@ -1353,7 +1409,10 @@ pub fn render_miq_glass_png(
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<u8>> {
-                                logger.debug("MIQ: Unicode絵文字対応の判定に失敗しました");
+                                logger.debug(&format!(
+                                    "{}",
+                                    "MIQ: Unicode絵文字対応の判定に失敗しました"
+                                ));
                                 emoji_path = ();
                                 None
                             },

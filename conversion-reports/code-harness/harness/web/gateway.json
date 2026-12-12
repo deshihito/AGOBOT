@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 90,
- "full": 77,
- "partial": 10,
+ "full": 81,
+ "partial": 6,
  "unsupported": [
   {
    "src": "code-harness/harness/web/gateway.py:51:8",
@@ -55,30 +55,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
-   "src": "code-harness/harness/web/gateway.py:27:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "code-harness/harness/web/gateway.py:32:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "code-harness/harness/web/gateway.py:38:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "code-harness/harness/web/gateway.py:44:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "code-harness/harness/web/gateway.py:48:4",

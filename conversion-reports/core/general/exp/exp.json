@@ -2,9 +2,9 @@
  "source": "core/general/exp/exp.py",
  "from": "python",
  "to": "rust",
- "total": 144,
- "full": 118,
- "partial": 10,
+ "total": 159,
+ "full": 128,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/general/exp/exp.py:34:0",
@@ -43,10 +43,28 @@
    "reason": "function _read_exp_file: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/general/exp/exp.py:148:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "core/general/exp/exp.py:150:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "core/general/exp/exp.py:151:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fileno` has no rule"
+  },
+  {
+   "src": "core/general/exp/exp.py:151:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fileno` has no rule"
+  },
+  {
+   "src": "core/general/exp/exp.py:151:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fsync` has no rule"
   },
   {
    "src": "core/general/exp/exp.py:155:0",
@@ -127,6 +145,12 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/exp/exp.py:148:4",
+   "node": "With",
+   "rule": "py-with-open",
+   "reason": "with open(..., 'w') lowered to std::fs file handle"
   }
  ],
  "llm_filled": 0,

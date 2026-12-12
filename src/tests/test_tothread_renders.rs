@@ -3300,7 +3300,12 @@ impl GardenLoadAsyncTest {
         // UNIMPLEMENTED: project import `core.general.garden.cog` has unresolved symbol(s): GardenView (tests/test_tothread_renders.py:57:8)
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store = garden_core.GardenStore(std::path::PathBuf::from(tmp).join("garden.json"));
+        let mut store = crate::core::general::garden::garden::GardenStore::new(
+            std::path::PathBuf::from(tmp).join("garden.json"),
+            Some(__XlateRandom::new_seeded(7)),
+            20,
+            60.0,
+        );
         let mut view = GardenView(
             __XlateNamespace::new(vec![(
                 "store".to_string(),

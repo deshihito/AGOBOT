@@ -13,6 +13,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -1381,11 +1383,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -3679,12 +3713,19 @@ impl PanelComponentsTest {
     pub fn test_craft_view_has_two_selects(&mut self) {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_2.name();
-        let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
-        store.add("1", "scrap", 3);
-        let mut cog = WorkshopCog(_FakeBot::new(serde_json::Value::Object(
-            vec![].into_iter().collect(),
-        )));
-        let mut view = CraftView(cog, 1);
+        let mut store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        store.add("1".to_string(), "scrap".to_string(), 3, (), { None });
+        let mut cog = WorkshopCog::new(
+            _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            (),
+            store,
+        );
+        let mut view = CraftView::new(cog, 1, false);
         let mut selects = view
             .children
             .into_iter()
@@ -3753,8 +3794,13 @@ impl PrisonStoreTest {
     pub fn test_imprison_and_lazy_expiry(&mut self) {
         let __td_3 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_3.name();
-        let mut store = prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
-        store.imprison("1");
+        let mut store = crate::core::game::hub::prison::PrisonStore::new(
+            std::path::PathBuf::from(tmp).join("prison.json"),
+            { None },
+            20,
+            60.0,
+        );
+        store.imprison("1".to_string(), 5, 0.0, "baton_counter", __data_T0());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         todo!(
@@ -3769,10 +3815,11 @@ impl PrisonStoreTest {
         let __td_4 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_4.name();
         let mut path = std::path::PathBuf::from(tmp).join("prison.json");
-        let mut store = prison_core.PrisonStore(path);
-        store.imprison("1");
+        let mut store = crate::core::game::hub::prison::PrisonStore::new(path, { None }, 20, 60.0);
+        store.imprison("1".to_string(), 0.0, 6.0, "mud_hat_failure", __data_T0());
         store.flush();
-        let mut reloaded = prison_core.PrisonStore(path);
+        let mut reloaded =
+            crate::core::game::hub::prison::PrisonStore::new(path, { None }, 20, 60.0);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -3782,21 +3829,31 @@ impl PrisonStoreTest {
     pub fn test_imprison_never_shortens(&mut self) {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
-        let mut store = prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
-        store.imprison("1");
-        store.imprison("1");
+        let mut store = crate::core::game::hub::prison::PrisonStore::new(
+            std::path::PathBuf::from(tmp).join("prison.json"),
+            { None },
+            20,
+            60.0,
+        );
+        store.imprison("1".to_string(), 0.0, 6.0, "", __data_T0());
+        store.imprison("1".to_string(), 5, 0.0, "", __data_T0());
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         __td_5.exit();
     }
     pub fn test_block_message(&mut self) {
         let __td_6 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_6.name();
-        let mut store = prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
+        let mut store = crate::core::game::hub::prison::PrisonStore::new(
+            std::path::PathBuf::from(tmp).join("prison.json"),
+            { None },
+            20,
+            60.0,
+        );
         {
             let __v = match &(crate::core::game::hub::prison::block_message(
                 "1".to_string(),
                 Some(__data_T0()),
-                store,
+                Some(store),
             )) {
                 Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()),
                 None => __XlatePyVal::Null,
@@ -3809,11 +3866,11 @@ impl PrisonStoreTest {
                 );
             }
         };
-        store.imprison("1");
+        store.imprison("1".to_string(), 5, 0.0, "", __data_T0());
         let mut message = crate::core::game::hub::prison::block_message(
             "1".to_string(),
             Some(__data_T0()),
-            store,
+            Some(store),
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("逮捕中").to_string()),
@@ -3903,8 +3960,14 @@ impl StealItemsTest {
             ("2".to_string(), 10000),
         ]));
         let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
-        store.add("2", crate::core::general::items::items::DAI_BATON_ITEM, 1);
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        store.add(
+            "2".to_string(),
+            crate::core::general::items::items::DAI_BATON_ITEM,
+            1,
+            (),
+            { None },
+        );
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -3955,8 +4018,14 @@ impl StealItemsTest {
         ]));
         let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
         cog._rng = _ScriptedRandom::new(vec![0.0]);
-        store.add("2", crate::core::general::items::items::BATON_ITEM, 1);
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        store.add(
+            "2".to_string(),
+            crate::core::general::items::items::BATON_ITEM,
+            1,
+            (),
+            { None },
+        );
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3973,8 +4042,14 @@ impl StealItemsTest {
         ]));
         let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
         cog._rng = _ScriptedRandom::new(vec![0.99]);
-        store.add("2", crate::core::general::items::items::BATON_ITEM, 1);
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        store.add(
+            "2".to_string(),
+            crate::core::general::items::items::BATON_ITEM,
+            1,
+            (),
+            { None },
+        );
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3992,10 +4067,16 @@ impl StealItemsTest {
             ("2".to_string(), 10000),
         ]));
         let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
-        store.add("2", "steal_charm", 1);
-        store.use_item("2", "steal_charm");
-        store.add("2", crate::core::general::items::items::DAI_BATON_ITEM, 1);
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        store.add("2".to_string(), "steal_charm".to_string(), 1, (), { None });
+        store.use_item("2".to_string(), "steal_charm".to_string(), { None });
+        store.add(
+            "2".to_string(),
+            crate::core::general::items::items::DAI_BATON_ITEM,
+            1,
+            (),
+            { None },
+        );
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4014,8 +4095,14 @@ impl StealItemsTest {
         ]));
         let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
         cog._rng = _ScriptedRandom::new(vec![0.5]);
-        store.add("1", crate::core::general::items::items::MUD_HAT_ITEM, 1);
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        store.add(
+            "1".to_string(),
+            crate::core::general::items::items::MUD_HAT_ITEM,
+            1,
+            (),
+            { None },
+        );
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
@@ -4058,8 +4145,14 @@ impl StealItemsTest {
             ("2".to_string(), 10000),
         ]));
         let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.99]));
-        store.add("1", crate::core::general::items::items::MUD_HAT_ITEM, 1);
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        store.add(
+            "1".to_string(),
+            crate::core::general::items::items::MUD_HAT_ITEM,
+            1,
+            (),
+            { None },
+        );
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4076,8 +4169,14 @@ impl StealItemsTest {
             ("2".to_string(), 10000),
         ]));
         let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.99]));
-        store.add("1", crate::core::general::items::items::DAI_MUD_HAT_ITEM, 1);
-        __xlate_block_on(cog.execute_steal(1, 2));
+        store.add(
+            "1".to_string(),
+            crate::core::general::items::items::DAI_MUD_HAT_ITEM,
+            1,
+            (),
+            { None },
+        );
+        __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         __td_27.exit();
     }
@@ -4090,12 +4189,18 @@ impl StealItemsTest {
         ]));
         let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.5]));
         store.add(
-            "1",
+            "1".to_string(),
             crate::core::general::items::items::MASTER_THIEF_ITEM,
             1,
+            (),
+            { None },
         );
-        store.use_item("1", crate::core::general::items::items::MASTER_THIEF_ITEM);
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        store.use_item(
+            "1".to_string(),
+            crate::core::general::items::items::MASTER_THIEF_ITEM,
+            { None },
+        );
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
@@ -4133,7 +4238,7 @@ impl StealItemsTest {
         ]));
         let (mut cog, mut _store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
         cog.prison_store.imprison("1");
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Dict(
@@ -4232,9 +4337,13 @@ impl PrisonBlockTest {
     pub fn setUp(&mut self) {
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
         self._old_shared = prison_core._shared_store;
-        prison_core._shared_store =
-            prison_core.PrisonStore(std::path::PathBuf::from(self._tmp.name()).join("prison.json"));
-        crate::core::game::hub::prison::shared_store().imprison("1");
+        prison_core._shared_store = Some(crate::core::game::hub::prison::PrisonStore::new(
+            std::path::PathBuf::from(self._tmp.name()).join("prison.json"),
+            { None },
+            20,
+            60.0,
+        ));
+        crate::core::game::hub::prison::shared_store().imprison("1".to_string(), 0.0, 1.0, "", ());
     }
     pub fn tearDown(&mut self) {
         prison_core._shared_store = self._old_shared;
@@ -4257,8 +4366,18 @@ impl PrisonBlockTest {
             "workshop".to_string(),
             "lottery".to_string(),
         ]);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Set(
+                ((MONEY_PRISON_BLOCKED_VALUES)
+                    .intersection(&(display_values))
+                    .cloned()
+                    .collect::<std::collections::HashSet<_>>())
+                .iter()
+                .map(|__pyv_39| __XlatePyVal::Str((__pyv_39).to_string()))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         for value in {
             let __t = ((
@@ -4299,29 +4418,46 @@ impl PrisonBlockTest {
             ]
             .into_iter()
         } {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str((value).to_string()),
+                __XlatePyVal::Set(
+                    (MONEY_PRISON_BLOCKED_VALUES)
+                        .iter()
+                        .map(|__pyv_41| __XlatePyVal::Str((__pyv_41).to_string()))
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
             );
         }
     }
     pub fn test_market_trade_blocked(&mut self) {
-        let __td_38 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_38.name();
+        let __td_42 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_42.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
-        let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
-        let mut cog = MarketCog(_FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(wallet)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        ));
+        let mut store = crate::core::general::market::market::MarketStore::new(
+            std::path::PathBuf::from(tmp).join("market.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        let mut cog = MarketCog::new(
+            _FakeBot::new(
+                serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![(
+                            ("WalletCog").to_string(),
+                            serde_json::to_value(&(wallet)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap(),
+            ),
+            store,
+            (),
+        );
         let mut message = __xlate_block_on(cog.execute_buy(1, 1000));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
@@ -4338,27 +4474,35 @@ impl PrisonBlockTest {
         );
         message = __xlate_block_on(cog.execute_sell(1, 1.0));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_38.exit();
+        __td_42.exit();
     }
     pub fn test_items_blocked(&mut self) {
-        let __td_39 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_39.name();
-        let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
-        store.add("1", "scrap", 2);
+        let __td_43 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_43.name();
+        let mut store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000)]));
-        let mut cog = ItemsCog(_FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(wallet)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        ));
+        let mut cog = ItemsCog::new(
+            _FakeBot::new(
+                serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![(
+                            ("WalletCog").to_string(),
+                            serde_json::to_value(&(wallet)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap(),
+            ),
+            store,
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4378,25 +4522,36 @@ impl PrisonBlockTest {
             self.__base.long_message,
             None,
         );
-        __td_39.exit();
+        __td_43.exit();
     }
     pub fn test_gambling_blocked(&mut self) {
-        let __td_40 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_40.name();
+        let __td_44 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_44.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
-        let mut cog = GamblingCog(_FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(wallet)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        ));
+        let mut cog = GamblingCog::new(
+            _FakeBot::new(
+                serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![(
+                            ("WalletCog").to_string(),
+                            serde_json::to_value(&(wallet)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap(),
+            ),
+            crate::core::game::gambling::gambling::GamblingStore::new(
+                std::path::PathBuf::from(tmp).join("gambling.json"),
+                { None },
+                20,
+                60.0,
+            ),
+            |uid| wallet.balances.get(&uid).cloned().unwrap_or(0),
+            (),
+            (),
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4416,25 +4571,32 @@ impl PrisonBlockTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        __td_40.exit();
+        __td_44.exit();
     }
     pub fn test_workshop_blocked(&mut self) {
-        let __td_41 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_41.name();
-        let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
-        let mut cog = WorkshopCog(_FakeBot::new(serde_json::Value::Object(
-            vec![].into_iter().collect(),
-        )));
+        let __td_45 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_45.name();
+        let mut store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        let mut cog = WorkshopCog::new(
+            _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            (),
+            store,
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_41.exit();
+        __td_45.exit();
     }
     pub fn test_mining_and_lottery_blocked(&mut self) {
-        let __td_42 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_42.name();
+        let __td_46 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_46.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut _store) = _circulation(tmp, wallet, ());
         cog.prison_store.imprison("1");
@@ -4452,23 +4614,26 @@ impl PrisonBlockTest {
             self.__base.long_message,
             None,
         );
-        __td_42.exit();
+        __td_46.exit();
     }
     pub fn test_money_panel_status_shows_prison(&mut self) {
-        let mut embed = status_embed(serde_json::Value::Object(
-            vec![
-                (
-                    ("balance").to_string(),
-                    serde_json::to_value(&(100)).unwrap(),
-                ),
-                (
-                    ("prison_remaining").to_string(),
-                    serde_json::to_value(&(30.0 * 60.0)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut embed = status_embed(
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("balance").to_string(),
+                        serde_json::to_value(&(100)).unwrap(),
+                    ),
+                    (
+                        ("prison_remaining").to_string(),
+                        serde_json::to_value(&(30.0 * 60.0)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            false,
+        );
         let mut fields = embed
             .fields
             .into_iter()
@@ -4595,25 +4760,35 @@ impl SellUnificationTest {
         }
     }
     pub fn test_sell_material_conservation(&mut self) {
-        let __td_43 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_43.name();
-        let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
-        store.add("1", "circuit_piece", 3);
+        let __td_47 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_47.name();
+        let mut store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        store.add("1".to_string(), "circuit_piece".to_string(), 3, (), {
+            None
+        });
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 0)]));
-        let mut cog = ItemsCog(_FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(wallet)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        ));
-        let mut message = __xlate_block_on(cog.execute_sell(1, "circuit_piece", 2));
+        let mut cog = ItemsCog::new(
+            _FakeBot::new(
+                serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![(
+                            ("WalletCog").to_string(),
+                            serde_json::to_value(&(wallet)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap(),
+            ),
+            store,
+        );
+        let mut message = __xlate_block_on(cog.execute_sell(1, "circuit_piece".to_string(), 2));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4630,28 +4805,36 @@ impl SellUnificationTest {
             self.__base.long_message,
             None,
         );
-        __td_43.exit();
+        __td_47.exit();
     }
     pub fn test_sell_more_than_held_changes_nothing(&mut self) {
-        let __td_44 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_44.name();
-        let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
-        store.add("1", "scrap", 1);
+        let __td_48 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_48.name();
+        let mut store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 500)]));
-        let mut cog = ItemsCog(_FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(wallet)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        ));
-        let mut message = __xlate_block_on(cog.execute_sell(1, "scrap", 5));
+        let mut cog = ItemsCog::new(
+            _FakeBot::new(
+                serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![(
+                            ("WalletCog").to_string(),
+                            serde_json::to_value(&(wallet)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap(),
+            ),
+            store,
+        );
+        let mut message = __xlate_block_on(cog.execute_sell(1, "scrap".to_string(), 5));
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
@@ -4670,7 +4853,7 @@ impl SellUnificationTest {
             self.__base.long_message,
             None,
         );
-        __td_44.exit();
+        __td_48.exit();
     }
     pub fn test_box_value_stays_below_price(&mut self) {
         __xlate_assert_cmp(
@@ -4763,12 +4946,12 @@ impl MarketChartTest {
             .collect::<Vec<_>>()
     }
     pub fn test_chart_renders_png(&mut self) {
-        let mut data = _render_chart(self._history());
+        let mut data = _render_chart(self._history(), ());
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_chart_uses_bundled_japanese_font(&mut self) {
-        let mut data = _render_chart(self._history());
+        let mut data = _render_chart(self._history(), ());
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): CHART_FONT_PATH (tests/test_fine_fixes.py:474:8)
         // project import `core` resolved via crate::
@@ -4777,10 +4960,15 @@ impl MarketChartTest {
         );
     }
     pub fn test_market_embed_hides_pool_and_embeds_chart(&mut self) {
-        let __td_45 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_45.name();
-        let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
-        let mut plain = _market_embed(store, 1);
+        let __td_49 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_49.name();
+        let mut store = crate::core::general::market::market::MarketStore::new(
+            std::path::PathBuf::from(tmp).join("market.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        let mut plain = _market_embed(store, 1, false);
         let mut names = plain
             .fields
             .into_iter()
@@ -4794,19 +4982,26 @@ impl MarketChartTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        let mut with_chart = _market_embed(store, 1);
+        let mut with_chart = _market_embed(store, 1, true);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_45.exit();
+        __td_49.exit();
     }
     pub fn test_market_view_has_no_chart_button(&mut self) {
-        let __td_46 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_46.name();
-        let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
-        let mut cog = MarketCog(_FakeBot::new(serde_json::Value::Object(
-            vec![].into_iter().collect(),
-        )));
+        let __td_50 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_50.name();
+        let mut store = crate::core::general::market::market::MarketStore::new(
+            std::path::PathBuf::from(tmp).join("market.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        let mut cog = MarketCog::new(
+            _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            store,
+            (),
+        );
         let mut view = MarketView(cog, 1);
         let mut labels = view
             .children
@@ -4818,7 +5013,7 @@ impl MarketChartTest {
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_46.exit();
+        __td_50.exit();
     }
 }
 
@@ -4872,46 +5067,69 @@ impl PanelV2Test {
         todo!("UNIMPLEMENTED: method `_assert_wrappable` has unannotated parameter `view`")
     }
     pub fn test_circulation_views_wrap(&mut self) {
-        let __td_47 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_47.name();
+        let __td_51 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_51.name();
         let (mut cog, mut _store) = _circulation(tmp, _FakeWallet::new(HashMap::new()), ());
         self._assert_wrappable(StealView(cog, 1));
         self._assert_wrappable(BuyLotteryView(cog, 1));
         self._assert_wrappable(MiningView(cog, 1));
-        __td_47.exit();
+        __td_51.exit();
     }
     pub fn test_workshop_views_wrap(&mut self) {
-        let __td_48 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_48.name();
-        let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
-        store.add("1", "scrap", 2);
-        let mut cog = WorkshopCog(_FakeBot::new(serde_json::Value::Object(
-            vec![].into_iter().collect(),
-        )));
+        let __td_52 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_52.name();
+        let mut store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
+        let mut cog = WorkshopCog::new(
+            _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            (),
+            store,
+        );
         self._assert_wrappable(BuyMachineView(cog, 1));
-        self._assert_wrappable(CraftView(cog, 1));
-        __td_48.exit();
+        self._assert_wrappable(CraftView::new(cog, 1, false));
+        __td_52.exit();
     }
     pub fn test_market_view_wraps(&mut self) {
-        let __td_49 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_49.name();
-        let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
-        let mut cog = MarketCog(_FakeBot::new(serde_json::Value::Object(
-            vec![].into_iter().collect(),
-        )));
+        let __td_53 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_53.name();
+        let mut store = crate::core::general::market::market::MarketStore::new(
+            std::path::PathBuf::from(tmp).join("market.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        let mut cog = MarketCog::new(
+            _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            store,
+            (),
+        );
         self._assert_wrappable(MarketView(cog, 1));
-        __td_49.exit();
+        __td_53.exit();
     }
     pub fn test_gambling_view_wraps(&mut self) {
-        let __td_50 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_50.name();
-        let mut cog = GamblingCog(_FakeBot::new(serde_json::Value::Object(
-            vec![].into_iter().collect(),
-        )));
+        let __td_54 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_54.name();
+        let mut cog = GamblingCog::new(
+            _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            crate::core::game::gambling::gambling::GamblingStore::new(
+                std::path::PathBuf::from(tmp).join("gambling.json"),
+                { None },
+                20,
+                60.0,
+            ),
+            |uid| 0,
+            (),
+            (),
+        );
         let mut view = SlotView(cog, 1);
         view._last_balance = 0;
         self._assert_wrappable(view);
-        __td_50.exit();
+        __td_54.exit();
     }
 }
 

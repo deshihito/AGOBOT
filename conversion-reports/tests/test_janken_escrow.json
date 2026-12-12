@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 360,
- "full": 321,
+ "full": 329,
  "partial": 12,
  "unsupported": [
   {
@@ -55,40 +55,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_janken_escrow.py:76:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_refund_orphaned` has no rule"
-  },
-  {
    "src": "tests/test_janken_escrow.py:78:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_janken_escrow.py:81:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_refund_orphaned` has no rule"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:83:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_refund_orphaned` has no rule"
-  },
-  {
    "src": "tests/test_janken_escrow.py:89:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:90:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pay_winners` has no rule"
   },
   {
    "src": "tests/test_janken_escrow.py:93:8",
@@ -103,34 +79,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_janken_escrow.py:97:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_refund_orphaned` has no rule"
-  },
-  {
    "src": "tests/test_janken_escrow.py:103:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_janken_escrow.py:107:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_refund_orphaned` has no rule"
-  },
-  {
    "src": "tests/test_janken_escrow.py:110:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:116:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_refund_orphaned` has no rule"
   },
   {
    "src": "tests/test_janken_escrow.py:118:8",
@@ -155,12 +113,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:132:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_refund_orphaned` has no rule"
   },
   {
    "src": "tests/test_janken_escrow.py:141:8",

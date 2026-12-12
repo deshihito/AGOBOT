@@ -2,9 +2,9 @@
  "source": "tests/test_autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 272,
- "full": 208,
- "partial": 7,
+ "total": 135,
+ "full": 98,
+ "partial": 4,
  "unsupported": [
   {
    "src": "tests/test_autoplay.py:7:0",
@@ -145,12 +145,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_autoplay.py:74:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
    "src": "tests/test_autoplay.py:78:8",
    "node": "With",
    "rule": "py-with",
@@ -181,18 +175,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_autoplay.py:98:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_autoplay.py:98:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
    "src": "tests/test_autoplay.py:100:8",
    "node": "With",
    "rule": "py-with",
@@ -217,136 +199,10 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_autoplay.py:157:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `jinrou.JinrouCog` has no rule"
-  },
-  {
-   "src": "tests/test_autoplay.py:157:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_autoplay.py:158:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_autoplay.py:158:43",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_autoplay.py:159:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
-   "src": "tests/test_autoplay.py:160:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_autoplay.py:161:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_game` has no rule"
-  },
-  {
-   "src": "tests/test_autoplay.py:172:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_autoplay.py:174:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_autoplay.py:175:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_autoplay.py:176:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_autoplay.py:177:67",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "tests/test_autoplay.py:181:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `iter` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_autoplay.py:182:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_autoplay.py:184:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_autoplay.py:185:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_autoplay.py:188:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_autoplay.py:188:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_autoplay.py:190:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_autoplay.py:193:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_called` has no rule"
-  },
-  {
-   "src": "tests/test_autoplay.py:194:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_autoplay.py:195:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_autoplay.py:151:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -367,24 +223,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_autoplay.py:156:23",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_autoplay.py:167:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_autoplay.py:180:32",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

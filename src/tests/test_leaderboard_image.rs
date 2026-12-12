@@ -2400,7 +2400,17 @@ impl RenderTest {
         __errs
     }
     pub fn test_white_background_and_width(&mut self) {
-        let mut png = lb.render_leaderboard_png();
+        let mut png = crate::core::leaderboard_image::render_leaderboard_png(
+            "テストランキング".to_string(),
+            vec![((), make_rows(5))],
+            (217, 164, 32),
+            "".to_string(),
+            true,
+            (),
+            (),
+            "まだ記録がありません。".to_string(),
+            "test-white".to_string(),
+        );
         let mut img = Image.open(io.BytesIO(png));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2417,14 +2427,34 @@ impl RenderTest {
     }
     pub fn test_height_formula_single_section(&mut self) {
         let mut rows = make_rows(12);
-        let mut png = lb.render_leaderboard_png();
+        let mut png = crate::core::leaderboard_image::render_leaderboard_png(
+            "t".to_string(),
+            vec![((), rows)],
+            (1, 2, 3),
+            "".to_string(),
+            false,
+            (),
+            (),
+            "まだ記録がありません。".to_string(),
+            "test-height".to_string(),
+        );
         let mut img = Image.open(io.BytesIO(png));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_podium_height(&mut self) {
-        let mut png = lb.render_leaderboard_png();
+        let mut png = crate::core::leaderboard_image::render_leaderboard_png(
+            "t".to_string(),
+            vec![((), make_rows(3))],
+            (1, 2, 3),
+            "".to_string(),
+            true,
+            (),
+            (),
+            "まだ記録がありません。".to_string(),
+            "test-podium".to_string(),
+        );
         let mut img = Image.open(io.BytesIO(png));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2432,11 +2462,47 @@ impl RenderTest {
     }
     pub fn test_missing_and_broken_avatars(&mut self) {
         let mut rows = make_rows(3);
-        let mut png = lb.render_leaderboard_png();
+        let mut png = crate::core::leaderboard_image::render_leaderboard_png(
+            "t".to_string(),
+            vec![((), rows)],
+            (1, 2, 3),
+            "".to_string(),
+            true,
+            (),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        (100).to_string(),
+                        serde_json::to_value(
+                            &(vec![
+                                110u8, 111u8, 116u8, 45u8, 97u8, 110u8, 45u8, 105u8, 109u8, 97u8,
+                                103u8, 101u8,
+                            ]),
+                        )
+                        .unwrap(),
+                    ),
+                    ((101).to_string(), serde_json::to_value(&(())).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            "まだ記録がありません。".to_string(),
+            "test-avatars".to_string(),
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_empty_rows(&mut self) {
-        let mut png = lb.render_leaderboard_png();
+        let mut png = crate::core::leaderboard_image::render_leaderboard_png(
+            "t".to_string(),
+            vec![((), vec![])],
+            (1, 2, 3),
+            "".to_string(),
+            true,
+            (),
+            (),
+            "まだ記録がありません。".to_string(),
+            "test-empty".to_string(),
+        );
         let mut img = Image.open(io.BytesIO(png));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2456,7 +2522,17 @@ impl RenderTest {
         );
     }
     pub fn test_highlight_user(&mut self) {
-        let mut png = lb.render_leaderboard_png();
+        let mut png = crate::core::leaderboard_image::render_leaderboard_png(
+            "t".to_string(),
+            vec![((), make_rows(5))],
+            (1, 2, 3),
+            "".to_string(),
+            true,
+            102,
+            (),
+            "まだ記録がありません。".to_string(),
+            "test-highlight".to_string(),
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_fmt_int_uses_commas(&mut self) {
@@ -2583,7 +2659,7 @@ impl GameBoardTest {
     }
     pub async fn test_monthly_board_empty(&mut self) {
         // project import `core.game.hub.cog` resolved via crate::
-        let (mut embed, mut png) = (game.monthly_board(1)).await;
+        let (mut embed, mut png) = (crate::core::game::hub::cog::monthly_board(1, ())).await;
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
@@ -2593,7 +2669,7 @@ impl GameBoardTest {
         // project import `core.game.hub.cog` resolved via crate::
         (self.party_ranking.shared().record_win(1, 7, "ngword")).await;
         (self.party_ranking.shared().record_win(1, 8, "ngword")).await;
-        let (mut embed, mut png) = (game.monthly_board(1)).await;
+        let (mut embed, mut png) = (crate::core::game::hub::cog::monthly_board(1, ())).await;
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

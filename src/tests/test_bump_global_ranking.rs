@@ -2093,8 +2093,8 @@ impl UnifiedBoardGenreTest {
     }
     pub fn test_board_action_registered_in_new_genre(&mut self) {
         // project import `core.general` resolved via crate::
-        let mut spec =
-            crate::core::general::action_registry::default_registry().get("general:rta_board");
+        let mut spec = crate::core::general::action_registry::default_registry()
+            .get("general:rta_board".to_string(), { None });
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

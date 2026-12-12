@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1186,
- "full": 1041,
- "partial": 55,
+ "total": 1183,
+ "full": 1038,
+ "partial": 62,
  "unsupported": [
   {
    "src": "core/general/miq/miq.py:9:0",
@@ -79,18 +79,6 @@
    "reason": "method `truetype` has no rule"
   },
   {
-   "src": "core/general/miq/miq.py:254:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq.py:254:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
-  },
-  {
    "src": "core/general/miq/miq.py:261:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -121,18 +109,6 @@
    "reason": "method `getBestCmap` has no rule"
   },
   {
-   "src": "core/general/miq/miq.py:325:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq.py:325:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
-  },
-  {
    "src": "core/general/miq/miq.py:390:4",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -155,18 +131,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_add` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq.py:412:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq.py:412:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
   },
   {
    "src": "core/general/miq/miq.py:413:4",
@@ -253,18 +217,6 @@
    "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
-   "src": "core/general/miq/miq.py:443:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq.py:443:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
-  },
-  {
    "src": "core/general/miq/miq.py:447:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -325,18 +277,6 @@
    "reason": "method `remove_markdown` has no rule"
   },
   {
-   "src": "core/general/miq/miq.py:712:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq.py:712:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
-  },
-  {
    "src": "core/general/miq/miq.py:733:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -383,6 +323,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:925:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/miq/miq.py:927:4",
@@ -433,10 +379,28 @@
    "reason": "function _miq_read_file: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/general/miq/miq.py:1030:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "core/general/miq/miq.py:1032:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:1033:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fileno` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:1033:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fileno` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:1033:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fsync` has no rule"
   },
   {
    "src": "core/general/miq/miq.py:1037:0",
@@ -491,12 +455,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:1147:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `warning` has no rule"
   },
   {
    "src": "core/general/miq/miq.py:1150:4",
@@ -621,6 +579,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/miq/miq.py:254:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/general/miq/miq.py:292:0",
    "node": "AnnAssign",
    "rule": "py-global",
@@ -639,6 +603,12 @@
    "reason": "return type of `_miq_font_cmap` inferred as `Option<Value>`"
   },
   {
+   "src": "core/general/miq/miq.py:325:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/general/miq/miq.py:387:0",
    "node": "Function",
    "rule": "return-type-inference",
@@ -651,10 +621,22 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/miq/miq.py:412:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/general/miq/miq.py:414:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq.py:443:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/general/miq/miq.py:687:4",
@@ -673,6 +655,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/miq/miq.py:712:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/general/miq/miq.py:714:4",
@@ -727,6 +715,12 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/miq/miq.py:1030:4",
+   "node": "With",
+   "rule": "py-with-open",
+   "reason": "with open(..., 'w') lowered to std::fs file handle"
   },
   {
    "src": "core/general/miq/miq.py:1140:29",

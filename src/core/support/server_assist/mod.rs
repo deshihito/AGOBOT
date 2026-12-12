@@ -428,7 +428,7 @@ pub fn get_settings(guild_id: i64, key: String) -> Value {
 }
 
 pub async fn update_settings(guild_id: i64, key: String, values: HashMap<String, Value>) -> Value {
-    (crate::core::support::guild_settings::get_store().update(guild_id, section(key))).await
+    (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await
 }
 
 pub fn has_manage_permission(interaction: &Value) -> bool {

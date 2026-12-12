@@ -2,7 +2,7 @@
  "source": "core/game/zeta/common.py",
  "from": "python",
  "to": "rust",
- "total": 82,
+ "total": 81,
  "full": 66,
  "partial": 10,
  "unsupported": [
@@ -35,12 +35,6 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `PRESETS` has an unsupported type annotation"
-  },
-  {
-   "src": "core/game/zeta/common.py:119:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stray_path` has no rule"
   }
  ],
  "partial_notes": [

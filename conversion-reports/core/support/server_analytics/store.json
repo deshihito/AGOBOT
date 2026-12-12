@@ -2,8 +2,8 @@
  "source": "core/support/server_analytics/store.py",
  "from": "python",
  "to": "rust",
- "total": 331,
- "full": 287,
+ "total": 334,
+ "full": 291,
  "partial": 37,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:394:25",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [

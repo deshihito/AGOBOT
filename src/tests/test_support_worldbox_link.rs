@@ -2103,26 +2103,64 @@ impl RegistryTest {
         __errs
     }
     pub fn test_action_registered_in_notices_genre(&mut self) {
-        let mut values = SUPPORT_ACTIONS_BY_GENRE["notices"]
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (_label, value) = __comp_item.clone();
-                Some(value)
-            })
-            .collect::<Vec<_>>();
+        let mut values = {
+            let __v = ((SUPPORT_ACTIONS_BY_GENRE)
+                .get("notices")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notices")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter_map(|__comp_item| {
+            let (_label, value) = __comp_item.clone();
+            Some(value)
+        })
+        .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("worldbox_link").to_string()),
+            __XlatePyVal::List(
+                (SUPPORT_ACTIONS
+                    .iter()
+                    .map(|c| (*c).value)
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut labels = SUPPORT_ACTIONS
-            .into_iter()
-            .map(|c| (c.value, c.name))
+            .iter()
+            .map(|c| ((*c).value, (*c).name))
             .collect::<std::collections::HashMap<_, _>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (labels
+                    .get("worldbox_link")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "worldbox_link")))
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("WORLD BOX連携").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_registry_spec(&mut self) {
         let mut spec = crate::core::general::action_registry::default_registry()
-            .by_id("support:worldbox_link");
+            .by_id("support:worldbox_link".to_string());
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2338,7 +2376,7 @@ impl RecordFormatTest {
         }
     }
     pub fn test_build_record_channel_requires_valid_id(&mut self) {
-        let __ut_res_0 = __xlate_catch(|| {
+        let __ut_res_2 = __xlate_catch(|| {
             crate::core::support::worldbox::link::build_union_settings_record(
                 "channel".to_string(),
                 { None },
@@ -2347,14 +2385,14 @@ impl RecordFormatTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_0,
+            __ut_res_2,
             "ValueError",
             "ValueError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_1 = __xlate_catch(|| {
+        let __ut_res_3 = __xlate_catch(|| {
             crate::core::support::worldbox::link::build_union_settings_record(
                 "channel".to_string(),
                 Some("123".to_string()),
@@ -2363,14 +2401,14 @@ impl RecordFormatTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_1,
+            __ut_res_3,
             "ValueError",
             "ValueError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_2 = __xlate_catch(|| {
+        let __ut_res_4 = __xlate_catch(|| {
             crate::core::support::worldbox::link::build_union_settings_record(
                 "bogus".to_string(),
                 { None },
@@ -2379,7 +2417,7 @@ impl RecordFormatTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_2,
+            __ut_res_4,
             "ValueError",
             "ValueError",
             None,
@@ -2427,13 +2465,13 @@ impl RecordFormatTest {
         .unwrap();
         __xlate_assert_eq(
             {
-                let __pyt_13 = (crate::core::support::worldbox::link::parse_union_link(
+                let __pyt_15 = (crate::core::support::worldbox::link::parse_union_link(
                     &(serde_json::to_value(&(web_record)).unwrap()),
                 ));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_13.0).to_string()),
-                    match (&__pyt_13.1) {
-                        Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()),
+                    __XlatePyVal::Str((&__pyt_15.0).to_string()),
+                    match (&__pyt_15.1) {
+                        Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()),
                         None => __XlatePyVal::Null,
                     },
                 ])
@@ -2447,7 +2485,7 @@ impl RecordFormatTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_17 = (crate::core::support::worldbox::link::parse_union_link(
+                let __pyt_19 = (crate::core::support::worldbox::link::parse_union_link(
                     &(serde_json::Value::Object(
                         vec![
                             (
@@ -2468,9 +2506,9 @@ impl RecordFormatTest {
                     )),
                 ));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_17.0).to_string()),
-                    match (&__pyt_17.1) {
-                        Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
+                    __XlatePyVal::Str((&__pyt_19.0).to_string()),
+                    match (&__pyt_19.1) {
+                        Some(__pyv_20) => __XlatePyVal::Str((__pyv_20).to_string()),
                         None => __XlatePyVal::Null,
                     },
                 ])
@@ -2486,7 +2524,7 @@ impl RecordFormatTest {
     pub fn test_parse_legacy_and_broken_records(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyt_21 = (crate::core::support::worldbox::link::parse_union_link(
+                let __pyt_23 = (crate::core::support::worldbox::link::parse_union_link(
                     &(serde_json::Value::Object(
                         vec![(
                             ("chatChannelId").to_string(),
@@ -2497,9 +2535,9 @@ impl RecordFormatTest {
                     )),
                 ));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_21.0).to_string()),
-                    match (&__pyt_21.1) {
-                        Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()),
+                    __XlatePyVal::Str((&__pyt_23.0).to_string()),
+                    match (&__pyt_23.1) {
+                        Some(__pyv_24) => __XlatePyVal::Str((__pyv_24).to_string()),
                         None => __XlatePyVal::Null,
                     },
                 ])
@@ -2513,7 +2551,7 @@ impl RecordFormatTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_25 = (crate::core::support::worldbox::link::parse_union_link(
+                let __pyt_27 = (crate::core::support::worldbox::link::parse_union_link(
                     &(serde_json::Value::Object(
                         vec![(
                             ("chatChannelId").to_string(),
@@ -2524,9 +2562,9 @@ impl RecordFormatTest {
                     )),
                 ));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_25.0).to_string()),
-                    match (&__pyt_25.1) {
-                        Some(__pyv_26) => __XlatePyVal::Str((__pyv_26).to_string()),
+                    __XlatePyVal::Str((&__pyt_27.0).to_string()),
+                    match (&__pyt_27.1) {
+                        Some(__pyv_28) => __XlatePyVal::Str((__pyv_28).to_string()),
                         None => __XlatePyVal::Null,
                     },
                 ])
@@ -2540,7 +2578,7 @@ impl RecordFormatTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_29 = (crate::core::support::worldbox::link::parse_union_link(
+                let __pyt_31 = (crate::core::support::worldbox::link::parse_union_link(
                     &(serde_json::Value::Object(
                         vec![
                             (
@@ -2557,9 +2595,9 @@ impl RecordFormatTest {
                     )),
                 ));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_29.0).to_string()),
-                    match (&__pyt_29.1) {
-                        Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()),
+                    __XlatePyVal::Str((&__pyt_31.0).to_string()),
+                    match (&__pyt_31.1) {
+                        Some(__pyv_32) => __XlatePyVal::Str((__pyv_32).to_string()),
                         None => __XlatePyVal::Null,
                     },
                 ])
@@ -2573,11 +2611,11 @@ impl RecordFormatTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_33 = (crate::core::support::worldbox::link::parse_union_link(()));
+                let __pyt_35 = (crate::core::support::worldbox::link::parse_union_link(()));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_33.0).to_string()),
-                    match (&__pyt_33.1) {
-                        Some(__pyv_34) => __XlatePyVal::Str((__pyv_34).to_string()),
+                    __XlatePyVal::Str((&__pyt_35.0).to_string()),
+                    match (&__pyt_35.1) {
+                        Some(__pyv_36) => __XlatePyVal::Str((__pyv_36).to_string()),
                         None => __XlatePyVal::Null,
                     },
                 ])
@@ -2591,11 +2629,11 @@ impl RecordFormatTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_37 = (crate::core::support::worldbox::link::parse_union_link("not json"));
+                let __pyt_39 = (crate::core::support::worldbox::link::parse_union_link("not json"));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_37.0).to_string()),
-                    match (&__pyt_37.1) {
-                        Some(__pyv_38) => __XlatePyVal::Str((__pyv_38).to_string()),
+                    __XlatePyVal::Str((&__pyt_39.0).to_string()),
+                    match (&__pyt_39.1) {
+                        Some(__pyv_40) => __XlatePyVal::Str((__pyv_40).to_string()),
                         None => __XlatePyVal::Null,
                     },
                 ])
@@ -2609,13 +2647,13 @@ impl RecordFormatTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_41 = (crate::core::support::worldbox::link::parse_union_link(
+                let __pyt_43 = (crate::core::support::worldbox::link::parse_union_link(
                     &(serde_json::to_value(&(12345)).unwrap()),
                 ));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_41.0).to_string()),
-                    match (&__pyt_41.1) {
-                        Some(__pyv_42) => __XlatePyVal::Str((__pyv_42).to_string()),
+                    __XlatePyVal::Str((&__pyt_43.0).to_string()),
+                    match (&__pyt_43.1) {
+                        Some(__pyv_44) => __XlatePyVal::Str((__pyv_44).to_string()),
                         None => __XlatePyVal::Null,
                     },
                 ])
@@ -2672,7 +2710,7 @@ impl RecordFormatTest {
                     &(serde_json::to_value(&(raw)).unwrap()),
                 ))
                 .iter()
-                .map(|__pyv_44| __XlatePyVal::Str((__pyv_44).to_string()))
+                .map(|__pyv_46| __XlatePyVal::Str((__pyv_46).to_string()))
                 .collect(),
             ),
             __XlatePyVal::Set(vec![__XlatePyVal::Str((GID).to_string())]),
@@ -2683,7 +2721,7 @@ impl RecordFormatTest {
             __XlatePyVal::Set(
                 (crate::core::support::worldbox::link::parse_nation_guild_ids(()))
                     .iter()
-                    .map(|__pyv_46| __XlatePyVal::Str((__pyv_46).to_string()))
+                    .map(|__pyv_48| __XlatePyVal::Str((__pyv_48).to_string()))
                     .collect(),
             ),
             __XlatePyVal::Set(vec![]),
@@ -2703,7 +2741,7 @@ impl RecordFormatTest {
                     )),
                 ))
                 .iter()
-                .map(|__pyv_48| __XlatePyVal::Str((__pyv_48).to_string()))
+                .map(|__pyv_50| __XlatePyVal::Str((__pyv_50).to_string()))
                 .collect(),
             ),
             __XlatePyVal::Set(vec![]),
@@ -2821,7 +2859,9 @@ impl StatusFieldsTest {
                 }
             }
         };
-        todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature").into_iter().collect::<std::collections::HashMap<_, _>>()
+        todo!("UNIMPLEMENTED: keyword arguments are not supported")
+            .into_iter()
+            .collect::<std::collections::HashMap<_, _>>()
     }
     pub fn test_none_state(&mut self) {
         __xlate_assert_eq(
@@ -2993,10 +3033,10 @@ impl StatusFieldsTest {
                     .collect(),
                 )))
                 .iter()
-                .map(|(__pyk_51, __pyv_52)| {
+                .map(|(__pyk_53, __pyv_54)| {
                     (
-                        __XlatePyVal::Str((__pyk_51).to_string()),
-                        __XlatePyVal::Str((__pyv_52).to_string()),
+                        __XlatePyVal::Str((__pyk_53).to_string()),
+                        __XlatePyVal::Str((__pyv_54).to_string()),
                     )
                 })
                 .collect(),
@@ -3016,10 +3056,10 @@ impl StatusFieldsTest {
                     .collect(),
                 )))
                 .iter()
-                .map(|(__pyk_55, __pyv_56)| {
+                .map(|(__pyk_57, __pyv_58)| {
                     (
-                        __XlatePyVal::Str((__pyk_55).to_string()),
-                        __XlatePyVal::Str((__pyv_56).to_string()),
+                        __XlatePyVal::Str((__pyk_57).to_string()),
+                        __XlatePyVal::Str((__pyv_58).to_string()),
                     )
                 })
                 .collect(),
@@ -3334,15 +3374,18 @@ impl ViewTest {
             .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        select._values = vec![guild.channels[222222222222222222 as usize]];
+        select._values = vec![(guild.get_attr("channels"))
+            .get((222222222222222222) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()];
         (select.callback(_interaction(true))).await;
         let (mut mode, mut channel_id) =
-            crate::core::support::worldbox::link::parse_union_link(store.records[GID]);
+            crate::core::support::worldbox::link::parse_union_link(&(store.records[GID]));
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Str((mode).to_string()),
                 match &(channel_id) {
-                    Some(__pyv_58) => __XlatePyVal::Str((__pyv_58).to_string()),
+                    Some(__pyv_60) => __XlatePyVal::Str((__pyv_60).to_string()),
                     None => __XlatePyVal::Null,
                 },
             ]),
@@ -3355,14 +3398,14 @@ impl ViewTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_61 =
+                let __pyt_63 =
                     (crate::core::general::circulation::worldbox_discord::parse_union_link(
-                        store.records[GID],
+                        &(store.records[GID]),
                     ));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_61.0).to_string()),
-                    match (&__pyt_61.1) {
-                        Some(__pyv_62) => __XlatePyVal::Str((__pyv_62).to_string()),
+                    __XlatePyVal::Str((&__pyt_63.0).to_string()),
+                    match (&__pyt_63.1) {
+                        Some(__pyv_64) => __XlatePyVal::Str((__pyv_64).to_string()),
                         None => __XlatePyVal::Null,
                     },
                 ])
@@ -3381,12 +3424,12 @@ impl ViewTest {
         (view.on_use_global(_interaction(true))).await;
         __xlate_assert_eq(
             {
-                let __pyt_65 =
-                    (crate::core::support::worldbox::link::parse_union_link(store.records[GID]));
+                let __pyt_67 =
+                    (crate::core::support::worldbox::link::parse_union_link(&(store.records[GID])));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_65.0).to_string()),
-                    match (&__pyt_65.1) {
-                        Some(__pyv_66) => __XlatePyVal::Str((__pyv_66).to_string()),
+                    __XlatePyVal::Str((&__pyt_67.0).to_string()),
+                    match (&__pyt_67.1) {
+                        Some(__pyv_68) => __XlatePyVal::Str((__pyv_68).to_string()),
                         None => __XlatePyVal::Null,
                     },
                 ])
@@ -3413,8 +3456,14 @@ impl ViewTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut interaction = _interaction(true);
         (view.on_use_global(interaction)).await;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str((GID).to_string()),
+            match &(store.records) {
+                Some(__pyv_70) => __xlate_py_from_json((__pyv_70)),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
         );
         interaction
             .get_attr("response")
@@ -3454,12 +3503,12 @@ impl ViewTest {
         (view.on_unlink(_interaction(true))).await;
         __xlate_assert_eq(
             {
-                let __pyt_69 =
-                    (crate::core::support::worldbox::link::parse_union_link(store.records[GID]));
+                let __pyt_73 =
+                    (crate::core::support::worldbox::link::parse_union_link(&(store.records[GID])));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_69.0).to_string()),
-                    match (&__pyt_69.1) {
-                        Some(__pyv_70) => __XlatePyVal::Str((__pyv_70).to_string()),
+                    __XlatePyVal::Str((&__pyt_73.0).to_string()),
+                    match (&__pyt_73.1) {
+                        Some(__pyv_74) => __XlatePyVal::Str((__pyv_74).to_string()),
                         None => __XlatePyVal::Null,
                     },
                 ])
@@ -3476,9 +3525,21 @@ impl ViewTest {
         let (mut view, mut store, mut _guild_obj) = self._view((), (), ());
         (view.load_state()).await;
         let mut interaction = _interaction(false);
-        (view.save_link(interaction, "none", (), "notice")).await;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        (view.save_link(
+            interaction,
+            "none".to_string(),
+            { None },
+            "notice".to_string(),
+        ))
+        .await;
+        __xlate_assert_not_in(
+            __XlatePyVal::Str((GID).to_string()),
+            match &(store.records) {
+                Some(__pyv_76) => __xlate_py_from_json((__pyv_76)),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
         );
         interaction
             .get_attr("response")

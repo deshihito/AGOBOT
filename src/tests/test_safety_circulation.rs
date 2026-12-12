@@ -1328,11 +1328,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -3593,10 +3625,15 @@ impl StealReserveStoreTest {
     pub fn test_reserve_blocks_second_actor_and_target(&mut self) {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store = steal.StealStore(std::path::PathBuf::from(tmp).join("steal.json"));
-        let mut reservation = store.reserve("1", "2");
+        let mut store = crate::core::general::circulation::steal::StealStore::new(
+            std::path::PathBuf::from(tmp).join("steal.json"),
+            { None },
+            20,
+            60.0,
+        );
+        let mut reservation = store.reserve("1".to_string(), "2".to_string(), Some(__data_T0()));
         let __ut_res_1 = __xlate_catch(|| {
-            store.reserve("1", "3");
+            store.reserve("1".to_string(), "3".to_string(), Some(__data_T0()));
         });
         let _ = __xlate_check_raises(
             __ut_res_1,
@@ -3607,7 +3644,7 @@ impl StealReserveStoreTest {
             None,
         );
         let __ut_res_2 = __xlate_catch(|| {
-            store.reserve("9", "2");
+            store.reserve("9".to_string(), "2".to_string(), Some(__data_T0()));
         });
         let _ = __xlate_check_raises(
             __ut_res_2,
@@ -3622,7 +3659,11 @@ impl StealReserveStoreTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let __ut_res_3 = __xlate_catch(|| {
-            store.check("1", "3");
+            store.check(
+                "1".to_string(),
+                "3".to_string(),
+                Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 30, 0, 0)))),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_3,
@@ -3640,8 +3681,13 @@ impl StealReserveStoreTest {
     pub fn test_reserve_rollback_restores_pre_state(&mut self) {
         let __td_4 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_4.name();
-        let mut store = steal.StealStore(std::path::PathBuf::from(tmp).join("steal.json"));
-        let mut reservation = store.reserve("1", "2");
+        let mut store = crate::core::general::circulation::steal::StealStore::new(
+            std::path::PathBuf::from(tmp).join("steal.json"),
+            { None },
+            20,
+            60.0,
+        );
+        let mut reservation = store.reserve("1".to_string(), "2".to_string(), Some(__data_T0()));
         store.rollback_reservation(reservation);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3653,7 +3699,7 @@ impl StealReserveStoreTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         store.rollback_reservation(reservation);
-        let mut again = store.reserve("1", "2");
+        let mut again = store.reserve("1".to_string(), "2".to_string(), Some(__data_T0()));
         store.commit_reservation(again);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3663,13 +3709,26 @@ impl StealReserveStoreTest {
     pub fn test_reserve_enforces_daily_limit_atomically(&mut self) {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
-        let mut store = steal.StealStore(std::path::PathBuf::from(tmp).join("steal.json"));
+        let mut store = crate::core::general::circulation::steal::StealStore::new(
+            std::path::PathBuf::from(tmp).join("steal.json"),
+            { None },
+            20,
+            60.0,
+        );
         for index in 0..crate::core::general::circulation::steal::DAILY_ACTOR_LIMIT {
-            let mut reservation = store.reserve("1", format!("t{}", index));
+            let mut reservation = store.reserve(
+                "1".to_string(),
+                format!("t{}", index),
+                Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, index, 0)))),
+            );
             store.commit_reservation(reservation);
         }
         let __ut_res_6 = __xlate_catch(|| {
-            store.reserve("1", "other");
+            store.reserve(
+                "1".to_string(),
+                "other".to_string(),
+                Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 3, 0)))),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_6,
@@ -3770,7 +3829,7 @@ impl StealConcurrentCogTest {
         );
         let (mut cog, mut _items) =
             _make_cog(tmp, wallet, (), (), _ScriptedRandom::new(vec![0.0]), ());
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3824,14 +3883,47 @@ impl MiningRollbackDiffTest {
     pub fn test_rollback_preserves_concurrent_dig_consumption(&mut self) {
         let __td_9 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_9.name();
-        let mut store = mining.MiningStore(std::path::PathBuf::from(tmp).join("mining.json"));
-        store.start_session("1");
-        let mut result_a = store.dig("1", 10000);
-        let mut result_b = store.dig("1", 10000);
+        let mut store = crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining.json"),
+            _StubRng::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(3)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                        serde_json::to_value(&(200)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &({
+                        let __seq = (vec![0.99]);
+                        let __n = (4).max(0) as usize;
+                        __seq
+                            .iter()
+                            .cloned()
+                            .cycle()
+                            .take(__seq.len() * __n)
+                            .collect::<Vec<_>>()
+                    }),
+                )
+                .unwrap(),
+                serde_json::Value::Null,
+            ),
+            20,
+            60.0,
+        );
+        store.start_session("1".to_string(), Some(__data_T0()), false);
+        let mut result_a = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
+        let mut result_b = store.dig(
+            "1".to_string(),
+            10000,
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 10, 0, 0, 0, 0, 0)))),
+            false,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.rollback_dig("1", result_a);
+        store.rollback_dig("1".to_string(), result_a);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3840,22 +3932,55 @@ impl MiningRollbackDiffTest {
     pub fn test_rollback_reopens_finished_direct_session(&mut self) {
         let __td_10 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_10.name();
-        let mut store = mining.MiningStore(std::path::PathBuf::from(tmp).join("mining.json"));
-        store.start_session("1");
-        let mut result = store.dig("1", 10000);
+        let mut store = crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining.json"),
+            _StubRng::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(1)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &({
+                        let __seq = (vec![0.99]);
+                        let __n = (4).max(0) as usize;
+                        __seq
+                            .iter()
+                            .cloned()
+                            .cycle()
+                            .take(__seq.len() * __n)
+                            .collect::<Vec<_>>()
+                    }),
+                )
+                .unwrap(),
+                serde_json::Value::Null,
+            ),
+            20,
+            60.0,
+        );
+        store.start_session("1".to_string(), Some(__data_T0()), true);
+        let mut result = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        store.rollback_dig("1", result);
-        let mut status = store.status("1", __data_T0());
+        store.rollback_dig("1".to_string(), result);
+        let mut status = store.status("1".to_string(), Some(__data_T0()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut again = store.dig("1", 10000);
+        let mut again = store.dig(
+            "1".to_string(),
+            10000,
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 10, 0, 0, 0, 0, 0)))),
+            false,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3935,7 +4060,7 @@ impl PrisonMinerTimingTest {
                 ),
             )]),
         );
-        let mut message = __xlate_block_on(cog.execute_mining(1));
+        let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3979,7 +4104,7 @@ impl PrisonMinerTimingTest {
         cog.mining_store.start_session("1");
         cog.mining_store.dig("1", 10000);
         cog.economy_store.add_loss(100000);
-        let mut message = __xlate_block_on(cog.execute_mining(1));
+        let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4021,7 +4146,7 @@ impl PrisonMinerTimingTest {
             )]),
         );
         cog.economy_store.add_loss(100000);
-        let mut message = __xlate_block_on(cog.execute_mining(1));
+        let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4073,15 +4198,51 @@ impl MiningIntervalDebtTest {
     pub fn test_burst_digging_extends_next_session_wait(&mut self) {
         let __td_14 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_14.name();
-        let mut store = mining.MiningStore(std::path::PathBuf::from(tmp).join("mining.json"));
+        let mut store = crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining.json"),
+            _StubRng::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(5)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                        serde_json::to_value(&(4)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &({
+                        let __seq = (vec![0.99]);
+                        let __n = (10).max(0) as usize;
+                        __seq
+                            .iter()
+                            .cloned()
+                            .cycle()
+                            .take(__seq.len() * __n)
+                            .collect::<Vec<_>>()
+                    }),
+                )
+                .unwrap(),
+                serde_json::Value::Null,
+            ),
+            20,
+            60.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         for _ in 0..5 {
-            store.dig("1", 10000);
+            store.dig("1".to_string(), 10000, Some(__data_T0()), false);
         }
         let __ut_res_15 = __xlate_catch(|| {
-            store.start_session("1");
+            store.start_session(
+                "1".to_string(),
+                Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 61, 0, 0, 0, 0, 0)))),
+                false,
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_15,
@@ -4099,10 +4260,47 @@ impl MiningIntervalDebtTest {
     pub fn test_spaced_digging_keeps_original_cooldown(&mut self) {
         let __td_16 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_16.name();
-        let mut store = mining.MiningStore(std::path::PathBuf::from(tmp).join("mining.json"));
-        store.start_session("1");
+        let mut store = crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining.json"),
+            _StubRng::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(3)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                        serde_json::to_value(&(2)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &({
+                        let __seq = (vec![0.99]);
+                        let __n = (6).max(0) as usize;
+                        __seq
+                            .iter()
+                            .cloned()
+                            .cycle()
+                            .take(__seq.len() * __n)
+                            .collect::<Vec<_>>()
+                    }),
+                )
+                .unwrap(),
+                serde_json::Value::Null,
+            ),
+            20,
+            60.0,
+        );
+        store.start_session("1".to_string(), Some(__data_T0()), false);
         for index in 0..3 {
-            store.dig("1", 10000);
+            store.dig(
+                "1".to_string(),
+                10000,
+                Some(
+                    ((__data_T0()) + (__XlateTimedelta::from_parts(0, 10 * index, 0, 0, 0, 0, 0))),
+                ),
+                false,
+            );
         }
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4166,9 +4364,30 @@ impl MiningIntervalDebtTest {
         );
         let __td_17 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_17.name();
-        let mut store = mining.MiningStore(std::path::PathBuf::from(tmp).join("mining.json"));
-        store.start_session("1");
-        let mut result = store.dig("1", 10000);
+        let mut store = crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining.json"),
+            _StubRng::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(2)).unwrap(),
+                        serde_json::to_value(&(300)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.99)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::Value::Null,
+            ),
+            20,
+            60.0,
+        );
+        store.start_session("1".to_string(), Some(__data_T0()), false);
+        let mut result = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4178,9 +4397,30 @@ impl MiningIntervalDebtTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        store = mining.MiningStore(std::path::PathBuf::from(tmp).join("mining2.json"));
-        store.start_session("1");
-        result = store.dig("1", 100000);
+        store = crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining2.json"),
+            _StubRng::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(2)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.05)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(&(0.05)).unwrap(),
+            ),
+            20,
+            60.0,
+        );
+        store.start_session("1".to_string(), Some(__data_T0()), false);
+        result = store.dig("1".to_string(), 100000, Some(__data_T0()), false);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4267,7 +4507,7 @@ impl FlushBeforeWalletTest {
             (),
         );
         cog.economy_store.add_loss(10000);
-        let mut message = __xlate_block_on(cog.execute_mining(1));
+        let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_from_json((__get(&observed, "pool"))),
@@ -4299,9 +4539,11 @@ impl FlushBeforeWalletTest {
         );
         let (mut cog, mut _items) =
             _make_cog(tmp, wallet, (), __XlateRandom::new_seeded(11), (), ());
-        __xlate_block_on(cog.execute_lottery_buy(1, 5));
-        __xlate_block_on(cog.execute_lottery_buy(2, 5));
-        let mut result = __xlate_block_on(cog.settle_lottery());
+        __xlate_block_on(cog.execute_lottery_buy(1, 5, Some(__data_T0())));
+        __xlate_block_on(cog.execute_lottery_buy(2, 5, Some(__data_T0())));
+        let mut result = __xlate_block_on(cog.settle_lottery(Some(
+            ((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 13, 0))),
+        )));
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
@@ -4400,7 +4642,7 @@ impl LotteryBuyRefundTest {
             false,
         );
         let mut cog = self._cog_with_failing_add(tmp, wallet);
-        let mut message = __xlate_block_on(cog.execute_lottery_buy(1, 3));
+        let mut message = __xlate_block_on(cog.execute_lottery_buy(1, 3, Some(__data_T0())));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -4467,10 +4709,16 @@ impl BatonConsumptionOrderTest {
             false,
         );
         let (mut cog, mut item_store) = _make_cog(tmp, wallet, (), (), (), ());
-        item_store.add("2", crate::core::general::items::items::DAI_BATON_ITEM, 1);
+        item_store.add(
+            "2".to_string(),
+            crate::core::general::items::items::DAI_BATON_ITEM,
+            1,
+            (),
+            { None },
+        );
         // UNIMPLEMENTED: function `failing_fine` has unannotated parameter(s): actor, target (tests/test_safety_circulation.py:452:12)
         cog._transfer_fine = failing_fine;
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4515,8 +4763,14 @@ impl BatonConsumptionOrderTest {
             false,
         );
         let (mut cog, mut item_store) = _make_cog(tmp, wallet, (), (), (), ());
-        item_store.add("2", crate::core::general::items::items::DAI_BATON_ITEM, 1);
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        item_store.add(
+            "2".to_string(),
+            crate::core::general::items::items::DAI_BATON_ITEM,
+            1,
+            (),
+            { None },
+        );
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

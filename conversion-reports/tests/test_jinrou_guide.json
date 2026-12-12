@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_guide.py",
  "from": "python",
  "to": "rust",
- "total": 629,
- "full": 530,
+ "total": 628,
+ "full": 541,
  "partial": 40,
  "unsupported": [
   {
@@ -91,12 +91,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_guide.py:80:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register_roles` has no rule"
-  },
-  {
    "src": "tests/test_jinrou_guide.py:98:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -107,12 +101,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:109:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `jinrou.RoleCheckView` has no rule"
   },
   {
    "src": "tests/test_jinrou_guide.py:110:14",
@@ -140,27 +128,9 @@
   },
   {
    "src": "tests/test_jinrou_guide.py:124:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `jinrou.RoleCheckView` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:124:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:136:50",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `jinrou._guide_role_lookup` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:136:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `PhaseHelpButton` has no rule"
   },
   {
    "src": "tests/test_jinrou_guide.py:137:12",
@@ -169,34 +139,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_guide.py:139:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
-  },
-  {
    "src": "tests/test_jinrou_guide.py:141:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:146:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `jinrou._guide_role_lookup` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:146:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `PhaseHelpButton` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:146:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
   },
   {
    "src": "tests/test_jinrou_guide.py:152:55",
@@ -233,24 +179,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:164:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `jinrou.NightActionView` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:165:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `PhaseHelpButton` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:165:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_help_button` has no rule"
   },
   {
    "src": "tests/test_jinrou_guide.py:166:42",

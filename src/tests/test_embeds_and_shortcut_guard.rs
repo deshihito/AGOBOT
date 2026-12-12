@@ -2071,7 +2071,7 @@ impl SharedEmbedFactoryTest {
         __errs
     }
     pub fn test_shared_we_defaults_to_white(&mut self) {
-        let mut embed = shared_we(Some("説明".to_string()));
+        let mut embed = shared_we(Some("説明".to_string()), Some("題".to_string()), 16777215);
         __xlate_assert_eq(
             match &(embed.description) {
                 Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
@@ -2225,7 +2225,7 @@ impl MessageShortcutGuardTest {
     pub fn test_blocked_actions_have_no_shortcut_surface(&mut self) {
         let mut registry = crate::core::general::action_registry::default_registry();
         for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS.iter().cloned() {
-            let mut spec = registry.get(action_id);
+            let mut spec = registry.get(action_id, { None });
             todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
             todo!(

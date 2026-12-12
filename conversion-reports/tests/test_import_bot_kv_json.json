@@ -2,8 +2,8 @@
  "source": "tests/test_import_bot_kv_json.py",
  "from": "python",
  "to": "rust",
- "total": 184,
- "full": 151,
+ "total": 191,
+ "full": 159,
  "partial": 18,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_import_bot_kv_json.py:74:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "tests/test_import_bot_kv_json.py:81:8",

@@ -1462,11 +1462,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -4490,10 +4522,10 @@ impl TreasuryOutletTest {
         let tmp = __td_10.name();
         let mut store = self._store(tmp);
         store.add_loss(100000);
-        store.maybe_weekly_release(__data_T0());
-        let mut released = store.maybe_weekly_release(
+        store.maybe_weekly_release(Some(__data_T0()));
+        let mut released = store.maybe_weekly_release(Some(
             ((__data_T0()) + (__XlateTimedelta::from_parts(7, 0, 0, 0, 0, 0, 0))),
-        );
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4519,7 +4551,7 @@ impl TreasuryOutletTest {
         let tmp = __td_11.name();
         let mut store = self._store(tmp);
         store.add_loss(100000);
-        store.maybe_weekly_release(__data_T0());
+        store.maybe_weekly_release(Some(__data_T0()));
         store.flush();
         let mut loaded = self._store(tmp);
         todo!(
@@ -4545,7 +4577,7 @@ impl TreasuryOutletTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut boost = store.lottery_boost_amount(__data_T0());
+        let mut boost = store.lottery_boost_amount(Some(__data_T0()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4566,13 +4598,17 @@ impl TreasuryOutletTest {
     pub fn test_lottery_add_to_pool_records_boost(&mut self) {
         let __td_13 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_13.name();
-        let mut store =
-            lottery_core.LotteryStore(std::path::PathBuf::from(tmp).join("lottery.json"));
-        let mut pool = store.add_to_pool(5000);
+        let mut store = crate::core::game::lottery::LotteryStore::new(
+            std::path::PathBuf::from(tmp).join("lottery.json"),
+            Some(__XlateRandom::new_seeded(1)),
+            20,
+            60.0,
+        );
+        let mut pool = store.add_to_pool(5000, Some(__data_T0()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut current = store.current_round(__data_T0());
+        let mut current = store.current_round(Some(__data_T0()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4594,7 +4630,9 @@ impl TreasuryOutletTest {
         let mut cog = _circulation_cog(tmp, wallet, (), HashMap::new());
         cog.economy_store.add_loss(2000000);
         cog.economy_store.maybe_weekly_release(__data_T0());
-        __xlate_block_on(cog.settle_lottery());
+        __xlate_block_on(cog.settle_lottery(Some(
+            ((__data_T0()) + (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))),
+        )));
         let mut current = cog
             .lottery_store
             .current_round(((__data_T0()) + (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))));
@@ -4745,10 +4783,10 @@ impl ClanLevelTest {
         let __td_19 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_19.name();
         let mut store = self._store(tmp);
-        store.create("1", "テスト");
-        store.join("2", "1");
-        store.add_points("2", 600, "mining");
-        let mut clan = store.get("1");
+        store.create("1".to_string(), "テスト".to_string(), Some(__data_T0()));
+        store.join("2".to_string(), "1".to_string(), Some(__data_T0()));
+        store.add_points("2".to_string(), 600, Some("mining".to_string()));
+        let mut clan = store.get("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4758,8 +4796,8 @@ impl ClanLevelTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.leave("2");
-        clan = store.get("1");
+        store.leave("2".to_string(), Some(__data_T0()));
+        clan = store.get("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4772,12 +4810,12 @@ impl ClanLevelTest {
         let __td_20 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_20.name();
         let mut store = self._store(tmp);
-        store.create("1", "テスト");
+        store.create("1".to_string(), "テスト".to_string(), Some(__data_T0()));
         for uid in 2..11 {
-            store.join(format!("{}", uid), "1");
+            store.join(format!("{}", uid), "1".to_string(), Some(__data_T0()));
         }
         let __ut_res_21 = __xlate_catch(|| {
-            store.join("11", "1");
+            store.join("11".to_string(), "1".to_string(), Some(__data_T0()));
         });
         let _ = __xlate_check_raises(
             __ut_res_21,
@@ -4793,15 +4831,15 @@ impl ClanLevelTest {
         let __td_22 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_22.name();
         let mut store = self._store(tmp);
-        store.create("1", "テスト");
+        store.create("1".to_string(), "テスト".to_string(), Some(__data_T0()));
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        store.add_points("1", 500);
+        store.add_points("1".to_string(), 500, { None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.mark_level_announced("1");
+        store.mark_level_announced("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
@@ -4811,15 +4849,15 @@ impl ClanLevelTest {
         let __td_23 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_23.name();
         let mut store = self._store(tmp);
-        let mut clan = store.create("1", "テスト");
+        let mut clan = store.create("1".to_string(), "テスト".to_string(), Some(__data_T0()));
         let mut code = clan["invite_code"];
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut joined = store.join_by_code("2", code);
+        let mut joined = store.join_by_code("2".to_string(), code, Some(__data_T0()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let __ut_res_24 = __xlate_catch(|| {
-            store.join_by_code("3", "WRONG-CODE");
+            store.join_by_code("3".to_string(), "WRONG-CODE".to_string(), Some(__data_T0()));
         });
         let _ = __xlate_check_raises(
             __ut_res_24,
@@ -4829,10 +4867,10 @@ impl ClanLevelTest {
             self.__base.long_message,
             None,
         );
-        let mut new_code = store.regenerate_invite_code("1");
+        let mut new_code = store.regenerate_invite_code("1".to_string());
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
         let __ut_res_25 = __xlate_catch(|| {
-            store.join_by_code("3", code);
+            store.join_by_code("3".to_string(), code, Some(__data_T0()));
         });
         let _ = __xlate_check_raises(
             __ut_res_25,
@@ -4842,18 +4880,18 @@ impl ClanLevelTest {
             self.__base.long_message,
             None,
         );
-        store.join_by_code("3", new_code);
+        store.join_by_code("3".to_string(), new_code, Some(__data_T0()));
         __td_23.exit();
     }
     pub fn test_rename_rules(&mut self) {
         let __td_26 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_26.name();
         let mut store = self._store(tmp);
-        store.create("1", "テスト");
-        store.create("9", "別クラン");
-        store.join("2", "1");
+        store.create("1".to_string(), "テスト".to_string(), Some(__data_T0()));
+        store.create("9".to_string(), "別クラン".to_string(), Some(__data_T0()));
+        store.join("2".to_string(), "1".to_string(), Some(__data_T0()));
         let __ut_res_27 = __xlate_catch(|| {
-            store.rename("2", "新名前");
+            store.rename("2".to_string(), "新名前".to_string());
         });
         let _ = __xlate_check_raises(
             __ut_res_27,
@@ -4864,7 +4902,7 @@ impl ClanLevelTest {
             None,
         );
         let __ut_res_28 = __xlate_catch(|| {
-            store.rename("1", "別クラン");
+            store.rename("1".to_string(), "別クラン".to_string());
         });
         let _ = __xlate_check_raises(
             __ut_res_28,
@@ -4874,11 +4912,11 @@ impl ClanLevelTest {
             self.__base.long_message,
             None,
         );
-        let mut renamed = store.rename("1", "テスト");
+        let mut renamed = store.rename("1".to_string(), "テスト".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        renamed = store.rename("1", "新テスト");
+        renamed = store.rename("1".to_string(), "新テスト".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4888,13 +4926,17 @@ impl ClanLevelTest {
         let __td_29 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_29.name();
         let mut store = self._store(tmp);
-        store.create("1", "テスト");
-        store.create("9", "別クラン");
-        store.join("2", "1");
-        store.join("3", "1");
-        store.kick("1", "2");
+        store.create("1".to_string(), "テスト".to_string(), Some(__data_T0()));
+        store.create("9".to_string(), "別クラン".to_string(), Some(__data_T0()));
+        store.join("2".to_string(), "1".to_string(), Some(__data_T0()));
+        store.join("3".to_string(), "1".to_string(), Some(__data_T0()));
+        store.kick("1".to_string(), "2".to_string(), Some(__data_T0()));
         let __ut_res_30 = __xlate_catch(|| {
-            store.join("2", "2");
+            store.join(
+                "2".to_string(),
+                "2".to_string(),
+                Some(((__data_T0()) + (__XlateTimedelta::from_parts(2, 0, 0, 0, 0, 0, 0)))),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_30,
@@ -4904,10 +4946,18 @@ impl ClanLevelTest {
             self.__base.long_message,
             None,
         );
-        store.join("2", "2");
-        store.leave("3");
+        store.join(
+            "2".to_string(),
+            "2".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(3, 0, 0, 0, 0, 0, 0)))),
+        );
+        store.leave("3".to_string(), Some(__data_T0()));
         let __ut_res_31 = __xlate_catch(|| {
-            store.join("3", "2");
+            store.join(
+                "3".to_string(),
+                "2".to_string(),
+                Some(((__data_T0()) + (__XlateTimedelta::from_parts(4, 0, 0, 0, 0, 0, 0)))),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_31,
@@ -4917,7 +4967,11 @@ impl ClanLevelTest {
             self.__base.long_message,
             None,
         );
-        store.join("3", "2");
+        store.join(
+            "3".to_string(),
+            "2".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(5, 0, 0, 0, 0, 0, 0)))),
+        );
         __td_29.exit();
     }
     pub fn test_bonus_claim_once_per_day(&mut self) {
@@ -4929,7 +4983,7 @@ impl ClanLevelTest {
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        store.unclaim_bonus("1");
+        store.unclaim_bonus("1".to_string());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __td_32.exit();
     }
@@ -4972,9 +5026,18 @@ impl ClanBonusCogTest {
     pub fn test_claim_clan_bonus_grants_box_once(&mut self) {
         let __td_33 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_33.name();
-        let mut store = clan_core.ClanStore(std::path::PathBuf::from(tmp).join("clans.json"));
-        store.create("1", "テスト");
-        let mut item_store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
+        let mut store = crate::core::game::clan::clan::ClanStore::new(
+            std::path::PathBuf::from(tmp).join("clans.json"),
+            20,
+            60.0,
+        );
+        store.create("1".to_string(), "テスト".to_string(), Some(__data_T0()));
+        let mut item_store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            { None },
+            20,
+            60.0,
+        );
         let mut bot = _FakeBot::new(
             serde_json::to_value(
                 &(serde_json::Value::Object(
@@ -4994,7 +5057,7 @@ impl ClanBonusCogTest {
             )
             .unwrap(),
         );
-        let mut cog = ClanCog(bot);
+        let mut cog = ClanCog::new(bot, store);
         let mut message = __xlate_block_on(cog.claim_clan_bonus(1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -5195,7 +5258,7 @@ impl PartyBonusTest {
             serde_json::Value::Null,
         );
         cog.economy_store.add_loss(100000);
-        let mut message = __xlate_block_on(cog.execute_mining(1));
+        let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
@@ -5241,7 +5304,7 @@ impl PartyBonusTest {
             )]),
         );
         cog.economy_store.add_loss(100000);
-        let mut message = __xlate_block_on(cog.execute_mining(1));
+        let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
@@ -5306,9 +5369,9 @@ impl DailyBonusTest {
     pub fn test_store_claim_cycle(&mut self) {
         let __td_36 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_36.name();
-        let mut store = crate::core::general::money_panel::daily_bonus::DailyBonusStore::new(
+        let mut store = crate::core::general::money_panel::daily_bonus::DailyBonusStore::new(Some(
             std::path::PathBuf::from(tmp).join("daily.json"),
-        );
+        ));
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -5318,7 +5381,7 @@ impl DailyBonusTest {
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        store.unclaim("1");
+        store.unclaim("1".to_string());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __td_36.exit();
     }
@@ -5389,9 +5452,13 @@ impl DailyBonusTest {
             ),
             false,
         );
-        let mut prison_store =
-            prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
-        prison_store.imprison("1");
+        let mut prison_store = crate::core::game::hub::prison::PrisonStore::new(
+            std::path::PathBuf::from(tmp).join("prison.json"),
+            { None },
+            20,
+            60.0,
+        );
+        prison_store.imprison("1".to_string(), 30, 0.0, "", ());
         let (mut cog, mut _items) = self._panel_cog(tmp, wallet, (), prison_store);
         let mut message = __xlate_block_on(cog.claim_daily_bonus(1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -5543,10 +5610,10 @@ impl PityTest {
         let __td_39 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_39.name();
         let mut path = std::path::PathBuf::from(tmp).join("gacha.json");
-        let mut store = gacha_core.GachaStore(path);
-        store.set_pity("1", 42);
+        let mut store = crate::core::game::gacha::gacha::GachaStore::new(path, 20, 60.0);
+        store.set_pity("1".to_string(), 42);
         store.flush();
-        let mut loaded = gacha_core.GachaStore(path);
+        let mut loaded = crate::core::game::gacha::gacha::GachaStore::new(path, 20, 60.0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5555,8 +5622,12 @@ impl PityTest {
     pub fn test_collection_shows_pity_remaining(&mut self) {
         let __td_40 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_40.name();
-        let mut store = gacha_core.GachaStore(std::path::PathBuf::from(tmp).join("gacha.json"));
-        store.set_pity("1", 1);
+        let mut store = crate::core::game::gacha::gacha::GachaStore::new(
+            std::path::PathBuf::from(tmp).join("gacha.json"),
+            20,
+            60.0,
+        );
+        store.set_pity("1".to_string(), 1);
         let mut cog = __XlateNamespace::new(vec![(
             "store".to_string(),
             serde_json::to_value(&(store)).unwrap(),
@@ -5627,7 +5698,10 @@ impl DuelCoreTest {
         let tmp = __td_41.name();
         let mut store = self._store(tmp, ());
         let __ut_res_42 = __xlate_catch(|| {
-            store.create_duel("1", crate::core::game::gambling::gambling::DUEL_MIN_BET - 1);
+            store.create_duel(
+                "1".to_string(),
+                crate::core::game::gambling::gambling::DUEL_MIN_BET - 1,
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_42,
@@ -5637,9 +5711,9 @@ impl DuelCoreTest {
             self.__base.long_message,
             None,
         );
-        store.create_duel("1", 500);
+        store.create_duel("1".to_string(), 500);
         let __ut_res_43 = __xlate_catch(|| {
-            store.join_duel("1", "1");
+            store.join_duel("1".to_string(), "1".to_string());
         });
         let _ = __xlate_check_raises(
             __ut_res_43,
@@ -5663,12 +5737,12 @@ impl DuelCoreTest {
             ),
         );
         store._rng = _CardRng::new(vec![10, 9, 10, 6]);
-        store.create_duel("1", 500);
-        store.join_duel("1", "2");
+        store.create_duel("1".to_string(), 500);
+        store.join_duel("1".to_string(), "2".to_string());
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        let mut result = store.duel_stand("2");
+        let mut result = store.duel_stand("2".to_string());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -5683,9 +5757,9 @@ impl DuelCoreTest {
         let tmp = __td_45.name();
         let mut store = self._store(tmp, ());
         store._rng = _CardRng::new(vec![10, 9, 10, 6, 5]);
-        store.create_duel("1", 500);
-        store.join_duel("1", "2");
-        let mut result = store.duel_hit("1");
+        store.create_duel("1".to_string(), 500);
+        store.join_duel("1".to_string(), "2".to_string());
+        let mut result = store.duel_hit("1".to_string());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -5700,10 +5774,10 @@ impl DuelCoreTest {
         let tmp = __td_46.name();
         let mut store = self._store(tmp, ());
         store._rng = _CardRng::new(vec![10, 8, 9, 9]);
-        store.create_duel("1", 500);
-        store.join_duel("1", "2");
-        store.duel_stand("1");
-        let mut result = store.duel_stand("2");
+        store.create_duel("1".to_string(), 500);
+        store.join_duel("1".to_string(), "2".to_string());
+        store.duel_stand("1".to_string());
+        let mut result = store.duel_stand("2".to_string());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -5715,13 +5789,13 @@ impl DuelCoreTest {
         let tmp = __td_47.name();
         let mut store = self._store(tmp, ());
         store._rng = _CardRng::new(vec![10, 9, 10, 6]);
-        store.create_duel("1", 500);
-        let mut result = store.cancel_duel("1");
+        store.create_duel("1".to_string(), 500);
+        let mut result = store.cancel_duel("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.create_duel("1", 500);
-        store.join_duel("1", "2");
+        store.create_duel("1".to_string(), 500);
+        store.join_duel("1".to_string(), "2".to_string());
         let mut refunds = store.orphaned_refunds();
         let mut duel_refunds = refunds
             .into_iter()
@@ -5815,7 +5889,7 @@ impl DuelCogTest {
             self.__base.long_message,
             None,
         );
-        message = __xlate_block_on(cog.execute_duel_join(2, "1"));
+        message = __xlate_block_on(cog.execute_duel_join(2, "1".to_string()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["2"])),
@@ -5856,7 +5930,7 @@ impl DuelCogTest {
         );
         let mut cog = self._cog(tmp, wallet, vec![10, 8, 9, 9]);
         __xlate_block_on(cog.execute_duel_create(1, 500));
-        __xlate_block_on(cog.execute_duel_join(2, "1"));
+        __xlate_block_on(cog.execute_duel_join(2, "1".to_string()));
         __xlate_block_on(cog.execute_duel_stand(1));
         let mut message = __xlate_block_on(cog.execute_duel_stand(2));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -5887,7 +5961,7 @@ impl DuelCogTest {
         );
         let mut cog = self._cog(tmp, wallet, vec![]);
         __xlate_block_on(cog.execute_duel_create(1, 500));
-        let mut message = __xlate_block_on(cog.cancel_duel_for(1));
+        let mut message = __xlate_block_on(cog.cancel_duel_for(1, false));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
@@ -6035,24 +6109,72 @@ impl NewItemsTest {
     pub fn test_slot_spin_accepts_suppression_flag(&mut self) {
         let __td_53 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_53.name();
-        let mut store =
-            gambling_core.GamblingStore(std::path::PathBuf::from(tmp).join("gambling.json"));
-        store.start_slot("1", 10);
-        let mut result = store.spin_slot("1");
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            Some(__XlateRandom::new_seeded(7)),
+            20,
+            60.0,
+        );
+        store.start_slot("1".to_string(), 10);
+        let mut result = store.spin_slot("1".to_string(), true, 0.5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __td_53.exit();
     }
     pub fn test_mining_no_fail(&mut self) {
         let __td_54 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_54.name();
-        let mut store = mining_core.MiningStore(std::path::PathBuf::from(tmp).join("mining.json"));
-        store.start_session("1");
-        let mut failed = store.dig("1", 10000);
+        let mut store = crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining.json"),
+            _StubRng::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(3)).unwrap(),
+                        serde_json::to_value(&(300)).unwrap(),
+                        serde_json::to_value(&(300)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.0)).unwrap(),
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.0)).unwrap(),
+                        serde_json::to_value(&(0.99)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::Value::Null,
+            ),
+            20,
+            60.0,
+        );
+        store.start_session("1".to_string(), Some(__data_T0()), false);
+        let mut failed = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut store2 =
-            mining_core.MiningStore(std::path::PathBuf::from(tmp).join("mining2.json"));
-        store2.start_session("1");
-        let mut result = store2.dig("1", 10000);
+        let mut store2 = crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining2.json"),
+            _StubRng::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(3)).unwrap(),
+                        serde_json::to_value(&(300)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.0)).unwrap(),
+                        serde_json::to_value(&(0.99)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::Value::Null,
+            ),
+            20,
+            60.0,
+        );
+        store2.start_session("1".to_string(), Some(__data_T0()), false);
+        let mut result = store2.dig("1".to_string(), 10000, Some(__data_T0()), true);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -6064,16 +6186,37 @@ impl NewItemsTest {
     pub fn test_mining_direct_session(&mut self) {
         let __td_55 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_55.name();
-        let mut store = mining_core.MiningStore(std::path::PathBuf::from(tmp).join("mining.json"));
-        store.start_session("1");
+        let mut store = crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining.json"),
+            _StubRng::new(
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(2)).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(0.99)).unwrap(),
+                        serde_json::to_value(&(0.1)).unwrap(),
+                    ]),
+                )
+                .unwrap(),
+                serde_json::to_value(&(0.1)).unwrap(),
+            ),
+            20,
+            60.0,
+        );
+        store.start_session("1".to_string(), Some(__data_T0()), true);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut result = store.dig("1", 10000);
+        let mut result = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.dig("1", 10000);
+        store.dig("1".to_string(), 10000, Some(__data_T0()), false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -6086,10 +6229,19 @@ impl NewItemsTest {
             serde_json::Value::Object(vec![].into_iter().collect()),
             false,
         );
-        let mut prison_store =
-            prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
-        prison_store.imprison("1");
-        let mut item_store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
+        let mut prison_store = crate::core::game::hub::prison::PrisonStore::new(
+            std::path::PathBuf::from(tmp).join("prison.json"),
+            { None },
+            20,
+            60.0,
+        );
+        prison_store.imprison("1".to_string(), 30, 0.0, "", __data_T0());
+        let mut item_store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            { None },
+            20,
+            60.0,
+        );
         let mut cog = _circulation_cog(
             tmp,
             wallet,
@@ -6120,19 +6272,21 @@ impl NewItemsTest {
             ]),
         );
         cog.economy_store.add_loss(100000);
-        let mut message = __xlate_block_on(cog.execute_mining(1));
+        let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         item_store.add(
-            "1",
+            "1".to_string(),
             crate::core::general::items::items::PRISON_MINER_ITEM,
             1,
+            (),
+            { None },
         );
-        message = __xlate_block_on(cog.execute_mining(1));
+        message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        message = __xlate_block_on(cog.execute_mining(1));
+        message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __td_56.exit();
     }
@@ -6147,14 +6301,25 @@ impl NewItemsTest {
             ),
             false,
         );
-        let mut item_store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
+        let mut item_store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            { None },
+            20,
+            60.0,
+        );
         item_store.add(
-            "1",
+            "1".to_string(),
             crate::core::general::items::items::DEVIL_REWARD_ITEM,
             1,
+            (),
+            { None },
         );
-        let mut economy =
-            economy_core.EconomyPoolStore(std::path::PathBuf::from(tmp).join("economy.json"));
+        let mut economy = crate::core::general::circulation::economy_pool::EconomyPoolStore::new(
+            std::path::PathBuf::from(tmp).join("economy.json"),
+            20,
+            60.0,
+            { None },
+        );
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_next_impl.py:780:12)
         let mut bot = _FakeBot::new(
             serde_json::to_value(
@@ -6169,7 +6334,18 @@ impl NewItemsTest {
             )
             .unwrap(),
         );
-        let mut cog = GamblingCog(bot);
+        let mut cog = GamblingCog::new(
+            bot,
+            crate::core::game::gambling::gambling::GamblingStore::new(
+                std::path::PathBuf::from(tmp).join("gambling.json"),
+                { None },
+                20,
+                60.0,
+            ),
+            |uid| wallet.balances.get(uid, 0),
+            item_store,
+            economy,
+        );
         cog._rng = _StubRng::new(
             serde_json::to_value(&(())).unwrap(),
             serde_json::to_value(&(vec![serde_json::to_value(&(0.9)).unwrap()])).unwrap(),
@@ -6303,6 +6479,7 @@ impl MoneyPanelNextStepTest {
                 .into_iter()
                 .collect(),
             )),
+            false,
         );
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -6337,6 +6514,7 @@ impl MoneyPanelNextStepTest {
                 .into_iter()
                 .collect(),
             )),
+            false,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         embed = status_embed(
@@ -6354,6 +6532,7 @@ impl MoneyPanelNextStepTest {
                 .into_iter()
                 .collect(),
             )),
+            false,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         embed = status_embed(
@@ -6371,6 +6550,7 @@ impl MoneyPanelNextStepTest {
                 .into_iter()
                 .collect(),
             )),
+            false,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         embed = status_embed(
@@ -6388,6 +6568,7 @@ impl MoneyPanelNextStepTest {
                 .into_iter()
                 .collect(),
             )),
+            false,
         );
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -6411,6 +6592,7 @@ impl MoneyPanelNextStepTest {
                 .into_iter()
                 .collect(),
             )),
+            false,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
@@ -6440,6 +6622,7 @@ impl MoneyPanelNextStepTest {
                 .into_iter()
                 .collect(),
             )),
+            false,
         );
         let mut fields = embed
             .fields
@@ -6460,6 +6643,7 @@ impl MoneyPanelNextStepTest {
                 .into_iter()
                 .collect(),
             )),
+            false,
         );
         let mut fields = embed
             .fields
@@ -6528,6 +6712,7 @@ impl AssetRankingTest {
                 .collect(),
             ),
             100.0,
+            10,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6554,6 +6739,7 @@ impl AssetRankingTest {
                 .collect::<std::collections::HashMap<_, _>>(),
             serde_json::Value::Object(vec![].into_iter().collect()),
             1.0,
+            5,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((ranking).len() as i64) as i128),

@@ -2,7 +2,7 @@
  "source": "tests/test_onboarding_welcome.py",
  "from": "python",
  "to": "rust",
- "total": 306,
+ "total": 304,
  "full": 253,
  "partial": 22,
  "unsupported": [
@@ -133,12 +133,6 @@
    "reason": "method `all` has no rule"
   },
   {
-   "src": "tests/test_onboarding_welcome.py:158:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `check_onboarding_permissions` has no rule"
-  },
-  {
    "src": "tests/test_onboarding_welcome.py:165:36",
    "node": "Call",
    "rule": null,
@@ -149,12 +143,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `discord.Permissions` has no rule"
-  },
-  {
-   "src": "tests/test_onboarding_welcome.py:166:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `check_onboarding_permissions` has no rule"
   },
   {
    "src": "tests/test_onboarding_welcome.py:169:8",

@@ -1409,12 +1409,17 @@ impl HelpCog {
     // UNIMPLEMENTED: function catalog: return type annotation has no Rust equivalent in v1 (core/help/help/cog.py:497:4)
     pub async fn help(&self, interaction: __XlateInteraction, command: Option<String>) {
         // project import `core.support` resolved via crate::
-        if !((command_control.guard(interaction, "help:overview")).await) {
+        if !((crate::core::support::command_control::guard(
+            interaction,
+            "help:overview".to_string(),
+        ))
+        .await)
+        {
             return;
         }
         let mut catalog = self.catalog();
         if (command).is_some() {
-            let mut entry = find_command(catalog, command);
+            let mut entry = find_command(catalog, command, false);
             if entry.is_none() {
                 (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported").send_message(format!("「{}」というコマンドは見つかりませんでした。`/help` で一覧を確認してください。", clip(command, 50)))).await;
                 return;

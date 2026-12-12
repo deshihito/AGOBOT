@@ -132,6 +132,74 @@ impl __XlateLock {
         *self.state.lock().unwrap()
     }
 }
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
         0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
@@ -644,49 +712,49 @@ impl ModelGateway {
                 .trim_end_matches('=')
                 .to_string();
         let __lock_0 = {
-            let __l = self._lock;
+            let __l = (self._lock).clone();
             __l.acquire();
-            __l
+            __XlateLockGuard { lock: __l }
         };
         self._tokens.insert(token, job_id);
-        __lock_0.release();
+        drop(__lock_0);
         token
     }
     pub fn revoke(&self, token: String) {
         let __lock_1 = {
-            let __l = self._lock;
+            let __l = (self._lock).clone();
             __l.acquire();
-            __l
+            __XlateLockGuard { lock: __l }
         };
         self._tokens.remove(&token).map(|__v| Some(__v)).unwrap_or({
             let _ = (());
             None
         });
-        __lock_1.release();
+        drop(__lock_1);
     }
     pub fn valid(&self, token: Option<String>) -> bool {
         if !((token).is_some()) {
             return false;
         }
         let __lock_2 = {
-            let __l = self._lock;
+            let __l = (self._lock).clone();
             __l.acquire();
-            __l
+            __XlateLockGuard { lock: __l }
         };
         return self._tokens.contains_key(&token);
-        __lock_2.release();
+        drop(__lock_2);
     }
     pub fn job_id_for(&self, token: Option<String>) -> Option<String> {
         if !((token).is_some()) {
             return { None };
         }
         let __lock_3 = {
-            let __l = self._lock;
+            let __l = (self._lock).clone();
             __l.acquire();
-            __l
+            __XlateLockGuard { lock: __l }
         };
         return self._tokens.get(&token).cloned();
-        __lock_3.release();
+        drop(__lock_3);
     }
     pub fn handle_models(&self, token: Option<String>) -> (i64, Value) {
         if !(self.valid(token)) {

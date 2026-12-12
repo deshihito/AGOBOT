@@ -2,7 +2,7 @@
  "source": "core/game/gambling/gambling.py",
  "from": "python",
  "to": "rust",
- "total": 596,
+ "total": 595,
  "full": 574,
  "partial": 20,
  "unsupported": [
@@ -11,12 +11,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "core/game/gambling/gambling.py:287:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stray_path` has no rule"
   }
  ],
  "partial_notes": [

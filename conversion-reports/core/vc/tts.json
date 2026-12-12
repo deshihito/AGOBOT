@@ -2,8 +2,8 @@
  "source": "core/vc/tts.py",
  "from": "python",
  "to": "rust",
- "total": 299,
- "full": 261,
+ "total": 302,
+ "full": 267,
  "partial": 23,
  "unsupported": [
   {
@@ -53,24 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/vc/tts.py:80:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/vc/tts.py:83:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/vc/tts.py:84:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
    "src": "core/vc/tts.py:150:0",

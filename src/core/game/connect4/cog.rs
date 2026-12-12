@@ -1305,7 +1305,7 @@ impl Connect4Game {
 // UNIMPLEMENTED: class MovePanel: inheritance from GamePanelView is not supported in v1 (core/game/connect4/cog.py:119:0)
 
 pub fn board_panel(title: String, body: String) -> GamePanelView {
-    board_image_panel(title, body, "connect4_board.png")
+    board_image_panel(title, body, "connect4_board.png", ())
 }
 
 #[derive(Clone)]

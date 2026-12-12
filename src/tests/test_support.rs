@@ -2188,8 +2188,11 @@ impl SupportRoleBulkTest {
         __errs
     }
     pub fn test_language_has_its_own_support_genre(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("language").to_string()),
+            __xlate_py_from_json(&(SUPPORT_ACTIONS_BY_GENRE)),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2206,7 +2209,7 @@ impl SupportRoleBulkTest {
         ];
         let mut guild = role_guild(members);
         let (mut affected, mut skipped, mut failed) =
-            (cog.bulk_role_update(guild, role, true)).await;
+            (cog.bulk_role_update(guild, role, true, "humans")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2226,7 +2229,7 @@ impl SupportRoleBulkTest {
         ];
         let mut guild = role_guild(members);
         let (mut affected, mut skipped, mut failed) =
-            (cog.bulk_role_update(guild, role, false)).await;
+            (cog.bulk_role_update(guild, role, false, "humans")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2247,7 +2250,7 @@ impl SupportRoleBulkTest {
         let mut bot = FakeMember::new(2, (), true);
         let mut guild = role_guild(vec![human, bot]);
         let (mut affected, mut skipped, mut failed) =
-            (cog.bulk_role_update(guild, role, true)).await;
+            (cog.bulk_role_update(guild, role, true, "humans")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2260,7 +2263,7 @@ impl SupportRoleBulkTest {
         let mut bot = FakeMember::new(2, (), true);
         let mut guild = role_guild(vec![bot]);
         let (mut affected, mut skipped, mut failed) =
-            (cog.bulk_role_update(guild, role, true)).await;
+            (cog.bulk_role_update(guild, role, true, "all")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2273,7 +2276,7 @@ impl SupportRoleBulkTest {
         let mut bot = FakeMember::new(2, (), true);
         let mut guild = role_guild(vec![human, bot]);
         let (mut affected, mut skipped, mut failed) =
-            (cog.bulk_role_update(guild, role, true)).await;
+            (cog.bulk_role_update(guild, role, true, "bots")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2281,8 +2284,34 @@ impl SupportRoleBulkTest {
         bot.add_roles.assert_awaited_once();
     }
     pub fn test_support_has_role_bulk_action_and_panel(&mut self) {
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("role_bulk").to_string()),
+            __XlatePyVal::List(
+                (SUPPORT_ACTIONS
+                    .iter()
+                    .map(|choice| (*choice).value)
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("binjou").to_string()),
+            __XlatePyVal::List(
+                (SUPPORT_ACTIONS
+                    .iter()
+                    .map(|choice| (*choice).value)
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut view = RoleBulkView(
             SupportCog(()),
             __XlateNamespace::new(vec![]),
@@ -2430,9 +2459,11 @@ impl SupportThinkingReactionTest {
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:162:8)
         message
-            .add_reaction
+            .get_attr("add_reaction")
             .assert_awaited_once_with(THINKING_EMOJI);
-        channel.fetch_message.assert_awaited_once_with(4);
+        channel
+            .get_attr("fetch_message")
+            .assert_awaited_once_with(4);
     }
     pub async fn test_agomuni_thinking_emoji_no_longer_triggers(&mut self) {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog(true);
@@ -2463,12 +2494,18 @@ impl SupportThinkingReactionTest {
             ),
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:174:8)
-        channel.fetch_message.assert_not_awaited();
-        message.add_reaction.assert_not_awaited();
+        channel.get_attr("fetch_message").assert_not_awaited();
+        message.get_attr("add_reaction").assert_not_awaited();
     }
     pub async fn test_setting_defaults_to_enabled_for_unconfigured_guild(&mut self) {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog(());
-        store.get = |guild_id, section| serde_json::Value::Object(vec![].into_iter().collect());
+        store.set_attr(
+            "get",
+            serde_json::to_value(
+                &(|guild_id, section| serde_json::Value::Object(vec![].into_iter().collect())),
+            )
+            .unwrap(),
+        );
         let mut payload = __XlateNamespace::new(vec![
             ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
             ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()),
@@ -2494,7 +2531,7 @@ impl SupportThinkingReactionTest {
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:186:8)
         message
-            .add_reaction
+            .get_attr("add_reaction")
             .assert_awaited_once_with(THINKING_EMOJI);
     }
     pub async fn test_thumbsup_reaction_is_mirrored_with_same_emoji(&mut self) {
@@ -2523,24 +2560,32 @@ impl SupportThinkingReactionTest {
             ),
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:196:8)
-        message.add_reaction.assert_awaited_once_with("👍");
+        message
+            .get_attr("add_reaction")
+            .assert_awaited_once_with("👍");
     }
     pub async fn test_explicitly_disabled_thumbsup_setting_does_not_mirror(&mut self) {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog(());
-        store.get = |guild_id, section| {
-            if section == BINJOU_SECTION {
-                serde_json::Value::Object(
-                    vec![(
-                        ("thumbsup").to_string(),
-                        serde_json::to_value(&(false)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )
-            } else {
-                serde_json::Value::Object(vec![].into_iter().collect())
-            }
-        };
+        store.set_attr(
+            "get",
+            serde_json::to_value(
+                &(|guild_id, section| {
+                    if section == BINJOU_SECTION {
+                        serde_json::Value::Object(
+                            vec![(
+                                ("thumbsup").to_string(),
+                                serde_json::to_value(&(false)).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                }),
+            )
+            .unwrap(),
+        );
         let mut payload = __XlateNamespace::new(vec![
             ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
             ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()),
@@ -2565,8 +2610,8 @@ impl SupportThinkingReactionTest {
             ),
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:209:8)
-        channel.fetch_message.assert_not_awaited();
-        message.add_reaction.assert_not_awaited();
+        channel.get_attr("fetch_message").assert_not_awaited();
+        message.get_attr("add_reaction").assert_not_awaited();
     }
     pub fn test_binjou_settings_preserve_legacy_thinking_choice_and_default_thumbsup_on(&mut self) {
         let mut store = __XlateNamespace::new(vec![(
@@ -2629,36 +2674,42 @@ impl SupportThinkingReactionTest {
     }
     pub async fn test_custom_rule_adds_configured_reaction(&mut self) {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog(());
-        store.get = |guild_id, section| {
-            if section == BINJOU_SECTION {
-                serde_json::Value::Object(
-                    vec![(
-                        ("custom").to_string(),
-                        serde_json::to_value(
-                            &(vec![serde_json::Value::Object(
-                                vec![
-                                    (
-                                        ("source").to_string(),
-                                        serde_json::to_value(&("✨")).unwrap(),
-                                    ),
-                                    (
-                                        ("target").to_string(),
-                                        serde_json::to_value(&("🎉")).unwrap(),
-                                    ),
-                                ]
-                                .into_iter()
-                                .collect(),
-                            )]),
+        store.set_attr(
+            "get",
+            serde_json::to_value(
+                &(|guild_id, section| {
+                    if section == BINJOU_SECTION {
+                        serde_json::Value::Object(
+                            vec![(
+                                ("custom").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("source").to_string(),
+                                                serde_json::to_value(&("✨")).unwrap(),
+                                            ),
+                                            (
+                                                ("target").to_string(),
+                                                serde_json::to_value(&("🎉")).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    )]),
+                                )
+                                .unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
                         )
-                        .unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )
-            } else {
-                serde_json::Value::Object(vec![].into_iter().collect())
-            }
-        };
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                }),
+            )
+            .unwrap(),
+        );
         let mut payload = __XlateNamespace::new(vec![
             ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()),
             ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()),
@@ -2683,7 +2734,9 @@ impl SupportThinkingReactionTest {
             ),
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:240:8)
-        message.add_reaction.assert_awaited_once_with("🎉");
+        message
+            .get_attr("add_reaction")
+            .assert_awaited_once_with("🎉");
     }
     pub async fn test_explicitly_disabled_setting_does_not_mirror(&mut self) {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog(false);
@@ -2711,8 +2764,8 @@ impl SupportThinkingReactionTest {
             ),
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:250:8)
-        channel.fetch_message.assert_not_awaited();
-        message.add_reaction.assert_not_awaited();
+        channel.get_attr("fetch_message").assert_not_awaited();
+        message.get_attr("add_reaction").assert_not_awaited();
     }
 }
 
@@ -2801,7 +2854,20 @@ impl SupportAutoReactTest {
         );
     }
     pub fn test_auto_react_is_a_server_support_action(&mut self) {
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("auto_react").to_string()),
+            __XlatePyVal::List(
+                (SUPPORT_ACTIONS
+                    .iter()
+                    .map(|choice| (*choice).value)
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut view = AutoReactSettingsView(serde_json::Value::Object(
             vec![(
@@ -2932,7 +2998,34 @@ impl SupportVCLogTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `make_event` cannot be determined uniquely from its return statements (tests/test_support.py:284:4)
+    pub fn make_event(
+        &mut self,
+        enabled: bool,
+        channel_id: i64,
+    ) -> (
+        SupportCog,
+        __XlateNamespace,
+        __XlateNamespace,
+        __XlateNamespace,
+    ) {
+        let mut guild = __XlateNamespace::new(vec![(
+            "id".to_string(),
+            serde_json::to_value(&(1)).unwrap(),
+        )]);
+        let mut target = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut bot = __XlateNamespace::new(vec![("get_channel".to_string(), serde_json::to_value(&(|_channel_id| if _channel_id == channel_id { Some(target) } else { { let _ = (()); None } })).unwrap()), ("fetch_channel".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut cog = SupportCog(bot);
+        let mut store = __XlateNamespace::new(vec![("ensure_loaded".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("get".to_string(), serde_json::to_value(&(|_guild_id, section| if section == VC_LOG_SECTION { serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(enabled)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(channel_id)).unwrap())].into_iter().collect()) } else { serde_json::Value::Object(vec![].into_iter().collect()) })).unwrap())]);
+        let mut member = __XlateNamespace::new(vec![
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+            ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
+            (
+                "mention".to_string(),
+                serde_json::to_value(&("<@5>")).unwrap(),
+            ),
+        ]);
+        (cog, store, member, target)
+    }
     pub fn test_vc_log_defaults_to_off_without_destination(&mut self) {
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
@@ -2944,7 +3037,20 @@ impl SupportVCLogTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("vc_log").to_string()),
+            __XlatePyVal::List(
+                (SUPPORT_ACTIONS
+                    .iter()
+                    .map(|choice| (*choice).value)
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_join_and_leave_send_embeds_when_enabled(&mut self) {
         let (mut cog, mut store, mut member, mut target) = self.make_event(true, 90);
@@ -2960,7 +3066,7 @@ impl SupportVCLogTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut sent = target
-            .send
+            .get_attr("send")
             .await_args_list
             .into_iter()
             .map(|call| call.kwargs["embed"])
@@ -2997,7 +3103,7 @@ impl SupportVCLogTest {
         )]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:324:8)
         let mut sent = target
-            .send
+            .get_attr("send")
             .await_args_list
             .into_iter()
             .map(|call| call.kwargs["embed"])
@@ -3016,7 +3122,7 @@ impl SupportVCLogTest {
             ),
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:332:8)
-        target.send.assert_not_awaited();
+        target.get_attr("send").assert_not_awaited();
     }
 }
 
@@ -3177,8 +3283,34 @@ impl SupportActivityLogTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("message_log").to_string()),
+            __XlatePyVal::List(
+                (SUPPORT_ACTIONS
+                    .iter()
+                    .map(|choice| (*choice).value)
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("moderation_log").to_string()),
+            __XlatePyVal::List(
+                (SUPPORT_ACTIONS
+                    .iter()
+                    .map(|choice| (*choice).value)
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_moderation_view_has_individual_toggles(&mut self) {
         let mut view = ActivityLogSettingsView(
@@ -3289,7 +3421,7 @@ impl SupportActivityLogTest {
             ),
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:389:8)
-        let mut embed = target.send.await_args.kwargs["embed"];
+        let mut embed = target.get_attr("send").await_args.kwargs["embed"];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3352,7 +3484,7 @@ impl SupportActivityLogTest {
         async fn audit_logs(kwargs: HashMap<String, Value>) {
             // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_support.py:402:12)
         }
-        guild.audit_logs = audit_logs;
+        guild.set_attr("audit_logs", serde_json::to_value(&(audit_logs)).unwrap());
         let mut before = __XlateNamespace::new(vec![
             ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
             ("id".to_string(), serde_json::to_value(&(5)).unwrap()),
@@ -3363,7 +3495,7 @@ impl SupportActivityLogTest {
         ]);
         let mut after = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("id".to_string(), serde_json::to_value(&(5)).unwrap()), ("mention".to_string(), serde_json::to_value(&("<@5>")).unwrap()), ("communication_disabled_until".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"))).unwrap())]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:406:8)
-        let mut embed = target.send.await_args.kwargs["embed"];
+        let mut embed = target.get_attr("send").await_args.kwargs["embed"];
         let mut values = embed
             .fields
             .into_iter()
@@ -3392,10 +3524,16 @@ impl SupportActivityLogTest {
                 serde_json::to_value(&("管理者")).unwrap(),
             ),
         ]);
-        guild.audit_logs = || {
-            let _ = &self;
-            SupportActivityLogTest::_audit_entry(executor)
-        };
+        guild.set_attr(
+            "audit_logs",
+            serde_json::to_value(
+                &(|| {
+                    let _ = &self;
+                    SupportActivityLogTest::_audit_entry(executor)
+                }),
+            )
+            .unwrap(),
+        );
         let mut before = __XlateNamespace::new(vec![
             ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
             ("id".to_string(), serde_json::to_value(&(5)).unwrap()),
@@ -3453,13 +3591,17 @@ impl SupportActivityLogTest {
                 // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_support.py:437:16)
             }
         }
-        guild.audit_logs = audit_logs;
+        guild.set_attr("audit_logs", serde_json::to_value(&(audit_logs)).unwrap());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:439:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        target.send.reset_mock();
-        guild.audit_logs = || audit_logs();
+        target.get_attr("send").reset_mock();
+        guild.set_attr(
+            "audit_logs",
+            serde_json::to_value(&(|| todo!("UNIMPLEMENTED: keyword arguments are not supported")))
+                .unwrap(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:445:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3468,32 +3610,38 @@ impl SupportActivityLogTest {
     pub async fn test_disabled_kick_is_not_sent(&mut self) {
         let (mut cog, mut store, mut guild, mut target) =
             self.make_cog(MODERATION_LOG_SECTION, true);
-        store.get = |_guild_id, section| {
-            if section == MODERATION_LOG_SECTION {
-                serde_json::Value::Object(
-                    vec![
-                        (
-                            ("enabled").to_string(),
-                            serde_json::to_value(&(true)).unwrap(),
-                        ),
-                        (
-                            ("channel_id").to_string(),
-                            serde_json::to_value(&(90)).unwrap(),
-                        ),
-                        (
-                            ("kick_enabled").to_string(),
-                            serde_json::to_value(&(false)).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                )
-            } else {
-                serde_json::Value::Object(vec![].into_iter().collect())
-            }
-        };
+        store.set_attr(
+            "get",
+            serde_json::to_value(
+                &(|_guild_id, section| {
+                    if section == MODERATION_LOG_SECTION {
+                        serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("enabled").to_string(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    ("channel_id").to_string(),
+                                    serde_json::to_value(&(90)).unwrap(),
+                                ),
+                                (
+                                    ("kick_enabled").to_string(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                }),
+            )
+            .unwrap(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:454:8)
-        target.send.assert_not_awaited();
+        target.get_attr("send").assert_not_awaited();
     }
 }
 

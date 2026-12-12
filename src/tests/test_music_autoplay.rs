@@ -3157,179 +3157,7 @@ impl TrackKeyTest {
     }
 }
 
-pub struct HistoryStoreTest {
-    pub __base: __XlateTestCase,
-    pub tmp: __XlateTempDir,
-    pub path: PathBuf,
-    pub store: Option<Value>,
-}
-impl HistoryStoreTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            tmp: __XlateTempDir::new(None, None, None, true, true),
-            path: std::path::PathBuf::new(),
-            store: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "tearDown" => __xlate_catch(|| {
-                            self.tearDown();
-                        }),
-                        "_play" => __xlate_catch(|| {
-                            self._play(
-                                todo!("UNIMPLEMENTED: cleanup method argument"),
-                                todo!("UNIMPLEMENTED: cleanup method argument"),
-                                todo!("UNIMPLEMENTED: cleanup method argument"),
-                                todo!("UNIMPLEMENTED: cleanup method argument"),
-                            );
-                        }),
-                        "test_record_play_aggregates" => __xlate_catch(|| {
-                            self.test_record_play_aggregates();
-                        }),
-                        "test_record_outcome" => __xlate_catch(|| {
-                            self.test_record_outcome();
-                        }),
-                        "test_caps_evict_oldest" => __xlate_catch(|| {
-                            self.test_caps_evict_oldest();
-                        }),
-                        "test_all_tracks_aggregates_across_users" => __xlate_catch(|| {
-                            self.test_all_tracks_aggregates_across_users();
-                        }),
-                        "test_clear_user" => __xlate_catch(|| {
-                            self.test_clear_user();
-                        }),
-                        "test_persistence_roundtrip" => __xlate_catch(|| {
-                            self.test_persistence_roundtrip();
-                        }),
-                        "test_corrupt_file_starts_empty" => __xlate_catch(|| {
-                            self.test_corrupt_file_starts_empty();
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub fn setUp(&mut self) {
-        self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.path = std::path::PathBuf::from(self.tmp.name()).join("music_history.json");
-        self.store = Some(serde_json::to_value(&(history.MusicHistoryStore(self.path))).unwrap());
-    }
-    pub fn tearDown(&mut self) {
-        self.tmp.cleanup();
-    }
-    pub fn _play<__T0, __T1, __T2, __T3>(
-        &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-    ) {
-        todo!("UNIMPLEMENTED: method `_play` has unannotated parameter `user`")
-    }
-    pub fn test_record_play_aggregates(&mut self) {
-        self._play(1, "k1", (), 1000.0);
-        self._play(1, "k1", (), 1001.0);
-        self._play(1, "k2", (), 1000.0);
-        self._play(2, "k1", (), 1000.0);
-        let mut tracks = self.store.user_tracks(1);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub fn test_record_outcome(&mut self) {
-        self._play(1, "k1", (), 1000.0);
-        self.store.record_outcome(1, "k1");
-        self.store.record_outcome(1, "k1");
-        self.store.record_outcome(1, "missing");
-        self.store.record_outcome(999, "k1");
-        let mut track = self.store.user_tracks(1)[0 as usize];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub fn test_caps_evict_oldest(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_music_autoplay.py:96:8)
-        let mut tracks = self.store.user_tracks(1);
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((tracks).len() as i64) as i128),
-            __XlatePyVal::Int((3) as i128),
-            self.__base.long_message,
-            None,
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub fn test_all_tracks_aggregates_across_users(&mut self) {
-        self._play(1, "k1", (), 1000.0);
-        self._play(1, "k1", (), 1000.0);
-        self._play(2, "k1", (), 1000.0);
-        self._play(2, "k2", (), 1000.0);
-        let mut merged = self
-            .store
-            .all_tracks()
-            .into_iter()
-            .map(|t| (t["key"], t["count"]))
-            .collect::<std::collections::HashMap<_, _>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub fn test_clear_user(&mut self) {
-        self._play(1, "k1", (), 1000.0);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub fn test_persistence_roundtrip(&mut self) {
-        self._play(7, "k1", (), 1000.0);
-        self.store.flush();
-        let mut loaded = history.MusicHistoryStore(self.path);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub fn test_corrupt_file_starts_empty(&mut self) {
-        std::fs::write(&self.path, &"{not json").unwrap();
-        let mut loaded = history.MusicHistoryStore(self.path);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-}
+// UNIMPLEMENTED: class HistoryStoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_music_autoplay.py:60:0)
 
 pub struct SelectCandidateTest {
     pub __base: __XlateTestCase,
@@ -3381,7 +3209,17 @@ impl SelectCandidateTest {
         __errs
     }
     pub fn test_history_beats_related_and_global(&mut self) {
-        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate();
+        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
+            Some(HashMap::from([(
+                10,
+                vec![_track("h1", 3, (), (), true, ())],
+            )])),
+            Some(vec![_track("r1", 1, (), (), true, ())]),
+            Some(vec![_track("g1", 99, (), (), true, ())]),
+            &(serde_json::to_value(&(std::collections::HashSet::new())).unwrap()),
+            Some(__XlateRandom::new_seeded(0)),
+            { None },
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3397,11 +3235,25 @@ impl SelectCandidateTest {
             (10, vec![_track("a", 1, (), (), true, ())]),
             (20, vec![_track("b", 1, (), (), true, ())]),
         ]);
-        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate();
+        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
+            Some(histories),
+            { None },
+            { None },
+            &(serde_json::to_value(&(std::collections::HashSet::new())).unwrap()),
+            Some(__XlateRandom::new_seeded(0)),
+            Some(10),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate();
+        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
+            Some(histories),
+            { None },
+            { None },
+            &(serde_json::to_value(&(std::collections::HashSet::new())).unwrap()),
+            Some(__XlateRandom::new_seeded(0)),
+            Some(20),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3429,7 +3281,20 @@ impl SelectCandidateTest {
         );
     }
     pub fn test_global_fallback(&mut self) {
-        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate();
+        let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
+            serde_json::Value::Object(vec![].into_iter().collect()),
+            Some({
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }),
+            Some(vec![_track("g1", 5, (), (), true, ())]),
+            &(serde_json::to_value(&(std::collections::HashSet::new())).unwrap()),
+            Some(__XlateRandom::new_seeded(0)),
+            { None },
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3641,8 +3506,11 @@ impl AutoplayRefillTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self._old_store = history._store;
-        history._store =
-            history.MusicHistoryStore(std::path::PathBuf::from(self.tmp.name()).join("h.json"));
+        history._store = Some(crate::core::vc::music::history::MusicHistoryStore::new(
+            std::path::PathBuf::from(self.tmp.name()).join("h.json"),
+            5,
+            10.0,
+        ));
     }
     pub fn tearDown(&mut self) {
         history._store = self._old_store;
@@ -3897,7 +3765,7 @@ impl AutoplayPanelRowTest {
         todo!("UNIMPLEMENTED: method `_fake_cog` has unannotated parameter `enabled`")
     }
     pub fn test_layout_has_autoplay_toggle_row_at_end(&mut self) {
-        let mut layout = build_music_panel_layout(self._fake_cog(false), 1, "panel text");
+        let mut layout = build_music_panel_layout(self._fake_cog(false), 1, "panel text", ());
         let mut container = layout.children[0 as usize];
         let mut last_row = container.children[-1 as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
@@ -3908,7 +3776,7 @@ impl AutoplayPanelRowTest {
         );
     }
     pub fn test_layout_toggle_label_reflects_state(&mut self) {
-        let mut layout = build_music_panel_layout(self._fake_cog(true), 1, "panel text");
+        let mut layout = build_music_panel_layout(self._fake_cog(true), 1, "panel text", ());
         let mut button = layout.children[0 as usize].children[-1 as usize].children[0 as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3931,18 +3799,6 @@ pub fn main() {
                         (
                             "TrackKeyTest",
                             &["test_b62_wins_over_url", "test_source_kind", "test_url_key"],
-                        ),
-                        (
-                            "HistoryStoreTest",
-                            &[
-                                "test_all_tracks_aggregates_across_users",
-                                "test_caps_evict_oldest",
-                                "test_clear_user",
-                                "test_corrupt_file_starts_empty",
-                                "test_persistence_roundtrip",
-                                "test_record_outcome",
-                                "test_record_play_aggregates",
-                            ],
                         ),
                         (
                             "SelectCandidateTest",
@@ -4838,796 +4694,6 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_refill_stops_when_stopped_flag (tests.test_music_autoplay.AutoplayRefillTest.test_refill_stops_when_stopped_flag)", "tests.test_music_autoplay.AutoplayRefillTest.test_refill_stops_when_stopped_flag", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_music_autoplay",
-                "HistoryStoreTest",
-                "test_all_tracks_aggregates_across_users",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_music_autoplay",
-                "HistoryStoreTest",
-                "test_caps_evict_oldest",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_music_autoplay",
-                "HistoryStoreTest",
-                "test_clear_user",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_music_autoplay",
-                "HistoryStoreTest",
-                "test_corrupt_file_starts_empty",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_music_autoplay",
-                "HistoryStoreTest",
-                "test_persistence_roundtrip",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_music_autoplay",
-                "HistoryStoreTest",
-                "test_record_outcome",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_music_autoplay",
-                "HistoryStoreTest",
-                "test_record_play_aggregates",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_music_autoplay",
-                        "HistoryStoreTest",
-                        "test_all_tracks_aggregates_across_users",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_all_tracks_aggregates_across_users (tests.test_music_autoplay.HistoryStoreTest.test_all_tracks_aggregates_across_users)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_all_tracks_aggregates_across_users (tests.test_music_autoplay.HistoryStoreTest.test_all_tracks_aggregates_across_users)", "tests.test_music_autoplay.HistoryStoreTest.test_all_tracks_aggregates_across_users", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = HistoryStoreTest::new();
-                        __ut_case.__base.test_id = "tests.test_music_autoplay.HistoryStoreTest.test_all_tracks_aggregates_across_users".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_all_tracks_aggregates_across_users();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_all_tracks_aggregates_across_users (tests.test_music_autoplay.HistoryStoreTest.test_all_tracks_aggregates_across_users)", "tests.test_music_autoplay.HistoryStoreTest.test_all_tracks_aggregates_across_users", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_music_autoplay",
-                        "HistoryStoreTest",
-                        "test_caps_evict_oldest",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_caps_evict_oldest (tests.test_music_autoplay.HistoryStoreTest.test_caps_evict_oldest)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_caps_evict_oldest (tests.test_music_autoplay.HistoryStoreTest.test_caps_evict_oldest)", "tests.test_music_autoplay.HistoryStoreTest.test_caps_evict_oldest", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = HistoryStoreTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_music_autoplay.HistoryStoreTest.test_caps_evict_oldest"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_caps_evict_oldest();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_caps_evict_oldest (tests.test_music_autoplay.HistoryStoreTest.test_caps_evict_oldest)", "tests.test_music_autoplay.HistoryStoreTest.test_caps_evict_oldest", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_music_autoplay",
-                        "HistoryStoreTest",
-                        "test_clear_user",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_clear_user (tests.test_music_autoplay.HistoryStoreTest.test_clear_user)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_clear_user (tests.test_music_autoplay.HistoryStoreTest.test_clear_user)", "tests.test_music_autoplay.HistoryStoreTest.test_clear_user", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = HistoryStoreTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_music_autoplay.HistoryStoreTest.test_clear_user"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_clear_user();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_clear_user (tests.test_music_autoplay.HistoryStoreTest.test_clear_user)", "tests.test_music_autoplay.HistoryStoreTest.test_clear_user", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_music_autoplay",
-                        "HistoryStoreTest",
-                        "test_corrupt_file_starts_empty",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_corrupt_file_starts_empty (tests.test_music_autoplay.HistoryStoreTest.test_corrupt_file_starts_empty)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_corrupt_file_starts_empty (tests.test_music_autoplay.HistoryStoreTest.test_corrupt_file_starts_empty)", "tests.test_music_autoplay.HistoryStoreTest.test_corrupt_file_starts_empty", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = HistoryStoreTest::new();
-                        __ut_case.__base.test_id = "tests.test_music_autoplay.HistoryStoreTest.test_corrupt_file_starts_empty".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_corrupt_file_starts_empty();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_corrupt_file_starts_empty (tests.test_music_autoplay.HistoryStoreTest.test_corrupt_file_starts_empty)", "tests.test_music_autoplay.HistoryStoreTest.test_corrupt_file_starts_empty", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_music_autoplay",
-                        "HistoryStoreTest",
-                        "test_persistence_roundtrip",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_persistence_roundtrip (tests.test_music_autoplay.HistoryStoreTest.test_persistence_roundtrip)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_persistence_roundtrip (tests.test_music_autoplay.HistoryStoreTest.test_persistence_roundtrip)", "tests.test_music_autoplay.HistoryStoreTest.test_persistence_roundtrip", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = HistoryStoreTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_music_autoplay.HistoryStoreTest.test_persistence_roundtrip"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_persistence_roundtrip();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_persistence_roundtrip (tests.test_music_autoplay.HistoryStoreTest.test_persistence_roundtrip)", "tests.test_music_autoplay.HistoryStoreTest.test_persistence_roundtrip", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_music_autoplay",
-                        "HistoryStoreTest",
-                        "test_record_outcome",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_record_outcome (tests.test_music_autoplay.HistoryStoreTest.test_record_outcome)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_record_outcome (tests.test_music_autoplay.HistoryStoreTest.test_record_outcome)", "tests.test_music_autoplay.HistoryStoreTest.test_record_outcome", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = HistoryStoreTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_music_autoplay.HistoryStoreTest.test_record_outcome"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_record_outcome();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_record_outcome (tests.test_music_autoplay.HistoryStoreTest.test_record_outcome)", "tests.test_music_autoplay.HistoryStoreTest.test_record_outcome", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_music_autoplay",
-                        "HistoryStoreTest",
-                        "test_record_play_aggregates",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_record_play_aggregates (tests.test_music_autoplay.HistoryStoreTest.test_record_play_aggregates)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_record_play_aggregates (tests.test_music_autoplay.HistoryStoreTest.test_record_play_aggregates)", "tests.test_music_autoplay.HistoryStoreTest.test_record_play_aggregates", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = HistoryStoreTest::new();
-                        __ut_case.__base.test_id = "tests.test_music_autoplay.HistoryStoreTest.test_record_play_aggregates".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_record_play_aggregates();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_record_play_aggregates (tests.test_music_autoplay.HistoryStoreTest.test_record_play_aggregates)", "tests.test_music_autoplay.HistoryStoreTest.test_record_play_aggregates", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

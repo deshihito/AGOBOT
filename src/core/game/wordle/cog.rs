@@ -13,6 +13,11 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -934,11 +939,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -1921,8 +1958,20 @@ impl WordleGame {
                 }
                 __v
             }
-            .into_iter()
-            .map(|c| format!("{}{}", c.upper(), st[c]))
+            .iter()
+            .cloned()
+            .map(|c| {
+                format!(
+                    "{}{}",
+                    c.upper(),
+                    __str_of(
+                        &(st)
+                            .get((c).as_str().unwrap_or(""))
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", c)))
+                            .clone()
+                    )
+                )
+            })
             .join(" "))
             .clone();
             if !__v.is_empty() {
@@ -2005,7 +2054,10 @@ impl Wordle {
             vec![
                 (
                     ("host").to_string(),
-                    serde_json::to_value(&(game_restore.member_ref(g.host))).unwrap(),
+                    serde_json::to_value(
+                        &(crate::core::game::hub::game_restore::member_ref(g.host)),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("answer").to_string(),
@@ -2031,7 +2083,7 @@ impl Wordle {
                             .filter_map(|__comp_item| {
                                 let (u, word, colors) = __comp_item.clone();
                                 Some(vec![
-                                    game_restore.member_ref(u),
+                                    crate::core::game::hub::game_restore::member_ref(u),
                                     word,
                                     colors.into_iter().collect::<Vec<_>>(),
                                 ])
@@ -2092,17 +2144,17 @@ impl Wordle {
             }
         }
         for user in guessers {
-            game_records.record_wordle_daily_safely(
+            crate::core::game::hub::game_records::record_wordle_daily_safely(
                 user.id,
                 g.guild_id,
-                g.date_key,
+                __str_of(&((g.date_key).unwrap())),
                 attempts,
                 g.winner.is_some(),
                 g.winner.is_some() && user.id == g.winner.id,
             );
         }
-        let mut rows =
-            crate::core::game::hub::game_records::shared().wordle_daily_for(g.date_key, g.guild_id);
+        let mut rows = crate::core::game::hub::game_records::shared()
+            .wordle_daily_for(__str_of(&((g.date_key).unwrap())), g.guild_id);
         if !(rows) {
             return "".to_string();
         }

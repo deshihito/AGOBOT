@@ -1320,11 +1320,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -1705,6 +1737,69 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.isoformat().replace('T', " "))
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -3529,7 +3624,17 @@ impl RendererBasicsTest {
         )
             .into_iter()
         {
-            let mut png = render_panel_png();
+            let mut png = render_panel_png(
+                "空",
+                sections,
+                (0, 0, 0),
+                "",
+                "",
+                (),
+                (),
+                "データがありません。",
+                "test-empty",
+            );
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         }
     }
@@ -3584,7 +3689,38 @@ impl RendererBasicsTest {
                     .clone()
             })
             .collect::<Vec<_>>();
-        let mut png = render_market_chart_png();
+        let mut png = render_market_chart_png(
+            buckets,
+            crate::core::general::market::market::moving_average(closes, 20),
+            crate::core::general::market::market::TOKEN_NAME,
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("rate").to_string(),
+                        serde_json::to_value(&(123.0)).unwrap(),
+                    ),
+                    (
+                        ("change_1h").to_string(),
+                        serde_json::to_value(&(1.5)).unwrap(),
+                    ),
+                    (
+                        ("change_day").to_string(),
+                        serde_json::to_value(&(-2.0)).unwrap(),
+                    ),
+                    (
+                        ("supply").to_string(),
+                        serde_json::to_value(&(1000000)).unwrap(),
+                    ),
+                    (
+                        ("circulating").to_string(),
+                        serde_json::to_value(&(12345)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            "economy-market-chart",
+        );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         let mut image = _open(png);
         todo!(
@@ -3640,13 +3776,18 @@ impl MoneyPanelImageTest {
     }
     pub fn test_rows_match_legacy_embed(&mut self) {
         let mut status = _status();
-        let mut embed = money_cog.status_embed(status);
+        let mut embed = crate::core::general::money_panel::cog::status_embed(status, false);
         let mut fields = embed
             .fields
             .into_iter()
             .map(|f| (f.name, f.value.replace("**", "")))
             .collect::<std::collections::HashMap<_, _>>();
-        let (mut hero, mut _banner, mut sections) = money_cog.status_panel_content(status);
+        let (mut hero, mut _banner, mut sections) =
+            crate::core::general::money_panel::cog::status_panel_content(
+                status,
+                { None },
+                "".to_string(),
+            );
         let mut rows =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
         todo!(
@@ -3696,7 +3837,7 @@ impl MoneyPanelImageTest {
         );
     }
     pub fn test_image_embed_has_only_image(&mut self) {
-        let mut embed = money_cog.status_embed(_status());
+        let mut embed = crate::core::general::money_panel::cog::status_embed(_status(), true);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3705,7 +3846,12 @@ impl MoneyPanelImageTest {
         );
     }
     pub fn test_status_png_renders(&mut self) {
-        let mut png = money_cog.status_panel_png(_status());
+        let mut png = crate::core::general::money_panel::cog::status_panel_png(
+            _status(),
+            Some(1),
+            "taro".to_string(),
+            { None },
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3753,16 +3899,21 @@ impl ItemsImageTest {
     pub fn test_rows_match_legacy_embed_and_shop_lines(&mut self) {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
-        store.add("1", "scrap", 3);
-        store.add("1", "treasure_box", 2);
-        let mut embed = items_cog._items_embed(store, 1);
+        let mut store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        store.add("1".to_string(), "scrap".to_string(), 3, (), { None });
+        store.add("1".to_string(), "treasure_box".to_string(), 2, (), { None });
+        let mut embed = crate::core::general::items::cog::_items_embed(store, 1, false);
         let mut fields = embed
             .fields
             .into_iter()
             .map(|f| (f.name, f.value))
             .collect::<std::collections::HashMap<_, _>>();
-        let mut inv_rows = items_cog._inventory_rows(store, 1);
+        let mut inv_rows = crate::core::general::items::cog::_inventory_rows(store, 1);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3804,15 +3955,20 @@ impl ItemsImageTest {
                 None,
             );
         }
-        let mut png = items_cog.items_panel_png(store, 1);
+        let mut png = crate::core::general::items::cog::items_panel_png(store, 1);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __td_0.exit();
     }
     pub fn test_empty_inventory_renders(&mut self) {
         let __td_3 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_3.name();
-        let mut store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
-        let mut png = items_cog.items_panel_png(store, 99);
+        let mut store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        let mut png = crate::core::general::items::cog::items_panel_png(store, 99);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __td_3.exit();
     }
@@ -3858,12 +4014,34 @@ impl WorkshopImageTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `_cog` cannot be determined uniquely from its return statements (tests/test_economy_image.py:187:4)
+    pub fn _cog(&mut self, tmp: String) -> (WorkshopCog, WorkshopStore) {
+        let mut item_store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        let mut workshop_store = crate::core::general::workshop::workshop::WorkshopStore::new(
+            std::path::PathBuf::from(tmp).join("workshop.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        let mut cog = crate::core::general::workshop::cog::WorkshopCog::new(
+            __XlateNamespace::new(vec![(
+                "get_cog".to_string(),
+                serde_json::to_value(&(|name| ())).unwrap(),
+            )]),
+            workshop_store,
+            item_store,
+        );
+        (cog, workshop_store)
+    }
     pub fn test_rows_match_legacy_embed(&mut self) {
         let __td_4 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_4.name();
         let (mut cog, mut store) = self._cog(tmp);
-        store.add_machine("1", "small");
+        store.add_machine("1".to_string(), "small".to_string(), { None });
         let mut embed = crate::core::general::workshop::cog::_workshop_embed(cog, 1, false);
         let mut fields = embed
             .fields
@@ -3972,7 +4150,25 @@ impl LotteryImageTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `_cog` cannot be determined uniquely from its return statements (tests/test_economy_image.py:229:4)
+    pub fn _cog(&mut self, tmp: String) -> (__XlateNamespace, LotteryStore) {
+        let mut store = crate::core::game::lottery::LotteryStore::new(
+            std::path::PathBuf::from(tmp).join("lottery.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        store.add_tickets("1".to_string(), 3, { None });
+        (
+            __XlateNamespace::new(vec![
+                (
+                    "lottery_store".to_string(),
+                    serde_json::to_value(&(store)).unwrap(),
+                ),
+                ("bot".to_string(), serde_json::to_value(&(())).unwrap()),
+            ]),
+            store,
+        )
+    }
     pub fn test_hero_and_rows_match_legacy_embed(&mut self) {
         let __td_6 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_6.name();
@@ -3983,7 +4179,8 @@ impl LotteryImageTest {
             .iter()
             .map(|f| ((*f).name, (*f).value.replace("**", "")))
             .collect::<std::collections::HashMap<_, _>>();
-        let (mut hero, mut sections) = circulation_cog.lottery_panel_content(cog, 1);
+        let (mut hero, mut sections) =
+            crate::core::general::circulation::cog::lottery_panel_content(cog, 1);
         let mut pool_name = iter(fields)
             .into_iter()
             .next()
@@ -4050,7 +4247,8 @@ impl LotteryImageTest {
             .iter()
             .map(|f| ((*f).name, (*f).value.replace("**", "")))
             .collect::<std::collections::HashMap<_, _>>();
-        let (mut _hero, mut sections) = circulation_cog.lottery_panel_content(cog, 1);
+        let (mut _hero, mut sections) =
+            crate::core::general::circulation::cog::lottery_panel_content(cog, 1);
         let mut result = sections
             .into_iter()
             .filter_map(|__comp_item| {
@@ -4113,13 +4311,13 @@ impl RoleShopImageTest {
     }
     pub fn test_rows_match_legacy_embed(&mut self) {
         let mut snapshot = self._snapshot();
-        let mut embed = role_shop_cog.shop_embed(snapshot);
+        let mut embed = crate::core::general::role_shop::cog::shop_embed(snapshot, false);
         let mut fields = embed
             .fields
             .into_iter()
             .map(|f| (f.name, f.value))
             .collect::<std::collections::HashMap<_, _>>();
-        let mut rows = role_shop_cog.role_shop_rows(snapshot);
+        let mut rows = crate::core::general::role_shop::cog::role_shop_rows(snapshot);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4130,7 +4328,7 @@ impl RoleShopImageTest {
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
             }
         }
-        let mut png = role_shop_cog.role_shop_panel_png(snapshot);
+        let mut png = crate::core::general::role_shop::cog::role_shop_panel_png(snapshot);
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -4152,7 +4350,7 @@ impl RoleShopImageTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        let mut embed = role_shop_cog.shop_embed(snapshot);
+        let mut embed = crate::core::general::role_shop::cog::shop_embed(snapshot, true);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

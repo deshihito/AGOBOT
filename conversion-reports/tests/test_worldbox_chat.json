@@ -2,8 +2,8 @@
  "source": "tests/test_worldbox_chat.py",
  "from": "python",
  "to": "rust",
- "total": 595,
- "full": 517,
+ "total": 606,
+ "full": 562,
  "partial": 23,
  "unsupported": [
   {
@@ -37,46 +37,10 @@
    "reason": "function `sender` has unannotated parameter(s): channel_id, name, text"
   },
   {
-   "src": "tests/test_worldbox_chat.py:61:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:61:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxChatWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:62:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_chat.py:69:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `sender` has unannotated parameter(s): channel_id, name, text"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:73:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:73:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxChatWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:74:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
   },
   {
    "src": "tests/test_worldbox_chat.py:81:4",
@@ -85,70 +49,22 @@
    "reason": "function `sender` has unannotated parameter(s): channel_id, name, text"
   },
   {
-   "src": "tests/test_worldbox_chat.py:89:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:89:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxChatWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:90:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_chat.py:100:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `sender` has unannotated parameter(s): channel_id, name, text"
   },
   {
-   "src": "tests/test_worldbox_chat.py:103:13",
+   "src": "tests/test_worldbox_chat.py:103:40",
    "node": "Call",
    "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:103:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxChatWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:104:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
+   "reason": "unknown function `DownKV` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_worldbox_chat.py:113:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `sender` has unannotated parameter(s): channel_id, name, text"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:118:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:118:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxChatWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:119:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
   },
   {
    "src": "tests/test_worldbox_chat.py:128:4",
@@ -169,52 +85,10 @@
    "reason": "unknown function `DeleteFailsKV` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_worldbox_chat.py:139:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:139:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxChatWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:140:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:143:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_chat.py:151:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `sender` has unannotated parameter(s): channel_id, name, text"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:157:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:157:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxChatWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:158:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
   },
   {
    "src": "tests/test_worldbox_chat.py:167:4",
@@ -223,52 +97,10 @@
    "reason": "function `sender` has unannotated parameter(s): channel_id, name, text"
   },
   {
-   "src": "tests/test_worldbox_chat.py:173:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:173:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxChatWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:174:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_chat.py:184:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `sender` has unannotated parameter(s): channel_id, name, text"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:189:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:189:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxChatWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:190:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:195:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
   },
   {
    "src": "tests/test_worldbox_chat.py:202:4",
@@ -289,24 +121,6 @@
    "reason": "unknown function `RaceLostKV` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_worldbox_chat.py:215:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:215:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxChatWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:216:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_chat.py:235:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -317,24 +131,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `event_sender` has unannotated parameter(s): channel_id, name, text"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:247:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:247:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxChatWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:248:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
   }
  ],
  "partial_notes": [

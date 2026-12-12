@@ -2,9 +2,9 @@
  "source": "core/general/meme.py",
  "from": "python",
  "to": "rust",
- "total": 316,
+ "total": 315,
  "full": 279,
- "partial": 7,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/general/meme.py:6:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _miq_load_font, _miq_save_png, _miq_wrap, miq_get_prefs"
-  },
-  {
-   "src": "core/general/meme.py:26:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
   },
   {
    "src": "core/general/meme.py:35:0",
@@ -169,18 +163,6 @@
    "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/general/meme.py:302:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/meme.py:302:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `debug` has no rule"
-  },
-  {
    "src": "core/general/meme.py:306:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -223,6 +205,12 @@
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/general/meme.py:302:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

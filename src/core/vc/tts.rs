@@ -1430,31 +1430,62 @@ impl std::fmt::Display for TTSError {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct TTSSettings {
+    pub speaker: i64,
     pub pitch: f64,
     pub speed: f64,
+    pub engine: String,
+    pub sarashina_voice: String,
 }
 impl std::fmt::Display for TTSSettings {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "TTSSettings(")?;
+        write!(__f, "speaker={}", self.speaker)?;
+        write!(__f, ", ")?;
         write!(__f, "pitch={}", __xlate_fmt_f64(self.pitch))?;
         write!(__f, ", ")?;
         write!(__f, "speed={}", __xlate_fmt_f64(self.speed))?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "engine='{}'",
+            self.engine.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "sarashina_voice='{}'",
+            self.sarashina_voice
+                .replace('\\', "\\\\")
+                .replace('\'', "\\'")
+        )?;
         write!(__f, ")")
     }
 }
 impl TTSSettings {
     pub fn __xlate_placeholder() -> Self {
         Self {
+            speaker: 0i64,
             pitch: 0.0f64,
             speed: 0.0f64,
+            engine: String::new(),
+            sarashina_voice: String::new(),
         }
     }
-    pub fn new(pitch: f64, speed: f64) -> Self {
-        Self { pitch, speed }
+    pub fn new(
+        speaker: i64,
+        pitch: f64,
+        speed: f64,
+        engine: String,
+        sarashina_voice: String,
+    ) -> Self {
+        Self {
+            speaker,
+            pitch,
+            speed,
+            engine,
+            sarashina_voice,
+        }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/tts.py:80:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/tts.py:83:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/tts.py:84:4)
 }
 
 pub fn resolve_sarashina_voice(value: String) -> String {

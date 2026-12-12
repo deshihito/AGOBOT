@@ -2,109 +2,10 @@
 
 use std::collections::HashSet;
 
+use std::path::PathBuf;
+
 use serde_json::Value;
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
-#[derive(Debug, Clone)]
-struct __XlateExc {
-    kind: String,
-    msg: String,
-}
-impl std::fmt::Display for __XlateExc {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.msg)
-    }
-}
-fn __xlate_install_exc_hook() {
-    static ONCE: std::sync::Once = std::sync::Once::new();
-    ONCE.call_once(|| {
-        let prev = std::panic::take_hook();
-        std::panic::set_hook(std::boxed::Box::new(move |info| {
-            if info.payload().is::<__XlateExc>() {
-                return;
-            }
-            prev(info);
-        }));
-    });
-}
-fn __xlate_raise(kind: &str, msg: String) -> ! {
-    __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc {
-        kind: kind.to_string(),
-        msg,
-    })
-}
-fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
-    match kind {
-        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
-        "IndexError" | "KeyError" => Some("LookupError"),
-        "ModuleNotFoundError" => Some("ImportError"),
-        "UnboundLocalError" => Some("NameError"),
-        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
-            Some("UnicodeError")
-        }
-        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
-        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
-        "IndentationError" => Some("SyntaxError"),
-        "TabError" => Some("IndentationError"),
-        "BrokenPipeError"
-        | "ConnectionAbortedError"
-        | "ConnectionRefusedError"
-        | "ConnectionResetError" => Some("ConnectionError"),
-        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
-        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
-        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
-        "IOError" | "EnvironmentError" => Some("OSError"),
-        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
-        "SubprocessError" => Some("Exception"),
-        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
-        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
-        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
-            Some("Exception")
-        }
-        "EvalError" | "RangeError" | "URIError" => Some("Error"),
-        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
-        _ => None,
-    }
-}
-fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
-    if expected.is_empty() {
-        return true;
-    }
-    expected.split('|').any(|target| {
-        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
-            return true;
-        }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" {
-            "OSError"
-        } else {
-            target
-        };
-        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
-        loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
-                "OSError"
-            } else {
-                cur
-            };
-            if cur_norm == target_norm {
-                return true;
-            }
-            match __xlate_exc_parent(cur) {
-                Some(parent) => cur = parent,
-                None => return false,
-            }
-        }
-    })
-}
 fn __xlate_repr_str(__s: &str) -> String {
     let __quote = if __s.contains('\'') && !__s.contains('"') {
         '"'
@@ -388,6 +289,11 @@ pub use crate::core::general::miq::miq_cards::render_miq_ticket_png;
 
 pub const MIQ_AGO_RARE_RATE: f64 = 0.02;
 
+pub fn __data__MIQ_AGO_DIR() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| _MIQ_REPO_ROOT.join("assets").join("miq_ago"))
+}
+
 pub fn __global__MIQ_AGO_CACHE() -> &'static std::sync::Mutex<Option<Vec<Value>>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Vec<Value>>>> =
         std::sync::OnceLock::new();
@@ -537,107 +443,90 @@ impl MiqLineMixin {
 }
 
 pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _MIQ_FORMAT_RENDERERS = serde_json::Value::Object(
-            vec![
-                (
-                    ("manga").to_string(),
-                    serde_json::to_value(&(render_miq_manga_png)).unwrap(),
-                ),
-                (
-                    ("music").to_string(),
-                    serde_json::to_value(&(render_miq_music_png)).unwrap(),
-                ),
-                (
-                    ("news").to_string(),
-                    serde_json::to_value(&(render_miq_news_png)).unwrap(),
-                ),
-                (
-                    ("xpost").to_string(),
-                    serde_json::to_value(&(render_miq_xpost_png)).unwrap(),
-                ),
-                (
-                    ("rpg").to_string(),
-                    serde_json::to_value(&(render_miq_rpg_png)).unwrap(),
-                ),
-                (
-                    ("blueprint").to_string(),
-                    serde_json::to_value(&(render_miq_blueprint_png)).unwrap(),
-                ),
-                (
-                    ("pixel").to_string(),
-                    serde_json::to_value(&(render_miq_pixel_png)).unwrap(),
-                ),
-                (
-                    ("card").to_string(),
-                    serde_json::to_value(&(render_miq_card_png)).unwrap(),
-                ),
-                (
-                    ("neon").to_string(),
-                    serde_json::to_value(&(render_miq_neon_png)).unwrap(),
-                ),
-                (
-                    ("dark").to_string(),
-                    serde_json::to_value(&(render_miq_dark_png)).unwrap(),
-                ),
-                (
-                    ("pop").to_string(),
-                    serde_json::to_value(&(render_miq_pop_png)).unwrap(),
-                ),
-                (
-                    ("pastel").to_string(),
-                    serde_json::to_value(&(render_miq_pastel_png)).unwrap(),
-                ),
-                (
-                    ("ticket").to_string(),
-                    serde_json::to_value(&(render_miq_ticket_png)).unwrap(),
-                ),
-                (
-                    ("note").to_string(),
-                    serde_json::to_value(&(render_miq_note_png)).unwrap(),
-                ),
-                (
-                    ("luxury").to_string(),
-                    serde_json::to_value(&(render_miq_luxury_png)).unwrap(),
-                ),
-                (
-                    ("tate").to_string(),
-                    serde_json::to_value(&(render_miq_tate_png)).unwrap(),
-                ),
-                (
-                    ("novel").to_string(),
-                    serde_json::to_value(&(render_miq_novel_png)).unwrap(),
-                ),
-                (
-                    ("glass").to_string(),
-                    serde_json::to_value(&(render_miq_glass_png)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
-        let mut _MIQ_DATED_FORMATS = std::collections::HashSet::from([
-            "blueprint".to_string(),
-            "card".to_string(),
-            "ticket".to_string(),
-        ])
-        .iter()
-        .cloned()
-        .collect::<std::collections::HashSet<_>>();
-        let mut _MIQ_AGO_DIR = __truediv(
-            (__truediv((_MIQ_REPO_ROOT as f64), ("assets" as f64)) as f64),
-            ("miq_ago" as f64),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
+    let mut _MIQ_FORMAT_RENDERERS = serde_json::Value::Object(
+        vec![
+            (
+                ("manga").to_string(),
+                serde_json::to_value(&(render_miq_manga_png)).unwrap(),
+            ),
+            (
+                ("music").to_string(),
+                serde_json::to_value(&(render_miq_music_png)).unwrap(),
+            ),
+            (
+                ("news").to_string(),
+                serde_json::to_value(&(render_miq_news_png)).unwrap(),
+            ),
+            (
+                ("xpost").to_string(),
+                serde_json::to_value(&(render_miq_xpost_png)).unwrap(),
+            ),
+            (
+                ("rpg").to_string(),
+                serde_json::to_value(&(render_miq_rpg_png)).unwrap(),
+            ),
+            (
+                ("blueprint").to_string(),
+                serde_json::to_value(&(render_miq_blueprint_png)).unwrap(),
+            ),
+            (
+                ("pixel").to_string(),
+                serde_json::to_value(&(render_miq_pixel_png)).unwrap(),
+            ),
+            (
+                ("card").to_string(),
+                serde_json::to_value(&(render_miq_card_png)).unwrap(),
+            ),
+            (
+                ("neon").to_string(),
+                serde_json::to_value(&(render_miq_neon_png)).unwrap(),
+            ),
+            (
+                ("dark").to_string(),
+                serde_json::to_value(&(render_miq_dark_png)).unwrap(),
+            ),
+            (
+                ("pop").to_string(),
+                serde_json::to_value(&(render_miq_pop_png)).unwrap(),
+            ),
+            (
+                ("pastel").to_string(),
+                serde_json::to_value(&(render_miq_pastel_png)).unwrap(),
+            ),
+            (
+                ("ticket").to_string(),
+                serde_json::to_value(&(render_miq_ticket_png)).unwrap(),
+            ),
+            (
+                ("note").to_string(),
+                serde_json::to_value(&(render_miq_note_png)).unwrap(),
+            ),
+            (
+                ("luxury").to_string(),
+                serde_json::to_value(&(render_miq_luxury_png)).unwrap(),
+            ),
+            (
+                ("tate").to_string(),
+                serde_json::to_value(&(render_miq_tate_png)).unwrap(),
+            ),
+            (
+                ("novel").to_string(),
+                serde_json::to_value(&(render_miq_novel_png)).unwrap(),
+            ),
+            (
+                ("glass").to_string(),
+                serde_json::to_value(&(render_miq_glass_png)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    let mut _MIQ_DATED_FORMATS = std::collections::HashSet::from([
+        "blueprint".to_string(),
+        "card".to_string(),
+        "ticket".to_string(),
+    ])
+    .iter()
+    .cloned()
+    .collect::<std::collections::HashSet<_>>();
 }

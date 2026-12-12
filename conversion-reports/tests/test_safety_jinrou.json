@@ -2,9 +2,9 @@
  "source": "tests/test_safety_jinrou.py",
  "from": "python",
  "to": "rust",
- "total": 955,
- "full": 843,
- "partial": 36,
+ "total": 748,
+ "full": 684,
+ "partial": 31,
  "unsupported": [
   {
    "src": "tests/test_safety_jinrou.py:16:0",
@@ -49,28 +49,10 @@
    "reason": "addCleanup callable form is unsupported"
   },
   {
-   "src": "tests/test_safety_jinrou.py:49:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset_store` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:65:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset_store` has no rule"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:83:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:84:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset_store` has no rule"
   },
   {
    "src": "tests/test_safety_jinrou.py:88:8",
@@ -91,18 +73,6 @@
    "reason": "method `make_game` has unannotated parameter `n`"
   },
   {
-   "src": "tests/test_safety_jinrou.py:112:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:112:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `RecruitView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:115:14",
    "node": "Call",
    "rule": null,
@@ -121,34 +91,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_jinrou.py:122:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:122:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `RecruitView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:125:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:136:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:136:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SetupView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_jinrou.py:137:30",
@@ -187,46 +133,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_jinrou.py:149:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:149:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SetupView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:152:49",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_safety_jinrou.py:154:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_exc_callback_b` has no rule"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:158:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:161:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:161:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AdvancedSetupView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_jinrou.py:162:30",
@@ -271,184 +187,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_jinrou.py:244:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:245:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset_store` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:247:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `jinrou.JinrouCog` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:247:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:248:40",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:249:36",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:256:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `started_game` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:270:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `force_end` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:271:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:272:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:272:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:273:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:273:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:274:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:279:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `force_end` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:280:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:280:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:281:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:285:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:286:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:287:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:289:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:296:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `force_end` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:297:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:298:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:299:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:300:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:306:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `force_end` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:307:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:308:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
+   "src": "tests/test_safety_jinrou.py:238:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_safety_jinrou.py:318:14",
@@ -493,12 +235,6 @@
    "node": "Call",
    "rule": "py-stdlib-tempfile",
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:54:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "tests/test_safety_jinrou.py:78:28",
@@ -589,24 +325,6 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:242:23",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:243:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:253:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "tests/test_safety_jinrou.py:314:23",

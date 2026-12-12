@@ -3417,10 +3417,10 @@ impl StoreTest {
         let __td_14 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_14.name();
         let mut path = std::path::PathBuf::from(tmp).join("gacha.json");
-        let mut store = gacha_core.GachaStore(path);
-        store.add("1", "werewolf");
-        store.add("1", "werewolf");
-        store.add("1", "seer");
+        let mut store = crate::core::game::gacha::gacha::GachaStore::new(path, 20, 60.0);
+        store.add("1".to_string(), "werewolf".to_string());
+        store.add("1".to_string(), "werewolf".to_string());
+        store.add("1".to_string(), "seer".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3428,7 +3428,7 @@ impl StoreTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let __ut_res_15 = __xlate_catch(|| {
-            store.set_party("1", vec!["knight".to_string()]);
+            store.set_party("1".to_string(), vec!["knight".to_string()]);
         });
         let _ = __xlate_check_raises(
             __ut_res_15,
@@ -3439,7 +3439,10 @@ impl StoreTest {
             None,
         );
         let __ut_res_16 = __xlate_catch(|| {
-            store.set_party("1", vec!["werewolf".to_string(), "werewolf".to_string()]);
+            store.set_party(
+                "1".to_string(),
+                vec!["werewolf".to_string(), "werewolf".to_string()],
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_16,
@@ -3449,9 +3452,9 @@ impl StoreTest {
             self.__base.long_message,
             None,
         );
-        store.record_pulls("1", 10);
+        store.record_pulls("1".to_string(), 10);
         store.flush();
-        let mut reloaded = gacha_core.GachaStore(path);
+        let mut reloaded = crate::core::game::gacha::gacha::GachaStore::new(path, 20, 60.0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3648,10 +3651,15 @@ impl PullTest {
                 .collect(),
         ));
         let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer"));
-        let mut shared = prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
-        shared.imprison("1");
+        let mut shared = crate::core::game::hub::prison::PrisonStore::new(
+            std::path::PathBuf::from(tmp).join("prison.json"),
+            { None },
+            20,
+            60.0,
+        );
+        shared.imprison("1".to_string(), 30, 0.0, "", ());
         let mut original = prison_core._shared_store;
-        prison_core._shared_store = shared;
+        prison_core._shared_store = Some(shared);
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (message) escape into enclosing scope (tests/test_gacha.py:193:12)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(

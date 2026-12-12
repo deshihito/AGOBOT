@@ -3001,7 +3001,8 @@ impl CommandCatalogTest {
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     // UNIMPLEMENTED: assignment target is unsupported (tests/test_command_catalog.py:84:12)
                     *CommandCatalogTest::__classvar_catalog().lock().unwrap() = Some(
-                        serde_json::to_value(&(build_catalog(CommandCatalogTest.bot))).unwrap(),
+                        serde_json::to_value(&(build_catalog(CommandCatalogTest.bot, (), (), ())))
+                            .unwrap(),
                     );
                     *CommandCatalogTest::__classvar_cog().lock().unwrap() = Some(
                         serde_json::to_value(&(CommandCatalogTest.bot.get_cog("HelpCog"))).unwrap(),
@@ -3717,11 +3718,12 @@ impl CommandCatalogTest {
         }
     }
     pub fn test_visible_commands_have_summary_and_usage(&mut self) {
-        for entry in command_catalog.visible_commands(
+        for entry in crate::core::help::help::command_catalog::visible_commands(
             CommandCatalogTest::__classvar_catalog()
                 .lock()
                 .unwrap()
                 .clone(),
+            { None },
         ) {
             let __ut_label_31 = vec![format!(
                 "command={}",
@@ -3883,7 +3885,11 @@ impl CommandCatalogTest {
             .collect(),
         );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_command_catalog.py:243:8)
-        let mut doubt = command_catalog.find_command(catalog, "!doubt");
+        let mut doubt = crate::core::help::help::command_catalog::find_command(
+            catalog,
+            "!doubt".to_string(),
+            true,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3893,7 +3899,7 @@ impl CommandCatalogTest {
         );
     }
     pub fn test_guide_keys_exist_in_game_guides(&mut self) {
-        let mut guides = command_meta.game_guides();
+        let mut guides = crate::core::help::help::command_meta::game_guides();
         if !(guides) {
             __xlate_skip(format!(
                 "{}",
@@ -3978,7 +3984,14 @@ impl CommandCatalogTest {
     pub fn test_help_renders_every_category_within_limits(&mut self) {
         // project import `cogs` resolved via crate::
         async fn check() {
-            let mut overview = help_module.HelpView(CommandCatalogTest::__classvar_catalog());
+            let mut overview = crate::core::help::help::cog::HelpView::new(
+                CommandCatalogTest::__classvar_catalog(),
+                { None },
+                0,
+                false,
+                { None },
+                { None },
+            );
             self.assertIn("今北産業", overview.embed().description);
             assert_embed_ok(self, overview.embed(), "overview");
             assert_view_ok(self, overview, "overview");
@@ -3997,12 +4010,14 @@ impl CommandCatalogTest {
                 }
                 __items.into_iter()
             } {
-                let mut pages = help_module.category_pages(
+                let mut pages = crate::core::help::help::cog::category_pages(
                     CommandCatalogTest::__classvar_catalog(),
-                    (category)
-                        .get("id")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-                        .clone(),
+                    __str_of(
+                        &((category)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()),
+                    ),
                 );
                 let mut text = pages.into_iter().map(|page| page.description).join("\n");
                 for (number, page) in pages
@@ -4027,13 +4042,18 @@ impl CommandCatalogTest {
                             number + 1
                         ),
                     );
-                    let mut view = help_module.HelpView(
+                    let mut view = crate::core::help::help::cog::HelpView::new(
                         CommandCatalogTest::__classvar_catalog(),
-                        (category)
-                            .get("id")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-                            .clone(),
+                        Some(__str_of(
+                            &((category)
+                                .get("id")
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                                .clone()),
+                        )),
                         number,
+                        false,
+                        { None },
+                        { None },
                     );
                     assert_view_ok(
                         self,
@@ -4053,12 +4073,14 @@ impl CommandCatalogTest {
                         ),
                     );
                 }
-                for entry in command_catalog.visible_commands(
+                for entry in crate::core::help::help::command_catalog::visible_commands(
                     CommandCatalogTest::__classvar_catalog(),
-                    (category)
-                        .get("id")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-                        .clone(),
+                    Some(__str_of(
+                        &((category)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()),
+                    )),
                 ) {
                     self.assertIn(format!("`{}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")), text, format!("{} が一覧に出ていません", entry["name"]));
                 }
@@ -4132,12 +4154,19 @@ impl CommandCatalogTest {
                 );
                 assert_embed_ok(
                     self,
-                    help_module.command_embed(entry, CommandCatalogTest::__classvar_catalog()),
+                    crate::core::help::help::cog::command_embed(
+                        entry,
+                        CommandCatalogTest::__classvar_catalog(),
+                    ),
                     label,
                 );
                 assert_view_ok(
                     self,
-                    help_module.CommandView(CommandCatalogTest::__classvar_catalog(), entry),
+                    crate::core::help::help::cog::CommandView::new(
+                        CommandCatalogTest::__classvar_catalog(),
+                        entry,
+                        { None },
+                    ),
                     label,
                 );
                 if __truthy(
@@ -4168,15 +4197,14 @@ impl CommandCatalogTest {
     }
     pub fn test_long_guide_and_many_commands_are_clipped(&mut self) {
         // project import `cogs` resolved via crate::
-        let mut entry = dict(
-            command_catalog.find_command(
-                CommandCatalogTest::__classvar_catalog()
-                    .lock()
-                    .unwrap()
-                    .clone(),
-                "/vc",
-            ),
-        );
+        let mut entry = dict(crate::core::help::help::command_catalog::find_command(
+            CommandCatalogTest::__classvar_catalog()
+                .lock()
+                .unwrap()
+                .clone(),
+            "/vc".to_string(),
+            false,
+        ));
         let mut embed =
             crate::core::help::help::cog::guide_embed("/vc".to_string(), entry["guide"]);
         __xlate_assert_cmp(
@@ -4193,7 +4221,7 @@ impl CommandCatalogTest {
                 .unwrap()
                 .clone(),
         );
-        let mut pages = help_module.category_pages(many, "economy");
+        let mut pages = crate::core::help::help::cog::category_pages(many, "economy".to_string());
         __xlate_assert_cmp(
             __XlatePyVal::Int(((pages).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -4220,11 +4248,12 @@ impl CommandCatalogTest {
         __xlate_assert_eq(
             __XlatePyVal::Int(((everything).len() as i64) as i128),
             __XlatePyVal::Int(
-                ((command_catalog.visible_commands(
+                ((crate::core::help::help::command_catalog::visible_commands(
                     CommandCatalogTest::__classvar_catalog()
                         .lock()
                         .unwrap()
                         .clone(),
+                    { None },
                 ))
                 .len() as i64) as i128,
             ),
@@ -4348,8 +4377,15 @@ impl CommandCatalogTest {
         // project import `cogs` resolved via crate::
         async fn run() {
             let mut interaction = fake_interaction(self.bot);
-            let mut view = help_module.HelpView(CommandCatalogTest::__classvar_catalog());
-            (view.show(interaction, "voice", 0)).await;
+            let mut view = crate::core::help::help::cog::HelpView::new(
+                CommandCatalogTest::__classvar_catalog(),
+                { None },
+                0,
+                false,
+                { None },
+                { None },
+            );
+            (view.show(interaction, Some("voice".to_string()), 0, false)).await;
             let (mut name, _, mut kwargs) = interaction.get_attr("response").calls[-1 as usize];
             self.assertEqual(name, "edit_message");
             self.assertIsNone(kwargs["embed"]);
@@ -4372,8 +4408,14 @@ impl CommandCatalogTest {
             self.assertEqual(name, "edit_message");
             self.assertIsNone(kwargs["embed"]);
             self.assertEqual(kwargs["view"].panel.embed().title, "コマンド一覧");
-            let mut game_view =
-                help_module.HelpView(CommandCatalogTest::__classvar_catalog(), "game");
+            let mut game_view = crate::core::help::help::cog::HelpView::new(
+                CommandCatalogTest::__classvar_catalog(),
+                Some("game".to_string()),
+                0,
+                false,
+                { None },
+                { None },
+            );
             let mut guide_select = game_view
                 .children
                 .into_iter()

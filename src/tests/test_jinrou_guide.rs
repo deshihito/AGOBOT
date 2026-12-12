@@ -2510,7 +2510,7 @@ impl GuideTextTest {
             self.__base.long_message,
             None,
         );
-        guide.register_roles(vec![(
+        crate::core::game::jinrou::jinrou_guide::register_roles(vec![(
             "新しい役職".to_string(),
             "人狼陣営".to_string(),
             "テスト".to_string(),
@@ -2740,7 +2740,7 @@ impl RoleNoticeTest {
         let mut cog = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         cog.get_wolves_names.return_value = "なし";
         let mut it = interaction(1);
-        let mut view = jinrou.RoleCheckView(game, cog);
+        let mut view = crate::core::game::jinrou::views::RoleCheckView::new(game, cog);
         (view.check.callback(it)).await;
         it.get_attr("response").send_message.assert_awaited_once();
         let mut kwargs = it.get_attr("response").send_message.await_args.kwargs;
@@ -2775,7 +2775,10 @@ impl RoleNoticeTest {
         let mut cog = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         cog.get_wolves_names.return_value = "なし";
         let mut it = interaction(1);
-        (jinrou.RoleCheckView(game, cog).check.callback(it)).await;
+        (crate::core::game::jinrou::views::RoleCheckView::new(game, cog)
+            .check
+            .callback(it))
+        .await;
         let mut text = view_text(it.get_attr("response").send_message.await_args.kwargs["view"]);
         __xlate_assert_not_in(
             __XlatePyVal::Str(("入狼").to_string()),
@@ -2884,7 +2887,11 @@ impl PhaseButtonTest {
             let __t = (("night".to_string(), "day".to_string(), "vote".to_string()));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            let mut button = guide.PhaseHelpButton(phase, jinrou._guide_role_lookup(game));
+            let mut button = crate::core::game::jinrou::jinrou_guide::PhaseHelpButton::new(
+                phase,
+                crate::core::game::jinrou::helpers::_guide_role_lookup(game),
+                { None },
+            );
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             let mut it = interaction(1);
             (button.callback(it)).await;
@@ -2916,9 +2923,12 @@ impl PhaseButtonTest {
             );
         }
         let mut it = interaction(99);
-        (guide
-            .PhaseHelpButton("vote", jinrou._guide_role_lookup(game))
-            .callback(it))
+        (crate::core::game::jinrou::jinrou_guide::PhaseHelpButton::new(
+            "vote".to_string(),
+            crate::core::game::jinrou::helpers::_guide_role_lookup(game),
+            { None },
+        )
+        .callback(it))
         .await;
         __xlate_assert_in(
             __XlatePyVal::Str(
@@ -2945,8 +2955,14 @@ impl PhaseButtonTest {
         let mut labels =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut night = jinrou.NightActionView(game);
-        night.add_help_button(guide.PhaseHelpButton("night", |_| ()));
+        let mut night = crate::core::game::jinrou::views::NightActionView::new(game);
+        night.add_help_button(
+            crate::core::game::jinrou::jinrou_guide::PhaseHelpButton::new(
+                "night".to_string(),
+                |_| (),
+                { None },
+            ),
+        );
         let mut button_labels = night
             .walk_children()
             .into_iter()

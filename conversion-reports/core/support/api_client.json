@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 257,
- "full": 197,
- "partial": 12,
+ "full": 199,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/support/api_client.py:10:0",
@@ -349,18 +349,6 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-  },
-  {
-   "src": "core/support/api_client.py:221:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "core/support/api_client.py:230:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   }
  ],
  "llm_filled": 0,

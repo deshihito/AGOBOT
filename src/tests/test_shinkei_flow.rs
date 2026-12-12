@@ -2603,7 +2603,7 @@ impl LogicTest {
         __errs
     }
     pub fn test_deal_and_layout(&mut self) {
-        let mut cards = s.deal(__XlateRandom::new_seeded(1));
+        let mut cards = crate::core::game::shinkei::cog::deal(__XlateRandom::new_seeded(1));
         __xlate_assert_eq(
             __XlatePyVal::Int(((cards).len() as i64) as i128),
             __XlatePyVal::Int((24) as i128),
@@ -2737,7 +2737,7 @@ impl LogicTest {
     }
     pub fn test_board_view_has_24_buttons(&mut self) {
         let mut g = self.game(2);
-        let mut view = s.BoardView((), g);
+        let mut view = crate::core::game::shinkei::cog::BoardView::new((), g, "".to_string());
         let mut buttons = view
             .walk_children()
             .into_iter()

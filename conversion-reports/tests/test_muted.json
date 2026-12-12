@@ -2,8 +2,8 @@
  "source": "tests/test_muted.py",
  "from": "python",
  "to": "rust",
- "total": 141,
- "full": 104,
+ "total": 153,
+ "full": 117,
  "partial": 22,
  "unsupported": [
   {
@@ -71,12 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `cog_unload` has no rule"
-  },
-  {
-   "src": "tests/test_muted.py:90:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_muted.py:92:4",

@@ -127,6 +127,46 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_fmt_f64(__v: f64) -> String {
+    if __v.is_nan() {
+        return "nan".to_string();
+    }
+    if __v.is_infinite() {
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
+    }
+    if __v == 0.0 {
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
+    }
+    let __abs = __v.abs();
+    if __abs >= 1e16 || __abs < 1e-4 {
+        let __raw = format!("{:e}", __v);
+        if let Some((__mant, __exp_str)) = __raw.split_once('e') {
+            let __exp: i32 = __exp_str.parse().unwrap_or(0);
+            let __sign = if __exp < 0 { '-' } else { '+' };
+            let __exp_abs = __exp.abs();
+            return if __exp_abs < 10 {
+                format!("{}e{}0{}", __mant, __sign, __exp_abs)
+            } else {
+                format!("{}e{}{}", __mant, __sign, __exp_abs)
+            };
+        }
+        return __raw;
+    }
+    let __s = format!("{}", __v);
+    if !__s.contains('.') && !__s.contains('e') {
+        format!("{}.0", __s)
+    } else {
+        __s
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -787,11 +827,11 @@ pub fn clean_radio_settings(raw: &Value) -> Value {
 }
 
 pub fn radio_settings(guild_id: i64) -> Value {
-    clean_radio_settings(get_store().get(guild_id, SECTION))
+    clean_radio_settings(get_store().get(guild_id, SECTION.to_string()))
 }
 
 pub async fn save_radio_settings(guild_id: i64, values: HashMap<String, Value>) -> Value {
-    (get_store().update(guild_id, SECTION)).await
+    (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await
 }
 
 // UNIMPLEMENTED: function make_stream_source: return type annotation has no Rust equivalent in v1 (core/vc/radio.py:95:0)
@@ -799,13 +839,21 @@ pub async fn save_radio_settings(guild_id: i64, values: HashMap<String, Value>) 
 #[derive(Clone, Debug, PartialEq)]
 pub struct RadioState {
     pub guild_id: i64,
+    pub station_id: String,
     pub channel_id: Option<i64>,
     pub desired: bool,
+    pub backoff: f64,
 }
 impl std::fmt::Display for RadioState {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "RadioState(")?;
         write!(__f, "guild_id={}", self.guild_id)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "station_id='{}'",
+            self.station_id.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
         write!(__f, "channel_id={:?}", self.channel_id)?;
         write!(__f, ", ")?;
@@ -814,6 +862,8 @@ impl std::fmt::Display for RadioState {
             "desired={}",
             if self.desired { "True" } else { "False" }
         )?;
+        write!(__f, ", ")?;
+        write!(__f, "backoff={}", __xlate_fmt_f64(self.backoff))?;
         write!(__f, ")")
     }
 }
@@ -821,19 +871,27 @@ impl RadioState {
     pub fn __xlate_placeholder() -> Self {
         Self {
             guild_id: 0i64,
+            station_id: String::new(),
             channel_id: None,
             desired: false,
+            backoff: 0.0f64,
         }
     }
-    pub fn new(guild_id: i64, channel_id: Option<i64>, desired: bool) -> Self {
+    pub fn new(
+        guild_id: i64,
+        station_id: String,
+        channel_id: Option<i64>,
+        desired: bool,
+        backoff: f64,
+    ) -> Self {
         Self {
             guild_id,
+            station_id,
             channel_id,
             desired,
+            backoff,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/radio.py:107:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/radio.py:110:4)
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/radio.py:111:4)
 }
 

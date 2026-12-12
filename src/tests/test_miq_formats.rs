@@ -1554,11 +1554,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -4010,8 +4042,10 @@ impl MiqRendererTest {
         );
     }
     pub fn test_line_renderer_single(&mut self) {
-        let mut data =
-            g.render_miq_line_png(vec![_entry("一人", "ひとりだけのメッセージ", 1, 39, ())]);
+        let mut data = crate::core::general::miq::miq_line::render_miq_line_png(
+            vec![_entry("一人", "ひとりだけのメッセージ", 1, 39, ())],
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        );
         self._check_png(data);
     }
     pub fn test_line_renderer_two_authors_has_green_bubble(&mut self) {
@@ -4019,7 +4053,10 @@ impl MiqRendererTest {
             _entry("相手", "質問のメッセージです", 1, 39, ()),
             _entry("対象", "返事のメッセージです", 2, 40, ()),
         ];
-        let mut img = self._check_png(g.render_miq_line_png(entries));
+        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
         let mut raw = img.convert("RGB").tobytes();
         let mut green = bytes((131, 226, 79));
         __xlate_assert_true(__XlatePyVal::Bool(({ let __start = 0; let __stop = ((raw).len() as i64); let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().any(|i| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") == green))), self.__base.long_message, None);
@@ -4031,21 +4068,27 @@ impl MiqRendererTest {
             _entry("A", "3件目", 1, 38, ()),
             _entry("B", "4件目 (対象)", 2, 39, ()),
         ];
-        self._check_png(g.render_miq_line_png(entries));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_line_renderer_dataclass_entry(&mut self) {
         let mut entry = crate::core::general::miq::miq_line::MiqLineEntry::new(
-            "データクラス",
-            "dataclass でも描ける",
+            "データクラス".to_string(),
+            ("dataclass でも描ける").to_string(),
             __XlateDatetime::new(2026, 11, 5, 3, 39, 0, 0, Some(__XlateTimezone::utc())),
-            self.avatar,
+            Some(self.avatar),
             (),
             9,
             (),
             (),
             (),
         );
-        self._check_png(g.render_miq_line_png(vec![entry]));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(
+            vec![entry],
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_line_renderer_long_conversation_fits(&mut self) {
         let mut entries = (0..4)
@@ -4061,7 +4104,10 @@ impl MiqRendererTest {
                 )
             })
             .collect::<Vec<_>>();
-        self._check_png(g.render_miq_line_png(entries));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
 }
 
@@ -4139,7 +4185,7 @@ impl MiqFormatPrefsTest {
         self._tmp.cleanup();
     }
     pub fn test_default_format_is_random(&mut self) {
-        let mut prefs = g.miq_get_prefs(111);
+        let mut prefs = crate::core::general::miq::miq::miq_get_prefs(111);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4178,7 +4224,7 @@ impl MiqFormatPrefsTest {
         );
     }
     pub fn test_format_roundtrip(&mut self) {
-        let mut prefs = g.miq_get_prefs(333);
+        let mut prefs = crate::core::general::miq::miq::miq_get_prefs(333);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_miq_formats.py:156:8)
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         g._MIQ_DATA = ();
@@ -4243,7 +4289,7 @@ impl MiqFormatPrefsTest {
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
-            let mut prefs = g.miq_get_prefs(400 + i);
+            let mut prefs = crate::core::general::miq::miq::miq_get_prefs(400 + i);
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_miq_formats.py:168:12)
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
             g._MIQ_DATA = ();
@@ -4251,9 +4297,9 @@ impl MiqFormatPrefsTest {
         }
     }
     pub fn test_render_options_include_format(&mut self) {
-        let mut prefs = g.miq_get_prefs(555);
+        let mut prefs = crate::core::general::miq::miq::miq_get_prefs(555);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_miq_formats.py:175:8)
-        let mut opts = g.miq_render_options(prefs);
+        let mut opts = crate::core::general::miq::miq::miq_render_options(prefs, ());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4329,7 +4375,7 @@ impl MiqResolveFormatTest {
         let mut seen = (0..300)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|_| g.miq_resolve_format("random"))
+            .map(|_| crate::core::general::miq::miq::miq_resolve_format("random"))
             .collect::<std::collections::HashSet<_>>();
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -5203,11 +5249,17 @@ impl MiqMoreFormatsTest {
             self._pair_entry("あな", "anag2bgod", "人間の作り方を教えて", 1, 39),
             self._pair_entry("いる科のCちゃん", "ciajo08", "おしえてあげよっか", 2, 40),
         ];
-        self._check_png(g.render_miq_pair_png(entries));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_pair_renderer_single_entry(&mut self) {
         let mut entries = vec![self._pair_entry("ひとり", "solo", "単独モードの発言です", 1, 39)];
-        self._check_png(g.render_miq_pair_png(entries));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_pair_renderer_uses_latest_two_of_chain(&mut self) {
         let mut entries = vec![
@@ -5215,14 +5267,20 @@ impl MiqMoreFormatsTest {
             self._pair_entry("B", "b", "前の発言", 2, 37),
             self._pair_entry("A", "a", "対象の発言", 1, 38),
         ];
-        self._check_png(g.render_miq_pair_png(entries));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_pair_renderer_empty_text_omits_bubble(&mut self) {
         let mut entries = vec![
             self._pair_entry("あな", "anag2bgod", "", 1, 39),
             self._pair_entry("いる科のCちゃん", "ciajo08", "テキストあり", 2, 40),
         ];
-        self._check_png(g.render_miq_pair_png(entries));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_pair_renderer_without_avatar(&mut self) {
         let mut entries = vec![
@@ -5232,7 +5290,10 @@ impl MiqMoreFormatsTest {
         for entry in entries {
             entry["avatar_bytes"] = serde_json::to_value(&(())).unwrap();
         }
-        self._check_png(g.render_miq_pair_png(entries));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_versus_renderer_two_entries(&mut self) {
         let mut entries = vec![
@@ -5245,7 +5306,10 @@ impl MiqMoreFormatsTest {
             ),
             self._pair_entry("きのこの山", "fafrotski_es", "しっし どっかいけ", 2, 40),
         ];
-        let mut img = self._check_png(g.render_miq_versus_png(entries));
+        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
         let mut px = img.convert("RGB");
         let (mut lr, mut _lg, mut lb) = px.getpixel((10, 660));
         todo!(
@@ -5260,7 +5324,10 @@ impl MiqMoreFormatsTest {
     }
     pub fn test_versus_renderer_single_entry(&mut self) {
         let mut entries = vec![self._pair_entry("ひとり", "solo", "単独モードの発言です", 1, 39)];
-        self._check_png(g.render_miq_versus_png(entries));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_versus_renderer_uses_latest_two_of_chain(&mut self) {
         let mut entries = vec![
@@ -5268,14 +5335,20 @@ impl MiqMoreFormatsTest {
             self._pair_entry("B", "b", "前の発言", 2, 37),
             self._pair_entry("A", "a", "対象の発言", 1, 38),
         ];
-        self._check_png(g.render_miq_versus_png(entries));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_versus_renderer_empty_text_omits_bubble(&mut self) {
         let mut entries = vec![
             self._pair_entry("あな", "anag2bgod", "", 1, 39),
             self._pair_entry("いる科のCちゃん", "ciajo08", "テキストあり", 2, 40),
         ];
-        self._check_png(g.render_miq_versus_png(entries));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_versus_renderer_without_avatar(&mut self) {
         let mut entries = vec![
@@ -5285,7 +5358,10 @@ impl MiqMoreFormatsTest {
         for entry in entries {
             entry["avatar_bytes"] = serde_json::to_value(&(())).unwrap();
         }
-        self._check_png(g.render_miq_versus_png(entries));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_luxury_renderer(&mut self) {
         let mut img = self._check_png(
@@ -5383,9 +5459,16 @@ impl MiqMoreFormatsTest {
         ));
     }
     pub fn test_vertical_columns_split_into_columns(&mut self) {
-        let mut font = g._miq_load_font(self.font_path, 40);
+        let mut font = crate::core::general::miq::miq::_miq_load_font(
+            (self.font_path).map(|__x| __str_of(&(__x))),
+            40,
+        );
         let mut text = "あいうえおかきくけこさしすせそたちつてと";
-        let (mut columns, mut adv) = g._miq_vertical_columns(text, font, 200);
+        let (mut columns, mut adv) = crate::core::general::miq::miq_styles::_miq_vertical_columns(
+            text.to_string(),
+            font,
+            200,
+        );
         __xlate_assert_cmp(
             __XlatePyVal::Int(((columns).len() as i64) as i128),
             __XlatePyVal::Int((2) as i128),
@@ -5404,8 +5487,15 @@ impl MiqMoreFormatsTest {
         }
     }
     pub fn test_vertical_columns_newline_breaks_column(&mut self) {
-        let mut font = g._miq_load_font(self.font_path, 40);
-        let (mut columns, mut _adv) = g._miq_vertical_columns("あっ\nイク\nあう", font, 1000);
+        let mut font = crate::core::general::miq::miq::_miq_load_font(
+            (self.font_path).map(|__x| __str_of(&(__x))),
+            40,
+        );
+        let (mut columns, mut _adv) = crate::core::general::miq::miq_styles::_miq_vertical_columns(
+            "あっ\nイク\nあう".to_string(),
+            font,
+            1000,
+        );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (columns
@@ -5426,12 +5516,15 @@ impl MiqMoreFormatsTest {
         );
     }
     pub fn test_fit_vertical_fits_width(&mut self) {
-        let (mut font, mut columns, mut adv_y, mut adv_x, mut _size) = g._miq_fit_vertical(
-            ("長い文章を縦書きにすると列が増えていきます").repeat((4).max(0) as usize),
-            self.font_path,
-            300,
-            400,
-        );
+        let (mut font, mut columns, mut adv_y, mut adv_x, mut _size) =
+            crate::core::general::miq::miq_styles::_miq_fit_vertical(
+                ("長い文章を縦書きにすると列が増えていきます").repeat((4).max(0) as usize),
+                (self.font_path).map(|__x| __str_of(&(__x))),
+                300,
+                400,
+                50,
+                20,
+            );
         todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
     }
 }
@@ -5788,7 +5881,10 @@ impl MiqLineMediaTest {
         let mut color = (255, 0, 128);
         let mut entry = _entry("写真家", "", 1, 39, ());
         entry["images"] = serde_json::to_value(&(vec![_solid_bytes(color, (120, 90))])).unwrap();
-        let mut img = self._check_png(g.render_miq_line_png(vec![entry]));
+        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(
+            vec![entry],
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
         __xlate_assert_true(
             __XlatePyVal::Bool((_has_color(img, color))),
             self.__base.long_message,
@@ -5846,7 +5942,10 @@ impl MiqLineMediaTest {
             ]),
         )
         .unwrap();
-        let mut img = self._check_png(g.render_miq_line_png(vec![entry]));
+        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(
+            vec![entry],
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
         __xlate_assert_true(
             __XlatePyVal::Bool((_has_color(img, color))),
             self.__base.long_message,
@@ -5857,7 +5956,10 @@ impl MiqLineMediaTest {
         let mut color = (255, 140, 0);
         let mut entry = _entry("スタンプ", "", 1, 39, ());
         entry["stickers"] = serde_json::to_value(&(vec![_solid_bytes(color, (160, 160))])).unwrap();
-        let mut img = self._check_png(g.render_miq_line_png(vec![entry]));
+        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(
+            vec![entry],
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
         __xlate_assert_true(
             __XlatePyVal::Bool((_has_color(img, color))),
             self.__base.long_message,
@@ -5871,16 +5973,22 @@ impl MiqLineMediaTest {
             todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
             _entry("自分", "ありがとう！", 2, 39, ()),
         ];
-        self._check_png(g.render_miq_line_png(entries));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(
+            entries,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_unicode_emoji_text_renders(&mut self) {
         let mut entry = _entry("絵文字", "テスト😀です🎉", 1, 39, ());
-        self._check_png(g.render_miq_line_png(vec![entry]));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(
+            vec![entry],
+            (self.font_path).map(|__x| __str_of(&(__x))),
+        ));
     }
     pub fn test_split_segments_with_and_without_image(&mut self) {
         let mut raw = "前<:party:123>後<a:live:456>";
-        let mut segs = g._miq_line_split_segments(
-            raw,
+        let mut segs = crate::core::general::miq::miq_line::_miq_line_split_segments(
+            raw.to_string(),
             HashMap::from([(
                 123,
                 vec![105u8, 109u8, 103u8, 98u8, 121u8, 116u8, 101u8, 115u8],
@@ -6066,7 +6174,12 @@ impl MiqLineChainTest {
     }
     pub fn test_chain_is_capped_at_four_and_chronological(&mut self) {
         let mut msgs = self._build_chain(6);
-        let mut chain = __xlate_block_on(g.miq_collect_line_chain(__xlate_index(&msgs, -1 as i64)));
+        let mut chain =
+            __xlate_block_on(crate::core::general::miq::miq_line::miq_collect_line_chain(
+                __xlate_index(&msgs, -1 as i64),
+                4,
+                (),
+            ));
         __xlate_assert_eq(
             __XlatePyVal::Int(((chain).len() as i64) as i128),
             __XlatePyVal::Int((crate::core::general::miq::miq::MIQ_LINE_MAX_MESSAGES) as i128),
@@ -6089,14 +6202,21 @@ impl MiqLineChainTest {
             "msg".to_string(),
             serde_json::Value::Null,
         );
-        let mut chain = __xlate_block_on(g.miq_collect_line_chain(msg));
+        let mut chain = __xlate_block_on(
+            crate::core::general::miq::miq_line::miq_collect_line_chain(msg, 4, ()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_chain_full_when_short(&mut self) {
         let mut msgs = self._build_chain(3);
-        let mut chain = __xlate_block_on(g.miq_collect_line_chain(__xlate_index(&msgs, -1 as i64)));
+        let mut chain =
+            __xlate_block_on(crate::core::general::miq::miq_line::miq_collect_line_chain(
+                __xlate_index(&msgs, -1 as i64),
+                4,
+                (),
+            ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -6132,7 +6252,9 @@ impl MiqLineChainTest {
             )
             .unwrap(),
         );
-        let mut chain = __xlate_block_on(g.miq_collect_line_chain(a));
+        let mut chain = __xlate_block_on(
+            crate::core::general::miq::miq_line::miq_collect_line_chain(a, 4, ()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -6171,7 +6293,9 @@ impl MiqLineChainTest {
             .unwrap(),
         );
         msg.channel = Some(serde_json::to_value(&(_Channel())).unwrap());
-        let mut chain = __xlate_block_on(g.miq_collect_line_chain(msg));
+        let mut chain = __xlate_block_on(
+            crate::core::general::miq::miq_line::miq_collect_line_chain(msg, 4, ()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -6543,7 +6667,8 @@ impl MiqBundledOnlyRenderTest {
         for unit in
             crate::core::general::miq::miq::_miq_split_units("アミノともうします".to_string())
         {
-            let (mut kind, mut _font) = _miq_mod._miq_unit_font(unit, chain, emoji_path);
+            let (mut kind, mut _font) =
+                crate::core::general::miq::miq::_miq_unit_font(unit, chain, emoji_path);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
@@ -6810,9 +6935,9 @@ impl MiqRegenerateDispatchTest {
         );
     }
     pub fn test_regenerate_rereads_requester_prefs(&mut self) {
-        let mut prefs = _miq_mod.miq_get_prefs(999);
+        let mut prefs = crate::core::general::miq::miq::miq_get_prefs(999);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_miq_formats.py:1072:8)
-        __xlate_block_on(_miq_mod.miq_save_prefs(999, prefs));
+        __xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(999, prefs));
         let (mut file, mut resolved, mut error) = self._regen(
             self._target(42, "引用したい本文です".to_string()),
             999,
@@ -6847,9 +6972,9 @@ impl MiqRegenerateDispatchTest {
         );
     }
     pub fn test_refusing_author_blocks_regeneration(&mut self) {
-        let mut prefs = _miq_mod.miq_get_prefs(42);
+        let mut prefs = crate::core::general::miq::miq::miq_get_prefs(42);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_miq_formats.py:1081:8)
-        __xlate_block_on(_miq_mod.miq_save_prefs(42, prefs));
+        __xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(42, prefs));
         let (mut file, mut resolved, mut error) = self._regen(
             self._target(42, "引用したい本文です".to_string()),
             999,
@@ -6872,9 +6997,9 @@ impl MiqRegenerateDispatchTest {
         );
     }
     pub fn test_own_message_allowed_even_when_refusing(&mut self) {
-        let mut prefs = _miq_mod.miq_get_prefs(42);
+        let mut prefs = crate::core::general::miq::miq::miq_get_prefs(42);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_miq_formats.py:1090:8)
-        __xlate_block_on(_miq_mod.miq_save_prefs(42, prefs));
+        __xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(42, prefs));
         let (mut file, mut resolved, mut error) = self._regen(
             self._target(42, "引用したい本文です".to_string()),
             42,
@@ -7252,7 +7377,7 @@ impl MiqOutputViewTest {
         );
         let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
-        __xlate_block_on(view.handle_format(_FakeInteraction::new(200, msg), "neon"));
+        __xlate_block_on(view.handle_format(_FakeInteraction::new(200, msg), "neon".to_string()));
         __xlate_assert_eq(
             __XlatePyVal::Int(((cog.regen_calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -7347,7 +7472,7 @@ impl MiqOutputViewTest {
         let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(100, msg);
-        __xlate_block_on(view.handle_format(inter, "neon"));
+        __xlate_block_on(view.handle_format(inter, "neon".to_string()));
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (msg.edits)
@@ -7420,7 +7545,7 @@ impl MiqOutputViewTest {
         let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(100, msg);
-        __xlate_block_on(view.handle_format(inter, "neon"));
+        __xlate_block_on(view.handle_format(inter, "neon".to_string()));
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (cog.regen_calls)
@@ -7483,7 +7608,7 @@ impl MiqOutputViewTest {
         let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(300, msg);
-        __xlate_block_on(view.handle_format(inter, "neon"));
+        __xlate_block_on(view.handle_format(inter, "neon".to_string()));
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (cog.regen_calls)

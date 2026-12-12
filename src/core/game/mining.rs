@@ -1035,8 +1035,10 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("mining.json".to_string());
-        let mut _STRAY_PATH =
-            data_paths.stray_path(std::path::PathBuf::from(file!()), "mining.json");
+        let mut _STRAY_PATH = crate::core::support::data_paths::stray_path(
+            std::path::PathBuf::from(file!()),
+            "mining.json".to_string(),
+        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

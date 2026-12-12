@@ -1848,7 +1848,7 @@ pub fn render_miq_gif(
         )
     })
     .collect::<Vec<_>>();
-    let mut frames = render_miq_frames(picked, text, name, username);
+    let mut frames = todo!("UNIMPLEMENTED: keyword arguments are not supported");
     let mut data = Vec::<u8>::new();
     for width in {
         let __t = ((800, 600, 420));
@@ -1929,6 +1929,9 @@ pub fn render_miq_manga_png(
         font_path,
         bubble[2 as usize] - bubble[0 as usize] - 130,
         bubble[3 as usize] - bubble[1 as usize] - 120,
+        64,
+        20,
+        1.34,
     );
     let mut ty = cy - __floordiv(((lines).len() as i64) * lh, 2);
     for line in lines {
@@ -1980,6 +1983,8 @@ pub fn render_miq_manga_png(
         26,
         font_path,
         (0, 0, 0),
+        "la",
+        0,
     );
     d.rectangle(vec![5, 5, W - 6, H - 6]);
     d.line(vec![(left_w, 0), (left_w, H)]);
@@ -2047,6 +2052,8 @@ pub fn render_miq_music_png(
         name_size,
         font_path,
         (255, 255, 255, 255),
+        "la",
+        0,
     );
     let mut shown_user = _miq_display_text(Some(username));
     if !(shown_user).is_empty() {
@@ -2059,6 +2066,8 @@ pub fn render_miq_music_png(
             26,
             font_path,
             (235, 235, 235, 170),
+            "la",
+            0,
         );
     }
     let mut shown_text = {
@@ -2070,11 +2079,21 @@ pub fn render_miq_music_png(
         }
     };
     let (mut lines, mut lh, mut _size) =
-        _miq_fit_units(d, shown_text, font_path, right_edge - rx, 210);
+        _miq_fit_units(d, shown_text, font_path, right_edge - rx, 210, 54, 20, 1.34);
     let mut ty = 248;
     for line in lines {
         if line {
-            d = _miq_draw_units_line(img, d, rx, ty, line, _size, font_path, (255, 255, 255, 255));
+            d = _miq_draw_units_line(
+                img,
+                d,
+                rx,
+                ty,
+                line,
+                _size,
+                font_path,
+                (255, 255, 255, 255),
+                0,
+            );
         }
         ty += lh;
     }
@@ -2208,7 +2227,7 @@ pub fn render_miq_news_png(
             "".to_string()
         }
     );
-    who = _miq_truncate_units(d, who, font_path, 25, W - 72);
+    who = _miq_truncate_units(d, who, font_path, 25, W - 72, false);
     _miq_draw_name_units(
         img,
         d,
@@ -2218,6 +2237,8 @@ pub fn render_miq_news_png(
         25,
         font_path,
         (255, 255, 255, 255),
+        "lm",
+        0,
     );
     d.rectangle(vec![0, band_top, W, band_bottom]);
     let (mut lines, mut lh, mut _size) = _miq_fit_units(
@@ -2226,11 +2247,14 @@ pub fn render_miq_news_png(
         font_path,
         W - 72,
         band_bottom - band_top - 28,
+        58,
+        20,
+        1.34,
     );
     let mut ty = band_top + __floordiv(band_bottom - band_top - ((lines).len() as i64) * lh, 2);
     for line in lines {
         if line {
-            d = _miq_draw_units_line(img, d, 36, ty, line, _size, font_path, (16, 20, 28, 255));
+            d = _miq_draw_units_line(img, d, 36, ty, line, _size, font_path, (16, 20, 28, 255), 0);
         }
         ty += lh;
     }
@@ -2239,7 +2263,7 @@ pub fn render_miq_news_png(
         "◆ {} さんの投稿を速報でお伝えしています ◆ MIQ NEWS",
         shown_name
     );
-    ticker = _miq_truncate_units(d, ticker, font_path, 21, W - 72);
+    ticker = _miq_truncate_units(d, ticker, font_path, 21, W - 72, false);
     _miq_draw_name_units(
         img,
         d,
@@ -2249,6 +2273,8 @@ pub fn render_miq_news_png(
         21,
         font_path,
         (210, 222, 245, 255),
+        "lm",
+        0,
     );
     _miq_save_png(img)
 }
@@ -2303,8 +2329,8 @@ pub fn render_miq_xpost_png(
     img.paste(av, (48, 48), circle);
     d = ImageDraw.Draw(img);
     let mut name_font = _miq_load_font(font_path, 34);
-    let mut nm = _miq_truncate_units(d, shown_name, font_path, 34, W - 200);
-    _miq_draw_name_units(img, d, 168, 56, nm, 34, font_path, ink);
+    let mut nm = _miq_truncate_units(d, shown_name, font_path, 34, W - 200, false);
+    _miq_draw_name_units(img, d, 168, 56, nm, 34, font_path, ink, "la", 1);
     if !(shown_user).is_empty() {
         _miq_draw_name_units(
             img,
@@ -2315,13 +2341,16 @@ pub fn render_miq_xpost_png(
             26,
             font_path,
             sub,
+            "la",
+            0,
         );
     }
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, W - 96, 268);
+    let (mut lines, mut lh, mut _size) =
+        _miq_fit_units(d, shown_text, font_path, W - 96, 268, 46, 20, 1.34);
     let mut ty = 178;
     for line in lines {
         if line {
-            d = _miq_draw_units_line(img, d, 48, ty, line, _size, font_path, ink);
+            d = _miq_draw_units_line(img, d, 48, ty, line, _size, font_path, ink, 0);
         }
         ty += lh;
     }
@@ -2478,7 +2507,7 @@ pub fn render_miq_rpg_png(
     d.rounded_rectangle(vec![wx0, wy0, wx1, wy1]);
     d.rounded_rectangle(vec![wx0 + 9, wy0 + 9, wx1 - 9, wy1 - 9]);
     let mut name_font = _miq_load_font(font_path, 28);
-    let mut nm = _miq_truncate_units(d, shown_name, font_path, 28, 380);
+    let mut nm = _miq_truncate_units(d, shown_name, font_path, 28, 380, false);
     let mut plate_w = (_miq_units_width(d, nm, font_path, 28) as i64) + 40;
     let (mut px0, mut py0) = (wx0 + 24, wy0 - 24);
     d.rounded_rectangle(vec![px0, py0, px0 + plate_w, py0 + 48]);
@@ -2491,9 +2520,19 @@ pub fn render_miq_rpg_png(
         28,
         font_path,
         (255, 255, 255, 255),
+        "mm",
+        0,
     );
-    let (mut lines, mut lh, mut _size) =
-        _miq_fit_units(d, shown_text, font_path, wx1 - wx0 - 72, wy1 - wy0 - 84);
+    let (mut lines, mut lh, mut _size) = _miq_fit_units(
+        d,
+        shown_text,
+        font_path,
+        wx1 - wx0 - 72,
+        wy1 - wy0 - 84,
+        42,
+        20,
+        1.34,
+    );
     let mut ty = wy0 + 40;
     for line in lines {
         if line {
@@ -2506,6 +2545,7 @@ pub fn render_miq_rpg_png(
                 _size,
                 font_path,
                 (255, 255, 255, 255),
+                0,
             );
         }
         ty += lh;
@@ -2669,7 +2709,7 @@ pub fn render_miq_blueprint_png(
             d.line(vec![(tx0, ry), (tx1, ry)]);
         }
         d.text((tx0 + 10, ry + __floordiv(row_h, 2)), label);
-        let mut value = _miq_truncate_units(d, value, font_path, 21, tx1 - tx0 - 84);
+        let mut value = _miq_truncate_units(d, value, font_path, 21, tx1 - tx0 - 84, true);
         _miq_draw_name_units(
             img,
             d,
@@ -2679,14 +2719,17 @@ pub fn render_miq_blueprint_png(
             21,
             font_path,
             (255, 255, 255),
+            "lm",
+            0,
         );
     }
     d.line(vec![(tx0 + 62, ty0), (tx0 + 62, ty0 + row_h * 3)]);
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, 620, 440);
+    let (mut lines, mut lh, mut _size) =
+        _miq_fit_units(d, shown_text, font_path, 620, 440, 58, 22, 1.34);
     let mut ty = __floordiv(H - ((lines).len() as i64) * lh, 2);
     for line in lines {
         if line {
-            d = _miq_draw_units_line(img, d, 56, ty, line, _size, font_path, (255, 255, 255));
+            d = _miq_draw_units_line(img, d, 56, ty, line, _size, font_path, (255, 255, 255), 1);
         }
         ty += lh;
     }
@@ -2763,7 +2806,7 @@ pub fn render_miq_pixel_png(
     d.rectangle(vec![wx0, wy0, wx1, wy1]);
     d.rectangle(vec![wx0 + 9, wy0 + 9, wx1 - 9, wy1 - 9]);
     let mut name_font = _miq_load_font(font_path, 22);
-    let mut tab_name = _miq_truncate_units(d, shown_name, font_path, 22, 320);
+    let mut tab_name = _miq_truncate_units(d, shown_name, font_path, 22, 320, true);
     let mut tab_w = (_miq_units_width(d, tab_name, font_path, 22) as i64) + 28;
     let mut tab = vec![wx0 + 14, wy0 - 38, wx0 + 14 + tab_w, wy0 + 4];
     d.rectangle(tab);
@@ -2776,6 +2819,8 @@ pub fn render_miq_pixel_png(
         22,
         font_path,
         (255, 255, 255),
+        "mm",
+        0,
     );
     let mut p_size = 148;
     let (mut px, mut py) = (wx0 + 26, wy0 + 24);
@@ -2791,12 +2836,20 @@ pub fn render_miq_pixel_png(
     d = ImageDraw.Draw(img);
     d.rectangle(vec![px, py, px + p_size, py + p_size]);
     let mut tx = px + p_size + 28;
-    let (mut lines, mut lh, mut _size) =
-        _miq_fit_units(d, shown_text, font_path, wx1 - tx - 30, wy1 - wy0 - 56);
+    let (mut lines, mut lh, mut _size) = _miq_fit_units(
+        d,
+        shown_text,
+        font_path,
+        wx1 - tx - 30,
+        wy1 - wy0 - 56,
+        38,
+        16,
+        1.34,
+    );
     let mut ty = wy0 + 30;
     for line in lines {
         if line {
-            d = _miq_draw_units_line(img, d, tx, ty, line, _size, font_path, (255, 255, 255));
+            d = _miq_draw_units_line(img, d, tx, ty, line, _size, font_path, (255, 255, 255), 0);
         }
         ty += lh;
     }
@@ -2903,7 +2956,7 @@ pub fn render_miq_luxury_png(
         HashMap::new(),
     );
     let mut name_font = _miq_load_font(serif, 29);
-    let mut disp_name = _miq_truncate_units(d, shown_name, serif, 29, 560);
+    let mut disp_name = _miq_truncate_units(d, shown_name, serif, 29, 560, true);
     let mut nw = _miq_units_width(d, disp_name, serif, 29);
     let mut name_y = 540;
     let mut line_len = 64;
@@ -2924,6 +2977,8 @@ pub fn render_miq_luxury_png(
         29,
         serif,
         gold_bright,
+        "la",
+        0,
     );
     if !(shown_user).is_empty() {
         _miq_draw_name_units(
@@ -2935,6 +2990,8 @@ pub fn render_miq_luxury_png(
             21,
             font_path,
             gold,
+            "ma",
+            0,
         );
     }
     _miq_save_png(img)
@@ -2991,9 +3048,9 @@ pub fn render_miq_tate_png(
     d = ImageDraw.Draw(img);
     d.rectangle(vec![56, 56, 56 + av_size, 56 + av_size]);
     let mut name_font = _miq_load_font(font_path, 27);
-    let mut disp_name = _miq_truncate_units(d, shown_name, font_path, 27, 300);
+    let mut disp_name = _miq_truncate_units(d, shown_name, font_path, 27, 300, true);
     let mut nw = _miq_units_width(d, disp_name, font_path, 27);
-    _miq_draw_name_units(img, d, 62, 408, disp_name, 27, font_path, ink);
+    _miq_draw_name_units(img, d, 62, 408, disp_name, 27, font_path, ink, "la", 0);
     _miq_heart(d, 62 + nw + 22, 424, 16, (196, 80, 90));
     if !(shown_user).is_empty() {
         _miq_draw_name_units(
@@ -3005,6 +3062,8 @@ pub fn render_miq_tate_png(
             21,
             font_path,
             sub,
+            "la",
+            0,
         );
     }
     let mut stamp = vec![56, 512, 128, 584];
@@ -3090,11 +3149,12 @@ pub fn render_miq_novel_png(
     let mut img = Image.new("RGB", (W, H), (250, 249, 246));
     let mut d = ImageDraw.Draw(img);
     let (mut body_x, mut body_w, mut body_top, mut body_h) = (64, 668, 76, 520);
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, serif, body_w, body_h);
+    let (mut lines, mut lh, mut _size) =
+        _miq_fit_units(d, shown_text, serif, body_w, body_h, 40, 20, 1.85);
     let mut ty = body_top;
     for line in lines {
         if line {
-            d = _miq_draw_units_line(img, d, body_x, ty, line, _size, serif, ink);
+            d = _miq_draw_units_line(img, d, body_x, ty, line, _size, serif, ink, 0);
         }
         ty += lh;
     }
@@ -3115,10 +3175,12 @@ pub fn render_miq_novel_png(
         d,
         ax,
         ay + av_size + 26,
-        _miq_truncate_units(d, shown_name, font_path, 28, 320),
+        _miq_truncate_units(d, shown_name, font_path, 28, 320, true),
         28,
         font_path,
         ink,
+        "la",
+        0,
     );
     if !(shown_user).is_empty() {
         _miq_draw_name_units(
@@ -3130,6 +3192,8 @@ pub fn render_miq_novel_png(
             22,
             font_path,
             sub,
+            "la",
+            0,
         );
     }
     _miq_save_png(img)

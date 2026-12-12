@@ -2,16 +2,10 @@
  "source": "tests/test_starter.py",
  "from": "python",
  "to": "rust",
- "total": 234,
- "full": 175,
+ "total": 237,
+ "full": 183,
  "partial": 24,
  "unsupported": [
-  {
-   "src": "tests/test_starter.py:27:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `StarterStore` has no rule"
-  },
   {
    "src": "tests/test_starter.py:28:12",
    "node": "Call",
@@ -31,40 +25,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_starter.py:31:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "tests/test_starter.py:32:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `StarterStore` has no rule"
-  },
-  {
    "src": "tests/test_starter.py:33:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_starter.py:37:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `StarterStore` has no rule"
-  },
-  {
    "src": "tests/test_starter.py:38:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_starter.py:39:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `unclaim` has no rule"
   },
   {
    "src": "tests/test_starter.py:40:12",

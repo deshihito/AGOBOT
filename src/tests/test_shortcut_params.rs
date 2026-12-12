@@ -2173,12 +2173,12 @@ impl ShortcutStorageV2Test {
     }
     pub async fn test_add_stores_params_separately_from_action(&mut self) {
         let mut store = MemoryStore::new();
-        let mut item = (shortcuts.add(
+        let mut item = (crate::core::general::shortcut_settings::add(
             store,
             1,
             2,
-            "エコー3秒",
-            serde_json::Value::Object(
+            "エコー3秒".to_string(),
+            &(serde_json::Value::Object(
                 vec![
                     (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
                     (
@@ -2188,7 +2188,12 @@ impl ShortcutStorageV2Test {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
+            Some(serde_json::Value::Object(
+                vec![(("delay").to_string(), serde_json::to_value(&(3)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            )),
         ))
         .await;
         todo!(
@@ -2197,19 +2202,19 @@ impl ShortcutStorageV2Test {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut rows = shortcuts.for_user(store, 1, 2);
+        let mut rows = crate::core::general::shortcut_settings::for_user(store, 1, 2);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_add_without_params_keeps_legacy_shape(&mut self) {
         let mut store = MemoryStore::new();
-        let mut item = (shortcuts.add(
+        let mut item = (crate::core::general::shortcut_settings::add(
             store,
             1,
             2,
-            "状態",
-            serde_json::Value::Object(
+            "状態".to_string(),
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("root").to_string(),
@@ -2222,7 +2227,8 @@ impl ShortcutStorageV2Test {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
+            { None },
         ))
         .await;
         todo!(
@@ -2231,12 +2237,12 @@ impl ShortcutStorageV2Test {
     }
     pub async fn test_update_params_replace_clear_and_preserve(&mut self) {
         let mut store = MemoryStore::new();
-        let mut item = (shortcuts.add(
+        let mut item = (crate::core::general::shortcut_settings::add(
             store,
             1,
             2,
-            "チェンジャー",
-            serde_json::Value::Object(
+            "チェンジャー".to_string(),
+            &(serde_json::Value::Object(
                 vec![
                     (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
                     (
@@ -2246,21 +2252,63 @@ impl ShortcutStorageV2Test {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
+            Some(serde_json::Value::Object(
+                vec![(("pitch").to_string(), serde_json::to_value(&(2)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            )),
         ))
         .await;
-        (shortcuts.update(store, 1, 2, item["id"])).await;
-        let mut row = shortcuts.for_user(store, 1, 2)[0 as usize];
+        (crate::core::general::shortcut_settings::update(
+            store,
+            1,
+            2,
+            item["id"],
+            { None },
+            { None },
+            Some(serde_json::Value::Object(
+                vec![
+                    (("pitch").to_string(), serde_json::to_value(&(5)).unwrap()),
+                    (
+                        ("buffer_ms").to_string(),
+                        serde_json::to_value(&(100)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        ))
+        .await;
+        let mut row = crate::core::general::shortcut_settings::for_user(store, 1, 2)[0 as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (shortcuts.update(store, 1, 2, item["id"])).await;
-        row = shortcuts.for_user(store, 1, 2)[0 as usize];
+        (crate::core::general::shortcut_settings::update(
+            store,
+            1,
+            2,
+            item["id"],
+            Some("改名".to_string()),
+            { None },
+            { None },
+        ))
+        .await;
+        row = crate::core::general::shortcut_settings::for_user(store, 1, 2)[0 as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (shortcuts.update(store, 1, 2, item["id"])).await;
-        row = shortcuts.for_user(store, 1, 2)[0 as usize];
+        (crate::core::general::shortcut_settings::update(
+            store,
+            1,
+            2,
+            item["id"],
+            { None },
+            { None },
+            Some(serde_json::Value::Object(vec![].into_iter().collect())),
+        ))
+        .await;
+        row = crate::core::general::shortcut_settings::for_user(store, 1, 2)[0 as usize];
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
@@ -2268,12 +2316,12 @@ impl ShortcutStorageV2Test {
     pub async fn test_add_rejects_invalid_vc_params(&mut self) {
         let mut store = MemoryStore::new();
         let __ut_res_0 = __xlate_catch_future(async {
-            (shortcuts.add(
+            (crate::core::general::shortcut_settings::add(
                 store,
                 1,
                 2,
-                "x",
-                serde_json::Value::Object(
+                "x".to_string(),
+                &(serde_json::Value::Object(
                     vec![
                         (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
                         (
@@ -2283,7 +2331,12 @@ impl ShortcutStorageV2Test {
                     ]
                     .into_iter()
                     .collect(),
-                ),
+                )),
+                Some(serde_json::Value::Object(
+                    vec![(("delay").to_string(), serde_json::to_value(&(100)).unwrap())]
+                        .into_iter()
+                        .collect(),
+                )),
             ))
             .await;
         })
@@ -2297,12 +2350,12 @@ impl ShortcutStorageV2Test {
             None,
         );
         let __ut_res_1 = __xlate_catch_future(async {
-            (shortcuts.add(
+            (crate::core::general::shortcut_settings::add(
                 store,
                 1,
                 2,
-                "x",
-                serde_json::Value::Object(
+                "x".to_string(),
+                &(serde_json::Value::Object(
                     vec![
                         (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
                         (
@@ -2312,7 +2365,12 @@ impl ShortcutStorageV2Test {
                     ]
                     .into_iter()
                     .collect(),
-                ),
+                )),
+                Some(serde_json::Value::Object(
+                    vec![(("speed").to_string(), serde_json::to_value(&(1)).unwrap())]
+                        .into_iter()
+                        .collect(),
+                )),
             ))
             .await;
         })
@@ -2326,12 +2384,12 @@ impl ShortcutStorageV2Test {
             None,
         );
         let __ut_res_2 = __xlate_catch_future(async {
-            (shortcuts.add(
+            (crate::core::general::shortcut_settings::add(
                 store,
                 1,
                 2,
-                "x",
-                serde_json::Value::Object(
+                "x".to_string(),
+                &(serde_json::Value::Object(
                     vec![
                         (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
                         (
@@ -2341,7 +2399,15 @@ impl ShortcutStorageV2Test {
                     ]
                     .into_iter()
                     .collect(),
-                ),
+                )),
+                Some(serde_json::Value::Object(
+                    vec![(
+                        ("lyrics").to_string(),
+                        serde_json::to_value(&(123)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
             ))
             .await;
         })
@@ -2360,12 +2426,12 @@ impl ShortcutStorageV2Test {
     }
     pub async fn test_game_params_are_not_spec_validated(&mut self) {
         let mut store = MemoryStore::new();
-        let mut item = (shortcuts.add(
+        let mut item = (crate::core::general::shortcut_settings::add(
             store,
             1,
             2,
-            "ウノ",
-            serde_json::Value::Object(
+            "ウノ".to_string(),
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("root").to_string(),
@@ -2378,7 +2444,21 @@ impl ShortcutStorageV2Test {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
+            Some(serde_json::Value::Object(
+                vec![
+                    (
+                        ("wordlist").to_string(),
+                        serde_json::to_value(&("standard")).unwrap(),
+                    ),
+                    (
+                        ("anything").to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
         ))
         .await;
         todo!(
@@ -2762,7 +2842,7 @@ impl ExecuteShortcutParamsTest {
             .into_iter()
             .collect(),
         );
-        let mut result = (cog.execute_shortcut(_message(10), item)).await;
+        let mut result = (cog.execute_shortcut(_message(10), item, ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2811,7 +2891,7 @@ impl ExecuteShortcutParamsTest {
             .into_iter()
             .collect(),
         );
-        let mut result = (cog.execute_shortcut(_message(10), item)).await;
+        let mut result = (cog.execute_shortcut(_message(10), item, ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2848,7 +2928,7 @@ impl ExecuteShortcutParamsTest {
             .into_iter()
             .collect(),
         );
-        (cog.execute_shortcut(_message(10), item)).await;
+        (cog.execute_shortcut(_message(10), item, ())).await;
         let (mut _args, mut kwargs) = hub.get_attr("dispatch_voice_action").call_args;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2897,7 +2977,7 @@ impl ExecuteShortcutParamsTest {
             .into_iter()
             .collect(),
         );
-        let mut result = (cog.execute_shortcut(_message(10), item)).await;
+        let mut result = (cog.execute_shortcut(_message(10), item, ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2952,7 +3032,7 @@ impl ExecuteShortcutParamsTest {
             .into_iter()
             .collect(),
         );
-        (cog.execute_shortcut(_message(10), item)).await;
+        (cog.execute_shortcut(_message(10), item, ())).await;
         let (mut _args, mut kwargs) = hub.get_attr("start_game").call_args;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

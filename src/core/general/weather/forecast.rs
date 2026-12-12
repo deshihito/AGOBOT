@@ -385,11 +385,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -955,6 +987,8 @@ pub struct AreaForecast {
     pub publishing_office: String,
     pub report_datetime: Option<__XlateDatetime>,
     pub fetched_at: __XlateDatetime,
+    pub days: Vec<DayForecast>,
+    pub weekly: Vec<WeeklyDay>,
 }
 impl std::fmt::Display for AreaForecast {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -988,6 +1022,10 @@ impl std::fmt::Display for AreaForecast {
         write!(__f, "report_datetime={:?}", self.report_datetime)?;
         write!(__f, ", ")?;
         write!(__f, "fetched_at={:?}", self.fetched_at)?;
+        write!(__f, ", ")?;
+        write!(__f, "days={:?}", self.days)?;
+        write!(__f, ", ")?;
+        write!(__f, "weekly={:?}", self.weekly)?;
         write!(__f, ")")
     }
 }
@@ -999,6 +1037,8 @@ impl AreaForecast {
         publishing_office: String,
         report_datetime: Option<__XlateDatetime>,
         fetched_at: __XlateDatetime,
+        days: Vec<DayForecast>,
+        weekly: Vec<WeeklyDay>,
     ) -> Self {
         Self {
             office_code,
@@ -1007,10 +1047,10 @@ impl AreaForecast {
             publishing_office,
             report_datetime,
             fetched_at,
+            days,
+            weekly,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/weather/forecast.py:70:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/weather/forecast.py:71:4)
 }
 
 pub fn weather_kind(weather_code: Option<String>) -> String {
@@ -1495,7 +1535,23 @@ pub fn parse_forecast(
             _tmax,
         ));
     }
-    AreaForecast::new()
+    AreaForecast::new(
+        format!("{}", office_code),
+        area_name,
+        point_name.to_string(),
+        __str_of(&{
+            let __v = (__get(&short, "publishingOffice")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        }),
+        _parse_dt(__get(&short, "reportDatetime")),
+        fetched_at,
+        days.iter().cloned().collect::<Vec<_>>(),
+        weekly.iter().cloned().collect::<Vec<_>>(),
+    )
 }
 
 // UNIMPLEMENTED: function `_parse_weekly` has unannotated parameter(s): report (core/general/weather/forecast.py:254:0)

@@ -2,8 +2,8 @@
  "source": "tests/test_messages.py",
  "from": "python",
  "to": "rust",
- "total": 147,
- "full": 125,
+ "total": 146,
+ "full": 126,
  "partial": 9,
  "unsupported": [
   {
@@ -11,18 +11,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_messages.py:89:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_messages.py:89:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_user_content` has no rule"
   },
   {
    "src": "tests/test_messages.py:106:8",

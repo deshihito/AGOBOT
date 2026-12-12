@@ -2,8 +2,8 @@
  "source": "core/game/wirecut/cog.py",
  "from": "python",
  "to": "rust",
- "total": 239,
- "full": 199,
+ "total": 243,
+ "full": 210,
  "partial": 9,
  "unsupported": [
   {
@@ -43,52 +43,16 @@
    "reason": "function board_slots: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/wirecut/cog.py:62:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `remaining_numbers` has no rule"
-  },
-  {
    "src": "core/game/wirecut/cog.py:63:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
-   "src": "core/game/wirecut/cog.py:63:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:63:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_wirecut_board` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/game/wirecut/cog.py:68:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function board_file: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:74:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `remaining_numbers` has no rule"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:76:45",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rack` has no rule"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:76:65",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_cut` has no rule"
   },
   {
    "src": "core/game/wirecut/cog.py:84:0",
@@ -173,12 +137,6 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (pos) escape into enclosing scope"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:288:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rack` has no rule"
   },
   {
    "src": "core/game/wirecut/cog.py:292:4",

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 526,
- "full": 417,
+ "full": 432,
  "partial": 44,
  "unsupported": [
   {
@@ -37,12 +37,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_poker_table.py:34:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
-  },
-  {
    "src": "tests/test_poker_table.py:35:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -61,28 +55,10 @@
    "reason": "unknown function `BettingRound` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_poker_table.py:41:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
-  },
-  {
    "src": "tests/test_poker_table.py:42:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:43:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:44:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
   },
   {
    "src": "tests/test_poker_table.py:45:8",
@@ -103,24 +79,6 @@
    "reason": "unknown function `BettingRound` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_poker_table.py:52:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:53:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:54:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
-  },
-  {
    "src": "tests/test_poker_table.py:55:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -131,12 +89,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:57:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
   },
   {
    "src": "tests/test_poker_table.py:58:8",
@@ -151,12 +103,6 @@
    "reason": "unknown function `BettingRound` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_poker_table.py:63:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
-  },
-  {
    "src": "tests/test_poker_table.py:65:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -167,18 +113,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `BettingRound` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_poker_table.py:70:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:71:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
   },
   {
    "src": "tests/test_poker_table.py:72:8",
@@ -197,12 +131,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `BettingRound` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_poker_table.py:78:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
   },
   {
    "src": "tests/test_poker_table.py:83:24",
@@ -371,24 +299,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_poker_table.py:247:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:248:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:249:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
   },
   {
    "src": "tests/test_poker_table.py:251:12",

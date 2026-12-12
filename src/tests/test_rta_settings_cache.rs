@@ -2131,8 +2131,8 @@ impl SettingsCacheTtlTest {
     }
     pub fn test_put_then_get_hits_within_ttl(&mut self) {
         let mut bare = _Bare::new();
-        bare.__base._cache_put(bare._enabled_cache, "1", false);
-        let (mut hit, mut value) = bare.__base._cache_get(bare._enabled_cache, "1");
+        bare._cache_put(bare._enabled_cache, "1", false);
+        let (mut hit, mut value) = bare._cache_get(bare._enabled_cache, "1");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -2147,7 +2147,7 @@ impl SettingsCacheTtlTest {
             )),
         )
         .unwrap();
-        let (mut hit, _) = bare.__base._cache_get(bare._enabled_cache, "1");
+        let (mut hit, _) = bare._cache_get(bare._enabled_cache, "1");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2157,12 +2157,12 @@ impl SettingsCacheTtlTest {
         bare._enabled_cache["9"] =
             serde_json::to_value(&((false, __xlate_monotonic() - 3600.0))).unwrap();
         __xlate_assert_false(
-            __XlatePyVal::Bool((bare.__base._enabled_cached(9))),
+            __XlatePyVal::Bool((bare._enabled_cached(9))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((bare.__base._enabled_cached(12345))),
+            __XlatePyVal::Bool((bare._enabled_cached(12345))),
             self.__base.long_message,
             None,
         );

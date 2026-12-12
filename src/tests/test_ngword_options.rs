@@ -2789,11 +2789,11 @@ impl CharLogicTest {
         }
     }
     pub fn test_game_options(&mut self) {
-        let mut g = crate::core::support::ngword::cog::NGGame::new(1, 1, 1, 10, "char");
+        let mut g = crate::core::support::ngword::cog::NGGame::new(1, 1, 1, 10, "char".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut bad = crate::core::support::ngword::cog::NGGame::new(1, 1, 1, 7, "x");
+        let mut bad = crate::core::support::ngword::cog::NGGame::new(1, 1, 1, 7, "x".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3020,7 +3020,13 @@ impl HubOptionsTest {
             "get_cog".to_string(),
             serde_json::to_value(&(|name| if name == "NGWord" { FakeNG() } else { () })).unwrap(),
         )]));
-        let mut view = game.GameDetailView(hub, "ngword");
+        let mut view = crate::core::game::hub::cog::GameDetailView::new(
+            hub,
+            "ngword".to_string(),
+            false,
+            { None },
+            { None },
+        );
         let mut message = FakeMessage::new(
             channel,
             {
@@ -3137,7 +3143,13 @@ impl HubOptionsTest {
         );
     }
     pub fn test_other_games_have_no_ng_selects(&mut self) {
-        let mut view = game.GameDetailView(__XlateNamespace::new(vec![]), "uno");
+        let mut view = crate::core::game::hub::cog::GameDetailView::new(
+            __XlateNamespace::new(vec![]),
+            "uno".to_string(),
+            false,
+            { None },
+            { None },
+        );
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (view.children.into_iter().any(|c| {

@@ -2,8 +2,8 @@
  "source": "tests/test_public_share.py",
  "from": "python",
  "to": "rust",
- "total": 238,
- "full": 194,
+ "total": 246,
+ "full": 207,
  "partial": 10,
  "unsupported": [
   {
@@ -31,34 +31,10 @@
    "reason": "function `fake_interaction` has unannotated parameter(s): user_id, with_channel"
   },
   {
-   "src": "tests/test_public_share.py:46:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `PublicShareView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_public_share.py:49:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_public_share.py:50:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_public_share.py:54:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `PublicShareView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_public_share.py:56:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_public_share.py:58:8",
@@ -67,16 +43,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_public_share.py:62:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `PublicShareView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_public_share.py:64:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_public_share.py:65:8",

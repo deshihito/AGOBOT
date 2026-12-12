@@ -753,11 +753,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -3041,7 +3073,12 @@ impl ThemeForLangTest {
         __errs
     }
     pub fn test_same_topic_index_across_languages(&mut self) {
-        let mut ja = themes.theme_for("雑談部屋", __data_DAY(), "ja");
+        let mut ja = crate::core::vc::globalvc::themes::theme_for(
+            "雑談部屋".to_string(),
+            __data_DAY(),
+            Some("ja".to_string()),
+            { None },
+        );
         let mut index = {
             let __v = ja;
             match themes.THEME_POOL.iter().position(|__x| __x == &__v) {
@@ -3050,14 +3087,64 @@ impl ThemeForLangTest {
             }
         };
         for (code, pool) in themes.THEME_POOLS.iter() {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    (crate::core::vc::globalvc::themes::theme_for(
+                        "雑談部屋".to_string(),
+                        __data_DAY(),
+                        Some(code),
+                        { None },
+                    ))
+                    .to_string(),
+                ),
+                __XlatePyVal::Str((__xlate_index(&pool, index as i64)).to_string()),
+                self.__base.long_message,
+                Some(format!("{}", code)),
+            );
         }
     }
     pub fn test_default_lang_is_ja_compatible(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "雑談部屋".to_string(),
+                    __data_DAY(),
+                    Some("ja".to_string()),
+                    { None },
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "雑談部屋".to_string(),
+                    __data_DAY(),
+                    Some("ja".to_string()),
+                    { None },
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "雑談部屋".to_string(),
+                    __data_DAY(),
+                    Some("ja".to_string()),
+                    { None },
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::List(
+                (themes.THEME_POOL)
+                    .iter()
+                    .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_rotation_cycles_each_language_pool(&mut self) {
         for (code, pool) in themes.THEME_POOLS.iter() {
@@ -3065,19 +3152,55 @@ impl ThemeForLangTest {
                 .collect::<Vec<i64>>()
                 .iter()
                 .map(|i| {
-                    themes.theme_for(
-                        "部屋",
+                    crate::core::vc::globalvc::themes::theme_for(
+                        "部屋".to_string(),
                         ((__data_DAY()) + (__XlateTimedelta::from_parts(*i, 0, 0, 0, 0, 0, 0))),
-                        code,
+                        Some(code),
+                        { None },
                     )
                 })
                 .collect::<Vec<_>>();
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __xlate_py_set_of(__XlatePyVal::List(
+                    (seen)
+                        .iter()
+                        .map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string()))
+                        .collect(),
+                )),
+                __xlate_py_set_of(__XlatePyVal::List(
+                    (pool)
+                        .iter()
+                        .map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string()))
+                        .collect(),
+                )),
+                self.__base.long_message,
+                Some(format!("{}", code)),
+            );
         }
     }
     pub fn test_explicit_pool_still_wins(&mut self) {
         let mut custom = ("A".to_string(), "B".to_string(), "C".to_string());
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(
+                (crate::core::vc::globalvc::themes::theme_for(
+                    "部屋".to_string(),
+                    __data_DAY(),
+                    Some("en".to_string()),
+                    custom,
+                ))
+                .to_string(),
+            ),
+            {
+                let __pyt_14 = (custom);
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_14.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_14.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_14.2).to_string()),
+                ])
+            },
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3131,8 +3254,9 @@ impl RotateByRoomLanguageTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        voice_restore
-            .reset_store(std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"));
+        crate::core::vc::voice_restore::reset_store(
+            std::path::PathBuf::from(self.tmp.name()).join("voice_restore.json"),
+        );
         rooms_mod.ROOMS.clear();
     }
     pub fn tearDown(&mut self) {
@@ -3146,7 +3270,7 @@ impl RotateByRoomLanguageTest {
         self._add_auto_room("en-room", "en");
         self._add_auto_room("ko-room", "ko");
         self._add_auto_room("legacy-room", "");
-        rooms_mod.rotate_room_themes();
+        crate::core::vc::globalvc::rooms::rotate_room_themes(());
         __xlate_assert_in(
             __XlatePyVal::Str(
                 (rooms_mod
@@ -3164,7 +3288,7 @@ impl RotateByRoomLanguageTest {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
                     .clone())
                 .iter()
-                .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
                 .collect(),
             ),
             self.__base.long_message,
@@ -3187,7 +3311,7 @@ impl RotateByRoomLanguageTest {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ko")))
                     .clone())
                 .iter()
-                .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
+                .map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string()))
                 .collect(),
             ),
             self.__base.long_message,
@@ -3206,7 +3330,7 @@ impl RotateByRoomLanguageTest {
             __XlatePyVal::List(
                 (themes.THEME_POOL)
                     .iter()
-                    .map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string()))
+                    .map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string()))
                     .collect(),
             ),
             self.__base.long_message,

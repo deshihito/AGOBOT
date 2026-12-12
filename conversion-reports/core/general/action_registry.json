@@ -2,9 +2,9 @@
  "source": "core/general/action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 935,
- "full": 858,
- "partial": 60,
+ "total": 917,
+ "full": 839,
+ "partial": 59,
  "unsupported": [
   {
    "src": "core/general/action_registry.py:184:4",
@@ -61,6 +61,12 @@
    "reason": "function `_check_param_range` has unannotated parameter(s): param"
   },
   {
+   "src": "core/general/action_registry.py:371:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
    "src": "core/general/action_registry.py:382:8",
    "node": "MethodCall",
    "rule": null,
@@ -71,6 +77,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `build_general_actions` has unannotated parameter(s): general_actions, general_genres"
+  },
+  {
+   "src": "core/general/action_registry.py:577:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/action_registry.py:581:0",
@@ -409,12 +421,6 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": ":0:0",

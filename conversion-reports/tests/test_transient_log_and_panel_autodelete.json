@@ -2,8 +2,8 @@
  "source": "tests/test_transient_log_and_panel_autodelete.py",
  "from": "python",
  "to": "rust",
- "total": 412,
- "full": 319,
+ "total": 413,
+ "full": 321,
  "partial": 41,
  "unsupported": [
   {
@@ -245,12 +245,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:205:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `edit_panel_v2` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:206:8",

@@ -440,7 +440,14 @@ pub fn _key_attempt_order() -> Vec<(i64, String)> {
         return vec![];
     }
     let mut now = __xlate_monotonic();
-    let mut indexed = enumerate(keys).iter().cloned().collect::<Vec<_>>();
+    let mut indexed = keys
+        .iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 1, __x.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>();
     let mut available = indexed
         .iter()
         .filter_map(|__comp_item| {

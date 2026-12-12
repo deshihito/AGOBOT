@@ -3224,7 +3224,7 @@ impl PublicResolverTest {
     }
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_web_search.py:193:4)
     pub async fn test_rejects_private_ip_from_actual_connector_resolution(&mut self) {
-        let mut resolver = web_search.PublicResolver();
+        let mut resolver = crate::core::general::web_search::PublicResolver::new();
         resolver._resolver = todo!("UNIMPLEMENTED: TestCase method `Resolver` is unsupported");
         let __ut_res_0 = __xlate_catch_future(async {
             (resolver.resolve("attacker.example", 80, socket.AF_INET)).await;
@@ -3241,7 +3241,7 @@ impl PublicResolverTest {
         resolver.close();
     }
     pub async fn test_accepts_public_ip_from_actual_connector_resolution(&mut self) {
-        let mut resolver = web_search.PublicResolver();
+        let mut resolver = crate::core::general::web_search::PublicResolver::new();
         let mut records = vec![serde_json::Value::Object(
             vec![
                 (

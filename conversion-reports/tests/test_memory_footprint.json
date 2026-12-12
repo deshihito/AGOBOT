@@ -2,8 +2,8 @@
  "source": "tests/test_memory_footprint.py",
  "from": "python",
  "to": "rust",
- "total": 313,
- "full": 243,
+ "total": 359,
+ "full": 302,
  "partial": 16,
  "unsupported": [
   {
@@ -29,6 +29,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.member_access` has unresolved symbol(s): build_intents, get_or_fetch_member, list_all_members"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:40:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_memory_footprint.py:43:12",
@@ -221,90 +227,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_async_value` has unannotated parameter(s): value"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:148:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:148:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:151:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:155:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:155:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:159:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:160:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:161:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:167:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:167:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `collect_snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:168:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:169:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:170:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:171:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_memory_footprint.py:176:8",

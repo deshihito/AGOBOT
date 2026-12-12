@@ -2,243 +2,21 @@
  "source": "tests/test_garden.py",
  "from": "python",
  "to": "rust",
- "total": 888,
- "full": 821,
- "partial": 22,
+ "total": 622,
+ "full": 604,
+ "partial": 11,
  "unsupported": [
   {
-   "src": "tests/test_garden.py:146:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
+   "src": "tests/test_garden.py:142:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_garden.py:146:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GardenStore` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:152:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:154:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:155:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:156:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GardenStore` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:157:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:158:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:159:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:161:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:164:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `plant` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:165:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:166:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:167:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:168:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:169:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:172:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `plant` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:173:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:174:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:175:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:176:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:177:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:186:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GardenStore` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:187:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:191:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GardenStore` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:192:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:203:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_garden.py:203:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GardenStore` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:205:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.garden.cog` has unresolved symbol(s): GardenView"
-  },
-  {
-   "src": "tests/test_garden.py:206:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GardenView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_garden.py:207:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:208:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `refresh` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:214:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_garden.py:224:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `plant` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:225:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:226:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `refresh` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:232:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `plant` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:233:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load` has no rule"
-  },
-  {
-   "src": "tests/test_garden.py:234:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `refresh` has no rule"
+   "src": "tests/test_garden.py:200:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
    "src": "tests/test_garden.py:259:8",
@@ -251,12 +29,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:273:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_garden.py:274:8",
@@ -309,46 +81,10 @@
    "reason": "module-level data `DAY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "tests/test_garden.py:144:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_garden.py:180:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
    "src": "tests/test_garden.py:195:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_garden.py:202:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_garden.py:213:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `labels` inferred as `Vec<()>`"
-  },
-  {
-   "src": "tests/test_garden.py:214:15",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_garden.py:230:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
    "src": "tests/test_garden.py:241:4",

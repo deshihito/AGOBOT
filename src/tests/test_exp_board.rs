@@ -2272,7 +2272,11 @@ impl AggregationTest {
         __errs
     }
     pub fn test_general_sort_uses_level_then_total(&mut self) {
-        let mut rows = board.build_rows(sample_data(), "general", 100);
+        let mut rows = crate::core::general::exp::exp_board::build_rows(
+            sample_data(),
+            "general".to_string(),
+            100,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2284,7 +2288,11 @@ impl AggregationTest {
         );
     }
     pub fn test_chat_sort_uses_chat_exp(&mut self) {
-        let mut rows = board.build_rows(sample_data(), "chat", 100);
+        let mut rows = crate::core::general::exp::exp_board::build_rows(
+            sample_data(),
+            "chat".to_string(),
+            100,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2296,13 +2304,15 @@ impl AggregationTest {
         );
     }
     pub fn test_vc_sort_uses_vc_exp(&mut self) {
-        let mut rows = board.build_rows(sample_data(), "vc", 100);
+        let mut rows =
+            crate::core::general::exp::exp_board::build_rows(sample_data(), "vc".to_string(), 100);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_global_merges_guilds(&mut self) {
-        let mut rows = board.build_rows(sample_data(), "chat", ());
+        let mut rows =
+            crate::core::general::exp::exp_board::build_rows(sample_data(), "chat".to_string(), ());
         let mut by_id = rows
             .into_iter()
             .map(|r| (r["user_id"], r))
@@ -2318,7 +2328,11 @@ impl AggregationTest {
         );
     }
     pub fn test_unknown_axis_falls_back_to_general(&mut self) {
-        let mut rows = board.build_rows(sample_data(), "bogus", 100);
+        let mut rows = crate::core::general::exp::exp_board::build_rows(
+            sample_data(),
+            "bogus".to_string(),
+            100,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2328,7 +2342,11 @@ impl AggregationTest {
             let __t = (crate::core::general::exp::exp_board::AXES);
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            for row in board.build_rows(sample_data(), axis, 100) {
+            for row in crate::core::general::exp::exp_board::build_rows(
+                sample_data(),
+                axis.to_string(),
+                100,
+            ) {
                 todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
             }
@@ -2416,10 +2434,16 @@ impl PaginateTest {
             .into_iter()
             .collect(),
         );
-        self.rows = Some(serde_json::to_value(&(board.build_rows(data, "chat", 1))).unwrap());
+        self.rows = Some(
+            serde_json::to_value(
+                &(crate::core::general::exp::exp_board::build_rows(data, "chat".to_string(), 1)),
+            )
+            .unwrap(),
+        );
     }
     pub fn test_pages_of_ten(&mut self) {
-        let (mut page0, mut total, mut idx) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let (mut page0, mut total, mut idx) =
+            crate::core::general::exp::exp_board::paginate(self.rows, 0, 10);
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Int(((page0).len() as i64) as i128),
@@ -2434,7 +2458,8 @@ impl PaginateTest {
             self.__base.long_message,
             None,
         );
-        let (mut page2, _, mut idx2) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let (mut page2, _, mut idx2) =
+            crate::core::general::exp::exp_board::paginate(self.rows, 2, 10);
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Int(((page2).len() as i64) as i128),
@@ -2449,14 +2474,16 @@ impl PaginateTest {
         );
     }
     pub fn test_page_clamped(&mut self) {
-        let (mut _rows, mut _total, mut idx) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let (mut _rows, mut _total, mut idx) =
+            crate::core::general::exp::exp_board::paginate(self.rows, 99, 10);
         __xlate_assert_eq(
             __XlatePyVal::Int((idx) as i128),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
             None,
         );
-        let (mut _rows, mut _total, mut idx) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let (mut _rows, mut _total, mut idx) =
+            crate::core::general::exp::exp_board::paginate(self.rows, -3, 10);
         __xlate_assert_eq(
             __XlatePyVal::Int((idx) as i128),
             __XlatePyVal::Int((0) as i128),
@@ -2465,7 +2492,8 @@ impl PaginateTest {
         );
     }
     pub fn test_empty_rows(&mut self) {
-        let (mut page, mut total, mut idx) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let (mut page, mut total, mut idx) =
+            crate::core::general::exp::exp_board::paginate(vec![], 0, 10);
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::List(
@@ -2537,11 +2565,19 @@ impl RivalTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.rows =
-            Some(serde_json::to_value(&(board.build_rows(sample_data(), "chat", 100))).unwrap());
+        self.rows = Some(
+            serde_json::to_value(
+                &(crate::core::general::exp::exp_board::build_rows(
+                    sample_data(),
+                    "chat".to_string(),
+                    100,
+                )),
+            )
+            .unwrap(),
+        );
     }
     pub fn test_middle_user_has_rival_above(&mut self) {
-        let mut info = board.rival_info(self.rows, 2);
+        let mut info = crate::core::general::exp::exp_board::rival_info(self.rows, 2);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2553,7 +2589,7 @@ impl RivalTest {
         );
     }
     pub fn test_top_user_has_no_rival(&mut self) {
-        let mut info = board.rival_info(self.rows, 1);
+        let mut info = crate::core::general::exp::exp_board::rival_info(self.rows, 1);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2573,8 +2609,12 @@ impl RivalTest {
         );
     }
     pub fn test_general_gap_uses_total_exp(&mut self) {
-        let mut rows = board.build_rows(sample_data(), "general", 100);
-        let mut info = board.rival_info(rows, 1);
+        let mut rows = crate::core::general::exp::exp_board::build_rows(
+            sample_data(),
+            "general".to_string(),
+            100,
+        );
+        let mut info = crate::core::general::exp::exp_board::rival_info(rows, 1);
         let mut above = rows[0 as usize];
         let mut me = rows[1 as usize];
         todo!(
@@ -2637,8 +2677,16 @@ impl RenderTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.rows =
-            Some(serde_json::to_value(&(board.build_rows(sample_data(), "general", 100))).unwrap());
+        self.rows = Some(
+            serde_json::to_value(
+                &(crate::core::general::exp::exp_board::build_rows(
+                    sample_data(),
+                    "general".to_string(),
+                    100,
+                )),
+            )
+            .unwrap(),
+        );
         self.names = HashMap::from([
             (1, "さくら".to_string()),
             (2, "たろう".to_string()),
@@ -2646,7 +2694,16 @@ impl RenderTest {
         ]);
     }
     pub fn test_board_first_page_has_podium_layout(&mut self) {
-        let mut png = board.render_board_png(self.rows);
+        let mut png = crate::core::general::exp::exp_board::render_board_png(
+            self.rows,
+            "general".to_string(),
+            "サーバー内".to_string(),
+            0,
+            1,
+            self.names,
+            Some(serde_json::Value::Object(vec![].into_iter().collect())),
+            (),
+        );
         let mut img = Image.open(io.BytesIO(png));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2659,7 +2716,7 @@ impl RenderTest {
         );
     }
     pub fn test_board_later_page_and_missing_avatars(&mut self) {
-        let mut rows = board.build_rows(
+        let mut rows = crate::core::general::exp::exp_board::build_rows(
             serde_json::Value::Object(
                 vec![(
                     ("1").to_string(),
@@ -2694,11 +2751,26 @@ impl RenderTest {
                 .into_iter()
                 .collect(),
             ),
-            "chat",
+            "chat".to_string(),
             1,
         );
-        let (mut page_rows, mut total, _) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        let mut png = board.render_board_png(page_rows);
+        let (mut page_rows, mut total, _) =
+            crate::core::general::exp::exp_board::paginate(rows, 1, 10);
+        let mut png = crate::core::general::exp::exp_board::render_board_png(
+            page_rows,
+            "chat".to_string(),
+            "全体".to_string(),
+            1,
+            total,
+            Some(serde_json::Value::Object(vec![].into_iter().collect())),
+            HashMap::from([(
+                5,
+                vec![
+                    110u8, 111u8, 116u8, 45u8, 97u8, 110u8, 45u8, 105u8, 109u8, 97u8, 103u8, 101u8,
+                ],
+            )]),
+            (),
+        );
         let mut img = Image.open(io.BytesIO(png));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2708,7 +2780,16 @@ impl RenderTest {
         );
     }
     pub fn test_board_empty_rows(&mut self) {
-        let mut png = board.render_board_png(vec![]);
+        let mut png = crate::core::general::exp::exp_board::render_board_png(
+            vec![],
+            "vc".to_string(),
+            "全体".to_string(),
+            0,
+            1,
+            Some(serde_json::Value::Object(vec![].into_iter().collect())),
+            Some(serde_json::Value::Object(vec![].into_iter().collect())),
+            (),
+        );
         let mut img = Image.open(io.BytesIO(png));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

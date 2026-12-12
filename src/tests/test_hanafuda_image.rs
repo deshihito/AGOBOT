@@ -2726,13 +2726,13 @@ impl HanafudaRenderTest {
     pub fn test_all_48_render_and_deterministic(&mut self) {
         let (mut w, mut h) = crate::core::game::hub::board_image::hanafuda_size(88);
         for cid in 0..48 {
-            let mut data = render_hanafuda(cid);
+            let mut data = render_hanafuda(cid, 88);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub fn test_back_is_red_and_differs_from_faces(&mut self) {
-        let mut data = render_hanafuda(());
+        let mut data = render_hanafuda((), 88);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2746,7 +2746,7 @@ impl HanafudaRenderTest {
     }
     pub fn test_invalid_id(&mut self) {
         let __ut_res_0 = __xlate_catch(|| {
-            render_hanafuda(48);
+            render_hanafuda(48, 88);
         });
         let _ = __xlate_check_raises(
             __ut_res_0,
@@ -2777,7 +2777,7 @@ impl HanafudaRenderTest {
                 .collect::<std::collections::HashSet<_>>();
             let mut rendered = ids
                 .into_iter()
-                .map(|i| render_hanafuda(i))
+                .map(|i| render_hanafuda(i, 88))
                 .collect::<std::collections::HashSet<_>>();
             __xlate_assert_eq(
                 __XlatePyVal::Int(((rendered).len() as i64) as i128),
@@ -2812,7 +2812,7 @@ impl HanafudaRenderTest {
             __XlatePyVal::Int(
                 ((heads
                     .into_iter()
-                    .map(|i| render_hanafuda(i))
+                    .map(|i| render_hanafuda(i, 88))
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
             ),
@@ -2822,14 +2822,16 @@ impl HanafudaRenderTest {
         );
     }
     pub fn test_tanzaku_strip_colors(&mut self) {
-        let (mut r, mut g, mut b) = card_pixel(render_hanafuda(by_tag("redtan")), 0.125, 0.3, 88);
+        let (mut r, mut g, mut b) =
+            card_pixel(render_hanafuda(by_tag("redtan"), 88), 0.125, 0.3, 88);
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
-        let (mut r, mut g, mut b) = card_pixel(render_hanafuda(by_tag("bluetan")), 0.125, 0.3, 88);
+        let (mut r, mut g, mut b) =
+            card_pixel(render_hanafuda(by_tag("bluetan"), 88), 0.125, 0.3, 88);
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
@@ -2847,7 +2849,7 @@ impl HanafudaRenderTest {
             .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let (mut r, mut g, mut b) = card_pixel(render_hanafuda(plain), 0.125, 0.3, 88);
+        let (mut r, mut g, mut b) = card_pixel(render_hanafuda(plain, 88), 0.125, 0.3, 88);
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
@@ -2862,7 +2864,7 @@ impl HanafudaRenderTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            let (mut r, mut g, mut b) = card_pixel(render_hanafuda(by_tag(tag)), 0.5, 0.04, 88);
+            let (mut r, mut g, mut b) = card_pixel(render_hanafuda(by_tag(tag), 88), 0.5, 0.04, 88);
             todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
         }
@@ -2944,13 +2946,20 @@ impl HanafudaComposeTest {
             .iter()
             .cloned()
             .collect::<Vec<_>>();
-        let mut plain = render_hanafuda_hand(hand);
+        let mut plain = render_hanafuda_hand(
+            hand,
+            "あなたの手札",
+            88,
+            1024,
+            std::collections::HashSet::new(),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut highlighted = render_hanafuda_hand(hand);
+        let mut highlighted =
+            render_hanafuda_hand(hand, (), 88, 1024, std::collections::HashSet::from([0, 3]));
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
-        let mut one = render_hanafuda_hand(vec![0]);
+        let mut one = render_hanafuda_hand(vec![0], (), 88, 1024, std::collections::HashSet::new());
         let mut expected = std::cmp::max(
             120,
             (crate::core::game::hub::board_image::hanafuda_size(88)).0 + PAD * 2,
@@ -2959,7 +2968,10 @@ impl HanafudaComposeTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_cmp(
-            __XlatePyVal::Int(((render_hanafuda_hand(vec![])).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((render_hanafuda_hand(vec![], (), 88, 1024, std::collections::HashSet::new()))
+                    .len() as i64) as i128,
+            ),
             __XlatePyVal::Int((0) as i128),
             "greater",
             self.__base.long_message,
@@ -2978,7 +2990,7 @@ impl HanafudaComposeTest {
             ),
             (("あいて のカス（3枚）").to_string(), vec![10, 11, 46]),
         ];
-        let mut data = render_hanafuda_rows(rows);
+        let mut data = render_hanafuda_rows(rows, (), 60, 1024);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2987,22 +2999,33 @@ impl HanafudaComposeTest {
         );
         __xlate_assert_cmp(
             __XlatePyVal::Int(
-                ((render_hanafuda_rows(vec![("場の札".to_string(), vec![])])).len() as i64) as i128,
+                ((render_hanafuda_rows(vec![("場の札".to_string(), vec![])], (), 60, 1024)).len()
+                    as i64) as i128,
             ),
             __XlatePyVal::Int((0) as i128),
             "greater",
             self.__base.long_message,
             None,
         );
-        let mut single = render_hanafuda_rows(vec![("カス（3枚）".to_string(), vec![2, 6, 10])]);
-        let mut wrapped = render_hanafuda_rows(vec![(
-            "カス（24枚）".to_string(),
-            (20..44)
-                .collect::<Vec<i64>>()
-                .iter()
-                .cloned()
-                .collect::<Vec<_>>(),
-        )]);
+        let mut single = render_hanafuda_rows(
+            vec![("カス（3枚）".to_string(), vec![2, 6, 10])],
+            (),
+            60,
+            1024,
+        );
+        let mut wrapped = render_hanafuda_rows(
+            vec![(
+                "カス（24枚）".to_string(),
+                (20..44)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .cloned()
+                    .collect::<Vec<_>>(),
+            )],
+            (),
+            60,
+            1024,
+        );
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
@@ -3098,7 +3121,7 @@ impl KoikoiImageIntegrationTest {
             ],
             __XlateRandom::new_seeded(3),
         );
-        let mut rows = koikoi_cog.public_board_rows(r#match, _members());
+        let mut rows = crate::core::game::koikoi::cog::public_board_rows(r#match, _members());
         let mut shown =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
         let mut public = r#match
@@ -3207,7 +3230,10 @@ impl KoikoiImageIntegrationTest {
             __XlateRandom::new_seeded(3),
         );
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_hanafuda_image.py:155:8)
-        let mut rows = dict(koikoi_cog.public_board_rows(r#match, _members()));
+        let mut rows = dict(crate::core::game::koikoi::cog::public_board_rows(
+            r#match,
+            _members(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3243,7 +3269,7 @@ impl KoikoiImageIntegrationTest {
             ],
             __XlateRandom::new_seeded(3),
         );
-        let mut f = koikoi_cog.public_board_file(r#match, _members());
+        let mut f = crate::core::game::koikoi::cog::public_board_file(r#match, _members());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3286,7 +3312,7 @@ impl KoikoiImageIntegrationTest {
             .into_iter()
             .map(|c| CARDS[c]["month"])
             .collect::<std::collections::HashSet<_>>();
-        let mut base = koikoi_cog.hand_image_data(hand, months);
+        let mut base = crate::core::game::koikoi::cog::hand_image_data(hand, months);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3321,7 +3347,7 @@ impl KoikoiImageIntegrationTest {
             ],
             __XlateRandom::new_seeded(3),
         );
-        let mut f = koikoi_cog.hand_file(r#match, r#match.current);
+        let mut f = crate::core::game::koikoi::cog::hand_file(r#match, r#match.current);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

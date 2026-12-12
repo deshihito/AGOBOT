@@ -2080,7 +2080,7 @@ impl TestCodenamesPrivacy {
                 .collect::<Vec<_>>()
         };
         revealed[0 as usize] = true;
-        let mut cells = bi.codenames_public_cells(key, revealed);
+        let mut cells = crate::core::game::hub::board_image::codenames_public_cells(key, revealed);
         for (i, (kind, rev)) in cells
             .into_iter()
             .enumerate()
@@ -2095,7 +2095,7 @@ impl TestCodenamesPrivacy {
         }
     }
     pub fn test_key_cells_keep_all_kinds(&mut self) {
-        let mut cells = bi.codenames_key_cells(_key(), {
+        let mut cells = crate::core::game::hub::board_image::codenames_key_cells(_key(), {
             let __seq = (vec![false]);
             let __n = (25).max(0) as usize;
             __seq
@@ -2117,7 +2117,7 @@ impl TestCodenamesPrivacy {
         );
     }
     pub fn test_render_deterministic(&mut self) {
-        let mut cells = bi.codenames_public_cells(
+        let mut cells = crate::core::game::hub::board_image::codenames_public_cells(
             _key(),
             (0..25)
                 .collect::<Vec<i64>>()
@@ -2125,8 +2125,14 @@ impl TestCodenamesPrivacy {
                 .map(|i| __pymod(*i, 3) == 0)
                 .collect::<Vec<_>>(),
         );
-        let mut a = bi.render_codenames_board(_words(), cells);
-        let mut b = bi.render_codenames_board(_words(), cells.into_iter().collect::<Vec<_>>());
+        let mut a =
+            crate::core::game::hub::board_image::render_codenames_board(_words(), cells, 168, 84);
+        let mut b = crate::core::game::hub::board_image::render_codenames_board(
+            _words(),
+            cells.into_iter().collect::<Vec<_>>(),
+            168,
+            84,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2178,8 +2184,14 @@ impl TestRenderersDeterministic {
         __errs
     }
     pub fn test_bingo_board(&mut self) {
-        let mut a = bi.render_bingo_board(std::collections::HashSet::from([1, 16, 31, 46, 61, 75]));
-        let mut b = bi.render_bingo_board(std::collections::HashSet::from([75, 61, 46, 31, 16, 1]));
+        let mut a = crate::core::game::hub::board_image::render_bingo_board(
+            std::collections::HashSet::from([1, 16, 31, 46, 61, 75]),
+            44,
+        );
+        let mut b = crate::core::game::hub::board_image::render_bingo_board(
+            std::collections::HashSet::from([75, 61, 46, 31, 16, 1]),
+            44,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2271,11 +2283,12 @@ impl TestHoshiBoardPrivacy {
             .into_iter()
             .collect(),
         )];
-        let mut a = bi.render_hoshi_board(rows);
-        let mut b = bi.render_hoshi_board(vec![serde_json::to_value(
-            &(__xlate_index(&rows, 0 as i64)),
-        )
-        .unwrap_or(serde_json::Value::Null)]);
+        let mut a = crate::core::game::hub::board_image::render_hoshi_board(rows, { None });
+        let mut b = crate::core::game::hub::board_image::render_hoshi_board(
+            vec![serde_json::to_value(&(__xlate_index(&rows, 0 as i64)))
+                .unwrap_or(serde_json::Value::Null)],
+            { None },
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

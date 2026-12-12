@@ -2,8 +2,8 @@
  "source": "tests/test_panel_ack_race.py",
  "from": "python",
  "to": "rust",
- "total": 299,
- "full": 233,
+ "total": 297,
+ "full": 234,
  "partial": 24,
  "unsupported": [
   {
@@ -85,18 +85,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_ack_race.py:124:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_ack_race.py:124:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_safely_in_background` has no rule"
-  },
-  {
    "src": "tests/test_panel_ack_race.py:126:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -115,16 +103,10 @@
    "reason": "inheritance from MemoryStore is not supported in v1"
   },
   {
-   "src": "tests/test_panel_ack_race.py:137:15",
+   "src": "tests/test_panel_ack_race.py:138:46",
    "node": "Call",
    "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_ack_race.py:137:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_safely_in_background` has no rule"
+   "reason": "unknown function `BrokenStore` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_panel_ack_race.py:139:8",

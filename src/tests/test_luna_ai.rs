@@ -769,6 +769,50 @@ impl __XlateTempFile {
     }
 }
 
+struct __XlateEnvPatch {
+    saved: Vec<(String, String)>,
+}
+impl __XlateEnvPatch {
+    fn new(values: Vec<(String, String)>, clear: bool) -> Self {
+        let saved: Vec<(String, String)> = std::env::vars().collect();
+        if clear {
+            for (k, _) in &saved {
+                std::env::remove_var(k);
+            }
+        }
+        for (k, v) in &values {
+            std::env::set_var(k, v);
+        }
+        Self { saved }
+    }
+}
+fn __xlate_env_values(v: &serde_json::Value) -> Vec<(String, String)> {
+    let Some(obj) = v.as_object() else {
+        __xlate_raise(
+            "TypeError",
+            "patch.dict values must be a mapping".to_string(),
+        );
+    };
+    obj.iter()
+        .map(|(k, val)| {
+            let Some(s) = val.as_str() else {
+                __xlate_raise("TypeError", "str expected, not other type".to_string());
+            };
+            (k.clone(), s.to_string())
+        })
+        .collect()
+}
+impl Drop for __XlateEnvPatch {
+    fn drop(&mut self) {
+        let current: Vec<String> = std::env::vars().map(|(k, _)| k).collect();
+        for k in &current {
+            std::env::remove_var(k);
+        }
+        for (k, v) in &self.saved {
+            std::env::set_var(k, v);
+        }
+    }
+}
 fn __xlate_splitlines(__s: &str) -> Vec<String> {
     let mut __out: Vec<String> = Vec::new();
     let mut __cur = String::new();
@@ -3553,7 +3597,7 @@ impl ClassifyMessageTest {
                 }
             }
         };
-        todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
+        todo!("UNIMPLEMENTED: keyword arguments are not supported")
     }
     pub fn test_human_message_in_target_channel_triggers(&mut self) {
         __xlate_assert_eq(
@@ -3770,7 +3814,14 @@ impl GateStateTest {
     pub fn test_ok_by_default(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyt_19 = (todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+                let __pyt_19 = (crate::core::support::server_assist::features::luna_ai::gate_state(
+                    (),
+                    &(serde_json::to_value(&(vec![])).unwrap()),
+                    1000.0,
+                    8.0,
+                    120,
+                    3600.0,
+                ));
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_19.0).to_string()),
                     __XlatePyVal::Float(*(&__pyt_19.1)),
@@ -3785,7 +3836,15 @@ impl GateStateTest {
         );
     }
     pub fn test_cooldown(&mut self) {
-        let (mut state, mut wait) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let (mut state, mut wait) =
+            crate::core::support::server_assist::features::luna_ai::gate_state(
+                &(serde_json::to_value(&(1000.0)).unwrap()),
+                &(serde_json::to_value(&(vec![serde_json::to_value(&(1000.0)).unwrap()])).unwrap()),
+                1003.0,
+                8.0,
+                120,
+                3600.0,
+            );
         __xlate_assert_eq(
             __XlatePyVal::Str((state).to_string()),
             __XlatePyVal::Str(("cooldown").to_string()),
@@ -3803,7 +3862,25 @@ impl GateStateTest {
             self.__base.long_message,
             None,
         );
-        __xlate_assert_eq(__XlatePyVal::Str(((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).0).to_string()), __XlatePyVal::Str(("ok").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((crate::core::support::server_assist::features::luna_ai::gate_state(
+                    &(serde_json::to_value(&(1000.0)).unwrap()),
+                    &(serde_json::to_value(&(vec![serde_json::to_value(&(1000.0)).unwrap()]))
+                        .unwrap()),
+                    1000.0
+                        + crate::core::support::server_assist::features::luna_ai::COOLDOWN_SECONDS,
+                    8.0,
+                    120,
+                    3600.0,
+                ))
+                .0)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("ok").to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_hourly_cap(&mut self) {
         let mut times = {
@@ -3817,7 +3894,15 @@ impl GateStateTest {
                 .take(__seq.len() * __n)
                 .collect::<Vec<_>>()
         };
-        let (mut state, mut _wait) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let (mut state, mut _wait) =
+            crate::core::support::server_assist::features::luna_ai::gate_state(
+                &(serde_json::to_value(&(0.0)).unwrap()),
+                &(serde_json::to_value(&(times)).unwrap()),
+                1001.0,
+                8.0,
+                120,
+                3600.0,
+            );
         __xlate_assert_eq(
             __XlatePyVal::Str((state).to_string()),
             __XlatePyVal::Str(("cap").to_string()),
@@ -3841,12 +3926,61 @@ impl GateStateTest {
                 .take(__seq.len() * __n)
                 .collect::<Vec<_>>()
         };
-        __xlate_assert_eq(__XlatePyVal::Str(((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).0).to_string()), __XlatePyVal::Str(("ok").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                ((crate::core::support::server_assist::features::luna_ai::gate_state(
+                    (),
+                    &(serde_json::to_value(&(old)).unwrap()),
+                    1000.0,
+                    8.0,
+                    120,
+                    3600.0,
+                ))
+                .0)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("ok").to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_debounce(&mut self) {
-        __xlate_assert_false(__XlatePyVal::Bool((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))), self.__base.long_message, None);
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_assist::features::luna_ai::debounce_due(
+                    (),
+                    100.0,
+                    3.0,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_assist::features::luna_ai::debounce_due(
+                    &(serde_json::to_value(&(100.0)).unwrap()),
+                    100.0
+                        + crate::core::support::server_assist::features::luna_ai::DEBOUNCE_SECONDS
+                        - 0.1,
+                    3.0,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_assist::features::luna_ai::debounce_due(
+                    &(serde_json::to_value(&(100.0)).unwrap()),
+                    100.0
+                        + crate::core::support::server_assist::features::luna_ai::DEBOUNCE_SECONDS,
+                    3.0,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3894,7 +4028,24 @@ impl SplitResponseTest {
         __errs
     }
     pub fn test_lines_become_parts_and_blank_lines_drop(&mut self) {
-        __xlate_assert_eq(__XlatePyVal::List((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).iter().map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("一言目").to_string()), __XlatePyVal::Str(("二言目").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::support::server_assist::features::luna_ai::split_response(
+                    "一言目\n\n二言目\n",
+                    3,
+                    2000,
+                ))
+                .iter()
+                .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("一言目").to_string()),
+                __XlatePyVal::Str(("二言目").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_at_most_three_parts(&mut self) {
         let mut text = (0..10)
@@ -3903,7 +4054,11 @@ impl SplitResponseTest {
             .cloned()
             .map(|i| format!("行{}", i))
             .join("\n");
-        let mut parts = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut parts = crate::core::support::server_assist::features::luna_ai::split_response(
+            &(serde_json::to_value(&(text)).unwrap()),
+            3,
+            2000,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(((parts).len() as i64) as i128),
             __XlatePyVal::Int((3) as i128),
@@ -3939,11 +4094,39 @@ impl SplitResponseTest {
         }
     }
     pub fn test_empty_text(&mut self) {
-        __xlate_assert_eq(__XlatePyVal::List((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).iter().map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).iter().map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::support::server_assist::features::luna_ai::split_response(
+                    "", 3, 2000,
+                ))
+                .iter()
+                .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::support::server_assist::features::luna_ai::split_response(
+                    "\n\n", 3, 2000,
+                ))
+                .iter()
+                .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_long_line_is_hard_split_within_limit(&mut self) {
-        let mut parts = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut parts = crate::core::support::server_assist::features::luna_ai::split_response(
+            &(serde_json::to_value(&(("あ").repeat((4500).max(0) as usize))).unwrap()),
+            3,
+            2000,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (parts
@@ -4278,7 +4461,11 @@ impl RagSearchTest {
         __errs
     }
     pub fn test_game_name_query_hits_its_guide(&mut self) {
-        let mut result = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut result = crate::core::support::server_assist::features::luna_ai::search_rag(
+            "人狼の勝ち条件を教えて",
+            800,
+            { None },
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("人狼").to_string()),
             __XlatePyVal::Str((result).to_string()),
@@ -4293,7 +4480,11 @@ impl RagSearchTest {
         );
     }
     pub fn test_registry_feature_query_hits(&mut self) {
-        let mut result = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut result = crate::core::support::server_assist::features::luna_ai::search_rag(
+            "カスタム返信の使い方",
+            800,
+            { None },
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("カスタム返信").to_string()),
             __XlatePyVal::Str((result).to_string()),
@@ -4302,7 +4493,19 @@ impl RagSearchTest {
         );
     }
     pub fn test_command_system_query_hits(&mut self) {
-        __xlate_assert_in(__XlatePyVal::Str(("/quick").to_string()), __XlatePyVal::Str((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).to_string()), self.__base.long_message, None);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("/quick").to_string()),
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::search_rag(
+                    "/quick の使い方を教えて",
+                    800,
+                    { None },
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_unrelated_chat_returns_nothing(&mut self) {
         for query in {
@@ -4313,7 +4516,19 @@ impl RagSearchTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            __xlate_assert_eq(__XlatePyVal::Str((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).to_string()), __XlatePyVal::Str(("").to_string()), self.__base.long_message, Some(format!("{}", query)));
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    (crate::core::support::server_assist::features::luna_ai::search_rag(
+                        &(serde_json::to_value(&(query)).unwrap()),
+                        800,
+                        { None },
+                    ))
+                    .to_string(),
+                ),
+                __XlatePyVal::Str(("").to_string()),
+                self.__base.long_message,
+                Some(format!("{}", query)),
+            );
         }
     }
     pub fn test_budget_is_respected(&mut self) {
@@ -4326,12 +4541,49 @@ impl RagSearchTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            __xlate_assert_cmp(__XlatePyVal::Int(((((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).chars().count() as i64))) as i128), __XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::RAG_BUDGET_CHARS)) as i128), "less_equal", self.__base.long_message, Some(format!("{}", query)));
+            __xlate_assert_cmp(
+                __XlatePyVal::Int(
+                    ((crate::core::support::server_assist::features::luna_ai::search_rag(
+                        &(serde_json::to_value(&(query)).unwrap()),
+                        800,
+                        { None },
+                    ))
+                    .chars()
+                    .count() as i64) as i128,
+                ),
+                __XlatePyVal::Int(
+                    (crate::core::support::server_assist::features::luna_ai::RAG_BUDGET_CHARS)
+                        as i128,
+                ),
+                "less_equal",
+                self.__base.long_message,
+                Some(format!("{}", query)),
+            );
         }
     }
     pub fn test_empty_query(&mut self) {
-        __xlate_assert_eq(__XlatePyVal::Str((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).to_string()), __XlatePyVal::Str(("").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Str((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).to_string()), __XlatePyVal::Str(("").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::search_rag("", 800, {
+                    None
+                }))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::search_rag((), 800, {
+                    None
+                }))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("").to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -4601,7 +4853,12 @@ impl MemoryPureTest {
                 .collect(),
             ),
         ];
-        let mut text = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut text = crate::core::support::server_assist::features::luna_ai::build_context_text(
+            "覚えていること",
+            &(serde_json::to_value(&(turns)).unwrap()),
+            12,
+            "Luna".to_string(),
+        );
         __xlate_assert_cmp(
             __XlatePyVal::Int(
                 ({
@@ -4657,7 +4914,12 @@ impl MemoryPureTest {
                 )
             })
             .collect::<Vec<_>>();
-        let mut text = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut text = crate::core::support::server_assist::features::luna_ai::build_context_text(
+            "",
+            &(serde_json::to_value(&(turns)).unwrap()),
+            12,
+            "Luna".to_string(),
+        );
         __xlate_assert_not_in(
             __XlatePyVal::Str(("発言17").to_string()),
             __XlatePyVal::Str((text).to_string()),
@@ -4715,11 +4977,71 @@ impl MemoryPureTest {
         );
     }
     pub fn test_integration_due(&mut self) {
-        __xlate_assert_false(__XlatePyVal::Bool((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))), self.__base.long_message, None);
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_assist::features::luna_ai::integration_due(
+                    0,
+                    Some(10000.0),
+                    15,
+                    600.0,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_assist::features::luna_ai::integration_due(
+                    crate::core::support::server_assist::features::luna_ai::MEMORY_INTEGRATE_TURNS,
+                    { None },
+                    15,
+                    600.0,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_assist::features::luna_ai::integration_due(
+                    5,
+                    { None },
+                    15,
+                    600.0,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_assist::features::luna_ai::integration_due(
+                    5,
+                    Some(
+                        crate::core::support::server_assist::features::luna_ai::MEMORY_IDLE_SECONDS
+                            - 1.0,
+                    ),
+                    15,
+                    600.0,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_assist::features::luna_ai::integration_due(
+                    5,
+                    Some(
+                        crate::core::support::server_assist::features::luna_ai::MEMORY_IDLE_SECONDS,
+                    ),
+                    15,
+                    600.0,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_prune_keep_from_id(&mut self) {
         __xlate_assert_eq(
@@ -5325,7 +5647,12 @@ impl ReplyProbabilityTest {
                 )
             })
             .collect::<Vec<_>>();
-        let mut text = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut text = crate::core::support::server_assist::features::luna_ai::build_context_text(
+            "",
+            &(serde_json::to_value(&(turns)).unwrap()),
+            12,
+            "Luna".to_string(),
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("msg29").to_string()),
             __XlatePyVal::Str((text).to_string()),
@@ -6229,7 +6556,10 @@ impl SpeakerAttributionTest {
                 .collect(),
             ),
         ];
-        let mut text = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut text = crate::core::support::server_assist::features::luna_ai::format_turn_lines(
+            &(serde_json::to_value(&(turns)).unwrap()),
+            "Luna".to_string(),
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("タロウ#4455: Aの発言").to_string()),
             __XlatePyVal::Str((text).to_string()),
@@ -6290,7 +6620,10 @@ impl SpeakerAttributionTest {
                 .collect(),
             ),
         ];
-        let mut text = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut text = crate::core::support::server_assist::features::luna_ai::format_turn_lines(
+            &(serde_json::to_value(&(turns)).unwrap()),
+            "Luna".to_string(),
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("タロウ: 一言目").to_string()),
             __XlatePyVal::Str((text).to_string()),
@@ -6351,7 +6684,10 @@ impl SpeakerAttributionTest {
                 .collect(),
             ),
         ];
-        let mut text = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut text = crate::core::support::server_assist::features::luna_ai::format_turn_lines(
+            &(serde_json::to_value(&(turns)).unwrap()),
+            "Luna".to_string(),
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("タロウ: やあ").to_string()),
             __XlatePyVal::Str((text).to_string()),
@@ -6408,7 +6744,10 @@ impl SpeakerAttributionTest {
                 .collect(),
             ),
         ];
-        let mut text = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut text = crate::core::support::server_assist::features::luna_ai::format_turn_lines(
+            &(serde_json::to_value(&(turns)).unwrap()),
+            "Luna".to_string(),
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("タロウ: 旧データ").to_string()),
             __XlatePyVal::Str((text).to_string()),
@@ -6788,7 +7127,10 @@ impl WebSearchCueTest {
                 .collect(),
             ),
         ];
-        let mut text = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut text = crate::core::support::server_assist::features::luna_ai::_search_blocks(
+            &(serde_json::to_value(&(results)).unwrap()),
+            1500,
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("【検索結果1】記事A").to_string()),
             __XlatePyVal::Str((text).to_string()),
@@ -6815,7 +7157,18 @@ impl WebSearchCueTest {
             self.__base.long_message,
             None,
         );
-        __xlate_assert_eq(__XlatePyVal::Str((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).to_string()), __XlatePyVal::Str(("").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::_search_blocks(
+                    &(serde_json::to_value(&(vec![])).unwrap()),
+                    1500,
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("").to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -7558,13 +7911,69 @@ impl SlimContextTest {
         );
     }
     pub fn test_integration_model_is_nano_on_sarashina(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:882:8)
+        let __envpatch_70 = __XlateEnvPatch::new(
+            vec![("LUNA_AI_PROVIDER".to_string(), "sarashina".to_string())],
+            false,
+        );
+        {
+            let __k = "LUNA_AI_INTEGRATION_MODEL".to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => {
+                    std::env::remove_var(&__k);
+                    Some(__v)
+                }
+                Err(_) => None,
+            }
+        };
+        __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::integration_model_name()).to_string()), __XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::SARASHINA_INTEGRATION_MODEL).to_string()), self.__base.long_message, None);
+        drop(__envpatch_70);
     }
     pub fn test_integration_model_falls_back_to_reply_model_on_kiosapi(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:887:8)
+        let __envpatch_71 = __XlateEnvPatch::new(
+            vec![("LUNA_AI_PROVIDER".to_string(), "kiosapi".to_string())],
+            false,
+        );
+        {
+            let __k = "LUNA_AI_INTEGRATION_MODEL".to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => {
+                    std::env::remove_var(&__k);
+                    Some(__v)
+                }
+                Err(_) => None,
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::integration_model_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::model_name()).to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_71);
     }
     pub fn test_integration_model_env_override_wins(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:892:8)
+        let __envpatch_72 = __XlateEnvPatch::new(
+            vec![(
+                "LUNA_AI_INTEGRATION_MODEL".to_string(),
+                "custom-1".to_string(),
+            )],
+            false,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::integration_model_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("custom-1").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_72);
     }
 }
 
@@ -7723,7 +8132,7 @@ impl LoadingPlaceholderTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_71| __XlatePyVal::Str((__pyv_71).to_string()))
+                    .map(|__pyv_74| __XlatePyVal::Str((__pyv_74).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -7753,7 +8162,7 @@ impl LoadingPlaceholderTest {
                 ))
                 .await)
                 {
-                    Some(__pyv_73) => __xlate_py_from_json((__pyv_73)),
+                    Some(__pyv_76) => __xlate_py_from_json((__pyv_76)),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -7788,7 +8197,7 @@ impl LoadingPlaceholderTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_75| __XlatePyVal::Str((__pyv_75).to_string()))
+                    .map(|__pyv_78| __XlatePyVal::Str((__pyv_78).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -7823,7 +8232,7 @@ impl LoadingPlaceholderTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_77| __XlatePyVal::Str((__pyv_77).to_string()))
+                    .map(|__pyv_80| __XlatePyVal::Str((__pyv_80).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -7957,9 +8366,55 @@ impl ModelSelectionTest {
         );
     }
     pub fn test_provider_name_defaults_to_deepai_and_env_selects_kiosapi(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:990:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:993:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:995:8)
+        let __envpatch_81 = __XlateEnvPatch::new(vec![], false);
+        {
+            let __k = "LUNA_AI_PROVIDER".to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => {
+                    std::env::remove_var(&__k);
+                    Some(__v)
+                }
+                Err(_) => None,
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::provider_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("deepai").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_81);
+        let __envpatch_82 = __XlateEnvPatch::new(
+            vec![("LUNA_AI_PROVIDER".to_string(), "kiosapi".to_string())],
+            false,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::provider_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("kiosapi").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_82);
+        let __envpatch_83 = __XlateEnvPatch::new(
+            vec![("LUNA_AI_PROVIDER".to_string(), "KIOSAPI".to_string())],
+            false,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::provider_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("kiosapi").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_83);
     }
 }
 
@@ -8079,18 +8534,56 @@ impl KiosapiTest {
             .into_iter()
             .collect(),
         );
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1002:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let __envpatch_84 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        {
+            let __k = "AI_KIOSAPI_BASE_URL".to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => {
+                    std::env::remove_var(&__k);
+                    Some(__v)
+                }
+                Err(_) => None,
+            }
+        };
+        let (mut key, mut base_url) =
+            crate::core::support::server_assist::features::luna_ai::_kiosapi_config();
+        drop(__envpatch_84);
+        __xlate_assert_eq(
+            __XlatePyVal::Str((key).to_string()),
+            __XlatePyVal::Str(("key-a").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((base_url).to_string()),
+            __XlatePyVal::Str(("https://kiosapi.com/v1").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_config_falls_back_to_plain_key(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1009:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let __envpatch_85 = __XlateEnvPatch::new(
+            vec![("KIOSAPI_API_KEY".to_string(), "key-b".to_string())],
+            false,
+        );
+        {
+            let __k = "AI_KIOSAPI_API_KEY".to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => {
+                    std::env::remove_var(&__k);
+                    Some(__v)
+                }
+                Err(_) => None,
+            }
+        };
+        let (mut key, mut _base_url) =
+            crate::core::support::server_assist::features::luna_ai::_kiosapi_config();
+        drop(__envpatch_85);
+        __xlate_assert_eq(
+            __XlatePyVal::Str((key).to_string()),
+            __XlatePyVal::Str(("key-b").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_sse_deltas_parse_openai_stream(&mut self) {
@@ -8115,7 +8608,39 @@ impl KiosapiTest {
         todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_kiosapi_stream_requires_key(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1039:8)
+        let __envpatch_86 = __XlateEnvPatch::new(vec![], false);
+        {
+            let __k = "AI_KIOSAPI_API_KEY".to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => {
+                    std::env::remove_var(&__k);
+                    Some(__v)
+                }
+                Err(_) => None,
+            }
+        };
+        {
+            let __k = "KIOSAPI_API_KEY".to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => {
+                    std::env::remove_var(&__k);
+                    Some(__v)
+                }
+                Err(_) => None,
+            }
+        };
+        let __ut_res_87 = __xlate_catch(|| {
+            // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (tests/test_luna_ai.py:1043:16)
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_87,
+            "RuntimeError",
+            "RuntimeError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_86);
     }
 }
 
@@ -8544,41 +9069,270 @@ impl SarashinaTest {
         for name in SARASHINA_ENV_POP {
             {
                 let __k = name.to_string();
-                let __d = ().to_string();
                 match std::env::var(&__k) {
                     Ok(__v) => {
                         std::env::remove_var(&__k);
-                        __v
+                        Some(__v)
                     }
-                    Err(_) => __d,
+                    Err(_) => None,
                 }
             };
         }
     }
     pub fn test_provider_name_selects_sarashina(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1149:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1151:8)
+        let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut env = serde_json::Value::Object(
+            vec![(
+                ("LUNA_AI_PROVIDER").to_string(),
+                serde_json::to_value(&("sarashina")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(extra)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (env)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        let __envpatch_88 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::provider_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("sarashina").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_88);
+        let __envpatch_89 = __XlateEnvPatch::new(
+            vec![("LUNA_AI_PROVIDER".to_string(), "SARASHINA".to_string())],
+            false,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::provider_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("sarashina").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_89);
     }
     pub fn test_default_models_on_sarashina(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1155:8)
+        let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut env = serde_json::Value::Object(
+            vec![(
+                ("LUNA_AI_PROVIDER").to_string(),
+                serde_json::to_value(&("sarashina")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(extra)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (env)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        let __envpatch_90 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        self._pop_sarashina_env();
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::model_name()).to_string(),
+            ),
+            __XlatePyVal::Str(("sarashina3.2-mini-thinking").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::integration_model_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("sarashina3-nano").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_90);
     }
     pub fn test_model_env_overrides_win_on_sarashina(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1163:8)
+        let mut extra = serde_json::Value::Object(
+            vec![
+                (
+                    ("LUNA_AI_MODEL").to_string(),
+                    serde_json::to_value(&("sarashina3-nano")).unwrap(),
+                ),
+                (
+                    ("LUNA_AI_INTEGRATION_MODEL").to_string(),
+                    serde_json::to_value(&("custom-x")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut env = serde_json::Value::Object(
+            vec![(
+                ("LUNA_AI_PROVIDER").to_string(),
+                serde_json::to_value(&("sarashina")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(extra)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (env)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        let __envpatch_91 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::model_name()).to_string(),
+            ),
+            __XlatePyVal::Str(("sarashina3-nano").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::integration_model_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("custom-x").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_91);
     }
     pub fn test_api_keys_single(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1171:8)
+        let __envpatch_92 = __XlateEnvPatch::new(vec![], false);
+        self._pop_sarashina_env();
+        std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys())
+                    .iter()
+                    .map(|__pyv_94| __XlatePyVal::Str((__pyv_94).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string())]),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_92);
     }
     pub fn test_api_keys_numbered_and_comma_list_deduped(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1177:8)
+        let __envpatch_95 = __XlateEnvPatch::new(vec![], false);
+        self._pop_sarashina_env();
+        std::env::set_var(&"SARASHINA_API_KEY", &" key-1 ");
+        std::env::set_var(&"SARASHINA_API_KEY_2", &"key-2");
+        std::env::set_var(&"SARASHINA_API_KEY_3", &"");
+        std::env::set_var(&"SARASHINA_API_KEYS", &"key-3, key-1,,key-4");
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys())
+                    .iter()
+                    .map(|__pyv_97| __XlatePyVal::Str((__pyv_97).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("key-1").to_string()),
+                __XlatePyVal::Str(("key-2").to_string()),
+                __XlatePyVal::Str(("key-3").to_string()),
+                __XlatePyVal::Str(("key-4").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_95);
     }
     pub fn test_api_keys_numbered_up_to_10(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1187:8)
+        let __envpatch_98 = __XlateEnvPatch::new(vec![], false);
+        self._pop_sarashina_env();
+        std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
+        std::env::set_var(&"SARASHINA_API_KEY_5", &"key-5");
+        std::env::set_var(&"SARASHINA_API_KEY_10", &"key-10");
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys())
+                    .iter()
+                    .map(|__pyv_100| __XlatePyVal::Str((__pyv_100).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("key-1").to_string()),
+                __XlatePyVal::Str(("key-5").to_string()),
+                __XlatePyVal::Str(("key-10").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_98);
     }
     pub fn test_api_keys_empty_when_unset(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1196:8)
+        let __envpatch_101 = __XlateEnvPatch::new(vec![], false);
+        self._pop_sarashina_env();
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys())
+                    .iter()
+                    .map(|__pyv_103| __XlatePyVal::Str((__pyv_103).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_101);
     }
     pub fn test_key_order_rotates_per_call(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1201:8)
+        let __envpatch_104 = __XlateEnvPatch::new(vec![], false);
+        self._pop_sarashina_env();
+        std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
+        std::env::set_var(&"SARASHINA_API_KEY_2", &"key-2");
+        let mut first =
+            crate::core::support::server_assist::features::luna_ai::_sarashina_key_order()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (_i, key) = __comp_item.clone();
+                    Some(key)
+                })
+                .collect::<Vec<_>>();
+        let mut second =
+            crate::core::support::server_assist::features::luna_ai::_sarashina_key_order()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (_i, key) = __comp_item.clone();
+                    Some(key)
+                })
+                .collect::<Vec<_>>();
+        let mut third =
+            crate::core::support::server_assist::features::luna_ai::_sarashina_key_order()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (_i, key) = __comp_item.clone();
+                    Some(key)
+                })
+                .collect::<Vec<_>>();
+        drop(__envpatch_104);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -8590,7 +9344,38 @@ impl SarashinaTest {
         );
     }
     pub fn test_config_default_and_custom_base_url(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1213:8)
+        let __envpatch_105 = __XlateEnvPatch::new(vec![], false);
+        self._pop_sarashina_env();
+        std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
+        let (mut keys, mut base_url) =
+            crate::core::support::server_assist::features::luna_ai::_sarashina_config();
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (keys)
+                    .iter()
+                    .map(|__pyv_107| __XlatePyVal::Str((__pyv_107).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string())]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((base_url).to_string()),
+            __XlatePyVal::Str(("https://api.sarashina.ai/v1").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        std::env::set_var(&"SARASHINA_BASE_URL", &"https://example.invalid/v9/");
+        let (mut _keys, mut base_url) =
+            crate::core::support::server_assist::features::luna_ai::_sarashina_config();
+        __xlate_assert_eq(
+            __XlatePyVal::Str((base_url).to_string()),
+            __XlatePyVal::Str(("https://example.invalid/v9").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_105);
     }
     pub fn test_payload_thinking_model_widens_budget_and_sets_effort(&mut self) {
         let mut payload =
@@ -8779,7 +9564,20 @@ impl SarashinaTest {
         );
     }
     pub async fn test_stream_requires_key(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1265:8)
+        let __envpatch_109 = __XlateEnvPatch::new(vec![], false);
+        self._pop_sarashina_env();
+        let __ut_res_110 = __xlate_catch(|| {
+            // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (tests/test_luna_ai.py:1268:16)
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_110,
+            "RuntimeError",
+            "RuntimeError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_109);
     }
     pub async fn test_stream_failover_to_next_key_on_429(&mut self) {
         let mut lines = vec![
@@ -8826,7 +9624,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (auths)
                     .iter()
-                    .map(|__pyv_79| __XlatePyVal::Str((__pyv_79).to_string()))
+                    .map(|__pyv_113| __XlatePyVal::Str((__pyv_113).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -8898,8 +9696,58 @@ impl SarashinaTest {
         );
     }
     pub async fn test_images_not_supported_on_sarashina(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1330:8)
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut env = serde_json::Value::Object(
+            vec![(
+                ("LUNA_AI_PROVIDER").to_string(),
+                serde_json::to_value(&("sarashina")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(extra)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (env)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        let __envpatch_117 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                ((crate::core::support::server_assist::features::luna_ai::_images_supported())
+                    .await),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut attachment = __XlateNamespace::new(vec![
+            (
+                "content_type".to_string(),
+                serde_json::to_value(&("image/png")).unwrap(),
+            ),
+            (
+                "filename".to_string(),
+                serde_json::to_value(&("x.png")).unwrap(),
+            ),
+        ]);
+        let mut content =
+            (crate::core::support::server_assist::features::luna_ai::_build_user_content(
+                "見て".to_string(),
+                vec![attachment],
+            ))
+            .await;
+        drop(__envpatch_117);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("見ることはできない").to_string()),
+            __xlate_py_from_json(&(content)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_reply_429_fails_soft_and_removes_placeholder(&mut self) {
         let mut channel = FakeLoadingChannel::new(777);
@@ -8907,9 +9755,9 @@ impl SarashinaTest {
             555,
             channel,
             Vec::new(),
-            (),
-            (),
-            (),
+            { None },
+            { None },
+            { None },
             false,
         );
         let mut batch = vec![__XlateNamespace::new(vec![
@@ -8929,7 +9777,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_81| __XlatePyVal::Str((__pyv_81).to_string()))
+                    .map(|__pyv_119| __XlatePyVal::Str((__pyv_119).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -8949,9 +9797,9 @@ impl SarashinaTest {
             555,
             FakeLoadingChannel::new(777),
             Vec::new(),
-            (),
-            (),
-            (),
+            { None },
+            { None },
+            { None },
             false,
         );
         let mut turns = vec![serde_json::Value::Object(
@@ -9174,24 +10022,22 @@ impl DeepaiTest {
     pub fn _pop_model_env(&mut self) {
         {
             let __k = "LUNA_AI_MODEL".to_string();
-            let __d = ().to_string();
             match std::env::var(&__k) {
                 Ok(__v) => {
                     std::env::remove_var(&__k);
-                    __v
+                    Some(__v)
                 }
-                Err(_) => __d,
+                Err(_) => None,
             }
         };
         {
             let __k = "LUNA_AI_INTEGRATION_MODEL".to_string();
-            let __d = ().to_string();
             match std::env::var(&__k) {
                 Ok(__v) => {
                     std::env::remove_var(&__k);
-                    __v
+                    Some(__v)
                 }
-                Err(_) => __d,
+                Err(_) => None,
             }
         };
     }
@@ -9205,22 +10051,170 @@ impl DeepaiTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1384:12)
+            let __envpatch_120 =
+                __XlateEnvPatch::new(vec![("LUNA_AI_PROVIDER".to_string(), raw)], false);
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    (crate::core::support::server_assist::features::luna_ai::provider_name())
+                        .to_string(),
+                ),
+                __XlatePyVal::Str(("deepai").to_string()),
+                self.__base.long_message,
+                None,
+            );
+            drop(__envpatch_120);
         }
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1386:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1388:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1390:8)
+        let __envpatch_121 = __XlateEnvPatch::new(
+            vec![("LUNA_AI_PROVIDER".to_string(), "unknown-x".to_string())],
+            false,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::provider_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("deepai").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_121);
+        let __envpatch_122 = __XlateEnvPatch::new(
+            vec![("LUNA_AI_PROVIDER".to_string(), "sarashina".to_string())],
+            false,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::provider_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("sarashina").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_122);
+        let __envpatch_123 = __XlateEnvPatch::new(
+            vec![("LUNA_AI_PROVIDER".to_string(), "logfare".to_string())],
+            false,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::provider_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("deepai").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_123);
     }
     pub fn test_default_models_on_deepai(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1395:8)
+        let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut env = serde_json::Value::Object(
+            vec![(
+                ("LUNA_AI_PROVIDER").to_string(),
+                serde_json::to_value(&("deepai")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(extra)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (env)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        let __envpatch_124 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        self._pop_model_env();
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::model_name()).to_string(),
+            ),
+            __XlatePyVal::Str(("muse-ember").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::integration_model_name())
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("muse-ember").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_124);
     }
     pub fn test_model_env_override_wins_on_deepai(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1403:8)
+        let mut extra = serde_json::Value::Object(
+            vec![(
+                ("LUNA_AI_MODEL").to_string(),
+                serde_json::to_value(&("gpt-6-luna")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        let mut env = serde_json::Value::Object(
+            vec![(
+                ("LUNA_AI_PROVIDER").to_string(),
+                serde_json::to_value(&("deepai")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(extra)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (env)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        let __envpatch_125 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::model_name()).to_string(),
+            ),
+            __XlatePyVal::Str(("gpt-6-luna").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_125);
     }
     pub async fn test_deepai_stream_widens_token_floor_and_timeout(&mut self) {
         let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `fake_chat` has unannotated parameter(s): model, messages, max_tokens, timeout_seconds (tests/test_luna_ai.py:1409:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1414:8)
+        let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut env = serde_json::Value::Object(
+            vec![(
+                ("LUNA_AI_PROVIDER").to_string(),
+                serde_json::to_value(&("deepai")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(extra)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (env)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        let __envpatch_126 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        self._pop_model_env();
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1416:12)
+        drop(__envpatch_126);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -9255,7 +10249,29 @@ impl DeepaiTest {
     pub async fn test_deepai_stream_keeps_larger_budget(&mut self) {
         let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `fake_chat` has unannotated parameter(s): model, messages, max_tokens, timeout_seconds (tests/test_luna_ai.py:1428:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1432:8)
+        let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut env = serde_json::Value::Object(
+            vec![(
+                ("LUNA_AI_PROVIDER").to_string(),
+                serde_json::to_value(&("deepai")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(extra)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (env)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        let __envpatch_127 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1433:12)
+        drop(__envpatch_127);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -9305,7 +10321,31 @@ impl DeepaiTest {
                 .collect(),
             )]
         }
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1458:8)
+        let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut env = serde_json::Value::Object(
+            vec![(
+                ("LUNA_AI_PROVIDER").to_string(),
+                serde_json::to_value(&("deepai")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(extra)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (env)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        let __envpatch_129 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        self._pop_model_env();
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1460:12)
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1464:12)
+        drop(__envpatch_129);
     }
     pub async fn test_images_unsupported_when_catalog_fetch_fails(&mut self) {
         async fn failing_fetch() {
@@ -9319,7 +10359,29 @@ impl DeepaiTest {
                 ),
             );
         }
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1473:8)
+        let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut env = serde_json::Value::Object(
+            vec![(
+                ("LUNA_AI_PROVIDER").to_string(),
+                serde_json::to_value(&("deepai")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(extra)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (env)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        let __envpatch_130 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1474:12)
+        drop(__envpatch_130);
     }
     pub fn test_deepai_budget_uses_catalog_cap(&mut self) {
         let mut entry = serde_json::Value::Object(
@@ -9438,7 +10500,30 @@ impl DeepaiTest {
             )]
         }
         // UNIMPLEMENTED: function `fake_chat` has unannotated parameter(s): model, messages, max_tokens, timeout_seconds (tests/test_luna_ai.py:1513:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1517:8)
+        let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut env = serde_json::Value::Object(
+            vec![(
+                ("LUNA_AI_PROVIDER").to_string(),
+                serde_json::to_value(&("deepai")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(extra)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (env)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
+        let __envpatch_131 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        self._pop_model_env();
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1519:12)
+        drop(__envpatch_131);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -9460,9 +10545,9 @@ impl DeepaiTest {
             555,
             channel,
             Vec::new(),
-            (),
-            (),
-            (),
+            { None },
+            { None },
+            { None },
             false,
         );
         let mut batch = vec![__XlateNamespace::new(vec![
@@ -9482,7 +10567,7 @@ impl DeepaiTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_83| __XlatePyVal::Str((__pyv_83).to_string()))
+                    .map(|__pyv_133| __XlatePyVal::Str((__pyv_133).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(

@@ -953,7 +953,7 @@ pub fn main() {
             .into_iter()
             .collect(),
         );
-        jinrou_guide.register_roles(HELP_ROLES);
+        crate::core::game::jinrou::jinrou_guide::register_roles(HELP_ROLES);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

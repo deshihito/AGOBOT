@@ -8,6 +8,11 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -102,6 +107,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_slice_indices(
     __len: i64,
@@ -2961,12 +2974,20 @@ pub const GAME_GENRES: &[(&str, (&str, &str))] = &[
 ];
 
 pub fn select_label(game_id: String) -> String {
-    let mut name = GAME_GUIDES[game_id]["name"];
-    if is_preview_game(game_id) {
-        format!("{}（{}）", name, PREVIEW_LABEL)
-    } else {
-        name
-    }
+    let mut name = ((GAME_GUIDES)
+        .get(game_id.as_str())
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id.as_str())))
+        .clone())
+    .get("name")
+    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+    .clone();
+    __str_of(
+        &(if is_preview_game(game_id) {
+            format!("{}（{}）", __str_of(&name), PREVIEW_LABEL)
+        } else {
+            __str_of(&(name))
+        }),
+    )
 }
 
 // UNIMPLEMENTED: function `_send_preview_notice` has unannotated parameter(s): interaction (core/game/hub/cog.py:127:0)
@@ -2982,10 +3003,23 @@ pub fn hub_embed() -> __XlateEmbed {
 }
 
 pub fn detail_embed(game_id: String) -> __XlateEmbed {
-    let mut guide = GAME_GUIDES[game_id];
+    let mut guide = (GAME_GUIDES)
+        .get(game_id.as_str())
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id.as_str())))
+        .clone();
     let mut embed = __XlateEmbed::new(
-        Some(format!("{}", guide["name"])),
-        Some(format!("{}", guide["summary"])),
+        Some(__str_of(
+            &(guide)
+                .get("name")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                .clone(),
+        )),
+        Some(__str_of(
+            &(guide)
+                .get("summary")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "summary")))
+                .clone(),
+        )),
         None,
         Some(HUB_COLOR),
         None,
@@ -2995,36 +3029,89 @@ pub fn detail_embed(game_id: String) -> __XlateEmbed {
     }
     embed.add_field(
         "人数の目安".to_string(),
-        format!("{}", guide["players"]),
+        __str_of(
+            &(guide)
+                .get("players")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players")))
+                .clone(),
+        ),
         true,
     );
     embed.add_field(
         "所要時間".to_string(),
-        format!("{}", guide["duration"]),
+        __str_of(
+            &(guide)
+                .get("duration")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "duration")))
+                .clone(),
+        ),
         true,
     );
     embed
 }
 
 pub fn rules_embed(game_id: String) -> __XlateEmbed {
-    let mut guide = GAME_GUIDES[game_id];
-    let mut embed = __XlateEmbed::new(Some(format!("{} のルール", guide["name"])), Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")), None, Some(HUB_COLOR), None);
+    let mut guide = (GAME_GUIDES)
+        .get(game_id.as_str())
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id.as_str())))
+        .clone();
+    let mut embed = __XlateEmbed::new(
+        Some(format!(
+            "{} のルール",
+            __str_of(
+                &(guide)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            )
+        )),
+        Some(guide_for_discord(game_id, 4096)),
+        None,
+        Some(HUB_COLOR),
+        None,
+    );
     embed.add_field(
         "人数の目安".to_string(),
-        format!("{}", guide["players"]),
+        __str_of(
+            &(guide)
+                .get("players")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players")))
+                .clone(),
+        ),
         true,
     );
     embed.add_field(
         "所要時間".to_string(),
-        format!("{}", guide["duration"]),
+        __str_of(
+            &(guide)
+                .get("duration")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "duration")))
+                .clone(),
+        ),
         true,
     );
     embed.add_field(
         "個別コマンド".to_string(),
-        guide["commands"]
-            .into_iter()
-            .map(|c| format!("`{}`", c))
-            .join(" / "),
+        {
+            let __v = ((guide)
+                .get("commands")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|c| format!("`{}`", __str_of(&c)))
+        .join(" / "),
         false,
     );
     embed
@@ -3252,28 +3339,21 @@ impl GameSelect {
             page = Some(0);
             if selected.is_some() {
                 for (i, chunk) in pages
-                    .into_iter()
+                    .iter()
+                    .cloned()
                     .enumerate()
                     .map(|(__i, __x)| (__i as i64 + 0, __x))
                 {
-                    if chunk.contains(&selected) {
+                    if chunk.contains(&(selected)) {
                         page = Some(i);
                         break;
                     }
                 }
             }
         }
-        let mut options = pages[page]
-            .into_iter()
-            .map(|g| {
-                __XlateSelectOption::new(
-                    select_label(g),
-                    format!("{}", g),
-                    None,
-                    None,
-                    g == selected,
-                )
-            })
+        let mut options = __xlate_index(&pages, page as i64)
+            .iter()
+            .map(|g| __XlateSelectOption::new(select_label(*g), *g, None, None, *g == selected))
             .collect::<Vec<_>>();
         let mut placeholder = "ゲームを選択してください";
         if ((pages).len() as i64) > 1 {
@@ -5330,11 +5410,13 @@ impl GameHub {
             // project import `core.general` resolved via crate::
             let mut store = crate::core::support::guild_settings::get_store();
             (store.ensure_loaded()).await;
-            history_specs = action_usage.history_panel_specs(
+            history_specs = crate::core::general::action_usage::history_panel_specs(
                 store,
                 todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported"),
                 todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id,
-                "game",
+                "game".to_string(),
+                10,
+                (),
             );
         }
         let mut view = GameHubView::new(

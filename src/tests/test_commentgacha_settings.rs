@@ -2406,7 +2406,7 @@ impl NormalizeTest {
             )
             .unwrap(),
         )]);
-        let mut result = gacha_settings.get_settings(store, 1);
+        let mut result = crate::core::general::commentgacha::settings::get_settings(store, 1);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2470,8 +2470,8 @@ impl RegistrationTest {
     }
     pub fn test_registry_spec_excludes_aitools(&mut self) {
         // project import `core.general` resolved via crate::
-        let mut spec =
-            crate::core::general::action_registry::default_registry().get("support:commentgacha");
+        let mut spec = crate::core::general::action_registry::default_registry()
+            .get("support:commentgacha".to_string(), { None });
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

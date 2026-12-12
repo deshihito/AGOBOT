@@ -2133,7 +2133,7 @@ impl AiTest {
     }
     pub fn test_ai_returns_legal_column(&mut self) {
         let mut board = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        let mut r#move = choose_ai_move(board, Y);
+        let mut r#move = choose_ai_move(board, Y, 4);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
 }

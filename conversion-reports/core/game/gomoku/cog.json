@@ -2,8 +2,8 @@
  "source": "core/game/gomoku/cog.py",
  "from": "python",
  "to": "rust",
- "total": 126,
- "full": 92,
+ "total": 127,
+ "full": 94,
  "partial": 10,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
-  },
-  {
-   "src": "core/game/gomoku/cog.py:216:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `board_image_panel` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/gomoku/cog.py:224:4",

@@ -1333,11 +1333,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -3560,9 +3592,9 @@ impl RateEngineTest {
         let mut now = __XlateDatetime::new(2026, 1, 1, 0, 0, 0, 0, Some(market.JST));
         let mut rates = vec![];
         for i in 0..30 * 24 * 12 {
-            rates.push(
-                store.tick(((now) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 5 * i, 0, 0)))),
-            );
+            rates.push(store.tick(Some(
+                ((now) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 5 * i, 0, 0))),
+            )));
         }
         __xlate_assert_true(
             __XlatePyVal::Bool(
@@ -3589,7 +3621,7 @@ impl RateEngineTest {
         let tmp = __td_2.name();
         let mut store = _store(tmp, LoudRandom());
         let mut before = store.rate();
-        let mut after = store.tick(__XlateDatetime::new(
+        let mut after = store.tick(Some(__XlateDatetime::new(
             2026,
             1,
             1,
@@ -3598,7 +3630,7 @@ impl RateEngineTest {
             0,
             0,
             Some(market.JST),
-        ));
+        )));
         // import math (mapped)
         __xlate_assert_cmp(
             __XlatePyVal::Float((((__truediv((after as f64), (before as f64)) as f64).ln()).abs())),
@@ -3615,7 +3647,7 @@ impl RateEngineTest {
         let mut store = _store(tmp, _QuietRandom::new());
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:73:12)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:74:12)
-        let mut after = store.tick(__XlateDatetime::new(
+        let mut after = store.tick(Some(__XlateDatetime::new(
             2026,
             1,
             1,
@@ -3624,7 +3656,7 @@ impl RateEngineTest {
             0,
             0,
             Some(market.JST),
-        ));
+        )));
         todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
@@ -3637,7 +3669,7 @@ impl RateEngineTest {
         let mut store = _store(tmp, ());
         let mut before = store.snapshot();
         store.rate();
-        store.token_balance("1");
+        store.token_balance("1".to_string());
         store.snapshot();
         let mut after = store.snapshot();
         todo!(
@@ -3659,12 +3691,12 @@ impl RateEngineTest {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:94:12)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:98:12)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:99:12)
-        store.tick(now);
+        store.tick(Some(now));
         let (mut halted, mut reason) = store.halt_status(now);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let __ut_res_6 = __xlate_catch(|| {
-            store.validate_buy(100, now);
+            store.validate_buy(100, Some(now), { None }, { None });
         });
         let _ = __xlate_check_raises(
             __ut_res_6,
@@ -3731,7 +3763,7 @@ impl TradeTest {
         let __td_7 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_7.name();
         let mut store = _store(tmp, ());
-        let mut quote = store.quote_buy(10000);
+        let mut quote = store.quote_buy(10000, { None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3741,7 +3773,7 @@ impl TradeTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut sell = store.quote_sell(10.0);
+        let mut sell = store.quote_sell(10.0, { None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3758,7 +3790,12 @@ impl TradeTest {
         let tmp = __td_8.name();
         let mut store = _store(tmp, ());
         let __ut_res_9 = __xlate_catch(|| {
-            store.validate_buy(crate::core::general::market::market::MIN_TRADE_AGA - 1);
+            store.validate_buy(
+                crate::core::general::market::market::MIN_TRADE_AGA - 1,
+                { None },
+                { None },
+                { None },
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_9,
@@ -3768,13 +3805,13 @@ impl TradeTest {
             self.__base.long_message,
             None,
         );
-        let mut cap = store.trade_cap_aga();
+        let mut cap = store.trade_cap_aga({ None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.validate_buy(cap);
+        store.validate_buy(cap, { None }, { None }, { None });
         let __ut_res_10 = __xlate_catch(|| {
-            store.validate_buy(cap + 1);
+            store.validate_buy(cap + 1, { None }, { None }, { None });
         });
         let _ = __xlate_check_raises(
             __ut_res_10,
@@ -3796,8 +3833,8 @@ impl TradeTest {
             let mut uid = format!("{}", rng.choice(&vec![1, 2, 3]));
             if rng.random() < 0.5 {
                 let mut amount = rng.randint(10, 5000);
-                store.validate_buy(amount);
-                store.apply_buy(uid, amount);
+                store.validate_buy(amount, { None }, { None }, { None });
+                store.apply_buy(uid, amount, { None });
                 user_aga -= amount;
             } else {
                 let mut balance = store.token_balance(uid);
@@ -3806,8 +3843,8 @@ impl TradeTest {
                 }
                 let mut amount =
                     __xlate_round_f64(rng.uniform(0.2, std::cmp::min(balance, 50.0)), Some(2));
-                store.validate_sell(uid, amount);
-                let mut result = store.apply_sell(uid, amount);
+                store.validate_sell(uid, amount, { None }, { None }, { None });
+                let mut result = store.apply_sell(uid, amount, { None });
                 user_aga += result["net_aga"];
             }
         }
@@ -3825,7 +3862,7 @@ impl TradeTest {
         let tmp = __td_12.name();
         let mut store = _store(tmp, ());
         let __ut_res_13 = __xlate_catch(|| {
-            store.validate_sell("999", 1.0);
+            store.validate_sell("999".to_string(), 1.0, { None }, { None }, { None });
         });
         let _ = __xlate_check_raises(
             __ut_res_13,
@@ -3835,10 +3872,10 @@ impl TradeTest {
             self.__base.long_message,
             None,
         );
-        store.apply_buy("999", 1000);
-        store.validate_sell("999", 5.0);
+        store.apply_buy("999".to_string(), 1000, { None });
+        store.validate_sell("999".to_string(), 5.0, { None }, { None }, { None });
         let __ut_res_14 = __xlate_catch(|| {
-            store.validate_sell("999", 500.0);
+            store.validate_sell("999".to_string(), 500.0, { None }, { None }, { None });
         });
         let _ = __xlate_check_raises(
             __ut_res_14,
@@ -3865,8 +3902,8 @@ impl TradeTest {
         let __td_16 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_16.name();
         let mut store = _store(tmp, ());
-        store.apply_buy("123", 10000);
-        let mut rate = store.tick(__XlateDatetime::new(
+        store.apply_buy("123".to_string(), 10000, { None });
+        let mut rate = store.tick(Some(__XlateDatetime::new(
             2026,
             1,
             1,
@@ -3875,7 +3912,7 @@ impl TradeTest {
             0,
             0,
             Some(market.JST),
-        ));
+        )));
         store.flush();
         let mut loaded = _store(tmp, ());
         todo!(
@@ -4098,7 +4135,10 @@ impl RegistryTest {
     pub fn test_market_actions_registered_and_trades_blocked_for_ai(&mut self) {
         use crate::core::general::common::GENERAL_ACTIONS;
         use crate::core::general::common::GENERAL_GENRES;
-        let mut specs = action_registry.build_general_actions(GENERAL_ACTIONS, GENERAL_GENRES);
+        let mut specs = crate::core::general::action_registry::build_general_actions(
+            GENERAL_ACTIONS,
+            GENERAL_GENRES,
+        );
         let mut by_id = specs
             .into_iter()
             .map(|spec| (spec.id, spec))

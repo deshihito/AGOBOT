@@ -2828,8 +2828,16 @@ impl GuessTest {
     pub fn test_own_color_continues(&mut self) {
         let mut game = self.make(2);
         let mut ev = game.guess("red".to_string(), indices_of(game, "red")[0 as usize]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((ev)
+                    .get("kind")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("red").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str((game.turn).to_string()),
@@ -2900,7 +2908,16 @@ impl GuessTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = __xlate_py_from_json(&(ev));
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_guess_limit_forces_turn_end(&mut self) {
         let mut game = CodenamesGame::new("red".to_string(), __XlateRandom::new_seeded(5));

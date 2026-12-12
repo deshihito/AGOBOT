@@ -2,8 +2,8 @@
  "source": "tests/test_ticket.py",
  "from": "python",
  "to": "rust",
- "total": 438,
- "full": 374,
+ "total": 439,
+ "full": 375,
  "partial": 11,
  "unsupported": [
   {

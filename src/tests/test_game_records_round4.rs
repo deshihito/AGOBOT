@@ -1,3 +1,5 @@
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2467,7 +2469,11 @@ impl Round4RecordsTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        self.store = GameRecordsStore::new(
+            std::path::PathBuf::from(self.tmp.name()).join("records.json"),
+            serde_json::to_value(&(20)).unwrap(),
+            60.0,
+        );
     }
     pub fn tearDown(&mut self) {
         self.tmp.cleanup();
@@ -2566,7 +2572,11 @@ impl Round4RecordsTest {
             None,
         );
         self.store.flush();
-        let mut loaded = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut loaded = GameRecordsStore::new(
+            std::path::PathBuf::from(self.tmp.name()).join("records.json"),
+            serde_json::to_value(&(20)).unwrap(),
+            60.0,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int((loaded.get_hanabi(42)["best_score"]) as i128),
             __XlatePyVal::Int((18) as i128),

@@ -1,5 +1,7 @@
 //! ランキング等の氏名表記（メンション→通常表記）の共通ヘルパーのテスト。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 fn __truthy(v: &serde_json::Value) -> bool {
@@ -2145,7 +2147,12 @@ impl UserNamesTest {
             )
             .unwrap(),
         );
-        let mut names = (resolve_display_names(bot, vec![1, 2, 3, 4])).await;
+        let mut names = (resolve_display_names(
+            bot,
+            vec![1, 2, 3, 4],
+            HashMap::from([(1, ("保存次郎").to_string())]),
+        ))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2180,9 +2187,9 @@ impl UserNamesTest {
             )
             .unwrap(),
         );
-        (resolve_display_names(bot, vec![9])).await;
+        (resolve_display_names(bot, vec![9], ())).await;
         let mut bot2 = FakeBot::new(serde_json::Value::Null, serde_json::Value::Null);
-        let mut names = (resolve_display_names(bot2, vec![9])).await;
+        let mut names = (resolve_display_names(bot2, vec![9], ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

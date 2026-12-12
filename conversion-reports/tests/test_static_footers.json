@@ -2,8 +2,8 @@
  "source": "tests/test_static_footers.py",
  "from": "python",
  "to": "rust",
- "total": 164,
- "full": 133,
+ "total": 166,
+ "full": 137,
  "partial": 12,
  "unsupported": [
   {
@@ -91,12 +91,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_static_footers.py:72:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `game_module.ranking_embed` has no rule"
-  },
-  {
    "src": "tests/test_static_footers.py:73:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -107,12 +101,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_static_footers.py:83:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_static_footers.py:84:8",

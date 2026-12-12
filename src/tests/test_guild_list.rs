@@ -2004,7 +2004,7 @@ impl GuildListTest {
         __errs
     }
     pub fn test_sorted_by_members(&mut self) {
-        let mut out = guild_list_messages(vec![g(1, "小", 3), g(2, "大", 50)]);
+        let mut out = guild_list_messages(vec![g(1, "小", 3), g(2, "大", 50)], 1900);
         __xlate_assert_eq(
             __XlatePyVal::Int(((out).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -2021,6 +2021,7 @@ impl GuildListTest {
                 .iter()
                 .map(|i| g(*i, ("サーバー").repeat((20).max(0) as usize), 1))
                 .collect::<Vec<_>>(),
+            1900,
         );
         __xlate_assert_cmp(
             __XlatePyVal::Int(((out).len() as i64) as i128),

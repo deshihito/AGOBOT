@@ -1167,9 +1167,18 @@ pub use crate::core::vc::tts::TTS_SPEED_RANGE;
 // UNIMPLEMENTED: project import `core.vc.tts` has unresolved symbol(s): logger, logger, TTS_API_KEY, TTS_PITCH_RANGE, TTS_SETTINGS_PATH, clean_message_text, TTSCog, TTSSettingsModal, TTSSayModal (core/vc/voice_entry.py:33:0)
 
 pub async fn setup(bot: __XlateBot) {
-    todo!("UNIMPLEMENTED: discord transport method .add_cog() is unsupported");
-    todo!("UNIMPLEMENTED: discord transport method .add_cog() is unsupported");
-    todo!("UNIMPLEMENTED: discord transport method .add_cog() is unsupported");
+    {
+        let __bot = bot.clone();
+        __bot.add_cog(VoiceHub(bot).__xlate_cog_meta())
+    };
+    {
+        let __bot = bot.clone();
+        __bot.add_cog(TTSCog(bot).__xlate_cog_meta())
+    };
+    {
+        let __bot = bot.clone();
+        __bot.add_cog(VoiceTriggerCog(bot).__xlate_cog_meta())
+    };
 }
 
 pub fn main() {

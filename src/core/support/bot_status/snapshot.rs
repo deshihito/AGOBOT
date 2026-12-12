@@ -10,6 +10,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
@@ -124,6 +126,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Debug)]
 struct __XlateLogger {
@@ -268,11 +362,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -798,7 +924,73 @@ pub fn _as_count(value: &Value) -> i64 {
     unreachable!();
 }
 
-// UNIMPLEMENTED: function `build_snapshot` has unannotated parameter(s): started_at, now (core/support/bot_status/snapshot.py:41:0)
+pub fn build_snapshot(
+    guild_count: &Value,
+    member_count: &Value,
+    latency_ms: &Value,
+    started_at: Option<__XlateDatetime>,
+    now: Option<__XlateDatetime>,
+    process_rss_mb: &Value,
+    cached_member_count: &Value,
+    cached_user_count: &Value,
+) -> Value {
+    now = (now).is_some() || datetime.datetime.now(datetime.timezone.utc);
+    let mut snapshot = serde_json::Value::Object(
+        vec![
+            (
+                ("updated_at").to_string(),
+                serde_json::to_value(&(now.isoformat())).unwrap(),
+            ),
+            (
+                ("started_at").to_string(),
+                serde_json::to_value(
+                    &(if started_at.is_some() {
+                        started_at.isoformat()
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("guild_count").to_string(),
+                serde_json::to_value(&(_as_count(guild_count))).unwrap(),
+            ),
+            (
+                ("member_count").to_string(),
+                serde_json::to_value(&(_as_count(member_count))).unwrap(),
+            ),
+            (
+                ("latency_ms").to_string(),
+                serde_json::to_value(
+                    &(if latency_ms.is_some() {
+                        serde_json::to_value(&(_as_count(latency_ms))).unwrap()
+                    } else {
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
+                    }),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    if process_rss_mb.is_some() {
+        snapshot["process_rss_mb"] = serde_json::to_value(&(_as_count(process_rss_mb))).unwrap();
+    }
+    if cached_member_count.is_some() {
+        snapshot["cached_member_count"] =
+            serde_json::to_value(&(_as_count(cached_member_count))).unwrap();
+    }
+    if cached_user_count.is_some() {
+        snapshot["cached_user_count"] =
+            serde_json::to_value(&(_as_count(cached_user_count))).unwrap();
+    }
+    snapshot
+}
 
 pub fn _process_rss_mb() -> Option<i64> {
     {
@@ -913,7 +1105,178 @@ pub fn _process_rss_mb() -> Option<i64> {
     unreachable!();
 }
 
-// UNIMPLEMENTED: function `collect_snapshot` has unannotated parameter(s): started_at, now (core/support/bot_status/snapshot.py:92:0)
+pub fn collect_snapshot(
+    bot: &Value,
+    started_at: Option<__XlateDatetime>,
+    now: Option<__XlateDatetime>,
+) -> Value {
+    let mut guilds = {
+        let __v = (bot
+            .get("guilds")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if false {
+            __v
+        } else {
+            vec![]
+        }
+    }
+    .iter()
+    .cloned()
+    .collect::<Vec<_>>();
+    let mut member_count = guilds
+        .iter()
+        .map(|guild| {
+            _as_count(
+                &(serde_json::to_value(
+                    &({
+                        let _ = &guild;
+                        0
+                    }),
+                )
+                .unwrap()),
+            )
+        })
+        .sum::<i64>();
+    let mut cached_member_count = 0;
+    for guild in guilds {
+        let mut members = {
+            let _ = &guild;
+            ()
+        };
+        if members.is_some() {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_13: Option<Value> = None;
+                let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_12 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                        cached_member_count += ((members).len() as i64);
+                        None
+                    }));
+                match __try_res_12 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_13 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError") {
+                                let __h_res_15 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> { None }),
+                                );
+                                match __h_res_15 {
+                                    Ok(__hr) => {
+                                        __try_ret_13 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_14 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_14 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_14 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_14 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_13 {
+                    return __v;
+                }
+            }
+        }
+    }
+    let mut users = bot
+        .get("users")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut cached_user_count: Option<i64> = { None };
+    if users.is_some() {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_17: Option<Value> = None;
+            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_16 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    cached_user_count = Some(((users).len() as i64));
+                    None
+                }));
+            match __try_res_16 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_17 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "TypeError") {
+                            let __h_res_19 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    cached_user_count = {
+                                        let _ = (());
+                                        None
+                                    };
+                                    None
+                                }),
+                            );
+                            match __h_res_19 {
+                                Ok(__hr) => {
+                                    __try_ret_17 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_18 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_18 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_18 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_17 {
+                return __v;
+            }
+        }
+    }
+    let mut latency = bot
+        .get("latency")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    let mut latency_ms: Option<i64> = { None };
+    if {
+        let _ = &latency;
+        false
+    } && (latency as f64).is_finite()
+        && latency >= 0
+    {
+        latency_ms = Some(__xlate_round_f64(latency * 1000, None) as i64);
+    }
+    build_snapshot(
+        &(serde_json::to_value(&((guilds).len() as i64)).unwrap()),
+        &(serde_json::to_value(&(member_count)).unwrap()),
+        &(serde_json::to_value(&(latency_ms)).unwrap()),
+        started_at,
+        now,
+        &(serde_json::to_value(&(_process_rss_mb())).unwrap()),
+        &(serde_json::to_value(&(cached_member_count)).unwrap()),
+        &(serde_json::to_value(&(cached_user_count)).unwrap()),
+    )
+}
 
 pub fn _clean_day_entry(value: &Value) -> HashMap<String, i64> {
     if !(value.is_object()) {
@@ -930,14 +1293,117 @@ pub fn _clean_day_entry(value: &Value) -> HashMap<String, i64> {
     ])
 }
 
-// UNIMPLEMENTED: function `build_history` has unannotated parameter(s): now (core/support/bot_status/snapshot.py:146:0)
+pub fn build_history(
+    previous: &Value,
+    snapshot: &Value,
+    cmd_hours: &Value,
+    now: Option<__XlateDatetime>,
+) -> Value {
+    now = (now).is_some() || datetime.datetime.now(datetime.timezone.utc);
+    let mut today = now.astimezone(__data_JST()).date();
+    let mut days: HashMap<String, HashMap<String, i64>> = HashMap::new();
+    if (previous.is_object()) && (__get(&previous, "days").is_object()) {
+        for (key, value) in (previous)
+            .get("days")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))
+            .clone()
+            .as_object()
+            .unwrap()
+            .iter()
+        {
+            days.insert(format!("{}", key), _clean_day_entry(value));
+        }
+    }
+    let mut key = today.isoformat();
+    let mut entry = {
+        let __v = (days.get(&key).cloned()).clone();
+        if __v.is_some() {
+            serde_json::to_value(&(__v.unwrap())).unwrap()
+        } else {
+            serde_json::Value::Object(
+                vec![
+                    (("samples").to_string(), serde_json::to_value(&(0)).unwrap()),
+                    (("guilds").to_string(), serde_json::to_value(&(0)).unwrap()),
+                    (("users").to_string(), serde_json::to_value(&(0)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            )
+        }
+    };
+    (entry)
+        .get("samples")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "samples")))
+        .clone() += 1;
+    entry["guilds"] = serde_json::to_value(&(_as_count(__get(&snapshot, "guild_count")))).unwrap();
+    entry["users"] = serde_json::to_value(&(_as_count(__get(&snapshot, "member_count")))).unwrap();
+    days.insert(key, entry);
+    let mut cutoff = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported").isoformat();
+    days = days
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .filter_map(|__comp_item| {
+            let (k, v) = __comp_item.clone();
+            if k >= cutoff {
+                Some((k, v))
+            } else {
+                None
+            }
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+    let mut hours: HashMap<String, i64> = HashMap::new();
+    if (cmd_hours.is_object()) {
+        for (hour, count) in cmd_hours.as_object().unwrap().iter() {
+            hours.insert(format!("{}", hour), _as_count(count));
+        }
+    }
+    if ((hours).len() as i64) > CMD_HOURS_KEEP {
+        hours = __xlate_slice_vec(
+            &{
+                let mut __v = hours.clone();
+                __v.sort();
+                if false {
+                    __v.reverse();
+                }
+                __v
+            },
+            Some(-CMD_HOURS_KEEP as i64),
+            None,
+            None,
+        )
+        .iter()
+        .map(|k| {
+            (
+                (*k).clone(),
+                hours
+                    .get(&*k)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *k)))
+                    .clone(),
+            )
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+    }
+    serde_json::Value::Object(
+        vec![
+            (("days").to_string(), serde_json::to_value(&(days)).unwrap()),
+            (
+                ("cmd_hours").to_string(),
+                serde_json::to_value(&(hours)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn collect_cmd_hours() -> HashMap<String, i64> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_13: Option<HashMap<String, i64>> = None;
-        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+        let mut __try_ret_21: Option<HashMap<String, i64>> = None;
+        let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<HashMap<String, i64>> {
                 // project import `core.support.usage_stats` resolved via crate::
                 let mut hourly = crate::core::support::usage_stats::usage_stats::get_store()
@@ -967,10 +1433,10 @@ pub fn collect_cmd_hours() -> HashMap<String, i64> {
                 None
             },
         ));
-        match __try_res_12 {
+        match __try_res_20 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_13 = __r;
+                    __try_ret_21 = __r;
                 } else {
                 }
             }
@@ -978,39 +1444,56 @@ pub fn collect_cmd_hours() -> HashMap<String, i64> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<HashMap<String, i64>> {
                                 return Some(HashMap::new());
                                 None
                             },
                         ));
-                        match __h_res_15 {
+                        match __h_res_23 {
                             Ok(__hr) => {
-                                __try_ret_13 = __hr;
+                                __try_ret_21 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_14 = Some(__hp);
+                                __try_pend_22 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_14 = Some(__payload);
+                        __try_pend_22 = Some(__payload);
                     }
                 } else {
-                    __try_pend_14 = Some(__payload);
+                    __try_pend_22 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_14 {
+        if let Some(__p) = __try_pend_22 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_13 {
+        if let Some(__v) = __try_ret_21 {
             return __v;
         }
     }
     unreachable!();
 }
 
-// UNIMPLEMENTED: function `write_snapshot` has unannotated parameter(s): started_at (core/support/bot_status/snapshot.py:198:0)
+pub async fn write_snapshot(
+    bot: &Value,
+    started_at: Option<__XlateDatetime>,
+    kv: Option<KVStore>,
+) -> Value {
+    let mut snapshot = collect_snapshot(bot, started_at, { None });
+    let mut store = {
+        let __v = (kv).clone();
+        if __v.is_some() {
+            __v.unwrap()
+        } else {
+            todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
+        }
+    };
+    (store.set(SNAPSHOT_KEY.to_string(), &(snapshot), true)).await;
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/bot_status/snapshot.py:207:4)
+    snapshot
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

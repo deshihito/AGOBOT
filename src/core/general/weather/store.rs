@@ -9,8 +9,6 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
-use serde_json::Value;
-
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -223,6 +221,105 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -245,35 +342,14 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("core.general.weather.store"))
 }
 
-#[derive(Debug)]
 pub struct WeatherUserStore {
     pub _path: PathBuf,
-    pub _lock: Option<Value>,
+    pub _lock: std::sync::Arc<__XlateRLock>,
     pub _entries: HashMap<String, String>,
 }
 impl WeatherUserStore {
-    pub fn new(path: Value) -> Self {
-        let mut __this = Self {
-            _path: std::path::PathBuf::new(),
-            _lock: None,
-            _entries: std::collections::HashMap::new(),
-        };
-        if path.is_none() {
-            path = {
-                let __v = (std::env::var(&"WEATHER_DATA_PATH").ok()).clone();
-                if __v.is_some() {
-                    __v.unwrap()
-                } else {
-                    _DEFAULT_PATH
-                }
-            };
-        }
-        __this._path = std::path::PathBuf::from(path);
-        __this._lock = Some(serde_json::to_value(&(threading.RLock())).unwrap());
-        __this._entries = __this._load();
-        __this
-    }
-    pub fn _load(&mut self) -> HashMap<String, String> {
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/general/weather/store.py:28:4)
+    pub fn _load(&self) -> HashMap<String, String> {
         let mut raw = crate::core::support::data_paths::read_json(&(self._path));
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
@@ -293,7 +369,7 @@ impl WeatherUserStore {
         }
         HashMap::new()
     }
-    pub fn _save(&mut self) {
+    pub fn _save(&self) {
         let mut payload = serde_json::Value::Object(
             vec![
                 (("version").to_string(), serde_json::to_value(&(1)).unwrap()),
@@ -383,11 +459,27 @@ impl WeatherUserStore {
             }
         }
     }
-    pub fn last_area(&mut self, user_id: i64) -> Option<String> {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/general/weather/store.py:54:8)
+    pub fn last_area(&self, user_id: i64) -> Option<String> {
+        let __lock_4 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        return self._entries.get(&format!("{}", user_id)).cloned();
+        drop(__lock_4);
     }
-    pub fn remember(&mut self, user_id: i64, office_code: String) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/general/weather/store.py:58:8)
+    pub fn remember(&self, user_id: i64, office_code: String) {
+        let __lock_5 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        if self._entries.get(&format!("{}", user_id)).cloned() == office_code {
+            return;
+        }
+        self._entries.insert(format!("{}", user_id), office_code);
+        self._save();
+        drop(__lock_5);
     }
 }
 

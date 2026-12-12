@@ -2164,7 +2164,7 @@ impl MusicPanelNativeV2Test {
         __errs
     }
     pub fn test_without_thumbnail_keeps_text_display_layout(&mut self) {
-        let mut layout = build_music_panel_layout(fake_cog(), 1, "panel text");
+        let mut layout = build_music_panel_layout(fake_cog(), 1, "panel text", ());
         let mut children = container_of(layout).children;
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         __xlate_assert_false(
@@ -2179,7 +2179,7 @@ impl MusicPanelNativeV2Test {
     }
     pub fn test_with_thumbnail_uses_section_thumbnail_separator(&mut self) {
         let mut url = "https://i.ytimg.com/vi/example/default.jpg";
-        let mut layout = build_music_panel_layout(fake_cog(), 1, "panel text");
+        let mut layout = build_music_panel_layout(fake_cog(), 1, "panel text", url);
         let mut children = container_of(layout).children;
         let mut section = children[0 as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
@@ -2192,8 +2192,9 @@ impl MusicPanelNativeV2Test {
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
     }
     pub fn test_controls_are_identical_with_and_without_thumbnail(&mut self) {
-        let mut plain = build_music_panel_layout(fake_cog(), 1, "panel text");
-        let mut rich = build_music_panel_layout(fake_cog(), 1, "panel text");
+        let mut plain = build_music_panel_layout(fake_cog(), 1, "panel text", ());
+        let mut rich =
+            build_music_panel_layout(fake_cog(), 1, "panel text", "https://example.com/a.jpg");
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (structure_signature(plain))
@@ -2222,7 +2223,8 @@ impl MusicPanelNativeV2Test {
         );
     }
     pub fn test_non_http_thumbnail_is_ignored(&mut self) {
-        let mut layout = build_music_panel_layout(fake_cog(), 1, "panel text");
+        let mut layout =
+            build_music_panel_layout(fake_cog(), 1, "panel text", "attachment://cover.png");
         let mut children = container_of(layout).children;
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
     }
@@ -2758,7 +2760,7 @@ impl VoiceControlViewEmojiTest {
     pub fn test_layout_inserts_volume_caption_before_volume_row(&mut self) {
         use crate::core::support::emojis::VOL;
         // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): VoiceControlView (tests/test_music_panel_v2.py:260:8)
-        let mut layout = build_music_panel_layout(fake_cog(), 1, "panel text");
+        let mut layout = build_music_panel_layout(fake_cog(), 1, "panel text", ());
         let mut children = container_of(layout).children;
         let mut caption = format!("{} 音量変更 (現在: 50%)", VOL);
         let mut idx = children

@@ -2075,17 +2075,69 @@ impl SessionTest {
         s.submit(3, "バナナ".to_string());
         s.submit(4, "りんご".to_string());
         let mut result = s.tally();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((result)
+                    .get("gained")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gained")))
+                    .clone())
+                .get((1) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((result)
+                    .get("gained")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gained")))
+                    .clone())
+                .get((2) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((result)
+                    .get("gained")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gained")))
+                    .clone())
+                .get((3) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((result)
+                    .get("gained")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gained")))
+                    .clone())
+                .get((4) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2118,8 +2170,21 @@ impl SessionTest {
         s.next_round();
         s.submit(1, "x".to_string());
         let mut result = s.tally();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((result)
+                    .get("gained")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gained")))
+                    .clone())
+                .get((2) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

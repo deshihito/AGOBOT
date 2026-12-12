@@ -2843,7 +2843,7 @@ impl MinesweeperRenderTest {
             .collect::<Vec<_>>()
     }
     pub fn test_small_board(&mut self) {
-        let mut data = render_minesweeper(self.states(4, 5));
+        let mut data = render_minesweeper(self.states(4, 5), (), 40);
         let (mut w, mut h) = png_size(data);
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
@@ -2862,13 +2862,13 @@ impl MinesweeperRenderTest {
     }
     pub fn test_selection_changes_output(&mut self) {
         let mut states = self.states(4, 5);
-        let mut plain = render_minesweeper(states);
-        let mut selected = render_minesweeper(states);
+        let mut plain = render_minesweeper(states, (), 40);
+        let mut selected = render_minesweeper(states, (1, 1), 40);
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_expert_board_fits_reasonable_width(&mut self) {
         let mut states = self.states(12, 16);
-        let (mut w, _) = png_size(render_minesweeper(states));
+        let (mut w, _) = png_size(render_minesweeper(states, (), 34));
         todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_end_states_render(&mut self) {
@@ -2924,7 +2924,7 @@ impl Render2048Test {
             vec![256, 512, 1024, 2048],
             vec![4096, 0, 2, 0],
         ];
-        let mut data = render_2048(board);
+        let mut data = render_2048(board, 96, 10, 10);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3105,7 +3105,7 @@ impl BingoCardRenderTest {
     // UNIMPLEMENTED: return type of `make` cannot be determined uniquely from its return statements (tests/test_board_image.py:121:4)
     pub fn test_size_and_determinism(&mut self) {
         let (mut grid, mut marked) = self.make();
-        let mut data = render_bingo_card(grid, marked);
+        let mut data = render_bingo_card(grid, marked, 56);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3115,7 +3115,7 @@ impl BingoCardRenderTest {
     }
     pub fn test_marked_cell_changes_output(&mut self) {
         let (mut grid, mut marked) = self.make();
-        let mut before = render_bingo_card(grid, marked);
+        let mut before = render_bingo_card(grid, marked, 56);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_image.py:138:8)
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
     }
@@ -3386,7 +3386,7 @@ impl WirecutRenderTest {
         ]
     }
     pub fn test_size_and_determinism(&mut self) {
-        let mut data = render_wirecut_board(self.players(8));
+        let mut data = render_wirecut_board(self.players(8), 40, 3, 4);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3427,7 +3427,7 @@ impl WirecutRenderTest {
                 )
             })
             .collect::<Vec<_>>();
-        let mut data = render_wirecut_board(players);
+        let mut data = render_wirecut_board(players, 3, 1, 4);
         let (mut w, mut _h) = png_size(data);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3572,11 +3572,11 @@ impl PanelConstructionTest {
             let __t = (("easy".to_string(), "wide".to_string(), "expert".to_string()));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            let mut panel = cog.BoardPanel(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner(), MinesweeperBoard::new(key, __XlateRandom::new_seeded(0)));
+            let mut panel = crate::core::game::minesweeper::cog::BoardPanel::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner(), MinesweeperBoard::new(key, __XlateRandom::new_seeded(0)));
             assert_within_limits(panel);
             todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
         }
-        let mut diff = cog.DifficultyPanel(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner());
+        let mut diff = crate::core::game::minesweeper::cog::DifficultyPanel::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner());
         assert_within_limits(diff);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3587,18 +3587,18 @@ impl PanelConstructionTest {
         // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits (tests/test_board_image.py:224:8)
         use crate::core::game::sudoku::sudoku::generate;
         let (mut puzzle, mut solution) = generate(__XlateRandom::new_seeded(1), "easy".to_string());
-        let mut view = cog.SudokuView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner(), puzzle, solution, "easy");
+        let mut view = crate::core::game::sudoku::cog::SudokuView::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner(), puzzle, solution, "easy".to_string());
         assert_within_limits(view);
-        assert_within_limits(cog.ModeView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner()));
+        assert_within_limits(crate::core::game::sudoku::cog::ModeView::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner()));
     }
     pub fn test_nonogram_panels(&mut self) {
         // project import `core.game.nonogram.cog` resolved via crate::
         // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits (tests/test_board_image.py:233:8)
         use crate::core::game::nonogram::nonogram::NonogramPuzzle;
         let mut puzzle = NonogramPuzzle.pick("8x8");
-        let mut view = cog.NonogramView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner(), puzzle);
+        let mut view = crate::core::game::nonogram::cog::NonogramView::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner(), puzzle);
         assert_within_limits(view);
-        assert_within_limits(cog.SizeView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner()));
+        assert_within_limits(crate::core::game::nonogram::cog::SizeView::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner()));
     }
     pub fn test_2048_panel(&mut self) {
         // UNIMPLEMENTED: project import `core.game.game2048.cog` has unresolved symbol(s): Board2048View (tests/test_board_image.py:241:8)

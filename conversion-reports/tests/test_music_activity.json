@@ -2,8 +2,8 @@
  "source": "tests/test_music_activity.py",
  "from": "python",
  "to": "rust",
- "total": 159,
- "full": 124,
+ "total": 165,
+ "full": 142,
  "partial": 3,
  "unsupported": [
   {
@@ -49,18 +49,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_music_activity.py:43:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_activity.py:43:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_music_activity.py:44:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -85,18 +73,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_music_activity.py:52:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_activity.py:52:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_music_activity.py:55:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -109,18 +85,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_music_activity.py:60:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_activity.py:60:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_music_activity.py:63:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -131,18 +95,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_activity.py:66:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_activity.py:66:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_music_activity.py:71:8",
@@ -163,34 +115,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_music_activity.py:79:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_activity.py:79:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_music_activity.py:80:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_activity.py:81:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_activity.py:81:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_music_activity.py:84:8",

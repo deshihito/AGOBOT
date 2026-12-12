@@ -2,8 +2,8 @@
  "source": "tests/test_vc_feature_resume.py",
  "from": "python",
  "to": "rust",
- "total": 200,
- "full": 155,
+ "total": 199,
+ "full": 156,
  "partial": 24,
  "unsupported": [
   {
@@ -71,18 +71,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_bot` has unannotated parameter(s): guilds, channels"
-  },
-  {
-   "src": "tests/test_vc_feature_resume.py:144:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset_store` has no rule"
-  },
-  {
-   "src": "tests/test_vc_feature_resume.py:147:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset_store` has no rule"
   },
   {
    "src": "tests/test_vc_feature_resume.py:151:0",

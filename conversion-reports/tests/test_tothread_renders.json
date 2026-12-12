@@ -2,8 +2,8 @@
  "source": "tests/test_tothread_renders.py",
  "from": "python",
  "to": "rust",
- "total": 200,
- "full": 147,
+ "total": 202,
+ "full": 151,
  "partial": 21,
  "unsupported": [
   {
@@ -65,18 +65,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.garden.cog` has unresolved symbol(s): GardenView"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:60:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:60:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GardenStore` has no rule"
   },
   {
    "src": "tests/test_tothread_renders.py:62:19",

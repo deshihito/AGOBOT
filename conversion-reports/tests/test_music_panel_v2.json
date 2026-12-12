@@ -2,8 +2,8 @@
  "source": "tests/test_music_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 445,
- "full": 360,
+ "total": 448,
+ "full": 372,
  "partial": 24,
  "unsupported": [
   {
@@ -43,12 +43,6 @@
    "reason": "function `structure_signature` has unannotated parameter(s): layout"
   },
   {
-   "src": "tests/test_music_panel_v2.py:51:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_music_panel_v2.py:53:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -59,18 +53,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:58:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:58:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_music_panel_v2.py:61:8",
@@ -107,36 +89,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:69:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:70:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:70:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:76:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:76:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_music_panel_v2.py:79:8",
@@ -347,12 +299,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.music.ui` has unresolved symbol(s): VoiceControlView"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:261:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_music_panel_v2.py:266:15",

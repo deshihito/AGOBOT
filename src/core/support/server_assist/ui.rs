@@ -2543,7 +2543,7 @@ impl AssistChannelSelect {
             kwargs["default_values"] = serde_json::to_value(&(if current.is_some() { vec![todo!("UNIMPLEMENTED: discord.ui.SelectDefaultValue keyword 'id' type is not provable")] } else { vec![] })).unwrap();
         }
         __this.__base = todo!(
-            "UNIMPLEMENTED: discord.ui.ChannelSelect keyword 'channel_types' type is not provable"
+            "UNIMPLEMENTED: discord.ui.ChannelSelect got an unexpected keyword argument '**'"
         );
         __this
     }
@@ -2671,10 +2671,10 @@ impl AssistToggleButton {
             notice_text: serde_json::Value::Null,
         };
         __this.__base = {
-            let __ui_5 = Some(label.clone());
-            let __ui_6 = 2i64;
-            let __ui_7 = Some(row);
-            __XlateButton::new(__ui_6, __ui_5, false, None, None, None, __ui_7, None, None)
+            let __ui_4 = Some(label.clone());
+            let __ui_5 = 2i64;
+            let __ui_6 = Some(row);
+            __XlateButton::new(__ui_5, __ui_4, false, None, None, None, __ui_6, None, None)
         };
         __this.key = key.clone();
         __this.feature_label = if feature_label.is_some() {

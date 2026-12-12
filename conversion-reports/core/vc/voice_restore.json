@@ -2,9 +2,9 @@
  "source": "core/vc/voice_restore.py",
  "from": "python",
  "to": "rust",
- "total": 65,
- "full": 45,
- "partial": 16,
+ "total": 67,
+ "full": 50,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/vc/voice_restore.py:64:0",
@@ -13,22 +13,10 @@
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
   },
   {
-   "src": "core/vc/voice_restore.py:191:21",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
    "src": "core/vc/voice_restore.py:195:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `reset_store` has unannotated parameter(s): path"
-  },
-  {
-   "src": "core/vc/voice_restore.py:48:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stray_path` has no rule"
   }
  ],
  "partial_notes": [
@@ -103,12 +91,6 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_store_lock` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/voice_restore.py:189:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   }
  ],
  "llm_filled": 0,

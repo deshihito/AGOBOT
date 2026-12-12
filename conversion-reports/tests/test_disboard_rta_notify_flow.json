@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 563,
- "full": 477,
- "partial": 33,
+ "full": 480,
+ "partial": 35,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta_notify_flow.py:20:0",
@@ -229,12 +229,6 @@
    "reason": "method `wait` has no rule"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:403:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
    "src": "tests/test_disboard_rta_notify_flow.py:410:8",
    "node": "Function",
    "rule": "py-fn-def",
@@ -259,22 +253,10 @@
    "reason": "method `wait` has no rule"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:425:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
    "src": "tests/test_disboard_rta_notify_flow.py:428:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `set` has no rule"
-  },
-  {
-   "src": "tests/test_disboard_rta_notify_flow.py:429:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   },
   {
    "src": "tests/test_disboard_rta_notify_flow.py:430:22",
@@ -301,22 +283,10 @@
    "reason": "method `wait` has no rule"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:449:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
    "src": "tests/test_disboard_rta_notify_flow.py:452:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `set` has no rule"
-  },
-  {
-   "src": "tests/test_disboard_rta_notify_flow.py:453:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   },
   {
    "src": "tests/test_disboard_rta_notify_flow.py:454:22",

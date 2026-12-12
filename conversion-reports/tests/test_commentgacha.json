@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 820,
- "full": 736,
+ "full": 750,
  "partial": 14,
  "unsupported": [
   {
@@ -85,12 +85,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_commentgacha.py:126:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
    "src": "tests/test_commentgacha.py:127:8",
    "node": "Call",
    "rule": null,
@@ -139,12 +133,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_commentgacha.py:141:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
    "src": "tests/test_commentgacha.py:142:8",
    "node": "MethodCall",
    "rule": null,
@@ -175,28 +163,10 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_commentgacha.py:157:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
    "src": "tests/test_commentgacha.py:158:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha.py:163:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha.py:164:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
   },
   {
    "src": "tests/test_commentgacha.py:165:8",
@@ -205,28 +175,10 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_commentgacha.py:173:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
    "src": "tests/test_commentgacha.py:174:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha.py:181:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha.py:182:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
   },
   {
    "src": "tests/test_commentgacha.py:183:8",
@@ -235,22 +187,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_commentgacha.py:185:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
    "src": "tests/test_commentgacha.py:186:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha.py:198:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
   },
   {
    "src": "tests/test_commentgacha.py:202:8",
@@ -271,12 +211,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_commentgacha.py:218:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
    "src": "tests/test_commentgacha.py:221:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -289,22 +223,10 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_commentgacha.py:235:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
    "src": "tests/test_commentgacha.py:237:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha.py:247:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
   },
   {
    "src": "tests/test_commentgacha.py:248:8",
@@ -317,12 +239,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha.py:254:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
   },
   {
    "src": "tests/test_commentgacha.py:255:8",

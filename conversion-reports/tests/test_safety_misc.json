@@ -2,8 +2,8 @@
  "source": "tests/test_safety_misc.py",
  "from": "python",
  "to": "rust",
- "total": 1159,
- "full": 901,
+ "total": 1160,
+ "full": 906,
  "partial": 108,
  "unsupported": [
   {
@@ -523,12 +523,6 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_safety_misc.py:457:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `j.JoinView` has no rule"
-  },
-  {
    "src": "tests/test_safety_misc.py:458:8",
    "node": "With",
    "rule": "py-with",
@@ -563,18 +557,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:494:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `all` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:494:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `all` has no rule"
   },
   {
    "src": "tests/test_safety_misc.py:500:12",
@@ -635,12 +617,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.game` has unresolved symbol(s): GachaCog"
-  },
-  {
-   "src": "tests/test_safety_misc.py:529:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GachaStore` has no rule"
   },
   {
    "src": "tests/test_safety_misc.py:531:18",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 677,
- "full": 556,
- "partial": 54,
+ "full": 562,
+ "partial": 48,
  "unsupported": [
   {
    "src": "keep_alive.py:6:0",
@@ -585,12 +585,6 @@
    "reason": "compare_digest modelled as equality (timing differs)"
   },
   {
-   "src": "keep_alive.py:161:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
    "src": "keep_alive.py:163:47",
    "node": "Call",
    "rule": "py-dict-method",
@@ -603,40 +597,10 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "keep_alive.py:188:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "keep_alive.py:295:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "keep_alive.py:321:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
    "src": "keep_alive.py:326:8",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "keep_alive.py:329:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "keep_alive.py:538:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "keep_alive.py:539:12",

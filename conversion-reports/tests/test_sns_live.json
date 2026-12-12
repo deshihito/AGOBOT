@@ -2,8 +2,8 @@
  "source": "tests/test_sns_live.py",
  "from": "python",
  "to": "rust",
- "total": 236,
- "full": 206,
+ "total": 238,
+ "full": 208,
  "partial": 9,
  "unsupported": [
   {

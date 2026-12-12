@@ -1,5 +1,16 @@
 use std::collections::HashSet;
 
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -94,6 +105,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -2005,7 +2024,7 @@ impl WireCutGameTest {
         __errs
     }
     pub fn test_tile_composition(&mut self) {
-        let mut game = WireCutGame(vec![1, 2, 3]);
+        let mut game = WireCutGame::new(vec![1, 2, 3], (), (), 4);
         let mut all_tiles =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
         let mut counts = Counter(all_tiles);
@@ -2043,27 +2062,42 @@ impl WireCutGameTest {
         );
     }
     pub fn test_racks_sorted_with_red_inserted(&mut self) {
-        let mut game = WireCutGame(vec![1, 2]);
-        for rack in game.racks.values() {
+        let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
+        for rack in game.racks.values().cloned().collect::<Vec<_>>() {
             let mut numbers = rack
-                .into_iter()
-                .filter(|t| t != RED)
-                .map(|t| t)
+                .iter()
+                .filter(|t| **t != RED)
+                .map(|t| *t)
                 .collect::<Vec<_>>();
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::List(
+                    (numbers)
+                        .iter()
+                        .map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128))
+                        .collect(),
+                ),
+                __xlate_py_sorted_of(__XlatePyVal::List(
+                    (numbers)
+                        .iter()
+                        .map(|__pyv_3| __XlatePyVal::Int((*(__pyv_3)) as i128))
+                        .collect(),
+                )),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_declare_cut_and_miss(&mut self) {
-        let mut game = WireCutGame(vec![1, 2]);
+        let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
         let mut actor = game.current;
         let mut target = if actor == 1 { 2 } else { 1 };
         let mut own = game
             .rack(actor)
-            .into_iter()
+            .iter()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
             .filter_map(|__comp_item| {
                 let (i, t) = __comp_item.clone();
                 if t != RED && !(game.is_cut(actor, i)) {
@@ -2075,11 +2109,12 @@ impl WireCutGameTest {
             .collect::<std::collections::HashSet<_>>();
         let mut hit_pos = game
             .rack(target)
-            .into_iter()
+            .iter()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (i, t) = __comp_item.clone();
                 if own.contains(&t) {
@@ -2091,21 +2126,29 @@ impl WireCutGameTest {
             .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut hit_num = game.rack(target)[hit_pos];
+        let mut hit_num = __xlate_index(&game.rack(target), hit_pos as i64);
         let mut result = game.declare(actor, target, hit_pos, hit_num);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result["result"])),
+            __XlatePyVal::Str(("cut").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.is_cut(target, hit_pos))),
+            self.__base.long_message,
+            None,
+        );
         let mut actor2 = game.current;
         let mut target2 = if actor2 == 1 { 2 } else { 1 };
         let mut pos2 = game
             .rack(target2)
-            .into_iter()
+            .iter()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (i, t) = __comp_item.clone();
                 if t != RED && !(game.is_cut(target2, i)) {
@@ -2117,7 +2160,7 @@ impl WireCutGameTest {
             .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut real = game.rack(target2)[pos2];
+        let mut real = __xlate_index(&game.rack(target2), pos2 as i64);
         let mut wrong = (1..13)
             .collect::<Vec<i64>>()
             .iter()
@@ -2129,37 +2172,59 @@ impl WireCutGameTest {
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut result2 = game.declare(actor2, target2, pos2, wrong);
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(result2) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result2["result"])),
+            __XlatePyVal::Str(("miss").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.misses) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_declare_requires_remaining_pair(&mut self) {
-        let mut game = WireCutGame(vec![1, 2]);
+        let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
         let mut actor = game.current;
         let mut target = if actor == 1 { 2 } else { 1 };
         for uid in game.players {
             for (i, t) in game
                 .rack(uid)
-                .into_iter()
+                .iter()
+                .cloned()
                 .enumerate()
                 .map(|(__i, __x)| (__i as i64 + 0, __x))
             {
                 if t == 1 {
-                    game.cut.add((uid, i));
+                    {
+                        game.cut.insert((uid, i));
+                    };
                 }
             }
         }
         let mut pos = game
             .rack(target)
-            .into_iter()
+            .iter()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (i, t) = __comp_item.clone();
                 if t != RED && !(game.is_cut(target, i)) {
@@ -2171,81 +2236,153 @@ impl WireCutGameTest {
             .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(game.declare(actor, target, pos, 1)) {
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_bomb_ends_game(&mut self) {
-        let mut game = WireCutGame(vec![1, 2]);
+        let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
         let mut actor = game.current;
         let mut target = game
             .players
-            .into_iter()
-            .filter(|uid| game.rack(uid).contains(&RED))
+            .iter()
+            .cloned()
+            .filter(|uid| game.rack(uid).contains(&(RED)))
             .map(|uid| uid)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut red_pos = game.rack(target).index(RED);
+        let mut red_pos = {
+            let __v = RED;
+            match game.rack(target).iter().position(|__x| __x == &__v) {
+                Some(__p) => __p as i64,
+                None => __xlate_raise("ValueError", "value is not in list".to_string()),
+            }
+        };
         let mut result = game.declare(actor, target, red_pos, 5);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result["result"])),
+            __XlatePyVal::Str(("bomb").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.failed)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((game.cleared)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_info_token_reveals_parity(&mut self) {
-        let mut game = WireCutGame(vec![1, 2]);
+        let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
         let mut actor = game.current;
         let mut target = if actor == 1 { 2 } else { 1 };
         let mut result = game.use_info(actor, target, 0);
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(result) {
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_in(
+            __xlate_py_from_json(&(result["parity"])),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("red").to_string()),
+                __XlatePyVal::Str(("even").to_string()),
+                __XlatePyVal::Str(("odd").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (game
+                    .info_left
+                    .get(&actor)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut marks = game.public_rack(target);
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Str((__xlate_index(&marks, 0 as i64)).to_string()),
+            __XlatePyVal::Str(("?").to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_public_rack_hides_values(&mut self) {
-        let mut game = WireCutGame(vec![1, 2]);
+        let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
         for uid in game.players {
             for mark in game.public_rack(uid) {
-                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                __xlate_assert_eq(
+                    __XlatePyVal::Str((mark).to_string()),
+                    __XlatePyVal::Str(("?").to_string()),
+                    self.__base.long_message,
+                    None,
+                );
             }
         }
     }
     pub fn test_board_slots_never_leak_hidden_values(&mut self) {
         // UNIMPLEMENTED: project import `core.game.wirecut.cog` has unresolved symbol(s): board_slots (tests/test_wirecut.py:91:8)
-        let mut game = WireCutGame(vec![1, 2, 3]);
+        let mut game = WireCutGame::new(vec![1, 2, 3], (), (), 4);
         let mut actor = game.current;
         let mut target = game
             .players
-            .into_iter()
+            .iter()
+            .cloned()
             .filter(|u| u != actor)
             .map(|u| u)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.use_info(actor, target, 0);
         actor = game.current;
         target = game
             .players
-            .into_iter()
+            .iter()
+            .cloned()
             .filter(|u| u != actor)
             .map(|u| u)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut pos = game
             .rack(target)
-            .into_iter()
+            .iter()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (i, t) = __comp_item.clone();
                 if t != RED {
@@ -2261,7 +2398,7 @@ impl WireCutGameTest {
             .collect::<Vec<i64>>()
             .iter()
             .cloned()
-            .filter(|n| n != game.rack(target)[pos])
+            .filter(|n| n != __xlate_index(&game.rack(target), pos as i64))
             .map(|n| n)
             .iter()
             .cloned()
@@ -2281,7 +2418,7 @@ impl WireCutGameTest {
                 .enumerate()
                 .map(|(__i, __x)| (__i as i64 + 0, __x))
             {
-                let mut actual = game.rack(uid)[i as usize];
+                let mut actual = __xlate_index(&game.rack(uid), i as i64);
                 if game.is_cut(uid, i) {
                     todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
                     continue;
@@ -2294,11 +2431,26 @@ impl WireCutGameTest {
                     None,
                 );
                 if slot[1 as usize] == "even" {
-                    todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                    __xlate_assert_eq(
+                        __XlatePyVal::Int((__pymod(actual, 2)) as i128),
+                        __XlatePyVal::Int((0) as i128),
+                        self.__base.long_message,
+                        None,
+                    );
                 } else if slot[1 as usize] == "odd" {
-                    todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                    __xlate_assert_eq(
+                        __XlatePyVal::Int((__pymod(actual, 2)) as i128),
+                        __XlatePyVal::Int((1) as i128),
+                        self.__base.long_message,
+                        None,
+                    );
                 } else if slot[1 as usize] == "red" {
-                    todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                    __xlate_assert_eq(
+                        __XlatePyVal::Int((actual) as i128),
+                        __XlatePyVal::Int((RED) as i128),
+                        self.__base.long_message,
+                        None,
+                    );
                 } else {
                     todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
                 }
@@ -2307,7 +2459,7 @@ impl WireCutGameTest {
         }
     }
     pub fn test_full_clear_simulation(&mut self) {
-        let mut game = WireCutGame(vec![1, 2]);
+        let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
         let mut guard = 0;
         while !(game.finished) && guard < 300 {
             guard += 1;
@@ -2316,12 +2468,18 @@ impl WireCutGameTest {
             for target in game.players {
                 for (i, t) in game
                     .rack(target)
-                    .into_iter()
+                    .iter()
+                    .cloned()
                     .enumerate()
                     .map(|(__i, __x)| (__i as i64 + 0, __x))
                 {
                     if t != RED && !(game.is_cut(target, i)) {
-                        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                        __xlate_assert_eq(
+                            __xlate_py_from_json(&(game.declare(actor, target, i, t)["result"])),
+                            __XlatePyVal::Str(("cut").to_string()),
+                            self.__base.long_message,
+                            None,
+                        );
                         acted = true;
                         break;
                     }
@@ -2337,7 +2495,11 @@ impl WireCutGameTest {
                 );
             }
         }
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.cleared)),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

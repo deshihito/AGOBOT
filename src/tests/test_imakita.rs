@@ -2170,10 +2170,14 @@ impl ImakitaSummaryTest {
             self.completion("・話題は最初の話題から新しい話題へ移行。\n・決定事項なし。"),
             (),
         );
-        let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
-            "command_prefix".to_string(),
-            serde_json::to_value(&("!")).unwrap(),
-        )]));
+        let mut cog = ImakitaSummaryCog::new(
+            __XlateNamespace::new(vec![(
+                "command_prefix".to_string(),
+                serde_json::to_value(&("!")).unwrap(),
+            )]),
+            client,
+            || 100,
+        );
         (cog.on_message(trigger)).await;
         create.assert_awaited_once();
         let mut kwargs = create.await_args.kwargs;
@@ -2209,10 +2213,14 @@ impl ImakitaSummaryTest {
             .unwrap(),
         );
         let (mut client, _) = self.make_client((), RuntimeError("HTTP 429 rate limit details"));
-        let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
-            "command_prefix".to_string(),
-            serde_json::to_value(&("!")).unwrap(),
-        )]));
+        let mut cog = ImakitaSummaryCog::new(
+            __XlateNamespace::new(vec![(
+                "command_prefix".to_string(),
+                serde_json::to_value(&("!")).unwrap(),
+            )]),
+            client,
+            || 100,
+        );
         __xlate_log_capture_begin(Some("cogs.imakita".to_string()), 40i64);
         let __ut_res_0 = __xlate_catch_future(async {
             (cog.on_message(trigger)).await;
@@ -2234,17 +2242,21 @@ impl ImakitaSummaryTest {
     }
     pub async fn test_groq_404_and_429_use_generic_user_message(&mut self) {
         for (status, error_type) in ((404, NotFoundError), (429, RateLimitError)) {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (cog, _, trigger, error, client, response) escape into enclosing scope (tests/test_imakita.py:80:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (response, trigger, error, _, client, cog) escape into enclosing scope (tests/test_imakita.py:80:12)
         }
     }
     pub async fn test_messages_without_trigger_are_ignored(&mut self) {
         let mut message = FakeMessage::new(5, "普通のメッセージ", "user".to_string(), false);
         message.channel = FakeChannel::new(serde_json::to_value(&(vec![])).unwrap());
         let (mut client, mut create) = self.make_client(self.completion("unused"), ());
-        let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
-            "command_prefix".to_string(),
-            serde_json::to_value(&("!")).unwrap(),
-        )]));
+        let mut cog = ImakitaSummaryCog::new(
+            __XlateNamespace::new(vec![(
+                "command_prefix".to_string(),
+                serde_json::to_value(&("!")).unwrap(),
+            )]),
+            client,
+            || 100,
+        );
         (cog.on_message(message)).await;
         create.assert_not_awaited();
         message.reply.assert_not_awaited();
@@ -2252,10 +2264,14 @@ impl ImakitaSummaryTest {
     pub async fn test_missing_api_key_uses_generic_message(&mut self) {
         let mut trigger = FakeMessage::new(3, "今北産業", "user".to_string(), false);
         trigger.channel = FakeChannel::new(serde_json::to_value(&(vec![])).unwrap());
-        let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
-            "command_prefix".to_string(),
-            serde_json::to_value(&("!")).unwrap(),
-        )]));
+        let mut cog = ImakitaSummaryCog::new(
+            __XlateNamespace::new(vec![(
+                "command_prefix".to_string(),
+                serde_json::to_value(&("!")).unwrap(),
+            )]),
+            (),
+            || 100,
+        );
         cog.client = ();
         (cog.on_message(trigger)).await;
         trigger.reply.assert_awaited_once_with(FAILURE_MESSAGE);
@@ -2276,10 +2292,14 @@ impl ImakitaSummaryTest {
             serde_json::to_value(&(99)).unwrap(),
         )]);
         let (mut client, mut create) = self.make_client(self.completion("should not be used"), ());
-        let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
-            "command_prefix".to_string(),
-            serde_json::to_value(&("!")).unwrap(),
-        )]));
+        let mut cog = ImakitaSummaryCog::new(
+            __XlateNamespace::new(vec![(
+                "command_prefix".to_string(),
+                serde_json::to_value(&("!")).unwrap(),
+            )]),
+            client,
+            || 100,
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_imakita.py:125:8)
         create.assert_not_awaited();
         trigger.reply.assert_not_awaited();
@@ -2300,10 +2320,14 @@ impl ImakitaSummaryTest {
             serde_json::to_value(&(99)).unwrap(),
         )]);
         let (mut client, mut create) = self.make_client(self.completion("要約"), ());
-        let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
-            "command_prefix".to_string(),
-            serde_json::to_value(&("!")).unwrap(),
-        )]));
+        let mut cog = ImakitaSummaryCog::new(
+            __XlateNamespace::new(vec![(
+                "command_prefix".to_string(),
+                serde_json::to_value(&("!")).unwrap(),
+            )]),
+            client,
+            || 100,
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_imakita.py:138:8)
         guard.assert_awaited_once();
         todo!(

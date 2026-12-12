@@ -2961,7 +2961,7 @@ impl PoolCoverageTest {
     }
     pub fn test_all_ranks_have_full_pools(&mut self) {
         for rank in F.RANKS {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope (tests/test_omikuji.py:65:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (name, pools) escape into enclosing scope (tests/test_omikuji.py:65:12)
         }
     }
     pub fn test_text_lengths_fit_the_slip_layout(&mut self) {
@@ -3577,7 +3577,7 @@ impl RenderTest {
                     .iter()
                     .cloned()
                     .collect::<Vec<_>>(),
-                "normal",
+                "normal".to_string(),
             );
             let mut data = crate::core::general::omikuji::render::render_omikuji_png(fortune);
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (img) escape into enclosing scope (tests/test_omikuji.py:212:12)
@@ -3591,7 +3591,7 @@ impl RenderTest {
             .clone();
         let mut fortune = crate::core::general::omikuji::fortunes::Fortune::new(
             23,
-            "大凶",
+            "大凶".to_string(),
             __xlate_index(
                 &F.WAKA
                     .get("大凶")
@@ -3621,7 +3621,7 @@ impl RenderTest {
                 .iter()
                 .cloned()
                 .collect::<Vec<_>>(),
-            "normal",
+            "normal".to_string(),
         );
         let mut img = Image
             .open(__XlateBytesIO::new(
@@ -5112,8 +5112,8 @@ impl RegistryTest {
             self.__base.long_message,
             None,
         );
-        let mut spec =
-            crate::core::general::action_registry::default_registry().get("general:omikuji");
+        let mut spec = crate::core::general::action_registry::default_registry()
+            .get("general:omikuji".to_string(), { None });
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

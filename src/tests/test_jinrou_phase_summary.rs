@@ -2127,8 +2127,11 @@ impl PhaseSummaryViewTest {
         __errs
     }
     pub fn test_builder_joins_lines(&mut self) {
-        let mut view =
-            phase_summary_view("追放結果", vec!["1行目".to_string(), "2行目".to_string()]);
+        let mut view = phase_summary_view(
+            "追放結果",
+            vec!["1行目".to_string(), "2行目".to_string()],
+            (),
+        );
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut text = view
             .walk_children()

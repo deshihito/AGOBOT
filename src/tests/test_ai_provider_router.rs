@@ -243,6 +243,50 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+struct __XlateEnvPatch {
+    saved: Vec<(String, String)>,
+}
+impl __XlateEnvPatch {
+    fn new(values: Vec<(String, String)>, clear: bool) -> Self {
+        let saved: Vec<(String, String)> = std::env::vars().collect();
+        if clear {
+            for (k, _) in &saved {
+                std::env::remove_var(k);
+            }
+        }
+        for (k, v) in &values {
+            std::env::set_var(k, v);
+        }
+        Self { saved }
+    }
+}
+fn __xlate_env_values(v: &serde_json::Value) -> Vec<(String, String)> {
+    let Some(obj) = v.as_object() else {
+        __xlate_raise(
+            "TypeError",
+            "patch.dict values must be a mapping".to_string(),
+        );
+    };
+    obj.iter()
+        .map(|(k, val)| {
+            let Some(s) = val.as_str() else {
+                __xlate_raise("TypeError", "str expected, not other type".to_string());
+            };
+            (k.clone(), s.to_string())
+        })
+        .collect()
+}
+impl Drop for __XlateEnvPatch {
+    fn drop(&mut self) {
+        let current: Vec<String> = std::env::vars().map(|(k, _)| k).collect();
+        for k in &current {
+            std::env::remove_var(k);
+        }
+        for (k, v) in &self.saved {
+            std::env::set_var(k, v);
+        }
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2314,7 +2358,47 @@ impl AiProviderRouterTest {
         );
     }
     pub async fn test_removed_provider_in_order_is_ignored(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_provider_router.py:102:8)
+        let __envpatch_8 = __XlateEnvPatch::new(
+            vec![
+                (
+                    "AI_PROVIDER_ORDER".to_string(),
+                    "logfare,second".to_string(),
+                ),
+                ("LOGFARE_API_KEY".to_string(), "secret-key".to_string()),
+                (
+                    "AI_LOGFARE_BASE_URL".to_string(),
+                    format!("{}/removed/v1", self.base_url),
+                ),
+                ("AI_LOGFARE_MODEL".to_string(), "same-model".to_string()),
+            ],
+            false,
+        );
+        let mut names = crate::core::general::ai::ai_provider_router::routes()
+            .iter()
+            .map(|route| (*route).name)
+            .collect::<Vec<_>>();
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        let mut answer = (crate::core::general::ai::ai_provider_router::chat(
+            vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("role").to_string(),
+                        serde_json::to_value(&("user")).unwrap(),
+                    ),
+                    (
+                        ("content").to_string(),
+                        serde_json::to_value(&("質問")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
+            1200,
+        ))
+        .await;
+        drop(__envpatch_8);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2333,7 +2417,7 @@ impl AiProviderRouterTest {
                     })
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                .map(|__pyv_10| __xlate_py_from_json((__pyv_10)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("second").to_string())]),
@@ -2378,9 +2462,58 @@ impl AiProviderRouterTest {
     }
     pub async fn test_kiosapi_catalog_and_selected_model(&mut self) {
         let mut base = format!("{}{}", self.base_url, "/kios/v1");
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_provider_router.py:133:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let __envpatch_11 = __XlateEnvPatch::new(
+            vec![
+                ("AI_KIOSAPI_BASE_URL".to_string(), base),
+                ("AI_KIOSAPI_API_KEY".to_string(), "kios-secret".to_string()),
+            ],
+            false,
+        );
+        let mut models =
+            (crate::core::general::ai::ai_provider_router::fetch_kiosapi_models()).await;
+        let mut answer = (crate::core::general::ai::ai_provider_router::chat_with_model(
+            "kiosapi".to_string(),
+            "claude-example".to_string(),
+            vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("role").to_string(),
+                        serde_json::to_value(&("user")).unwrap(),
+                    ),
+                    (
+                        ("content").to_string(),
+                        serde_json::to_value(&("質問")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
+            1200,
+            { None },
+        ))
+        .await;
+        drop(__envpatch_11);
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (models
+                    .iter()
+                    .map(|model| {
+                        (*model)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("claude-example").to_string()),
+                __XlatePyVal::Str(("gpt-example").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2400,7 +2533,7 @@ impl AiProviderRouterTest {
                     })
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -2442,9 +2575,102 @@ impl AiProviderRouterTest {
     }
     pub async fn test_apinex_free_catalog_and_reasoning_filter(&mut self) {
         let mut base = format!("{}{}", self.base_url, "/apinex/v1");
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_provider_router.py:150:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let __envpatch_16 = __XlateEnvPatch::new(
+            vec![
+                ("AI_APINEX_BASE_URL".to_string(), base),
+                ("AI_APINEX_API_KEY".to_string(), "apinex-secret".to_string()),
+                ("AI_KIOSAPI_BASE_URL".to_string(), base),
+                ("AI_KIOSAPI_API_KEY".to_string(), "kios-secret".to_string()),
+            ],
+            false,
+        );
+        let mut models =
+            (crate::core::general::ai::ai_provider_router::fetch_apinex_free_models()).await;
+        let mut supported = (crate::core::general::ai::ai_provider_router::chat_with_model(
+            "apinex".to_string(),
+            "free/deepseek-v4-flash".to_string(),
+            vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("role").to_string(),
+                        serde_json::to_value(&("user")).unwrap(),
+                    ),
+                    (
+                        ("content").to_string(),
+                        serde_json::to_value(&("質問")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
+            1200,
+            Some("medium".to_string()),
+        ))
+        .await;
+        let mut unsupported = (crate::core::general::ai::ai_provider_router::chat_with_model(
+            "apinex".to_string(),
+            "free/muse-spark-1.3".to_string(),
+            vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("role").to_string(),
+                        serde_json::to_value(&("user")).unwrap(),
+                    ),
+                    (
+                        ("content").to_string(),
+                        serde_json::to_value(&("質問")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
+            1200,
+            Some("high".to_string()),
+        ))
+        .await;
+        let mut other_provider = (crate::core::general::ai::ai_provider_router::chat_with_model(
+            "kiosapi".to_string(),
+            "claude-example".to_string(),
+            vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("role").to_string(),
+                        serde_json::to_value(&("user")).unwrap(),
+                    ),
+                    (
+                        ("content").to_string(),
+                        serde_json::to_value(&("質問")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
+            1200,
+            Some("high".to_string()),
+        ))
+        .await;
+        drop(__envpatch_16);
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (models
+                    .iter()
+                    .map(|model| {
+                        (*model)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_18| __xlate_py_from_json((__pyv_18)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("free/deepseek-v4-flash").to_string()),
+                __XlatePyVal::Str(("free/muse-spark-1.3").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2502,7 +2728,7 @@ impl AiProviderRouterTest {
                     "free/glm-5.3".to_string(),
                 ))
                 .iter()
-                .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                .map(|__pyv_20| __XlatePyVal::Str((__pyv_20).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -2520,7 +2746,7 @@ impl AiProviderRouterTest {
                     "free/muse-spark-1.3".to_string(),
                 ))
                 .iter()
-                .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                .map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2534,16 +2760,61 @@ impl AiProviderRouterTest {
             __XlatePyVal::List(
                 ((crate::core::general::ai::ai_provider_router::fetch_numes_models()).await)
                     .iter()
-                    .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
+                    .map(|__pyv_24| __xlate_py_from_json((__pyv_24)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
             None,
         );
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_provider_router.py:186:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let __envpatch_25 = __XlateEnvPatch::new(
+            vec![
+                ("AI_NUMES_BASE_URL".to_string(), base),
+                ("NUMES_API_KEY".to_string(), "numes-secret".to_string()),
+            ],
+            false,
+        );
+        let mut models = (crate::core::general::ai::ai_provider_router::fetch_numes_models()).await;
+        let mut answer = (crate::core::general::ai::ai_provider_router::chat_with_model(
+            "numes".to_string(),
+            "alpha/example-chat".to_string(),
+            vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("role").to_string(),
+                        serde_json::to_value(&("user")).unwrap(),
+                    ),
+                    (
+                        ("content").to_string(),
+                        serde_json::to_value(&("質問")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
+            1200,
+            Some("high".to_string()),
+        ))
+        .await;
+        drop(__envpatch_25);
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (models
+                    .iter()
+                    .map(|model| {
+                        (*model)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_27| __xlate_py_from_json((__pyv_27)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("alpha/example-chat").to_string())]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2563,7 +2834,7 @@ impl AiProviderRouterTest {
                     })
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_19| __xlate_py_from_json((__pyv_19)))
+                .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -2632,14 +2903,14 @@ impl AiProviderRouterTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_21 = (crate::core::general::ai::ai_provider_router::BASE_URLS
+                let __pyt_31 = (crate::core::general::ai::ai_provider_router::BASE_URLS
                     .iter()
                     .find(|(__k, _)| *__k == "numes")
                     .map(|(_, __v)| *__v)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "numes"))));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_21.0).to_string()),
-                    __XlatePyVal::Str((&__pyt_21.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_31.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_31.1).to_string()),
                 ])
             },
             __XlatePyVal::Str(("https://api.numes.ai/api/v1").to_string()),
@@ -2653,7 +2924,7 @@ impl AiProviderRouterTest {
                     "alpha/example-chat".to_string(),
                 ))
                 .iter()
-                .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
+                .map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2834,7 +3105,46 @@ impl AiProviderRouterTest {
     }
     pub async fn test_numes_paid_model_is_blocked_at_execution(&mut self) {
         let mut base = format!("{}{}", self.base_url, "/numes/api/v1");
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_provider_router.py:228:8)
+        let __envpatch_34 = __XlateEnvPatch::new(
+            vec![
+                ("AI_NUMES_BASE_URL".to_string(), base),
+                ("NUMES_API_KEY".to_string(), "numes-secret".to_string()),
+            ],
+            false,
+        );
+        let __ut_res_35 = __xlate_catch_future(async {
+            (crate::core::general::ai::ai_provider_router::chat_with_model(
+                "numes".to_string(),
+                "zeta/example-chat".to_string(),
+                vec![serde_json::Value::Object(
+                    vec![
+                        (
+                            ("role").to_string(),
+                            serde_json::to_value(&("user")).unwrap(),
+                        ),
+                        (
+                            ("content").to_string(),
+                            serde_json::to_value(&("質問")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )],
+                1200,
+                { None },
+            ))
+            .await;
+        })
+        .await;
+        let raised = __xlate_check_raises(
+            __ut_res_35,
+            "ModelNotAllowedError",
+            "ModelNotAllowedError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_34);
         __xlate_assert_in(
             __XlatePyVal::Str(("free").to_string()),
             __XlatePyVal::Str((format!("{}", raised.exception)).to_string()),
@@ -2856,7 +3166,7 @@ impl AiProviderRouterTest {
                     })
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_25| __xlate_py_from_json((__pyv_25)))
+                .map(|__pyv_37| __xlate_py_from_json((__pyv_37)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("numes-models").to_string())]),
@@ -2866,7 +3176,46 @@ impl AiProviderRouterTest {
     }
     pub async fn test_apinex_non_free_model_is_blocked_at_execution(&mut self) {
         let mut base = format!("{}{}", self.base_url, "/apinex/v1");
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_provider_router.py:242:8)
+        let __envpatch_38 = __XlateEnvPatch::new(
+            vec![
+                ("AI_APINEX_BASE_URL".to_string(), base),
+                ("AI_APINEX_API_KEY".to_string(), "apinex-secret".to_string()),
+            ],
+            false,
+        );
+        let __ut_res_39 = __xlate_catch_future(async {
+            (crate::core::general::ai::ai_provider_router::chat_with_model(
+                "apinex".to_string(),
+                "gpt-6-sol".to_string(),
+                vec![serde_json::Value::Object(
+                    vec![
+                        (
+                            ("role").to_string(),
+                            serde_json::to_value(&("user")).unwrap(),
+                        ),
+                        (
+                            ("content").to_string(),
+                            serde_json::to_value(&("質問")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )],
+                1200,
+                { None },
+            ))
+            .await;
+        })
+        .await;
+        let raised = __xlate_check_raises(
+            __ut_res_39,
+            "ModelNotAllowedError",
+            "ModelNotAllowedError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_38);
         __xlate_assert_in(
             __XlatePyVal::Str(("Free").to_string()),
             __XlatePyVal::Str((format!("{}", raised.exception)).to_string()),
@@ -2877,7 +3226,7 @@ impl AiProviderRouterTest {
             __XlatePyVal::List(
                 (self.calls)
                     .iter()
-                    .map(|__pyv_27| __xlate_py_from_json((__pyv_27)))
+                    .map(|__pyv_41| __xlate_py_from_json((__pyv_41)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),

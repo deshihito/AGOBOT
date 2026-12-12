@@ -2,8 +2,8 @@
  "source": "tests/test_imakita.py",
  "from": "python",
  "to": "rust",
- "total": 314,
- "full": 253,
+ "total": 326,
+ "full": 281,
  "partial": 11,
  "unsupported": [
   {
@@ -53,24 +53,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `completion` has unannotated parameter `text`"
-  },
-  {
-   "src": "tests/test_imakita.py:50:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_imakita.py:50:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_imakita.py:52:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
   },
   {
    "src": "tests/test_imakita.py:54:8",
@@ -133,24 +115,6 @@
    "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_imakita.py:70:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_imakita.py:70:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_imakita.py:73:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
    "src": "tests/test_imakita.py:75:8",
    "node": "Call",
    "rule": null,
@@ -172,25 +136,7 @@
    "src": "tests/test_imakita.py:80:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (cog, _, trigger, error, client, response) escape into enclosing scope"
-  },
-  {
-   "src": "tests/test_imakita.py:101:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_imakita.py:101:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_imakita.py:103:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
+   "reason": "variable(s) assigned inside `with self.subTest` (response, trigger, error, _, client, cog) escape into enclosing scope"
   },
   {
    "src": "tests/test_imakita.py:105:8",
@@ -205,24 +151,6 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_imakita.py:111:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_imakita.py:111:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_imakita.py:114:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_message` has no rule"
-  },
-  {
    "src": "tests/test_imakita.py:116:8",
    "node": "Call",
    "rule": null,
@@ -233,18 +161,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_imakita.py:123:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_imakita.py:123:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_imakita.py:125:8",
@@ -263,18 +179,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_imakita.py:136:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_imakita.py:136:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_imakita.py:138:8",

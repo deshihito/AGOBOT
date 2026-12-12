@@ -2122,25 +2122,63 @@ impl RecordTest {
         self.store = MemoryStore::new();
     }
     pub async fn test_recent_is_newest_first_without_duplicates(&mut self) {
-        (action_usage.record(self.store, GUILD, USER, "general:status")).await;
-        (action_usage.record(self.store, GUILD, USER, "general:pay")).await;
-        (action_usage.record(self.store, GUILD, USER, "general:status")).await;
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "general:status".to_string(),
+        ))
+        .await;
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "general:pay".to_string(),
+        ))
+        .await;
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "general:status".to_string(),
+        ))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_counts_accumulate(&mut self) {
-        (action_usage.record(self.store, GUILD, USER, "general:status")).await;
-        (action_usage.record(self.store, GUILD, USER, "general:status")).await;
-        (action_usage.record(self.store, GUILD, USER, "general:pay")).await;
-        let mut frequent = dict(action_usage.frequent_for(self.store, GUILD, USER));
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "general:status".to_string(),
+        ))
+        .await;
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "general:status".to_string(),
+        ))
+        .await;
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "general:pay".to_string(),
+        ))
+        .await;
+        let mut frequent = dict(crate::core::general::action_usage::frequent_for(
+            self.store, GUILD, USER,
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_recent_is_capped_at_max(&mut self) {
         let mut general_ids = crate::core::general::action_registry::default_registry()
-            .by_root("general")
+            .by_root("general".to_string())
             .into_iter()
             .map(|spec| spec.id)
             .collect::<Vec<_>>();
@@ -2152,9 +2190,9 @@ impl RecordTest {
             None,
         );
         for action_id in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
-            (action_usage.record(self.store, GUILD, USER, action_id)).await;
+            (crate::core::general::action_usage::record(self.store, GUILD, USER, action_id)).await;
         }
-        let mut recent = action_usage.recent_for(self.store, GUILD, USER);
+        let mut recent = crate::core::general::action_usage::recent_for(self.store, GUILD, USER);
         __xlate_assert_eq(
             __XlatePyVal::Int(((recent).len() as i64) as i128),
             __XlatePyVal::Int((crate::core::general::action_usage::MAX_RECENT) as i128),
@@ -2166,8 +2204,20 @@ impl RecordTest {
         );
     }
     pub async fn test_unregistered_action_is_not_recorded(&mut self) {
-        (action_usage.record(self.store, GUILD, USER, "general:no_such_action")).await;
-        (action_usage.record(self.store, GUILD, USER, "bogus:thing")).await;
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "general:no_such_action".to_string(),
+        ))
+        .await;
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "bogus:thing".to_string(),
+        ))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2176,7 +2226,13 @@ impl RecordTest {
         );
     }
     pub async fn test_history_is_per_user_and_per_guild(&mut self) {
-        (action_usage.record(self.store, GUILD, USER, "general:status")).await;
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "general:status".to_string(),
+        ))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2186,12 +2242,29 @@ impl RecordTest {
     }
     pub async fn test_frequent_orders_by_count_then_id(&mut self) {
         for _ in 0..3 {
-            (action_usage.record(self.store, GUILD, USER, "general:exp_status")).await;
+            (crate::core::general::action_usage::record(
+                self.store,
+                GUILD,
+                USER,
+                "general:exp_status".to_string(),
+            ))
+            .await;
         }
-        (action_usage.record(self.store, GUILD, USER, "general:status")).await;
-        (action_usage.record(self.store, GUILD, USER, "general:pay")).await;
-        let mut ordered = action_usage
-            .frequent_for(self.store, GUILD, USER)
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "general:status".to_string(),
+        ))
+        .await;
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "general:pay".to_string(),
+        ))
+        .await;
+        let mut ordered = crate::core::general::action_usage::frequent_for(self.store, GUILD, USER)
             .into_iter()
             .filter_map(|__comp_item| {
                 let (aid, _) = __comp_item.clone();
@@ -2342,32 +2415,70 @@ impl HistoryPanelSpecsTest {
     }
     pub async fn test_frequent_first_then_recent_and_root_filtered(&mut self) {
         for _ in 0..3 {
-            (action_usage.record(self.store, GUILD, USER, "general:exp_status")).await;
+            (crate::core::general::action_usage::record(
+                self.store,
+                GUILD,
+                USER,
+                "general:exp_status".to_string(),
+            ))
+            .await;
         }
-        (action_usage.record(self.store, GUILD, USER, "support:muted")).await;
-        (action_usage.record(self.store, GUILD, USER, "general:status")).await;
-        let mut specs = action_usage.history_panel_specs(self.store, GUILD, USER, "general");
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "support:muted".to_string(),
+        ))
+        .await;
+        (crate::core::general::action_usage::record(
+            self.store,
+            GUILD,
+            USER,
+            "general:status".to_string(),
+        ))
+        .await;
+        let mut specs = crate::core::general::action_usage::history_panel_specs(
+            self.store,
+            GUILD,
+            USER,
+            "general".to_string(),
+            10,
+            (),
+        );
         let mut ids = specs.into_iter().map(|spec| spec.id).collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut support_specs =
-            action_usage.history_panel_specs(self.store, GUILD, USER, "support");
+        let mut support_specs = crate::core::general::action_usage::history_panel_specs(
+            self.store,
+            GUILD,
+            USER,
+            "support".to_string(),
+            10,
+            (),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_limit_is_respected(&mut self) {
         let mut general_ids = crate::core::general::action_registry::default_registry()
-            .by_root("general")
+            .by_root("general".to_string())
             .into_iter()
             .filter(|spec| spec.surfaces.contains(&"panel"))
             .map(|spec| spec.id)
             .collect::<Vec<_>>();
         for action_id in general_ids {
-            (action_usage.record(self.store, GUILD, USER, action_id)).await;
+            (crate::core::general::action_usage::record(self.store, GUILD, USER, action_id)).await;
         }
-        let mut specs = action_usage.history_panel_specs(self.store, GUILD, USER, "general");
+        let mut specs = crate::core::general::action_usage::history_panel_specs(
+            self.store,
+            GUILD,
+            USER,
+            "general".to_string(),
+            5,
+            (),
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(((specs).len() as i64) as i128),
             __XlatePyVal::Int((5) as i128),

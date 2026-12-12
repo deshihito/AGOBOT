@@ -2,9 +2,9 @@
  "source": "tests/test_worldbox_market_bridge.py",
  "from": "python",
  "to": "rust",
- "total": 418,
- "full": 381,
- "partial": 11,
+ "total": 349,
+ "full": 325,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_worldbox_market_bridge.py:51:49",
@@ -67,12 +67,6 @@
    "reason": "function `make_bridge` has unannotated parameter(s): kv, buy, sell, convert, store"
   },
   {
-   "src": "tests/test_worldbox_market_bridge.py:107:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_market_bridge.py:108:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -85,82 +79,16 @@
    "reason": "function `ng_buy` has unannotated parameter(s): user_id, amount"
   },
   {
-   "src": "tests/test_worldbox_market_bridge.py:124:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:136:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:147:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:152:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll_once` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_market_bridge.py:153:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_worldbox_market_bridge.py:159:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:159:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MarketStore` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:173:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply_convert` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:174:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:175:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:176:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:177:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:181:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply_convert` has no rule"
+   "src": "tests/test_worldbox_market_bridge.py:156:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -193,12 +121,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:158:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
    "src": "tests/test_worldbox_market_bridge.py:19:20",

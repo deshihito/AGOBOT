@@ -2,8 +2,8 @@
  "source": "tests/test_shortcuts.py",
  "from": "python",
  "to": "rust",
- "total": 439,
- "full": 350,
+ "total": 451,
+ "full": 377,
  "partial": 31,
  "unsupported": [
   {
@@ -43,22 +43,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_shortcuts.py:43:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ShortcutRootPanel` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_shortcuts.py:45:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcuts.py:48:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GeneralPanel` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_shortcuts.py:53:56",
@@ -127,18 +115,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_shortcuts.py:80:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_shortcuts.py:80:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GameHubView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_shortcuts.py:85:56",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -199,12 +175,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_shortcuts.py:107:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GameDetailView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_shortcuts.py:110:12",
    "node": "GeneratorExp",
    "rule": "py-list-comprehension",
@@ -229,58 +199,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_shortcuts.py:126:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_shortcuts.py:128:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_shortcuts.py:130:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_shortcuts.py:131:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `for_user` has no rule"
-  },
-  {
    "src": "tests/test_shortcuts.py:132:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcuts.py:133:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `for_user` has no rule"
-  },
-  {
-   "src": "tests/test_shortcuts.py:137:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_shortcuts.py:138:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "tests/test_shortcuts.py:140:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `matching` has no rule"
   },
   {
    "src": "tests/test_shortcuts.py:141:8",
@@ -293,12 +215,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcuts.py:146:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
   },
   {
    "src": "tests/test_shortcuts.py:147:14",
@@ -335,12 +251,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcuts.py:177:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ShortcutMessageInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_shortcuts.py:179:8",

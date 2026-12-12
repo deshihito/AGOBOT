@@ -3533,7 +3533,10 @@ impl ShiritoriResidentSettingsView {
             ranking = format!(
                 "{}{}",
                 "\n\n**参加者ランキング（選択中チャンネル）**\n",
-                enumerate(top)
+                top.iter()
+                    .enumerate()
+                    .map(|(__i, __x)| (__i as i64 + 1, __x.clone()))
+                    .collect::<Vec<_>>()
                     .iter()
                     .cloned()
                     .filter_map(|__comp_item| {
@@ -3541,7 +3544,7 @@ impl ShiritoriResidentSettingsView {
                         Some(format!(
                             "{}. {} — {}回",
                             index,
-                            cached_display_name(self.__base.cog.bot, user_id),
+                            cached_display_name(self.__base.cog.bot, user_id, ()),
                             count
                         ))
                     })

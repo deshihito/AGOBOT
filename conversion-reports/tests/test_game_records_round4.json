@@ -2,23 +2,10 @@
  "source": "tests/test_game_records_round4.py",
  "from": "python",
  "to": "rust",
- "total": 122,
- "full": 117,
- "partial": 3,
- "unsupported": [
-  {
-   "src": "tests/test_game_records_round4.py:12:21",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_game_records_round4.py:36:17",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  }
- ],
+ "total": 138,
+ "full": 133,
+ "partial": 5,
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "tests/test_game_records_round4.py:2:0",

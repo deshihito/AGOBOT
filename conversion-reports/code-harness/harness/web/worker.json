@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/worker.py",
  "from": "python",
  "to": "rust",
- "total": 135,
- "full": 102,
- "partial": 18,
+ "total": 143,
+ "full": 109,
+ "partial": 20,
  "unsupported": [
   {
    "src": "code-harness/harness/web/worker.py:20:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `harness.deepai` has no Rust mapping"
-  },
-  {
-   "src": "code-harness/harness/web/worker.py:32:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "code-harness/harness/web/worker.py:36:14",
@@ -115,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:32:8",
+   "node": "With",
+   "rule": "py-with-open",
+   "reason": "with open(..., 'a') lowered to std::fs file handle"
   },
   {
    "src": "code-harness/harness/web/worker.py:18:0",

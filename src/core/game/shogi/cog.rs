@@ -1444,12 +1444,16 @@ impl ShogiRenderer {
             cache: serde_json::Value::Null,
         };
         __this.font_label = Some(
-            serde_json::to_value(&(ImageFont.truetype(format!("{}", DEFAULT_FONT_PATH), 16)))
-                .unwrap(),
+            serde_json::to_value(
+                &(ImageFont.truetype(DEFAULT_FONT_PATH.to_string_lossy().into_owned(), 16)),
+            )
+            .unwrap(),
         );
         __this.font_hand = Some(
-            serde_json::to_value(&(ImageFont.truetype(format!("{}", DEFAULT_FONT_PATH), 18)))
-                .unwrap(),
+            serde_json::to_value(
+                &(ImageFont.truetype(DEFAULT_FONT_PATH.to_string_lossy().into_owned(), 18)),
+            )
+            .unwrap(),
         );
         __this.cache = serde_json::Value::Object(vec![].into_iter().collect());
         __this
@@ -1642,7 +1646,7 @@ impl Shogi {
                                 ("sente").to_string(),
                                 serde_json::to_value(
                                     &(if sente.is_some() {
-                                        game_restore.member_ref(sente)
+                                        crate::core::game::hub::game_restore::member_ref(sente)
                                     } else {
                                         ()
                                     }),
@@ -1653,7 +1657,7 @@ impl Shogi {
                                 ("gote").to_string(),
                                 serde_json::to_value(
                                     &(if gote.is_some() {
-                                        game_restore.member_ref(gote)
+                                        crate::core::game::hub::game_restore::member_ref(gote)
                                     } else {
                                         ()
                                     }),
@@ -1666,10 +1670,7 @@ impl Shogi {
                     ))
                     .clone(),
                 ),
-                (
-                    ("game").to_string(),
-                    serde_json::to_value(&(serialize_shogi_game(s.game))).unwrap(),
-                ),
+                (("game").to_string(), (serialize_shogi_game(s.game)).clone()),
                 (
                     ("board_message_id").to_string(),
                     serde_json::to_value(&(getattr(s.current_msg, "id", ()))).unwrap(),

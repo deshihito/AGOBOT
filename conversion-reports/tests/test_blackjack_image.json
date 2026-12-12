@@ -15,8 +15,8 @@
   {
    "src": "tests/test_blackjack_image.py:79:11",
    "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_blackjack_image.py:86:14",

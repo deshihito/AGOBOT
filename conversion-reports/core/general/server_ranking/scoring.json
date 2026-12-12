@@ -2,8 +2,8 @@
  "source": "core/general/server_ranking/scoring.py",
  "from": "python",
  "to": "rust",
- "total": 338,
- "full": 308,
+ "total": 339,
+ "full": 309,
  "partial": 12,
  "unsupported": [
   {

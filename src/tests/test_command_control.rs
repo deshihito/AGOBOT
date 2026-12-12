@@ -2110,7 +2110,55 @@ impl SettingsTest {
     }
     pub async fn test_save_and_load_roundtrip(&mut self) {
         let mut store = make_store();
-        (store.update(42, COMMAND_CONTROL_SECTION)).await;
+        (store.update(
+            42,
+            COMMAND_CONTROL_SECTION,
+            false,
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("mode").to_string(),
+                        serde_json::to_value(&("deny")).unwrap(),
+                    ),
+                    (
+                        ("actions").to_string(),
+                        serde_json::to_value(
+                            &(vec![serde_json::Value::String(("general:pay").to_string())]),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("rates").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
+                                ("vc:join").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("count").to_string(),
+                                            serde_json::to_value(&(3)).unwrap(),
+                                        ),
+                                        (
+                                            ("window_seconds").to_string(),
+                                            serde_json::to_value(&(600)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        ))
+        .await;
         let mut loaded = get_settings(store, 42);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2607,7 +2655,7 @@ impl CheckTest {
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut verdict = check(&(s), "general:status".to_string());
+        let mut verdict = todo!("UNIMPLEMENTED: keyword arguments are not supported");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -3318,8 +3366,14 @@ impl PanelTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_set_of(__xlate_py_from_json(&(MESSAGE_ONLY_ACTION_LABELS))),
+            __XlatePyVal::Set(vec![
+                __XlatePyVal::Str((IMAKITA_ACTION_ID).to_string()),
+                __XlatePyVal::Str((COMMENTGACHA_ACTION_ID).to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_message_only_actions_not_in_registry(&mut self) {
@@ -3374,7 +3428,7 @@ impl RegistryTest {
     pub fn test_bot_fixer_registered_in_moderation_and_ai_excluded(&mut self) {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
-        let mut spec = registry.get("support:bot_fixer");
+        let mut spec = registry.get("support:bot_fixer".to_string(), { None });
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

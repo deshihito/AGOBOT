@@ -1536,8 +1536,11 @@ impl AutoplayMixin {
                 let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_0 =
                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                        crate::core::vc::music::history::get_store()
-                            .record_outcome(requester_id, key);
+                        crate::core::vc::music::history::get_store().record_outcome(
+                            requester_id,
+                            key,
+                            completed,
+                        );
                         None
                     }));
                 match __try_res_0 {

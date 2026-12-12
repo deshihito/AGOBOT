@@ -584,11 +584,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -3412,18 +3444,49 @@ impl WelcomeView {
             &(serde_json::to_value(&(locale)).unwrap()),
         );
         let mut texts = _welcome_texts(locale);
-        let mut labels = texts["labels"];
+        let mut labels = (texts)
+            .get("labels")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "labels")))
+            .clone();
         if stats.is_none() {
             stats = welcome_stats();
         }
-        let mut heading = vec![texts["title"].format(), texts["catchphrase"]];
+        let mut heading = vec![
+            (texts)
+                .get("title")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "title")))
+                .clone()
+                .format(),
+            (texts)
+                .get("catchphrase")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "catchphrase")))
+                .clone(),
+        ];
         if (stats).is_some() {
-            heading.push(texts["stats"].format());
+            heading.push(todo!("UNIMPLEMENTED: keyword arguments are not supported"));
         }
         // UNIMPLEMENTED: annotated assignment `items` has an unsupported type annotation (core/support/server_setup/cog.py:214:8)
-        let mut body = texts["body"];
+        let mut body = (texts)
+            .get("body")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "body")))
+            .clone();
         if missing_permissions {
-            body = format!("{}\n{}", body, texts["missing_permissions"]);
+            body = serde_json::to_value(
+                &(format!(
+                    "{}\n{}",
+                    __str_of(&body),
+                    __str_of(
+                        &(texts)
+                            .get("missing_permissions")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "missing_permissions")
+                            ))
+                            .clone()
+                    )
+                )),
+            )
+            .unwrap();
         }
         items.push(todo!(
             "UNIMPLEMENTED: discord.ui.TextDisplay argument types are not provable"
@@ -3466,7 +3529,10 @@ impl WelcomeView {
                 .collect::<Vec<__XlateUiItem>>(),
             None,
         ));
-        let mut descriptions = texts["locale_descriptions"];
+        let mut descriptions = (texts)
+            .get("locale_descriptions")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "locale_descriptions")))
+            .clone();
         let mut select =
             todo!("UNIMPLEMENTED: discord.ui.Select keyword 'placeholder' type is not provable");
         items.push(__XlateActionRow::new(
@@ -3538,14 +3604,7 @@ pub fn build_welcome_view(
     locale: String,
     kwargs: HashMap<String, Value>,
 ) -> WelcomeView {
-    WelcomeView::new(
-        bot_name,
-        locale,
-        (),
-        { None },
-        Some(serde_json::to_value(&(false)).unwrap()),
-        false,
-    )
+    todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
 
 // UNIMPLEMENTED: function `_welcomed_recently` has unannotated parameter(s): onboarding (core/support/server_setup/cog.py:277:0)

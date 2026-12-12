@@ -3138,8 +3138,12 @@ impl FooterTrimTest {
     pub fn test_lottery_footer_shared_and_unchanged(&mut self) {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store =
-            lottery_core.LotteryStore(std::path::PathBuf::from(tmp).join("lottery.json"));
+        let mut store = crate::core::game::lottery::LotteryStore::new(
+            std::path::PathBuf::from(tmp).join("lottery.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
         let mut cog = __XlateNamespace::new(vec![
             (
                 "lottery_store".to_string(),
@@ -3166,17 +3170,43 @@ impl FooterTrimTest {
     pub fn test_items_footer_shared_and_unchanged(&mut self) {
         let __td_1 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_1.name();
-        let mut store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
+        let mut store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
         for image in {
             let __t = ((true, false));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            let mut embed = items_cog._items_embed(store, 1);
+            let mut embed = crate::core::general::items::cog::_items_embed(store, 1, image);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
         __td_1.exit();
     }
-    // UNIMPLEMENTED: return type of `_workshop_cog` cannot be determined uniquely from its return statements (tests/test_economy_copy_trim.py:45:4)
+    pub fn _workshop_cog(&mut self, tmp: String) -> WorkshopCog {
+        let mut item_store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        let mut workshop_store = crate::core::general::workshop::workshop::WorkshopStore::new(
+            std::path::PathBuf::from(tmp).join("workshop.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        crate::core::general::workshop::cog::WorkshopCog::new(
+            __XlateNamespace::new(vec![(
+                "get_cog".to_string(),
+                serde_json::to_value(&(|name| ())).unwrap(),
+            )]),
+            workshop_store,
+            item_store,
+        )
+    }
     pub fn test_workshop_footer_removed(&mut self) {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_2.name();
@@ -3206,8 +3236,13 @@ impl FooterTrimTest {
     pub fn test_market_footer_keeps_only_fee_disclosure(&mut self) {
         let __td_4 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_4.name();
-        let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
-        let mut embed = market_cog._market_embed(store, 1);
+        let mut store = crate::core::general::market::market::MarketStore::new(
+            std::path::PathBuf::from(tmp).join("market.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        let mut embed = crate::core::general::market::cog::_market_embed(store, 1, false);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

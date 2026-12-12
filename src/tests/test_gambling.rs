@@ -3596,7 +3596,7 @@ impl SlotStoreTest {
         let mut store = _store(tmp, (), { None });
         let __ut_res_1 = __xlate_catch(|| {
             store.start_slot(
-                "1",
+                "1".to_string(),
                 crate::core::game::gambling::gambling::SLOT_MIN_SPINS - 1,
             );
         });
@@ -3610,7 +3610,7 @@ impl SlotStoreTest {
         );
         let __ut_res_2 = __xlate_catch(|| {
             store.start_slot(
-                "1",
+                "1".to_string(),
                 crate::core::game::gambling::gambling::SLOT_MAX_SPINS + 1,
             );
         });
@@ -3622,9 +3622,9 @@ impl SlotStoreTest {
             self.__base.long_message,
             None,
         );
-        store.start_slot("1", 10);
+        store.start_slot("1".to_string(), 10);
         let __ut_res_3 = __xlate_catch(|| {
-            store.start_slot("1", 10);
+            store.start_slot("1".to_string(), 10);
         });
         let _ = __xlate_check_raises(
             __ut_res_3,
@@ -3635,7 +3635,7 @@ impl SlotStoreTest {
             None,
         );
         let __ut_res_4 = __xlate_catch(|| {
-            store.spin_slot("2");
+            store.spin_slot("2".to_string(), false, 0.5);
         });
         let _ = __xlate_check_raises(
             __ut_res_4,
@@ -3652,8 +3652,8 @@ impl SlotStoreTest {
         let tmp = __td_5.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![1, 1, 2, 3, 4, 5, 9]], (), ());
         let mut store = _store(tmp, rng, { None });
-        store.start_slot("1", 10);
-        let mut result = store.spin_slot("1");
+        store.start_slot("1".to_string(), 10);
+        let mut result = store.spin_slot("1".to_string(), false, 0.5);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3676,8 +3676,8 @@ impl SlotStoreTest {
         let tmp = __td_6.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![0, 1, 2, 3, 4, 5, 9]], (), ());
         let mut store = _store(tmp, rng, { None });
-        store.start_slot("1", 10);
-        let mut result = store.spin_slot("1");
+        store.start_slot("1".to_string(), 10);
+        let mut result = store.spin_slot("1".to_string(), false, 0.5);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3697,13 +3697,11 @@ impl SlotStoreTest {
                     (serde_json::Value::Object(
                         vec![(
                             ("1").to_string(),
-                            serde_json::to_value(
-                                &(_user_state(HashMap::from([(
-                                    "lose_streak".to_string(),
-                                    serde_json::to_value(&(3)).unwrap(),
-                                )]))),
-                            )
-                            .unwrap(),
+                            (_user_state(HashMap::from([(
+                                "lose_streak".to_string(),
+                                serde_json::to_value(&(3)).unwrap(),
+                            )])))
+                            .clone(),
                         )]
                         .into_iter()
                         .collect(),
@@ -3713,12 +3711,9 @@ impl SlotStoreTest {
                 (
                     ("sessions").to_string(),
                     (serde_json::Value::Object(
-                        vec![(
-                            ("1").to_string(),
-                            serde_json::to_value(&(_slot_session(10, 10))).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
+                        vec![(("1").to_string(), (_slot_session(10, 10)).clone())]
+                            .into_iter()
+                            .collect(),
                     ))
                     .clone(),
                 ),
@@ -3727,7 +3722,7 @@ impl SlotStoreTest {
             .collect(),
         );
         let mut store = _store(tmp, rng, Some(state));
-        let mut result = store.spin_slot("1");
+        let mut result = store.spin_slot("1".to_string(), false, 0.5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3742,8 +3737,8 @@ impl SlotStoreTest {
         let tmp = __td_8.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![7, 7, 7, 1, 2, 3, 4]], (), ());
         let mut store = _store(tmp, rng, { None });
-        store.start_slot("1", 10);
-        let mut result = store.spin_slot("1");
+        store.start_slot("1".to_string(), 10);
+        let mut result = store.spin_slot("1".to_string(), false, 0.5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -3770,13 +3765,11 @@ impl SlotStoreTest {
                     (serde_json::Value::Object(
                         vec![(
                             ("1").to_string(),
-                            serde_json::to_value(
-                                &(_user_state(HashMap::from([(
-                                    "kakuhen".to_string(),
-                                    serde_json::to_value(&(2)).unwrap(),
-                                )]))),
-                            )
-                            .unwrap(),
+                            (_user_state(HashMap::from([(
+                                "kakuhen".to_string(),
+                                serde_json::to_value(&(2)).unwrap(),
+                            )])))
+                            .clone(),
                         )]
                         .into_iter()
                         .collect(),
@@ -3786,12 +3779,9 @@ impl SlotStoreTest {
                 (
                     ("sessions").to_string(),
                     (serde_json::Value::Object(
-                        vec![(
-                            ("1").to_string(),
-                            serde_json::to_value(&(_slot_session(10, 10))).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
+                        vec![(("1").to_string(), (_slot_session(10, 10)).clone())]
+                            .into_iter()
+                            .collect(),
                     ))
                     .clone(),
                 ),
@@ -3800,7 +3790,7 @@ impl SlotStoreTest {
             .collect(),
         );
         let mut store = _store(tmp, rng, Some(state));
-        let mut first = store.spin_slot("1");
+        let mut first = store.spin_slot("1".to_string(), false, 0.5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3808,7 +3798,7 @@ impl SlotStoreTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut second = store.spin_slot("1");
+        let mut second = store.spin_slot("1".to_string(), false, 0.5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3829,13 +3819,11 @@ impl SlotStoreTest {
                     (serde_json::Value::Object(
                         vec![(
                             ("1").to_string(),
-                            serde_json::to_value(
-                                &(_user_state(HashMap::from([(
-                                    "kakuhen".to_string(),
-                                    serde_json::to_value(&(5)).unwrap(),
-                                )]))),
-                            )
-                            .unwrap(),
+                            (_user_state(HashMap::from([(
+                                "kakuhen".to_string(),
+                                serde_json::to_value(&(5)).unwrap(),
+                            )])))
+                            .clone(),
                         )]
                         .into_iter()
                         .collect(),
@@ -3845,12 +3833,9 @@ impl SlotStoreTest {
                 (
                     ("sessions").to_string(),
                     (serde_json::Value::Object(
-                        vec![(
-                            ("1").to_string(),
-                            serde_json::to_value(&(_slot_session(10, 10))).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
+                        vec![(("1").to_string(), (_slot_session(10, 10)).clone())]
+                            .into_iter()
+                            .collect(),
                     ))
                     .clone(),
                 ),
@@ -3859,7 +3844,7 @@ impl SlotStoreTest {
             .collect(),
         );
         let mut store = _store(tmp, rng, Some(state));
-        let mut result = store.spin_slot("1");
+        let mut result = store.spin_slot("1".to_string(), false, 0.5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -3883,13 +3868,11 @@ impl SlotStoreTest {
                     (serde_json::Value::Object(
                         vec![(
                             ("1").to_string(),
-                            serde_json::to_value(
-                                &(_user_state(HashMap::from([(
-                                    "kakuhen".to_string(),
-                                    serde_json::to_value(&(3)).unwrap(),
-                                )]))),
-                            )
-                            .unwrap(),
+                            (_user_state(HashMap::from([(
+                                "kakuhen".to_string(),
+                                serde_json::to_value(&(3)).unwrap(),
+                            )])))
+                            .clone(),
                         )]
                         .into_iter()
                         .collect(),
@@ -3899,12 +3882,9 @@ impl SlotStoreTest {
                 (
                     ("sessions").to_string(),
                     (serde_json::Value::Object(
-                        vec![(
-                            ("1").to_string(),
-                            serde_json::to_value(&(_slot_session(10, 10))).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
+                        vec![(("1").to_string(), (_slot_session(10, 10)).clone())]
+                            .into_iter()
+                            .collect(),
                     ))
                     .clone(),
                 ),
@@ -3913,7 +3893,7 @@ impl SlotStoreTest {
             .collect(),
         );
         let mut store = _store(tmp, rng, Some(state));
-        let mut result = store.spin_slot("1");
+        let mut result = store.spin_slot("1".to_string(), false, 0.5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3934,13 +3914,11 @@ impl SlotStoreTest {
                     (serde_json::Value::Object(
                         vec![(
                             ("1").to_string(),
-                            serde_json::to_value(
-                                &(_user_state(HashMap::from([(
-                                    "kakuhen".to_string(),
-                                    serde_json::to_value(&(2)).unwrap(),
-                                )]))),
-                            )
-                            .unwrap(),
+                            (_user_state(HashMap::from([(
+                                "kakuhen".to_string(),
+                                serde_json::to_value(&(2)).unwrap(),
+                            )])))
+                            .clone(),
                         )]
                         .into_iter()
                         .collect(),
@@ -3950,12 +3928,9 @@ impl SlotStoreTest {
                 (
                     ("sessions").to_string(),
                     (serde_json::Value::Object(
-                        vec![(
-                            ("1").to_string(),
-                            serde_json::to_value(&(_slot_session(10, 10))).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
+                        vec![(("1").to_string(), (_slot_session(10, 10)).clone())]
+                            .into_iter()
+                            .collect(),
                     ))
                     .clone(),
                 ),
@@ -3964,7 +3939,7 @@ impl SlotStoreTest {
             .collect(),
         );
         let mut store = _store(tmp, rng, Some(state));
-        let mut result = store.spin_slot("1");
+        let mut result = store.spin_slot("1".to_string(), false, 0.5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3976,8 +3951,8 @@ impl SlotStoreTest {
         let tmp = __td_13.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 1, 2, 3, 4, 5]], (), ());
         let mut store = _store(tmp, rng, { None });
-        store.start_slot("1", 10);
-        let mut result = store.spin_slot("1");
+        store.start_slot("1".to_string(), 10);
+        let mut result = store.spin_slot("1".to_string(), false, 0.5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3989,8 +3964,8 @@ impl SlotStoreTest {
         let tmp = __td_14.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
         let mut store = _store(tmp, rng, { None });
-        store.start_slot("1", 10);
-        let mut result = store.spin_slot("1");
+        store.start_slot("1".to_string(), 10);
+        let mut result = store.spin_slot("1".to_string(), false, 0.5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4009,13 +3984,11 @@ impl SlotStoreTest {
                     (serde_json::Value::Object(
                         vec![(
                             ("1").to_string(),
-                            serde_json::to_value(
-                                &(_user_state(HashMap::from([(
-                                    "six_counter".to_string(),
-                                    serde_json::to_value(&(100)).unwrap(),
-                                )]))),
-                            )
-                            .unwrap(),
+                            (_user_state(HashMap::from([(
+                                "six_counter".to_string(),
+                                serde_json::to_value(&(100)).unwrap(),
+                            )])))
+                            .clone(),
                         )]
                         .into_iter()
                         .collect(),
@@ -4025,12 +3998,9 @@ impl SlotStoreTest {
                 (
                     ("sessions").to_string(),
                     (serde_json::Value::Object(
-                        vec![(
-                            ("1").to_string(),
-                            serde_json::to_value(&(_slot_session(10, 10))).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
+                        vec![(("1").to_string(), (_slot_session(10, 10)).clone())]
+                            .into_iter()
+                            .collect(),
                     ))
                     .clone(),
                 ),
@@ -4039,7 +4009,7 @@ impl SlotStoreTest {
             .collect(),
         );
         let mut store = _store(tmp, rng, Some(state));
-        let mut result = store.spin_slot("1");
+        let mut result = store.spin_slot("1".to_string(), false, 0.5);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4062,12 +4032,9 @@ impl SlotStoreTest {
                 (
                     ("sessions").to_string(),
                     (serde_json::Value::Object(
-                        vec![(
-                            ("1").to_string(),
-                            serde_json::to_value(&(_slot_session(1, 10))).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
+                        vec![(("1").to_string(), (_slot_session(1, 10)).clone())]
+                            .into_iter()
+                            .collect(),
                     ))
                     .clone(),
                 ),
@@ -4076,7 +4043,7 @@ impl SlotStoreTest {
             .collect(),
         );
         let mut store = _store(tmp, rng, Some(state));
-        let mut result = store.spin_slot("1");
+        let mut result = store.spin_slot("1".to_string(), false, 0.5);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -4154,7 +4121,7 @@ impl DoubleStoreTest {
         let tmp = __td_17.name();
         let mut store = _store(tmp, (), { None });
         let __ut_res_18 = __xlate_catch(|| {
-            store.start_double("1", 0);
+            store.start_double("1".to_string(), 0);
         });
         let _ = __xlate_check_raises(
             __ut_res_18,
@@ -4164,9 +4131,9 @@ impl DoubleStoreTest {
             self.__base.long_message,
             None,
         );
-        store.start_double("1", 100);
+        store.start_double("1".to_string(), 100);
         let __ut_res_19 = __xlate_catch(|| {
-            store.start_double("1", 100);
+            store.start_double("1".to_string(), 100);
         });
         let _ = __xlate_check_raises(
             __ut_res_19,
@@ -4177,7 +4144,7 @@ impl DoubleStoreTest {
             None,
         );
         let __ut_res_20 = __xlate_catch(|| {
-            store.double_go("2");
+            store.double_go("2".to_string());
         });
         let _ = __xlate_check_raises(
             __ut_res_20,
@@ -4194,8 +4161,8 @@ impl DoubleStoreTest {
         let tmp = __td_21.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let mut store = _store(tmp, rng, { None });
-        store.start_double("1", 1000);
-        let mut result = store.double_go("1");
+        store.start_double("1".to_string(), 1000);
+        let mut result = store.double_go("1".to_string());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4211,8 +4178,8 @@ impl DoubleStoreTest {
         let tmp = __td_22.name();
         let mut rng = _ScriptedRandom::new(vec![0.99], (), (), ());
         let mut store = _store(tmp, rng, { None });
-        store.start_double("1", 1000);
-        let mut result = store.double_go("1");
+        store.start_double("1".to_string(), 1000);
+        let mut result = store.double_go("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -4236,23 +4203,19 @@ impl DoubleStoreTest {
                         vec![
                             (
                                 ("1").to_string(),
-                                serde_json::to_value(
-                                    &(_user_state(HashMap::from([(
-                                        "internal_mode".to_string(),
-                                        serde_json::Value::String(("FEVER").to_string()),
-                                    )]))),
-                                )
-                                .unwrap(),
+                                (_user_state(HashMap::from([(
+                                    "internal_mode".to_string(),
+                                    serde_json::Value::String(("FEVER").to_string()),
+                                )])))
+                                .clone(),
                             ),
                             (
                                 ("2").to_string(),
-                                serde_json::to_value(
-                                    &(_user_state(HashMap::from([(
-                                        "internal_mode".to_string(),
-                                        serde_json::Value::String(("HELL").to_string()),
-                                    )]))),
-                                )
-                                .unwrap(),
+                                (_user_state(HashMap::from([(
+                                    "internal_mode".to_string(),
+                                    serde_json::Value::String(("HELL").to_string()),
+                                )])))
+                                .clone(),
                             ),
                         ]
                         .into_iter()
@@ -4288,13 +4251,11 @@ impl DoubleStoreTest {
                     (serde_json::Value::Object(
                         vec![(
                             ("1").to_string(),
-                            serde_json::to_value(
-                                &(_user_state(HashMap::from([(
-                                    "internal_mode".to_string(),
-                                    serde_json::Value::String(("FEVER").to_string()),
-                                )]))),
-                            )
-                            .unwrap(),
+                            (_user_state(HashMap::from([(
+                                "internal_mode".to_string(),
+                                serde_json::Value::String(("FEVER").to_string()),
+                            )])))
+                            .clone(),
                         )]
                         .into_iter()
                         .collect(),
@@ -4310,7 +4271,7 @@ impl DoubleStoreTest {
             .collect(),
         );
         let mut store = _store(tmp, rng, Some(state));
-        store.start_double("1", 100);
+        store.start_double("1".to_string(), 100);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __td_24.exit();
     }
@@ -4325,13 +4286,11 @@ impl DoubleStoreTest {
                     (serde_json::Value::Object(
                         vec![(
                             ("1").to_string(),
-                            serde_json::to_value(
-                                &(_user_state(HashMap::from([(
-                                    "internal_mode".to_string(),
-                                    serde_json::Value::String(("CHARGE").to_string()),
-                                )]))),
-                            )
-                            .unwrap(),
+                            (_user_state(HashMap::from([(
+                                "internal_mode".to_string(),
+                                serde_json::Value::String(("CHARGE").to_string()),
+                            )])))
+                            .clone(),
                         )]
                         .into_iter()
                         .collect(),
@@ -4347,8 +4306,8 @@ impl DoubleStoreTest {
             .collect(),
         );
         let mut store = _store(tmp, rng, Some(state));
-        store.start_double("1", 100);
-        store.double_go("1");
+        store.start_double("1".to_string(), 100);
+        store.double_go("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4365,19 +4324,17 @@ impl DoubleStoreTest {
                     (serde_json::Value::Object(
                         vec![(
                             ("1").to_string(),
-                            serde_json::to_value(
-                                &(_user_state(HashMap::from([
-                                    (
-                                        "internal_mode".to_string(),
-                                        serde_json::Value::String(("FEVER").to_string()),
-                                    ),
-                                    (
-                                        "win_streak".to_string(),
-                                        serde_json::to_value(&(2)).unwrap(),
-                                    ),
-                                ]))),
-                            )
-                            .unwrap(),
+                            (_user_state(HashMap::from([
+                                (
+                                    "internal_mode".to_string(),
+                                    serde_json::Value::String(("FEVER").to_string()),
+                                ),
+                                (
+                                    "win_streak".to_string(),
+                                    serde_json::to_value(&(2)).unwrap(),
+                                ),
+                            ])))
+                            .clone(),
                         )]
                         .into_iter()
                         .collect(),
@@ -4393,9 +4350,9 @@ impl DoubleStoreTest {
             .collect(),
         );
         let mut store = _store(tmp, rng, Some(state));
-        store.start_double("1", 100);
-        store.double_go("1");
-        let mut state_after = store.user_state("1");
+        store.start_double("1".to_string(), 100);
+        store.double_go("1".to_string());
+        let mut state_after = store.user_state("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4416,23 +4373,19 @@ impl DoubleStoreTest {
                         vec![
                             (
                                 ("1").to_string(),
-                                serde_json::to_value(
-                                    &(_user_state(HashMap::from([(
-                                        "lose_streak".to_string(),
-                                        serde_json::to_value(&(2)).unwrap(),
-                                    )]))),
-                                )
-                                .unwrap(),
+                                (_user_state(HashMap::from([(
+                                    "lose_streak".to_string(),
+                                    serde_json::to_value(&(2)).unwrap(),
+                                )])))
+                                .clone(),
                             ),
                             (
                                 ("2").to_string(),
-                                serde_json::to_value(
-                                    &(_user_state(HashMap::from([(
-                                        "lose_streak".to_string(),
-                                        serde_json::to_value(&(5)).unwrap(),
-                                    )]))),
-                                )
-                                .unwrap(),
+                                (_user_state(HashMap::from([(
+                                    "lose_streak".to_string(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                )])))
+                                .clone(),
                             ),
                         ]
                         .into_iter()
@@ -4449,13 +4402,13 @@ impl DoubleStoreTest {
             .collect(),
         );
         let mut store = _store(tmp, rng, Some(state));
-        store.start_double("1", 100);
-        store.double_go("1");
+        store.start_double("1".to_string(), 100);
+        store.double_go("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.start_double("2", 100);
-        store.double_go("2");
+        store.start_double("2".to_string(), 100);
+        store.double_go("2".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4472,14 +4425,14 @@ impl DoubleStoreTest {
         );
         let mut store = _store(tmp, rng, { None });
         for _ in 0..3 {
-            store.start_double("1", 100);
-            store.double_go("1");
+            store.start_double("1".to_string(), 100);
+            store.double_go("1".to_string());
         }
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.start_slot("1", 10);
-        let mut result = store.spin_slot("1");
+        store.start_slot("1".to_string(), 10);
+        let mut result = store.spin_slot("1".to_string(), false, 0.5);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __td_28.exit();
     }
@@ -4488,9 +4441,9 @@ impl DoubleStoreTest {
         let tmp = __td_29.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let mut store = _store(tmp, rng, { None });
-        store.start_double("1", 1000);
-        store.double_go("1");
-        let mut result = store.double_cashout("1");
+        store.start_double("1".to_string(), 1000);
+        store.double_go("1".to_string());
+        let mut result = store.double_cashout("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4506,8 +4459,8 @@ impl DoubleStoreTest {
         let __td_30 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_30.name();
         let mut store = _store(tmp, (), { None });
-        store.start_double("1", 100);
-        let mut result = store.double_cashout("1");
+        store.start_double("1".to_string(), 100);
+        let mut result = store.double_cashout("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4571,7 +4524,7 @@ impl BlackjackStoreTest {
         let mut store = _store(tmp, rng, { None });
         let __ut_res_32 = __xlate_catch(|| {
             store.start_blackjack(
-                "1",
+                "1".to_string(),
                 crate::core::game::gambling::gambling::BLACKJACK_MIN_BET - 1,
             );
         });
@@ -4583,7 +4536,7 @@ impl BlackjackStoreTest {
             self.__base.long_message,
             None,
         );
-        let mut session = store.start_blackjack("1", 100);
+        let mut session = store.start_blackjack("1".to_string(), 100);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4591,7 +4544,7 @@ impl BlackjackStoreTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let __ut_res_33 = __xlate_catch(|| {
-            store.start_blackjack("1", 100);
+            store.start_blackjack("1".to_string(), 100);
         });
         let _ = __xlate_check_raises(
             __ut_res_33,
@@ -4608,8 +4561,8 @@ impl BlackjackStoreTest {
         let tmp = __td_34.name();
         let mut rng = _ScriptedRandom::new((), (), vec![5, 6, 10, 9, 3], ());
         let mut store = _store(tmp, rng, { None });
-        store.start_blackjack("1", 100);
-        let mut result = store.blackjack_hit("1");
+        store.start_blackjack("1".to_string(), 100);
+        let mut result = store.blackjack_hit("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -4624,8 +4577,8 @@ impl BlackjackStoreTest {
         let tmp = __td_35.name();
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 9, 5], ());
         let mut store = _store(tmp, rng, { None });
-        store.start_blackjack("1", 100);
-        let mut result = store.blackjack_hit("1");
+        store.start_blackjack("1".to_string(), 100);
+        let mut result = store.blackjack_hit("1".to_string());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4640,8 +4593,8 @@ impl BlackjackStoreTest {
         let tmp = __td_36.name();
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 6, 10], ());
         let mut store = _store(tmp, rng, { None });
-        store.start_blackjack("1", 100);
-        let mut result = store.blackjack_stand("1");
+        store.start_blackjack("1".to_string(), 100);
+        let mut result = store.blackjack_stand("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4661,16 +4614,16 @@ impl BlackjackStoreTest {
         let tmp = __td_37.name();
         let mut rng = _ScriptedRandom::new((), (), vec![10, 8, 10, 9, 10, 9, 10, 9], ());
         let mut store = _store(tmp, rng, { None });
-        store.start_blackjack("1", 100);
-        let mut lose = store.blackjack_stand("1");
+        store.start_blackjack("1".to_string(), 100);
+        let mut lose = store.blackjack_stand("1".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.start_blackjack("2", 100);
-        let mut push = store.blackjack_stand("2");
+        store.start_blackjack("2".to_string(), 100);
+        let mut push = store.blackjack_stand("2".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4827,12 +4780,16 @@ impl PersistenceTest {
         let tmp = __td_44.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let mut store = _store(tmp, rng, { None });
-        store.start_double("1", 1000);
-        store.double_go("1");
+        store.start_double("1".to_string(), 1000);
+        store.double_go("1".to_string());
         store.flush();
-        let mut reloaded =
-            gambling.GamblingStore(std::path::PathBuf::from(tmp).join("gambling.json"));
-        let mut session = reloaded.session("1");
+        let mut reloaded = crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            { None },
+            20,
+            60.0,
+        );
+        let mut session = reloaded.session("1".to_string());
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4853,10 +4810,7 @@ impl PersistenceTest {
                     ("sessions").to_string(),
                     (serde_json::Value::Object(
                         vec![
-                            (
-                                ("1").to_string(),
-                                serde_json::to_value(&(_slot_session(3, 10))).unwrap(),
-                            ),
+                            (("1").to_string(), (_slot_session(3, 10)).clone()),
                             (
                                 ("2").to_string(),
                                 (serde_json::Value::Object(
@@ -5467,10 +5421,7 @@ impl CogFlowTest {
                     ("sessions").to_string(),
                     (serde_json::Value::Object(
                         vec![
-                            (
-                                ("1").to_string(),
-                                serde_json::to_value(&(_slot_session(3, 10))).unwrap(),
-                            ),
+                            (("1").to_string(), (_slot_session(3, 10)).clone()),
                             (
                                 ("2").to_string(),
                                 (serde_json::Value::Object(
@@ -5533,7 +5484,13 @@ impl CogFlowTest {
             )
             .unwrap(),
         );
-        let mut cog = GamblingCog(bot);
+        let mut cog = GamblingCog::new(
+            bot,
+            store,
+            |uid| wallet.balances.get(&uid).cloned().unwrap_or(0),
+            (),
+            (),
+        );
         __xlate_block_on(cog._refund_orphaned());
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -6014,20 +5971,18 @@ impl ViewEditTest {
                     (serde_json::Value::Object(
                         vec![(
                             ("1").to_string(),
-                            serde_json::to_value(
-                                &(_user_state(HashMap::from([
-                                    ("kakuhen".to_string(), serde_json::to_value(&(3)).unwrap()),
-                                    (
-                                        "six_counter".to_string(),
-                                        serde_json::to_value(&(5)).unwrap(),
-                                    ),
-                                    (
-                                        "lose_streak".to_string(),
-                                        serde_json::to_value(&(2)).unwrap(),
-                                    ),
-                                ]))),
-                            )
-                            .unwrap(),
+                            (_user_state(HashMap::from([
+                                ("kakuhen".to_string(), serde_json::to_value(&(3)).unwrap()),
+                                (
+                                    "six_counter".to_string(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                ),
+                                (
+                                    "lose_streak".to_string(),
+                                    serde_json::to_value(&(2)).unwrap(),
+                                ),
+                            ])))
+                            .clone(),
                         )]
                         .into_iter()
                         .collect(),
@@ -6037,12 +5992,9 @@ impl ViewEditTest {
                 (
                     ("sessions").to_string(),
                     (serde_json::Value::Object(
-                        vec![(
-                            ("1").to_string(),
-                            serde_json::to_value(&(_slot_session(7, 10))).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
+                        vec![(("1").to_string(), (_slot_session(7, 10)).clone())]
+                            .into_iter()
+                            .collect(),
                     ))
                     .clone(),
                 ),
@@ -6067,8 +6019,8 @@ impl ViewEditTest {
             )
             .unwrap(),
         );
-        let mut cog = GamblingCog(bot);
-        let mut embed = _slot_embed(cog, 1);
+        let mut cog = GamblingCog::new(bot, store, |uid| 0, (), ());
+        let mut embed = _slot_embed(cog, 1, (), 12345, ());
         let mut internal = _field(embed, "内部状態".to_string());
         __xlate_assert_in(
             __XlatePyVal::Str(("確変残り **3** 回").to_string()),
@@ -6252,7 +6204,7 @@ impl ViewEditTest {
         let mut view = DoubleView(cog, 1);
         let mut panel_message = _FakePanelMessage::new();
         view.message = panel_message.clone();
-        let mut modal = BetModal(cog, "double");
+        let mut modal = BetModal::new(cog, "double", view);
         modal.amount._value = "1000";
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(modal.on_submit(interaction));
@@ -6388,7 +6340,7 @@ impl ViewEditTest {
         let mut view = DiceView(cog, 1);
         let mut panel_message = _FakePanelMessage::new();
         view.message = panel_message.clone();
-        let mut modal = DiceModal(cog);
+        let mut modal = DiceModal::new(cog, view);
         modal.max_value._value = "100";
         modal.number._value = "7";
         modal.bet._value = "100";
@@ -6464,7 +6416,7 @@ impl ViewEditTest {
         let mut view = SlotView(cog, 1);
         let mut panel_message = _FakePanelMessage::new();
         view.message = panel_message.clone();
-        let mut modal = SlotStartModal(cog);
+        let mut modal = SlotStartModal::new(cog, view);
         modal.spins._value = "10";
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(modal.on_submit(interaction));

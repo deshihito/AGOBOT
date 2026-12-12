@@ -2,8 +2,8 @@
  "source": "core/game/bingo/cog.py",
  "from": "python",
  "to": "rust",
- "total": 68,
- "full": 47,
+ "total": 69,
+ "full": 49,
  "partial": 6,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/bingo/cog.py:51:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_bingo_board` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/bingo/cog.py:54:0",

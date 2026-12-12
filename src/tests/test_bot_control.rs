@@ -2169,7 +2169,7 @@ impl SettingsTest {
     }
     pub async fn test_save_and_load_roundtrip(&mut self) {
         let mut store = make_store();
-        (store.update(42, BOT_CONTROL_SECTION)).await;
+        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         let mut loaded = get_settings(store, 42);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2503,7 +2503,7 @@ impl PlanTest {
             .collect(),
         );
         {
-            let __v = match &(plan(&(self.settings))) {
+            let __v = match &(todo!("UNIMPLEMENTED: keyword arguments are not supported")) {
                 Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2516,7 +2516,7 @@ impl PlanTest {
             }
         };
         {
-            let __v = match &(plan(&(self.settings))) {
+            let __v = match &(todo!("UNIMPLEMENTED: keyword arguments are not supported")) {
                 Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2529,7 +2529,7 @@ impl PlanTest {
             }
         };
         __xlate_assert_eq(
-            match &(plan(&(self.settings))) {
+            match &(todo!("UNIMPLEMENTED: keyword arguments are not supported")) {
                 Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -2538,7 +2538,7 @@ impl PlanTest {
             None,
         );
         {
-            let __v = match &(plan(&(self.settings))) {
+            let __v = match &(todo!("UNIMPLEMENTED: keyword arguments are not supported")) {
                 Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2607,7 +2607,7 @@ impl PlanTest {
             .collect(),
         );
         {
-            let __v = match &(plan(&(settings))) {
+            let __v = match &(todo!("UNIMPLEMENTED: keyword arguments are not supported")) {
                 Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2620,7 +2620,7 @@ impl PlanTest {
             }
         };
         __xlate_assert_eq(
-            match &(plan(&(settings))) {
+            match &(todo!("UNIMPLEMENTED: keyword arguments are not supported")) {
                 Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -2629,7 +2629,7 @@ impl PlanTest {
             None,
         );
         __xlate_assert_eq(
-            match &(plan(&(settings))) {
+            match &(todo!("UNIMPLEMENTED: keyword arguments are not supported")) {
                 Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -2638,7 +2638,7 @@ impl PlanTest {
             None,
         );
         {
-            let __v = match &(plan(&(settings))) {
+            let __v = match &(todo!("UNIMPLEMENTED: keyword arguments are not supported")) {
                 Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2971,10 +2971,10 @@ impl EnforceTest {
     }
     pub async fn asyncSetUp(&mut self) {
         self.store = Some(serde_json::to_value(&(make_store())).unwrap());
-        (self.store.update(42, BOT_CONTROL_SECTION)).await;
+        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
     }
     pub async fn test_deletes_outside_allowed_channel(&mut self) {
-        let mut message = FakeMessage::new();
+        let mut message = FakeMessage::new(42, 99, 2222, true, (), (), false);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool((message.deleted)),
@@ -2983,7 +2983,7 @@ impl EnforceTest {
         );
     }
     pub async fn test_keeps_inside_allowed_channel(&mut self) {
-        let mut message = FakeMessage::new();
+        let mut message = FakeMessage::new(42, 10, 2222, true, (), (), false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2994,7 +2994,7 @@ impl EnforceTest {
         );
     }
     pub async fn test_self_bot_never_targeted(&mut self) {
-        (self.store.update(42, BOT_CONTROL_SECTION)).await;
+        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         let mut message = FakeMessage::new(42, 99, SELF_ID, true, (), (), false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -3006,13 +3006,13 @@ impl EnforceTest {
         );
     }
     pub async fn test_webhook_excluded(&mut self) {
-        let mut message = FakeMessage::new();
+        let mut message = FakeMessage::new(42, 99, 2222, true, 555, (), false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_slash_response_deleted_outside_allowed_channel(&mut self) {
-        let mut message = FakeMessage::new();
+        let mut message = FakeMessage::new(42, 99, 2222, true, TARGET_ID, TARGET_ID, false);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool((message.deleted)),
@@ -3021,7 +3021,7 @@ impl EnforceTest {
         );
     }
     pub async fn test_slash_response_kept_inside_allowed_channel(&mut self) {
-        let mut message = FakeMessage::new();
+        let mut message = FakeMessage::new(42, 10, 2222, true, TARGET_ID, TARGET_ID, false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -3032,9 +3032,9 @@ impl EnforceTest {
         );
     }
     pub async fn test_slash_response_rate_limit_one_per_minute(&mut self) {
-        (self.store.update(42, BOT_CONTROL_SECTION)).await;
+        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         bot_control._counter.reset();
-        let mut first = FakeMessage::new();
+        let mut first = FakeMessage::new(42, 10, 2222, true, TARGET_ID, TARGET_ID, false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -3043,7 +3043,7 @@ impl EnforceTest {
             self.__base.long_message,
             None,
         );
-        let mut second = FakeMessage::new();
+        let mut second = FakeMessage::new(42, 10, 2222, true, TARGET_ID, TARGET_ID, false);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool((second.deleted)),
@@ -3053,7 +3053,7 @@ impl EnforceTest {
     }
     pub async fn test_webhook_nominee_not_matching_application_excluded(&mut self) {
         let mut hook_id = 5555;
-        (self.store.update(42, BOT_CONTROL_SECTION)).await;
+        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         let mut message = FakeMessage::new(42, 99, hook_id, true, hook_id, (), false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -3065,7 +3065,7 @@ impl EnforceTest {
         );
     }
     pub async fn test_self_slash_response_never_targeted(&mut self) {
-        (self.store.update(42, BOT_CONTROL_SECTION)).await;
+        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         let mut message = FakeMessage::new(42, 99, SELF_ID, true, SELF_ID, SELF_ID, false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -3077,21 +3077,21 @@ impl EnforceTest {
         );
     }
     pub async fn test_human_author_excluded(&mut self) {
-        let mut message = FakeMessage::new();
+        let mut message = FakeMessage::new(42, 99, 2222, false, (), (), false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_dm_excluded(&mut self) {
-        let mut message = FakeMessage::new();
+        let mut message = FakeMessage::new((), 99, 2222, true, (), (), false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_rate_limit_one_per_minute_deletes_second(&mut self) {
-        (self.store.update(42, BOT_CONTROL_SECTION)).await;
+        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         bot_control._counter.reset();
-        let mut first = FakeMessage::new();
+        let mut first = FakeMessage::new(42, 10, 2222, true, (), (), false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -3100,7 +3100,7 @@ impl EnforceTest {
             self.__base.long_message,
             None,
         );
-        let mut second = FakeMessage::new();
+        let mut second = FakeMessage::new(42, 10, 2222, true, (), (), false);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool((second.deleted)),
@@ -3109,13 +3109,13 @@ impl EnforceTest {
         );
     }
     pub async fn test_delete_failure_does_not_raise(&mut self) {
-        let mut message = FakeMessage::new();
+        let mut message = FakeMessage::new(42, 99, 2222, true, (), (), true);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_unconfigured_guild_untouched(&mut self) {
-        let mut message = FakeMessage::new();
+        let mut message = FakeMessage::new(777, 99, 2222, true, (), (), false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );

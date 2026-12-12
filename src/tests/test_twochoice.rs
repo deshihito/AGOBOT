@@ -2631,7 +2631,7 @@ impl BankTest {
         }
     }
     pub fn test_pick_questions_count_and_unique(&mut self) {
-        let mut picked = pick_questions(__XlateRandom::new_seeded(3));
+        let mut picked = pick_questions(__XlateRandom::new_seeded(3), 5);
         __xlate_assert_eq(
             __XlatePyVal::Int(((picked).len() as i64) as i128),
             __XlatePyVal::Int((QUESTIONS_PER_SESSION) as i128),

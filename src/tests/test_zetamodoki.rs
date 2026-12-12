@@ -345,6 +345,50 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+struct __XlateEnvPatch {
+    saved: Vec<(String, String)>,
+}
+impl __XlateEnvPatch {
+    fn new(values: Vec<(String, String)>, clear: bool) -> Self {
+        let saved: Vec<(String, String)> = std::env::vars().collect();
+        if clear {
+            for (k, _) in &saved {
+                std::env::remove_var(k);
+            }
+        }
+        for (k, v) in &values {
+            std::env::set_var(k, v);
+        }
+        Self { saved }
+    }
+}
+fn __xlate_env_values(v: &serde_json::Value) -> Vec<(String, String)> {
+    let Some(obj) = v.as_object() else {
+        __xlate_raise(
+            "TypeError",
+            "patch.dict values must be a mapping".to_string(),
+        );
+    };
+    obj.iter()
+        .map(|(k, val)| {
+            let Some(s) = val.as_str() else {
+                __xlate_raise("TypeError", "str expected, not other type".to_string());
+            };
+            (k.clone(), s.to_string())
+        })
+        .collect()
+}
+impl Drop for __XlateEnvPatch {
+    fn drop(&mut self) {
+        let current: Vec<String> = std::env::vars().map(|(k, _)| k).collect();
+        for k in &current {
+            std::env::remove_var(k);
+        }
+        for (k, v) in &self.saved {
+            std::env::set_var(k, v);
+        }
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2213,7 +2257,7 @@ impl ZetaModokiDeepAITests {
         __errs
     }
     pub async fn test_deepai_receives_persona_and_ordered_conversation_history(&mut self) {
-        let mut cog = ZetaModoki();
+        let mut cog = ZetaModoki::new(());
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:10:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:11:8)
         let mut request = serde_json::Value::Object(vec![].into_iter().collect());
@@ -2323,13 +2367,18 @@ impl ZetaModokiDeepAITests {
         );
     }
     pub async fn test_model_can_be_overridden_for_this_feature(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_zetamodoki.py:54:8)
+        let __envpatch_1 = __XlateEnvPatch::new(
+            vec![("DEEPAI_ZETAMODOKI_MODEL".to_string(), "model-x".to_string())],
+            false,
+        );
+        let mut cog = ZetaModoki::new(());
+        drop(__envpatch_1);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_empty_model_reply_does_not_add_an_invalid_turn(&mut self) {
-        let mut cog = ZetaModoki();
+        let mut cog = ZetaModoki::new(());
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:60:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:61:8)
         async fn empty_chat(args: Vec<Value>, kwargs: HashMap<String, Value>) -> String {
@@ -2345,7 +2394,7 @@ impl ZetaModokiDeepAITests {
         );
     }
     pub async fn test_error_is_available_for_the_original_user_to_retry(&mut self) {
-        let mut cog = ZetaModoki();
+        let mut cog = ZetaModoki::new(());
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:75:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:76:8)
         async fn failing_chat(args: Vec<Value>, kwargs: HashMap<String, Value>) {
@@ -2358,7 +2407,7 @@ impl ZetaModokiDeepAITests {
         );
     }
     pub async fn test_views_show_only_relevant_buttons(&mut self) {
-        let mut cog = ZetaModoki();
+        let mut cog = ZetaModoki::new(());
         let mut public = ChatButtonView(cog);
         let mut public_error = ChatButtonView(cog);
         let mut private = ChatButtonView(cog);
@@ -2398,7 +2447,7 @@ impl ZetaModokiDeepAITests {
         );
     }
     pub async fn test_split_messages_have_controls_only_on_the_last_part(&mut self) {
-        let mut cog = ZetaModoki();
+        let mut cog = ZetaModoki::new(());
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:114:8)
         // UNIMPLEMENTED: class FakeWebhook: field `calls` has no usable type annotation (from the __init__ parameter) (tests/test_zetamodoki.py:116:8)
         let mut webhook = FakeWebhook();

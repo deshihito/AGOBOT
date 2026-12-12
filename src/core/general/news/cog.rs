@@ -943,8 +943,14 @@ pub fn format_post(items: Vec<NewsItem>, topic_keys: Vec<String>) -> String {
     let mut labels = topic_keys
         .iter()
         .cloned()
-        .filter(|key| TOPICS.contains(&key))
-        .map(|key| TOPICS[key][0 as usize])
+        .filter(|key| TOPICS.contains_key(&key))
+        .map(|key| {
+            (TOPICS
+                .get(&key)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key)))
+                .clone())
+            .0
+        })
         .join("・");
     let mut lines = vec![format!("📰 **ニュース（{}）**", labels)];
     for item in items {

@@ -2065,8 +2065,20 @@ impl BasicTest {
             serde_json::to_value(&(3)).unwrap(),
         ]);
         let mut ev = game.apply(3);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((ev)
+                    .get("said")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "said")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((3) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((game.total) as i128),
@@ -2078,8 +2090,19 @@ impl BasicTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         ev = game.apply(2);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((ev)
+                    .get("said")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "said")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((4) as i128),
+                __XlatePyVal::Int((5) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2136,9 +2159,26 @@ impl EliminationTest {
         game.total = 29;
         game.turn_index = Some(serde_json::to_value(&(0)).unwrap());
         let mut ev = game.apply(2);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((ev)
+                    .get("hit31")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hit31")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((ev)
+                    .get("eliminated")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "eliminated")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((game.total) as i128),
@@ -2188,8 +2228,16 @@ impl EliminationTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((ev)
+                    .get("winner")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winner")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_full_game_terminates(&mut self) {

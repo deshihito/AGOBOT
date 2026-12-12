@@ -3040,7 +3040,7 @@ impl WelcomeCardFontTest {
             self.__base.long_message,
             None,
         );
-        let mut font = welcome._card_font(40);
+        let mut font = crate::core::support::server_assist::features::welcome::_card_font(40);
         // UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_server_assist_welcome_image.py:149:8)
         fn glyph(ch: String) -> Vec<u8> {
             let mut img = Image.new("L", (64, 64), 0);
@@ -3067,8 +3067,22 @@ impl WelcomeCardFontTest {
             let mut img = Image.open(__XlateBytesIO::new(png)).convert("RGB");
             img.crop((300, 140, 990, 225)).tobytes()
         }
-        let mut card_a = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        let mut card_b = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut card_a =
+            crate::core::support::server_assist::features::welcome::render_welcome_card(
+                { None },
+                "でし".to_string(),
+                "テストサーバー".to_string(),
+                Some(157),
+                "white".to_string(),
+            );
+        let mut card_b =
+            crate::core::support::server_assist::features::welcome::render_welcome_card(
+                { None },
+                "あい".to_string(),
+                "テストサーバー".to_string(),
+                Some(157),
+                "white".to_string(),
+            );
         let (mut band_a, mut band_b) = (name_band(card_a), name_band(card_b));
         let mut differing = band_a
             .iter()

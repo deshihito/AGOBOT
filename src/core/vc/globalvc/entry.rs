@@ -699,7 +699,9 @@ pub use crate::core::vc::globalvc::rooms::_WEBHOOK_BANNED_WORDS;
 // UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): logger, ROOMS, GLOBAL_ROOMS, _room_to_dict, _room_from_dict, _persist_join, _remove_vc_from_rooms, _disconnect_and_cleanup, _can_delete_room, rotate_room_themes, _room_members (core/vc/globalvc/entry.py:33:0)
 
 pub use crate::core::vc::globalvc::themes::pool_for;
-// UNIMPLEMENTED: project import `core.vc.globalvc.themes` has unresolved symbol(s): THEME_POOL, THEME_POOLS, theme_day, theme_for (core/vc/globalvc/entry.py:34:0)
+pub use crate::core::vc::globalvc::themes::theme_day;
+pub use crate::core::vc::globalvc::themes::theme_for;
+// UNIMPLEMENTED: project import `core.vc.globalvc.themes` has unresolved symbol(s): THEME_POOL, THEME_POOLS (core/vc/globalvc/entry.py:34:0)
 
 pub use crate::core::vc::globalvc::lang::effective_filter_lang;
 pub use crate::core::vc::globalvc::lang::locale_label;

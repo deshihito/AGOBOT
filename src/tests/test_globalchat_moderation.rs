@@ -2709,9 +2709,9 @@ impl RateLimiterTest {
         let mut now = vec![0.0];
         let mut rl = crate::core::support::globalchat::globalchat_moderation::RateLimiter::new(
             5,
-            10,
-            30,
-            300,
+            10.0,
+            30.0,
+            300.0,
             || __xlate_index(&now, 0 as i64),
         );
         for _ in 0..5 {
@@ -2741,7 +2741,7 @@ impl RateLimiterTest {
         let mut now = vec![0.0];
         let mut rl = crate::core::support::globalchat::globalchat_moderation::RateLimiter::new(
             5,
-            10,
+            10.0,
             30.0,
             300.0,
             || __xlate_index(&now, 0 as i64),
@@ -2755,9 +2755,9 @@ impl RateLimiterTest {
         let mut now = vec![0.0];
         let mut rl = crate::core::support::globalchat::globalchat_moderation::RateLimiter::new(
             2,
-            10,
-            10,
-            300,
+            10.0,
+            10.0,
+            300.0,
             || __xlate_index(&now, 0 as i64),
         );
         rl.check(1);
@@ -2962,9 +2962,24 @@ impl CogTest {
         let mut tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         crate::core::support::guild_settings::set_store(Some(
-            crate::core::support::guild_settings::GuildSettings::new(KVStore::new(
+            crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new(
                 "guild_settings".to_string(),
-            )),
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                serde_json::to_value(
+                    &(std::path::PathBuf::from(&tmp.name())
+                        .join(&"kv.json")
+                        .to_string_lossy()
+                        .into_owned()),
+                )
+                .unwrap(),
+                10.0,
+                5.0,
+                60.0,
+                ((false) as f64),
+            ))),
         ));
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         self.g1 = guild(1);
@@ -3021,14 +3036,26 @@ impl CogTest {
         m.get_attr("author").send.assert_awaited_once();
     }
     pub async fn test_source_guild_word_blocks_everywhere(&mut self) {
-        (r#mod.save(1)).await;
+        (crate::core::support::globalchat::globalchat_moderation::save(
+            1,
+            vec!["スパム".to_string()],
+            vec![],
+            vec![],
+        ))
+        .await;
         (self.cog.on_message(self.msg("すぱむです", 7))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_target_guild_word_skips_only_that_guild(&mut self) {
-        (r#mod.save(2)).await;
+        (crate::core::support::globalchat::globalchat_moderation::save(
+            2,
+            vec!["ネタバレ".to_string()],
+            vec![],
+            vec![],
+        ))
+        .await;
         (self.cog.on_message(self.msg("ねたばれ注意", 7))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3045,8 +3072,10 @@ impl CogTest {
         );
     }
     pub async fn test_block_user_and_guild(&mut self) {
-        (r#mod.save(2)).await;
-        (r#mod.save(3)).await;
+        (crate::core::support::globalchat::globalchat_moderation::save(2, vec![], vec![7], vec![]))
+            .await;
+        (crate::core::support::globalchat::globalchat_moderation::save(3, vec![], vec![], vec![1]))
+            .await;
         (self.cog.on_message(self.msg("hi", 7))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

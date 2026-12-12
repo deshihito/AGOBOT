@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 248,
- "full": 211,
+ "full": 219,
  "partial": 19,
  "unsupported": [
   {
@@ -19,22 +19,10 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_board_ranking.py:51:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `othello.record_result` has no rule"
-  },
-  {
    "src": "tests/test_board_ranking.py:52:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ranking.py:57:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `othello.record_result` has no rule"
   },
   {
    "src": "tests/test_board_ranking.py:58:8",
@@ -43,22 +31,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_ranking.py:64:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `othello.record_result` has no rule"
-  },
-  {
    "src": "tests/test_board_ranking.py:65:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ranking.py:74:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `shogi.record_win` has no rule"
   },
   {
    "src": "tests/test_board_ranking.py:75:8",
@@ -67,22 +43,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_ranking.py:79:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `shogi.record_win` has no rule"
-  },
-  {
    "src": "tests/test_board_ranking.py:80:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ranking.py:84:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `shogi.record_win` has no rule"
   },
   {
    "src": "tests/test_board_ranking.py:85:8",
@@ -91,22 +55,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_ranking.py:99:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `chess.record_win` has no rule"
-  },
-  {
    "src": "tests/test_board_ranking.py:100:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ranking.py:105:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `chess.record_win` has no rule"
   },
   {
    "src": "tests/test_board_ranking.py:106:8",

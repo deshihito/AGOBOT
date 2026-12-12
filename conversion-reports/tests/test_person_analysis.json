@@ -2,9 +2,9 @@
  "source": "tests/test_person_analysis.py",
  "from": "python",
  "to": "rust",
- "total": 815,
- "full": 673,
- "partial": 56,
+ "total": 629,
+ "full": 531,
+ "partial": 50,
  "unsupported": [
   {
    "src": "tests/test_person_analysis.py:14:0",
@@ -97,124 +97,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_person_analysis.py:87:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `PersonGraphStore` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:94:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:95:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:96:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:97:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `guild_snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:98:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:99:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:100:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:101:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:104:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:105:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `guild_snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:106:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:107:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:110:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:111:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:112:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `PersonGraphStore` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:114:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:117:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `guild_snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:118:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:119:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_person_analysis.py:84:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
    "src": "tests/test_person_analysis.py:129:4",
@@ -223,100 +109,16 @@
    "reason": "method `get` has unannotated parameter `guild_id`"
   },
   {
-   "src": "tests/test_person_analysis.py:136:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `PersonAnalysisCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_person_analysis.py:137:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `PersonGraphStore` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:143:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_dispatch` has unannotated parameter `message`"
-  },
-  {
-   "src": "tests/test_person_analysis.py:150:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_person_analysis.py:151:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `guild_snapshot` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:152:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:153:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:157:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_person_analysis.py:158:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:161:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_person_analysis.py:162:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_person_analysis.py:163:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_person_analysis.py:164:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:176:16",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   "src": "tests/test_person_analysis.py:133:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_person_analysis.py:177:25",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `max` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_person_analysis.py:182:21",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_person_analysis.py:183:8",
@@ -391,12 +193,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_person_analysis.py:272:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "tests/test_person_analysis.py:273:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -457,12 +253,6 @@
    "reason": "method `_make_view` has unannotated parameter `enabled`"
   },
   {
-   "src": "tests/test_person_analysis.py:327:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `prepare` has no rule"
-  },
-  {
    "src": "tests/test_person_analysis.py:328:21",
    "node": "Call",
    "rule": null,
@@ -473,12 +263,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:335:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `prepare` has no rule"
   },
   {
    "src": "tests/test_person_analysis.py:336:22",
@@ -493,12 +277,6 @@
    "reason": "method `record` has no rule"
   },
   {
-   "src": "tests/test_person_analysis.py:343:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `prepare` has no rule"
-  },
-  {
    "src": "tests/test_person_analysis.py:344:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -509,12 +287,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_person_analysis.py:348:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `embed` has no rule"
   },
   {
    "src": "tests/test_person_analysis.py:349:8",
@@ -555,12 +327,6 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "tests/test_person_analysis.py:86:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
    "src": "tests/test_person_analysis.py:122:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -571,18 +337,6 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `ensure_loaded` inferred as `()`"
-  },
-  {
-   "src": "tests/test_person_analysis.py:135:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_person_analysis.py:136:37",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_person_analysis.py:169:16",

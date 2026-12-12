@@ -3105,7 +3105,7 @@ impl SpecValidationTest {
             .collect(),
         );
         let __ut_res_40 = __xlate_catch(|| {
-            ActionSpec::new();
+            todo!("UNIMPLEMENTED: keyword arguments are not supported");
         });
         let _ = __xlate_check_raises(
             __ut_res_40,
@@ -3116,7 +3116,7 @@ impl SpecValidationTest {
             None,
         );
         let __ut_res_41 = __xlate_catch(|| {
-            ActionSpec::new();
+            todo!("UNIMPLEMENTED: keyword arguments are not supported");
         });
         let _ = __xlate_check_raises(
             __ut_res_41,

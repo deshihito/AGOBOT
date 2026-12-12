@@ -300,7 +300,13 @@ impl CustomSituationStore {
                 .unwrap_or_default(),
             ".tmp"
         ));
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/game/zeta/store.py:71:8)
+        let mut f = std::fs::File::create(&tmp).unwrap();
+        {
+            use std::io::Write;
+            write!(f, "{}", payload).unwrap();
+        };
+        f.flush();
+        os.fsync(f.fileno());
         std::fs::rename(&tmp, &self.path).unwrap();
     }
     pub async fn _save(&mut self) -> bool {

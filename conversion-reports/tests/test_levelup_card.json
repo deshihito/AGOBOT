@@ -2,9 +2,9 @@
  "source": "tests/test_levelup_card.py",
  "from": "python",
  "to": "rust",
- "total": 265,
- "full": 247,
- "partial": 10,
+ "total": 275,
+ "full": 258,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_levelup_card.py:20:8",
@@ -29,18 +29,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_levelup_card.py:37:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_levelup_card.py:41:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_store_for_tests` has no rule"
   },
   {
    "src": "tests/test_levelup_card.py:42:58",

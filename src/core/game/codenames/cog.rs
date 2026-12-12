@@ -1257,7 +1257,7 @@ pub fn board_png(game: CodenamesGame, key_view: bool) -> Vec<u8> {
         cells.into_iter().collect::<Vec<_>>(),
         key_view,
     );
-    render_cached(key, || render_codenames_board(game.words, cells))
+    render_cached(key, || render_codenames_board(game.words, cells, 168, 84))
 }
 
 // UNIMPLEMENTED: function board_file: return type annotation has no Rust equivalent in v1 (core/game/codenames/cog.py:67:0)

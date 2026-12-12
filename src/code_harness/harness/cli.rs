@@ -3510,7 +3510,7 @@ pub fn _cmd_models(args: __XlateArgs) -> i64 {
 pub fn _cmd_run(args: __XlateArgs) -> i64 {
     let (mut cfg, _) = load_config(args.clone().get_opt_string("config"));
     let mut profile = if (args.clone().get_opt_string("profile")).is_some() {
-        cfg.profile(args.clone().get_opt_string("profile"))
+        cfg.profile((args.clone().get_opt_string("profile")).unwrap())
     } else {
         cfg.main
     };
@@ -3573,7 +3573,7 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
             session_id.as_deref().unwrap_or("None")
         );
     }
-    let mut runner = AgentRunner(cfg, args.clone().get_string("dir"));
+    let mut runner = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     // UNIMPLEMENTED: except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/cli.py:47:4)
     println!("{}", "\n=== RESULT ===");
     println!(

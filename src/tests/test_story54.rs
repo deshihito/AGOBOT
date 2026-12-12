@@ -2829,7 +2829,7 @@ impl RegistryTest {
     pub fn test_story54_registered_under_make_image(&mut self) {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
-        let mut spec = registry.get("general:story54");
+        let mut spec = registry.get("general:story54".to_string(), { None });
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2846,7 +2846,7 @@ impl RegistryTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            let mut spec = registry.get(format!("general:{}", value));
+            let mut spec = registry.get(format!("general:{}", value), { None });
             todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }

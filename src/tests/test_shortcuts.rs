@@ -2281,7 +2281,7 @@ impl ShortcutTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut view = ShortcutRootPanel();
+        let mut view = ShortcutRootPanel::new(());
         __xlate_assert_eq(
             __XlatePyVal::Int(((view.children[0 as usize].options).len() as i64) as i128),
             __XlatePyVal::Int((5) as i128),
@@ -2293,7 +2293,7 @@ impl ShortcutTest {
         );
     }
     pub async fn test_general_custom_genre_keeps_components_v2_wrapper(&mut self) {
-        let mut panel = GeneralPanel(());
+        let mut panel = GeneralPanel::new((), (), false, (), (), ());
         let mut wrapper = as_panel_v2(panel);
         let mut select = wrapper.children[0 as usize].children[1 as usize].children[0 as usize];
         select._values = vec!["custom".to_string()];
@@ -2335,7 +2335,7 @@ impl ShortcutTest {
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_game_selection_keeps_components_v2_wrapper(&mut self) {
-        let mut panel = GameHubView(());
+        let mut panel = GameHubView::new((), true, (), (), (), 0);
         let mut wrapper = as_panel_v2(panel);
         let mut genre_select =
             wrapper.children[0 as usize].children[1 as usize].children[0 as usize];
@@ -2373,7 +2373,7 @@ impl ShortcutTest {
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_game_detail_back_keeps_components_v2_wrapper(&mut self) {
-        let mut panel = GameDetailView((), "othello");
+        let mut panel = GameDetailView::new((), "othello", false, (), ());
         let mut wrapper = as_panel_v2(panel);
         let mut back =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
@@ -2392,12 +2392,12 @@ impl ShortcutTest {
     pub async fn test_limit_duplicate_and_remove(&mut self) {
         let mut store = MemoryStore::new();
         for index in 0..crate::core::general::shortcut_settings::MAX_SHORTCUTS {
-            (shortcuts.add(
+            (crate::core::general::shortcut_settings::add(
                 store,
                 1,
                 2,
                 format!("t{}", index),
-                serde_json::Value::Object(
+                &(serde_json::Value::Object(
                     vec![
                         (
                             ("root").to_string(),
@@ -2410,17 +2410,18 @@ impl ShortcutTest {
                     ]
                     .into_iter()
                     .collect(),
-                ),
+                )),
+                { None },
             ))
             .await;
         }
         let __ut_res_2 = __xlate_catch_future(async {
-            (shortcuts.add(
+            (crate::core::general::shortcut_settings::add(
                 store,
                 1,
                 2,
-                "overflow",
-                serde_json::Value::Object(
+                "overflow".to_string(),
+                &(serde_json::Value::Object(
                     vec![
                         (
                             ("root").to_string(),
@@ -2433,7 +2434,8 @@ impl ShortcutTest {
                     ]
                     .into_iter()
                     .collect(),
-                ),
+                )),
+                { None },
             ))
             .await;
         })
@@ -2447,12 +2449,12 @@ impl ShortcutTest {
             None,
         );
         let __ut_res_3 = __xlate_catch_future(async {
-            (shortcuts.add(
+            (crate::core::general::shortcut_settings::add(
                 store,
                 1,
                 2,
-                "t1",
-                serde_json::Value::Object(
+                "t1".to_string(),
+                &(serde_json::Value::Object(
                     vec![
                         (
                             ("root").to_string(),
@@ -2465,7 +2467,8 @@ impl ShortcutTest {
                     ]
                     .into_iter()
                     .collect(),
-                ),
+                )),
+                { None },
             ))
             .await;
         })
@@ -2478,10 +2481,13 @@ impl ShortcutTest {
             self.__base.long_message,
             None,
         );
-        let mut rows = shortcuts.for_user(store, 1, 2);
+        let mut rows = crate::core::general::shortcut_settings::for_user(store, 1, 2);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
-            __XlatePyVal::Int(((shortcuts.for_user(store, 1, 2)).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::general::shortcut_settings::for_user(store, 1, 2)).len() as i64)
+                    as i128,
+            ),
             __XlatePyVal::Int((9) as i128),
             self.__base.long_message,
             None,
@@ -2489,12 +2495,12 @@ impl ShortcutTest {
     }
     pub async fn test_matching_can_be_restricted_to_shortcut_owner(&mut self) {
         let mut store = MemoryStore::new();
-        (shortcuts.add(
+        (crate::core::general::shortcut_settings::add(
             store,
             1,
             10,
-            "hello",
-            serde_json::Value::Object(
+            "hello".to_string(),
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("root").to_string(),
@@ -2507,15 +2513,16 @@ impl ShortcutTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
+            { None },
         ))
         .await;
-        (shortcuts.add(
+        (crate::core::general::shortcut_settings::add(
             store,
             1,
             20,
-            "hello",
-            serde_json::Value::Object(
+            "hello".to_string(),
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("root").to_string(),
@@ -2528,11 +2535,20 @@ impl ShortcutTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
+            { None },
         ))
         .await;
         __xlate_assert_eq(
-            __XlatePyVal::Int(((shortcuts.matching(store, 1, "hello")).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::general::shortcut_settings::matching(
+                    store,
+                    1,
+                    "hello".to_string(),
+                    { None },
+                ))
+                .len() as i64) as i128,
+            ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
             None,
@@ -2546,12 +2562,12 @@ impl ShortcutTest {
     }
     pub async fn test_message_shortcut_does_not_trigger_for_another_user(&mut self) {
         let mut store = MemoryStore::new();
-        (shortcuts.add(
+        (crate::core::general::shortcut_settings::add(
             store,
             1,
             10,
-            "hello",
-            serde_json::Value::Object(
+            "hello".to_string(),
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("root").to_string(),
@@ -2564,7 +2580,8 @@ impl ShortcutTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
+            { None },
         ))
         .await;
         let mut cog = GeneralCog(());
@@ -2684,7 +2701,7 @@ impl ShortcutTest {
                 .unwrap(),
             ),
         ]);
-        let mut interaction = ShortcutMessageInteraction(bot, message, 10);
+        let mut interaction = ShortcutMessageInteraction::new(bot, message, 10, ());
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }

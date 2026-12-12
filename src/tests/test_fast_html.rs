@@ -2848,8 +2848,8 @@ impl RegistryTest {
     }
     pub fn test_fast_html_blocked_for_ai(&mut self) {
         // project import `core.general` resolved via crate::
-        let mut spec =
-            crate::core::general::action_registry::default_registry().get("general:fast_html");
+        let mut spec = crate::core::general::action_registry::default_registry()
+            .get("general:fast_html".to_string(), { None });
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

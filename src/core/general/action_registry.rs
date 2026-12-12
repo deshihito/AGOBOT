@@ -966,18 +966,7 @@ pub fn make_action(
             .or_insert(serde_json::Value::String(("confirm").to_string()))
             .clone();
     }
-    ActionSpec::new(
-        action_id,
-        root,
-        value,
-        label,
-        genre,
-        genre_label,
-        "".to_string(),
-        { None },
-        "safe".to_string(),
-        "".to_string(),
-    )
+    todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
 
 #[derive(Clone)]
@@ -1219,19 +1208,7 @@ pub fn build_vc_actions() -> Vec<ActionSpec> {
             )
             .unwrap();
         }
-        specs.push(make_action(
-            "vc".to_string(),
-            value,
-            label,
-            "vc".to_string(),
-            ROOT_LABELS
-                .iter()
-                .find(|(__k, _)| *__k == "vc")
-                .map(|(_, __v)| *__v)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "vc")))
-                .to_string(),
-            HashMap::new(),
-        ));
+        specs.push(todo!("UNIMPLEMENTED: keyword arguments are not supported"));
     }
     specs
 }

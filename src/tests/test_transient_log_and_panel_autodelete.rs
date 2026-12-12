@@ -4850,7 +4850,7 @@ impl RootPanelTimeoutDeleteTest {
         let mut wrapper = as_panel_v2(_FlaggedPanel::new());
         let mut message = _message();
         let mut interaction = __XlateNamespace::new(vec![("message".to_string(), serde_json::to_value(&(message)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| true)).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        (edit_panel_v2(interaction, wrapper)).await;
+        (edit_panel_v2(interaction, wrapper, ())).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_track_from_interaction_without_original_response_is_noop(&mut self) {

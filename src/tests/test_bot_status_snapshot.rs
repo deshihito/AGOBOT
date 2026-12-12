@@ -9,6 +9,14 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -304,11 +312,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -2772,7 +2812,9 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: project import `core.support.bot_status.snapshot` has unresolved symbol(s): build_history, build_snapshot, collect_snapshot (tests/test_bot_status_snapshot.py:18:0)
+pub use crate::core::support::bot_status::snapshot::build_history;
+pub use crate::core::support::bot_status::snapshot::build_snapshot;
+pub use crate::core::support::bot_status::snapshot::collect_snapshot;
 
 pub fn __data_NOW() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
@@ -2867,40 +2909,116 @@ impl BuildHistoryTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `snapshot` cannot be determined uniquely from its return statements (tests/test_bot_status_snapshot.py:39:4)
+    pub fn snapshot(&mut self, guilds: i64, users: i64) -> Value {
+        build_snapshot(
+            &(serde_json::to_value(&(guilds)).unwrap()),
+            &(serde_json::to_value(&(users)).unwrap()),
+            &(serde_json::to_value(&(42)).unwrap()),
+            Some(__data_STARTED()),
+            Some(__data_NOW()),
+            (),
+            (),
+            (),
+        )
+    }
     pub fn test_first_sample_creates_today(&mut self) {
         let mut history = build_history(
             (),
-            self.snapshot(3, 1234),
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            &(self.snapshot(3, 1234)),
+            &(serde_json::Value::Object(vec![].into_iter().collect())),
+            Some(__data_NOW()),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((history)
+                    .get("days")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))
+                    .clone()),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("2026-11-08").to_string()),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("samples").to_string()),
+                        __XlatePyVal::Int((1) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("guilds").to_string()),
+                        __XlatePyVal::Int((3) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("users").to_string()),
+                        __XlatePyVal::Int((1234) as i128),
+                    ),
+                ]),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((history)
+                    .get("cmd_hours")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cmd_hours")))
+                    .clone()),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_same_day_accumulates_and_refreshes_counts(&mut self) {
         let mut first = build_history(
             (),
-            self.snapshot(3, 1234),
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            &(self.snapshot(3, 1234)),
+            &(serde_json::Value::Object(vec![].into_iter().collect())),
+            Some(__data_NOW()),
         );
         let mut second = build_history(
-            first,
-            self.snapshot(4, 1300),
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            &(first),
+            &(self.snapshot(4, 1300)),
+            &(serde_json::Value::Object(vec![].into_iter().collect())),
+            Some(__data_NOW()),
         );
-        let mut entry = second["days"]["2026-11-08"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut entry = ((second)
+            .get("days")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))
+            .clone())
+        .get("2026-11-08")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "2026-11-08")))
+        .clone();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("samples")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "samples")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("guilds")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guilds")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("users")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1300) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_prunes_days_older_than_30_and_hours_over_48(&mut self) {
@@ -2964,19 +3082,81 @@ impl BuildHistoryTest {
                 )
             })
             .collect::<std::collections::HashMap<_, _>>();
-        let mut history = build_history(previous, self.snapshot(3, 1234), hours);
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        let mut history = build_history(
+            &(previous),
+            &(self.snapshot(3, 1234)),
+            &(serde_json::to_value(&(hours)).unwrap()),
+            Some(__data_NOW()),
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("2026-10-01").to_string()),
+            __xlate_py_from_json(
+                &((history)
+                    .get("days")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("2026-11-07").to_string()),
+            __xlate_py_from_json(
+                &((history)
+                    .get("days")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((history["cmd_hours"]).len() as i64) as i128),
+            __XlatePyVal::Int(
+                (__len(
+                    &(history)
+                        .get("cmd_hours")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cmd_hours")))
+                        .clone(),
+                )) as i128,
+            ),
             __XlatePyVal::Int((48) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &({
+                    let __v = ((history)
+                        .get("cmd_hours")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cmd_hours")))
+                        .clone());
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .reduce(|__a: Value, __b: Value| {
+                    if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                        __b
+                    } else {
+                        __a
+                    }
+                })
+                .unwrap_or_else(|| {
+                    __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                })),
+            ),
+            __XlatePyVal::Str(("2026-11-03T23").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3022,30 +3202,129 @@ impl BuildSnapshotTest {
         __errs
     }
     pub fn test_shape(&mut self) {
-        let mut snapshot = build_snapshot();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut snapshot = build_snapshot(
+            &(serde_json::to_value(&(3)).unwrap()),
+            &(serde_json::to_value(&(1234)).unwrap()),
+            &(serde_json::to_value(&(42)).unwrap()),
+            Some(__data_STARTED()),
+            Some(__data_NOW()),
+            (),
+            (),
+            (),
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(snapshot)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("updated_at").to_string()),
+                    __XlatePyVal::Str((__data_NOW().isoformat()).to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("started_at").to_string()),
+                    __XlatePyVal::Str((__data_STARTED().isoformat()).to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("guild_count").to_string()),
+                    __XlatePyVal::Int((3) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("member_count").to_string()),
+                    __XlatePyVal::Int((1234) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("latency_ms").to_string()),
+                    __XlatePyVal::Int((42) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_optional_fields_become_none(&mut self) {
-        let mut snapshot = build_snapshot();
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        let mut snapshot = build_snapshot(
+            &(serde_json::to_value(&(0)).unwrap()),
+            &(serde_json::to_value(&(0)).unwrap()),
+            (),
+            { None },
+            Some(__data_NOW()),
+            (),
+            (),
+            (),
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = __xlate_py_from_json(
+                &((snapshot)
+                    .get("started_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "started_at")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = __xlate_py_from_json(
+                &((snapshot)
+                    .get("latency_ms")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "latency_ms")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_bad_counts_are_clamped(&mut self) {
-        let mut snapshot = build_snapshot();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut snapshot = build_snapshot(
+            &(serde_json::to_value(&(-5)).unwrap()),
+            "abc",
+            &(serde_json::to_value(&(-1)).unwrap()),
+            Some(__data_STARTED()),
+            Some(__data_NOW()),
+            (),
+            (),
+            (),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("guild_count")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_count")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("member_count")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "member_count")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("latency_ms")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "latency_ms")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3109,15 +3388,39 @@ impl CollectSnapshotTest {
             .unwrap(),
             serde_json::to_value(&(0.0424)).unwrap(),
         );
-        let mut snapshot = collect_snapshot(bot);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut snapshot = collect_snapshot(bot, Some(__data_STARTED()), Some(__data_NOW()));
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("guild_count")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_count")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("member_count")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "member_count")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((350) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("latency_ms")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "latency_ms")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((42) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut dumped = serde_json::to_string(&snapshot).unwrap();
         __xlate_assert_not_in(
@@ -3138,12 +3441,32 @@ impl CollectSnapshotTest {
             serde_json::to_value(&(vec![])).unwrap(),
             serde_json::to_value(&(__xlate_parse_float("nan"))).unwrap(),
         );
-        let mut snapshot = collect_snapshot(bot);
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut snapshot = collect_snapshot(bot, Some(__data_STARTED()), Some(__data_NOW()));
+        {
+            let __v = __xlate_py_from_json(
+                &((snapshot)
+                    .get("latency_ms")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "latency_ms")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("guild_count")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_count")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_missing_member_count_counts_as_zero(&mut self) {
@@ -3162,12 +3485,28 @@ impl CollectSnapshotTest {
             serde_json::to_value(&(vec![NoCountGuild()])).unwrap(),
             serde_json::to_value(&(0.1)).unwrap(),
         );
-        let mut snapshot = collect_snapshot(bot);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut snapshot = collect_snapshot(bot, Some(__data_STARTED()), Some(__data_NOW()));
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("guild_count")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_count")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("member_count")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "member_count")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

@@ -348,6 +348,50 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+struct __XlateEnvPatch {
+    saved: Vec<(String, String)>,
+}
+impl __XlateEnvPatch {
+    fn new(values: Vec<(String, String)>, clear: bool) -> Self {
+        let saved: Vec<(String, String)> = std::env::vars().collect();
+        if clear {
+            for (k, _) in &saved {
+                std::env::remove_var(k);
+            }
+        }
+        for (k, v) in &values {
+            std::env::set_var(k, v);
+        }
+        Self { saved }
+    }
+}
+fn __xlate_env_values(v: &serde_json::Value) -> Vec<(String, String)> {
+    let Some(obj) = v.as_object() else {
+        __xlate_raise(
+            "TypeError",
+            "patch.dict values must be a mapping".to_string(),
+        );
+    };
+    obj.iter()
+        .map(|(k, val)| {
+            let Some(s) = val.as_str() else {
+                __xlate_raise("TypeError", "str expected, not other type".to_string());
+            };
+            (k.clone(), s.to_string())
+        })
+        .collect()
+}
+impl Drop for __XlateEnvPatch {
+    fn drop(&mut self) {
+        let current: Vec<String> = std::env::vars().map(|(k, _)| k).collect();
+        for k in &current {
+            std::env::remove_var(k);
+        }
+        for (k, v) in &self.saved {
+            std::env::set_var(k, v);
+        }
+    }
+}
 #[derive(Clone, Debug, PartialEq)]
 struct __XlateNamespace {
     attrs: Vec<(String, serde_json::Value)>,
@@ -2840,13 +2884,12 @@ impl DeepAICodeUnitTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         {
             let __k = "DEEPAI_CODE_API_KEY".to_string();
-            let __d = ().to_string();
             match std::env::var(&__k) {
                 Ok(__v) => {
                     std::env::remove_var(&__k);
-                    __v
+                    Some(__v)
                 }
-                Err(_) => __d,
+                Err(_) => None,
             }
         };
         let mut raw = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)");
@@ -2854,8 +2897,41 @@ impl DeepAICodeUnitTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
     pub fn test_api_key_prefers_code_specific_env(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_deepai_code.py:99:8)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_deepai_code.py:102:8)
+        let __envpatch_0 = __XlateEnvPatch::new(
+            vec![
+                ("DEEPAI_CODE_API_KEY".to_string(), "code-key".to_string()),
+                ("DEEPAI_API_KEY".to_string(), "plain-key".to_string()),
+            ],
+            false,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((crate::core::general::ai::ai_deepai_code::api_key()).to_string()),
+            __XlatePyVal::Str(("code-key").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_0);
+        let __envpatch_1 = __XlateEnvPatch::new(
+            vec![("DEEPAI_API_KEY".to_string(), "plain-key".to_string())],
+            false,
+        );
+        {
+            let __k = "DEEPAI_CODE_API_KEY".to_string();
+            match std::env::var(&__k) {
+                Ok(__v) => {
+                    std::env::remove_var(&__k);
+                    Some(__v)
+                }
+                Err(_) => None,
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::Str((crate::core::general::ai::ai_deepai_code::api_key()).to_string()),
+            __XlatePyVal::Str(("plain-key").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_1);
     }
     pub fn test_headers_carry_key_lane_instance_and_hashed_machine(&mut self) {
         let mut headers =
@@ -2877,10 +2953,10 @@ impl DeepAICodeUnitTest {
             __XlatePyVal::Dict(
                 (headers)
                     .iter()
-                    .map(|(__pyk_2, __pyv_3)| {
+                    .map(|(__pyk_4, __pyv_5)| {
                         (
-                            __XlatePyVal::Str((__pyk_2).to_string()),
-                            __XlatePyVal::Str((__pyv_3).to_string()),
+                            __XlatePyVal::Str((__pyk_4).to_string()),
+                            __XlatePyVal::Str((__pyv_5).to_string()),
                         )
                     })
                     .collect(),
@@ -2986,13 +3062,13 @@ impl DeepAICodeUnitTest {
             __XlatePyVal::List(
                 (__xlate_slice_vec(&shaped, Some(1 as i64), None, None))
                     .iter()
-                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
                     .collect(),
             ),
             __XlatePyVal::List(
                 (user_only)
                     .iter()
-                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -3002,7 +3078,7 @@ impl DeepAICodeUnitTest {
             __XlatePyVal::List(
                 (user_only)
                     .iter()
-                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                    .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![
@@ -3094,7 +3170,7 @@ impl DeepAICodeUnitTest {
             __XlatePyVal::List(
                 (ids)
                     .iter()
-                    .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
+                    .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("glm-5.3-flash").to_string())]),
@@ -3106,7 +3182,7 @@ impl DeepAICodeUnitTest {
             __XlatePyVal::List(
                 (ids)
                     .iter()
-                    .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
+                    .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -3117,7 +3193,7 @@ impl DeepAICodeUnitTest {
             __XlatePyVal::List(
                 (ids)
                     .iter()
-                    .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
+                    .map(|__pyv_19| __xlate_py_from_json((__pyv_19)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -3128,7 +3204,7 @@ impl DeepAICodeUnitTest {
             __XlatePyVal::List(
                 (ids)
                     .iter()
-                    .map(|__pyv_19| __xlate_py_from_json((__pyv_19)))
+                    .map(|__pyv_21| __xlate_py_from_json((__pyv_21)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -3272,7 +3348,7 @@ impl DeepAICodeUnitTest {
             __XlatePyVal::List(
                 (ids)
                     .iter()
-                    .map(|__pyv_21| __xlate_py_from_json((__pyv_21)))
+                    .map(|__pyv_23| __xlate_py_from_json((__pyv_23)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -3318,29 +3394,29 @@ impl DeepAICodeUnitTest {
         );
     }
     pub fn test_status_conversion(&mut self) {
-        let __ut_res_22 = __xlate_catch(|| {
+        let __ut_res_24 = __xlate_catch(|| {
             crate::core::general::ai::ai_deepai_code::_raise_for_status(302, (), HashMap::new());
         });
         let _ = __xlate_check_raises(
-            __ut_res_22,
+            __ut_res_24,
             "DeepAICodeAuthError",
             "DeepAICodeAuthError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_23 = __xlate_catch(|| {
+        let __ut_res_25 = __xlate_catch(|| {
             crate::core::general::ai::ai_deepai_code::_raise_for_status(401, (), HashMap::new());
         });
         let _ = __xlate_check_raises(
-            __ut_res_23,
+            __ut_res_25,
             "DeepAICodeAuthError",
             "DeepAICodeAuthError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_24 = __xlate_catch(|| {
+        let __ut_res_26 = __xlate_catch(|| {
             crate::core::general::ai::ai_deepai_code::_raise_for_status(
                 409,
                 (),
@@ -3348,7 +3424,7 @@ impl DeepAICodeUnitTest {
             );
         });
         let busy = __xlate_check_raises(
-            __ut_res_24,
+            __ut_res_26,
             "DeepAICodeBusy",
             "DeepAICodeBusy",
             None,
@@ -3358,7 +3434,7 @@ impl DeepAICodeUnitTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let __ut_res_25 = __xlate_catch(|| {
+        let __ut_res_27 = __xlate_catch(|| {
             crate::core::general::ai::ai_deepai_code::_raise_for_status(
                 403,
                 &(serde_json::Value::Object(
@@ -3373,7 +3449,7 @@ impl DeepAICodeUnitTest {
             );
         });
         let auth = __xlate_check_raises(
-            __ut_res_25,
+            __ut_res_27,
             "DeepAICodeAuthError",
             "DeepAICodeAuthError",
             None,
@@ -3606,13 +3682,12 @@ impl DeepAICodeAsyncTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         {
             let __k = "DEEPAI_CODE_API_KEY".to_string();
-            let __d = ().to_string();
             match std::env::var(&__k) {
                 Ok(__v) => {
                     std::env::remove_var(&__k);
-                    __v
+                    Some(__v)
                 }
-                Err(_) => __d,
+                Err(_) => None,
             }
         };
         let mut raw = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)");
@@ -3620,7 +3695,86 @@ impl DeepAICodeAsyncTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
     pub async fn test_no_key_returns_empty_everywhere(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_deepai_code.py:191:8)
+        let __envpatch_28 = __XlateEnvPatch::new(vec![], true);
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ((crate::core::general::ai::ai_deepai_code::fetch_models()).await)
+                    .iter()
+                    .map(|__pyv_30| __xlate_py_from_json((__pyv_30)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ((crate::core::general::ai::ai_deepai_code::model_choices()).await)
+                    .iter()
+                    .map(|__pyv_34| {
+                        __XlatePyVal::Dict(
+                            (__pyv_34)
+                                .iter()
+                                .map(|(__pyk_35, __pyv_36)| {
+                                    (
+                                        __XlatePyVal::Str((__pyk_35).to_string()),
+                                        __XlatePyVal::Str((__pyv_36).to_string()),
+                                    )
+                                })
+                                .collect(),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        {
+            let __v = match &((crate::core::general::ai::ai_deepai_code::fetch_theos()).await) {
+                Some(__pyv_38) => __xlate_py_from_json((__pyv_38)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        let __ut_res_39 = __xlate_catch_future(async {
+            (crate::core::general::ai::ai_deepai_code::chat(
+                "deepaicode::glm-5.3-flash".to_string(),
+                vec![serde_json::Value::Object(
+                    vec![
+                        (
+                            ("role").to_string(),
+                            serde_json::to_value(&("user")).unwrap(),
+                        ),
+                        (
+                            ("content").to_string(),
+                            serde_json::to_value(&("質問")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )],
+                1200,
+                { None },
+            ))
+            .await;
+        })
+        .await;
+        let _ = __xlate_check_raises(
+            __ut_res_39,
+            "DeepAICodeAuthError",
+            "DeepAICodeAuthError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_28);
     }
     pub async fn test_request_disables_redirects_and_sends_headers(&mut self) {
         let mut session = FakeSession::new(
@@ -3641,7 +3795,14 @@ impl DeepAICodeAsyncTest {
             .unwrap(),
         );
         let (mut status, mut payload, mut _headers) =
-            (ai_deepai_code._request(session, "GET", "/deepai_code/models")).await;
+            (crate::core::general::ai::ai_deepai_code::_request(
+                session,
+                "GET".to_string(),
+                "/deepai_code/models".to_string(),
+                Some("4".to_string()),
+                HashMap::new(),
+            ))
+            .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3762,7 +3923,7 @@ impl DeepAICodeAsyncTest {
                     "deepaicode::glm-5.3-flash".to_string(),
                 ))
                 .iter()
-                .map(|__pyv_27| __XlatePyVal::Str((__pyv_27).to_string()))
+                .map(|__pyv_41| __XlatePyVal::Str((__pyv_41).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![]),

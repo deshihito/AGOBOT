@@ -2268,7 +2268,7 @@ impl OthelloRecordTest {
             .map(|_| vec![othello.BLACK] * 8)
             .collect::<Vec<_>>();
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ranking.py:50:8)
-        (othello.record_result(g)).await;
+        (crate::core::game::othello::cog::record_result(g)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2280,7 +2280,7 @@ impl OthelloRecordTest {
             .iter()
             .map(|_| vec![othello.BLACK] * 4 + vec![othello.WHITE] * 4)
             .collect::<Vec<_>>();
-        (othello.record_result(g)).await;
+        (crate::core::game::othello::cog::record_result(g)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2306,7 +2306,7 @@ impl OthelloRecordTest {
             .iter()
             .map(|_| vec![othello.BLACK] * 8)
             .collect::<Vec<_>>();
-        (othello.record_result(g)).await;
+        (crate::core::game::othello::cog::record_result(g)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2417,7 +2417,7 @@ impl ShogiRecordTest {
             ),
             ("guild_id".to_string(), serde_json::to_value(&(66)).unwrap()),
         ]);
-        (shogi.record_win(s, user(7))).await;
+        (crate::core::game::shogi::cog::record_win(s, user(7))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2427,7 +2427,7 @@ impl ShogiRecordTest {
             ("mode".to_string(), serde_json::to_value(&("cpu")).unwrap()),
             ("guild_id".to_string(), serde_json::to_value(&(66)).unwrap()),
         ]);
-        (shogi.record_win(s, user(7))).await;
+        (crate::core::game::shogi::cog::record_win(s, user(7))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2440,7 +2440,7 @@ impl ShogiRecordTest {
             ),
             ("guild_id".to_string(), serde_json::to_value(&(66)).unwrap()),
         ]);
-        (shogi.record_win(s, ())).await;
+        (crate::core::game::shogi::cog::record_win(s, ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2566,7 +2566,7 @@ impl ChessRecordTest {
     }
     pub async fn test_checkmate_or_timeout_win_recorded(&mut self) {
         let mut g = self.make_game("human".to_string());
-        (chess.record_win(g, "black")).await;
+        (crate::core::game::chess::cog::record_win(g, "black")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2577,7 +2577,7 @@ impl ChessRecordTest {
             "players",
             serde_json::to_value(&(HashMap::from([("white".to_string(), user(3))]))).unwrap(),
         );
-        (chess.record_win(g, "white")).await;
+        (crate::core::game::chess::cog::record_win(g, "white")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

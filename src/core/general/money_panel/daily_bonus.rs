@@ -270,6 +270,74 @@ impl __XlateLock {
         *self.state.lock().unwrap()
     }
 }
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
     total_us: i128,
@@ -301,11 +369,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -778,10 +878,9 @@ pub fn _default_path() -> PathBuf {
         .join("daily_bonus.json")
 }
 
-#[derive(Debug)]
 pub struct DailyBonusStore {
     pub path: PathBuf,
-    pub _lock: Option<Value>,
+    pub _lock: std::sync::Arc<__XlateRLock>,
     pub _state: Value,
     pub _dirty: bool,
     pub _events_since_flush: i64,
@@ -789,30 +888,23 @@ pub struct DailyBonusStore {
 }
 impl DailyBonusStore {
     pub fn new(path: Option<PathBuf>) -> Self {
-        let mut __this = Self {
-            path: std::path::PathBuf::new(),
-            _lock: None,
-            _state: serde_json::Value::Null,
+        Self {
+            path: {
+                let __v = (path).clone();
+                if __v.is_some() {
+                    __v.unwrap()
+                } else {
+                    _default_path()
+                }
+            },
+            _lock: __XlateRLock::new(),
+            _state: self._load(),
             _dirty: false,
-            _events_since_flush: 0i64,
-            _last_flush: 0.0f64,
-        };
-        __this.path = {
-            let __v = (path).clone();
-            if __v.is_some() {
-                __v.unwrap()
-            } else {
-                _default_path()
-            }
-        };
-        __this._lock = Some(serde_json::to_value(&(threading.RLock())).unwrap());
-        __this._state = __this._load();
-        __this._dirty = false;
-        __this._events_since_flush = 0;
-        __this._last_flush = __xlate_monotonic();
-        __this
+            _events_since_flush: 0,
+            _last_flush: __xlate_monotonic(),
+        }
     }
-    pub fn _load(&mut self) -> Value {
+    pub fn _load(&self) -> Value {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<Value> = None;
@@ -884,13 +976,110 @@ impl DailyBonusStore {
         }
         unreachable!();
     }
-    pub fn snapshot(&mut self) -> Value {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/general/money_panel/daily_bonus.py:89:8)
+    pub fn snapshot(&self) -> Value {
+        let __lock_5 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        return self._state.clone();
+        drop(__lock_5);
     }
-    pub fn flush(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/general/money_panel/daily_bonus.py:93:8)
+    pub fn flush(&self) {
+        let __lock_6 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        if !(self._dirty) {
+            return;
+        }
+        let mut payload = self._state.clone();
+        let mut tmp_path = self.path.with_extension(
+            format!(
+                "{}{}",
+                self.path
+                    .extension()
+                    .map(|__s| format!(".{}", __s.to_string_lossy()))
+                    .unwrap_or_default(),
+                ".tmp"
+            )
+            .trim_start_matches('.'),
+        );
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_8: Option<()> = None;
+            let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_7 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    {
+                        match std::fs::create_dir_all(
+                            &self
+                                .path
+                                .parent()
+                                .unwrap_or(std::path::Path::new(""))
+                                .to_path_buf(),
+                        ) {
+                            Ok(()) => (),
+                            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+                        }
+                    };
+                    let mut handle = std::fs::File::create(&tmp_path).unwrap();
+                    json.dump(payload, handle);
+                    std::fs::rename(&tmp_path, &self.path).unwrap();
+                    None
+                }));
+            match __try_res_7 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_8 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "OSError") {
+                            let __h_res_10 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "daily_bonus: 状態ファイルの保存に失敗しました"
+                                    ));
+                                    return Some(());
+                                    None
+                                }),
+                            );
+                            match __h_res_10 {
+                                Ok(__hr) => {
+                                    __try_ret_8 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_9 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_9 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_9 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_9 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_8 {
+                return;
+            }
+        }
+        self._dirty = false;
+        self._events_since_flush = 0;
+        self._last_flush = __xlate_monotonic();
+        drop(__lock_6);
     }
-    pub fn _mark_dirty(&mut self) {
+    pub fn _mark_dirty(&self) {
         self._dirty = true;
         self._events_since_flush += 1;
         if self._events_since_flush >= FLUSH_EVERY_EVENTS
@@ -899,7 +1088,7 @@ impl DailyBonusStore {
             self.flush();
         }
     }
-    pub fn maybe_flush(&mut self) {
+    pub fn maybe_flush(&self) {
         if self._dirty && __xlate_monotonic() - self._last_flush >= FLUSH_INTERVAL_SECONDS {
             self.flush();
         }
@@ -915,14 +1104,78 @@ impl DailyBonusStore {
         });
         now.astimezone(JST).date().isoformat()
     }
-    pub fn claimed_today(&mut self, user_id: String, now: Option<__XlateDatetime>) -> bool {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/general/money_panel/daily_bonus.py:128:8)
+    pub fn claimed_today(&self, user_id: String, now: Option<__XlateDatetime>) -> bool {
+        let __lock_11 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        return __get(
+            &(self._state)
+                .get("claimed")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claimed")))
+                .clone(),
+            &format!("{}", user_id),
+        )
+        .as_str()
+            == Some(
+                {
+                    let _ = &self;
+                    DailyBonusStore::_day(now)
+                }
+                .as_str(),
+            );
+        drop(__lock_11);
     }
-    pub fn try_claim(&mut self, user_id: String, now: Option<__XlateDatetime>) -> bool {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/general/money_panel/daily_bonus.py:133:8)
+    pub fn try_claim(&self, user_id: String, now: Option<__XlateDatetime>) -> bool {
+        let __lock_12 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        let mut day = {
+            let _ = &self;
+            DailyBonusStore::_day(now)
+        };
+        if __get(
+            &(self._state)
+                .get("claimed")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claimed")))
+                .clone(),
+            &format!("{}", user_id),
+        )
+        .as_str()
+            == Some(day.as_str())
+        {
+            return false;
+        }
+        (self._state)
+            .get("claimed")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claimed")))
+            .clone()[format!("{}", user_id)] = serde_json::to_value(&(day)).unwrap();
+        self._mark_dirty();
+        return true;
+        drop(__lock_12);
     }
-    pub fn unclaim(&mut self, user_id: String) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/general/money_panel/daily_bonus.py:143:8)
+    pub fn unclaim(&self, user_id: String) {
+        let __lock_13 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        if ((self._state)
+            .get("claimed")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claimed")))
+            .clone())
+        .as_object_mut()
+        .unwrap()
+        .shift_remove(&format!("{}", user_id))
+        .unwrap_or(serde_json::to_value(&(())).unwrap())
+        .is_some()
+        {
+            self._mark_dirty();
+        }
+        drop(__lock_13);
     }
 }
 
@@ -939,15 +1192,15 @@ pub fn __data__SHARED_LOCK() -> &'static std::sync::Arc<__XlateLock> {
 
 pub fn shared_store() -> DailyBonusStore {
     if __global__SHARED_STORE().lock().unwrap().clone().is_none() {
-        let __lock_5 = {
-            let __l = __data__SHARED_LOCK();
+        let __lock_14 = {
+            let __l = (__data__SHARED_LOCK()).clone();
             __l.acquire();
-            __l
+            __XlateLockGuard { lock: __l }
         };
         if __global__SHARED_STORE().lock().unwrap().clone().is_none() {
-            *__global__SHARED_STORE().lock().unwrap() = Some(DailyBonusStore::new(None));
+            *__global__SHARED_STORE().lock().unwrap() = Some(DailyBonusStore::new({ None }));
         }
-        __lock_5.release();
+        drop(__lock_14);
     }
     (__global__SHARED_STORE().lock().unwrap().clone()).unwrap()
 }

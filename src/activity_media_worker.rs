@@ -8,6 +8,10 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -807,6 +811,105 @@ impl __XlateTempFile {
     }
 }
 
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -1501,6 +1604,17 @@ pub fn __data_ASSET() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"^(?:index\\.m3u8|seg-\\d{6}\\.ts)$"))
 }
 
+pub fn __data__state_lock() -> &'static std::sync::Arc<__XlateRLock> {
+    static DATA: std::sync::OnceLock<std::sync::Arc<__XlateRLock>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateRLock::new())
+}
+
+pub fn __data__video_locks() -> &'static HashMap<String, std::sync::Arc<__XlateLock>> {
+    static DATA: std::sync::OnceLock<HashMap<String, std::sync::Arc<__XlateLock>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
+}
+
 pub fn __data__status() -> &'static HashMap<String, String> {
     static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
@@ -1538,7 +1652,18 @@ impl std::fmt::Display for HlsFailed {
 
 // UNIMPLEMENTED: function `_pick_video_source` has unannotated parameter(s): info (activity_media_worker.py:52:0)
 
-// UNIMPLEMENTED: function _video_lock: return type annotation has no Rust equivalent in v1 (activity_media_worker.py:70:0)
+pub fn _video_lock(video_id: String) -> std::sync::Arc<__XlateLock> {
+    let __lock_0 = {
+        let __l = (__data__state_lock()).clone();
+        __l.acquire();
+        __XlateRLockGuard { lock: __l }
+    };
+    return __data__video_locks()
+        .entry(video_id)
+        .or_insert(__XlateLock::new())
+        .clone();
+    drop(__lock_0);
+}
 
 pub fn _authorized() -> bool {
     if request.method != "POST" || request.path != "/v1/hls" {
@@ -1557,9 +1682,9 @@ pub fn _authorized() -> bool {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<bool> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
+        let mut __try_ret_2: Option<bool> = None;
+        let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_1 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                 if (std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
@@ -1573,10 +1698,10 @@ pub fn _authorized() -> bool {
                 }
                 None
             }));
-        match __try_res_0 {
+        match __try_res_1 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_2 = __r;
                 } else {
                 }
             }
@@ -1584,32 +1709,32 @@ pub fn _authorized() -> bool {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "ValueError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<bool> {
                                 return Some(false);
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_4 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_2 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_3 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_3 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_3 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_3 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_2 {
             return __v;
         }
     }
@@ -1631,7 +1756,28 @@ pub fn _authorized() -> bool {
         return false;
     }
     let mut now = __xlate_monotonic();
-    // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:96:4)
+    let __lock_5 = {
+        let __l = (__data__state_lock()).clone();
+        __l.acquire();
+        __XlateRLockGuard { lock: __l }
+    };
+    for (old, expires) in __data__used_nonces()
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>()
+    {
+        if expires <= now {
+            // UNIMPLEMENTED: statement Delete is not supported in v1 (activity_media_worker.py:99:16)
+        }
+    }
+    if __data__used_nonces().contains_key(&nonce) {
+        return false;
+    }
+    __data__used_nonces().insert(nonce, now + (SIGNATURE_TTL_SECONDS as f64));
+    drop(__lock_5);
     true
 }
 
@@ -1640,9 +1786,9 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
     // UNIMPLEMENTED: annotated assignment `stderr_tail` has an unsupported type annotation (activity_media_worker.py:108:4)
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<()> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 =
+        let mut __try_ret_7: Option<()> = None;
+        let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_6 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 let mut options = serde_json::Value::Object(
                     vec![
@@ -1737,7 +1883,13 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                     manifest.to_string_lossy().into_owned(),
                 ];
                 let mut process = subprocess.Popen(command);
-                // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:143:8)
+                let __lock_9 = {
+                    let __l = (__data__state_lock()).clone();
+                    __l.acquire();
+                    __XlateRLockGuard { lock: __l }
+                };
+                _processes[video_id] = serde_json::to_value(&(process)).unwrap();
+                drop(__lock_9);
                 // UNIMPLEMENTED: function `drain_errors` has unannotated parameter(s): proc (activity_media_worker.py:146:8)
                 threading.Thread().start();
                 let mut deadline = __xlate_monotonic() + (MANIFEST_WAIT_SECONDS as f64);
@@ -1772,13 +1924,19 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                         ),
                     );
                 }
-                // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:167:8)
+                let __lock_10 = {
+                    let __l = (__data__state_lock()).clone();
+                    __l.acquire();
+                    __XlateRLockGuard { lock: __l }
+                };
+                __data__status().insert(video_id, "ready".to_string());
+                drop(__lock_10);
                 None
             }));
-        match __try_res_4 {
+        match __try_res_6 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_5 = __r;
+                    __try_ret_7 = __r;
                 } else {
                 }
             }
@@ -1786,7 +1944,7 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 let exc: String = __exc.msg.clone();
                                 let mut detail = __xlate_slice_str(
@@ -1802,30 +1960,37 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                                 if process && process.poll().is_none() {
                                     process.terminate();
                                 }
-                                // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:174:8)
+                                let __lock_12 = {
+                                    let __l = (__data__state_lock()).clone();
+                                    __l.acquire();
+                                    __XlateRLockGuard { lock: __l }
+                                };
+                                __data__status().insert(video_id, "error".to_string());
+                                __data__errors().insert(video_id, (__xlate_monotonic(), detail));
+                                drop(__lock_12);
                                 None
                             },
                         ));
-                        match __h_res_7 {
+                        match __h_res_11 {
                             Ok(__hr) => {
-                                __try_ret_5 = __hr;
+                                __try_ret_7 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
+                                __try_pend_8 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_8 = Some(__payload);
                     }
                 } else {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_8 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_6 {
+        if let Some(__p) = __try_pend_8 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_5 {
+        if let Some(__v) = __try_ret_7 {
             return;
         }
     }
@@ -1841,7 +2006,115 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
     };
     let mut directory = CACHE_DIR.join(&video_id);
     let mut manifest = directory.join("index.m3u8");
-    // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:184:4)
+    let __lock_13 = {
+        let __l = (_video_lock(video_id)).clone();
+        __l.acquire();
+        __XlateLockGuard { lock: __l }
+    };
+    __data__last_access().insert(
+        video_id,
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64(),
+    );
+    let __lock_14 = {
+        let __l = (__data__state_lock()).clone();
+        __l.acquire();
+        __XlateRLockGuard { lock: __l }
+    };
+    let mut status = __data__status().get(&video_id).cloned();
+    let mut process = __get(&_processes, &video_id);
+    if status == "error" {
+        let (mut failed_at, mut detail) = __data__errors()
+            .get(&video_id)
+            .cloned()
+            .unwrap_or((0.0, ("unknown error").to_string()));
+        if __xlate_monotonic() - failed_at < (ERROR_COOLDOWN_SECONDS as f64) {
+            __xlate_raise("HlsFailed|RuntimeError|Exception", format!("{}", detail));
+        }
+        __data__status()
+            .remove(&video_id)
+            .map(|__v| Some(__v))
+            .unwrap_or({
+                let _ = (());
+                None
+            });
+        __data__errors()
+            .remove(&video_id)
+            .map(|__v| Some(__v))
+            .unwrap_or({
+                let _ = (());
+                None
+            });
+        status = {
+            let _ = (());
+            None
+        };
+    }
+    if status == "ready" && process.is_some() && manifest.exists() {
+        let mut code = process.poll();
+        if code.is_none() {
+            return Some(directory);
+        }
+        if code == 0
+            && std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_secs_f64()
+                - manifest.stat().st_mtime
+                < 60
+        {
+            return Some(directory);
+        }
+    }
+    if status == "ready" {
+        if process.is_some() && process.poll().is_none() {
+            process.terminate();
+        }
+        __data__status()
+            .remove(&video_id)
+            .map(|__v| Some(__v))
+            .unwrap_or({
+                let _ = (());
+                None
+            });
+        (_processes)
+            .as_object_mut()
+            .unwrap()
+            .shift_remove(&video_id)
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        status = {
+            let _ = (());
+            None
+        };
+    }
+    if status.is_none() {
+        {
+            match std::fs::create_dir_all(&directory) {
+                Ok(()) => (),
+                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
+        for old in std::fs::read_dir(&directory)
+            .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
+            .filter_map(|__e| __e.ok().map(|__e| __e.path()))
+            .collect::<Vec<std::path::PathBuf>>()
+        {
+            {
+                match std::fs::remove_file(&old) {
+                    Ok(()) => (),
+                    Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => (),
+                    Err(__e) => panic!("{}", __e),
+                }
+            };
+        }
+        __data__status().insert(video_id, "processing".to_string());
+        threading.Thread().start();
+    }
+    drop(__lock_14);
+    drop(__lock_13);
     {
         None
     }
@@ -1857,7 +2130,54 @@ pub fn _cleanup_worker() {
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
             .as_secs_f64();
-        // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:265:8)
+        let __lock_15 = {
+            let __l = (__data__state_lock()).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        for (video_id, process) in _processes
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
+        {
+            if now
+                - __data__last_access()
+                    .get(&video_id)
+                    .cloned()
+                    .unwrap_or(((0) as f64))
+                <= (__data_CACHE_TTL_SECONDS() as f64)
+            {
+                continue;
+            }
+            if process.poll().is_none() {
+                process.terminate();
+            }
+            (_processes)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&video_id)
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            __data__status()
+                .remove(&video_id)
+                .map(|__v| Some(__v))
+                .unwrap_or({
+                    let _ = (());
+                    None
+                });
+            __data__errors()
+                .remove(&video_id)
+                .map(|__v| Some(__v))
+                .unwrap_or({
+                    let _ = (());
+                    None
+                });
+        }
+        drop(__lock_15);
         if CACHE_DIR.exists() {
             for directory in std::fs::read_dir(&CACHE_DIR)
                 .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
@@ -1866,9 +2186,9 @@ pub fn _cleanup_worker() {
             {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_9: Option<()> = None;
-                    let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_8 =
+                    let mut __try_ret_17: Option<()> = None;
+                    let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_16 =
                         std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                             if directory.is_dir()
                                 && now - directory.stat().st_mtime > __data_CACHE_TTL_SECONDS()
@@ -1879,10 +2199,10 @@ pub fn _cleanup_worker() {
                             }
                             None
                         }));
-                    match __try_res_8 {
+                    match __try_res_16 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_9 = __r;
+                                __try_ret_17 = __r;
                             } else {
                             }
                         }
@@ -1890,29 +2210,29 @@ pub fn _cleanup_worker() {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "OSError") {
-                                    let __h_res_11 = std::panic::catch_unwind(
+                                    let __h_res_19 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
                                     );
-                                    match __h_res_11 {
+                                    match __h_res_19 {
                                         Ok(__hr) => {
-                                            __try_ret_9 = __hr;
+                                            __try_ret_17 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_10 = Some(__hp);
+                                            __try_pend_18 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_10 = Some(__payload);
+                                    __try_pend_18 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_10 = Some(__payload);
+                                __try_pend_18 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_10 {
+                    if let Some(__p) = __try_pend_18 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_9 {
+                    if let Some(__v) = __try_ret_17 {
                         return;
                     }
                 }
@@ -1935,8 +2255,6 @@ pub fn main() {
             }),
         )
         .join("agobot-activity-hls");
-        let mut _state_lock = threading.RLock();
-        // UNIMPLEMENTED: annotated assignment `_video_locks` has an unsupported type annotation (activity_media_worker.py:40:0)
         // UNIMPLEMENTED: annotated assignment `_processes` has an unsupported type annotation (activity_media_worker.py:41:0)
         logging.basicConfig();
         threading.Thread().start();

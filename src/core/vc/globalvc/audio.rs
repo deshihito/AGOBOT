@@ -1,3 +1,8 @@
+use serde_json::Value;
+
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -386,9 +391,23 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 // UNIMPLEMENTED: class GlobalAudioSink: inheritance from voice_recv.AudioSink is not supported in v1 (core/vc/globalvc/audio.py:39:0)
 
+pub fn __data__SILENCE() -> &'static Vec<u8> {
+    static DATA: std::sync::OnceLock<Vec<u8>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        let __seq = (vec![0u8]);
+        let __n = (FRAME_BYTE_SIZE).max(0) as usize;
+        __seq
+            .iter()
+            .cloned()
+            .cycle()
+            .take(__seq.len() * __n)
+            .collect::<Vec<_>>()
+    })
+}
+
 pub fn mix_pcm_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
     if !(!(frames).is_empty()) {
-        return _SILENCE;
+        return __data__SILENCE();
     }
     if ((frames).len() as i64) == 1 {
         return __xlate_index(&frames, 0 as i64);
@@ -479,10 +498,26 @@ impl _Track {
 // UNIMPLEMENTED: function `_ensure_playing` has unannotated parameter(s): vc (core/vc/globalvc/audio.py:219:0)
 
 pub fn _start_room_playback(room_name: String) {
-    for vc in GLOBAL_ROOMS
-        .get(room_name, ())
-        .into_iter()
-        .collect::<Vec<_>>()
+    for vc in {
+        let __v = (__get_or(
+            &GLOBAL_ROOMS,
+            &room_name,
+            serde_json::to_value(&(())).unwrap(),
+        ));
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .collect::<Vec<_>>()
     {
         _ensure_playing(vc);
     }
@@ -564,7 +599,6 @@ pub fn main() {
             }
         }
         patch_voice_recv_client();
-        let mut _SILENCE = vec![0u8] * FRAME_BYTE_SIZE;
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

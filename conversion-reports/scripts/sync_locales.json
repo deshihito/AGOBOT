@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 452,
- "full": 384,
+ "full": 385,
  "partial": 53,
  "unsupported": [
   {
@@ -83,12 +83,6 @@
    "node": "Starred",
    "rule": "py-starred",
    "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "scripts/sync_locales.py:102:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "scripts/sync_locales.py:152:4",

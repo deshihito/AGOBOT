@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_miq.py",
  "from": "python",
  "to": "rust",
- "total": 75,
- "full": 60,
+ "total": 76,
+ "full": 62,
  "partial": 4,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_miq.py:20:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_nav_opt_miq.py:21:8",

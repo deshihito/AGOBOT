@@ -458,7 +458,10 @@ pub fn render_match_card(
     );
     let mut icon_size = 168;
     let mut centers = vec![(215, 215), (705, 215)];
-    let mut names = vec![board_safe_name(name_a), board_safe_name(name_b)];
+    let mut names = vec![
+        board_safe_name(name_a, name_a),
+        board_safe_name(name_b, name_b),
+    ];
     let mut icons = vec![icon_a, icon_b];
     let mut counts = vec![members_a, members_b];
     let mut colors = vec![_ACCENT, _ACCENT2];

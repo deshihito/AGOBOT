@@ -3,6 +3,11 @@
 //! - パネルは説明文なし（タイトルだけ）で構築できること
 //! - ジャンル説明は「機能名の列挙」を書かず、ラベルから読み取れない情報だけを残すこと
 
+use serde_json::Value;
+
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2016,20 +2021,32 @@ impl PanelEmbedTest {
         todo!("UNIMPLEMENTED: method `assert_title_only` has unannotated parameter `panel`")
     }
     pub fn test_general_panel(&mut self) {
-        self.assert_title_only(GeneralPanel(()), "一般機能");
-        self.assert_title_only(GeneralPanel(()), "一般機能");
+        self.assert_title_only(GeneralPanel::new((), (), false, (), (), ()), "一般機能");
+        self.assert_title_only(
+            GeneralPanel::new((), "money", false, (), (), ()),
+            "一般機能",
+        );
     }
     pub fn test_voice_panel(&mut self) {
         let mut title = "<:vol:1563559476265488414> VC・音楽機能パネル";
-        self.assert_title_only(VoicePanelView(()), title);
-        self.assert_title_only(VoicePanelView(()), title);
+        self.assert_title_only(VoicePanelView::new((), (), false, (), (), ()), title);
+        self.assert_title_only(
+            VoicePanelView::new((), "connection", false, (), (), ()),
+            title,
+        );
     }
     pub fn test_support_panel(&mut self) {
-        self.assert_title_only(SupportPanelView(()), "サポート操作");
-        self.assert_title_only(SupportPanelView(()), "サポート操作");
+        self.assert_title_only(
+            SupportPanelView::new((), (), false, (), (), ()),
+            "サポート操作",
+        );
+        self.assert_title_only(
+            SupportPanelView::new((), "moderation", false, (), (), ()),
+            "サポート操作",
+        );
     }
     pub fn test_shortcut_root_panel(&mut self) {
-        self.assert_title_only(ShortcutRootPanel(), "ショートカット登録");
+        self.assert_title_only(ShortcutRootPanel::new(()), "ショートカット登録");
     }
     pub fn test_help_overview_keeps_only_useful_lines(&mut self) {
         let mut embed = overview_embed(serde_json::Value::Object(
@@ -2465,7 +2482,13 @@ impl GenreDescriptionPolicyTest {
     }
     pub fn test_no_genre_description_enumerates_action_labels(&mut self) {
         let mut cases = vec![
-            (GENERAL_GENRES, GENERAL_ACTIONS),
+            {
+                let __t = ((
+                    GENERAL_GENRES,
+                    serde_json::to_value(&(GENERAL_ACTIONS)).unwrap(),
+                ));
+                (__t.0, serde_json::to_value(&(__t.1)).unwrap())
+            },
             (SUPPORT_GENRES, SUPPORT_ACTIONS_BY_GENRE),
             (VOICE_GENRES, VOICE_ACTIONS_BY_GENRE),
         ];
@@ -2474,14 +2497,30 @@ impl GenreDescriptionPolicyTest {
                 if !(description) {
                     continue;
                 }
-                let mut labels = actions_by_genre
-                    .get(genre, vec![])
-                    .into_iter()
-                    .filter_map(|__comp_item| {
-                        let (label, _value) = __comp_item.clone();
-                        Some(label)
-                    })
-                    .collect::<Vec<_>>();
+                let mut labels = {
+                    let __v = (__get_or(
+                        &actions_by_genre,
+                        genre,
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ));
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .filter_map(|__comp_item| {
+                    let (label, _value) = __comp_item.clone();
+                    Some(label)
+                })
+                .collect::<Vec<_>>();
                 let mut hits = labels
                     .into_iter()
                     .filter(|label| label && description.contains(&label))

@@ -746,7 +746,259 @@ pub fn _server_board_entries(rows: Vec<Value>, guild_info: HashMap<i64, Value>) 
     entries
 }
 
-// UNIMPLEMENTED: function `build_snapshot` has unannotated parameter(s): now (core/support/public_ranking/snapshot.py:177:0)
+pub fn build_snapshot(
+    exp_rows: Vec<Value>,
+    coin_rows: Vec<Value>,
+    names: HashMap<i64, String>,
+    now: Option<__XlateDatetime>,
+    bump_rows: Vec<Value>,
+    up_rows: Vec<Value>,
+    rta_boards: Option<HashMap<String, HashMap<String, Vec<Value>>>>,
+    server_boards: Option<HashMap<String, Vec<Value>>>,
+    server_guild_info: Option<HashMap<i64, Value>>,
+) -> Value {
+    now = (now).is_some() || datetime.datetime.now(datetime.timezone.utc);
+    let mut exp_entries: Vec<Value> = vec![];
+    for row in __xlate_slice_vec(
+        &exp_rows.iter().cloned().collect::<Vec<_>>(),
+        None,
+        Some(TOP_N as i64),
+        None,
+    ) {
+        let mut user_id = _as_int(__get(&row, "user_id"));
+        exp_entries.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(
+                        &(format!("{}", {
+                            let __v = (names.get(&user_id).cloned()).clone();
+                            if __v.is_some() {
+                                __v.unwrap()
+                            } else {
+                                "".to_string()
+                            }
+                        })),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("value").to_string(),
+                    serde_json::to_value(&(_as_int(__get(&row, "value")))).unwrap(),
+                ),
+                (
+                    ("level").to_string(),
+                    serde_json::to_value(&(_as_int(__get(&row, "general_level")))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    let mut coins = __xlate_slice_vec(
+        &{
+            let mut __v = coin_rows.clone();
+            let __kf = |r| (-_as_int(r.get("balance")), _as_int(r.get("user_id")));
+            __v.sort_by(|__a, __b| {
+                __kf(__a)
+                    .partial_cmp(&__kf(__b))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            if false {
+                __v.reverse();
+            }
+            __v
+        },
+        None,
+        Some(TOP_N as i64),
+        None,
+    );
+    let mut coin_entries: Vec<Value> = vec![];
+    for row in coins {
+        let mut user_id = _as_int(__get(&row, "user_id"));
+        coin_entries.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(
+                        &(format!("{}", {
+                            let __v = (names.get(&user_id).cloned()).clone();
+                            if __v.is_some() {
+                                __v.unwrap()
+                            } else {
+                                "".to_string()
+                            }
+                        })),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("value").to_string(),
+                    serde_json::to_value(&(_as_int(__get(&row, "balance")))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    if rta_boards.is_some() {
+        let mut fast_by_service: HashMap<String, Vec<Value>> = HashMap::new();
+        let mut slow_by_service: HashMap<String, Vec<Value>> = HashMap::new();
+        for service in {
+            let __t = (RTA_SERVICE_TYPES);
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+                __t.5.clone(),
+                __t.6.clone(),
+                __t.7.clone(),
+                __t.8.clone(),
+            ]
+            .into_iter()
+        } {
+            let mut boards = rta_boards.get(service)
+                || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
+            fast_by_service.insert(
+                service.to_string(),
+                boards.get("fast") || !(vec![]).is_empty().into_iter().collect::<Vec<_>>(),
+            );
+            slow_by_service.insert(
+                service.to_string(),
+                boards.get("slow") || !(vec![]).is_empty().into_iter().collect::<Vec<_>>(),
+            );
+        }
+        let mut rta: Value = serde_json::Value::Object(
+            vec![
+                (
+                    ("fast").to_string(),
+                    serde_json::to_value(
+                        &(_rta_board_entries(
+                            pool_rta_boards(fast_by_service, false, 50),
+                            names,
+                            "".to_string(),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("slow").to_string(),
+                    serde_json::to_value(
+                        &(_rta_board_entries(
+                            pool_rta_boards(slow_by_service, true, 50),
+                            names,
+                            "".to_string(),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut legacy_bump = fast_by_service
+            .get("bump")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bump")))
+            .clone();
+        let mut legacy_up = fast_by_service
+            .get("up")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "up")))
+            .clone();
+    } else {
+        let mut rta = serde_json::Value::Object(
+            vec![
+                (
+                    ("fast").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+                (
+                    ("slow").to_string(),
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut legacy_bump = bump_rows;
+        let mut legacy_up = up_rows;
+    }
+    let mut guild_info = {
+        let __v = (server_guild_info).clone();
+        if __v.is_some() {
+            __v.unwrap()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
+    let mut servers = {
+        let __t = (SERVER_PERIODS);
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+    }
+    .map(|period| {
+        (
+            period.to_string(),
+            _server_board_entries(
+                {
+                    let __v = (__get(
+                        &{
+                            let __v = (server_boards).clone();
+                            if __v.is_some() {
+                                serde_json::to_value(&(__v.unwrap())).unwrap()
+                            } else {
+                                serde_json::Value::Object(vec![].into_iter().collect())
+                            }
+                        },
+                        period,
+                    ))
+                    .clone();
+                    if __truthy(&__v) {
+                        Some((__v).clone())
+                    } else {
+                        {
+                            let _ = (());
+                            None
+                        }
+                    }
+                },
+                guild_info,
+            ),
+        )
+    })
+    .collect::<std::collections::HashMap<_, _>>();
+    serde_json::Value::Object(
+        vec![
+            (
+                ("updated_at").to_string(),
+                serde_json::to_value(&(now.isoformat())).unwrap(),
+            ),
+            (
+                ("exp").to_string(),
+                serde_json::to_value(&(exp_entries)).unwrap(),
+            ),
+            (
+                ("coin").to_string(),
+                serde_json::to_value(&(coin_entries)).unwrap(),
+            ),
+            (
+                ("bump").to_string(),
+                serde_json::to_value(&(_rta_entries(legacy_bump, names))).unwrap(),
+            ),
+            (
+                ("up").to_string(),
+                serde_json::to_value(&(_rta_entries(legacy_up, names))).unwrap(),
+            ),
+            (("rta").to_string(), serde_json::to_value(&(rta)).unwrap()),
+            (
+                ("servers").to_string(),
+                serde_json::to_value(&(servers)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub async fn collect_snapshot(bot: &Value) -> Value {
     // import asyncio (mapped)
@@ -783,7 +1035,7 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
                 .execute();
             let mut rows = response.data || !(vec![]).is_empty().into_iter().collect::<Vec<_>>();
             events.extend(rows);
-            picked = best_rta_rows(events);
+            picked = best_rta_rows(events, slowest, 50);
             if ((picked).len() as i64) >= TOP_N || ((rows).len() as i64) < page_size {
                 break;
             }
@@ -835,7 +1087,7 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
         exp_rows,
         coin_rows,
         names,
-        (),
+        { None },
         (),
         (),
         Some(rta_boards),

@@ -11,6 +11,17 @@
 
 use std::collections::HashMap;
 
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -229,11 +240,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -1168,7 +1211,13 @@ pub fn pool_for(lang: Option<String>) -> Vec<String> {
         .unwrap_or(__data_THEME_POOL())
 }
 
-// UNIMPLEMENTED: function `theme_day` has unannotated parameter(s): now (core/vc/globalvc/themes.py:369:0)
+pub fn theme_day(now: Option<__XlateDatetime>) -> __XlateDate {
+    now = (now).is_some() || datetime.datetime.now(__data_JST());
+    if now.tzinfo.is_none() {
+        now = now.replace();
+    }
+    now.astimezone(__data_JST()).date()
+}
 
 pub fn _room_offset(room_name: String) -> i64 {
     let mut digest = __XlateHash::new("md5", &room_name.as_bytes().to_vec()).digest();
@@ -1178,7 +1227,26 @@ pub fn _room_offset(room_name: String) -> i64 {
     )
 }
 
-// UNIMPLEMENTED: function `theme_for` has unannotated parameter(s): day (core/vc/globalvc/themes.py:383:0)
+pub fn theme_for(
+    room_name: String,
+    day: __XlateDate,
+    lang: Option<String>,
+    pool: Option<Vec<String>>,
+) -> String {
+    pool = if pool.is_some() {
+        pool
+    } else {
+        Some(pool_for(lang))
+    };
+    if !((pool).is_some()) {
+        return "".to_string();
+    }
+    let mut index = __pymod(
+        day.toordinal() + _room_offset(room_name),
+        ((pool).len() as i64),
+    );
+    pool[index]
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

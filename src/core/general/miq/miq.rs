@@ -1341,8 +1341,10 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
                                 let __h_res_11 =
                                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                         || -> Option<Vec<(String, String, Option<String>)>> {
-                                            logger
-                                                .debug("MIQ: フォント情報の読み込みに失敗しました");
+                                            logger.debug(&format!(
+                                                "{}",
+                                                "MIQ: フォント情報の読み込みに失敗しました"
+                                            ));
                                             None
                                         },
                                     ));
@@ -1478,7 +1480,10 @@ pub fn _miq_font_cmap(path: String) -> Option<Value> {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
-                                logger.debug("MIQ: フォントの cmap 取得に失敗しました");
+                                logger.debug(&format!(
+                                    "{}",
+                                    "MIQ: フォントの cmap 取得に失敗しました"
+                                ));
                                 cmap = ();
                                 None
                             },
@@ -1617,7 +1622,10 @@ pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<Strin
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<String>> {
-                                logger.debug("MIQ: フォールバックフォントの収集に失敗しました");
+                                logger.debug(&format!(
+                                    "{}",
+                                    "MIQ: フォールバックフォントの収集に失敗しました"
+                                ));
                                 None
                             },
                         ));
@@ -1688,7 +1696,7 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<f64> {
-                                logger.debug("MIQ: 絵文字幅の計測に失敗しました");
+                                logger.debug(&format!("{}", "MIQ: 絵文字幅の計測に失敗しました"));
                                 return Some((size as f64));
                                 None
                             },
@@ -1789,7 +1797,7 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_29 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<String> {
-                                logger.debug("MIQ: マークダウン除去に失敗しました");
+                                logger.debug(&format!("{}", "MIQ: マークダウン除去に失敗しました"));
                                 None
                             },
                         ));
@@ -1878,20 +1886,10 @@ pub fn render_miq_png(
 ) -> Vec<u8> {
     let mut src = _miq_open_avatar(avatar_bytes);
     let mut frame = src.convert("RGBA");
-    let mut img = render_miq_frames(
-        vec![frame],
-        text,
-        name,
-        username,
-        "".to_string(),
-        true,
-        false,
-        false,
-        false,
-        false,
-        { None },
-        "bw".to_string(),
-    )[0 as usize];
+    let mut img = __xlate_index(
+        &todo!("UNIMPLEMENTED: keyword arguments are not supported"),
+        0 as i64,
+    );
     let mut buf = __XlateBytesIO::new(Vec::new());
     img.save(buf, "PNG");
     buf.getvalue()
@@ -2008,7 +2006,13 @@ pub fn _miq_write_file(payload: String) {
             .unwrap_or_default(),
         ".tmp"
     ));
-    // UNIMPLEMENTED: `with` context manager is unsupported (core/general/miq/miq.py:1030:4)
+    let mut f = std::fs::File::create(&tmp).unwrap();
+    {
+        use std::io::Write;
+        write!(f, "{}", payload).unwrap();
+    };
+    f.flush();
+    os.fsync(f.fileno());
     std::fs::rename(&tmp, &MIQ_FILE).unwrap();
 }
 
@@ -2061,7 +2065,10 @@ impl MiqMixin {
     pub fn _miq_pillow_missing(&self) {
         if !(self._levelup_pillow_warned) {
             self._levelup_pillow_warned = true;
-            logger.warning("MIQ: Pillow が未インストールです (pip install pillow)");
+            logger.warning(&format!(
+                "{}",
+                "MIQ: Pillow が未インストールです (pip install pillow)"
+            ));
         }
     }
     // UNIMPLEMENTED: function `_miq_fetch_avatar_bytes` has unannotated parameter(s): author (core/general/miq/miq.py:1150:4)

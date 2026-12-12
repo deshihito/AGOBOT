@@ -2344,8 +2344,14 @@ impl GameHubTest {
             )
             .unwrap(),
         );
-        self.jinrou =
-            Some(serde_json::to_value(&(self.bot.add(jinrou.JinrouCog(self.bot)))).unwrap());
+        self.jinrou = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::jinrou::entry::JinrouCog::new(self.bot))),
+            )
+            .unwrap(),
+        );
         self.wordwolf = Some(
             serde_json::to_value(
                 &(self
@@ -2493,8 +2499,8 @@ impl GameHubTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        for (game_id, guide) in GAME_GUIDES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (heading, key, command) escape into enclosing scope (tests/test_game_hub.py:105:12)
+        for (game_id, guide) in GAME_GUIDES.as_object().unwrap().iter() {
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (command, heading, key) escape into enclosing scope (tests/test_game_hub.py:105:12)
         }
     }
     pub async fn test_hub_lists_all_games(&mut self) {
@@ -2505,8 +2511,7 @@ impl GameHubTest {
         embed_size_ok(self, message.embed);
         let mut view = message.view;
         let mut seen = vec![];
-        for (i, _chunk) in game
-            .game_select_pages()
+        for (i, _chunk) in crate::core::game::hub::cog::game_select_pages({ None })
             .into_iter()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
@@ -2548,7 +2553,7 @@ impl GameHubTest {
     }
     pub async fn test_detail_and_rules_for_every_game(&mut self) {
         for game_id in (GAME_ORDER).iter().cloned() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (rules, back_panel, back, labels, inter, message) escape into enclosing scope (tests/test_game_hub.py:142:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, message, labels, back, rules, back_panel) escape into enclosing scope (tests/test_game_hub.py:142:12)
         }
     }
     pub async fn test_global_mode_only_on_jinrou(&mut self) {
@@ -2673,7 +2678,7 @@ impl GameHubTest {
             let __t = (("participant".to_string(), "admin".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (message, g, user) escape into enclosing scope (tests/test_game_hub.py:206:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (g, user, message) escape into enclosing scope (tests/test_game_hub.py:206:12)
         }
     }
     pub async fn test_jinrou_end_refused_for_outsider(&mut self) {
@@ -2728,7 +2733,7 @@ impl GameHubTest {
                 crate::core::game::flash::cog::FlashModal,
             ),
         ) {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, message) escape into enclosing scope (tests/test_game_hub.py:233:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (message, inter) escape into enclosing scope (tests/test_game_hub.py:233:12)
         }
     }
     pub async fn test_recruit_jinrou_opens_local_setup(&mut self) {
@@ -2823,7 +2828,8 @@ impl GameHubTest {
             self.__base.long_message,
             None,
         );
-        let mut full = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut full =
+            crate::core::game::hub::game_guides::guide_for_discord("jinrou".to_string(), 4096);
         __xlate_assert_not_in(
             __XlatePyVal::Str(("**人数**").to_string()),
             __XlatePyVal::Str((full).to_string()),

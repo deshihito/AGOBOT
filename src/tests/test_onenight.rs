@@ -2591,7 +2591,7 @@ impl DeckTest {
         }
     }
     pub fn test_session_deals_center(&mut self) {
-        let mut s = OneNightSession(vec![1, 2, 3]);
+        let mut s = OneNightSession::new(vec![1, 2, 3], __XlateRandom::new_seeded(2));
         __xlate_assert_eq(
             __XlatePyVal::Int(((s.center).len() as i64) as i128),
             __XlatePyVal::Int((2) as i128),

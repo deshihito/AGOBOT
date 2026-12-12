@@ -2,9 +2,9 @@
  "source": "tests/test_worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total": 924,
- "full": 849,
- "partial": 49,
+ "total": 958,
+ "full": 898,
+ "partial": 52,
  "unsupported": [
   {
    "src": "tests/test_worldbox_discord.py:19:4",
@@ -25,82 +25,10 @@
    "reason": "function `make_worker` has unannotated parameter(s): nations, settings, directory, board, guild_channels, global_ids"
   },
   {
-   "src": "tests/test_worldbox_discord.py:92:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `publish_directory_once` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:157:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_message` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:170:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_message` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:171:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_message` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:173:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_message` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:175:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_message` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:177:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_message` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:187:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_message` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:188:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_message` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:196:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `handle_message` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:199:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from FakeKV is not supported in v1"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:216:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:216:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxDiscordWorker` has no rule"
   },
   {
    "src": "tests/test_worldbox_discord.py:225:4",
@@ -115,24 +43,6 @@
    "reason": "unknown function `run` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_worldbox_discord.py:252:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:252:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxDiscordWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:260:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `publish_directory_once` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:271:4",
    "node": "Class",
    "rule": "py-class-data",
@@ -143,24 +53,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `FlakyDirectoryKV` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:283:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:283:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `WorldBoxDiscordWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:291:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `publish_directory_once` has no rule"
   }
  ],
  "partial_notes": [
@@ -327,10 +219,28 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_worldbox_discord.py:222:44",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_worldbox_discord.py:242:10",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:258:44",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:289:44",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

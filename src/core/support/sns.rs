@@ -991,6 +991,7 @@ pub struct SnsItem {
     pub views: Option<i64>,
     pub likes: Option<i64>,
     pub reposts: Option<i64>,
+    pub media: Vec<SnsMedia>,
 }
 impl std::fmt::Display for SnsItem {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1030,6 +1031,8 @@ impl std::fmt::Display for SnsItem {
         write!(__f, "likes={:?}", self.likes)?;
         write!(__f, ", ")?;
         write!(__f, "reposts={:?}", self.reposts)?;
+        write!(__f, ", ")?;
+        write!(__f, "media={:?}", self.media)?;
         write!(__f, ")")
     }
 }
@@ -1046,6 +1049,7 @@ impl SnsItem {
             views: None,
             likes: None,
             reposts: None,
+            media: Vec::new(),
         }
     }
     pub fn new(
@@ -1059,6 +1063,7 @@ impl SnsItem {
         views: Option<i64>,
         likes: Option<i64>,
         reposts: Option<i64>,
+        media: Vec<SnsMedia>,
     ) -> Self {
         Self {
             id,
@@ -1071,9 +1076,9 @@ impl SnsItem {
             views,
             likes,
             reposts,
+            media,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/sns.py:181:4)
 }
 
 pub fn _sns_text(value: Option<String>) -> String {
@@ -1130,6 +1135,7 @@ pub fn parse_youtube_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             { None },
             { None },
             { None },
+            (),
         ));
     }
     (name, items)
@@ -1179,6 +1185,7 @@ pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             { None },
             { None },
             { None },
+            (),
         ));
     }
     (channel_title, items)
@@ -1230,7 +1237,7 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             if !(item_id) {
                 continue;
             }
-            items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (__xlate_slice_str(&_sns_text(entry.findtext("a:title")), None, Some(300 as i64), None)).clone(); if !__v.is_empty() { __v } else { __xlate_slice_str(&_sns_text(entry.findtext("a:summary")), None, Some(300 as i64), None) } }, link, title, entry.findtext("a:published") || entry.findtext("a:updated"), { None }, false, { None }, { None }, { None }));
+            items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (__xlate_slice_str(&_sns_text(entry.findtext("a:title")), None, Some(300 as i64), None)).clone(); if !__v.is_empty() { __v } else { __xlate_slice_str(&_sns_text(entry.findtext("a:summary")), None, Some(300 as i64), None) } }, link, title, entry.findtext("a:published") || entry.findtext("a:updated"), { None }, false, { None }, { None }, { None }, ()));
         }
         return (title, items);
     }
@@ -1250,7 +1257,7 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
                 _sns_text(node.findtext("description"))
             }
         };
-        items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&item_title, None, Some(300 as i64), None), link, channel_title, node.findtext("pubDate"), { None }, false, { None }, { None }, { None }));
+        items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&item_title, None, Some(300 as i64), None), link, channel_title, node.findtext("pubDate"), { None }, false, { None }, { None }, { None }, ()));
     }
     (channel_title, items)
 }

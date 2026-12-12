@@ -762,11 +762,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -3191,7 +3223,54 @@ impl NewsSettingsTest {
     }
     pub async fn _setup_guild(&mut self) {
         let mut store = crate::core::support::guild_settings::get_store();
-        (store.update(777, crate::core::support::guild_settings::NEWS_SECTION)).await;
+        (store.update(
+            777,
+            crate::core::support::guild_settings::NEWS_SECTION,
+            false,
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("enabled").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(4242)).unwrap(),
+                    ),
+                    (
+                        ("feeds").to_string(),
+                        serde_json::to_value(
+                            &(vec![
+                                serde_json::Value::String(("top").to_string()),
+                                serde_json::Value::String(("world").to_string()),
+                                serde_json::to_value(&(123)).unwrap(),
+                                serde_json::Value::String(("").to_string()),
+                            ]),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("seen").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __seq = (vec!["x".to_string()]);
+                                let __n = (100).max(0) as usize;
+                                __seq
+                                    .iter()
+                                    .cloned()
+                                    .cycle()
+                                    .take(__seq.len() * __n)
+                                    .collect::<Vec<_>>()
+                            }),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        ))
+        .await;
     }
     pub fn test_defaults(&mut self) {
         let mut settings = crate::core::support::guild_settings::news_settings(999);
@@ -3330,227 +3409,7 @@ impl FakeBot {
     }
 }
 
-pub struct PollTest {
-    pub __base: __XlateTestCase,
-    pub channel: FakeChannel,
-    pub feed_items: HashMap<String, Vec<NewsItem>>,
-    pub cog: Option<Value>,
-}
-impl PollTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            channel: FakeChannel::new(),
-            feed_items: std::collections::HashMap::new(),
-            cog: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "_enable" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self._enable(todo!("UNIMPLEMENTED: cleanup method argument")))
-                                    .await;
-                            });
-                        }),
-                        "test_first_poll_seeds_only" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_first_poll_seeds_only()).await;
-                            });
-                        }),
-                        "test_new_article_posted_once" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_new_article_posted_once()).await;
-                            });
-                        }),
-                        "test_disabled_guild_skipped" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_disabled_guild_skipped()).await;
-                            });
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "_enable" => {
-                            __xlate_catch_future(async {
-                                (self._enable(todo!("UNIMPLEMENTED: cleanup method argument")))
-                                    .await;
-                            })
-                            .await
-                        }
-                        "test_first_poll_seeds_only" => {
-                            __xlate_catch_future(async {
-                                (self.test_first_poll_seeds_only()).await;
-                            })
-                            .await
-                        }
-                        "test_new_article_posted_once" => {
-                            __xlate_catch_future(async {
-                                (self.test_new_article_posted_once()).await;
-                            })
-                            .await
-                        }
-                        "test_disabled_guild_skipped" => {
-                            __xlate_catch_future(async {
-                                (self.test_disabled_guild_skipped()).await;
-                            })
-                            .await
-                        }
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub fn setUp(&mut self) {
-        use_temp_settings(self);
-        self.channel = FakeChannel::new();
-        self.feed_items = HashMap::from([(
-            "top".to_string(),
-            vec![
-                make_item("b".to_string(), 7, "top".to_string()),
-                make_item("a".to_string(), 6, "top".to_string()),
-            ],
-        )]);
-        // UNIMPLEMENTED: function `fetcher` has unannotated parameter(s): session, feed_key (tests/test_news_notify.py:146:8)
-        self.cog = Some(
-            serde_json::to_value(
-                &(NewsCog(FakeBot::new(serde_json::to_value(&(self.channel)).unwrap()))),
-            )
-            .unwrap(),
-        );
-    }
-    pub async fn _enable<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_enable` has unannotated parameter `seen`")
-    }
-    pub async fn test_first_poll_seeds_only(&mut self) {
-        (self._enable(vec![])).await;
-        let mut posted = (self.cog.poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (self.channel.sent)
-                    .iter()
-                    .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
-        let mut settings = crate::core::support::guild_settings::news_settings(777);
-        __xlate_assert_eq(
-            __xlate_py_set_of(__xlate_py_from_json(
-                &((settings)
-                    .get("seen")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "seen")))
-                    .clone()),
-            )),
-            __XlatePyVal::Set(vec![
-                __XlatePyVal::Str(("a").to_string()),
-                __XlatePyVal::Str(("b").to_string()),
-            ]),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_new_article_posted_once(&mut self) {
-        (self._enable(vec!["a".to_string(), "b".to_string()])).await;
-        self.feed_items.insert(
-            "top".to_string(),
-            vec![
-                make_item("c".to_string(), 8, "top".to_string()),
-                make_item("b".to_string(), 7, "top".to_string()),
-                make_item("a".to_string(), 6, "top".to_string()),
-            ],
-        );
-        let mut posted = (self.cog.poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((self.channel.sent).len() as i64) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_in(
-            __XlatePyVal::Str(("記事c").to_string()),
-            __XlatePyVal::Str((__xlate_index(&self.channel.sent, 0 as i64)).to_string()),
-            self.__base.long_message,
-            None,
-        );
-        posted = (self.cog.poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((self.channel.sent).len() as i64) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_disabled_guild_skipped(&mut self) {
-        let mut store = crate::core::support::guild_settings::get_store();
-        (store.update(777, crate::core::support::guild_settings::NEWS_SECTION)).await;
-        let mut posted = (self.cog.poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (self.channel.sent)
-                    .iter()
-                    .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
-    }
-}
+// UNIMPLEMENTED: class PollTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_news_notify.py:140:0)
 
 pub struct FormatPostTest {
     pub __base: __XlateTestCase,
@@ -3618,136 +3477,7 @@ impl FormatPostTest {
     }
 }
 
-pub struct OpenPanelTest {
-    pub __base: __XlateTestCase,
-    pub cog: Option<Value>,
-}
-impl OpenPanelTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            cog: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "_interaction" => __xlate_catch(|| {
-                            self._interaction(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        "test_admin_gets_settings_view" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_admin_gets_settings_view()).await;
-                            });
-                        }),
-                        "test_non_admin_gets_summary_only" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_non_admin_gets_summary_only()).await;
-                            });
-                        }),
-                        "test_no_standalone_app_command" => __xlate_catch(|| {
-                            self.test_no_standalone_app_command();
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "_interaction" => __xlate_catch(|| {
-                            self._interaction(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        "test_admin_gets_settings_view" => {
-                            __xlate_catch_future(async {
-                                (self.test_admin_gets_settings_view()).await;
-                            })
-                            .await
-                        }
-                        "test_non_admin_gets_summary_only" => {
-                            __xlate_catch_future(async {
-                                (self.test_non_admin_gets_summary_only()).await;
-                            })
-                            .await
-                        }
-                        "test_no_standalone_app_command" => __xlate_catch(|| {
-                            self.test_no_standalone_app_command();
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub fn setUp(&mut self) {
-        use_temp_settings(self);
-        self.cog = Some(
-            serde_json::to_value(
-                &(NewsCog(FakeBot::new(
-                    serde_json::to_value(&(FakeChannel::new())).unwrap(),
-                ))),
-            )
-            .unwrap(),
-        );
-    }
-    // UNIMPLEMENTED: return type of `_interaction` cannot be determined uniquely from its return statements (tests/test_news_notify.py:209:4)
-    pub async fn test_admin_gets_settings_view(&mut self) {
-        let mut interaction = self._interaction(true);
-        (self.cog.open_panel(interaction)).await;
-        let mut kwargs = interaction.response.send_message.call_args.kwargs;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-    }
-    pub async fn test_non_admin_gets_summary_only(&mut self) {
-        let mut interaction = self._interaction(false);
-        (self.cog.open_panel(interaction)).await;
-        let (mut args, mut kwargs) = interaction.response.send_message.call_args;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub fn test_no_standalone_app_command(&mut self) {
-        __xlate_assert_false(
-            __XlatePyVal::Bool((hasattr(self.cog, "news"))),
-            self.__base.long_message,
-            None,
-        );
-    }
-}
+// UNIMPLEMENTED: class OpenPanelTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_news_notify.py:202:0)
 
 #[derive(Debug)]
 pub struct FakeResponse {
@@ -3885,12 +3615,12 @@ impl FetchRateLimitTest {
             )
             .unwrap(),
         );
-        let __ut_res_12 = __xlate_catch_future(async {
-            (feeds_mod.fetch_feed(session, "top")).await;
+        let __ut_res_8 = __xlate_catch_future(async {
+            (crate::core::general::news::feeds::fetch_feed(session, "top".to_string())).await;
         })
         .await;
         let ctx = __xlate_check_raises(
-            __ut_res_12,
+            __ut_res_8,
             "RateLimited",
             "RateLimited",
             None,
@@ -3903,118 +3633,7 @@ impl FetchRateLimitTest {
     }
 }
 
-pub struct PollRateLimitTest {
-    pub __base: __XlateTestCase,
-    pub channel: FakeChannel,
-    pub calls: i64,
-    pub cog: Option<Value>,
-}
-impl PollRateLimitTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            channel: FakeChannel::new(),
-            calls: 0i64,
-            cog: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "test_rate_limited_topic_backs_off" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_rate_limited_topic_backs_off()).await;
-                            });
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "test_rate_limited_topic_backs_off" => {
-                            __xlate_catch_future(async {
-                                (self.test_rate_limited_topic_backs_off()).await;
-                            })
-                            .await
-                        }
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub fn setUp(&mut self) {
-        use_temp_settings(self);
-        self.channel = FakeChannel::new();
-        self.calls = 0;
-        // UNIMPLEMENTED: function `fetcher` has unannotated parameter(s): session, feed_key (tests/test_news_notify.py:283:8)
-        self.cog = Some(
-            serde_json::to_value(
-                &(NewsCog(FakeBot::new(serde_json::to_value(&(self.channel)).unwrap()))),
-            )
-            .unwrap(),
-        );
-    }
-    pub async fn test_rate_limited_topic_backs_off(&mut self) {
-        let mut store = crate::core::support::guild_settings::get_store();
-        (store.update(777, crate::core::support::guild_settings::NEWS_SECTION)).await;
-        let mut posted = (self.cog.poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int((self.calls) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-        posted = (self.cog.poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int((self.calls) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-    }
-}
+// UNIMPLEMENTED: class PollRateLimitTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_news_notify.py:277:0)
 
 pub const RSS_SAMPLE: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\"><channel>\n<title>Example Blog</title>\n<item><title>古い記事</title><link>https://example.com/a1</link>\n<pubDate>Wed, 12 Nov 2026 09:00:00 +0900</pubDate></item>\n<item><title>新しい記事</title><link>https://example.com/a2</link>\n<pubDate>Thu, 13 Nov 2026 09:00:00 +0900</pubDate></item>\n<item><title>リンク無し</title></item>\n</channel></rss>";
 
@@ -4061,12 +3680,13 @@ impl CustomFeedParseTest {
         __errs
     }
     pub fn test_rss_items_newest_first(&mut self) {
-        let mut items = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut items =
+            crate::core::general::news::feeds::parse_feed_xml(RSS_SAMPLE.to_string(), 25);
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (items.iter().map(|i| (*i).link).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string()))
+                    .map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -4084,12 +3704,13 @@ impl CustomFeedParseTest {
         );
     }
     pub fn test_atom_items(&mut self) {
-        let mut items = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut items =
+            crate::core::general::news::feeds::parse_feed_xml(ATOM_SAMPLE.to_string(), 25);
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (items.iter().map(|i| (*i).link).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string()))
+                    .map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -4198,7 +3819,7 @@ impl CustomFeedSettingsTest {
     }
     pub async fn _settings(&mut self, section: HashMap<String, Value>) -> Value {
         let mut store = crate::core::support::guild_settings::get_store();
-        (store.update(888, crate::core::support::guild_settings::NEWS_SECTION)).await;
+        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         crate::core::support::guild_settings::news_settings(888)
     }
     pub fn test_defaults_have_custom_fields(&mut self) {
@@ -4313,7 +3934,90 @@ impl CustomFeedSettingsAsyncTest {
     }
     pub async fn test_capped_at_three_and_invalid_dropped(&mut self) {
         let mut store = crate::core::support::guild_settings::get_store();
-        (store.update(888, crate::core::support::guild_settings::NEWS_SECTION)).await;
+        (store.update(
+            888,
+            crate::core::support::guild_settings::NEWS_SECTION,
+            false,
+            serde_json::Value::Object(
+                vec![(
+                    ("custom_feeds").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::Value::Object(
+                                vec![
+                                    (("name").to_string(), serde_json::to_value(&("A")).unwrap()),
+                                    (
+                                        ("url").to_string(),
+                                        serde_json::to_value(&("https://a.example/feed")).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ),
+                            serde_json::Value::Object(
+                                vec![
+                                    (("name").to_string(), serde_json::to_value(&("")).unwrap()),
+                                    (
+                                        ("url").to_string(),
+                                        serde_json::to_value(&("https://b.example/feed")).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ),
+                            serde_json::Value::Object(
+                                vec![
+                                    (("name").to_string(), serde_json::to_value(&("C")).unwrap()),
+                                    (
+                                        ("url").to_string(),
+                                        serde_json::to_value(&("ftp://c.example/feed")).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ),
+                            serde_json::Value::Object(
+                                vec![
+                                    (("name").to_string(), serde_json::to_value(&("D")).unwrap()),
+                                    (
+                                        ("url").to_string(),
+                                        serde_json::to_value(&("https://d.example/feed")).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ),
+                            serde_json::Value::Object(
+                                vec![
+                                    (("name").to_string(), serde_json::to_value(&("E")).unwrap()),
+                                    (
+                                        ("url").to_string(),
+                                        serde_json::to_value(&("https://e.example/feed")).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ),
+                            serde_json::Value::Object(
+                                vec![
+                                    (("name").to_string(), serde_json::to_value(&("F")).unwrap()),
+                                    (
+                                        ("url").to_string(),
+                                        serde_json::to_value(&("https://f.example/feed")).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ),
+                        ]),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+        ))
+        .await;
         let mut settings = crate::core::support::guild_settings::news_settings(888);
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -4344,7 +4048,7 @@ impl CustomFeedSettingsAsyncTest {
                 })
                 .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
+                .map(|__pyv_16| __xlate_py_from_json((__pyv_16)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -4358,502 +4062,9 @@ impl CustomFeedSettingsAsyncTest {
     }
 }
 
-pub struct PollCustomFeedTest {
-    pub __base: __XlateTestCase,
-    pub _cog_mod: Option<Value>,
-    pub _old_spacing: Option<Value>,
-    pub channel: FakeChannel,
-    pub feed_items: Vec<NewsItem>,
-    pub cog: Option<Value>,
-}
-impl PollCustomFeedTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            _cog_mod: None,
-            _old_spacing: None,
-            channel: FakeChannel::new(),
-            feed_items: Vec::new(),
-            cog: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "_enable" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self._enable()).await;
-                            });
-                        }),
-                        "test_first_poll_seeds_custom_feed" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_first_poll_seeds_custom_feed()).await;
-                            });
-                        }),
-                        "test_new_custom_item_posted" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_new_custom_item_posted()).await;
-                            });
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "_enable" => {
-                            __xlate_catch_future(async {
-                                (self._enable()).await;
-                            })
-                            .await
-                        }
-                        "test_first_poll_seeds_custom_feed" => {
-                            __xlate_catch_future(async {
-                                (self.test_first_poll_seeds_custom_feed()).await;
-                            })
-                            .await
-                        }
-                        "test_new_custom_item_posted" => {
-                            __xlate_catch_future(async {
-                                (self.test_new_custom_item_posted()).await;
-                            })
-                            .await
-                        }
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub fn setUp(&mut self) {
-        use_temp_settings(self);
-        // project import `core.general.news.cog` resolved via crate::
-        self._cog_mod = Some(serde_json::to_value(&(cog_mod)).unwrap());
-        self._old_spacing = Some(
-            serde_json::to_value(&(crate::core::general::news::cog::CUSTOM_FETCH_SPACING_SECONDS))
-                .unwrap(),
-        );
-        cog_mod.CUSTOM_FETCH_SPACING_SECONDS = 0;
-        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.channel = FakeChannel::new();
-        self.feed_items = vec![
-            make_item(
-                "https://blog.example/1".to_string(),
-                10,
-                "custom".to_string(),
-            ),
-            make_item(
-                "https://blog.example/2".to_string(),
-                11,
-                "custom".to_string(),
-            ),
-        ];
-        // UNIMPLEMENTED: function `fetcher` has unannotated parameter(s): session, feed_key (tests/test_news_notify.py:392:8)
-        // UNIMPLEMENTED: function `custom_fetcher` has unannotated parameter(s): session, url (tests/test_news_notify.py:395:8)
-        self.cog = Some(
-            serde_json::to_value(
-                &(NewsCog(FakeBot::new(serde_json::to_value(&(self.channel)).unwrap()))),
-            )
-            .unwrap(),
-        );
-    }
-    pub async fn _enable(&mut self) {
-        let mut store = crate::core::support::guild_settings::get_store();
-        (store.update(777, crate::core::support::guild_settings::NEWS_SECTION)).await;
-    }
-    pub async fn test_first_poll_seeds_custom_feed(&mut self) {
-        (self._enable()).await;
-        let mut posted = (self.cog.poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (self.channel.sent)
-                    .iter()
-                    .map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string()))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
-        let mut settings = crate::core::support::guild_settings::news_settings(777);
-        __xlate_assert_eq(
-            __xlate_py_from_json(
-                &((settings)
-                    .get("custom_seeded")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom_seeded")))
-                    .clone()),
-            ),
-            __XlatePyVal::List(vec![__XlatePyVal::Str(
-                ("https://blog.example/feed").to_string(),
-            )]),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int(
-                (__len(
-                    &(settings)
-                        .get("custom_seen")
-                        .unwrap_or_else(|| {
-                            __xlate_raise("KeyError", format!("'{}'", "custom_seen"))
-                        })
-                        .clone(),
-                )) as i128,
-            ),
-            __XlatePyVal::Int((2) as i128),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_new_custom_item_posted(&mut self) {
-        (self._enable()).await;
-        (self.cog.poll_once()).await;
-        {
-            let __i = 0;
-            let __len = self.feed_items.len() as i64;
-            let __pos = if __i < 0 {
-                (__len + __i).max(0)
-            } else {
-                __i.min(__len)
-            };
-            self.feed_items.insert(
-                __pos as usize,
-                make_item(
-                    "https://blog.example/3".to_string(),
-                    12,
-                    "custom".to_string(),
-                ),
-            );
-        };
-        let mut posted = (self.cog.poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((self.channel.sent).len() as i64) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_in(
-            __XlatePyVal::Str(("📡 **公式ブログ**").to_string()),
-            __XlatePyVal::Str((__xlate_index(&self.channel.sent, 0 as i64)).to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_in(
-            __XlatePyVal::Str(("https://blog.example/3").to_string()),
-            __XlatePyVal::Str((__xlate_index(&self.channel.sent, 0 as i64)).to_string()),
-            self.__base.long_message,
-            None,
-        );
-        posted = (self.cog.poll_once()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((self.channel.sent).len() as i64) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-    }
-}
+// UNIMPLEMENTED: class PollCustomFeedTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_news_notify.py:379:0)
 
-pub struct CustomFeedPanelTest {
-    pub __base: __XlateTestCase,
-    pub view_cls: Option<Value>,
-    pub cog: Option<Value>,
-}
-impl CustomFeedPanelTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            view_cls: None,
-            cog: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "_view" => __xlate_catch(|| {
-                            self._view(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        "_edit_interaction" => __xlate_catch(|| {
-                            self._edit_interaction();
-                        }),
-                        "test_modal_adds_feed" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_modal_adds_feed()).await;
-                            });
-                        }),
-                        "test_modal_rejects_bad_url" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_modal_rejects_bad_url()).await;
-                            });
-                        }),
-                        "test_save_persists_custom_feeds" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_save_persists_custom_feeds()).await;
-                            });
-                        }),
-                        "test_remove_select_drops_feed" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_remove_select_drops_feed()).await;
-                            });
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "_view" => __xlate_catch(|| {
-                            self._view(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        "_edit_interaction" => __xlate_catch(|| {
-                            self._edit_interaction();
-                        }),
-                        "test_modal_adds_feed" => {
-                            __xlate_catch_future(async {
-                                (self.test_modal_adds_feed()).await;
-                            })
-                            .await
-                        }
-                        "test_modal_rejects_bad_url" => {
-                            __xlate_catch_future(async {
-                                (self.test_modal_rejects_bad_url()).await;
-                            })
-                            .await
-                        }
-                        "test_save_persists_custom_feeds" => {
-                            __xlate_catch_future(async {
-                                (self.test_save_persists_custom_feeds()).await;
-                            })
-                            .await
-                        }
-                        "test_remove_select_drops_feed" => {
-                            __xlate_catch_future(async {
-                                (self.test_remove_select_drops_feed()).await;
-                            })
-                            .await
-                        }
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub fn setUp(&mut self) {
-        use_temp_settings(self);
-        // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): NewsSettingsView (tests/test_news_notify.py:437:8)
-        self.view_cls = Some(serde_json::to_value(&(NewsSettingsView)).unwrap());
-        self.cog = Some(
-            serde_json::to_value(
-                &(NewsCog(FakeBot::new(
-                    serde_json::to_value(&(FakeChannel::new())).unwrap(),
-                ))),
-            )
-            .unwrap(),
-        );
-    }
-    pub fn _view<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_view` has unannotated parameter `settings`")
-    }
-    // UNIMPLEMENTED: return type of `_edit_interaction` cannot be determined uniquely from its return statements (tests/test_news_notify.py:447:4)
-    pub async fn test_modal_adds_feed(&mut self) {
-        // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedModal (tests/test_news_notify.py:455:8)
-        let mut view = self._view(());
-        let mut modal = _CustomFeedModal(view);
-        modal.name_input._value = "公式ブログ";
-        modal.url_input._value = "https://blog.example/feed";
-        (modal.on_submit(self._edit_interaction())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub async fn test_modal_rejects_bad_url(&mut self) {
-        // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedModal (tests/test_news_notify.py:466:8)
-        let mut view = self._view(());
-        let mut modal = _CustomFeedModal(view);
-        modal.name_input._value = "x";
-        modal.url_input._value = "ftp://example.com/feed";
-        (modal.on_submit(self._edit_interaction())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-    }
-    pub async fn test_save_persists_custom_feeds(&mut self) {
-        let mut view = self._view(serde_json::Value::Object(
-            vec![(
-                ("custom_feeds").to_string(),
-                serde_json::to_value(
-                    &(vec![serde_json::Value::Object(
-                        vec![
-                            (("name").to_string(), serde_json::to_value(&("A")).unwrap()),
-                            (
-                                ("url").to_string(),
-                                serde_json::to_value(&("https://a.example/f")).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    )]),
-                )
-                .unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
-        (view._on_save(self._edit_interaction())).await;
-        let mut settings = crate::core::support::guild_settings::news_settings(777);
-        __xlate_assert_eq(
-            __xlate_py_from_json(
-                &((settings)
-                    .get("custom_feeds")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom_feeds")))
-                    .clone()),
-            ),
-            __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![
-                (
-                    __XlatePyVal::Str(("name").to_string()),
-                    __XlatePyVal::Str(("A").to_string()),
-                ),
-                (
-                    __XlatePyVal::Str(("url").to_string()),
-                    __XlatePyVal::Str(("https://a.example/f").to_string()),
-                ),
-            ])]),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_true(
-            __xlate_py_from_json(
-                &((settings)
-                    .get("enabled")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-                    .clone()),
-            ),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_remove_select_drops_feed(&mut self) {
-        // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedRemoveSelect (tests/test_news_notify.py:485:8)
-        let mut view = self._view(serde_json::Value::Object(
-            vec![(
-                ("custom_feeds").to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::Value::Object(
-                            vec![
-                                (("name").to_string(), serde_json::to_value(&("A")).unwrap()),
-                                (
-                                    ("url").to_string(),
-                                    serde_json::to_value(&("https://a.example/f")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        ),
-                        serde_json::Value::Object(
-                            vec![
-                                (("name").to_string(), serde_json::to_value(&("B")).unwrap()),
-                                (
-                                    ("url").to_string(),
-                                    serde_json::to_value(&("https://b.example/f")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        ),
-                    ]),
-                )
-                .unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
-        let mut select = _CustomFeedRemoveSelect(view);
-        select._values = vec!["0".to_string()];
-        (select.callback(self._edit_interaction())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-}
+// UNIMPLEMENTED: class CustomFeedPanelTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_news_notify.py:434:0)
 
 // UNIMPLEMENTED: class PollSendFailureRetryTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_news_notify.py:495:0)
 
@@ -4898,28 +4109,11 @@ pub fn main() {
                             ],
                         ),
                         ("NewsSettingsTest", &["test_defaults", "test_normalization"]),
-                        (
-                            "PollTest",
-                            &[
-                                "test_disabled_guild_skipped",
-                                "test_first_poll_seeds_only",
-                                "test_new_article_posted_once",
-                            ],
-                        ),
                         ("FormatPostTest", &["test_format"]),
-                        (
-                            "OpenPanelTest",
-                            &[
-                                "test_admin_gets_settings_view",
-                                "test_no_standalone_app_command",
-                                "test_non_admin_gets_summary_only",
-                            ],
-                        ),
                         (
                             "FetchRateLimitTest",
                             &["test_429_raises_rate_limited_with_retry_after"],
                         ),
-                        ("PollRateLimitTest", &["test_rate_limited_topic_backs_off"]),
                         (
                             "CustomFeedParseTest",
                             &[
@@ -4936,434 +4130,9 @@ pub fn main() {
                             "CustomFeedSettingsAsyncTest",
                             &["test_capped_at_three_and_invalid_dropped"],
                         ),
-                        (
-                            "PollCustomFeedTest",
-                            &[
-                                "test_first_poll_seeds_custom_feed",
-                                "test_new_custom_item_posted",
-                            ],
-                        ),
-                        (
-                            "CustomFeedPanelTest",
-                            &[
-                                "test_modal_adds_feed",
-                                "test_modal_rejects_bad_url",
-                                "test_remove_select_drops_feed",
-                                "test_save_persists_custom_feeds",
-                            ],
-                        ),
                     ],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_news_notify");
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
-                "CustomFeedPanelTest",
-                "test_modal_adds_feed",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
-                "CustomFeedPanelTest",
-                "test_modal_rejects_bad_url",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
-                "CustomFeedPanelTest",
-                "test_remove_select_drops_feed",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
-                "CustomFeedPanelTest",
-                "test_save_persists_custom_feeds",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "CustomFeedPanelTest",
-                        "test_modal_adds_feed",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_modal_adds_feed (tests.test_news_notify.CustomFeedPanelTest.test_modal_adds_feed)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_modal_adds_feed (tests.test_news_notify.CustomFeedPanelTest.test_modal_adds_feed)", "tests.test_news_notify.CustomFeedPanelTest.test_modal_adds_feed", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = CustomFeedPanelTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_news_notify.CustomFeedPanelTest.test_modal_adds_feed"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_modal_adds_feed(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_modal_adds_feed (tests.test_news_notify.CustomFeedPanelTest.test_modal_adds_feed)", "tests.test_news_notify.CustomFeedPanelTest.test_modal_adds_feed", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "CustomFeedPanelTest",
-                        "test_modal_rejects_bad_url",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_modal_rejects_bad_url (tests.test_news_notify.CustomFeedPanelTest.test_modal_rejects_bad_url)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_modal_rejects_bad_url (tests.test_news_notify.CustomFeedPanelTest.test_modal_rejects_bad_url)", "tests.test_news_notify.CustomFeedPanelTest.test_modal_rejects_bad_url", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = CustomFeedPanelTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_news_notify.CustomFeedPanelTest.test_modal_rejects_bad_url"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_modal_rejects_bad_url(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_modal_rejects_bad_url (tests.test_news_notify.CustomFeedPanelTest.test_modal_rejects_bad_url)", "tests.test_news_notify.CustomFeedPanelTest.test_modal_rejects_bad_url", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "CustomFeedPanelTest",
-                        "test_remove_select_drops_feed",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_remove_select_drops_feed (tests.test_news_notify.CustomFeedPanelTest.test_remove_select_drops_feed)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_remove_select_drops_feed (tests.test_news_notify.CustomFeedPanelTest.test_remove_select_drops_feed)", "tests.test_news_notify.CustomFeedPanelTest.test_remove_select_drops_feed", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = CustomFeedPanelTest::new();
-                        __ut_case.__base.test_id = "tests.test_news_notify.CustomFeedPanelTest.test_remove_select_drops_feed".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_remove_select_drops_feed(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_remove_select_drops_feed (tests.test_news_notify.CustomFeedPanelTest.test_remove_select_drops_feed)", "tests.test_news_notify.CustomFeedPanelTest.test_remove_select_drops_feed", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "CustomFeedPanelTest",
-                        "test_save_persists_custom_feeds",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_save_persists_custom_feeds (tests.test_news_notify.CustomFeedPanelTest.test_save_persists_custom_feeds)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_save_persists_custom_feeds (tests.test_news_notify.CustomFeedPanelTest.test_save_persists_custom_feeds)", "tests.test_news_notify.CustomFeedPanelTest.test_save_persists_custom_feeds", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = CustomFeedPanelTest::new();
-                        __ut_case.__base.test_id = "tests.test_news_notify.CustomFeedPanelTest.test_save_persists_custom_feeds".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_save_persists_custom_feeds(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_save_persists_custom_feeds (tests.test_news_notify.CustomFeedPanelTest.test_save_persists_custom_feeds)", "tests.test_news_notify.CustomFeedPanelTest.test_save_persists_custom_feeds", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
                 }
             }
             if (__xlate_test_selected(
@@ -6276,317 +5045,6 @@ pub fn main() {
             if (__xlate_test_selected(
                 &__ut_opts,
                 "tests.test_news_notify",
-                "OpenPanelTest",
-                "test_admin_gets_settings_view",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
-                "OpenPanelTest",
-                "test_no_standalone_app_command",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
-                "OpenPanelTest",
-                "test_non_admin_gets_summary_only",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "OpenPanelTest",
-                        "test_admin_gets_settings_view",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_admin_gets_settings_view (tests.test_news_notify.OpenPanelTest.test_admin_gets_settings_view)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_admin_gets_settings_view (tests.test_news_notify.OpenPanelTest.test_admin_gets_settings_view)", "tests.test_news_notify.OpenPanelTest.test_admin_gets_settings_view", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = OpenPanelTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_news_notify.OpenPanelTest.test_admin_gets_settings_view"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_admin_gets_settings_view(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_admin_gets_settings_view (tests.test_news_notify.OpenPanelTest.test_admin_gets_settings_view)", "tests.test_news_notify.OpenPanelTest.test_admin_gets_settings_view", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "OpenPanelTest",
-                        "test_no_standalone_app_command",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_no_standalone_app_command (tests.test_news_notify.OpenPanelTest.test_no_standalone_app_command)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_no_standalone_app_command (tests.test_news_notify.OpenPanelTest.test_no_standalone_app_command)", "tests.test_news_notify.OpenPanelTest.test_no_standalone_app_command", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = OpenPanelTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_news_notify.OpenPanelTest.test_no_standalone_app_command"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_no_standalone_app_command();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_no_standalone_app_command (tests.test_news_notify.OpenPanelTest.test_no_standalone_app_command)", "tests.test_news_notify.OpenPanelTest.test_no_standalone_app_command", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "OpenPanelTest",
-                        "test_non_admin_gets_summary_only",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_non_admin_gets_summary_only (tests.test_news_notify.OpenPanelTest.test_non_admin_gets_summary_only)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_non_admin_gets_summary_only (tests.test_news_notify.OpenPanelTest.test_non_admin_gets_summary_only)", "tests.test_news_notify.OpenPanelTest.test_non_admin_gets_summary_only", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = OpenPanelTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_news_notify.OpenPanelTest.test_non_admin_gets_summary_only"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_non_admin_gets_summary_only(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_non_admin_gets_summary_only (tests.test_news_notify.OpenPanelTest.test_non_admin_gets_summary_only)", "tests.test_news_notify.OpenPanelTest.test_non_admin_gets_summary_only", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
                 "ParseDocTest",
                 "test_non_json_returns_empty",
             ) || __xlate_test_selected(
@@ -6855,629 +5313,6 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_topic_table (tests.test_news_notify.ParseDocTest.test_topic_table)", "tests.test_news_notify.ParseDocTest.test_topic_table", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
-                "PollCustomFeedTest",
-                "test_first_poll_seeds_custom_feed",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
-                "PollCustomFeedTest",
-                "test_new_custom_item_posted",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "PollCustomFeedTest",
-                        "test_first_poll_seeds_custom_feed",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_first_poll_seeds_custom_feed (tests.test_news_notify.PollCustomFeedTest.test_first_poll_seeds_custom_feed)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_first_poll_seeds_custom_feed (tests.test_news_notify.PollCustomFeedTest.test_first_poll_seeds_custom_feed)", "tests.test_news_notify.PollCustomFeedTest.test_first_poll_seeds_custom_feed", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PollCustomFeedTest::new();
-                        __ut_case.__base.test_id = "tests.test_news_notify.PollCustomFeedTest.test_first_poll_seeds_custom_feed".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_first_poll_seeds_custom_feed(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_first_poll_seeds_custom_feed (tests.test_news_notify.PollCustomFeedTest.test_first_poll_seeds_custom_feed)", "tests.test_news_notify.PollCustomFeedTest.test_first_poll_seeds_custom_feed", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "PollCustomFeedTest",
-                        "test_new_custom_item_posted",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_new_custom_item_posted (tests.test_news_notify.PollCustomFeedTest.test_new_custom_item_posted)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_new_custom_item_posted (tests.test_news_notify.PollCustomFeedTest.test_new_custom_item_posted)", "tests.test_news_notify.PollCustomFeedTest.test_new_custom_item_posted", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PollCustomFeedTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_news_notify.PollCustomFeedTest.test_new_custom_item_posted"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_new_custom_item_posted(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_new_custom_item_posted (tests.test_news_notify.PollCustomFeedTest.test_new_custom_item_posted)", "tests.test_news_notify.PollCustomFeedTest.test_new_custom_item_posted", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
-                "PollRateLimitTest",
-                "test_rate_limited_topic_backs_off",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "PollRateLimitTest",
-                        "test_rate_limited_topic_backs_off",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_rate_limited_topic_backs_off (tests.test_news_notify.PollRateLimitTest.test_rate_limited_topic_backs_off)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_rate_limited_topic_backs_off (tests.test_news_notify.PollRateLimitTest.test_rate_limited_topic_backs_off)", "tests.test_news_notify.PollRateLimitTest.test_rate_limited_topic_backs_off", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PollRateLimitTest::new();
-                        __ut_case.__base.test_id = "tests.test_news_notify.PollRateLimitTest.test_rate_limited_topic_backs_off".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_rate_limited_topic_backs_off(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_rate_limited_topic_backs_off (tests.test_news_notify.PollRateLimitTest.test_rate_limited_topic_backs_off)", "tests.test_news_notify.PollRateLimitTest.test_rate_limited_topic_backs_off", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
-                "PollTest",
-                "test_disabled_guild_skipped",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
-                "PollTest",
-                "test_first_poll_seeds_only",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_news_notify",
-                "PollTest",
-                "test_new_article_posted_once",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "PollTest",
-                        "test_disabled_guild_skipped",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_disabled_guild_skipped (tests.test_news_notify.PollTest.test_disabled_guild_skipped)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_disabled_guild_skipped (tests.test_news_notify.PollTest.test_disabled_guild_skipped)", "tests.test_news_notify.PollTest.test_disabled_guild_skipped", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PollTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_news_notify.PollTest.test_disabled_guild_skipped"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_disabled_guild_skipped(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_disabled_guild_skipped (tests.test_news_notify.PollTest.test_disabled_guild_skipped)", "tests.test_news_notify.PollTest.test_disabled_guild_skipped", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "PollTest",
-                        "test_first_poll_seeds_only",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_first_poll_seeds_only (tests.test_news_notify.PollTest.test_first_poll_seeds_only)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_first_poll_seeds_only (tests.test_news_notify.PollTest.test_first_poll_seeds_only)", "tests.test_news_notify.PollTest.test_first_poll_seeds_only", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PollTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_news_notify.PollTest.test_first_poll_seeds_only"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_first_poll_seeds_only(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_first_poll_seeds_only (tests.test_news_notify.PollTest.test_first_poll_seeds_only)", "tests.test_news_notify.PollTest.test_first_poll_seeds_only", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_news_notify",
-                        "PollTest",
-                        "test_new_article_posted_once",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_new_article_posted_once (tests.test_news_notify.PollTest.test_new_article_posted_once)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_new_article_posted_once (tests.test_news_notify.PollTest.test_new_article_posted_once)", "tests.test_news_notify.PollTest.test_new_article_posted_once", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PollTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_news_notify.PollTest.test_new_article_posted_once"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_new_article_posted_once(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_new_article_posted_once (tests.test_news_notify.PollTest.test_new_article_posted_once)", "tests.test_news_notify.PollTest.test_new_article_posted_once", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

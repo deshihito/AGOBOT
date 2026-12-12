@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 320,
- "full": 278,
+ "full": 282,
  "partial": 5,
  "unsupported": [
   {
@@ -119,30 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/vc/match_image.py:112:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/match_image.py:112:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `board_safe_name` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/match_image.py:113:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/match_image.py:113:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `board_safe_name` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/match_image.py:117:46",

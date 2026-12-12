@@ -2,8 +2,8 @@
  "source": "code-harness/harness/tools.py",
  "from": "python",
  "to": "rust",
- "total": 1140,
- "full": 1016,
+ "total": 1146,
+ "full": 1024,
  "partial": 67,
  "unsupported": [
   {
@@ -79,12 +79,6 @@
    "reason": "method `splitlines` has no rule"
   },
   {
-   "src": "code-harness/harness/tools.py:184:15",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
    "src": "code-harness/harness/tools.py:188:18",
    "node": "MethodCall",
    "rule": null,
@@ -149,12 +143,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "code-harness/harness/tools.py:235:47",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "code-harness/harness/tools.py:245:48",

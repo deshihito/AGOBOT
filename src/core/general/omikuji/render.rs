@@ -683,12 +683,9 @@ pub const _SMALL_KANA: &str = "ぁぃぅぇぉっゃゅょゎァィゥェォッ�
 pub const _KANJI_DIGITS: &str = "一二三四五六七八九";
 
 pub fn _font_path() -> Option<String> {
-    let mut path = __truediv(
-        (_MIQ_ASSET_FONTS as f64),
-        ("ZenOldMincho-Regular.ttf" as f64),
-    );
+    let mut path = _MIQ_ASSET_FONTS.join("ZenOldMincho-Regular.ttf");
     if path.exists() {
-        Some(format!("{}", path))
+        Some(path.to_string_lossy().into_owned())
     } else {
         {
             let _ = (());

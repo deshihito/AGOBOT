@@ -2,8 +2,8 @@
  "source": "core/game/connect4/cog.py",
  "from": "python",
  "to": "rust",
- "total": 132,
- "full": 101,
+ "total": 133,
+ "full": 103,
  "partial": 9,
  "unsupported": [
   {
@@ -71,12 +71,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
-  },
-  {
-   "src": "core/game/connect4/cog.py:149:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `board_image_panel` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/connect4/cog.py:157:4",

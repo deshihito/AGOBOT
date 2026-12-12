@@ -100,7 +100,7 @@
    "src": "core/vc/globalvc/entry.py:34:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.themes` has unresolved symbol(s): THEME_POOL, THEME_POOLS, theme_day, theme_for"
+   "reason": "project import `core.vc.globalvc.themes` has unresolved symbol(s): THEME_POOL, THEME_POOLS"
   },
   {
    "src": "core/vc/globalvc/entry.py:36:0",

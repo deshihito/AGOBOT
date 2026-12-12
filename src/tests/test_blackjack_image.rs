@@ -2584,7 +2584,7 @@ pub fn _render(overrides: HashMap<String, Value>) -> Vec<u8> {
             }
         }
     };
-    todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
+    todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
 
 pub struct RenderTest {

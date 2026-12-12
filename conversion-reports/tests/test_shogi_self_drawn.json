@@ -2,8 +2,8 @@
  "source": "tests/test_shogi_self_drawn.py",
  "from": "python",
  "to": "rust",
- "total": 165,
- "full": 142,
+ "total": 169,
+ "full": 147,
  "partial": 13,
  "unsupported": [
   {
@@ -59,12 +59,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_draw_piece` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_shogi_self_drawn.py:71:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

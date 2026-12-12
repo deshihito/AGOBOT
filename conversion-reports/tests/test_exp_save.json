@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 513,
- "full": 441,
+ "full": 442,
  "partial": 41,
  "unsupported": [
   {
@@ -101,12 +101,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_exp_save.py:201:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `general_module._store_fetch` has no rule"
   },
   {
    "src": "tests/test_exp_save.py:202:8",

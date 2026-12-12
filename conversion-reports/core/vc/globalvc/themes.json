@@ -2,15 +2,39 @@
  "source": "core/vc/globalvc/themes.py",
  "from": "python",
  "to": "rust",
- "total": 374,
- "full": 366,
+ "total": 423,
+ "full": 411,
  "partial": 5,
  "unsupported": [
   {
-   "src": "core/vc/globalvc/themes.py:369:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `theme_day` has unannotated parameter(s): now"
+   "src": "core/vc/globalvc/themes.py:371:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `now` has no rule"
+  },
+  {
+   "src": "core/vc/globalvc/themes.py:373:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/globalvc/themes.py:373:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/vc/globalvc/themes.py:374:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
+  },
+  {
+   "src": "core/vc/globalvc/themes.py:374:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `date` has no rule"
   },
   {
    "src": "core/vc/globalvc/themes.py:380:11",
@@ -19,10 +43,10 @@
    "reason": "method `from_bytes` has no rule"
   },
   {
-   "src": "core/vc/globalvc/themes.py:383:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `theme_for` has unannotated parameter(s): day"
+   "src": "core/vc/globalvc/themes.py:394:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `toordinal` has no rule"
   }
  ],
  "partial_notes": [

@@ -2,8 +2,8 @@
  "source": "tests/test_playing_cards.py",
  "from": "python",
  "to": "rust",
- "total": 351,
- "full": 259,
+ "total": 352,
+ "full": 285,
  "partial": 11,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `full_deck_specs` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_playing_cards.py:45:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_card` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_playing_cards.py:47:12",
@@ -89,12 +83,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_playing_cards.py:57:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_card` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_playing_cards.py:57:27",
@@ -145,12 +133,6 @@
    "reason": "unknown function `card_spec` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_playing_cards.py:74:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_card_hand` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_playing_cards.py:74:36",
    "node": "Slice",
    "rule": "py-slice",
@@ -193,28 +175,10 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "tests/test_playing_cards.py:86:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_playing_cards.py:86:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_card_rows` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_playing_cards.py:87:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_playing_cards.py:89:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_playing_cards.py:90:12",
@@ -229,58 +193,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_playing_cards.py:93:28",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_playing_cards.py:93:49",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_playing_cards.py:98:52",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `deck` has no rule"
-  },
-  {
-   "src": "tests/test_playing_cards.py:98:52",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `deck` has no rule"
-  },
-  {
-   "src": "tests/test_playing_cards.py:98:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `card_spec_of` has no rule"
-  },
-  {
    "src": "tests/test_playing_cards.py:99:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_playing_cards.py:102:54",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_deck` has no rule"
-  },
-  {
-   "src": "tests/test_playing_cards.py:102:54",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_deck` has no rule"
-  },
-  {
-   "src": "tests/test_playing_cards.py:102:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `card_spec_of` has no rule"
   },
   {
    "src": "tests/test_playing_cards.py:103:8",
@@ -301,24 +217,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_playing_cards.py:108:55",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_deck` has no rule"
-  },
-  {
-   "src": "tests/test_playing_cards.py:108:55",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_deck` has no rule"
-  },
-  {
-   "src": "tests/test_playing_cards.py:108:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `card_spec_of` has no rule"
-  },
-  {
    "src": "tests/test_playing_cards.py:109:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -329,12 +227,6 @@
    "node": "ListComp",
    "rule": "py-list-comprehension",
    "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "tests/test_playing_cards.py:114:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `card_spec_of` has no rule"
   },
   {
    "src": "tests/test_playing_cards.py:115:8",
@@ -365,12 +257,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `new_deck` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_playing_cards.py:122:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `card_spec_of` has no rule"
   },
   {
    "src": "tests/test_playing_cards.py:123:8",
@@ -433,52 +319,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_playing_cards.py:144:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `field_file` has no rule"
-  },
-  {
-   "src": "tests/test_playing_cards.py:145:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `field_file` has no rule"
-  },
-  {
    "src": "tests/test_playing_cards.py:146:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_playing_cards.py:147:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `backs_file` has no rule"
-  },
-  {
-   "src": "tests/test_playing_cards.py:148:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `backs_file` has no rule"
-  },
-  {
    "src": "tests/test_playing_cards.py:149:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_playing_cards.py:153:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hand_image` has no rule"
-  },
-  {
-   "src": "tests/test_playing_cards.py:154:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hand_image` has no rule"
   },
   {
    "src": "tests/test_playing_cards.py:155:8",

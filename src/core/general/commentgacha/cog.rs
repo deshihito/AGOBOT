@@ -1650,12 +1650,16 @@ pub fn _eligible(message: &Value, exclude_id: &Value) -> bool {
     } {
         return false;
     }
-    if optout.is_opted_out(
+    if crate::core::general::optout::is_opted_out(
         {
-            let _ = &author;
-            ()
+            let _ = ({
+                let _ = &author;
+                ()
+            });
+            None
         },
         crate::core::general::optout::FEATURE_COMMENTGACHA,
+        (),
     ) {
         return false;
     }

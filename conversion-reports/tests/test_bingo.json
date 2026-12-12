@@ -2,8 +2,8 @@
  "source": "tests/test_bingo.py",
  "from": "python",
  "to": "rust",
- "total": 477,
- "full": 411,
+ "total": 487,
+ "full": 433,
  "partial": 17,
  "unsupported": [
   {
@@ -61,24 +61,6 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_bingo.py:65:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bingo.py:65:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `BingoSession` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_bingo.py:68:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `draw_next` has no rule"
-  },
-  {
    "src": "tests/test_bingo.py:69:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -91,40 +73,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bingo.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bingo.py:74:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_bingo.py:76:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bingo.py:79:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bingo.py:79:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `BingoSession` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_bingo.py:82:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `draw_next` has no rule"
   },
   {
    "src": "tests/test_bingo.py:106:4",
@@ -137,18 +89,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_bingo.py:122:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bingo.py:122:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `BingoSession` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_bingo.py:126:8",
@@ -221,18 +161,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.bingo.cog` has unresolved symbol(s): CardCheckView"
-  },
-  {
-   "src": "tests/test_bingo.py:160:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bingo.py:160:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `BingoSession` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_bingo.py:161:15",

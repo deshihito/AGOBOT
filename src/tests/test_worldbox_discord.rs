@@ -844,8 +844,13 @@ pub fn test_publish_directory_only_for_nations() {
     if !(published == 1) {
         __xlate_raise("AssertionError", String::new());
     }
-    let mut entry =
-        serde_json::from_str::<serde_json::Value>(&kvs["directory"].records[GID]).unwrap();
+    let mut entry = serde_json::from_str::<serde_json::Value>(
+        &kvs.get("directory")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "directory")))
+            .clone()
+            .records[GID],
+    )
+    .unwrap();
     if !((entry)
         .get("globalChatChannelId")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "globalChatChannelId")))
@@ -883,7 +888,13 @@ pub fn test_publish_directory_only_for_nations() {
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(!kvs["directory"].records.contains(&CID2)) {
+    if !(!kvs
+        .get("directory")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "directory")))
+        .clone()
+        .records
+        .contains(&CID2))
+    {
         __xlate_raise("AssertionError", String::new());
     }
 }
@@ -1252,12 +1263,16 @@ pub fn test_handle_message_appends_to_board() {
         .collect(),
     );
     let (mut worker, mut kvs) = make_worker((), settings, (), board, (), ());
-    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::new()))) == true) {
+    if !(__xlate_block_on(worker.handle_message(&(snapshot(HashMap::new())))) == true) {
         __xlate_raise("AssertionError", String::new());
     }
-    let mut entries =
-        serde_json::from_str::<serde_json::Value>(&kvs["board"].records[format!("union:{}", GID)])
-            .unwrap();
+    let mut entries = serde_json::from_str::<serde_json::Value>(
+        &kvs.get("board")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "board")))
+            .clone()
+            .records[format!("union:{}", GID)],
+    )
+    .unwrap();
     if !(__len(&entries) == 1) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -1334,48 +1349,58 @@ pub fn test_handle_message_filters() {
         .collect(),
     );
     let (mut worker, mut kvs) = make_worker((), settings, (), board, (), ());
-    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
-        "author_is_bot".to_string(),
-        serde_json::to_value(&(true)).unwrap(),
-    )]))))
-        == false)
+    if !(__xlate_block_on(worker.handle_message(
+        &(snapshot(HashMap::from([(
+            "author_is_bot".to_string(),
+            serde_json::to_value(&(true)).unwrap(),
+        )]))),
+    )) == false)
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
-        "is_webhook".to_string(),
-        serde_json::to_value(&(true)).unwrap(),
-    )]))))
-        == false)
+    if !(__xlate_block_on(worker.handle_message(
+        &(snapshot(HashMap::from([(
+            "is_webhook".to_string(),
+            serde_json::to_value(&(true)).unwrap(),
+        )]))),
+    )) == false)
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
-        "content".to_string(),
-        serde_json::Value::String(("**でし**（WORLD BOX ユニオン）: やあ").to_string()),
-    )]))))
-        == false)
+    if !(__xlate_block_on(worker.handle_message(
+        &(snapshot(HashMap::from([(
+            "content".to_string(),
+            serde_json::Value::String(("**でし**（WORLD BOX ユニオン）: やあ").to_string()),
+        )]))),
+    )) == false)
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
-        "channel_id".to_string(),
-        serde_json::Value::String((CID2).to_string()),
-    )]))))
-        == false)
+    if !(__xlate_block_on(worker.handle_message(
+        &(snapshot(HashMap::from([(
+            "channel_id".to_string(),
+            serde_json::Value::String((CID2).to_string()),
+        )]))),
+    )) == false)
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
-        "content".to_string(),
-        serde_json::Value::String(("<@123456789012345678>").to_string()),
-    )]))))
-        == false)
+    if !(__xlate_block_on(worker.handle_message(
+        &(snapshot(HashMap::from([(
+            "content".to_string(),
+            serde_json::Value::String(("<@123456789012345678>").to_string()),
+        )]))),
+    )) == false)
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(serde_json::from_str::<serde_json::Value>(&kvs["board"].records[format!("union:{}", GID)])
-        .unwrap()
+    if !(serde_json::from_str::<serde_json::Value>(
+        &kvs.get("board")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "board")))
+            .clone()
+            .records[format!("union:{}", GID)],
+    )
+    .unwrap()
         == vec![])
     {
         __xlate_raise("AssertionError", String::new());
@@ -1456,31 +1481,37 @@ pub fn test_handle_message_global_mode_uses_directory() {
         .collect(),
     );
     let (mut worker, mut kvs) = make_worker((), settings, directory, board, (), ());
-    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
-        "channel_id".to_string(),
-        serde_json::Value::String((GLOBAL_CID).to_string()),
-    )]))))
-        == true)
-    {
-        __xlate_raise("AssertionError", String::new());
-    }
-    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([
-        (
+    if !(__xlate_block_on(worker.handle_message(
+        &(snapshot(HashMap::from([(
             "channel_id".to_string(),
-            serde_json::Value::String((CID).to_string()),
-        ),
-        (
-            "message_id".to_string(),
-            serde_json::Value::String(("666666666666666666").to_string()),
-        ),
-    ]))))
-        == false)
+            serde_json::Value::String((GLOBAL_CID).to_string()),
+        )]))),
+    )) == true)
     {
         __xlate_raise("AssertionError", String::new());
     }
-    let mut entries =
-        serde_json::from_str::<serde_json::Value>(&kvs["board"].records[format!("union:{}", GID)])
-            .unwrap();
+    if !(__xlate_block_on(worker.handle_message(
+        &(snapshot(HashMap::from([
+            (
+                "channel_id".to_string(),
+                serde_json::Value::String((CID).to_string()),
+            ),
+            (
+                "message_id".to_string(),
+                serde_json::Value::String(("666666666666666666").to_string()),
+            ),
+        ]))),
+    )) == false)
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    let mut entries = serde_json::from_str::<serde_json::Value>(
+        &kvs.get("board")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "board")))
+            .clone()
+            .records[format!("union:{}", GID)],
+    )
+    .unwrap();
     if !(__len(&entries) == 1) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -1496,7 +1527,7 @@ pub fn test_handle_message_no_link() {
         .collect(),
     );
     let (mut worker, mut kvs) = make_worker((), (), (), board, (), ());
-    if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::new()))) == false) {
+    if !(__xlate_block_on(worker.handle_message(&(snapshot(HashMap::new())))) == false) {
         __xlate_raise("AssertionError", String::new());
     }
 }
@@ -1537,7 +1568,15 @@ pub fn test_handle_message_concurrent_posts_do_not_lose_entries() {
         .into_iter()
         .collect(),
     ));
-    let mut worker = wd.WorldBoxDiscordWorker();
+    let mut worker =
+        crate::core::general::circulation::worldbox_discord::WorldBoxDiscordWorker::new(
+            FakeKV::new(serde_json::Value::Null),
+            FakeKV::new(serde_json::Value::Null),
+            FakeKV::new(settings),
+            board_kv,
+            || vec![],
+            || std::collections::HashSet::new(),
+        );
     // UNIMPLEMENTED: return type of `run` cannot be determined uniquely from its return statements (tests/test_worldbox_discord.py:225:4)
     if !(__xlate_block_on(run()) == vec![true, true, true]) {
         __xlate_raise("AssertionError", String::new());
@@ -1639,7 +1678,23 @@ pub fn test_publish_directory_survives_provider_failure() {
     fn boom() {
         __xlate_raise("RuntimeError", format!("{}", "discord down"));
     }
-    let mut worker = wd.WorldBoxDiscordWorker();
+    let mut worker =
+        crate::core::general::circulation::worldbox_discord::WorldBoxDiscordWorker::new(
+            kvs.get("directory")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "directory")))
+                .clone(),
+            kvs.get("nations")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "nations")))
+                .clone(),
+            kvs.get("settings")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "settings")))
+                .clone(),
+            kvs.get("board")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "board")))
+                .clone(),
+            boom,
+            || std::collections::HashSet::new(),
+        );
     if !(__xlate_block_on(worker.publish_directory_once()) == 0) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -1760,7 +1815,27 @@ pub fn test_publish_directory_survives_write_failure() {
         .into_iter()
         .collect(),
     );
-    let mut worker = wd.WorldBoxDiscordWorker();
+    let mut worker =
+        crate::core::general::circulation::worldbox_discord::WorldBoxDiscordWorker::new(
+            &((kvs)
+                .get("directory")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "directory")))
+                .clone()),
+            &((kvs)
+                .get("nations")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "nations")))
+                .clone()),
+            &((kvs)
+                .get("settings")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "settings")))
+                .clone()),
+            &((kvs)
+                .get("board")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "board")))
+                .clone()),
+            || guild_channels,
+            || std::collections::HashSet::new(),
+        );
     if !(__xlate_block_on(worker.publish_directory_once()) == 1) {
         __xlate_raise("AssertionError", String::new());
     }

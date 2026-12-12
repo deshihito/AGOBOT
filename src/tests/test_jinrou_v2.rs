@@ -4209,18 +4209,22 @@ impl AllViewsAreV2Test {
             })
             .collect::<Vec<_>>();
         let mut views = vec![
-            SetupView(self.game),
-            AdvancedSetupView(self.game),
-            RecruitView(self.game),
-            ReplayView(self.game),
-            GlobalJoinView(),
-            RoleCheckView(self.game),
+            SetupView::new(self.game, (), self.channel),
+            AdvancedSetupView::new(self.game, (), self.channel),
+            RecruitView::new(self.game, (), ""),
+            ReplayView::new(self.game, (), "P1: 人狼"),
+            GlobalJoinView::new((), self.game),
+            RoleCheckView::new(self.game, ()),
             NightActionView(self.game),
-            ActionSelectView(self.game, opts, "占い師"),
+            ActionSelectView::new(self.game, opts, "占い師", 2, "対象を選択してください："),
             PublicVoteView(self.game, opts),
             ChairmanVoteView(self.game, opts),
-            phase_summary_view("追放結果", vec![("P1 さんが追放されました。").to_string()]),
-            jinrou_review.build_view(self.game),
+            phase_summary_view(
+                "追放結果",
+                vec![("P1 さんが追放されました。").to_string()],
+                (),
+            ),
+            crate::core::game::jinrou::jinrou_review::build_view(self.game),
         ];
         for view in views {
             todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");

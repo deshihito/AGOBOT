@@ -2,8 +2,8 @@
  "source": "tools/worldbox_backup.py",
  "from": "python",
  "to": "rust",
- "total": 147,
- "full": 125,
+ "total": 144,
+ "full": 124,
  "partial": 18,
  "unsupported": [
   {
@@ -17,18 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `restore_all` has unannotated parameter(s): data"
-  },
-  {
-   "src": "tools/worldbox_backup.py:115:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tools/worldbox_backup.py:115:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   }
  ],
  "partial_notes": [

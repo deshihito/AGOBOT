@@ -698,6 +698,51 @@ impl __XlateTempFile {
     }
 }
 
+struct __XlateEnvPatch {
+    saved: Vec<(String, String)>,
+}
+impl __XlateEnvPatch {
+    fn new(values: Vec<(String, String)>, clear: bool) -> Self {
+        let saved: Vec<(String, String)> = std::env::vars().collect();
+        if clear {
+            for (k, _) in &saved {
+                std::env::remove_var(k);
+            }
+        }
+        for (k, v) in &values {
+            std::env::set_var(k, v);
+        }
+        Self { saved }
+    }
+}
+fn __xlate_env_values(v: &serde_json::Value) -> Vec<(String, String)> {
+    let Some(obj) = v.as_object() else {
+        __xlate_raise(
+            "TypeError",
+            "patch.dict values must be a mapping".to_string(),
+        );
+    };
+    obj.iter()
+        .map(|(k, val)| {
+            let Some(s) = val.as_str() else {
+                __xlate_raise("TypeError", "str expected, not other type".to_string());
+            };
+            (k.clone(), s.to_string())
+        })
+        .collect()
+}
+impl Drop for __XlateEnvPatch {
+    fn drop(&mut self) {
+        let current: Vec<String> = std::env::vars().map(|(k, _)| k).collect();
+        for k in &current {
+            std::env::remove_var(k);
+        }
+        for (k, v) in &self.saved {
+            std::env::set_var(k, v);
+        }
+    }
+}
+
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
 enum __XlatePyVal {
@@ -2688,7 +2733,25 @@ impl ImportBotKVTest {
         );
     }
     pub fn test_refuses_non_local_database_target(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_import_bot_kv_json.py:74:8)
+        let __envpatch_8 = __XlateEnvPatch::new(
+            vec![(
+                "DATABASE_URL".to_string(),
+                "postgresql://bot_api:secret@pooler.example.com:5432/postgres".to_string(),
+            )],
+            false,
+        );
+        let __ut_res_9 = __xlate_catch(|| {
+            crate::tools::import_bot_kv_json::local_dsn();
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_9,
+            "SystemExit",
+            "SystemExit",
+            Some("Refusing non-local target".to_string()),
+            self.__base.long_message,
+            None,
+        );
+        drop(__envpatch_8);
     }
     pub fn test_default_mode_sets_read_only_and_runs_no_dml(&mut self) {
         let mut connection = _Connection::new();

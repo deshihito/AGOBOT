@@ -2,8 +2,8 @@
  "source": "tests/test_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 3102,
- "full": 2652,
+ "total": 3148,
+ "full": 2817,
  "partial": 169,
  "unsupported": [
   {
@@ -49,48 +49,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:124:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_slot` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:126:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_slot` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:127:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_slot` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:129:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_slot` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:131:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:137:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_slot` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:138:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:139:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -121,18 +79,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:149:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_slot` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:150:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:151:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -143,12 +89,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:160:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
   },
   {
    "src": "tests/test_gambling.py:161:12",
@@ -167,18 +107,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:169:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_slot` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:170:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
   },
   {
    "src": "tests/test_gambling.py:171:12",
@@ -205,12 +133,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:185:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:186:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -229,12 +151,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:189:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:190:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -251,12 +167,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:201:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
   },
   {
    "src": "tests/test_gambling.py:202:12",
@@ -283,12 +193,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:214:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:215:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -307,12 +211,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:226:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:227:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -325,18 +223,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:234:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_slot` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:235:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:236:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -347,18 +233,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:243:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_slot` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:244:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
   },
   {
    "src": "tests/test_gambling.py:245:12",
@@ -379,12 +253,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:258:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:259:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -403,12 +271,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:268:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:269:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -419,42 +281,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:282:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:283:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:285:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:287:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `double_go` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:293:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:294:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `double_go` has no rule"
   },
   {
    "src": "tests/test_gambling.py:295:12",
@@ -479,18 +305,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:304:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:305:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `double_go` has no rule"
   },
   {
    "src": "tests/test_gambling.py:306:12",
@@ -529,52 +343,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:327:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:328:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:336:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:337:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `double_go` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:338:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:346:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:347:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `double_go` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:348:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `user_state` has no rule"
   },
   {
    "src": "tests/test_gambling.py:349:12",
@@ -589,34 +367,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:359:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:360:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `double_go` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:361:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:362:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:363:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `double_go` has no rule"
   },
   {
    "src": "tests/test_gambling.py:364:12",
@@ -625,58 +379,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:374:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:375:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `double_go` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:376:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:377:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_slot` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:378:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `spin_slot` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:379:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:385:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:386:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `double_go` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:387:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `double_cashout` has no rule"
   },
   {
    "src": "tests/test_gambling.py:388:12",
@@ -697,18 +409,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:396:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:397:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `double_cashout` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:398:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -721,18 +421,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:412:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_blackjack` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:413:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_blackjack` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:414:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -743,24 +431,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:417:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_blackjack` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:423:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_blackjack` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:424:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `blackjack_hit` has no rule"
   },
   {
    "src": "tests/test_gambling.py:425:12",
@@ -781,18 +451,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:433:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_blackjack` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:434:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `blackjack_hit` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:435:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -809,18 +467,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:443:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_blackjack` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:444:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `blackjack_stand` has no rule"
   },
   {
    "src": "tests/test_gambling.py:445:12",
@@ -847,18 +493,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:454:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_blackjack` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:455:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `blackjack_stand` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:456:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -869,18 +503,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:458:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_blackjack` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:459:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `blackjack_stand` has no rule"
   },
   {
    "src": "tests/test_gambling.py:460:12",
@@ -901,12 +523,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:474:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play_dice` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:475:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -917,60 +533,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:482:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play_dice` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:484:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play_dice` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:486:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play_dice` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:488:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play_dice` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:500:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_double` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:501:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `double_go` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:502:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:503:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GamblingStore` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:504:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `session` has no rule"
   },
   {
    "src": "tests/test_gambling.py:505:12",
@@ -989,12 +551,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:521:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `orphaned_refunds` has no rule"
   },
   {
    "src": "tests/test_gambling.py:523:12",
@@ -1045,12 +601,6 @@
    "reason": "method `_cog` has unannotated parameter `wallet`"
   },
   {
-   "src": "tests/test_gambling.py:573:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_start` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:574:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -1063,22 +613,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:583:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_start` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:584:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:586:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_spin` has no rule"
   },
   {
    "src": "tests/test_gambling.py:587:12",
@@ -1087,46 +625,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:596:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_start` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:597:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_spin` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:598:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:608:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_start` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:610:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_spin` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:618:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_double_start` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:620:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_double_go` has no rule"
   },
   {
    "src": "tests/test_gambling.py:621:12",
@@ -1135,34 +637,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:622:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_double_cashout` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:623:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:637:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_double_start` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:640:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_double_go` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:647:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_double_cashout` has no rule"
   },
   {
    "src": "tests/test_gambling.py:648:12",
@@ -1177,18 +655,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:657:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_double_start` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:658:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_double_go` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:659:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -1201,28 +667,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:668:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_blackjack_start` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:670:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_blackjack_stand` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:671:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:678:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_blackjack_start` has no rule"
   },
   {
    "src": "tests/test_gambling.py:679:12",
@@ -1237,22 +685,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:688:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_dice` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:689:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:691:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_dice` has no rule"
   },
   {
    "src": "tests/test_gambling.py:692:12",
@@ -1261,46 +697,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:699:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_dice` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:700:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:716:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gambling.py:716:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GamblingCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gambling.py:719:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_refund_orphaned` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:722:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:724:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_refund_orphaned` has no rule"
   },
   {
    "src": "tests/test_gambling.py:742:4",
@@ -1325,12 +731,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_cog` has unannotated parameter `wallet`"
-  },
-  {
-   "src": "tests/test_gambling.py:809:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_start` has no rule"
   },
   {
    "src": "tests/test_gambling.py:810:19",
@@ -1361,12 +761,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:832:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_start` has no rule"
   },
   {
    "src": "tests/test_gambling.py:833:19",
@@ -1405,12 +799,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:856:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_start` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:857:19",
    "node": "Call",
    "rule": null,
@@ -1427,36 +815,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:875:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gambling.py:875:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GamblingCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gambling.py:876:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gambling.py:876:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_slot_embed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gambling.py:888:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_double_start` has no rule"
   },
   {
    "src": "tests/test_gambling.py:889:19",
@@ -1513,34 +871,10 @@
    "reason": "unknown function `DoubleView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_gambling.py:921:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gambling.py:921:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `BetModal` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gambling.py:924:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_submit` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:929:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:936:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_blackjack_start` has no rule"
   },
   {
    "src": "tests/test_gambling.py:937:19",
@@ -1591,46 +925,10 @@
    "reason": "unknown function `DiceView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_gambling.py:959:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gambling.py:959:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `DiceModal` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gambling.py:964:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_submit` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:975:19",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `SlotView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gambling.py:978:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gambling.py:978:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SlotStartModal` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_gambling.py:981:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_submit` has no rule"
   },
   {
    "src": "tests/test_gambling.py:986:12",
@@ -1657,12 +955,6 @@
    "reason": "unknown function `SlotView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_gambling.py:997:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_timeout` has no rule"
-  },
-  {
    "src": "tests/test_gambling.py:999:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -1673,12 +965,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:1019:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `by_id` has no rule"
   },
   {
    "src": "tests/test_gambling.py:1020:12",

@@ -2,8 +2,8 @@
  "source": "tests/test_loop_silent_death.py",
  "from": "python",
  "to": "rust",
- "total": 223,
- "full": 177,
+ "total": 187,
+ "full": 150,
  "partial": 11,
  "unsupported": [
   {
@@ -43,64 +43,10 @@
    "reason": "return type of `failing_store` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_loop_silent_death.py:44:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `make_bot` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:44:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:45:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:46:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:47:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GlobalVCCog` has no rule"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:50:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `close` has no rule"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:51:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:52:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:55:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:60:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_loop_silent_death.py:42:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_loop_silent_death.py:65:4",

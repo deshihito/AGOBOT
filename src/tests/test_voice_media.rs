@@ -2096,8 +2096,23 @@ impl SharedAudioSourceTest {
         __errs
     }
     pub fn test_idle_bus_produces_exact_silence_frame(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((SharedAudioSource().read()).clone()),
+            __XlatePyVal::Bytes(
+                ({
+                    let __seq = (vec![0u8]);
+                    let __n = (FRAME_BYTES).max(0) as usize;
+                    __seq
+                        .iter()
+                        .cloned()
+                        .cycle()
+                        .take(__seq.len() * __n)
+                        .collect::<Vec<_>>()
+                })
+                .clone(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_simultaneous_sources_are_summed_with_headroom(&mut self) {
@@ -2133,8 +2148,8 @@ impl SharedAudioSourceTest {
         let mut ending = FakeSource::new(vec![pcm(500)]);
         let mut continuing = FakeSource::new(vec![pcm(1000), pcm(1000)]);
         let mut completed = vec![];
-        bus.add("tts", ending, completed.append);
-        bus.add("music", continuing);
+        bus.add("tts".to_string(), ending, completed.append);
+        bus.add("music".to_string(), continuing, ());
         bus.read();
         bus.read();
         __xlate_assert_true(
@@ -2145,9 +2160,15 @@ impl SharedAudioSourceTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((bus.contains("music".to_string()))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((bus.contains("tts".to_string()))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_removing_one_source_does_not_clean_other_layers(&mut self) {
@@ -2156,9 +2177,13 @@ impl SharedAudioSourceTest {
             FakeSource::new(vec![pcm(1000)]),
             FakeSource::new(vec![pcm(500)]),
         );
-        bus.add("music", music);
-        bus.add("tts", tts);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        bus.add("music".to_string(), music, ());
+        bus.add("tts".to_string(), tts, ());
+        __xlate_assert_true(
+            __XlatePyVal::Bool((bus.remove("tts".to_string(), (), false))),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((tts.cleaned)),
             self.__base.long_message,
@@ -2169,7 +2194,11 @@ impl SharedAudioSourceTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((bus.contains("music".to_string()))),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_features_share_one_voice_client_player_and_mix_concurrently(&mut self) {
         let mut vc = FakeVoiceClient::new();
@@ -2177,8 +2206,8 @@ impl SharedAudioSourceTest {
             FakeSource::new(vec![pcm(1000), pcm(1000)]),
             FakeSource::new(vec![pcm(1000)]),
         );
-        add_audio_source(vc, "music", music);
-        add_audio_source(vc, "tts", tts);
+        add_audio_source(vc, "music", music, ());
+        add_audio_source(vc, "tts", tts, ());
         __xlate_assert_eq(
             __XlatePyVal::Int((vc.play_calls) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -2209,8 +2238,8 @@ impl SharedAudioSourceTest {
     pub fn test_receive_fanout_delivers_the_packet_to_both_sinks(&mut self) {
         let mut mux = SharedReceiveSink();
         let (mut gvc, mut transcription) = (FakeReceiveSink::new(), FakeReceiveSink::new());
-        mux.add("gvc", gvc);
-        mux.add("transcribe", transcription);
+        mux.add("gvc".to_string(), gvc);
+        mux.add("transcribe".to_string(), transcription);
         let mut packet = __XlateObject::new();
         let mut user = __XlateObject::new();
         mux.write(user, packet);
@@ -2242,7 +2271,11 @@ impl SharedAudioSourceTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((mux.remove("transcribe".to_string()))),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((transcription.cleaned)),
             self.__base.long_message,
@@ -2253,7 +2286,11 @@ impl SharedAudioSourceTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((mux.remove("gvc".to_string()))),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((gvc.cleaned)),
             self.__base.long_message,

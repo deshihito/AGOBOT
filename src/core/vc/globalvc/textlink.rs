@@ -313,7 +313,7 @@ pub fn _persist_text_links() {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 let mut store = crate::core::vc::voice_restore::get_store();
                 store.set_section(
-                    "gvc_text_links",
+                    "gvc_text_links".to_string(),
                     serde_json::Value::Object(
                         __data_ROOM_TEXT_LINKS()
                             .iter()

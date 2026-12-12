@@ -1307,9 +1307,9 @@ pub fn clan_embed(cog: ClanCog, user_id: i64) -> __XlateEmbed {
         embed.add_field("あなた".to_string(), format!("{}／貢献 **{}** ポイント", role, todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), false);
     }
     let mut lines: Vec<String> = Vec::new();
-    for (rank, member) in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
+    for (rank, member) in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x)) {
         let mut mark = if member["user_id"] == clan["leader"] { "👑 " } else { "" };
-        let mut name = cached_display_name(cog.bot, member["user_id"]);
+        let mut name = cached_display_name(cog.bot, member["user_id"], ());
         lines.push(format!("{}. {}{} — {} pt", rank, mark, name, todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
     }
     if !(lines).is_empty() {

@@ -2,9 +2,9 @@
  "source": "tests/test_sokunuke_rta_improvements.py",
  "from": "python",
  "to": "rust",
- "total": 749,
- "full": 581,
- "partial": 74,
+ "total": 771,
+ "full": 605,
+ "partial": 77,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_rta_improvements.py:16:0",
@@ -265,16 +265,16 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:232:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_view` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:242:8",
+   "src": "tests/test_sokunuke_rta_improvements.py:235:24",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:236:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:244:8",
@@ -295,28 +295,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:250:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load` has no rule"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:254:35",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:255:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_make_scope` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:256:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:257:8",
@@ -341,18 +323,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:268:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_make_speed` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:269:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:270:8",
@@ -682,6 +652,18 @@
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:176:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:232:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_view` inferred as `(SokunukeBoardView, __XlateNamespace)`"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:234:14",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"

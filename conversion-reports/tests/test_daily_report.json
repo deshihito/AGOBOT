@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 359,
- "full": 285,
+ "full": 297,
  "partial": 28,
  "unsupported": [
   {
@@ -49,24 +49,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_daily_report.py:45:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_opt_in` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:46:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_opt_in` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:47:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_opt_in` has no rule"
-  },
-  {
    "src": "tests/test_daily_report.py:49:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -77,12 +59,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:53:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mark_sent` has no rule"
   },
   {
    "src": "tests/test_daily_report.py:54:12",
@@ -97,36 +73,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_daily_report.py:61:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `DailyReportStore` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:62:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_opt_in` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:63:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mark_sent` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:64:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:65:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `DailyReportStore` has no rule"
-  },
-  {
    "src": "tests/test_daily_report.py:66:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -137,18 +83,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:79:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_report_lines` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:89:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_report_lines` has no rule"
   },
   {
    "src": "tests/test_daily_report.py:101:4",
@@ -251,12 +185,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:168:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `by_id` has no rule"
   },
   {
    "src": "tests/test_daily_report.py:169:8",

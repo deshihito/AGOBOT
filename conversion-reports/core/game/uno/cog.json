@@ -2,8 +2,8 @@
  "source": "core/game/uno/cog.py",
  "from": "python",
  "to": "rust",
- "total": 294,
- "full": 245,
+ "total": 295,
+ "full": 248,
  "partial": 13,
  "unsupported": [
   {
@@ -179,18 +179,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/uno/cog.py:909:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record_win` has no rule"
-  },
-  {
-   "src": "core/game/uno/cog.py:911:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `cached_display_name` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/uno/cog.py:924:16",

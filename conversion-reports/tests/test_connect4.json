@@ -2,8 +2,8 @@
  "source": "tests/test_connect4.py",
  "from": "python",
  "to": "rust",
- "total": 94,
- "full": 67,
+ "total": 95,
+ "full": 69,
  "partial": 0,
  "unsupported": [
   {
@@ -155,12 +155,6 @@
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_connect4.py:66:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `choose_ai_move` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_connect4.py:67:8",

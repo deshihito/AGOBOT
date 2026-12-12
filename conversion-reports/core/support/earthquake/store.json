@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 141,
- "full": 108,
- "partial": 21,
+ "full": 110,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/support/earthquake/store.py:38:0",
@@ -123,12 +123,6 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
-   "src": "core/support/earthquake/store.py:85:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
    "src": "core/support/earthquake/store.py:88:19",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -139,12 +133,6 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to serde_json::Value object"
-  },
-  {
-   "src": "core/support/earthquake/store.py:109:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "core/support/earthquake/store.py:110:26",

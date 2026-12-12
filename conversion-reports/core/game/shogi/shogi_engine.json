@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 399,
- "full": 368,
+ "full": 369,
  "partial": 14,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "GeneratorExp",
    "rule": "py-list-comprehension",
    "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "core/game/shogi/shogi_engine.py:317:54",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
    "src": "core/game/shogi/shogi_engine.py:333:4",

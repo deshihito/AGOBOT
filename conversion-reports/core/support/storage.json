@@ -2,21 +2,15 @@
  "source": "core/support/storage.py",
  "from": "python",
  "to": "rust",
- "total": 870,
- "full": 774,
- "partial": 27,
+ "total": 932,
+ "full": 831,
+ "partial": 30,
  "unsupported": [
   {
    "src": "core/support/storage.py:27:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `weakref` has no Rust mapping"
-  },
-  {
-   "src": "core/support/storage.py:46:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _lock_for: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/storage.py:64:14",
@@ -223,10 +217,10 @@
    "reason": "function `_write_file` has unannotated parameter(s): data"
   },
   {
-   "src": "core/support/storage.py:340:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "core/support/storage.py:341:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/storage.py:342:32",
@@ -245,12 +239,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_update_local` has unannotated parameter(s): change"
-  },
-  {
-   "src": "core/support/storage.py:358:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "core/support/storage.py:360:16",
@@ -289,10 +277,40 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/storage.py:374:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "core/support/storage.py:376:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:377:19",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/storage.py:380:16",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:382:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:384:16",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:386:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
   },
   {
    "src": "core/support/storage.py:407:14",
@@ -409,12 +427,6 @@
    "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/storage.py:42:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_file_locks` has an unsupported type annotation"
-  },
-  {
    "src": "core/support/storage.py:43:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -481,6 +493,18 @@
    "node": "Call",
    "rule": "py-builtin-object",
    "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "core/support/storage.py:42:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_file_locks` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/storage.py:42:41",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/storage.py:99:41",

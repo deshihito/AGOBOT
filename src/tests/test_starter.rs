@@ -2537,7 +2537,8 @@ impl StoreTest {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
         let mut path = std::path::PathBuf::from(tmp).join("starter.json");
-        let mut store = starter_core.StarterStore(path);
+        let mut store =
+            crate::core::general::money_panel::starter::StarterStore::new(path, 20, 60.0);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2546,17 +2547,21 @@ impl StoreTest {
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         store.flush();
-        let mut reloaded = starter_core.StarterStore(path);
+        let mut reloaded =
+            crate::core::general::money_panel::starter::StarterStore::new(path, 20, 60.0);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __td_0.exit();
     }
     pub fn test_unclaim_allows_retry(&mut self) {
         let __td_1 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_1.name();
-        let mut store =
-            starter_core.StarterStore(std::path::PathBuf::from(tmp).join("starter.json"));
+        let mut store = crate::core::general::money_panel::starter::StarterStore::new(
+            std::path::PathBuf::from(tmp).join("starter.json"),
+            20,
+            60.0,
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        store.unclaim("1");
+        store.unclaim("1".to_string());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __td_1.exit();
     }

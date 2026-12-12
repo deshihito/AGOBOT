@@ -1365,6 +1365,74 @@ impl __XlateLock {
         *self.state.lock().unwrap()
     }
 }
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 fn __xlate_splitlines(__s: &str) -> Vec<String> {
     let mut __out: Vec<String> = Vec::new();
     let mut __cur = String::new();
@@ -4727,7 +4795,7 @@ impl JankenPrisonTest {
             crate::core::game::janken::cog::JankenGame::new(channel.id, guild.id, host.id);
         game.wager = 100;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_safety_misc.py:456:8)
-        let mut view = j.JoinView(cog, game);
+        let mut view = crate::core::game::janken::cog::JoinView::new(cog, game);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_misc.py:458:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4899,7 +4967,11 @@ impl SystemRandomTest {
         // project import `core.game.gacha` resolved via crate::
         let __td_11 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_11.name();
-        let mut store = gacha_core.GachaStore(std::path::PathBuf::from(tmp).join("gacha.json"));
+        let mut store = crate::core::game::gacha::gacha::GachaStore::new(
+            std::path::PathBuf::from(tmp).join("gacha.json"),
+            20,
+            60.0,
+        );
         let mut bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
             serde_json::to_value(&(|name| ())).unwrap(),

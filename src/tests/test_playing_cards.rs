@@ -2622,7 +2622,7 @@ impl CardRenderTest {
             None,
         );
         for spec in specs {
-            let mut data = render_card(spec);
+            let mut data = render_card(spec, 168);
             let (mut w, mut h) = png_size(data);
             todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
@@ -2639,7 +2639,7 @@ impl CardRenderTest {
         );
     }
     pub fn test_suits_and_ranks_differ(&mut self) {
-        let mut base = render_card(card_spec("7", "S"));
+        let mut base = render_card(card_spec("7", "S"), 168);
         for suit in "HDC".chars().map(|__c| __c.to_string()) {
             todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
         }
@@ -2689,7 +2689,7 @@ impl CardRenderTest {
             ]
             .into_iter()
         } {
-            let mut data = render_card_hand(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
+            let mut data = render_card_hand(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), (), 104, 1024);
             let (mut w, mut h) = png_size(data);
             todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
@@ -2702,7 +2702,7 @@ impl CardRenderTest {
     }
     pub fn test_rows_and_pile(&mut self) {
         let mut rows = vec![("P1".to_string(), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")), ("P2".to_string(), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))];
-        let mut data = render_card_rows(rows);
+        let mut data = render_card_rows(rows, "ショーダウン", 96, 1024);
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
@@ -2710,11 +2710,17 @@ impl CardRenderTest {
             let __t = ((0, 1, 7, 30));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            let (mut w, mut h) = png_size(render_card_pile(count));
+            let (mut w, mut h) =
+                png_size(render_card_pile(count, Some("場のカード".to_string()), 104));
             todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
         }
-        __xlate_assert_ne(__XlatePyVal::Bytes((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).clone()), __XlatePyVal::Bytes((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).clone()), self.__base.long_message, None);
+        __xlate_assert_ne(
+            __XlatePyVal::Bytes((render_card_pile(3, { None }, 104)).clone()),
+            __XlatePyVal::Bytes((render_card_pile(4, { None }, 104)).clone()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2765,20 +2771,18 @@ impl ConverterTest {
         __errs
     }
     pub fn test_poker_converter_covers_deck(&mut self) {
-        let mut specs = poker_cog
-            .deck()
+        let mut specs = crate::core::game::poker::cog::deck()
             .into_iter()
-            .map(|c| poker_cog.card_spec_of(c))
+            .map(|c| crate::core::game::poker::cog::card_spec_of(c))
             .collect::<std::collections::HashSet<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_daifugo_converter_covers_deck(&mut self) {
-        let mut specs = daifugo_cog
-            .make_deck()
+        let mut specs = crate::core::game::daifugo::cog::make_deck()
             .into_iter()
-            .map(|c| daifugo_cog.card_spec_of(c))
+            .map(|c| crate::core::game::daifugo::cog::card_spec_of(c))
             .collect::<std::collections::HashSet<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2791,10 +2795,9 @@ impl ConverterTest {
         );
     }
     pub fn test_babanuki_converter_covers_deck(&mut self) {
-        let mut specs = babanuki_cog
-            .make_deck()
+        let mut specs = crate::core::game::babanuki::cog::make_deck()
             .into_iter()
-            .map(|c| babanuki_cog.card_spec_of(c))
+            .map(|c| crate::core::game::babanuki::cog::card_spec_of(c))
             .collect::<std::collections::HashSet<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2812,7 +2815,7 @@ impl ConverterTest {
                 + vec!["[JK-1]".to_string(), "[JK-2]".to_string()];
         let mut specs = cards
             .into_iter()
-            .map(|c| doubt_cog.card_spec_of(c))
+            .map(|c| crate::core::game::doubt::cog::card_spec_of(c))
             .collect::<std::collections::HashSet<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2831,7 +2834,7 @@ impl ConverterTest {
         let mut deck = new_deck(__XlateRandom::new_seeded(3));
         let mut specs = deck
             .into_iter()
-            .map(|c| highlow_cog.card_spec_of(c))
+            .map(|c| crate::core::game::highlow::cog::card_spec_of(c))
             .collect::<std::collections::HashSet<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2920,13 +2923,15 @@ impl SecrecyStructureTest {
         );
     }
     pub fn test_pile_bytes_depend_only_on_count(&mut self) {
-        let mut a = doubt_cog.field_file(6);
-        let mut b = doubt_cog.field_file(6);
+        let mut a = crate::core::game::doubt::cog::field_file(6, "doubt_field.png".to_string());
+        let mut b = crate::core::game::doubt::cog::field_file(6, "doubt_field.png".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut c = babanuki_cog.backs_file(9);
-        let mut d = babanuki_cog.backs_file(9);
+        let mut c =
+            crate::core::game::babanuki::cog::backs_file(9, "babanuki_backs.png".to_string());
+        let mut d =
+            crate::core::game::babanuki::cog::backs_file(9, "babanuki_backs.png".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2939,8 +2944,8 @@ impl SecrecyStructureTest {
             "J♠".to_string(),
             "T♠".to_string(),
         ];
-        let mut data1 = poker_cog.hand_image(hand);
-        let mut data2 = poker_cog.hand_image(vec![
+        let mut data1 = crate::core::game::poker::cog::hand_image(hand);
+        let mut data2 = crate::core::game::poker::cog::hand_image(vec![
             "2♣".to_string(),
             "3♣".to_string(),
             "4♣".to_string(),

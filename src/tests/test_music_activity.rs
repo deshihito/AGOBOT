@@ -2135,6 +2135,8 @@ impl MusicActivitySnapshotTest {
     pub fn test_playing_position_includes_elapsed_time_and_rate(&mut self) {
         let mut snapshot = build_music_activity_snapshot(
             self.make_state(serde_json::Value::Object(vec![].into_iter().collect())),
+            true,
+            110,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2171,6 +2173,8 @@ impl MusicActivitySnapshotTest {
                 .into_iter()
                 .collect(),
             )),
+            false,
+            110,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2187,14 +2191,18 @@ impl MusicActivitySnapshotTest {
             "id".to_string(),
             false,
         );
-        let mut snapshot = build_music_activity_snapshot(serde_json::Value::Object(
-            vec![(
-                ("current_track").to_string(),
-                serde_json::to_value(&(local_track)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut snapshot = build_music_activity_snapshot(
+            serde_json::Value::Object(
+                vec![(
+                    ("current_track").to_string(),
+                    serde_json::to_value(&(local_track)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            true,
+            100,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2210,6 +2218,8 @@ impl MusicActivitySnapshotTest {
                 .into_iter()
                 .collect(),
             )),
+            true,
+            100,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2224,6 +2234,8 @@ impl MusicActivitySnapshotTest {
         );
         let mut loading = build_music_activity_snapshot(
             self.make_state(serde_json::Value::Object(vec![].into_iter().collect())),
+            false,
+            110,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2243,6 +2255,8 @@ impl MusicActivitySnapshotTest {
                 .into_iter()
                 .collect(),
             )),
+            false,
+            110,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

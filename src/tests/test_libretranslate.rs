@@ -229,6 +229,50 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+struct __XlateEnvPatch {
+    saved: Vec<(String, String)>,
+}
+impl __XlateEnvPatch {
+    fn new(values: Vec<(String, String)>, clear: bool) -> Self {
+        let saved: Vec<(String, String)> = std::env::vars().collect();
+        if clear {
+            for (k, _) in &saved {
+                std::env::remove_var(k);
+            }
+        }
+        for (k, v) in &values {
+            std::env::set_var(k, v);
+        }
+        Self { saved }
+    }
+}
+fn __xlate_env_values(v: &serde_json::Value) -> Vec<(String, String)> {
+    let Some(obj) = v.as_object() else {
+        __xlate_raise(
+            "TypeError",
+            "patch.dict values must be a mapping".to_string(),
+        );
+    };
+    obj.iter()
+        .map(|(k, val)| {
+            let Some(s) = val.as_str() else {
+                __xlate_raise("TypeError", "str expected, not other type".to_string());
+            };
+            (k.clone(), s.to_string())
+        })
+        .collect()
+}
+impl Drop for __XlateEnvPatch {
+    fn drop(&mut self) {
+        let current: Vec<String> = std::env::vars().map(|(k, _)| k).collect();
+        for k in &current {
+            std::env::remove_var(k);
+        }
+        for (k, v) in &self.saved {
+            std::env::set_var(k, v);
+        }
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2041,9 +2085,21 @@ impl LocaleCatalogTest {
         );
     }
     pub fn test_libretranslate_url_is_configurable(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_libretranslate.py:24:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let __envpatch_0 = __XlateEnvPatch::new(
+            vec![(
+                "LIBRETRANSLATE_URL".to_string(),
+                "http://translate.internal:5000".to_string(),
+            )],
+            false,
+        );
+        use crate::core::general::libretranslate::LibreTranslateClient;
+        let mut client = LibreTranslateClient::new({ None }, { None }, 30.0);
+        drop(__envpatch_0);
+        __xlate_assert_eq(
+            __XlatePyVal::Str((client.base_url).to_string()),
+            __XlatePyVal::Str(("http://translate.internal:5000").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

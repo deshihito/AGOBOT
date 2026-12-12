@@ -2,8 +2,8 @@
  "source": "tests/test_rta_role_panel_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 209,
- "full": 156,
+ "total": 211,
+ "full": 161,
  "partial": 24,
  "unsupported": [
   {
@@ -67,12 +67,6 @@
    "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_rta_role_panel_fixes.py:67:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_voice_state_update` has no rule"
-  },
-  {
    "src": "tests/test_rta_role_panel_fixes.py:73:8",
    "node": "Call",
    "rule": null,
@@ -101,12 +95,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_rta_role_panel_fixes.py:89:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `leaderboard` has no rule"
   },
   {
    "src": "tests/test_rta_role_panel_fixes.py:92:8",
@@ -149,12 +137,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_rta_role_panel_fixes.py:115:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
   },
   {
    "src": "tests/test_rta_role_panel_fixes.py:118:8",

@@ -2,8 +2,8 @@
  "source": "core/game/gambling/blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 642,
- "full": 589,
+ "total": 658,
+ "full": 607,
  "partial": 11,
  "unsupported": [
   {
@@ -133,12 +133,6 @@
    "reason": "method `text` has no rule"
   },
   {
-   "src": "core/game/gambling/blackjack_image.py:301:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "core/game/gambling/blackjack_image.py:311:8",
    "node": "MethodCall",
    "rule": null,
@@ -239,12 +233,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:349:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:353:4",

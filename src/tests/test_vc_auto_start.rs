@@ -2163,7 +2163,23 @@ impl SettingsTest {
     }
     pub async fn test_save_and_load_roundtrip(&mut self) {
         let mut store = make_store();
-        (store.update(42, VC_AUTO_START_SECTION)).await;
+        (store.update(
+            42,
+            VC_AUTO_START_SECTION,
+            false,
+            serde_json::Value::Object(
+                vec![
+                    (("tts").to_string(), serde_json::to_value(&(true)).unwrap()),
+                    (
+                        ("global_room").to_string(),
+                        serde_json::to_value(&("room1")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        ))
+        .await;
         let mut settings = get_vc_auto_start_settings(store, 42);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2175,7 +2191,23 @@ impl SettingsTest {
     }
     pub async fn test_non_bool_values_fall_back_to_off(&mut self) {
         let mut store = make_store();
-        (store.update(42, VC_AUTO_START_SECTION)).await;
+        (store.update(
+            42,
+            VC_AUTO_START_SECTION,
+            false,
+            serde_json::Value::Object(
+                vec![
+                    (("tts").to_string(), serde_json::to_value(&("yes")).unwrap()),
+                    (
+                        ("global_room").to_string(),
+                        serde_json::to_value(&("  ")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        ))
+        .await;
         let mut settings = get_vc_auto_start_settings(store, 42);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -2324,7 +2356,14 @@ impl PlanTest {
     }
     pub fn test_global_without_room_is_reported_not_started(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            self.base(serde_json::Value::Object(vec![].into_iter().collect())),
+            self.base(serde_json::Value::Object(
+                vec![(
+                    ("global").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
             std::collections::HashSet::from(["music".to_string()]),
         );
         todo!(
@@ -2337,10 +2376,16 @@ impl PlanTest {
     pub fn test_global_with_room_is_planned(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
             self.base(serde_json::Value::Object(
-                vec![(
-                    ("global_room").to_string(),
-                    serde_json::to_value(&("r")).unwrap(),
-                )]
+                vec![
+                    (
+                        ("global").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("global_room").to_string(),
+                        serde_json::to_value(&("r")).unwrap(),
+                    ),
+                ]
                 .into_iter()
                 .collect(),
             )),
@@ -2901,11 +2946,16 @@ impl RunnerTest {
         crate::core::support::guild_settings::set_store({ None });
     }
     pub async fn enable(&mut self, values: HashMap<String, Value>) {
-        (self.store.update(42, VC_AUTO_START_SECTION)).await;
+        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
     }
     pub async fn run_hook(&mut self) {
-        (auto_start.on_fresh_session(self.bot, self.session, self.user, self.guild.text_channel))
-            .await;
+        (crate::core::vc::auto_start::on_fresh_session(
+            self.bot,
+            self.session,
+            self.user,
+            self.guild.text_channel,
+        ))
+        .await;
     }
     pub async fn test_nothing_enabled_does_nothing(&mut self) {
         (self.run_hook()).await;
@@ -3094,7 +3144,15 @@ impl RunnerTest {
         );
     }
     pub async fn test_global_without_room_reports_reason(&mut self) {
-        (self.enable(serde_json::Value::Object(vec![].into_iter().collect()))).await;
+        (self.enable(serde_json::Value::Object(
+            vec![(
+                ("global").to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )))
+        .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -3116,10 +3174,16 @@ impl RunnerTest {
     }
     pub async fn test_global_with_room_starts(&mut self) {
         (self.enable(serde_json::Value::Object(
-            vec![(
-                ("global_room").to_string(),
-                serde_json::to_value(&("room1")).unwrap(),
-            )]
+            vec![
+                (
+                    ("global").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    ("global_room").to_string(),
+                    serde_json::to_value(&("room1")).unwrap(),
+                ),
+            ]
             .into_iter()
             .collect(),
         )))

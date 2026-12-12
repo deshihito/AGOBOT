@@ -2,7 +2,7 @@
  "source": "tests/test_gvc_language.py",
  "from": "python",
  "to": "rust",
- "total": 197,
+ "total": 196,
  "full": 165,
  "partial": 20,
  "unsupported": [
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `send` has unannotated parameter `content`"
-  },
-  {
-   "src": "tests/test_gvc_language.py:60:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset_store` has no rule"
   },
   {
    "src": "tests/test_gvc_language.py:70:0",

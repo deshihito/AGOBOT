@@ -2,7 +2,7 @@
  "source": "core/game/babanuki/cog.py",
  "from": "python",
  "to": "rust",
- "total": 294,
+ "total": 293,
  "full": 244,
  "partial": 12,
  "unsupported": [
@@ -191,12 +191,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `finish` has unannotated parameter(s): channel"
-  },
-  {
-   "src": "core/game/babanuki/cog.py:402:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `member_ref` has no rule"
   },
   {
    "src": "core/game/babanuki/cog.py:405:59",

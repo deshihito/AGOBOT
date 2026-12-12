@@ -2,7 +2,7 @@
  "source": "core/game/mining.py",
  "from": "python",
  "to": "rust",
- "total": 171,
+ "total": 170,
  "full": 155,
  "partial": 13,
  "unsupported": [
@@ -17,12 +17,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "core/game/mining.py:134:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stray_path` has no rule"
   }
  ],
  "partial_notes": [

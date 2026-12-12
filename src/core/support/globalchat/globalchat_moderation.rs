@@ -643,7 +643,7 @@ pub fn _int_list(value: &Value) -> Vec<i64> {
 }
 
 pub fn settings(guild_id: i64) -> HashMap<String, Vec<Value>> {
-    let mut raw = get_store().get(guild_id, SECTION);
+    let mut raw = get_store().get(guild_id, SECTION.to_string());
     let mut words = raw.get("ng_words");
     HashMap::from([
         (

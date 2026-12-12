@@ -2457,24 +2457,24 @@ impl EloMathTest {
         __errs
     }
     pub fn test_equal_ratings_change_by_half_k(&mut self) {
-        let (mut dw, mut dl) = elo.match_changes(1500.0, 1500.0);
+        let (mut dw, mut dl) = crate::core::game::hub::elo::match_changes(1500.0, 1500.0);
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_underdog_win_gains_more(&mut self) {
-        let (mut dw_fav, _) = elo.match_changes(1700.0, 1300.0);
-        let (mut dw_dog, _) = elo.match_changes(1300.0, 1700.0);
+        let (mut dw_fav, _) = crate::core::game::hub::elo::match_changes(1700.0, 1300.0);
+        let (mut dw_dog, _) = crate::core::game::hub::elo::match_changes(1300.0, 1700.0);
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_draw_between_equals_is_zero(&mut self) {
-        let (mut da, mut db) = elo.draw_changes(1500.0, 1500.0);
+        let (mut da, mut db) = crate::core::game::hub::elo::draw_changes(1500.0, 1500.0);
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_draw_stronger_loses_points(&mut self) {
-        let (mut da, mut db) = elo.draw_changes(1700.0, 1300.0);
+        let (mut da, mut db) = crate::core::game::hub::elo::draw_changes(1700.0, 1300.0);
         todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"

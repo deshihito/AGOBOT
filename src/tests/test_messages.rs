@@ -2311,7 +2311,12 @@ impl UnifiedCallSitesTest {
             ),
             ("size".to_string(), serde_json::to_value(&(10)).unwrap()),
         ]);
-        (ai_input.build_user_content("本文", vec![attachment])).await;
+        (crate::core::general::ai::ai_input::build_user_content(
+            "本文".to_string(),
+            vec![attachment],
+            false,
+        ))
+        .await;
     }
     pub fn test_ai_input_raises_shared_message(&mut self) {
         // import asyncio (mapped)

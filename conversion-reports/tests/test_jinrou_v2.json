@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_v2.py",
  "from": "python",
  "to": "rust",
- "total": 237,
- "full": 180,
+ "total": 246,
+ "full": 205,
  "partial": 13,
  "unsupported": [
   {
@@ -55,94 +55,10 @@
    "reason": "function `make_game` has unannotated parameter(s): guild, channel, n"
   },
   {
-   "src": "tests/test_jinrou_v2.py:68:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:68:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SetupView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:69:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:69:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AdvancedSetupView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:70:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:70:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `RecruitView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:71:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:71:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ReplayView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:72:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:72:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GlobalJoinView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:73:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:73:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `RoleCheckView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_jinrou_v2.py:74:12",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `NightActionView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:75:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:75:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ActionSelectView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_jinrou_v2.py:76:12",
@@ -155,18 +71,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `ChairmanVoteView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:78:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `phase_summary_view` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:79:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_view` has no rule"
   },
   {
    "src": "tests/test_jinrou_v2.py:82:12",

@@ -2,9 +2,9 @@
  "source": "tests/test_vc_hub_panel_fallback.py",
  "from": "python",
  "to": "rust",
- "total": 137,
- "full": 103,
- "partial": 16,
+ "total": 54,
+ "full": 36,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_vc_hub_panel_fallback.py:9:0",
@@ -43,64 +43,10 @@
    "reason": "function `make_interaction` has unannotated parameter(s): defer_side_effect"
   },
   {
-   "src": "tests/test_vc_hub_panel_fallback.py:53:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `VoiceHub` has no rule"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:55:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `run_vc` has unannotated parameter `interaction`"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:63:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:65:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:72:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:74:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:80:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:81:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
+   "src": "tests/test_vc_hub_panel_fallback.py:50:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:20:33",
@@ -133,12 +79,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:52:14",
-   "node": "Call",
-   "rule": "py-discord-cog",
-   "reason": "discord.Intents not modelled (transport); registration container only"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:15:20",

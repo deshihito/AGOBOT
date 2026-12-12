@@ -2746,14 +2746,53 @@ impl LieQuizFlowTest {
             None,
         );
         let mut result = s.tally();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((result)
+                    .get("gained")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gained")))
+                    .clone())
+                .get((30) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((result)
+                    .get("gained")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gained")))
+                    .clone())
+                .get((10) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((2 + 1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((result)
+                    .get("gained")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gained")))
+                    .clone())
+                .get((20) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(

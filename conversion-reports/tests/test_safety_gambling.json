@@ -2,8 +2,8 @@
  "source": "tests/test_safety_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 633,
- "full": 492,
+ "total": 663,
+ "full": 561,
  "partial": 63,
  "unsupported": [
   {
@@ -61,58 +61,16 @@
    "reason": "function `_playing_duel` has unannotated parameter(s): wallet"
   },
   {
-   "src": "tests/test_safety_gambling.py:129:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GamblingStore` has no rule"
-  },
-  {
    "src": "tests/test_safety_gambling.py:130:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_gambling.py:135:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:135:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GamblingStore` has no rule"
-  },
-  {
    "src": "tests/test_safety_gambling.py:136:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:146:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:146:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GamblingStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:148:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `create_duel` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:149:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel_duel` has no rule"
   },
   {
    "src": "tests/test_safety_gambling.py:150:12",
@@ -131,36 +89,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:157:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:157:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GamblingStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:159:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `create_duel` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:160:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `join_duel` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:161:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel_duel` has no rule"
   },
   {
    "src": "tests/test_safety_gambling.py:162:12",
@@ -205,36 +133,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_gambling.py:172:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:172:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GamblingStore` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:174:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `create_duel` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:175:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `join_duel` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:176:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel_duel` has no rule"
-  },
-  {
    "src": "tests/test_safety_gambling.py:177:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -247,46 +145,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_gambling.py:190:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_duel_create` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:191:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel_duel_for` has no rule"
-  },
-  {
    "src": "tests/test_safety_gambling.py:192:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_gambling.py:201:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel_duel_for` has no rule"
-  },
-  {
    "src": "tests/test_safety_gambling.py:202:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:210:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:210:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel_duel_for` has no rule"
   },
   {
    "src": "tests/test_safety_gambling.py:211:12",
@@ -301,42 +169,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_gambling.py:220:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_duel_create` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:221:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:221:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel_duel_for` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:228:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel_duel_for` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:231:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:231:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel_duel_for` has no rule"
-  },
-  {
    "src": "tests/test_safety_gambling.py:232:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -349,34 +181,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_gambling.py:248:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:248:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel_duel_for` has no rule"
-  },
-  {
    "src": "tests/test_safety_gambling.py:249:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:264:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_start` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:266:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_spin` has no rule"
   },
   {
    "src": "tests/test_safety_gambling.py:269:12",
@@ -385,28 +193,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_gambling.py:276:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_start` has no rule"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:278:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_slot_spin` has no rule"
-  },
-  {
    "src": "tests/test_safety_gambling.py:300:12",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:317:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_double_start` has no rule"
   },
   {
    "src": "tests/test_safety_gambling.py:318:12",
@@ -427,18 +217,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_gambling.py:339:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:339:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GamblingStore` has no rule"
-  },
-  {
    "src": "tests/test_safety_gambling.py:343:12",
    "node": "Class",
    "rule": "py-class-data",
@@ -451,22 +229,10 @@
    "reason": "unknown function `_CheckingWallet` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_gambling.py:353:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:353:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GamblingCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:356:24",
+   "src": "tests/test_safety_gambling.py:355:43",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `_refund_orphaned` has no rule"
+   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_safety_gambling.py:357:12",

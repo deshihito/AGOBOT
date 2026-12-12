@@ -2117,7 +2117,7 @@ impl ChessAiTest {
     }
     pub fn test_apply_move_does_not_mutate_original(&mut self) {
         let mut r#move = ((6, 4), (4, 4));
-        let mut board = apply_move(START_BOARD, r#move);
+        let mut board = apply_move(START_BOARD, r#move, ());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2153,13 +2153,16 @@ impl ChessAiTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_chess_detail_view_exposes_mode_and_difficulty(&mut self) {
-        let mut view = GameDetailView(
+        let mut view = GameDetailView::new(
             (r#type(
                 "Cog",
                 (),
                 serde_json::Value::Object(vec![].into_iter().collect()),
             ))(),
             "chess",
+            false,
+            (),
+            (),
         );
         let mut selects = view
             .children
@@ -2274,7 +2277,7 @@ impl ChessBoardSetupTest {
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_render_board_returns_800x800_png(&mut self) {
-        let mut out = render_board(START_BOARD.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>());
+        let mut out = render_board(START_BOARD.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>(), (), ());
         let mut image = Image.open(out);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2340,10 +2343,10 @@ impl ChessCastlingTest {
     }
     pub fn test_castling_is_legal_and_moves_the_rook(&mut self) {
         let mut board = self.board();
-        let mut moves = legal_moves(board, "white");
+        let mut moves = legal_moves(board, "white", (), ());
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut after = apply_move(board, ((7, 4), (7, 6)));
+        let mut after = apply_move(board, ((7, 4), (7, 6)), ());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2360,7 +2363,7 @@ impl ChessCastlingTest {
     pub fn test_castling_through_check_is_illegal(&mut self) {
         let mut board = self.board();
         board[0 as usize][5 as usize] = "r";
-        let mut moves = legal_moves(board, "white");
+        let mut moves = legal_moves(board, "white", (), ());
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
@@ -2371,7 +2374,7 @@ impl ChessCastlingTest {
         board[0 as usize][0 as usize] = ".";
         board[1 as usize][4 as usize] = "r";
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut moves = legal_moves(board, "white");
+        let mut moves = legal_moves(board, "white", (), ());
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
@@ -2446,7 +2449,7 @@ impl ChessEnPassantTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        let mut after = apply_move(board, ((3, 4), (2, 3)));
+        let mut after = apply_move(board, ((3, 4), (2, 3)), (2, 3));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2532,7 +2535,7 @@ impl ChessEndgameTest {
         } {
             castling = updated_castling(castling, board, r#move);
             let mut new_ep = next_ep_square(board, r#move);
-            board = apply_move(board, r#move);
+            board = apply_move(board, r#move, ep);
             ep = new_ep;
         }
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -2790,7 +2793,7 @@ impl ChessPageTurnTest {
     }
     pub async fn test_page_navigation_does_not_change_board_or_turn(&mut self) {
         let mut cog = Chess(());
-        let mut g = ChessGame(1, 1, 1);
+        let mut g = ChessGame::new(1, 1, 1, "cpu", 5);
         g.phase = "playing";
         g.board = queen_board();
         g.selected = (4, 3);
@@ -2808,7 +2811,7 @@ impl ChessPageTurnTest {
             .collect::<Vec<_>>();
         let mut board_before = g.board.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>();
         let mut interaction = self.make_interaction();
-        (cog.handle_select(interaction, g, labels, "destination", PAGE_NEXT_VALUE)).await;
+        (cog.handle_select(interaction, g, labels, "destination", PAGE_NEXT_VALUE, 0)).await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2834,7 +2837,7 @@ impl ChessPageTurnTest {
     }
     pub async fn test_candidate_on_second_page_executes_the_move(&mut self) {
         let mut cog = Chess(());
-        let mut g = ChessGame(1, 1, 1);
+        let mut g = ChessGame::new(1, 1, 1, "cpu", 5);
         g.phase = "playing";
         g.board = queen_board();
         g.selected = (4, 3);
@@ -2853,7 +2856,7 @@ impl ChessPageTurnTest {
         let (mut page_labels, _, _) = paginate_labels(labels, 1);
         let (mut label, mut dest) = page_labels[0 as usize];
         let mut interaction = self.make_interaction();
-        (cog.handle_select(interaction, g, labels, "destination", label)).await;
+        (cog.handle_select(interaction, g, labels, "destination", label, 1)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

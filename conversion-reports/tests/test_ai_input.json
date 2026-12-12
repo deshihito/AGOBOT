@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 151,
- "full": 129,
+ "full": 139,
  "partial": 5,
  "unsupported": [
   {
@@ -11,18 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.ai.ai_input` has unresolved symbol(s): build_user_content"
-  },
-  {
-   "src": "tests/test_ai_input.py:23:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ai_input.py:23:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_user_content` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_ai_input.py:24:8",
@@ -43,30 +31,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ai_input.py:32:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ai_input.py:32:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_user_content` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ai_input.py:36:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ai_input.py:36:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_user_content` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_ai_input.py:37:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -79,34 +43,10 @@
    "reason": "method `writestr` has no rule"
   },
   {
-   "src": "tests/test_ai_input.py:48:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ai_input.py:48:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_user_content` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_ai_input.py:49:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_input.py:54:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ai_input.py:54:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_user_content` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

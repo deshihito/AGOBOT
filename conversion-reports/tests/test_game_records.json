@@ -2,9 +2,9 @@
  "source": "tests/test_game_records.py",
  "from": "python",
  "to": "rust",
- "total": 163,
- "full": 127,
- "partial": 17,
+ "total": 171,
+ "full": 139,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_game_records.py:26:0",
@@ -25,18 +25,6 @@
    "reason": "inheritance from StoreTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_game_records.py:84:31",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_game_records.py:95:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_record_line` has no rule"
-  },
-  {
    "src": "tests/test_game_records.py:96:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -47,12 +35,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_records.py:98:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_record_line` has no rule"
   },
   {
    "src": "tests/test_game_records.py:99:8",
@@ -79,12 +61,6 @@
    "reason": "function `fake_apply` has unannotated parameter(s): user_id, delta, won"
   },
   {
-   "src": "tests/test_game_records.py:114:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play` has no rule"
-  },
-  {
    "src": "tests/test_game_records.py:115:15",
    "node": "MethodCall",
    "rule": null,
@@ -101,12 +77,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_records.py:118:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_guess` has no rule"
   },
   {
    "src": "tests/test_game_records.py:119:8",

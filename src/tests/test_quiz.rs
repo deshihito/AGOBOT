@@ -97,6 +97,15 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -2620,8 +2629,8 @@ impl BankTest {
         }
     }
     pub fn test_source_shuffles_choices_but_keeps_answer(&mut self) {
-        let mut source = BankQuizSource();
-        let mut picked = source.get_questions(10);
+        let mut source = BankQuizSource::new(());
+        let mut picked = source.get_questions(10, __XlateRandom::new_seeded(7));
         __xlate_assert_eq(
             __XlatePyVal::Int(((picked).len() as i64) as i128),
             __XlatePyVal::Int((10) as i128),
@@ -2639,8 +2648,22 @@ impl BankTest {
             })
             .collect::<std::collections::HashSet<_>>();
         for q in picked {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str((__xlate_str_index(&q, "q" as i64)).to_string()),
+                __XlatePyVal::Set(
+                    (bank_texts)
+                        .iter()
+                        .map(|__pyv_6| {
+                            let __pyt_7 = (__pyv_6);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_7.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_7.1).to_string()),
+                            ])
+                        })
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
             );
             let mut original = (QUESTIONS)
                 .iter()
@@ -2650,7 +2673,7 @@ impl BankTest {
                         .find(|(__k, _)| *__k == "q")
                         .map(|(_, __v)| *__v)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "q")))
-                        == q["q"]
+                        == __xlate_str_index(&q, "q" as i64)
                 })
                 .map(|o| o)
                 .iter()
@@ -2658,7 +2681,24 @@ impl BankTest {
                 .next()
                 .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __xlate_py_sorted_of(__XlatePyVal::Str(
+                    (__xlate_str_index(&q, "choices" as i64)).to_string(),
+                )),
+                __xlate_py_sorted_of({
+                    let __pyt_9 = (original
+                        .iter()
+                        .find(|(__k, _)| *__k == "choices")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "choices"))));
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_9.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_9.1).to_string()),
+                    ])
+                }),
+                self.__base.long_message,
+                None,
+            );
         }
     }
 }
@@ -2846,18 +2886,48 @@ impl SessionTest {
             None,
         );
         let mut gained = s.close_question();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((gained)
+                    .get((1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((150) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((gained)
+                    .get((2) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         s.next_question();
         s.submit(1, 1, 0.0);
         s.submit(2, 1, 0.0);
         gained = s.close_question();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((gained)
+                    .get((1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((110) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2883,8 +2953,18 @@ impl SessionTest {
             None,
         );
         let mut gained = s.close_question();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((gained)
+                    .get((9) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((150) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

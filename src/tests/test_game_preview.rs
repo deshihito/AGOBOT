@@ -10,6 +10,11 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -4834,20 +4839,49 @@ impl PreviewSourceTest {
         __errs
     }
     pub fn test_initial_set(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_set_of(__XlatePyVal::Set(
+                (PREVIEW_GAMES)
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                    .collect(),
+            )),
+            __XlatePyVal::Set(
+                (__data_EXPECTED_PREVIEW())
+                    .iter()
+                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_flagged_games_are_registered(&mut self) {
-        for game_id in PREVIEW_GAMES {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+        for game_id in PREVIEW_GAMES.iter().cloned() {
+            __xlate_assert_in(
+                __XlatePyVal::Str((game_id).to_string()),
+                __xlate_py_from_json(&(GAME_GUIDES)),
+                self.__base.long_message,
+                None,
             );
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str((game_id).to_string()),
+                __XlatePyVal::Dict(
+                    GAME_COGS
+                        .iter()
+                        .map(|__pyv_4| {
+                            (
+                                __XlatePyVal::Str((&__pyv_4.0).to_string()),
+                                __XlatePyVal::Str((&__pyv_4.1).to_string()),
+                            )
+                        })
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
             );
         }
     }
@@ -4856,7 +4890,7 @@ impl PreviewSourceTest {
             let mut line = preview_notice_line(game_id);
             {
                 let __v = match &(line) {
-                    Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
+                    Some(__pyv_6) => __XlatePyVal::Str((__pyv_6).to_string()),
                     None => __XlatePyVal::Null,
                 };
                 if matches!(__v, __XlatePyVal::Null) {
@@ -4870,7 +4904,7 @@ impl PreviewSourceTest {
             __xlate_assert_in(
                 __XlatePyVal::Str((PREVIEW_LABEL).to_string()),
                 match &(line) {
-                    Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                    Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -4879,7 +4913,7 @@ impl PreviewSourceTest {
             __xlate_assert_in(
                 __XlatePyVal::Str((PREVIEW_NOTICE).to_string()),
                 match &(line) {
-                    Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                    Some(__pyv_10) => __XlatePyVal::Str((__pyv_10).to_string()),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -4897,7 +4931,7 @@ impl PreviewSourceTest {
         } {
             {
                 let __v = match &(preview_notice_line(game_id)) {
-                    Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                    Some(__pyv_12) => __XlatePyVal::Str((__pyv_12).to_string()),
                     None => __XlatePyVal::Null,
                 };
                 if !matches!(__v, __XlatePyVal::Null) {
@@ -4959,7 +4993,7 @@ impl GuideNoticeTest {
     }
     pub fn test_guide_starts_with_notice_for_preview(&mut self) {
         for game_id in __data_EXPECTED_PREVIEW().iter().cloned() {
-            let mut text = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+            let mut text = guide_for_discord(game_id, 4096);
             __xlate_assert_true(
                 __XlatePyVal::Bool((text.starts_with(&format!("⚠ **{}**", PREVIEW_LABEL)))),
                 self.__base.long_message,
@@ -4989,7 +5023,12 @@ impl GuideNoticeTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            __xlate_assert_not_in(__XlatePyVal::Str((PREVIEW_NOTICE).to_string()), __XlatePyVal::Str((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).to_string()), self.__base.long_message, None);
+            __xlate_assert_not_in(
+                __XlatePyVal::Str((PREVIEW_NOTICE).to_string()),
+                __XlatePyVal::Str((guide_for_discord(game_id, 4096)).to_string()),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_guide_toggles_with_flag_set(&mut self) {
@@ -5043,7 +5082,7 @@ impl HubDisplayTest {
     }
     pub fn _all_options(&mut self) -> Value {
         let mut options = serde_json::Value::Object(vec![].into_iter().collect());
-        let mut pages = game_select_pages();
+        let mut pages = game_select_pages(());
         for i in 0..((pages).len() as i64) {
             let mut select = GameSelect::new({ None }, (), Some(i));
             for option in select.clone().get_options() {
@@ -5069,14 +5108,45 @@ impl HubDisplayTest {
                 __xlate_assert_eq(
                     __xlate_py_from_json((label)),
                     __XlatePyVal::Str(
-                        (format!("{}（{}）", GAME_GUIDES[game_id]["name"], PREVIEW_LABEL))
-                            .to_string(),
+                        (format!(
+                            "{}（{}）",
+                            __str_of(
+                                &((GAME_GUIDES)
+                                    .get(game_id)
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", game_id)
+                                    ))
+                                    .clone())
+                                .get("name")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "name")
+                                ))
+                                .clone()
+                            ),
+                            PREVIEW_LABEL
+                        ))
+                        .to_string(),
                     ),
                     self.__base.long_message,
                     Some(format!("{}", game_id)),
                 );
             } else {
-                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                __xlate_assert_eq(
+                    __xlate_py_from_json((label)),
+                    __xlate_py_from_json(
+                        &(((GAME_GUIDES)
+                            .get(game_id)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id)))
+                            .clone())
+                        .get("name")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                        .clone()),
+                    ),
+                    self.__base.long_message,
+                    Some(format!("{}", game_id)),
+                );
             }
         }
     }
@@ -5184,7 +5254,7 @@ impl PanelNoticeTest {
         let mut text = panel_text(view);
         __xlate_assert_in(
             match &(line) {
-                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str((text).to_string()),
@@ -5204,17 +5274,17 @@ impl PanelNoticeTest {
             serde_json::to_value(&(42)).unwrap(),
         )]);
         let mut line = preview_notice_line("hanabi".to_string());
-        let mut view = LobbyView();
+        let mut view = LobbyView::new("募集", host, 2, 4, "", 600, (), line);
         __xlate_assert_in(
             match &(line) {
-                Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
+                Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str((panel_text(view)).to_string()),
             self.__base.long_message,
             None,
         );
-        let mut plain = LobbyView();
+        let mut plain = LobbyView::new("募集", host, 2, 4, "", 600, (), ());
         __xlate_assert_not_in(
             __XlatePyVal::Str((PREVIEW_NOTICE).to_string()),
             __XlatePyVal::Str((panel_text(plain)).to_string()),
@@ -5267,11 +5337,11 @@ impl CogPanelTest {
     pub fn test_wirecut_main_panel(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): WireCut (tests/test_game_preview.py:145:8)
         // UNIMPLEMENTED: project import `core.game.wirecut.wirecut` has unresolved symbol(s): WireCutGame (tests/test_game_preview.py:146:8)
-        let mut cog = WireCut(FakeBot());
+        let mut cog = WireCut(FakeBot::new(vec![]));
         let mut panel = cog._panel(WireCutGame(vec![1, 2]));
         __xlate_assert_in(
             match &(preview_notice_line("wirecut".to_string())) {
-                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
+                Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str((panel_text(panel)).to_string()),
@@ -5282,14 +5352,14 @@ impl CogPanelTest {
     pub fn test_liardice_main_panel(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): LiarDice (tests/test_game_preview.py:152:8)
         use crate::core::game::liardice::liardice::LiarDiceGame;
-        let mut cog = LiarDice(FakeBot());
+        let mut cog = LiarDice(FakeBot::new(vec![]));
         let mut panel = cog._panel(LiarDiceGame::new(vec![1, 2], {
             let _ = (());
             serde_json::Value::Null
         }));
         __xlate_assert_in(
             match &(preview_notice_line("liardice".to_string())) {
-                Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
+                Some(__pyv_20) => __XlatePyVal::Str((__pyv_20).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str((panel_text(panel)).to_string()),
@@ -5300,11 +5370,11 @@ impl CogPanelTest {
     pub fn test_hanabi_main_panel(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): Hanabi (tests/test_game_preview.py:159:8)
         use crate::core::game::hanabi::hanabi::HanabiGame;
-        let mut cog = Hanabi(FakeBot());
+        let mut cog = Hanabi(FakeBot::new(vec![]));
         let mut panel = cog._panel(123, HanabiGame::new(vec![1, 2], { None }));
         __xlate_assert_in(
             match &(preview_notice_line("hanabi".to_string())) {
-                Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
+                Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str((panel_text(panel)).to_string()),
@@ -5411,7 +5481,7 @@ impl CogPanelAsyncTest {
             let _ = (());
             serde_json::Value::Null
         });
-        let mut cog = WireCut(FakeBot(channel));
+        let mut cog = WireCut(FakeBot::new(vec![channel]));
         let mut inter = FakeInteraction::new(
             host,
             channel,
@@ -5428,7 +5498,7 @@ impl CogPanelAsyncTest {
         let mut view = inter.response.sent[0 as usize].view;
         __xlate_assert_in(
             match &(preview_notice_line("wirecut".to_string())) {
-                Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
+                Some(__pyv_24) => __XlatePyVal::Str((__pyv_24).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str((panel_text(view)).to_string()),
@@ -5445,13 +5515,13 @@ impl CogPanelAsyncTest {
             guild,
             "game".to_string(),
         );
-        let mut cog = Ito(FakeBot(channel));
+        let mut cog = Ito(FakeBot::new(vec![channel]));
         let mut session = ItoSession::new(vec![1, 2], vec!["テーマ".to_string()], { None });
         session.next_round();
         (cog._round_panel(channel, session)).await;
         __xlate_assert_in(
             match &(preview_notice_line("ito".to_string())) {
-                Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
+                Some(__pyv_26) => __XlatePyVal::Str((__pyv_26).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(
@@ -5470,12 +5540,12 @@ impl CogPanelAsyncTest {
             guild,
             "game".to_string(),
         );
-        let mut cog = Hoshi(FakeBot(channel));
+        let mut cog = Hoshi(FakeBot::new(vec![channel]));
         let mut game = HoshiGame::new(vec![1, 2, 3], Some(__XlateRandom::new_seeded(0)));
         (cog._phase_panel(channel, game)).await;
         __xlate_assert_in(
             match &(preview_notice_line("hoshi".to_string())) {
-                Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()),
+                Some(__pyv_28) => __XlatePyVal::Str((__pyv_28).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(

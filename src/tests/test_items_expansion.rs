@@ -1350,11 +1350,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -4418,7 +4450,7 @@ impl MiningDrinkTest {
         );
         let (mut cog, mut economy) = self._cog(tmp, wallet, item_store, rng);
         economy.add_loss(100000);
-        let mut message = __xlate_block_on(cog.execute_mining(1));
+        let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -4470,7 +4502,7 @@ impl MiningDrinkTest {
         );
         let (mut cog, mut economy) = self._cog(tmp, wallet, item_store, rng);
         economy.add_loss(100000);
-        let mut message = __xlate_block_on(cog.execute_mining(1));
+        let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
@@ -4610,7 +4642,7 @@ impl CraftCatalystTest {
         let __td_19 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_19.name();
         let mut store = _item_store(tmp);
-        store.add("1", "scrap", 4);
+        store.add("1".to_string(), "scrap".to_string(), 4, (), { None });
         let mut plain = crate::core::general::workshop::craft::execute_craft(
             store,
             "1".to_string(),
@@ -4680,7 +4712,7 @@ impl CraftCatalystTest {
             )
             .unwrap(),
         );
-        let mut cog = WorkshopCog(bot);
+        let mut cog = WorkshopCog::new(bot, (), item_store);
         let mut captured = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `fake_execute` has unannotated parameter(s): store, uid, a, b (tests/test_items_expansion.py:359:12)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_items_expansion.py:363:12)
@@ -4690,19 +4722,41 @@ impl CraftCatalystTest {
         let __td_21 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_21.name();
         let mut item_store = _item_store(tmp);
-        item_store.add("1", "scrap", 2);
-        let mut store = workshop.WorkshopStore(std::path::PathBuf::from(tmp).join("workshop.json"));
-        store.add_machine("1", "large");
-        store.add_machine("2", "large");
-        store.start_commission(item_store, "1", "scrap", "scrap");
-        item_store.add("2", "scrap", 2);
-        store.start_commission(item_store, "2", "scrap", "scrap");
+        item_store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
+        let mut store = crate::core::general::workshop::workshop::WorkshopStore::new(
+            std::path::PathBuf::from(tmp).join("workshop.json"),
+            _ScriptedRandom::new(vec![0.3, 0.3]),
+            20,
+            60.0,
+        );
+        store.add_machine("1".to_string(), "large".to_string(), Some(__data_T0()));
+        store.add_machine("2".to_string(), "large".to_string(), Some(__data_T0()));
+        store.start_commission(
+            item_store,
+            "1".to_string(),
+            "scrap".to_string(),
+            "scrap".to_string(),
+            Some(__data_T0()),
+        );
+        item_store.add("2".to_string(), "scrap".to_string(), 2, (), { None });
+        store.start_commission(
+            item_store,
+            "2".to_string(),
+            "scrap".to_string(),
+            "scrap".to_string(),
+            Some(__data_T0()),
+        );
         let mut later = ((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 3, 0)));
-        let mut plain = store.claim_commissions(item_store, "1");
+        let mut plain = store.claim_commissions(item_store, "1".to_string(), Some(later), 1.0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut boosted = store.claim_commissions(item_store, "2");
+        let mut boosted = store.claim_commissions(
+            item_store,
+            "2".to_string(),
+            Some(later),
+            crate::core::general::items::items::CRAFT_CATALYST_MULTIPLIER,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4771,7 +4825,7 @@ impl StealGuardTest {
             None
         });
         let mut cog = self._cog(tmp, wallet, item_store);
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -4811,7 +4865,7 @@ impl StealGuardTest {
         ]));
         let mut item_store = _item_store(tmp);
         let mut cog = self._cog(tmp, wallet, item_store);
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_cmp(
             __XlatePyVal::Int(
@@ -5078,16 +5132,25 @@ impl WorkshopHasteTest {
     pub fn test_time_scale_doubles_elapsed_in_core(&mut self) {
         let __td_30 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_30.name();
-        let mut store = workshop.WorkshopStore(std::path::PathBuf::from(tmp).join("workshop.json"));
-        store.add_machine("1", "small");
-        let mut machine = store.machines("1")[0 as usize];
+        let mut store = crate::core::general::workshop::workshop::WorkshopStore::new(
+            std::path::PathBuf::from(tmp).join("workshop.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
+        store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
+        let mut machine = store.machines("1".to_string())[0 as usize];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut result = store.claim_production("1");
+        let mut result = store.claim_production(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)))),
+            crate::core::general::items::items::WORKSHOP_HASTE_MULTIPLIER,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5100,8 +5163,12 @@ impl WorkshopHasteTest {
         let __td_31 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_31.name();
         let mut item_store = _item_store(tmp);
-        let mut workshop_store =
-            workshop.WorkshopStore(std::path::PathBuf::from(tmp).join("workshop.json"));
+        let mut workshop_store = crate::core::general::workshop::workshop::WorkshopStore::new(
+            std::path::PathBuf::from(tmp).join("workshop.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
         let mut bot = _FakeBot::new(
             serde_json::to_value(
                 &(serde_json::Value::Object(
@@ -5115,10 +5182,10 @@ impl WorkshopHasteTest {
             )
             .unwrap(),
         );
-        let mut cog = WorkshopCog(bot);
+        let mut cog = WorkshopCog::new(bot, workshop_store, item_store);
         let mut anchor = ((__XlateDatetime::now(Some(items.JST)))
             - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
-        workshop_store.add_machine("1", "small");
+        workshop_store.add_machine("1".to_string(), "small".to_string(), Some(anchor));
         let mut message = cog.execute_claim(1);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         _activate(item_store, "1".to_string(), "workshop_oil".to_string(), {
@@ -5173,7 +5240,12 @@ impl TradeVipTest {
     pub fn test_core_cap_ratio_override(&mut self) {
         let __td_32 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_32.name();
-        let mut store = market.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
+        let mut store = crate::core::general::market::market::MarketStore::new(
+            std::path::PathBuf::from(tmp).join("market.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5181,7 +5253,7 @@ impl TradeVipTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let __ut_res_33 = __xlate_catch(|| {
-            store.validate_buy(15000);
+            store.validate_buy(15000, { None }, { None }, { None });
         });
         let _ = __xlate_check_raises(
             __ut_res_33,
@@ -5191,33 +5263,45 @@ impl TradeVipTest {
             self.__base.long_message,
             None,
         );
-        store.validate_buy(15000);
+        store.validate_buy(
+            15000,
+            { None },
+            { None },
+            Some(crate::core::general::items::items::TRADE_VIP_CAP_RATIO),
+        );
         __td_32.exit();
     }
     pub fn test_vip_raises_cap_and_fee_burn_recycles(&mut self) {
         let __td_34 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_34.name();
         let mut item_store = _item_store(tmp);
-        let mut market_store =
-            market.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
+        let mut market_store = crate::core::general::market::market::MarketStore::new(
+            std::path::PathBuf::from(tmp).join("market.json"),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
         let mut economy = _economy_store(tmp);
         let mut wallet = _FakeWallet::new(HashMap::from([
             ("1".to_string(), __pypow_i64(10 as i64, 9 as u32)),
             ("2".to_string(), __pypow_i64(10 as i64, 9 as u32)),
         ]));
-        let mut items_cog = ItemsCog(_FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(wallet)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        ));
+        let mut items_cog = ItemsCog::new(
+            _FakeBot::new(
+                serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![(
+                            ("WalletCog").to_string(),
+                            serde_json::to_value(&(wallet)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap(),
+            ),
+            item_store,
+        );
         let mut bot = _FakeBot::new(serde_json::Value::Object(
             vec![
                 (
@@ -5232,7 +5316,7 @@ impl TradeVipTest {
             .into_iter()
             .collect(),
         ));
-        let mut market_cog = MarketCog(bot);
+        let mut market_cog = MarketCog::new(bot, market_store, economy);
         let mut message = __xlate_block_on(market_cog.execute_buy(1, 15000));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -5311,7 +5395,22 @@ impl LotteryBurnRecycleTest {
             )
             .unwrap(),
         );
-        let mut cog = CirculationCog(bot);
+        let mut cog = CirculationCog::new(
+            bot,
+            crate::core::game::mining::MiningStore::new(
+                std::path::PathBuf::from(tmp).join("mining.json"),
+                { None },
+                20,
+                60.0,
+            ),
+            (),
+            (),
+            _item_store(tmp),
+            |uid| 0,
+            _economy_store(tmp),
+            (),
+            (),
+        );
         let mut fake_result = serde_json::Value::Object(
             vec![
                 (

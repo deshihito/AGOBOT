@@ -2,9 +2,9 @@
  "source": "scripts/export_jinrou_roles.py",
  "from": "python",
  "to": "rust",
- "total": 241,
- "full": 194,
- "partial": 30,
+ "total": 244,
+ "full": 200,
+ "partial": 31,
  "unsupported": [
   {
    "src": "scripts/export_jinrou_roles.py:13:0",
@@ -61,18 +61,6 @@
    "reason": "function `normalize` has unannotated parameter(s): entry"
   },
   {
-   "src": "scripts/export_jinrou_roles.py:78:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register_roles` has no rule"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:82:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
    "src": "scripts/export_jinrou_roles.py:83:70",
    "node": "MethodCall",
    "rule": null,
@@ -83,18 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `lower` has no rule"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:83:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:84:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "scripts/export_jinrou_roles.py:102:12",
@@ -163,6 +139,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:82:23",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "scripts/export_jinrou_roles.py:90:11",

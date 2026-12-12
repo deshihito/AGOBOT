@@ -1401,6 +1401,105 @@ impl __XlateTempFile {
     }
 }
 
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 #[derive(Clone, Debug, PartialEq)]
 struct __XlateNamespace {
     attrs: Vec<(String, serde_json::Value)>,
@@ -3265,7 +3364,7 @@ impl SnapshotRoundtripTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         self.path = std::path::PathBuf::from(self.tmp.name()).join("game_restore.json");
-        game_restore.reset_store(self.path);
+        crate::core::game::hub::game_restore::reset_store(self.path);
         {
             self.__base
                 .cleanups
@@ -3276,15 +3375,15 @@ impl SnapshotRoundtripTest {
     }
     pub fn _reset_singleton() {
         let __lock_0 = {
-            let __l = game_restore._store_lock;
+            let __l = (game_restore._store_lock).clone();
             __l.acquire();
-            __l
+            __XlateLockGuard { lock: __l }
         };
         game_restore._store = {
             let _ = (());
             None
         };
-        __lock_0.release();
+        drop(__lock_0);
     }
     pub fn test_jinrou_in_game_ids(&mut self) {
         __xlate_assert_in(
@@ -3337,7 +3436,7 @@ impl SnapshotRoundtripTest {
             self.__base.long_message,
             None,
         );
-        game_restore.reset_store(self.path);
+        crate::core::game::hub::game_restore::reset_store(self.path);
         let mut entries =
             crate::core::game::hub::game_restore::session_entries("jinrou".to_string());
         __xlate_assert_in(
@@ -3463,7 +3562,7 @@ impl SnapshotRoundtripTest {
             .collect::<std::collections::HashMap<_, _>>();
         game.host_id = Some(serde_json::to_value(&(1)).unwrap());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        game_restore.reset_store(self.path);
+        crate::core::game::hub::game_restore::reset_store(self.path);
         let mut entries =
             crate::core::game::hub::game_restore::session_entries("jinrou".to_string());
         __xlate_assert_in(
@@ -3621,7 +3720,7 @@ impl RecruitCapTest {
     }
     pub async fn test_25th_join_is_rejected(&mut self) {
         let mut game = self.make_game(24);
-        let mut view = RecruitView(game);
+        let mut view = RecruitView::new(game, (), "");
         let mut newcomer = FakeMember::new(serde_json::to_value(&(25)).unwrap(), self.guild, {
             let _ = (());
             serde_json::Value::Null
@@ -3652,7 +3751,7 @@ impl RecruitCapTest {
     }
     pub async fn test_24th_join_is_accepted(&mut self) {
         let mut game = self.make_game(23);
-        let mut view = RecruitView(game);
+        let mut view = RecruitView::new(game, (), "");
         let mut newcomer = FakeMember::new(serde_json::to_value(&(24)).unwrap(), self.guild, {
             let _ = (());
             serde_json::Value::Null
@@ -3783,7 +3882,7 @@ impl SetupRolesTest {
         self.game = JinrouGame::new();
     }
     pub fn test_all_roles_reachable_in_exclude_selects(&mut self) {
-        let mut view = SetupView(self.game);
+        let mut view = SetupView::new(self.game, (), self.channel);
         let mut selects = view
             .walk_children()
             .into_iter()
@@ -3836,7 +3935,7 @@ impl SetupRolesTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_yandere_selectable_via_second_exclude_select(&mut self) {
-        let mut view = SetupView(self.game);
+        let mut view = SetupView::new(self.game, (), self.channel);
         let mut inter = __XlateNamespace::new(vec![("data".to_string(), serde_json::Value::Object(vec![(("values").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("ヤンデレ").to_string())])).unwrap())].into_iter().collect())), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (view._exc_callback_b(inter)).await;
         __xlate_assert_in(
@@ -3867,7 +3966,7 @@ impl SetupRolesTest {
                 .map(|__x| serde_json::to_value(&(__x)).unwrap())
                 .collect::<Vec<Value>>()
         };
-        let mut view = AdvancedSetupView(self.game);
+        let mut view = AdvancedSetupView::new(self.game, (), self.channel);
         let mut selects = view
             .walk_children()
             .into_iter()
@@ -4234,286 +4333,7 @@ impl NightActionGuardTest {
     }
 }
 
-pub struct ForceEndSurrenderTest {
-    pub __base: __XlateTestCase,
-    pub guild: FakeGuild,
-    pub channel: FakeChannel,
-    pub players: Vec<FakeMember>,
-    pub tmp: __XlateTempDir,
-    pub cog: Option<Value>,
-}
-impl ForceEndSurrenderTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
-            channel: crate::tests::game_fakes::FakeChannel::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                String::new(),
-            ),
-            players: Vec::new(),
-            tmp: __XlateTempDir::new(None, None, None, true, true),
-            cog: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "started_game" => __xlate_catch(|| {
-                            self.started_game();
-                        }),
-                        "test_villager_surrender_records_wolf_win" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_villager_surrender_records_wolf_win()).await;
-                            });
-                        }),
-                        "test_wolf_surrender_records_village_win" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_wolf_surrender_records_village_win()).await;
-                            });
-                        }),
-                        "test_surrender_helper" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_surrender_helper()).await;
-                            });
-                        }),
-                        "test_recruiting_force_end_records_nothing" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_recruiting_force_end_records_nothing()).await;
-                            });
-                        }),
-                        "test_outsider_cannot_force_end" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_outsider_cannot_force_end()).await;
-                            });
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "started_game" => __xlate_catch(|| {
-                            self.started_game();
-                        }),
-                        "test_villager_surrender_records_wolf_win" => {
-                            __xlate_catch_future(async {
-                                (self.test_villager_surrender_records_wolf_win()).await;
-                            })
-                            .await
-                        }
-                        "test_wolf_surrender_records_village_win" => {
-                            __xlate_catch_future(async {
-                                (self.test_wolf_surrender_records_village_win()).await;
-                            })
-                            .await
-                        }
-                        "test_surrender_helper" => {
-                            __xlate_catch_future(async {
-                                (self.test_surrender_helper()).await;
-                            })
-                            .await
-                        }
-                        "test_recruiting_force_end_records_nothing" => {
-                            __xlate_catch_future(async {
-                                (self.test_recruiting_force_end_records_nothing()).await;
-                            })
-                            .await
-                        }
-                        "test_outsider_cannot_force_end" => {
-                            __xlate_catch_future(async {
-                                (self.test_outsider_cannot_force_end()).await;
-                            })
-                            .await
-                        }
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub fn setUp(&mut self) {
-        self.guild = FakeGuild::new(1);
-        self.channel = FakeChannel::new(
-            serde_json::to_value(&(300)).unwrap(),
-            self.guild,
-            "game".to_string(),
-        );
-        self.players = (1..6)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|i| {
-                FakeMember::new(serde_json::to_value(&(*i)).unwrap(), self.guild, {
-                    let _ = (());
-                    serde_json::Value::Null
-                })
-            })
-            .collect::<Vec<_>>();
-        self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        game_restore.reset_store(std::path::PathBuf::from(self.tmp.name()).join("gr.json"));
-        {
-            self.__base
-                .cleanups
-                .push(__XlateCleanup::Closure(Box::new(move || {
-                    ForceEndSurrenderTest::_reset_singleton();
-                })));
-        };
-        self.cog = Some(serde_json::to_value(&(jinrou.JinrouCog(FakeBot(self.channel)))).unwrap());
-        self.cog._process_elo_ratings = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        self.cog._record_team_win = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-    }
-    pub fn _reset_singleton() {
-        let __lock_17 = {
-            let __l = game_restore._store_lock;
-            __l.acquire();
-            __l
-        };
-        game_restore._store = {
-            let _ = (());
-            None
-        };
-        __lock_17.release();
-    }
-    // UNIMPLEMENTED: return type of `started_game` cannot be determined uniquely from its return statements (tests/test_safety_jinrou.py:256:4)
-    pub async fn test_villager_surrender_records_wolf_win(&mut self) {
-        let mut game = self.started_game();
-        let mut inter = FakeInteraction::new(
-            __xlate_index(&self.players, 1 as i64),
-            self.channel,
-            {
-                let _ = (());
-                serde_json::Value::Null
-            },
-            {
-                let _ = (());
-                serde_json::Value::Null
-            },
-        );
-        (self.cog.force_end(inter)).await;
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
-        );
-        self.cog._process_elo_ratings.assert_awaited_once_with(game);
-        self.cog._record_team_win.assert_awaited_once_with(game);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-    }
-    pub async fn test_wolf_surrender_records_village_win(&mut self) {
-        let mut game = self.started_game();
-        let mut inter = FakeInteraction::new(
-            __xlate_index(&self.players, 0 as i64),
-            self.channel,
-            {
-                let _ = (());
-                serde_json::Value::Null
-            },
-            {
-                let _ = (());
-                serde_json::Value::Null
-            },
-        );
-        (self.cog.force_end(inter)).await;
-        self.cog._process_elo_ratings.assert_awaited_once_with(game);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-    }
-    pub async fn test_surrender_helper(&mut self) {
-        let mut game = self.started_game();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        game.started = false;
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub async fn test_recruiting_force_end_records_nothing(&mut self) {
-        let mut game = self.started_game();
-        game.started = false;
-        game.roles = serde_json::Value::Object(vec![].into_iter().collect());
-        let mut inter = FakeInteraction::new(
-            __xlate_index(&self.players, 0 as i64),
-            self.channel,
-            {
-                let _ = (());
-                serde_json::Value::Null
-            },
-            {
-                let _ = (());
-                serde_json::Value::Null
-            },
-        );
-        (self.cog.force_end(inter)).await;
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
-        );
-        self.cog._process_elo_ratings.assert_not_awaited();
-        self.cog._record_team_win.assert_not_awaited();
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub async fn test_outsider_cannot_force_end(&mut self) {
-        let mut game = self.started_game();
-        let mut outsider = FakeMember::new(serde_json::to_value(&(99)).unwrap(), self.guild, {
-            let _ = (());
-            serde_json::Value::Null
-        });
-        let mut inter = FakeInteraction::new(
-            outsider,
-            self.channel,
-            {
-                let _ = (());
-                serde_json::Value::Null
-            },
-            {
-                let _ = (());
-                serde_json::Value::Null
-            },
-        );
-        (self.cog.force_end(inter)).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        self.cog._process_elo_ratings.assert_not_awaited();
-    }
-}
+// UNIMPLEMENTED: class ForceEndSurrenderTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_safety_jinrou.py:238:0)
 
 pub struct AssignRolesSystemRandomTest {
     pub __base: __XlateTestCase,
@@ -4585,8 +4405,8 @@ impl AssignRolesSystemRandomTest {
                     .map(|p| (*p).id)
                     .collect::<std::collections::HashSet<_>>())
                 .iter()
-                .map(|__pyv_20| match (__pyv_20) {
-                    Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
+                .map(|__pyv_19| match (__pyv_19) {
+                    Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
                     None => __XlatePyVal::Null,
                 })
                 .collect(),
@@ -4694,16 +4514,6 @@ pub fn main() {
                                 "test_other_users_view_is_rejected",
                                 "test_valid_seer_action_is_recorded",
                                 "test_wrong_role_is_rejected_and_no_divine_leak",
-                            ],
-                        ),
-                        (
-                            "ForceEndSurrenderTest",
-                            &[
-                                "test_outsider_cannot_force_end",
-                                "test_recruiting_force_end_records_nothing",
-                                "test_surrender_helper",
-                                "test_villager_surrender_records_wolf_win",
-                                "test_wolf_surrender_records_village_win",
                             ],
                         ),
                         (
@@ -4816,513 +4626,6 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_assign_roles_does_not_use_global_random (tests.test_safety_jinrou.AssignRolesSystemRandomTest.test_assign_roles_does_not_use_global_random)", "tests.test_safety_jinrou.AssignRolesSystemRandomTest.test_assign_roles_does_not_use_global_random", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_safety_jinrou",
-                "ForceEndSurrenderTest",
-                "test_outsider_cannot_force_end",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_safety_jinrou",
-                "ForceEndSurrenderTest",
-                "test_recruiting_force_end_records_nothing",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_safety_jinrou",
-                "ForceEndSurrenderTest",
-                "test_surrender_helper",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_safety_jinrou",
-                "ForceEndSurrenderTest",
-                "test_villager_surrender_records_wolf_win",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_safety_jinrou",
-                "ForceEndSurrenderTest",
-                "test_wolf_surrender_records_village_win",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_safety_jinrou",
-                        "ForceEndSurrenderTest",
-                        "test_outsider_cannot_force_end",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_outsider_cannot_force_end (tests.test_safety_jinrou.ForceEndSurrenderTest.test_outsider_cannot_force_end)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_outsider_cannot_force_end (tests.test_safety_jinrou.ForceEndSurrenderTest.test_outsider_cannot_force_end)", "tests.test_safety_jinrou.ForceEndSurrenderTest.test_outsider_cannot_force_end", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ForceEndSurrenderTest::new();
-                        __ut_case.__base.test_id = "tests.test_safety_jinrou.ForceEndSurrenderTest.test_outsider_cannot_force_end".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_outsider_cannot_force_end(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_outsider_cannot_force_end (tests.test_safety_jinrou.ForceEndSurrenderTest.test_outsider_cannot_force_end)", "tests.test_safety_jinrou.ForceEndSurrenderTest.test_outsider_cannot_force_end", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_safety_jinrou",
-                        "ForceEndSurrenderTest",
-                        "test_recruiting_force_end_records_nothing",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_recruiting_force_end_records_nothing (tests.test_safety_jinrou.ForceEndSurrenderTest.test_recruiting_force_end_records_nothing)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_recruiting_force_end_records_nothing (tests.test_safety_jinrou.ForceEndSurrenderTest.test_recruiting_force_end_records_nothing)", "tests.test_safety_jinrou.ForceEndSurrenderTest.test_recruiting_force_end_records_nothing", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ForceEndSurrenderTest::new();
-                        __ut_case.__base.test_id = "tests.test_safety_jinrou.ForceEndSurrenderTest.test_recruiting_force_end_records_nothing".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_recruiting_force_end_records_nothing(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_recruiting_force_end_records_nothing (tests.test_safety_jinrou.ForceEndSurrenderTest.test_recruiting_force_end_records_nothing)", "tests.test_safety_jinrou.ForceEndSurrenderTest.test_recruiting_force_end_records_nothing", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_safety_jinrou",
-                        "ForceEndSurrenderTest",
-                        "test_surrender_helper",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_surrender_helper (tests.test_safety_jinrou.ForceEndSurrenderTest.test_surrender_helper)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_surrender_helper (tests.test_safety_jinrou.ForceEndSurrenderTest.test_surrender_helper)", "tests.test_safety_jinrou.ForceEndSurrenderTest.test_surrender_helper", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ForceEndSurrenderTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_safety_jinrou.ForceEndSurrenderTest.test_surrender_helper"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_surrender_helper(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_surrender_helper (tests.test_safety_jinrou.ForceEndSurrenderTest.test_surrender_helper)", "tests.test_safety_jinrou.ForceEndSurrenderTest.test_surrender_helper", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_safety_jinrou",
-                        "ForceEndSurrenderTest",
-                        "test_villager_surrender_records_wolf_win",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_villager_surrender_records_wolf_win (tests.test_safety_jinrou.ForceEndSurrenderTest.test_villager_surrender_records_wolf_win)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_villager_surrender_records_wolf_win (tests.test_safety_jinrou.ForceEndSurrenderTest.test_villager_surrender_records_wolf_win)", "tests.test_safety_jinrou.ForceEndSurrenderTest.test_villager_surrender_records_wolf_win", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ForceEndSurrenderTest::new();
-                        __ut_case.__base.test_id = "tests.test_safety_jinrou.ForceEndSurrenderTest.test_villager_surrender_records_wolf_win".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_villager_surrender_records_wolf_win(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_villager_surrender_records_wolf_win (tests.test_safety_jinrou.ForceEndSurrenderTest.test_villager_surrender_records_wolf_win)", "tests.test_safety_jinrou.ForceEndSurrenderTest.test_villager_surrender_records_wolf_win", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_safety_jinrou",
-                        "ForceEndSurrenderTest",
-                        "test_wolf_surrender_records_village_win",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_wolf_surrender_records_village_win (tests.test_safety_jinrou.ForceEndSurrenderTest.test_wolf_surrender_records_village_win)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_wolf_surrender_records_village_win (tests.test_safety_jinrou.ForceEndSurrenderTest.test_wolf_surrender_records_village_win)", "tests.test_safety_jinrou.ForceEndSurrenderTest.test_wolf_surrender_records_village_win", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ForceEndSurrenderTest::new();
-                        __ut_case.__base.test_id = "tests.test_safety_jinrou.ForceEndSurrenderTest.test_wolf_surrender_records_village_win".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_wolf_surrender_records_village_win(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_wolf_surrender_records_village_win (tests.test_safety_jinrou.ForceEndSurrenderTest.test_wolf_surrender_records_village_win)", "tests.test_safety_jinrou.ForceEndSurrenderTest.test_wolf_surrender_records_village_win", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

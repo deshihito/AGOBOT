@@ -2,8 +2,8 @@
  "source": "core/game/game2048/cog.py",
  "from": "python",
  "to": "rust",
- "total": 43,
- "full": 30,
+ "total": 46,
+ "full": 34,
  "partial": 4,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/game2048/cog.py:30:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_2048` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/game2048/cog.py:33:0",

@@ -2,9 +2,9 @@
  "source": "tests/test_earthquake.py",
  "from": "python",
  "to": "rust",
- "total": 975,
- "full": 856,
- "partial": 29,
+ "total": 730,
+ "full": 647,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_earthquake.py:15:0",
@@ -29,12 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_report` has unannotated parameter(s): name, magnitude, depth, max_scale, tsunami, points, code"
-  },
-  {
-   "src": "tests/test_earthquake.py:87:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_report` has no rule"
   },
   {
    "src": "tests/test_earthquake.py:88:8",
@@ -119,12 +113,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_earthquake.py:115:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_report` has no rule"
   },
   {
    "src": "tests/test_earthquake.py:116:8",
@@ -247,12 +235,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_earthquake.py:181:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_history` has no rule"
-  },
-  {
    "src": "tests/test_earthquake.py:184:24",
    "node": "Call",
    "rule": null,
@@ -269,12 +251,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_earthquake.py:189:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_history` has no rule"
   },
   {
    "src": "tests/test_earthquake.py:192:24",
@@ -313,12 +289,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_earthquake.py:208:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_report` has no rule"
-  },
-  {
    "src": "tests/test_earthquake.py:230:4",
    "node": "Stmt",
    "rule": null,
@@ -331,12 +301,6 @@
    "reason": "TestCase method `FakeStore` is unsupported"
   },
   {
-   "src": "tests/test_earthquake.py:238:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_earthquake_settings` has no rule"
-  },
-  {
    "src": "tests/test_earthquake.py:239:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -347,12 +311,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "TestCase method `FakeStore` is unsupported"
-  },
-  {
-   "src": "tests/test_earthquake.py:245:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_earthquake_settings` has no rule"
   },
   {
    "src": "tests/test_earthquake.py:246:8",
@@ -385,22 +343,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_earthquake.py:261:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save` has no rule"
-  },
-  {
    "src": "tests/test_earthquake.py:263:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_earthquake.py:269:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_report` has no rule"
   },
   {
    "src": "tests/test_earthquake.py:296:8",
@@ -427,124 +373,10 @@
    "reason": "function `update` has unannotated parameter(s): guild_id, section"
   },
   {
-   "src": "tests/test_earthquake.py:332:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_earthquake.py:335:18",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_earthquake.py:349:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `EarthquakeCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_earthquake.py:351:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_earthquake.py:358:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_earthquake.py:358:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:363:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `close` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:365:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_reports` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_earthquake.py:375:41",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_earthquake.py:377:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_poll_once` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:378:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_earthquake.py:383:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_history` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:386:41",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_earthquake.py:387:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_poll_once` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:393:41",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_earthquake.py:395:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_poll_once` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:396:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_earthquake.py:401:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_history` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:404:41",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_earthquake.py:405:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_poll_once` has no rule"
+   "src": "tests/test_earthquake.py:328:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -643,48 +475,6 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `ensure_loaded` inferred as `()`"
-  },
-  {
-   "src": "tests/test_earthquake.py:338:8",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_send` inferred as `()`"
-  },
-  {
-   "src": "tests/test_earthquake.py:343:45",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_earthquake.py:345:16",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_earthquake.py:346:22",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_earthquake.py:348:14",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_earthquake.py:350:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_earthquake.py:358:19",
-   "node": "MethodCall",
-   "rule": "py-stdlib-datetime",
-   "reason": "naive now() modelled in UTC"
   },
   {
    "src": "tests/test_earthquake.py:18:20",

@@ -2857,7 +2857,7 @@ impl DiceCogTest {
         todo!("UNIMPLEMENTED: method `message` has unannotated parameter `content`")
     }
     pub async fn test_explicit_dice_replies_with_result(&mut self) {
-        let mut cog = DiceCog(());
+        let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
         let mut message = self.message("1d6");
         (cog.on_message(message)).await;
         let mut text = message.get_attr("reply").await_args.args[0 as usize];
@@ -2875,7 +2875,7 @@ impl DiceCogTest {
         );
     }
     pub async fn test_multiple_dice_are_summed(&mut self) {
-        let mut cog = DiceCog(());
+        let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
         let mut message = self.message("-1d10");
         (cog.on_message(message)).await;
         message.get_attr("reply").assert_not_awaited();
@@ -2897,7 +2897,7 @@ impl DiceCogTest {
         );
     }
     pub async fn test_id_alias_replies(&mut self) {
-        let mut cog = DiceCog(());
+        let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
         let mut message = self.message("4id7");
         (cog.on_message(message)).await;
         let mut text = message.get_attr("reply").await_args.args[0 as usize];
@@ -2905,7 +2905,7 @@ impl DiceCogTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_int8_replies_in_octal(&mut self) {
-        let mut cog = DiceCog(());
+        let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
         let mut message = self.message("1d8 int8");
         (cog.on_message(message)).await;
         let mut text = message.get_attr("reply").await_args.args[0 as usize];
@@ -2915,7 +2915,7 @@ impl DiceCogTest {
         );
     }
     pub async fn test_any_selects_sides_and_rolls_within_limit(&mut self) {
-        let mut cog = DiceCog(());
+        let mut cog = DiceCog::new((), __XlateRandom::new_seeded(2));
         let mut message = self.message("3dany");
         (cog.on_message(message)).await;
         let mut text = message.get_attr("reply").await_args.args[0 as usize];
@@ -2943,14 +2943,14 @@ impl DiceCogTest {
         );
     }
     pub async fn test_bot_messages_are_ignored(&mut self) {
-        let mut cog = DiceCog(());
+        let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
         let mut message = self.message("1d6");
         message.get_attr("author").bot = true;
         (cog.on_message(message)).await;
         message.get_attr("reply").assert_not_awaited();
     }
     pub async fn test_invalid_sides_get_feedback(&mut self) {
-        let mut cog = DiceCog(());
+        let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
         let mut message = self.message("1d0");
         (cog.on_message(message)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

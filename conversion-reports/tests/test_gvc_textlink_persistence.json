@@ -2,8 +2,8 @@
  "source": "tests/test_gvc_textlink_persistence.py",
  "from": "python",
  "to": "rust",
- "total": 166,
- "full": 133,
+ "total": 177,
+ "full": 147,
  "partial": 17,
  "unsupported": [
   {
@@ -37,12 +37,6 @@
    "reason": "function `make_bot` has unannotated parameter(s): channels"
   },
   {
-   "src": "tests/test_gvc_textlink_persistence.py:60:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset_store` has no rule"
-  },
-  {
    "src": "tests/test_gvc_textlink_persistence.py:61:27",
    "node": "Call",
    "rule": null,
@@ -65,18 +59,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:75:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset_store` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:79:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:79:8",

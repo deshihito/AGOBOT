@@ -537,7 +537,7 @@ pub fn board_png(game: Game2048) -> Vec<u8> {
             .into_iter()
             .collect::<Vec<_>>(),
     );
-    render_cached(key, || render_2048(game.board))
+    render_cached(key, || render_2048(game.board, 96, 10, 10))
 }
 
 // UNIMPLEMENTED: function board_file: return type annotation has no Rust equivalent in v1 (core/game/game2048/cog.py:33:0)

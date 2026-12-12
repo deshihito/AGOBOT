@@ -260,7 +260,9 @@ pub fn server_locale(guild_id: i64) -> String {
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
                 // project import `core.support.localization` resolved via crate::
-                return Some(localization.guild_locale(guild_id));
+                return Some(
+                    crate::core::support::localization::localization::guild_locale(guild_id, ()),
+                );
                 None
             }));
         match __try_res_0 {

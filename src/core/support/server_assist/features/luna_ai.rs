@@ -1342,11 +1342,43 @@ impl __XlateTimedelta {
                 + (microseconds as i128),
         }
     }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
     fn total_seconds(&self) -> f64 {
         (self.total_us as f64) / 1_000_000.0
     }
     fn days(&self) -> i64 {
         self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
     }
 }
 impl std::ops::Add for __XlateTimedelta {
@@ -4642,7 +4674,14 @@ pub fn _sarashina_key_order() -> Vec<(i64, String)> {
     }
     let mut start = __pymod(_sarashina_key_cursor, ((keys).len() as i64));
     _sarashina_key_cursor += 1;
-    let mut indexed = enumerate(keys).iter().cloned().collect::<Vec<_>>();
+    let mut indexed = keys
+        .iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 1, __x.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>();
     (__xlate_slice_vec(&indexed, Some(start as i64), None, None))
         .iter()
         .cloned()
@@ -5755,7 +5794,7 @@ pub fn build_integration_prompt(memory_text: &Value, turns: &Value) -> String {
             "（まだ記憶はありません）".to_string()
         }
     };
-    let mut lines = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+    let mut lines = format_turn_lines(turns, "Luna".to_string());
     format!("【現在の記憶ドキュメント】\n{}\n\n【新しい会話ターン（古い順）】\n{}\n\n上記を統合した、新しい記憶ドキュメント全体を出力して", memory, lines)
 }
 
@@ -6144,14 +6183,28 @@ pub fn build_rag_corpus() -> Vec<Value> {
         return (__global__rag_corpus().lock().unwrap().clone()).unwrap();
     }
     let mut chunks: Vec<Value> = vec![];
-    for (game_id, guide) in GAME_GUIDES.iter() {
-        let mut name = format!("{}", guide.get("name") || game_id);
-        let mut summary = format!("{}", guide.get("summary") || !("").is_empty());
+    for (game_id, guide) in GAME_GUIDES.as_object().unwrap().iter() {
+        let mut name = __str_of(&{
+            let __v = (__get(&guide, "name")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String((game_id).to_string())
+            }
+        });
+        let mut summary = __str_of(&{
+            let __v = (__get(&guide, "summary")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        });
         if !(summary).is_empty() {
             let mut meta = format!(
                 "（人数: {} / 所要時間: {}）",
-                guide.get("players"),
-                guide.get("duration")
+                __str_of(&__get(&guide, "players")),
+                __str_of(&__get(&guide, "duration"))
             );
             chunks.push(serde_json::Value::Object(
                 vec![
@@ -6182,9 +6235,14 @@ pub fn build_rag_corpus() -> Vec<Value> {
                 .collect(),
             ));
         }
-        for (heading, body) in
-            _split_sections(format!("{}", guide.get("guide") || !("").is_empty()))
-        {
+        for (heading, body) in _split_sections(__str_of(&{
+            let __v = (__get(&guide, "guide")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })) {
             chunks.push(serde_json::Value::Object(
                 vec![
                     (
@@ -6690,7 +6748,7 @@ pub async fn _fetch_web_search_text(prompt_text: String) -> String {
         return "".to_string();
     }
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/luna_ai.py:1224:4)
-    todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
+    _search_blocks(results, 1500)
 }
 
 pub const _ZWSP: &str = "​";
@@ -7331,7 +7389,17 @@ pub async fn _send_reply(
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         kwargs["thread"] = serde_json::to_value(&(channel)).unwrap();
     }
-    for (index, part) in todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature").iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
+    for (index, part) in split_response(
+        &(serde_json::to_value(&(sanitize_output(&(serde_json::to_value(&(text)).unwrap()))))
+            .unwrap()),
+        3,
+        2000,
+    )
+    .iter()
+    .cloned()
+    .enumerate()
+    .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
         if (index != 0) {
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         }

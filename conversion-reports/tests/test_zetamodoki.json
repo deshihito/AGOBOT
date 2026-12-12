@@ -2,8 +2,8 @@
  "source": "tests/test_zetamodoki.py",
  "from": "python",
  "to": "rust",
- "total": 291,
- "full": 225,
+ "total": 295,
+ "full": 240,
  "partial": 3,
  "unsupported": [
   {
@@ -17,18 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.game` has unresolved symbol(s): CharacterSelect, ChatButtonView, CharacterSelectView, ModeButton, PRESETS, ZetaModoki"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:9:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:9:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ZetaModoki` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_zetamodoki.py:10:8",
@@ -97,28 +85,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_zetamodoki.py:54:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
    "src": "tests/test_zetamodoki.py:56:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:59:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:59:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ZetaModoki` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_zetamodoki.py:60:8",
@@ -157,18 +127,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_zetamodoki.py:74:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:74:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ZetaModoki` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_zetamodoki.py:75:8",
    "node": "Assign",
    "rule": "py-assign-target",
@@ -197,18 +155,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:88:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:88:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ZetaModoki` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_zetamodoki.py:89:17",
@@ -305,18 +251,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:113:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:113:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ZetaModoki` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_zetamodoki.py:114:8",

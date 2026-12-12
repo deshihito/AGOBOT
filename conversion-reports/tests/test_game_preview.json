@@ -2,8 +2,8 @@
  "source": "tests/test_game_preview.py",
  "from": "python",
  "to": "rust",
- "total": 576,
- "full": 494,
+ "total": 615,
+ "full": 550,
  "partial": 19,
  "unsupported": [
   {
@@ -49,40 +49,10 @@
    "reason": "function `panel_text` has unannotated parameter(s): view"
   },
   {
-   "src": "tests/test_game_preview.py:38:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_preview.py:42:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_game_preview.py:43:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_preview.py:44:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_preview.py:60:19",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_game_preview.py:67:45",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_game_preview.py:70:8",
@@ -97,19 +67,7 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_game_preview.py:80:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `game_select_pages` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_game_preview.py:89:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_preview.py:95:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -133,30 +91,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_game_preview.py:137:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_game_preview.py:137:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `LobbyView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:139:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_game_preview.py:139:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `LobbyView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_game_preview.py:145:8",
    "node": "Import",
    "rule": "project-import",
@@ -173,12 +107,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `WireCut` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:147:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_game_preview.py:148:27",
@@ -205,12 +133,6 @@
    "reason": "unknown function `LiarDice` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game_preview.py:154:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_game_preview.py:155:16",
    "node": "MethodCall",
    "rule": null,
@@ -227,12 +149,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Hanabi` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:161:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_game_preview.py:162:16",
@@ -253,12 +169,6 @@
    "reason": "unknown function `WireCut` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game_preview.py:172:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_game_preview.py:174:8",
    "node": "With",
    "rule": "py-with",
@@ -277,12 +187,6 @@
    "reason": "unknown function `Ito` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game_preview.py:185:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_game_preview.py:188:14",
    "node": "MethodCall",
    "rule": null,
@@ -299,12 +203,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Hoshi` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:196:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_game_preview.py:198:14",

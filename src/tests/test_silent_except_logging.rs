@@ -3024,7 +3024,7 @@ impl SupportBulkRoleLoggingTests {
                 serde_json::to_value(&(vec![member])).unwrap(),
             ),
         ]);
-        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (affected, skipped, failed) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (failed, skipped, affected) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3632,7 +3632,7 @@ impl ZetaBackupLoggingTests {
         let tmp = __td_2.name();
         let mut path = std::path::PathBuf::from(tmp).join("custom.json");
         std::fs::write(&path, &"{broken json").unwrap();
-        let mut store = crate::core::game::zeta::store::CustomSituationStore::new(path);
+        let mut store = crate::core::game::zeta::store::CustomSituationStore::new(&(path));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_silent_except_logging.py:291:12)
         __td_2.exit();
         todo!(

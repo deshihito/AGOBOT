@@ -3700,10 +3700,12 @@ impl MarketChartVisibilityTest {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MarketCog (tests/test_visibility_public.py:107:8)
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store = market_core.MarketStore(__truediv(
-            (pathlib.Path(tmp) as f64),
-            ("market.json" as f64),
-        ));
+        let mut store = crate::core::general::market::market::MarketStore::new(
+            __truediv((pathlib.Path(tmp) as f64), ("market.json" as f64)),
+            Some(__XlateRandom::new_seeded(42)),
+            20,
+            60.0,
+        );
         let mut cog = MarketCog(__XlateNamespace::new(vec![(
             "get_cog".to_string(),
             serde_json::to_value(&(|_name| ())).unwrap(),
@@ -4019,7 +4021,7 @@ impl GameStartNoticeSourceTest {
             for (lineno, line) in lines
                 .into_iter()
                 .enumerate()
-                .map(|(__i, __x)| (__i as i64 + 0, __x))
+                .map(|(__i, __x)| (__i as i64 + 1, __x))
             {
                 if {
                     let __v = (markers);

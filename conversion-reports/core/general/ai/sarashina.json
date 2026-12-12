@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 338,
- "full": 301,
+ "full": 303,
  "partial": 18,
  "unsupported": [
   {
@@ -29,18 +29,6 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (value) escape into enclosing scope"
-  },
-  {
-   "src": "core/general/ai/sarashina.py:113:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/ai/sarashina.py:113:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/ai/sarashina.py:117:12",
