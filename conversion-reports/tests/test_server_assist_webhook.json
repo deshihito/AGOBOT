@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 349,
  "full": 300,
- "partial": 32,
+ "partial": 33,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_webhook.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_webhook.py:39:4",
    "node": "Function",
@@ -133,6 +127,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_webhook.py:15:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_server_assist_webhook.py:24:0",

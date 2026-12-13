@@ -4,26 +4,8 @@
  "to": "rust",
  "total": 305,
  "full": 282,
- "partial": 19,
+ "partial": 22,
  "unsupported": [
-  {
-   "src": "core/general/common.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/common.py:19:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/common.py:20:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/general/common.py:21:0",
    "node": "Import",
@@ -103,6 +85,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/common.py:18:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/common.py:19:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/common.py:20:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/general/common.py:34:0",

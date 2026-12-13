@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 748,
  "full": 688,
- "partial": 32,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/test_safety_jinrou.py:24:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, choose, press"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
   },
   {
    "src": "tests/test_safety_jinrou.py:31:0",
@@ -205,6 +199,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:26:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_safety_jinrou.py:46:19",

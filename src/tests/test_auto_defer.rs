@@ -57,6 +57,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -88,7 +113,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -5305,7 +5330,7 @@ impl Drop for __XlatePatchGuard {
 
 // from unittest.mock import patch (mapped)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_auto_defer.py:21:0)
+// import discord (subset mapped)
 
 // project import `core.support` resolved via crate::
 
@@ -5700,7 +5725,7 @@ impl AutoDeferDispatchTest {
         );
     }
     pub async fn test_non_component_interaction_is_not_deferred(&mut self) {
-        let mut interaction = fake_interaction(discord.InteractionType.application_command);
+        let mut interaction = fake_interaction(2i64);
         // UNIMPLEMENTED: function `slow` has unannotated parameter(s): interaction (tests/test_auto_defer.py:171:8)
         let (mut view, mut button) = make_view(slow, HashMap::new());
         (self.dispatch(view, button, interaction, 0.05)).await;
@@ -5810,7 +5835,7 @@ impl AutoDeferModalTest {
     }
     pub async fn test_slow_modal_submit_is_thinking_deferred(&mut self) {
         // UNIMPLEMENTED: class SlowModal: inheritance from discord.ui.Modal is not supported in v1 (tests/test_auto_defer.py:210:8)
-        let mut interaction = fake_interaction(discord.InteractionType.modal_submit);
+        let mut interaction = fake_interaction(5i64);
         let mut modal = SlowModal();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_auto_defer.py:217:8)
         todo!(

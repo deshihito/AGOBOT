@@ -129,7 +129,7 @@ impl __XlateLogger {
 
 // import datetime (mapped)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/server_ranking/ui.py:17:0)
+// import discord (subset mapped)
 
 // project import `core.support` resolved via crate::
 

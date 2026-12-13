@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 503,
- "full": 426,
- "partial": 25,
+ "full": 430,
+ "partial": 26,
  "unsupported": [
-  {
-   "src": "tests/test_panel_v2.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_panel_v2.py:7:0",
    "node": "Import",
@@ -271,18 +265,6 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
-   "src": "tests/test_panel_v2.py:192:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_v2.py:192:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.File` has no rule"
-  },
-  {
    "src": "tests/test_panel_v2.py:195:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -301,18 +283,6 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
   },
   {
-   "src": "tests/test_panel_v2.py:205:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_v2.py:205:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.File` has no rule"
-  },
-  {
    "src": "tests/test_panel_v2.py:207:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -325,6 +295,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_panel_v2.py:5:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_panel_v2.py:20:22",

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 218,
  "full": 195,
- "partial": 13,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "core/support/server_assist/features/autorole.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/support/server_assist/features/autorole.py:12:0",
    "node": "Import",
@@ -33,8 +27,8 @@
   {
    "src": "core/support/server_assist/features/autorole.py:74:4",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/server_assist/features/autorole.py:91:0",
@@ -73,6 +67,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/autorole.py:7:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/server_assist/features/autorole.py:14:0",

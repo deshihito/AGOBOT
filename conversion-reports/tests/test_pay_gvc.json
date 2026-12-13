@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 587,
  "full": 520,
- "partial": 19,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_pay_gvc.py:19:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_pay_gvc.py:22:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "tests/test_pay_gvc.py:46:4",
@@ -337,6 +331,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_pay_gvc.py:22:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_pay_gvc.py:96:19",

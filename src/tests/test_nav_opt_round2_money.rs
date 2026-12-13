@@ -43,6 +43,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -74,7 +99,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -3245,7 +3270,7 @@ impl MoneyPanelCleanupTest {
     }
     pub fn test_placeholder_style(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelView (tests/test_nav_opt_round2_money.py:46:8)
-        // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_nav_opt_round2_money.py:47:8)
+        // import discord (subset mapped)
         let mut view =
             crate::core::general::money_panel::cog::MoneyPanelView::__xlate_placeholder();
         view.category = "home";

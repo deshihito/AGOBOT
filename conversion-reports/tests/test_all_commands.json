@@ -2,9 +2,9 @@
  "source": "tests/test_all_commands.py",
  "from": "python",
  "to": "rust",
- "total": 946,
+ "total": 944,
  "full": 752,
- "partial": 90,
+ "partial": 92,
  "unsupported": [
   {
    "src": "tests/test_all_commands.py:16:0",
@@ -23,18 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_all_commands.py:41:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_all_commands.py:42:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "tests/test_all_commands.py:106:4",
@@ -289,18 +277,6 @@
    "reason": "chained assignment (`a = b = ...`) is unsupported"
   },
   {
-   "src": "tests/test_all_commands.py:261:4",
-   "node": "Assign",
-   "rule": "py-stdlib-unittest",
-   "reason": "assignment to mock attribute .guild_permissions with a value whose type cannot be proven is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:261:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `all` has no rule"
-  },
-  {
    "src": "tests/test_all_commands.py:265:4",
    "node": "Assign",
    "rule": "py-stdlib-unittest",
@@ -495,8 +471,8 @@
   {
    "src": "tests/test_all_commands.py:471:12",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `commands.ExtensionFailed` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "tests/test_all_commands.py:479:50",
@@ -691,6 +667,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_all_commands.py:41:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_all_commands.py:42:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_all_commands.py:73:0",

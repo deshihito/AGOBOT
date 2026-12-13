@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 595,
  "full": 505,
- "partial": 45,
+ "partial": 46,
  "unsupported": [
-  {
-   "src": "tests/test_disboard_rta_notify_flow.py:20:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_disboard_rta_notify_flow.py:21:0",
    "node": "Import",
@@ -295,6 +289,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:20:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_disboard_rta_notify_flow.py:40:0",

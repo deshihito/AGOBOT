@@ -47,6 +47,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -78,7 +103,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -5435,7 +5460,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_game_hub.py:6:0)
+// import discord (subset mapped)
 
 pub use crate::tests::game_fakes::FakeChannel;
 pub use crate::tests::game_fakes::FakeGuild;
@@ -6039,7 +6064,7 @@ impl GameHubTest {
             .unwrap()
             .iter()
         {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (key, heading, command) escape into enclosing scope (tests/test_game_hub.py:105:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (command, key, heading) escape into enclosing scope (tests/test_game_hub.py:105:12)
         }
     }
     pub async fn test_hub_lists_all_games(&mut self) {
@@ -6092,7 +6117,7 @@ impl GameHubTest {
     }
     pub async fn test_detail_and_rules_for_every_game(&mut self) {
         for game_id in (GAME_ORDER).iter().cloned() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (back, back_panel, rules, message, labels, inter) escape into enclosing scope (tests/test_game_hub.py:142:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (back_panel, labels, inter, message, rules, back) escape into enclosing scope (tests/test_game_hub.py:142:12)
         }
     }
     pub async fn test_global_mode_only_on_jinrou(&mut self) {
@@ -6232,7 +6257,7 @@ impl GameHubTest {
             let __t = (("participant".to_string(), "admin".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (message, g, user) escape into enclosing scope (tests/test_game_hub.py:206:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (user, g, message) escape into enclosing scope (tests/test_game_hub.py:206:12)
         }
     }
     pub async fn test_jinrou_end_refused_for_outsider(&mut self) {
@@ -6287,7 +6312,7 @@ impl GameHubTest {
                 crate::core::game::flash::cog::FlashModal,
             ),
         ) {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, message) escape into enclosing scope (tests/test_game_hub.py:233:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (message, inter) escape into enclosing scope (tests/test_game_hub.py:233:12)
         }
     }
     pub async fn test_recruit_jinrou_opens_local_setup(&mut self) {

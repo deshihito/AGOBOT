@@ -4,25 +4,13 @@
  "to": "rust",
  "total": 317,
  "full": 285,
- "partial": 14,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "core/support/ngword/cog.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/support/ngword/cog.py:14:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
-  },
-  {
-   "src": "core/support/ngword/cog.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/support/ngword/cog.py:50:11",
@@ -127,6 +115,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/ngword/cog.py:12:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/support/ngword/cog.py:16:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/ngword/cog.py:42:0",

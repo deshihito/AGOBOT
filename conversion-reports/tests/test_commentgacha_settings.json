@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 675,
  "full": 589,
- "partial": 50,
+ "partial": 51,
  "unsupported": [
-  {
-   "src": "tests/test_commentgacha_settings.py:21:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_commentgacha_settings.py:27:0",
    "node": "Import",
@@ -241,6 +235,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:21:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_commentgacha_settings.py:77:16",

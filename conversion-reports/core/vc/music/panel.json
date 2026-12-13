@@ -4,31 +4,13 @@
  "to": "rust",
  "total": 451,
  "full": 380,
- "partial": 21,
+ "partial": 24,
  "unsupported": [
-  {
-   "src": "core/vc/music/panel.py:1:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/vc/music/panel.py:2:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, wrap_panel_view"
-  },
-  {
-   "src": "core/vc/music/panel.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/panel.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/vc/music/panel.py:9:0",
@@ -308,6 +290,24 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/vc/music/panel.py:1:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/vc/music/panel.py:3:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/vc/music/panel.py:4:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
   {
    "src": "core/vc/music/panel.py:5:0",
    "node": "Import",

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 473,
  "full": 401,
- "partial": 47,
+ "partial": 48,
  "unsupported": [
-  {
-   "src": "core/support/server_assist/features/applications.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/support/server_assist/features/applications.py:14:0",
    "node": "Import",
@@ -181,6 +175,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `uuid` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/applications.py:10:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/server_assist/features/applications.py:18:0",

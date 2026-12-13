@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 409,
  "full": 338,
- "partial": 26,
+ "partial": 27,
  "unsupported": [
-  {
-   "src": "tests/test_visibility_public.py:19:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_visibility_public.py:27:4",
    "node": "Function",
@@ -289,6 +283,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_visibility_public.py:19:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_visibility_public.py:24:0",

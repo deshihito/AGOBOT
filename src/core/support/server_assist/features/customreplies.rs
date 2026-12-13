@@ -98,6 +98,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -129,7 +154,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -3758,7 +3783,7 @@ impl std::fmt::Display for __XlateModal {
 
 // typing import (Any) (erased)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/customreplies.py:10:0)
+// import discord (subset mapped)
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/support/server_assist/features/customreplies.py:12:0)
@@ -4207,7 +4232,7 @@ pub async fn _grant_role(guild: &Value, author: &Value, role_id: &Value) {
             }
         }
     }
-    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/customreplies.py:177:4)
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/customreplies.py:177:4)
 }
 
 pub async fn _add_reaction(message: &Value, reaction: &Value) {
@@ -4224,7 +4249,7 @@ pub async fn _add_reaction(message: &Value, reaction: &Value) {
     }) {
         return;
     }
-    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/customreplies.py:190:4)
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/customreplies.py:190:4)
 }
 
 pub async fn on_message(cog: &Value, message: &Value) {
@@ -4329,7 +4354,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     );
     (_grant_role(guild, author, __get(&reply.clone().unwrap(), "role_id"))).await;
     (_add_reaction(message, __get(&reply.clone().unwrap(), "reaction"))).await;
-    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/customreplies.py:224:4)
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/customreplies.py:224:4)
 }
 
 #[derive(Clone)]

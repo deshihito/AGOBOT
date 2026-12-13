@@ -43,6 +43,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -74,7 +99,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -2513,7 +2538,7 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: import `traceback` has no Rust mapping (core/support/panel_v2.py:7:0)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/panel_v2.py:9:0)
+// import discord (subset mapped)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -2828,7 +2853,7 @@ impl PanelLayoutView {
         if message.is_none() {
             return;
         }
-        // UNIMPLEMENTED: except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/panel_v2.py:179:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/panel_v2.py:179:8)
     }
     // UNIMPLEMENTED: class variable `_OWN_NAMES` has no determinable type (core/support/panel_v2.py:193:4)
     // UNIMPLEMENTED: function `__setattr__` has unannotated parameter(s): name, value (core/support/panel_v2.py:195:4)
@@ -2950,9 +2975,9 @@ pub fn as_embed_v2(embed: Option<__XlateEmbed>) -> EmbedLayoutView {
     EmbedLayoutView::new(embed)
 }
 
-// UNIMPLEMENTED: function `edit_panel_v2` has unannotated parameter(s): interaction, files (core/support/panel_v2.py:335:0)
+// UNIMPLEMENTED: function `edit_panel_v2` has unannotated parameter(s): interaction (core/support/panel_v2.py:335:0)
 
-// UNIMPLEMENTED: function `edit_message_v2` has unannotated parameter(s): message, files (core/support/panel_v2.py:363:0)
+// UNIMPLEMENTED: function `edit_message_v2` has unannotated parameter(s): message (core/support/panel_v2.py:363:0)
 
 pub fn as_panel_v2(panel: __XlateView) -> PanelLayoutView {
     PanelLayoutView::new(panel)

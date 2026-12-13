@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 1255,
  "full": 1173,
- "partial": 44,
+ "partial": 45,
  "unsupported": [
-  {
-   "src": "tests/test_server_analytics.py:20:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_analytics.py:39:0",
    "node": "Function",
@@ -271,6 +265,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_server_analytics.py:20:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_server_analytics.py:29:0",

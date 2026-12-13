@@ -4,26 +4,8 @@
  "to": "rust",
  "total": 859,
  "full": 790,
- "partial": 20,
+ "partial": 23,
  "unsupported": [
-  {
-   "src": "core/game/hub/cog.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/hub/cog.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/hub/cog.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/game/hub/cog.py:29:0",
    "node": "Import",
@@ -319,6 +301,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/cog.py:12:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/hub/cog.py:13:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/hub/cog.py:14:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/hub/cog.py:37:0",

@@ -4,25 +4,13 @@
  "to": "rust",
  "total": 514,
  "full": 448,
- "partial": 36,
+ "partial": 38,
  "unsupported": [
-  {
-   "src": "core/game/janken/cog.py:24:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/game/janken/cog.py:28:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
-  },
-  {
-   "src": "core/game/janken/cog.py:31:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/game/janken/cog.py:52:0",
@@ -223,6 +211,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/janken/cog.py:24:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/janken/cog.py:31:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/janken/cog.py:35:0",

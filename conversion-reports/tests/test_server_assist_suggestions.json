@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 483,
  "full": 420,
- "partial": 46,
+ "partial": 47,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_suggestions.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_suggestions.py:44:20",
    "node": "Call",
@@ -133,6 +127,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_suggestions.py:15:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_server_assist_suggestions.py:29:30",

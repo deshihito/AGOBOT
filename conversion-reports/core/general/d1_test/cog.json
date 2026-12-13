@@ -4,20 +4,8 @@
  "to": "rust",
  "total": 96,
  "full": 84,
- "partial": 2,
+ "partial": 4,
  "unsupported": [
-  {
-   "src": "core/general/d1_test/cog.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `aiohttp` has no Rust mapping"
-  },
-  {
-   "src": "core/general/d1_test/cog.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/general/d1_test/cog.py:29:12",
    "node": "AsyncWith",
@@ -79,6 +67,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/d1_test/cog.py:3:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/d1_test/cog.py:4:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   }
  ],
  "llm_filled": 0,

@@ -4,25 +4,13 @@
  "to": "rust",
  "total": 156,
  "full": 118,
- "partial": 20,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_cog_loading.py:7:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `importlib.util` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_cog_loading.py:25:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_cog_loading.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "tests/test_cog_loading.py:47:8",
@@ -133,6 +121,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_cog_loading.py:25:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_cog_loading.py:26:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_cog_loading.py:34:0",

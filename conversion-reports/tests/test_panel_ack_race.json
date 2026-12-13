@@ -2,16 +2,10 @@
  "source": "tests/test_panel_ack_race.py",
  "from": "python",
  "to": "rust",
- "total": 382,
- "full": 307,
- "partial": 34,
+ "total": 380,
+ "full": 305,
+ "partial": 35,
  "unsupported": [
-  {
-   "src": "tests/test_panel_ack_race.py:23:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_panel_ack_race.py:56:29",
    "node": "Starred",
@@ -265,6 +259,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:23:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_panel_ack_race.py:37:4",

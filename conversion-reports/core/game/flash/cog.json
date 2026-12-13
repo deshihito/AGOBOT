@@ -4,20 +4,8 @@
  "to": "rust",
  "total": 63,
  "full": 55,
- "partial": 3,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "core/game/flash/cog.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/flash/cog.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/game/flash/cog.py:19:2",
    "node": "Function",
@@ -49,6 +37,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/flash/cog.py:3:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/flash/cog.py:4:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/flash/cog.py:104:2",

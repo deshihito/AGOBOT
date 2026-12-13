@@ -2,16 +2,10 @@
  "source": "tests/test_ticket.py",
  "from": "python",
  "to": "rust",
- "total": 641,
- "full": 603,
- "partial": 26,
+ "total": 639,
+ "full": 601,
+ "partial": 27,
  "unsupported": [
-  {
-   "src": "tests/test_ticket.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_ticket.py:13:0",
    "node": "Import",
@@ -85,6 +79,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_ticket.py:11:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_ticket.py:24:0",

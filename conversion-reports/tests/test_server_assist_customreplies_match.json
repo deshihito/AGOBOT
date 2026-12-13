@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 448,
  "full": 422,
- "partial": 24,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_server_assist_customreplies_match.py:97:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `get_role` has unannotated parameter(s): role_id"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:150:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
   }
  ],
  "partial_notes": [
@@ -115,6 +109,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies_match.py:150:8",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_server_assist_customreplies_match.py:152:12",

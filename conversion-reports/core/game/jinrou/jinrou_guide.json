@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 233,
  "full": 220,
- "partial": 7,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/jinrou/jinrou_guide.py:9:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `urllib.parse` has no Rust mapping"
-  },
-  {
-   "src": "core/game/jinrou/jinrou_guide.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
   },
   {
    "src": "core/game/jinrou/jinrou_guide.py:73:0",
@@ -44,6 +38,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/game/jinrou/jinrou_guide.py:11:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
   {
    "src": "core/game/jinrou/jinrou_guide.py:26:0",
    "node": "AnnAssign",

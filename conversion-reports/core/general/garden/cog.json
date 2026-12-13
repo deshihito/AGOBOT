@@ -2,22 +2,10 @@
  "source": "core/general/garden/cog.py",
  "from": "python",
  "to": "rust",
- "total": 470,
- "full": 439,
- "partial": 7,
+ "total": 486,
+ "full": 456,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "core/general/garden/cog.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/garden/cog.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/general/garden/cog.py:20:0",
    "node": "Import",
@@ -47,12 +35,6 @@
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/general/garden/cog.py:109:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function image_file: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/garden/cog.py:120:21",
@@ -175,6 +157,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/garden/cog.py:15:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/garden/cog.py:16:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/general/garden/cog.py:23:0",

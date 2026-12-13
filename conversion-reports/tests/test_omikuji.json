@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 1743,
  "full": 1623,
- "partial": 68,
+ "partial": 69,
  "unsupported": [
   {
    "src": "tests/test_omikuji.py:37:4",
@@ -16,7 +16,7 @@
    "src": "tests/test_omikuji.py:65:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (name, pools) escape into enclosing scope"
   },
   {
    "src": "tests/test_omikuji.py:138:8",
@@ -305,12 +305,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.omikuji.cog` has unresolved symbol(s): OmikujiCog"
-  },
-  {
-   "src": "tests/test_omikuji.py:624:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "tests/test_omikuji.py:626:8",
@@ -655,6 +649,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:624:8",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_omikuji.py:21:15",

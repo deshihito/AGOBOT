@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 52,
  "full": 46,
- "partial": 4,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "core/general/prompt_view.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/general/prompt_view.py:40:8",
    "node": "Try",
@@ -25,6 +19,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/prompt_view.py:12:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/general/prompt_view.py:14:0",

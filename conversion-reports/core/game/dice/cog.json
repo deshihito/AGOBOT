@@ -4,20 +4,8 @@
  "to": "rust",
  "total": 102,
  "full": 92,
- "partial": 5,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "core/game/dice/cog.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/dice/cog.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/game/dice/cog.py:43:0",
    "node": "Function",
@@ -49,6 +37,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/dice/cog.py:8:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/dice/cog.py:9:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/dice/cog.py:16:0",

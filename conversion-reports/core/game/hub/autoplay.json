@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 281,
  "full": 254,
- "partial": 20,
+ "partial": 21,
  "unsupported": [
-  {
-   "src": "core/game/hub/autoplay.py:36:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `aiohttp` has no Rust mapping"
-  },
   {
    "src": "core/game/hub/autoplay.py:64:0",
    "node": "Function",
@@ -85,6 +79,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:36:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/hub/autoplay.py:38:0",

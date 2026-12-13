@@ -2,22 +2,10 @@
  "source": "core/game/hoshi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 153,
- "full": 136,
- "partial": 8,
+ "total": 188,
+ "full": 169,
+ "partial": 12,
  "unsupported": [
-  {
-   "src": "core/game/hoshi/cog.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/hoshi/cog.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/game/hoshi/cog.py:17:0",
    "node": "Import",
@@ -25,10 +13,10 @@
    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
   },
   {
-   "src": "core/game/hoshi/cog.py:58:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function board_file: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/hoshi/cog.py:62:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/hoshi/cog.py:72:4",
@@ -81,6 +69,18 @@
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/hoshi/cog.py:13:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/hoshi/cog.py:14:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
    "src": "core/game/hoshi/cog.py:21:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -109,6 +109,18 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/hoshi/cog.py:60:26",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/hoshi/cog.py:60:57",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   }
  ],
  "llm_filled": 0,

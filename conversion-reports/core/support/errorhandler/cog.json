@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 419,
  "full": 370,
- "partial": 6,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "core/support/errorhandler/cog.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/support/errorhandler/cog.py:17:0",
    "node": "Import",
@@ -255,8 +249,8 @@
   {
    "src": "core/support/errorhandler/cog.py:195:8",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/errorhandler/cog.py:201:4",
@@ -277,6 +271,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `uuid` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:16:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/errorhandler/cog.py:23:0",

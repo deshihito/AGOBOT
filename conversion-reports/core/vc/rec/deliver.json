@@ -2,9 +2,9 @@
  "source": "core/vc/rec/deliver.py",
  "from": "python",
  "to": "rust",
- "total": 214,
- "full": 175,
- "partial": 15,
+ "total": 218,
+ "full": 182,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/vc/rec/deliver.py:9:0",
@@ -31,22 +31,10 @@
    "reason": "import `scipy.signal` has no Rust mapping"
   },
   {
-   "src": "core/vc/rec/deliver.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
    "src": "core/vc/rec/deliver.py:16:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.opus` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/vc/rec/deliver.py:18:0",
@@ -89,24 +77,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_send_recording` has unannotated parameter(s): ctx, guild, audio, elapsed, headline"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:104:8",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `files` has an unsupported type annotation"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:122:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:122:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.File` has no rule"
   },
   {
    "src": "core/vc/rec/deliver.py:132:15",
@@ -207,6 +177,18 @@
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/vc/rec/deliver.py:15:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:17:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
    "src": "core/vc/rec/deliver.py:26:0",
    "node": "Import",
    "rule": "project-import",
@@ -222,7 +204,7 @@
    "src": "core/vc/rec/deliver.py:102:4",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type of `build_files` inferred as `(Vec<String>, Vec<(String, i64)>)`"
+   "reason": "return type of `build_files` inferred as `(Vec<__XlateDiscordFile>, Vec<(String, i64)>)`"
   },
   {
    "src": "core/vc/rec/deliver.py:107:8",

@@ -125,7 +125,7 @@ impl __XlateLogger {
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/optout_ui.py:16:0)
+// import discord (subset mapped)
 
 // project import `core.general` resolved via crate::
 

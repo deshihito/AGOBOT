@@ -2,16 +2,10 @@
  "source": "core/support/log_viewer/cog.py",
  "from": "python",
  "to": "rust",
- "total": 201,
- "full": 167,
- "partial": 10,
+ "total": 205,
+ "full": 175,
+ "partial": 11,
  "unsupported": [
-  {
-   "src": "core/support/log_viewer/cog.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/support/log_viewer/cog.py:5:0",
    "node": "Import",
@@ -73,18 +67,6 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/support/log_viewer/cog.py:89:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/log_viewer/cog.py:89:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.File` has no rule"
-  },
-  {
    "src": "core/support/log_viewer/cog.py:108:18",
    "node": "MethodCall",
    "rule": "py-discord-cog",
@@ -95,18 +77,6 @@
    "node": "MethodCall",
    "rule": "py-discord-cog",
    "reason": "discord transport method .send() is unsupported"
-  },
-  {
-   "src": "core/support/log_viewer/cog.py:117:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/log_viewer/cog.py:117:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.File` has no rule"
   },
   {
    "src": "core/support/log_viewer/cog.py:121:22",
@@ -169,6 +139,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:4:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/log_viewer/cog.py:8:0",

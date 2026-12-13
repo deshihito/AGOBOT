@@ -2,8 +2,8 @@
  "source": "tests/test_blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 579,
- "full": 534,
+ "total": 591,
+ "full": 551,
  "partial": 28,
  "unsupported": [
   {
@@ -49,43 +49,13 @@
    "reason": "method `_view` has unannotated parameter `cog`"
   },
   {
-   "src": "tests/test_blackjack_image.py:151:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:152:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_blackjack_image.py:154:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_blackjack_image.py:170:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:183:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_blackjack_image.py:185:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:198:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

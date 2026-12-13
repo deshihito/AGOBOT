@@ -4,20 +4,8 @@
  "to": "rust",
  "total": 50,
  "full": 36,
- "partial": 7,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "core/support/panel_recovery/cog.py:39:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/panel_recovery/cog.py:40:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/support/panel_recovery/cog.py:71:0",
    "node": "Function",
@@ -61,6 +49,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/panel_recovery/cog.py:39:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/support/panel_recovery/cog.py:40:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/panel_recovery/cog.py:44:0",

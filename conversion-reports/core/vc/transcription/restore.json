@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 56,
  "full": 29,
- "partial": 10,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/vc/transcription/restore.py:3:0",
@@ -25,28 +25,10 @@
    "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "core/vc/transcription/restore.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `aiohttp` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/transcription/restore.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
    "src": "core/vc/transcription/restore.py:14:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.opus` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/transcription/restore.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/vc/transcription/restore.py:16:0",
@@ -151,6 +133,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/transcription/restore.py:12:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/vc/transcription/restore.py:13:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/vc/transcription/restore.py:15:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/vc/transcription/restore.py:31:0",

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 417,
  "full": 373,
- "partial": 13,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "tests/test_shinkei_flow.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_shinkei_flow.py:11:0",
    "node": "Import",
@@ -211,6 +205,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_shinkei_flow.py:9:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_shinkei_flow.py:24:8",

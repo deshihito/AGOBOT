@@ -4,25 +4,13 @@
  "to": "rust",
  "total": 654,
  "full": 595,
- "partial": 23,
+ "partial": 25,
  "unsupported": [
-  {
-   "src": "core/game/wordle/cog.py:22:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/game/wordle/cog.py:24:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): original_response_or_none, safe_delete"
-  },
-  {
-   "src": "core/game/wordle/cog.py:25:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/game/wordle/cog.py:44:0",
@@ -259,6 +247,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/wordle/cog.py:22:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/wordle/cog.py:25:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/wordle/cog.py:29:0",

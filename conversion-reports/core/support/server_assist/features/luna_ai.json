@@ -2,16 +2,10 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3419,
- "full": 3170,
- "partial": 115,
+ "total": 3423,
+ "full": 3179,
+ "partial": 116,
  "unsupported": [
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:44:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `aiohttp` has no Rust mapping"
-  },
   {
    "src": "core/support/server_assist/features/luna_ai.py:45:0",
    "node": "Import",
@@ -31,18 +25,6 @@
    "reason": "statement AsyncFor is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:263:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:263:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `aiohttp.ClientTimeout` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:264:4",
    "node": "AsyncWith",
    "rule": null,
@@ -53,18 +35,6 @@
    "node": "Global",
    "rule": "py-global",
    "reason": "global variable has no statically known type/initial value"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:363:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:363:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `aiohttp.ClientTimeout` has no rule"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:364:4",
@@ -681,14 +651,14 @@
   {
    "src": "core/support/server_assist/features/luna_ai.py:1656:4",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1665:4",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1671:0",
@@ -705,8 +675,8 @@
   {
    "src": "core/support/server_assist/features/luna_ai.py:1805:4",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1815:29",
@@ -721,16 +691,10 @@
    "reason": "function _get_or_create_webhook: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1860:4",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `aiohttp.ClientError` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1897:25",
-   "node": "MethodCall",
+   "src": "core/support/server_assist/features/luna_ai.py:1862:8",
+   "node": "AsyncWith",
    "rule": null,
-   "reason": "method `none` has no rule"
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1904:7",
@@ -747,8 +711,8 @@
   {
    "src": "core/support/server_assist/features/luna_ai.py:1909:8",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1927:26",
@@ -889,6 +853,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:44:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:55:0",

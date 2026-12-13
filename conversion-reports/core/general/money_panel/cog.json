@@ -4,25 +4,13 @@
  "to": "rust",
  "total": 95,
  "full": 69,
- "partial": 11,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/general/money_panel/cog.py:32:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `inspect` has no Rust mapping"
-  },
-  {
-   "src": "core/general/money_panel/cog.py:40:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/money_panel/cog.py:41:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/general/money_panel/cog.py:45:0",
@@ -133,6 +121,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:40:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:41:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/general/money_panel/cog.py:58:0",

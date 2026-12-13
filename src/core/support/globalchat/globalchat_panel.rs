@@ -124,7 +124,7 @@ impl __XlateLogger {
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/globalchat/globalchat_panel.py:15:0)
+// import discord (subset mapped)
 
 pub use crate::core::support::embeds::we;
 

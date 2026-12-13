@@ -8,7 +8,7 @@
 
 // UNIMPLEMENTED: import `typing` has runtime use (Callable, Union) and is not erased (core/support/public_share.py:10:0)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/public_share.py:12:0)
+// import discord (subset mapped)
 
 // UNIMPLEMENTED: class PublicShareView: inheritance from discord.ui.View is not supported in v1 (core/support/public_share.py:17:0)
 

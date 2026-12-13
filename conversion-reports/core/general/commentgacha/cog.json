@@ -2,21 +2,15 @@
  "source": "core/general/commentgacha/cog.py",
  "from": "python",
  "to": "rust",
- "total": 406,
- "full": 359,
- "partial": 35,
+ "total": 402,
+ "full": 355,
+ "partial": 36,
  "unsupported": [
   {
    "src": "core/general/commentgacha/cog.py:34:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/commentgacha/cog.py:35:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/general/commentgacha/cog.py:88:4",
@@ -109,6 +103,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/commentgacha/cog.py:35:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/general/commentgacha/cog.py:41:0",

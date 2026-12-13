@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 1128,
  "full": 1012,
- "partial": 66,
+ "partial": 67,
  "unsupported": [
-  {
-   "src": "tests/test_safety_money.py:25:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_safety_money.py:33:0",
    "node": "Import",
@@ -238,7 +232,7 @@
    "src": "tests/test_safety_money.py:452:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (args, modal, interaction, cog, kwargs) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (modal, cog, interaction, args, kwargs) escape into enclosing scope"
   },
   {
    "src": "tests/test_safety_money.py:468:8",
@@ -349,6 +343,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_safety_money.py:25:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_safety_money.py:44:0",

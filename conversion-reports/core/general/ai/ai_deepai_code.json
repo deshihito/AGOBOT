@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 748,
- "full": 692,
- "partial": 32,
+ "full": 698,
+ "partial": 33,
  "unsupported": [
-  {
-   "src": "core/general/ai/ai_deepai_code.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `aiohttp` has no Rust mapping"
-  },
   {
    "src": "core/general/ai/ai_deepai_code.py:94:8",
    "node": "Try",
@@ -67,18 +61,6 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/ai/ai_deepai_code.py:390:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:390:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `aiohttp.ClientTimeout` has no rule"
-  },
-  {
    "src": "core/general/ai/ai_deepai_code.py:391:4",
    "node": "AsyncWith",
    "rule": null,
@@ -89,18 +71,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:432:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:432:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `aiohttp.ClientTimeout` has no rule"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:433:4",
@@ -137,18 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:45:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/ai/ai_deepai_code.py:45:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `aiohttp.ClientTimeout` has no rule"
   }
  ],
  "partial_notes": [
@@ -181,6 +139,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:26:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:28:0",

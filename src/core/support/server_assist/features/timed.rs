@@ -67,6 +67,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -98,7 +123,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -945,6 +970,62 @@ impl __XlateDatetime {
             None => base,
         }
     }
+    fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
+        let time = match timespec {
+            "hours" => format!("{:02}", self.hour),
+
+            "minutes" => format!("{:02}:{:02}", self.hour, self.minute),
+
+            "seconds" => format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second),
+
+            "milliseconds" => format!(
+                "{:02}:{:02}:{:02}.{:03}",
+                self.hour,
+                self.minute,
+                self.second,
+                self.microsecond / 1000
+            ),
+
+            "microseconds" => format!(
+                "{:02}:{:02}:{:02}.{:06}",
+                self.hour, self.minute, self.second, self.microsecond
+            ),
+
+            "auto" => {
+                if self.microsecond != 0 {
+                    format!(
+                        "{:02}:{:02}:{:02}.{:06}",
+                        self.hour, self.minute, self.second, self.microsecond
+                    )
+                } else {
+                    format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second)
+                }
+            }
+
+            _ => __xlate_raise(
+                "ValueError",
+                format!("Unknown timespec value: {}", timespec),
+            ),
+        };
+
+        let base = format!(
+            "{:04}-{:02}-{:02}{}{}",
+            self.date.year, self.date.month, self.date.day, sep, time
+        );
+
+        match self.offset_min {
+            Some(off) => {
+                let sign = if off < 0 { '-' } else { '+' };
+
+                let a = off.abs();
+
+                format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
+            }
+
+            None => base,
+        }
+    }
+
     fn date(&self) -> __XlateDate {
         self.date
     }
@@ -3696,7 +3777,7 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: import `zoneinfo` has no Rust mapping (core/support/server_assist/features/timed.py:11:0)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/timed.py:13:0)
+// import discord (subset mapped)
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/support/server_assist/features/timed.py:15:0)
@@ -4166,7 +4247,7 @@ pub async fn send_due(guild: &Value, current: &Value, mut now: Option<__XlateDat
             Some(16777215),
             None,
         );
-        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/timed.py:179:8)
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/timed.py:179:8)
         sent_ids.push(__str_of(&__get(&schedule, "id")));
     }
     if !(!(sent_ids).is_empty()) {
@@ -4293,7 +4374,7 @@ pub async fn send_due_reminders(guild: &Value, current: &Value, mut now: Option<
             Some(16777215),
             None,
         );
-        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/timed.py:231:8)
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/timed.py:231:8)
         done_ids.push(__str_of(&__get(&reminder, "id")));
     }
     if !(!(done_ids).is_empty()) {
@@ -5104,7 +5185,55 @@ pub fn build_view(cog: &Value, guild_id: i64) -> TimedSettingsView {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: except handler for unmodeled exception `ZoneInfoNotFoundError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/timed.py:32:0)
+        __xlate_install_exc_hook();
+        let mut __try_ret_20: Option<()> = None;
+        let mut __try_pend_21: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_19 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut TIMEZONE = ZoneInfo(
+                    std::env::var(&"TIMED_TIMEZONE").unwrap_or_else(|_| "Asia/Tokyo".to_string()),
+                );
+                None
+            }));
+        match __try_res_19 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_20 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ZoneInfoNotFoundError") {
+                        let __h_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                let mut TIMEZONE = ();
+                                None
+                            },
+                        ));
+                        match __h_res_22 {
+                            Ok(__hr) => {
+                                __try_ret_20 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_21 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_21 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_21 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_21 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_20 {
+            return;
+        }
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -33,8 +33,8 @@
   {
    "src": "core/general/ai/coder_service.py:108:4",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/general/ai/coder_service.py:116:13",

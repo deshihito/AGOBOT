@@ -65,6 +65,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -96,7 +121,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -1133,7 +1158,7 @@ pub fn sns_epoch(value: Option<String>) -> Option<i64> {
 }
 
 pub fn parse_youtube_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
-    // UNIMPLEMENTED: except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/sns.py:207:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (root) escape into enclosing scope (core/support/sns.py:207:4)
     let mut name = root.findtext("a:author/a:name") || root.findtext("a:title").strip();
     let mut items: Vec<SnsItem> = Vec::<SnsItem>::new();
     for entry in root.findall("a:entry", _SNS_NS) {
@@ -1188,7 +1213,7 @@ pub fn sns_youtube_kind_allowed(item: SnsItem, settings: &Value) -> bool {
 }
 
 pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
-    // UNIMPLEMENTED: except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/sns.py:250:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (root) escape into enclosing scope (core/support/sns.py:250:4)
     let mut channel_title = _sns_text(root.findtext("channel/title"));
     let mut items: Vec<SnsItem> = Vec::<SnsItem>::new();
     for node in root.iter("item") {
@@ -1263,7 +1288,7 @@ pub fn normalize_rss_url(raw: String) -> String {
 }
 
 pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
-    // UNIMPLEMENTED: except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/sns.py:290:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (root) escape into enclosing scope (core/support/sns.py:290:4)
     if root.tag.endswith("}feed") || root.tag == "feed" {
         let mut title = root.findtext("a:title") || !("").is_empty().strip();
         let mut items: Vec<SnsItem> = Vec::<SnsItem>::new();

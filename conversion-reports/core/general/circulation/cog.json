@@ -4,20 +4,8 @@
  "to": "rust",
  "total": 433,
  "full": 398,
- "partial": 13,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "core/general/circulation/cog.py:33:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/circulation/cog.py:34:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/general/circulation/cog.py:38:0",
    "node": "Import",
@@ -175,6 +163,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/cog.py:33:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/circulation/cog.py:34:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/general/circulation/cog.py:65:0",

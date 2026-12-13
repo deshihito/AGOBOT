@@ -7,6 +7,15 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -54,6 +63,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -85,7 +119,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -3488,75 +3522,136 @@ pub fn read_snapshot(
     Vec<(String, String, Value)>,
     Vec<(String, String, bool, Value)>,
 ) {
-    // UNIMPLEMENTED: except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically) (tools/import_bot_kv_json.py:36:4)
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    let mut document: Value = serde_json::Value::Null;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<(
+            Vec<(String, String, Value)>,
+            Vec<(String, String, bool, Value)>,
+        )> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(Vec<(String, String, Value)>, Vec<(String, String, bool, Value)>)> {
+            document = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(path).unwrap()).unwrap();
+            None
+        }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "OSError|json.JSONDecodeError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(Vec<(String, String, Value)>, Vec<(String, String, bool, Value)>)> {
+                            let exc: String = __exc.msg.clone();
+                            { eprintln!("{}", format!("Cannot read valid JSON snapshot: {}", path.display())); std::process::exit(1); }
+                            None
+                        }));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    if !(document.is_object()) {
         {
             eprintln!("{}", "Snapshot root must be a JSON object");
             std::process::exit(1);
         }
     }
     let mut normal: Vec<(String, String, Value)> = Vec::<(String, String, Value)>::new();
-    for (namespace, records) in document.iter() {
+    for (namespace, records) in document.as_object().unwrap().iter() {
         if namespace == "__pending__" {
             continue;
         }
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        if !(records.is_object()) {
             {
                 eprintln!(
                     "{}",
                     format!(
                         "Namespace {} must contain a JSON object",
-                        format!("{:?}", namespace)
+                        __xlate_repr_str(&namespace)
                     )
                 );
                 std::process::exit(1);
             }
         }
-        normal.extend(records.items().into_iter().filter_map(|__comp_item| {
-            let (key, value) = __comp_item.clone();
-            Some((format!("{}", namespace), format!("{}", key), value))
-        }));
+        normal.extend(
+            records
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
+                .cloned()
+                .filter_map(|__comp_item| {
+                    let (key, value) = __comp_item.clone();
+                    Some((format!("{}", namespace), format!("{}", key), value))
+                }),
+        );
     }
     let mut pending_ops: Vec<(String, String, bool, Value)> =
         Vec::<(String, String, bool, Value)>::new();
-    let mut pending_root = document.get(
+    let mut pending_root = __get_or(
+        &document,
         "__pending__",
         serde_json::Value::Object(vec![].into_iter().collect()),
     );
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    if !(pending_root.is_object()) {
         {
             eprintln!("{}", "__pending__ must contain a JSON object");
             std::process::exit(1);
         }
     }
-    for (namespace, records) in pending_root.iter() {
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    for (namespace, records) in pending_root.as_object().unwrap().iter() {
+        if !(records.is_object()) {
             {
                 eprintln!(
                     "{}",
                     format!(
                         "Pending namespace {} must contain a JSON object",
-                        format!("{:?}", namespace)
+                        __xlate_repr_str(&namespace)
                     )
                 );
                 std::process::exit(1);
             }
         }
-        for (key, item) in records.iter() {
-            if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        for (key, item) in records.as_object().unwrap().iter() {
+            if !(item.is_object()) {
                 {
                     eprintln!(
                         "{}",
                         format!(
                             "Pending item {}/{} must contain a JSON object",
-                            format!("{:?}", namespace),
-                            format!("{:?}", key)
+                            __xlate_repr_str(&namespace),
+                            __xlate_repr_str(&key)
                         )
                     );
                     std::process::exit(1);
                 }
             }
-            if item.get("deleted") == true {
+            if __get(&item, "deleted") == true {
                 pending_ops.push({
                     let __t = ((format!("{}", namespace), format!("{}", key), true, ()));
                     (__t.0, __t.1, __t.2, {
@@ -3564,12 +3659,15 @@ pub fn read_snapshot(
                         serde_json::Value::Null
                     })
                 });
-            } else if item.contains(&"value") {
+            } else if item.get("value").is_some() {
                 pending_ops.push((
                     format!("{}", namespace),
                     format!("{}", key),
                     false,
-                    item["value"],
+                    (item)
+                        .get("value")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "value")))
+                        .clone(),
                 ));
             } else {
                 {
@@ -3577,8 +3675,8 @@ pub fn read_snapshot(
                         "{}",
                         format!(
                             "Pending item {}/{} has no value or delete marker",
-                            format!("{:?}", namespace),
-                            format!("{:?}", key)
+                            __xlate_repr_str(&namespace),
+                            __xlate_repr_str(&key)
                         )
                     );
                     std::process::exit(1);

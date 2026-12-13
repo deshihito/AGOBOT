@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 221,
  "full": 193,
- "partial": 7,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/support/localization/cog.py:4:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/localization/cog.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/support/localization/cog.py:8:0",
@@ -139,6 +133,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/localization/cog.py:5:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/localization/cog.py:10:0",

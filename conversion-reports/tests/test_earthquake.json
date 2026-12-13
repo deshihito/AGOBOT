@@ -2,8 +2,8 @@
  "source": "tests/test_earthquake.py",
  "from": "python",
  "to": "rust",
- "total": 1079,
- "full": 998,
+ "total": 1099,
+ "full": 1032,
  "partial": 35,
  "unsupported": [
   {
@@ -83,90 +83,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_earthquake.py:158:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_earthquake.py:158:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `plan_posts` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:161:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_earthquake.py:161:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `plan_posts` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:167:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_earthquake.py:167:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `plan_posts` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:173:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_earthquake.py:173:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `plan_posts` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:184:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_earthquake.py:184:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `plan_posts` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:192:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_earthquake.py:192:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `plan_posts` has no rule"
-  },
-  {
-   "src": "tests/test_earthquake.py:201:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_earthquake.py:201:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `prune_state` has no rule"
   },
   {
    "src": "tests/test_earthquake.py:230:4",

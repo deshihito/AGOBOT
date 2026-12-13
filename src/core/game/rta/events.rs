@@ -133,11 +133,11 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `statistics` has no Rust mapping (core/game/rta/events.py:11:0)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/rta/events.py:12:0)
+// import discord (subset mapped)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/rta/events.py:13:0)
+// import discord (subset mapped)
 
-// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/rta/events.py:14:0)
+// import discord.ext (subset mapped)
 
 // project import `core` resolved via crate::
 

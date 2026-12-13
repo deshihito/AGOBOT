@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 11,
  "full": 4,
- "partial": 3,
+ "partial": 4,
  "unsupported": [
-  {
-   "src": "core/general/attachment_wait.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/general/attachment_wait.py:18:0",
    "node": "Class",
@@ -43,6 +37,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/attachment_wait.py:13:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/general/attachment_wait.py:15:0",

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 408,
  "full": 367,
- "partial": 25,
+ "partial": 26,
  "unsupported": [
-  {
-   "src": "core/support/server_assist/features/warnings.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/support/server_assist/features/warnings.py:15:0",
    "node": "Import",
@@ -45,8 +39,8 @@
   {
    "src": "core/support/server_assist/features/warnings.py:124:4",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:143:0",
@@ -133,6 +127,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `uuid` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:11:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:19:0",

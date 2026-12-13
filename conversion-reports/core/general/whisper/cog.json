@@ -4,20 +4,8 @@
  "to": "rust",
  "total": 42,
  "full": 34,
- "partial": 2,
+ "partial": 4,
  "unsupported": [
-  {
-   "src": "core/general/whisper/cog.py:1:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/whisper/cog.py:2:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/general/whisper/cog.py:13:0",
    "node": "Class",
@@ -44,6 +32,18 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/whisper/cog.py:1:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/whisper/cog.py:2:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
   {
    "src": "core/general/whisper/cog.py:3:0",
    "node": "Import",

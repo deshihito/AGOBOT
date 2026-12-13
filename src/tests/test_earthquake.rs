@@ -56,6 +56,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -87,7 +112,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -1311,6 +1336,62 @@ impl __XlateDatetime {
             None => base,
         }
     }
+    fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
+        let time = match timespec {
+            "hours" => format!("{:02}", self.hour),
+
+            "minutes" => format!("{:02}:{:02}", self.hour, self.minute),
+
+            "seconds" => format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second),
+
+            "milliseconds" => format!(
+                "{:02}:{:02}:{:02}.{:03}",
+                self.hour,
+                self.minute,
+                self.second,
+                self.microsecond / 1000
+            ),
+
+            "microseconds" => format!(
+                "{:02}:{:02}:{:02}.{:06}",
+                self.hour, self.minute, self.second, self.microsecond
+            ),
+
+            "auto" => {
+                if self.microsecond != 0 {
+                    format!(
+                        "{:02}:{:02}:{:02}.{:06}",
+                        self.hour, self.minute, self.second, self.microsecond
+                    )
+                } else {
+                    format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second)
+                }
+            }
+
+            _ => __xlate_raise(
+                "ValueError",
+                format!("Unknown timespec value: {}", timespec),
+            ),
+        };
+
+        let base = format!(
+            "{:04}-{:02}-{:02}{}{}",
+            self.date.year, self.date.month, self.date.day, sep, time
+        );
+
+        match self.offset_min {
+            Some(off) => {
+                let sign = if off < 0 { '-' } else { '+' };
+
+                let a = off.abs();
+
+                format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
+            }
+
+            None => base,
+        }
+    }
+
     fn date(&self) -> __XlateDate {
         self.date
     }
@@ -9212,9 +9293,12 @@ impl PlanPostsTest {
         )
     }
     pub fn test_prompt_alone_does_not_post_then_destination_posts_once(&mut self) {
-        let (mut posts, mut state) = feed.plan_posts(
+        let (mut posts, mut state) = crate::core::support::earthquake::feed::plan_posts(
             self._events(vec![serde_json::Value::String(("ScalePrompt").to_string())]),
             serde_json::Value::Object(vec![].into_iter().collect()),
+            self.now,
+            false,
+            __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -9229,11 +9313,14 @@ impl PlanPostsTest {
             self.__base.long_message,
             None,
         );
-        let (mut posts, mut state) = feed.plan_posts(
+        let (mut posts, mut state) = crate::core::support::earthquake::feed::plan_posts(
             self._events(vec![serde_json::Value::String(
                 ("ScaleAndDestination").to_string(),
             )]),
             state,
+            self.now,
+            false,
+            __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((posts).len() as i64) as i128),
@@ -9247,9 +9334,12 @@ impl PlanPostsTest {
             self.__base.long_message,
             None,
         );
-        let (mut posts, mut state) = feed.plan_posts(
+        let (mut posts, mut state) = crate::core::support::earthquake::feed::plan_posts(
             self._events(vec![serde_json::Value::String(("DetailScale").to_string())]),
             state,
+            self.now,
+            false,
+            __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -9267,9 +9357,12 @@ impl PlanPostsTest {
     }
     pub fn test_baseline_never_posts(&mut self) {
         let mut events = self._events(vec![serde_json::Value::String(("DetailScale").to_string())]);
-        let (mut posts, mut state) = feed.plan_posts(
+        let (mut posts, mut state) = crate::core::support::earthquake::feed::plan_posts(
             events,
             serde_json::Value::Object(vec![].into_iter().collect()),
+            self.now,
+            true,
+            __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -9322,9 +9415,12 @@ impl PlanPostsTest {
             (),
             551,
         )]);
-        let (mut posts, mut _state) = feed.plan_posts(
+        let (mut posts, mut _state) = crate::core::support::earthquake::feed::plan_posts(
             events,
             serde_json::Value::Object(vec![].into_iter().collect()),
+            self.now,
+            false,
+            __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -9353,9 +9449,12 @@ impl PlanPostsTest {
             (),
             551,
         )]);
-        let (mut posts, mut _state) = feed.plan_posts(
+        let (mut posts, mut _state) = crate::core::support::earthquake::feed::plan_posts(
             events,
             serde_json::Value::Object(vec![].into_iter().collect()),
+            self.now,
+            false,
+            __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -9419,7 +9518,11 @@ impl PlanPostsTest {
             .into_iter()
             .collect(),
         );
-        let mut pruned = feed.prune_state(state);
+        let mut pruned = crate::core::support::earthquake::feed::prune_state(
+            state,
+            self.now,
+            __XlateTimedelta::from_parts(0, 0, 0, 0, 0, 48, 0),
+        );
         __xlate_assert_eq(
             __xlate_py_list_of(__xlate_py_from_json(&(pruned))),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("b").to_string())]),

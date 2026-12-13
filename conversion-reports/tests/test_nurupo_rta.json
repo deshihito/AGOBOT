@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 1362,
  "full": 1187,
- "partial": 83,
+ "partial": 84,
  "unsupported": [
-  {
-   "src": "tests/test_nurupo_rta.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_nurupo_rta.py:29:0",
    "node": "Import",
@@ -595,6 +589,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:26:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_nurupo_rta.py:34:0",

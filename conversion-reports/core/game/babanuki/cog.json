@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 327,
  "full": 279,
- "partial": 13,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "core/game/babanuki/cog.py:20:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/game/babanuki/cog.py:22:0",
    "node": "Import",
@@ -23,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
-  },
-  {
-   "src": "core/game/babanuki/cog.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/game/babanuki/cog.py:46:0",
@@ -241,6 +229,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:20:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:26:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/babanuki/cog.py:29:0",

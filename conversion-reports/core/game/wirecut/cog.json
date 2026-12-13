@@ -2,22 +2,10 @@
  "source": "core/game/wirecut/cog.py",
  "from": "python",
  "to": "rust",
- "total": 324,
- "full": 287,
- "partial": 11,
+ "total": 330,
+ "full": 294,
+ "partial": 13,
  "unsupported": [
-  {
-   "src": "core/game/wirecut/cog.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:19:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/game/wirecut/cog.py:22:0",
    "node": "Import",
@@ -47,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:68:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function board_file: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/wirecut/cog.py:84:0",
@@ -181,6 +163,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:18:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:19:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/wirecut/cog.py:27:0",

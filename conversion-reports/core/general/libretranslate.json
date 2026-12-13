@@ -2,33 +2,15 @@
  "source": "core/general/libretranslate.py",
  "from": "python",
  "to": "rust",
- "total": 65,
- "full": 53,
- "partial": 4,
+ "total": 73,
+ "full": 63,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "core/general/libretranslate.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `aiohttp` has no Rust mapping"
-  },
-  {
-   "src": "core/general/libretranslate.py:19:23",
-   "node": "Call",
+   "src": "core/general/libretranslate.py:32:12",
+   "node": "AsyncWith",
    "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/libretranslate.py:19:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `aiohttp.ClientTimeout` has no rule"
-  },
-  {
-   "src": "core/general/libretranslate.py:31:8",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `aiohttp.ClientError` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/general/libretranslate.py:41:51",
@@ -49,10 +31,10 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/libretranslate.py:47:8",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `aiohttp.ClientError` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "src": "core/general/libretranslate.py:48:12",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -61,6 +43,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/libretranslate.py:7:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/general/libretranslate.py:14:0",

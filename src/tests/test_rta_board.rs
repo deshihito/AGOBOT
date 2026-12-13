@@ -54,6 +54,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -85,7 +110,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -5335,7 +5360,7 @@ pub fn make_view(
     __XlateNamespace,
     crate::core::game::rta::views::RtaBoardView,
 ) {
-    // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_rta_board.py:26:4)
+    // import discord (subset mapped)
     // UNIMPLEMENTED: project import `core.game.rta.views` has unresolved symbol(s): RtaBoardView (tests/test_rta_board.py:27:4)
     let mut cog = __XlateNamespace::new(vec![(
         "build_rta_board".to_string(),
@@ -5445,7 +5470,7 @@ impl RtaBoardStructureTest {
         __errs
     }
     pub fn test_no_service_select(&mut self) {
-        // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_rta_board.py:50:8)
+        // import discord (subset mapped)
         let (mut _cog, mut view) = make_view(HashMap::new());
         let mut selects = view
             .clone()
@@ -5474,7 +5499,7 @@ impl RtaBoardStructureTest {
                 serde_json::to_value(&(true)).unwrap(),
             ),
         ]));
-        // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_rta_board.py:60:8)
+        // import discord (subset mapped)
         let mut buttons = view
             .clone()
             .get_children()

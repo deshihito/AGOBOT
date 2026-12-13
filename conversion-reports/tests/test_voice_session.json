@@ -2,22 +2,10 @@
  "source": "tests/test_voice_session.py",
  "from": "python",
  "to": "rust",
- "total": 1145,
- "full": 971,
- "partial": 38,
+ "total": 1167,
+ "full": 994,
+ "partial": 39,
  "unsupported": [
-  {
-   "src": "tests/test_voice_session.py:27:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_voice_session.py:39:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `guild_permissions` has no usable type annotation (from the __init__ parameter)"
-  },
   {
    "src": "tests/test_voice_session.py:47:0",
    "node": "Function",
@@ -859,6 +847,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_voice_session.py:27:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_voice_session.py:63:0",

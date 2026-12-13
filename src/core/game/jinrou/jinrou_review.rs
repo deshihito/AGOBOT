@@ -5,7 +5,7 @@
 //! - 名前は ``game.players`` の Member から取るので、グローバル（複数サーバー）のゲームでも
 //!   ゲームのチャンネルのサーバーにいない人の名前が出せる。
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/jinrou/jinrou_review.py:9:0)
+// import discord (subset mapped)
 
 pub use crate::core::support::emojis::JINROU;
 pub use crate::core::support::emojis::LOUPE;

@@ -91,6 +91,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -122,7 +147,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -937,7 +962,120 @@ pub fn _http_json(
             serde_json::to_value(&("application/x-www-form-urlencoded")).unwrap();
     }
     let mut req = urllib.request.Request(url);
-    // UNIMPLEMENTED: except handler for unmodeled exception `urllib.error.HTTPError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/web/app.py:95:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<(i64, Value)> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
+                // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/web/app.py:96:8)
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "urllib.error.HTTPError") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<(i64, Value)> {
+                                let exc: String = __exc.msg.clone();
+                                let mut raw = exc.read().decode("utf-8");
+                                {
+                                    __xlate_install_exc_hook();
+                                    let mut __try_ret_9: Option<(i64, Value)> = None;
+                                    let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> =
+                                        None;
+                                    let __try_res_8 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
+                                            return Some((
+                                                exc.code,
+                                                serde_json::from_str::<serde_json::Value>(
+                                                    &raw || !("{}").is_empty(),
+                                                )
+                                                .unwrap(),
+                                            ));
+                                            None
+                                        }),
+                                    );
+                                    match __try_res_8 {
+                                        Ok(__r) => {
+                                            if __r.is_some() {
+                                                __try_ret_9 = __r;
+                                            } else {
+                                            }
+                                        }
+                                        Err(__payload) => {
+                                            if let Some(__exc) =
+                                                __payload.downcast_ref::<__XlateExc>()
+                                            {
+                                                let __exc = __exc.clone();
+                                                if __xlate_exc_matches(
+                                                    &__exc,
+                                                    "json.JSONDecodeError",
+                                                ) {
+                                                    let __h_res_11 = std::panic::catch_unwind(
+                                                        std::panic::AssertUnwindSafe(
+                                                            || -> Option<(i64, Value)> {
+                                                                return Some((exc.code, serde_json::Value::Object(vec![(("raw").to_string(), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null })].into_iter().collect())));
+                                                                None
+                                                            },
+                                                        ),
+                                                    );
+                                                    match __h_res_11 {
+                                                        Ok(__hr) => {
+                                                            __try_ret_9 = __hr;
+                                                        }
+                                                        Err(__hp) => {
+                                                            __try_pend_10 = Some(__hp);
+                                                        }
+                                                    }
+                                                } else {
+                                                    __try_pend_10 = Some(__payload);
+                                                }
+                                            } else {
+                                                __try_pend_10 = Some(__payload);
+                                            }
+                                        }
+                                    }
+                                    if let Some(__p) = __try_pend_10 {
+                                        std::panic::resume_unwind(__p);
+                                    }
+                                    if let Some(__v) = __try_ret_9 {
+                                        return Some(__v);
+                                    }
+                                }
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
     unreachable!();
 }
 
@@ -1179,7 +1317,60 @@ impl WebApp {
             let mut result_path = self.data.join("jobs").join(&jid).join("result.json");
             let mut result = serde_json::Value::Object(vec![].into_iter().collect());
             if result_path.exists() {
-                // UNIMPLEMENTED: except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/web/app.py:264:16)
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_13: Option<()> = None;
+                    let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_12 =
+                        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            result = serde_json::from_str::<serde_json::Value>(
+                                &std::fs::read_to_string(&result_path).unwrap(),
+                            )
+                            .unwrap();
+                            None
+                        }));
+                    match __try_res_12 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_13 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "json.JSONDecodeError") {
+                                    let __h_res_15 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                            result = serde_json::Value::Object(
+                                                vec![].into_iter().collect(),
+                                            );
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_15 {
+                                        Ok(__hr) => {
+                                            __try_ret_13 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_14 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_14 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_14 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_14 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_13 {
+                        return;
+                    }
+                }
             }
             if __get(&result, "status").as_str() == Some("completed") {
                 self.store.update_job(
@@ -1438,17 +1629,17 @@ pub fn serve(port: i64) {
     );
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<()> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 =
+        let mut __try_ret_17: Option<()> = None;
+        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_16 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 server.serve_forever();
                 None
             }));
-        match __try_res_4 {
+        match __try_res_16 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_5 = __r;
+                    __try_ret_17 = __r;
                 } else {
                 }
             }
@@ -1456,32 +1647,32 @@ pub fn serve(port: i64) {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "KeyboardInterrupt") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 app._stop = true;
                                 None
                             },
                         ));
-                        match __h_res_7 {
+                        match __h_res_19 {
                             Ok(__hr) => {
-                                __try_ret_5 = __hr;
+                                __try_ret_17 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
+                                __try_pend_18 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_18 = Some(__payload);
                     }
                 } else {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_18 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_6 {
+        if let Some(__p) = __try_pend_18 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_5 {
+        if let Some(__v) = __try_ret_17 {
             return;
         }
     }

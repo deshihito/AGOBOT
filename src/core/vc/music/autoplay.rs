@@ -55,6 +55,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -86,7 +111,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -1421,14 +1446,14 @@ impl __XlatePattern {
     }
 }
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/autoplay.py:1:0)
+// import discord (subset mapped)
 
 pub use crate::core::support::panel_v2::as_embed_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, wrap_panel_view (core/vc/music/autoplay.py:2:0)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/autoplay.py:3:0)
+// import discord (subset mapped)
 
-// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/music/autoplay.py:4:0)
+// import discord.ext (subset mapped)
 
 // import asyncio (mapped)
 
@@ -1746,7 +1771,7 @@ impl AutoplayMixin {
     }
     // UNIMPLEMENTED: function `_candidate_to_queue_track` has unannotated parameter(s): candidate (core/vc/music/autoplay.py:263:4)
     pub async fn _autoplay_prefetch(&self, guild_id: i64) {
-        // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.CancelledError` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/music/autoplay.py:282:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/music/autoplay.py:282:8)
     }
     // UNIMPLEMENTED: function `_fetch_related_tracks` has unannotated parameter(s): state (core/vc/music/autoplay.py:299:4)
     // UNIMPLEMENTED: function _extract_flat_entries: return type annotation has no Rust equivalent in v1 (core/vc/music/autoplay.py:363:4)

@@ -4,31 +4,13 @@
  "to": "rust",
  "total": 101,
  "full": 88,
- "partial": 4,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/general/judgement/cog.py:4:0",
    "node": "Import",
    "rule": "py-import-typing",
    "reason": "import `typing` has runtime use (Literal) and is not erased"
-  },
-  {
-   "src": "core/general/judgement/cog.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/judgement/cog.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/judgement/cog.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/general/judgement/cog.py:9:0",
@@ -79,6 +61,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/judgement/cog.py:6:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/judgement/cog.py:7:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/judgement/cog.py:8:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/general/judgement/cog.py:24:0",

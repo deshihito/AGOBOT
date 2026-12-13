@@ -2,22 +2,10 @@
  "source": "core/general/items/cog.py",
  "from": "python",
  "to": "rust",
- "total": 698,
- "full": 632,
- "partial": 19,
+ "total": 713,
+ "full": 648,
+ "partial": 21,
  "unsupported": [
-  {
-   "src": "core/general/items/cog.py:21:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/items/cog.py:22:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/general/items/cog.py:26:0",
    "node": "Import",
@@ -143,12 +131,6 @@
    "node": "Try",
    "rule": "py-try-await",
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "core/general/items/cog.py:338:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function panel_files: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/items/cog.py:352:4",
@@ -313,6 +295,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/items/cog.py:21:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/items/cog.py:22:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/general/items/cog.py:39:0",

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 479,
  "full": 424,
- "partial": 17,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/support/panel_v2.py:5:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `traceback` has no Rust mapping"
-  },
-  {
-   "src": "core/support/panel_v2.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
   },
   {
    "src": "core/support/panel_v2.py:46:7",
@@ -129,8 +123,8 @@
   {
    "src": "core/support/panel_v2.py:179:8",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/panel_v2.py:193:4",
@@ -196,13 +190,13 @@
    "src": "core/support/panel_v2.py:335:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `edit_panel_v2` has unannotated parameter(s): interaction, files"
+   "reason": "function `edit_panel_v2` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/panel_v2.py:363:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `edit_message_v2` has unannotated parameter(s): message, files"
+   "reason": "function `edit_message_v2` has unannotated parameter(s): message"
   },
   {
    "src": "core/support/panel_v2.py:374:0",
@@ -247,6 +241,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/panel_v2.py:9:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/panel_v2.py:11:0",

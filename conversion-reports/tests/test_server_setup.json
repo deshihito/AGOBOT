@@ -2,16 +2,10 @@
  "source": "tests/test_server_setup.py",
  "from": "python",
  "to": "rust",
- "total": 1073,
- "full": 959,
- "partial": 53,
+ "total": 1074,
+ "full": 970,
+ "partial": 54,
  "unsupported": [
-  {
-   "src": "tests/test_server_setup.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_setup.py:33:4",
    "node": "Function",
@@ -91,18 +85,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_server_setup.py:155:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_setup.py:155:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.Permissions` has no rule"
-  },
-  {
    "src": "tests/test_server_setup.py:156:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -125,18 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_server_setup.py:167:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_setup.py:167:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.Permissions` has no rule"
   },
   {
    "src": "tests/test_server_setup.py:168:8",
@@ -203,18 +173,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_setup.py:229:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_setup.py:229:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.Permissions` has no rule"
   },
   {
    "src": "tests/test_server_setup.py:235:23",
@@ -347,30 +305,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_setup.py:23:6",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `all` has no rule"
-  },
-  {
-   "src": "tests/test_server_setup.py:24:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `none` has no rule"
-  },
-  {
-   "src": "tests/test_server_setup.py:25:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_setup.py:25:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.Permissions` has no rule"
   }
  ],
  "partial_notes": [
@@ -409,6 +343,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_server_setup.py:15:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_server_setup.py:28:0",

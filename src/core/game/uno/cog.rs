@@ -52,6 +52,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -83,7 +108,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -3408,7 +3433,7 @@ impl std::fmt::Display for __XlateInteraction {
     }
 }
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/uno/cog.py:1:0)
+// import discord (subset mapped)
 
 // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): cached_display_name (core/game/uno/cog.py:2:0)
 
@@ -3423,7 +3448,7 @@ pub use crate::core::game::hub::game_v2::GAME_MSG_NOT_YOUR_TURN;
 
 // project import `core.game.uno` resolved via crate::
 
-// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/uno/cog.py:7:0)
+// import discord.ext (subset mapped)
 
 // project import `core.game.hub` resolved via crate::
 
@@ -3787,7 +3812,7 @@ impl Uno {
                 game.active_view = ();
             }
             if game.active_panel_message {
-                // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/game/uno/cog.py:927:16)
+                // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/uno/cog.py:927:16)
             }
             // UNIMPLEMENTED: statement Delete is not supported in v1 (core/game/uno/cog.py:931:12)
             self._clear_snapshot(channel_id);

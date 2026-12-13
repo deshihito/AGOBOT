@@ -4,25 +4,13 @@
  "to": "rust",
  "total": 137,
  "full": 104,
- "partial": 17,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_vc_hub_panel_fallback.py:9:0",
    "node": "Import",
    "rule": "py-import-types",
    "reason": "import `types` has runtime use (types) and is not erased"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:22:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:23:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:33:0",
@@ -127,6 +115,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:22:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:23:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:52:14",

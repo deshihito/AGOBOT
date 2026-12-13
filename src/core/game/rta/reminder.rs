@@ -137,9 +137,9 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/rta/reminder.py:12:0)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/rta/reminder.py:13:0)
+// import discord (subset mapped)
 
-// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/rta/reminder.py:14:0)
+// import discord.ext (subset mapped)
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/rta/reminder.py:15:0)
 

@@ -39,6 +39,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -70,7 +95,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -1099,13 +1124,13 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/vc/hub.py:13:0)
+// import aiohttp (subset mapped)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/hub.py:14:0)
+// import discord (subset mapped)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/hub.py:15:0)
+// import discord (subset mapped)
 
-// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/hub.py:16:0)
+// import discord.ext (subset mapped)
 
 pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::VOL;
@@ -1230,7 +1255,7 @@ impl VoiceHub {
     // UNIMPLEMENTED: function `voice_global_rooms` has unannotated parameter(s): interaction (core/vc/hub.py:220:4)
     pub async fn vc(&self, interaction: __XlateInteraction) {
         let mut deferred = true;
-        // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/hub.py:264:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/hub.py:264:8)
         let mut history_specs = vec![];
         if todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported").is_some() {
             // project import `core.support` resolved via crate::

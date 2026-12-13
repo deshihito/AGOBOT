@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/app.py",
  "from": "python",
  "to": "rust",
- "total": 523,
- "full": 441,
- "partial": 51,
+ "total": 554,
+ "full": 466,
+ "partial": 54,
  "unsupported": [
   {
    "src": "code-harness/harness/web/app.py:33:0",
@@ -61,10 +61,34 @@
    "reason": "method `Request` has no rule"
   },
   {
-   "src": "code-harness/harness/web/app.py:95:4",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `urllib.error.HTTPError` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "src": "code-harness/harness/web/app.py:96:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:99:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:99:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:99:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `decode` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:103:37",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "code-harness/harness/web/app.py:107:50",
@@ -101,12 +125,6 @@
    "node": "Delete",
    "rule": null,
    "reason": "statement Delete is not supported in v1"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:264:16",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
    "src": "code-harness/harness/web/app.py:284:12",
@@ -379,6 +397,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:265:40",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
   },
   {
    "src": ":0:0",

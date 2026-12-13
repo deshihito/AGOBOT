@@ -2,16 +2,10 @@
  "source": "tests/test_server_assist_panel_refresh.py",
  "from": "python",
  "to": "rust",
- "total": 334,
- "full": 293,
- "partial": 31,
+ "total": 332,
+ "full": 291,
+ "partial": 32,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_panel_refresh.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_panel_refresh.py:50:4",
    "node": "Function",
@@ -91,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_panel_refresh.py:15:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_server_assist_panel_refresh.py:47:4",

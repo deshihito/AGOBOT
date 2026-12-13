@@ -2,16 +2,10 @@
  "source": "core/support/server_assist/features/stats.py",
  "from": "python",
  "to": "rust",
- "total": 317,
- "full": 285,
- "partial": 17,
+ "total": 315,
+ "full": 283,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "core/support/server_assist/features/stats.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/support/server_assist/features/stats.py:13:0",
    "node": "Import",
@@ -57,8 +51,8 @@
   {
    "src": "core/support/server_assist/features/stats.py:130:8",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `discord.RateLimited` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/server_assist/features/stats.py:154:10",
@@ -115,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/stats.py:9:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/server_assist/features/stats.py:16:0",

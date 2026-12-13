@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 51,
  "full": 25,
- "partial": 12,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/vc/rec/restore.py:9:0",
@@ -41,12 +41,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.opus` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/rec/restore.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/vc/rec/restore.py:18:0",
@@ -145,6 +139,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/restore.py:17:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/vc/rec/restore.py:26:0",

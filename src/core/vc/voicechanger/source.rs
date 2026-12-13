@@ -125,7 +125,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/voicechanger/source.py:7:0)
 
-// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/voicechanger/source.py:8:0)
+// import discord.ext (subset mapped)
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/voicechanger/source.py:9:0)
 

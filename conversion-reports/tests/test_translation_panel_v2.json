@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 298,
- "full": 253,
- "partial": 20,
+ "full": 255,
+ "partial": 21,
  "unsupported": [
-  {
-   "src": "tests/test_translation_panel_v2.py:23:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_translation_panel_v2.py:24:0",
    "node": "Import",
@@ -143,18 +137,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:35:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:35:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.MessageFlags` has no rule"
   }
  ],
  "partial_notes": [
@@ -163,6 +145,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_translation_panel_v2.py:23:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_translation_panel_v2.py:38:0",

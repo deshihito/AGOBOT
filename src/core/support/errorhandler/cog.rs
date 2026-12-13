@@ -69,6 +69,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -100,7 +125,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -1388,7 +1413,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // typing import (Optional) (erased)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/errorhandler/cog.py:16:0)
+// import discord (subset mapped)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/errorhandler/cog.py:17:0)
 
@@ -1777,7 +1802,7 @@ impl ErrorHandler {
         if message.is_none() {
             return;
         }
-        // UNIMPLEMENTED: except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/errorhandler/cog.py:195:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/errorhandler/cog.py:195:8)
     }
     // UNIMPLEMENTED: function `on_app_command_error` has unannotated parameter(s): interaction (core/support/errorhandler/cog.py:201:4)
 }

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 92,
  "full": 74,
- "partial": 5,
+ "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_round2_money.py:15:8",
@@ -55,12 +55,6 @@
    "reason": "project import `cogs.general` has unresolved symbol(s): MoneyPanelView"
   },
   {
-   "src": "tests/test_nav_opt_round2_money.py:47:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
    "src": "tests/test_nav_opt_round2_money.py:53:8",
    "node": "Call",
    "rule": null,
@@ -103,6 +97,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nav_opt_round2_money.py:47:8",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_nav_opt_round2_money.py:49:15",

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 678,
  "full": 602,
- "partial": 17,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "tests/test_game_hub.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_game_hub.py:8:0",
    "node": "Import",
@@ -58,7 +52,7 @@
    "src": "tests/test_game_hub.py:105:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (key, heading, command) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (command, key, heading) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:122:8",
@@ -106,7 +100,7 @@
    "src": "tests/test_game_hub.py:142:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (back, back_panel, rules, message, labels, inter) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (back_panel, labels, inter, message, rules, back) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:164:59",
@@ -202,7 +196,7 @@
    "src": "tests/test_game_hub.py:206:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (message, g, user) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (user, g, message) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:221:14",
@@ -238,7 +232,7 @@
    "src": "tests/test_game_hub.py:233:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (inter, message) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (message, inter) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:242:14",
@@ -367,6 +361,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_game_hub.py:6:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_game_hub.py:73:4",

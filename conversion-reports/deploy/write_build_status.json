@@ -2,8 +2,8 @@
  "source": "deploy/write_build_status.py",
  "from": "python",
  "to": "rust",
- "total": 295,
- "full": 260,
+ "total": 294,
+ "full": 261,
  "partial": 25,
  "unsupported": [
   {
@@ -11,18 +11,6 @@
    "node": "Starred",
    "rule": "py-starred",
    "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "deploy/write_build_status.py:102:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "deploy/write_build_status.py:102:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
   },
   {
    "src": "deploy/write_build_status.py:106:4",

@@ -212,11 +212,11 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `statistics` has no Rust mapping (core/game/rta/types.py:11:0)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/rta/types.py:12:0)
+// import discord (subset mapped)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/rta/types.py:13:0)
+// import discord (subset mapped)
 
-// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/rta/types.py:14:0)
+// import discord.ext (subset mapped)
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/rta/types.py:15:0)
 

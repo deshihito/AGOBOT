@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 326,
  "full": 294,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_coordinate_order.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_coordinate_order.py:17:0",
    "node": "Function",
@@ -157,6 +151,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_coordinate_order.py:14:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_coordinate_order.py:36:0",

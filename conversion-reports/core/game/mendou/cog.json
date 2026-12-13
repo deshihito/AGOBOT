@@ -2,22 +2,10 @@
  "source": "core/game/mendou/cog.py",
  "from": "python",
  "to": "rust",
- "total": 262,
- "full": 233,
- "partial": 12,
+ "total": 349,
+ "full": 307,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "core/game/mendou/cog.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/mendou/cog.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/game/mendou/cog.py:20:0",
    "node": "Import",
@@ -79,10 +67,88 @@
    "reason": "function `_run` has unannotated parameter(s): channel, state"
   },
   {
-   "src": "core/game/mendou/cog.py:223:4",
+   "src": "core/game/mendou/cog.py:225:23",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/game/mendou/cog.py:230:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "core/game/mendou/cog.py:232:8",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function _panel: return type annotation has no Rust equivalent in v1"
+   "reason": "function `on_hand` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/mendou/cog.py:245:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_pass` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/mendou/cog.py:250:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_peek` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/mendou/cog.py:257:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_accept_true` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/mendou/cog.py:260:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_accept_false` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/mendou/cog.py:263:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_pass_on` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/mendou/cog.py:271:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/mendou/cog.py:273:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/mendou/cog.py:277:12",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/mendou/cog.py:279:12",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/mendou/cog.py:281:12",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/mendou/cog.py:283:12",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
   },
   {
    "src": "core/game/mendou/cog.py:287:4",
@@ -127,6 +193,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/mendou/cog.py:16:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/mendou/cog.py:17:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/mendou/cog.py:24:0",

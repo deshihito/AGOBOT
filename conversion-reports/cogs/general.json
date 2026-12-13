@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 357,
  "full": 344,
- "partial": 7,
+ "partial": 8,
  "unsupported": [
   {
    "src": "cogs/general.py:57:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `importlib` has no Rust mapping"
-  },
-  {
-   "src": "cogs/general.py:60:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "cogs/general.py:72:0",
@@ -49,6 +43,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "cogs/general.py:60:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "cogs/general.py:62:0",

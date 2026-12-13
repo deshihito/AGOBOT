@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 447,
  "full": 388,
- "partial": 37,
+ "partial": 39,
  "unsupported": [
   {
    "src": "core/vc/music/common.py:1:0",
@@ -17,18 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
-  },
-  {
-   "src": "core/vc/music/common.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/common.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/vc/music/common.py:10:0",
@@ -140,6 +128,18 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/vc/music/common.py:4:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/vc/music/common.py:5:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
   {
    "src": "core/vc/music/common.py:6:0",
    "node": "Import",

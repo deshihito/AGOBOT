@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 359,
  "full": 324,
- "partial": 25,
+ "partial": 26,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_stickyroles.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_stickyroles.py:35:4",
    "node": "Function",
@@ -91,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_stickyroles.py:15:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_server_assist_stickyroles.py:32:4",

@@ -2,22 +2,10 @@
  "source": "tests/test_vc_feature_resume.py",
  "from": "python",
  "to": "rust",
- "total": 427,
- "full": 376,
- "partial": 35,
+ "total": 446,
+ "full": 396,
+ "partial": 36,
  "unsupported": [
-  {
-   "src": "tests/test_vc_feature_resume.py:30:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_vc_feature_resume.py:41:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `guild_permissions` has no usable type annotation (from the __init__ parameter)"
-  },
   {
    "src": "tests/test_vc_feature_resume.py:61:4",
    "node": "Function",
@@ -145,6 +133,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:30:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_vc_feature_resume.py:49:0",

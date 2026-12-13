@@ -123,7 +123,7 @@ impl __XlateLogger {
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/attachment_wait.py:13:0)
+// import discord (subset mapped)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

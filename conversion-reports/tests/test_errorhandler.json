@@ -2,16 +2,10 @@
  "source": "tests/test_errorhandler.py",
  "from": "python",
  "to": "rust",
- "total": 723,
- "full": 607,
- "partial": 32,
+ "total": 721,
+ "full": 606,
+ "partial": 33,
  "unsupported": [
-  {
-   "src": "tests/test_errorhandler.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_errorhandler.py:16:0",
    "node": "Import",
@@ -23,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_errorhandler.py:23:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `none` has no rule"
   },
   {
    "src": "tests/test_errorhandler.py:24:11",
@@ -547,6 +535,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_errorhandler.py:15:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_errorhandler.py:22:0",

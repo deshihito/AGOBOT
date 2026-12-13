@@ -143,7 +143,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/rec/sink.py:16:0)
 
-// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/rec/sink.py:17:0)
+// import discord.ext (subset mapped)
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/rec/sink.py:18:0)
 

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 483,
  "full": 404,
- "partial": 29,
+ "partial": 30,
  "unsupported": [
-  {
-   "src": "tests/test_music_panel_v2.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_music_panel_v2.py:17:0",
    "node": "Import",
@@ -313,6 +307,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:10:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_music_panel_v2.py:21:0",

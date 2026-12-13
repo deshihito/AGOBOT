@@ -39,6 +39,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -70,7 +95,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -7893,7 +7918,7 @@ impl LocalizationV2ViewTest {
         __errs
     }
     pub fn _layout(&mut self) -> (__XlateView, __XlateTextDisplay, __XlateButton) {
-        // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_localization.py:45:8)
+        // import discord (subset mapped)
         let mut view = {
             let __ui_10 = None;
             __XlateView::new_layout(__ui_10)
@@ -7932,7 +7957,7 @@ impl LocalizationV2ViewTest {
         );
     }
     pub fn test_section_accessory_button_is_translated(&mut self) {
-        // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_localization.py:65:8)
+        // import discord (subset mapped)
         let mut section = discord
             .ui
             .Section(__XlateTextDisplay::new("言語設定".to_string(), None));
@@ -7952,7 +7977,7 @@ impl LocalizationV2ViewTest {
         );
     }
     pub fn test_panel_v2_wrapper_text_is_translated(&mut self) {
-        // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_localization.py:80:8)
+        // import discord (subset mapped)
         use crate::core::support::panel_v2::as_panel_v2;
         let mut panel = {
             let __ui_16 = None;

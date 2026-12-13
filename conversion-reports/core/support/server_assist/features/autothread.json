@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 308,
  "full": 270,
- "partial": 19,
+ "partial": 20,
  "unsupported": [
-  {
-   "src": "core/support/server_assist/features/autothread.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/support/server_assist/features/autothread.py:13:0",
    "node": "Import",
@@ -139,6 +133,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:9:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/server_assist/features/autothread.py:16:0",

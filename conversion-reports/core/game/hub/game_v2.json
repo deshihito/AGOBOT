@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 326,
  "full": 305,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "core/game/hub/game_v2.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/game/hub/game_v2.py:72:16",
    "node": "MethodCall",
@@ -91,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/game_v2.py:18:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/hub/game_v2.py:29:0",

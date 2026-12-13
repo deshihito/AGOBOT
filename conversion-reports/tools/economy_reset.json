@@ -2,8 +2,8 @@
  "source": "tools/economy_reset.py",
  "from": "python",
  "to": "rust",
- "total": 684,
- "full": 603,
+ "total": 683,
+ "full": 604,
  "partial": 46,
  "unsupported": [
   {
@@ -119,18 +119,6 @@
    "node": "DictLit",
    "rule": "py-dict-unpack",
    "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tools/economy_reset.py:206:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/economy_reset.py:206:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
   },
   {
    "src": "tools/economy_reset.py:223:11",

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 47,
  "full": 21,
- "partial": 11,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/game/rta/clock.py:4:0",
@@ -29,24 +29,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `statistics` has no Rust mapping"
-  },
-  {
-   "src": "core/game/rta/clock.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/rta/clock.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/rta/clock.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/game/rta/clock.py:15:0",
@@ -139,6 +121,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/clock.py:12:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/rta/clock.py:13:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/rta/clock.py:14:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/rta/clock.py:17:0",

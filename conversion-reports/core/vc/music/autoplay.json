@@ -4,31 +4,13 @@
  "to": "rust",
  "total": 385,
  "full": 305,
- "partial": 21,
+ "partial": 24,
  "unsupported": [
-  {
-   "src": "core/vc/music/autoplay.py:1:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/vc/music/autoplay.py:2:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, wrap_panel_view"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/vc/music/autoplay.py:9:0",
@@ -345,8 +327,8 @@
   {
    "src": "core/vc/music/autoplay.py:282:8",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `asyncio.CancelledError` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/vc/music/autoplay.py:299:4",
@@ -362,6 +344,24 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/vc/music/autoplay.py:1:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:3:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:4:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
   {
    "src": "core/vc/music/autoplay.py:5:0",
    "node": "Import",

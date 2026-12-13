@@ -129,7 +129,7 @@ impl __XlateLogger {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/worldbox/link_panel.py:19:0)
+// import discord (subset mapped)
 
 // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): can_manage_guild (core/support/worldbox/link_panel.py:21:0)
 

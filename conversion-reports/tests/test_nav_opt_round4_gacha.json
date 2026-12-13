@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 79,
  "full": 64,
- "partial": 10,
+ "partial": 11,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_round4_gacha.py:17:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_nav_opt_round4_gacha.py:19:8",
    "node": "Import",
@@ -55,6 +49,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:17:8",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_nav_opt_round4_gacha.py:21:8",

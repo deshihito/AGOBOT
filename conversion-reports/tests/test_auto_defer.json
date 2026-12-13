@@ -2,16 +2,10 @@
  "source": "tests/test_auto_defer.py",
  "from": "python",
  "to": "rust",
- "total": 369,
- "full": 303,
- "partial": 24,
+ "total": 365,
+ "full": 299,
+ "partial": 25,
  "unsupported": [
-  {
-   "src": "tests/test_auto_defer.py:21:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_auto_defer.py:24:0",
    "node": "Import",
@@ -271,6 +265,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_auto_defer.py:21:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_auto_defer.py:36:0",

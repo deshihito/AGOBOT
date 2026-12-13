@@ -2,8 +2,8 @@
  "source": "core/general/story54.py",
  "from": "python",
  "to": "rust",
- "total": 300,
- "full": 281,
+ "total": 299,
+ "full": 283,
  "partial": 7,
  "unsupported": [
   {
@@ -59,24 +59,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `BytesIO` has no rule"
-  },
-  {
-   "src": "core/general/story54.py:165:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/story54.py:165:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `File` has no rule"
-  },
-  {
-   "src": "core/general/story54.py:166:14",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "mock call argument type cannot be proven for call recording"
   }
  ],
  "partial_notes": [

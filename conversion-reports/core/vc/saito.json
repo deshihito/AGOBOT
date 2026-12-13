@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 349,
  "full": 297,
- "partial": 16,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/vc/saito.py:5:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/saito.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/vc/saito.py:11:0",
@@ -224,6 +218,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/vc/saito.py:7:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
   {
    "src": "core/vc/saito.py:8:0",
    "node": "Import",

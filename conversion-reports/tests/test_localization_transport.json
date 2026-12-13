@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 173,
  "full": 132,
- "partial": 23,
+ "partial": 24,
  "unsupported": [
-  {
-   "src": "tests/test_localization_transport.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_localization_transport.py:17:8",
    "node": "With",
@@ -121,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_localization_transport.py:5:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_localization_transport.py:15:17",

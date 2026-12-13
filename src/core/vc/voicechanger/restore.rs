@@ -121,11 +121,11 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/voicechanger/restore.py:5:0)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/voicechanger/restore.py:6:0)
+// import discord (subset mapped)
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/voicechanger/restore.py:7:0)
 
-// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/voicechanger/restore.py:8:0)
+// import discord.ext (subset mapped)
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/voicechanger/restore.py:9:0)
 

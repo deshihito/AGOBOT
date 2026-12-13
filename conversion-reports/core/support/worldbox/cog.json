@@ -4,20 +4,8 @@
  "to": "rust",
  "total": 176,
  "full": 162,
- "partial": 4,
+ "partial": 6,
  "unsupported": [
-  {
-   "src": "core/support/worldbox/cog.py:19:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/worldbox/cog.py:20:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/support/worldbox/cog.py:45:25",
    "node": "Call",
@@ -73,6 +61,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/worldbox/cog.py:19:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/support/worldbox/cog.py:20:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/worldbox/cog.py:51:14",

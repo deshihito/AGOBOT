@@ -2,21 +2,15 @@
  "source": "tests/game_fakes.py",
  "from": "python",
  "to": "rust",
- "total": 376,
- "full": 313,
- "partial": 35,
+ "total": 374,
+ "full": 312,
+ "partial": 36,
  "unsupported": [
   {
    "src": "tests/game_fakes.py:12:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `contextlib` has no Rust mapping"
-  },
-  {
-   "src": "tests/game_fakes.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
   },
   {
    "src": "tests/game_fakes.py:38:0",
@@ -59,12 +53,6 @@
    "node": "Assign",
    "rule": "py-assign-chained",
    "reason": "chained assignment (`a = b = ...`) is unsupported"
-  },
-  {
-   "src": "tests/game_fakes.py:132:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `none` has no rule"
   },
   {
    "src": "tests/game_fakes.py:133:8",
@@ -211,6 +199,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/game_fakes.py:26:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/game_fakes.py:34:0",

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 195,
  "full": 147,
- "partial": 29,
+ "partial": 32,
  "unsupported": [
-  {
-   "src": "tests/test_rta_board.py:26:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_rta_board.py:27:4",
    "node": "Import",
@@ -23,12 +17,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_rta_board.py:50:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
   },
   {
    "src": "tests/test_rta_board.py:54:22",
@@ -47,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_rta_board.py:60:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
   },
   {
    "src": "tests/test_rta_board.py:63:22",
@@ -159,6 +141,12 @@
    "reason": "return type of `make_view` inferred as `(__XlateNamespace, RtaBoardView)`"
   },
   {
+   "src": "tests/test_rta_board.py:26:4",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
    "src": "tests/test_rta_board.py:29:10",
    "node": "Call",
    "rule": "py-import-types",
@@ -195,6 +183,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_rta_board.py:50:8",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
    "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
@@ -211,6 +205,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_rta_board.py:60:8",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_rta_board.py:62:18",

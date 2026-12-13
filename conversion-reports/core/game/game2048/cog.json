@@ -2,22 +2,10 @@
  "source": "core/game/game2048/cog.py",
  "from": "python",
  "to": "rust",
- "total": 46,
- "full": 34,
- "partial": 4,
+ "total": 52,
+ "full": 41,
+ "partial": 6,
  "unsupported": [
-  {
-   "src": "core/game/game2048/cog.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/game2048/cog.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/game/game2048/cog.py:20:0",
    "node": "Import",
@@ -35,12 +23,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/game2048/cog.py:33:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function board_file: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/game2048/cog.py:37:0",
@@ -67,6 +49,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/game2048/cog.py:16:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/game2048/cog.py:17:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/game2048/cog.py:29:19",

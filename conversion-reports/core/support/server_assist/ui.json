@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 136,
  "full": 124,
- "partial": 0,
+ "partial": 1,
  "unsupported": [
-  {
-   "src": "core/support/server_assist/ui.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "core/support/server_assist/ui.py:8:0",
    "node": "Import",
@@ -79,7 +73,14 @@
    "reason": "return type of `required_field` cannot be determined uniquely from its return statements"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/server_assist/ui.py:6:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

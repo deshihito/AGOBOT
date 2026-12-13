@@ -60,6 +60,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -91,7 +116,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -5516,7 +5541,7 @@ impl Drop for __XlatePatchGuard {
 
 // from unittest.mock import patch (mapped)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_panel_recovery.py:17:0)
+// import discord (subset mapped)
 
 // project import `cogs.support` resolved via crate::
 
@@ -6224,7 +6249,7 @@ impl FallbackTest {
             ),
         ];
         for (custom_id, module_name, class_name) in cases {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (panel_type, calls) escape into enclosing scope (tests/test_panel_recovery.py:233:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (calls, panel_type) escape into enclosing scope (tests/test_panel_recovery.py:233:12)
         }
     }
     pub async fn test_responded_interaction_is_left_alone(&mut self) {
@@ -6257,11 +6282,7 @@ impl FallbackTest {
         }
     }
     pub async fn test_non_component_is_ignored(&mut self) {
-        let mut interaction = make_interaction(
-            "panel:general:genre",
-            false,
-            discord.InteractionType.application_command,
-        );
+        let mut interaction = make_interaction("panel:general:genre", false, 2i64);
         let mut calls = (self.dispatch(interaction)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6307,10 +6328,7 @@ pub fn make_store_interaction(
     response: Option<RaisingResponse>,
 ) -> __XlateNamespace {
     __XlateNamespace::new(vec![
-        (
-            "type".to_string(),
-            serde_json::to_value(&(discord.InteractionType.component)).unwrap(),
-        ),
+        ("type".to_string(), serde_json::to_value(&(3i64)).unwrap()),
         (
             "data".to_string(),
             serde_json::Value::Object(

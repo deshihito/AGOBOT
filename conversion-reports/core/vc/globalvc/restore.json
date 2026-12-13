@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 67,
  "full": 39,
- "partial": 14,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/vc/globalvc/restore.py:2:0",
@@ -13,22 +13,10 @@
    "reason": "import `array` has no Rust mapping"
   },
   {
-   "src": "core/vc/globalvc/restore.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
    "src": "core/vc/globalvc/restore.py:14:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.opus` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/globalvc/restore.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/vc/globalvc/restore.py:16:0",
@@ -145,6 +133,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "core/vc/globalvc/restore.py:13:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/vc/globalvc/restore.py:15:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/vc/globalvc/restore.py:28:0",

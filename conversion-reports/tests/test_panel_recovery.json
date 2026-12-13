@@ -2,21 +2,15 @@
  "source": "tests/test_panel_recovery.py",
  "from": "python",
  "to": "rust",
- "total": 819,
- "full": 660,
- "partial": 85,
+ "total": 815,
+ "full": 656,
+ "partial": 86,
  "unsupported": [
   {
    "src": "tests/test_panel_recovery.py:10:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `importlib` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
   },
   {
    "src": "tests/test_panel_recovery.py:21:0",
@@ -226,7 +220,7 @@
    "src": "tests/test_panel_recovery.py:233:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (panel_type, calls) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (calls, panel_type) escape into enclosing scope"
   },
   {
    "src": "tests/test_panel_recovery.py:239:36",
@@ -475,6 +469,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:17:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_panel_recovery.py:34:0",

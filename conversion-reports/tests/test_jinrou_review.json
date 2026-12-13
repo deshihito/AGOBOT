@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 12,
  "full": 8,
- "partial": 0,
+ "partial": 1,
  "unsupported": [
-  {
-   "src": "tests/test_jinrou_review.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_jinrou_review.py:8:0",
    "node": "Import",
@@ -31,7 +25,14 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_jinrou_review.py:6:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

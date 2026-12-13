@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 1051,
  "full": 913,
- "partial": 94,
+ "partial": 95,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_applications.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_applications.py:48:20",
    "node": "Call",
@@ -301,6 +295,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:16:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_server_assist_applications.py:25:0",

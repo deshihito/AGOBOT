@@ -64,6 +64,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -95,7 +120,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -2615,7 +2640,7 @@ pub use crate::core::support::emojis::GAME;
 
 // typing import (Any) (erased)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/reactionroles.py:9:0)
+// import discord (subset mapped)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 pub use crate::core::support::messages::ROLE_HIERARCHY_ALREADY_SET;
@@ -2948,7 +2973,7 @@ pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
     {
         return { None };
     }
-    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/reactionroles.py:85:4)
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/reactionroles.py:85:4)
     unreachable!();
 }
 
@@ -3002,7 +3027,7 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
         if existing.contains(&emoji) {
             continue;
         }
-        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/reactionroles.py:100:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/reactionroles.py:100:8)
     }
     added
 }
@@ -3012,7 +3037,7 @@ pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
     if member.is_some() {
         return member;
     }
-    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/reactionroles.py:112:4)
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/reactionroles.py:112:4)
     unreachable!();
 }
 
@@ -3154,7 +3179,7 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
     if !(_role_allowed(guild, role)) {
         return;
     }
-    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/reactionroles.py:149:4)
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/reactionroles.py:149:4)
 }
 
 pub async fn on_raw_reaction_add(cog: &Value, payload: &Value) {

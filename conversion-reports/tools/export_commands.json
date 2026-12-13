@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 175,
  "full": 135,
- "partial": 24,
+ "partial": 26,
  "unsupported": [
   {
    "src": "tools/export_commands.py:15:0",
@@ -41,18 +41,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tools/export_commands.py:101:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tools/export_commands.py:102:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "tools/export_commands.py:106:15",
@@ -193,6 +181,18 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `load_offline_bot` inferred as `(__XlateBot, Value)`"
+  },
+  {
+   "src": "tools/export_commands.py:101:4",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tools/export_commands.py:102:4",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tools/export_commands.py:104:10",

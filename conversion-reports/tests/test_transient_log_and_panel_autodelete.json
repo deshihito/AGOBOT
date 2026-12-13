@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 447,
  "full": 370,
- "partial": 46,
+ "partial": 47,
  "unsupported": [
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:17:0",
    "node": "Import",
@@ -199,6 +193,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:14:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:34:0",

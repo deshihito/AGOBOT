@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 195,
  "full": 150,
- "partial": 20,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_judge_cog_collision.py:13:0",
@@ -23,18 +23,6 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "import `types` has runtime use (types) and is not erased"
-  },
-  {
-   "src": "tests/test_judge_cog_collision.py:33:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_judge_cog_collision.py:34:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "tests/test_judge_cog_collision.py:39:7",
@@ -175,6 +163,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:33:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:34:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_judge_cog_collision.py:37:0",

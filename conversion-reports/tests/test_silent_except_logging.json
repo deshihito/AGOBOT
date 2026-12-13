@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 681,
  "full": 577,
- "partial": 60,
+ "partial": 61,
  "unsupported": [
-  {
-   "src": "tests/test_silent_except_logging.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_silent_except_logging.py:29:0",
    "node": "Function",
@@ -112,7 +106,7 @@
    "src": "tests/test_silent_except_logging.py:132:8",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.assertLogs` (skipped, failed, affected) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.assertLogs` (failed, affected, skipped) escape into enclosing scope"
   },
   {
    "src": "tests/test_silent_except_logging.py:136:8",
@@ -277,6 +271,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:11:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_silent_except_logging.py:37:4",

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 1209,
  "full": 1161,
- "partial": 27,
+ "partial": 28,
  "unsupported": [
-  {
-   "src": "tests/test_sns_fxtwitter.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_sns_fxtwitter.py:15:0",
    "node": "Import",
@@ -151,6 +145,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sns_fxtwitter.py:13:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_sns_fxtwitter.py:32:0",

@@ -4,20 +4,8 @@
  "to": "rust",
  "total": 33,
  "full": 28,
- "partial": 0,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "core/general/ggrks/cog.py:1:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/ggrks/cog.py:2:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/general/ggrks/cog.py:3:0",
    "node": "Import",
@@ -37,7 +25,20 @@
    "reason": "discord transport method .send() is unsupported"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/ggrks/cog.py:1:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/general/ggrks/cog.py:2:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

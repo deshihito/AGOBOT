@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 463,
  "full": 409,
- "partial": 17,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "core/general/bg_cutout.py:25:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/general/bg_cutout.py:49:0",
    "node": "Function",
@@ -253,6 +247,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/bg_cutout.py:25:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/general/bg_cutout.py:27:0",

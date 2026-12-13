@@ -2,21 +2,15 @@
  "source": "core/support/server_assist/features/timed.py",
  "from": "python",
  "to": "rust",
- "total": 926,
- "full": 854,
- "partial": 40,
+ "total": 933,
+ "full": 860,
+ "partial": 42,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/timed.py:11:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `zoneinfo` has no Rust mapping"
-  },
-  {
-   "src": "core/support/server_assist/features/timed.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
   },
   {
    "src": "core/support/server_assist/features/timed.py:15:0",
@@ -81,8 +75,8 @@
   {
    "src": "core/support/server_assist/features/timed.py:179:8",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/support/server_assist/features/timed.py:223:18",
@@ -93,8 +87,8 @@
   {
    "src": "core/support/server_assist/features/timed.py:231:8",
    "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
    "src": "core/support/server_assist/features/timed.py:251:10",
@@ -193,10 +187,10 @@
    "reason": "inheritance from AssistFeatureView is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:32:0",
-   "node": "Try",
-   "rule": "py-try-unmodeled-exc",
-   "reason": "except handler for unmodeled exception `ZoneInfoNotFoundError` is unsupported (inheritance hierarchy cannot be verified statically)"
+   "src": "core/support/server_assist/features/timed.py:33:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ZoneInfo` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -235,6 +229,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:13:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/server_assist/features/timed.py:21:0",

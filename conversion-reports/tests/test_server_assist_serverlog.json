@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 382,
  "full": 343,
- "partial": 31,
+ "partial": 32,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_serverlog.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_serverlog.py:55:4",
    "node": "Function",
@@ -85,6 +79,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_serverlog.py:16:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_server_assist_serverlog.py:25:0",

@@ -4,20 +4,8 @@
  "to": "rust",
  "total": 64,
  "full": 52,
- "partial": 1,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "cogs/vc.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "cogs/vc.py:27:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "cogs/vc.py:33:0",
    "node": "Import",
@@ -74,6 +62,18 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "cogs/vc.py:26:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "cogs/vc.py:27:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
   {
    "src": "cogs/vc.py:121:4",
    "node": "For",

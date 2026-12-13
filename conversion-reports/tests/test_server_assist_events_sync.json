@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 353,
  "full": 311,
- "partial": 32,
+ "partial": 33,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_events_sync.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_events_sync.py:38:38",
    "node": "Call",
@@ -97,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_events_sync.py:16:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_server_assist_events_sync.py:23:0",

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 588,
  "full": 532,
- "partial": 47,
+ "partial": 48,
  "unsupported": [
   {
    "src": "tests/test_usage_stats.py:20:0",
@@ -17,12 +17,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_usage_stats.py:168:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "tests/test_usage_stats.py:173:18",
@@ -271,6 +265,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_usage_stats.py:168:8",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_usage_stats.py:172:8",

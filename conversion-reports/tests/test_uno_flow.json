@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 735,
- "full": 675,
- "partial": 7,
+ "full": 677,
+ "partial": 8,
  "unsupported": [
-  {
-   "src": "tests/test_uno_flow.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
   {
    "src": "tests/test_uno_flow.py:8:0",
    "node": "Import",
@@ -193,18 +187,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_uno_flow.py:132:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_uno_flow.py:132:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.Permissions` has no rule"
-  },
-  {
    "src": "tests/test_uno_flow.py:138:8",
    "node": "With",
    "rule": "py-with",
@@ -331,6 +313,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_uno_flow.py:6:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_uno_flow.py:16:23",

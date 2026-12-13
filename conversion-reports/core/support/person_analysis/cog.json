@@ -2,22 +2,10 @@
  "source": "core/support/person_analysis/cog.py",
  "from": "python",
  "to": "rust",
- "total": 504,
- "full": 460,
- "partial": 9,
+ "total": 519,
+ "full": 475,
+ "partial": 11,
  "unsupported": [
-  {
-   "src": "core/support/person_analysis/cog.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/support/person_analysis/cog.py:19:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/support/person_analysis/cog.py:22:0",
    "node": "Import",
@@ -139,10 +127,10 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/person_analysis/cog.py:261:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function panel_file: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/person_analysis/cog.py:264:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
   },
   {
    "src": "core/support/person_analysis/cog.py:279:12",
@@ -241,6 +229,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/person_analysis/cog.py:18:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/support/person_analysis/cog.py:19:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/support/person_analysis/cog.py:31:0",

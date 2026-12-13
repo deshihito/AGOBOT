@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 444,
  "full": 401,
- "partial": 21,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/game/jinrou/lifecycle.py:7:0",
@@ -17,18 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done"
-  },
-  {
-   "src": "core/game/jinrou/lifecycle.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/jinrou/lifecycle.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
    "src": "core/game/jinrou/lifecycle.py:24:0",
@@ -169,6 +157,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:13:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:14:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/jinrou/lifecycle.py:18:0",

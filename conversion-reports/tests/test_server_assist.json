@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 786,
  "full": 676,
- "partial": 72,
+ "partial": 74,
  "unsupported": [
   {
    "src": "tests/test_server_assist.py:20:0",
@@ -139,12 +139,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_server_assist.py:230:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
    "src": "tests/test_server_assist.py:234:53",
    "node": "Call",
    "rule": "py-isinstance",
@@ -155,12 +149,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist.py:246:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
   },
   {
    "src": "tests/test_server_assist.py:255:15",
@@ -441,6 +429,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_server_assist.py:230:8",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
    "src": "tests/test_server_assist.py:232:14",
    "node": "Call",
    "rule": "py-import-types",
@@ -469,6 +463,12 @@
    "node": "SetComp",
    "rule": "py-setcomp",
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_server_assist.py:246:8",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "tests/test_server_assist.py:248:14",

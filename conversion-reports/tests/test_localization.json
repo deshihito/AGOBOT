@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 218,
  "full": 195,
- "partial": 6,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_localization.py:20:12",
@@ -43,18 +43,6 @@
    "reason": "method `assert_awaited_once_with` has no rule"
   },
   {
-   "src": "tests/test_localization.py:45:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_localization.py:65:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
    "src": "tests/test_localization.py:67:18",
    "node": "Call",
    "rule": null,
@@ -83,12 +71,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_localization.py:80:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
   },
   {
    "src": "tests/test_localization.py:85:8",
@@ -139,6 +121,24 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_layout` inferred as `(__XlateView, __XlateTextDisplay, __XlateButton)`"
+  },
+  {
+   "src": "tests/test_localization.py:45:8",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_localization.py:65:8",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
+   "src": "tests/test_localization.py:80:8",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   }
  ],
  "llm_filled": 0,

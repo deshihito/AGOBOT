@@ -67,6 +67,31 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -98,7 +123,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
             return true;
         }
-        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target = target.rsplit('.').next().unwrap_or(target);
         let target_norm = if target == "IOError" || target == "EnvironmentError" {
             "OSError"
         } else {
@@ -2573,7 +2598,7 @@ impl std::fmt::Display for __XlateModal {
 
 // typing import (Any) (erased)
 
-// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/tempvoice.py:8:0)
+// import discord (subset mapped)
 
 pub use crate::core::support::server_assist::get_settings;
 pub use crate::core::support::server_assist::register_persistent_views;
@@ -3104,7 +3129,7 @@ pub async fn _update_panel(guild: &Value, channel: &Value, entry: &Value, cog: &
     if !(__truthy(&(panel_id))) {
         return;
     }
-    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:187:4)
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:187:4)
 }
 
 pub async fn _delete_temp(guild: &Value, channel: &Value) {
@@ -3112,7 +3137,7 @@ pub async fn _delete_temp(guild: &Value, channel: &Value) {
     if entry.is_none() {
         return;
     }
-    // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:201:4)
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:201:4)
     (_pop_entry(channel.id)).await;
 }
 
@@ -3127,7 +3152,7 @@ pub async fn _create_temp(
     if existing.is_some() {
         let mut channel = guild.get_channel(__get(&existing.clone().unwrap(), "channel_id"));
         if channel.is_some() {
-            // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:216:12)
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:216:12)
             return;
         }
     }
@@ -3155,9 +3180,9 @@ pub async fn _create_temp(
         )
         .unwrap();
     }
-    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:227:4)
-    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:232:4)
-    // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:236:4)
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:227:4)
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:232:4)
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:236:4)
     (_put_entry(
         channel.id,
         &(serde_json::Value::Object(
@@ -3315,7 +3340,7 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
                 .send_message("サーバーのロールを取得できませんでした。"))
             .await;
         }
-        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:298:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:298:8)
         (_update_panel(&(interaction.get_attr("guild")), channel, entry, cog)).await;
         return (interaction
             .get_attr("response")
@@ -3327,7 +3352,7 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
         .await;
     }
     if action.as_str() == "delete" {
-        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:321:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:321:8)
         (_pop_entry((interaction.get_attr("channel_id")).as_i64().unwrap())).await;
         return (interaction
             .get_attr("response")

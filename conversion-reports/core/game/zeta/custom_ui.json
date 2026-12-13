@@ -4,20 +4,8 @@
  "to": "rust",
  "total": 32,
  "full": 14,
- "partial": 10,
+ "partial": 12,
  "unsupported": [
-  {
-   "src": "core/game/zeta/custom_ui.py:1:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/game/zeta/custom_ui.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `discord.ext` has no Rust mapping"
-  },
   {
    "src": "core/game/zeta/custom_ui.py:13:0",
    "node": "Import",
@@ -57,6 +45,12 @@
  ],
  "partial_notes": [
   {
+   "src": "core/game/zeta/custom_ui.py:1:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+  },
+  {
    "src": "core/game/zeta/custom_ui.py:2:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -91,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/custom_ui.py:8:0",
+   "node": "Import",
+   "rule": "py-discord-data",
+   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
    "src": "core/game/zeta/custom_ui.py:10:0",
