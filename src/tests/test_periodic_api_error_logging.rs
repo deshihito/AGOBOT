@@ -3896,7 +3896,7 @@ impl PublicRankingLoggingTests {
             serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
         )]);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_periodic_api_error_logging.py:137:8)
-        cm
+        let _ = cm;
     }
     pub async fn test_loop_connection_error_is_quiet_warning(&mut self) {
         let mut cm = (self._run_loop(__data_CONN_ERROR())).await;

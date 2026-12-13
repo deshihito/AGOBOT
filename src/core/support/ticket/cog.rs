@@ -4292,7 +4292,7 @@ pub fn format_ticket_types(types: Vec<Value>) -> String {
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
-                    serde_json::to_value(&(vec![])).unwrap()
+                    serde_json::Value::Array(vec![])
                 }
             });
             let mut __items: Vec<Value> = Vec::new();
@@ -4739,7 +4739,7 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
                             if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
-                                serde_json::to_value(&(vec![])).unwrap()
+                                serde_json::Value::Array(vec![])
                             }
                         });
                         let mut __items: Vec<Value> = Vec::new();

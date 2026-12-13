@@ -2,9 +2,9 @@
  "source": "keep_alive.py",
  "from": "python",
  "to": "rust",
- "total": 700,
- "full": 577,
- "partial": 61,
+ "total": 755,
+ "full": 632,
+ "partial": 62,
  "unsupported": [
   {
    "src": "keep_alive.py:6:0",
@@ -155,12 +155,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `activity_snapshot` has no rule"
-  },
-  {
-   "src": "keep_alive.py:233:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_pick_video_source` has unannotated parameter(s): info"
   },
   {
    "src": "keep_alive.py:253:4",
@@ -574,6 +568,12 @@
   },
   {
    "src": "keep_alive.py:163:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "keep_alive.py:240:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

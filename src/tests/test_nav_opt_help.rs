@@ -5872,7 +5872,7 @@ impl HelpActionIntegrationTest {
         );
     }
     pub fn test_category_page_includes_panel_actions(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): category_pages (tests/test_nav_opt_help.py:23:8)
+        use crate::core::help::help::cog::category_pages;
         let mut catalog = serde_json::Value::Object(
             vec![
                 (
@@ -5908,10 +5908,15 @@ impl HelpActionIntegrationTest {
             .into_iter()
             .collect(),
         );
-        let mut pages = category_pages(catalog, "economy");
-        let mut text = (pages
-            .into_iter()
-            .map(|page| page.description || !("").is_empty()))
+        let mut pages = category_pages(&(catalog), "economy".to_string());
+        let mut text = (pages.iter().cloned().map(|page| {
+            let __v = (page.description).clone();
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                __v.unwrap()
+            } else {
+                "".to_string()
+            }
+        }))
         .collect::<Vec<_>>()
         .join("\n");
         __xlate_assert_in(
@@ -5928,16 +5933,26 @@ impl HelpActionIntegrationTest {
         );
     }
     pub fn test_overview_mentions_quick(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): overview_embed (tests/test_nav_opt_help.py:34:8)
-        let mut embed = overview_embed(serde_json::Value::Object(
-            vec![(
-                ("categories").to_string(),
-                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        use crate::core::help::help::cog::overview_embed;
+        let mut embed = overview_embed(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("categories").to_string(),
+                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("/quick").to_string()),
+            match &(embed.description) {
+                Some(__pyv_4) => __XlatePyVal::Str((__pyv_4).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

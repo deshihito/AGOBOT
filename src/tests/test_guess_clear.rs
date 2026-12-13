@@ -7375,7 +7375,7 @@ impl GuessTest {
             let __t = ((0, -5));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (sent, played) escape into enclosing scope (tests/test_guess_clear.py:135:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (played, sent) escape into enclosing scope (tests/test_guess_clear.py:135:12)
         }
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

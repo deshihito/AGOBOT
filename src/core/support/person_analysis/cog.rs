@@ -4877,10 +4877,16 @@ impl PersonAnalysisView {
                     let (uid, sent, received) = __comp_item.clone();
                     Some(
                         crate::core::support::person_analysis::render::PartnerRow::new(
-                            names
-                                .get(&uid)
-                                .cloned()
-                                .unwrap_or(crate::core::general::user_names::fallback_name(uid)),
+                            __str_of(
+                                &(__get_or(
+                                    &names,
+                                    uid,
+                                    serde_json::to_value(
+                                        &(crate::core::general::user_names::fallback_name(uid)),
+                                    )
+                                    .unwrap(),
+                                )),
+                            ),
                             uid,
                             sent,
                             received,

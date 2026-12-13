@@ -2,9 +2,9 @@
  "source": "core/vc/music/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 385,
- "full": 305,
- "partial": 24,
+ "total": 414,
+ "full": 330,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/vc/music/autoplay.py:2:0",
@@ -83,12 +83,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:33:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
   },
   {
    "src": "core/vc/music/autoplay.py:60:4",
@@ -337,10 +331,34 @@
    "reason": "function `_fetch_related_tracks` has unannotated parameter(s): state"
   },
   {
-   "src": "core/vc/music/autoplay.py:363:4",
+   "src": "core/vc/music/autoplay.py:365:15",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:367:8",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function _extract_flat_entries: return type annotation has no Rust equivalent in v1"
+   "reason": "return type of `_extract` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:377:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:387:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:390:15",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   }
  ],
  "partial_notes": [
@@ -481,6 +499,12 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:390:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

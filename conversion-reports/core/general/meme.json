@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 345,
- "full": 311,
+ "full": 312,
  "partial": 12,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "core/general/meme.py:11:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq.miq` has unresolved symbol(s): _miq_load_font, _miq_save_png, _miq_wrap, miq_get_prefs"
+   "reason": "project import `miq.miq` has unresolved symbol(s): _miq_load_font, _miq_save_png, _miq_wrap"
   },
   {
    "src": "core/general/meme.py:35:0",
@@ -83,12 +83,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/general/meme.py:177:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `miq_get_prefs` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/meme.py:188:4",

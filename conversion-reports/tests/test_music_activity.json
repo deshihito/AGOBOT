@@ -3,52 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 235,
- "full": 220,
+ "full": 227,
  "partial": 8,
- "unsupported": [
-  {
-   "src": "tests/test_music_activity.py:3:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot, extract_youtube_video_id"
-  },
-  {
-   "src": "tests/test_music_activity.py:19:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `extract_youtube_video_id` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_music_activity.py:22:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `extract_youtube_video_id` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_music_activity.py:23:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `extract_youtube_video_id` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_music_activity.py:24:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `extract_youtube_video_id` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_music_activity.py:25:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `extract_youtube_video_id` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_music_activity.py:26:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `extract_youtube_video_id` (no rule; not defined in this module)"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "tests/test_music_activity.py:17:8",

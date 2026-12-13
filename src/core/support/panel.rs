@@ -1,5 +1,15 @@
 //! サポートパネル本体と汎用モーダル (clear / giveaway)。元 cogs/support.py から分割。
 
+use serde_json::Value;
+
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -119,6 +129,120 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -2322,7 +2446,51 @@ pub use crate::core::support::common::*;
 
 pub const ACTION_PAGE_SIZE: i64 = 25;
 
-// UNIMPLEMENTED: function support_action_pages: return type annotation has no Rust equivalent in v1 (core/support/panel.py:164:0)
+pub fn support_action_pages(genre: String) -> Vec<Value> {
+    let mut actions = (SUPPORT_ACTIONS_BY_GENRE)
+        .get(genre.as_str())
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", genre.as_str())))
+        .clone();
+    {
+        let __v = ({
+            let __start = 0;
+            let __stop = __len(&actions);
+            let __step = ACTION_PAGE_SIZE;
+            if __step == 0 {
+                __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string());
+            }
+            let mut __v = Vec::new();
+            let mut __i = __start;
+            while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) {
+                __v.push(__i);
+                __i += __step;
+            }
+            __v
+        }
+        .iter()
+        .map(|i| {
+            __xlate_slice_value(
+                &actions,
+                Some((*i) as i64),
+                Some((*i) + ACTION_PAGE_SIZE as i64),
+                None,
+            )
+        })
+        .collect::<Vec<_>>())
+        .clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            {
+                let __src: Vec<Vec<String>> = (vec![Vec::<String>::new()]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }
+        }
+    }
+}
 
 // UNIMPLEMENTED: class SupportActionSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/panel.py:177:0)
 

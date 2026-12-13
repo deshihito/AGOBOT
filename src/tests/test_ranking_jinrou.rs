@@ -3473,46 +3473,11 @@ impl JinrouRankingTest {
                 .unwrap() = __v;
         }
     }
-    pub async fn top(&mut self) -> HashMap<Value, Value> {
-        (crate::core::game::hub::party_ranking::shared().top(8, "jinrou".to_string(), 10))
-            .await
-            .into_iter()
-            .collect::<std::collections::HashMap<_, _>>()
-    }
+    // UNIMPLEMENTED: return type of `top` cannot be determined uniquely from its return statements (tests/test_ranking_jinrou.py:27:4)
     pub async fn test_village_win_whole_team(&mut self) {
         (self.cog._record_team_win(self.game)).await;
-        __xlate_assert_eq(
-            __XlatePyVal::Dict(
-                ((self.top()).await)
-                    .iter()
-                    .map(|(__pyk_2, __pyv_3)| {
-                        (
-                            __xlate_py_from_json((__pyk_2)),
-                            __xlate_py_from_json((__pyv_3)),
-                        )
-                    })
-                    .collect(),
-            ),
-            __XlatePyVal::Dict(vec![
-                (
-                    __XlatePyVal::Int((1) as i128),
-                    __XlatePyVal::Int((1) as i128),
-                ),
-                (
-                    __XlatePyVal::Int((2) as i128),
-                    __XlatePyVal::Int((1) as i128),
-                ),
-                (
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((1) as i128),
-                ),
-                (
-                    __XlatePyVal::Int((6) as i128),
-                    __XlatePyVal::Int((1) as i128),
-                ),
-            ]),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_wolf_win_whole_team(&mut self) {
@@ -3521,56 +3486,14 @@ impl JinrouRankingTest {
             serde_json::to_value(&(vec![player(3), player(7)])).unwrap(),
         );
         (self.cog._record_team_win(self.game)).await;
-        __xlate_assert_eq(
-            __XlatePyVal::Dict(
-                ((self.top()).await)
-                    .iter()
-                    .map(|(__pyk_6, __pyv_7)| {
-                        (
-                            __xlate_py_from_json((__pyk_6)),
-                            __xlate_py_from_json((__pyv_7)),
-                        )
-                    })
-                    .collect(),
-            ),
-            __XlatePyVal::Dict(vec![
-                (
-                    __XlatePyVal::Int((3) as i128),
-                    __XlatePyVal::Int((1) as i128),
-                ),
-                (
-                    __XlatePyVal::Int((4) as i128),
-                    __XlatePyVal::Int((1) as i128),
-                ),
-                (
-                    __XlatePyVal::Int((7) as i128),
-                    __XlatePyVal::Int((1) as i128),
-                ),
-            ]),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_hage_win(&mut self) {
         (self.cog._record_wins(self.game, vec![5, 5])).await;
-        __xlate_assert_eq(
-            __XlatePyVal::Dict(
-                ((self.top()).await)
-                    .iter()
-                    .map(|(__pyk_10, __pyv_11)| {
-                        (
-                            __xlate_py_from_json((__pyk_10)),
-                            __xlate_py_from_json((__pyv_11)),
-                        )
-                    })
-                    .collect(),
-            ),
-            __XlatePyVal::Dict(vec![(
-                __XlatePyVal::Int((5) as i128),
-                __XlatePyVal::Int((1) as i128),
-            )]),
-            self.__base.long_message,
-            None,
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(

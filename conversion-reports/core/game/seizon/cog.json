@@ -2,8 +2,8 @@
  "source": "core/game/seizon/cog.py",
  "from": "python",
  "to": "rust",
- "total": 344,
- "full": 307,
+ "total": 366,
+ "full": 327,
  "partial": 22,
  "unsupported": [
   {
@@ -73,10 +73,22 @@
    "reason": "function `altitude_boost` has unannotated parameter(s): signal_type"
   },
   {
-   "src": "core/game/seizon/cog.py:209:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_record_dt` has unannotated parameter(s): record"
+   "src": "core/game/seizon/cog.py:213:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/game/seizon/cog.py:214:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/cog.py:214:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
   },
   {
    "src": "core/game/seizon/cog.py:218:0",

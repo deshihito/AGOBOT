@@ -64,7 +64,7 @@
    "src": "core/vc/voicechanger/session.py:71:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_apply` has unannotated parameter(s): session, pitch, buffer_ms, max_ms"
+   "reason": "function `_apply` has unannotated parameter(s): pitch, buffer_ms, max_ms"
   },
   {
    "src": "core/vc/voicechanger/session.py:92:4",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1821,
- "full": 1639,
- "partial": 131,
+ "full": 1640,
+ "partial": 130,
  "unsupported": [
   {
    "src": "tests/test_fine_fixes.py:36:0",
@@ -57,8 +57,8 @@
   {
    "src": "tests/test_fine_fixes.py:80:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `get_cog` has unannotated parameter `name`"
+   "rule": "py-fn-def",
+   "reason": "function `get_cog` has unannotated parameter(s): name"
   },
   {
    "src": "tests/test_fine_fixes.py:108:19",
@@ -364,12 +364,6 @@
   },
   {
    "src": "tests/test_fine_fixes.py:60:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_fine_fixes.py:76:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"

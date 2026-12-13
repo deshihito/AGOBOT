@@ -6585,10 +6585,7 @@ impl RuinsFlowTest {
         let mut event = g.reveal();
         __xlate_assert_eq(
             __xlate_py_subscript(
-                match &(event) {
-                    Some(__pyv_26) => __xlate_py_from_json((__pyv_26)),
-                    None => __XlatePyVal::Null,
-                },
+                __xlate_py_from_json(&(event)),
                 __XlatePyVal::Str(("type").to_string()),
             ),
             __XlatePyVal::Str(("treasure").to_string()),
@@ -6597,10 +6594,7 @@ impl RuinsFlowTest {
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
-                match &(event) {
-                    Some(__pyv_29) => __xlate_py_from_json((__pyv_29)),
-                    None => __XlatePyVal::Null,
-                },
+                __xlate_py_from_json(&(event)),
                 __XlatePyVal::Str(("share").to_string()),
             ),
             __XlatePyVal::Int((2) as i128),
@@ -6609,10 +6603,7 @@ impl RuinsFlowTest {
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
-                match &(event) {
-                    Some(__pyv_32) => __xlate_py_from_json((__pyv_32)),
-                    None => __XlatePyVal::Null,
-                },
+                __xlate_py_from_json(&(event)),
                 __XlatePyVal::Str(("path_gems").to_string()),
             ),
             __XlatePyVal::Int((1) as i128),
@@ -6632,7 +6623,7 @@ impl RuinsFlowTest {
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_35| __XlatePyVal::Bool(*(__pyv_35)))
+                    .map(|__pyv_26| __XlatePyVal::Bool(*(__pyv_26)))
                     .collect(),
                 )],
             ),
@@ -6691,7 +6682,7 @@ impl RuinsFlowTest {
             __XlatePyVal::List(
                 (g.path_artifacts)
                     .iter()
-                    .map(|__pyv_37| __XlatePyVal::Int((*(__pyv_37)) as i128))
+                    .map(|__pyv_28| __XlatePyVal::Int((*(__pyv_28)) as i128))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6733,10 +6724,7 @@ impl RuinsFlowTest {
         let mut event = g.reveal();
         __xlate_assert_eq(
             __xlate_py_subscript(
-                match &(event) {
-                    Some(__pyv_40) => __xlate_py_from_json((__pyv_40)),
-                    None => __XlatePyVal::Null,
-                },
+                __xlate_py_from_json(&(event)),
                 __XlatePyVal::Str(("type").to_string()),
             ),
             __XlatePyVal::Str(("round_end").to_string()),
@@ -6748,7 +6736,7 @@ impl RuinsFlowTest {
             __XlatePyVal::Set(
                 (g.removed_hazards)
                     .iter()
-                    .map(|__pyv_42| __XlatePyVal::Str((__pyv_42).to_string()))
+                    .map(|__pyv_30| __XlatePyVal::Str((__pyv_30).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6767,7 +6755,7 @@ impl RuinsFlowTest {
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_45| __XlatePyVal::Bool(*(__pyv_45)))
+                    .map(|__pyv_33| __XlatePyVal::Bool(*(__pyv_33)))
                     .collect(),
                 )],
             ),
@@ -6810,7 +6798,7 @@ impl RuinsFlowTest {
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_48| __XlatePyVal::Bool(*(__pyv_48)))
+                    .map(|__pyv_36| __XlatePyVal::Bool(*(__pyv_36)))
                     .collect(),
                 )],
             ),

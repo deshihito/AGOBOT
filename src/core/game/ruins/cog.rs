@@ -848,39 +848,77 @@ pub fn path_png(game: crate::core::game::ruins::ruins::RuinsGame) -> Vec<u8> {
     )
 }
 
-pub fn event_text(
-    game: crate::core::game::ruins::ruins::RuinsGame,
-    event: Option<Value>,
-) -> String {
-    let mut kind = event["type"];
+pub fn event_text(game: crate::core::game::ruins::ruins::RuinsGame, event: &Value) -> String {
+    let mut kind = (event)
+        .get("type")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "type")))
+        .clone();
     if kind.as_str() == Some("treasure") {
         return format!(
             "💎 宝石 {}！ 中の全員で山分け（1人 +{}、道に {} 残り）",
-            __str_of(&event["value"]),
-            __str_of(&event["share"]),
-            __str_of(&event["path_gems"])
+            __str_of(
+                &(event)
+                    .get("value")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "value")))
+                    .clone()
+            ),
+            __str_of(
+                &(event)
+                    .get("share")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "share")))
+                    .clone()
+            ),
+            __str_of(
+                &(event)
+                    .get("path_gems")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "path_gems")))
+                    .clone()
+            )
         );
     }
     if kind.as_str() == Some("artifact") {
         return format!(
             "🏺 秘宝（{}点）が道に現れました。1人だけで帰ると全部もらえます。",
-            __str_of(&event["value"])
+            __str_of(
+                &(event)
+                    .get("value")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "value")))
+                    .clone()
+            )
         );
     }
     if kind.as_str() == Some("hazard") {
         return format!(
             "⚠️ 危険「{}」が現れました。もう1枚出るとバーストです。",
-            __str_of(&event["value"])
+            __str_of(
+                &(event)
+                    .get("value")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "value")))
+                    .clone()
+            )
         );
     }
     if kind.as_str() == Some("round_end") {
         let mut base = format!(
             "🏁 ラウンド{}終了: {}",
-            __str_of(&event["round"]),
-            __str_of(&event["reason"])
+            __str_of(
+                &(event)
+                    .get("round")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "round")))
+                    .clone()
+            ),
+            __str_of(
+                &(event)
+                    .get("reason")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "reason")))
+                    .clone()
+            )
         );
-        if event.contains(&"lost") {
-            let mut lost = (event["lost"]
+        if event.get("lost").is_some() {
+            let mut lost = ((event)
+                .get("lost")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lost")))
+                .clone()
                 .as_object()
                 .unwrap()
                 .iter()
@@ -904,12 +942,7 @@ pub fn event_text(
         }
         return base;
     }
-    {
-        match &(event) {
-            Some(__v) => __str_of(__v),
-            None => "None".to_string(),
-        }
-    }
+    __str_of(&event)
 }
 
 #[derive(Clone)]
@@ -956,7 +989,7 @@ impl Ruins {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/ruins/cog.py:72:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/ruins/cog.py:108:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/ruins/cog.py:108:4)
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): channel (core/game/ruins/cog.py:126:4)
     // UNIMPLEMENTED: function `_decision_phase` has unannotated parameter(s): channel (core/game/ruins/cog.py:162:4)
 }

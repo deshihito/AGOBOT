@@ -2,21 +2,15 @@
  "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total": 1202,
- "full": 1043,
- "partial": 38,
+ "total": 1647,
+ "full": 1483,
+ "partial": 40,
  "unsupported": [
   {
    "src": "core/support/sns.py:6:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `common` has unresolved symbol(s): _html, _support_int"
-  },
-  {
-   "src": "core/support/sns.py:50:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function default_github_options: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/sns.py:54:0",
@@ -481,18 +475,6 @@
    "reason": "function `parse_fx_profile` has unannotated parameter(s): payload"
   },
   {
-   "src": "core/support/sns.py:378:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_fx_count` has unannotated parameter(s): row"
-  },
-  {
-   "src": "core/support/sns.py:386:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_fx_media` has unannotated parameter(s): row"
-  },
-  {
    "src": "core/support/sns.py:426:8",
    "node": "JoinedStr",
    "rule": "py-fstring",
@@ -535,12 +517,6 @@
    "reason": "unknown function `quote` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/sns.py:560:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _fx_get_json: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/support/sns.py:578:56",
    "node": "Call",
    "rule": null,
@@ -551,12 +527,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `quote` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/sns.py:586:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _github_headers: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/sns.py:593:4",
@@ -571,10 +541,10 @@
    "reason": "function `github_items` has unannotated parameter(s): options"
   },
   {
-   "src": "core/support/sns.py:645:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function lookup: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/sns.py:650:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `urlparse` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/sns.py:686:0",
@@ -583,10 +553,58 @@
    "reason": "function `get_sns_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "core/support/sns.py:726:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
+   "src": "core/support/sns.py:738:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `escape_markdown` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:740:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `escape_markdown` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:744:24",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.TextDisplay argument types are not provable"
+  },
+  {
+   "src": "core/support/sns.py:747:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `escape_markdown` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:747:20",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/support/sns.py:750:56",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.MediaGalleryItem argument types are not provable"
+  },
+  {
+   "src": "core/support/sns.py:757:20",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.MediaGallery argument types are not provable"
+  },
+  {
+   "src": "core/support/sns.py:769:20",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/support/sns.py:773:22",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Container argument types are not provable"
   },
   {
    "src": "core/support/sns.py:776:0",
@@ -730,7 +748,7 @@
    "src": "core/support/sns.py:1314:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_sns_poll_guild` has unannotated parameter(s): guild, store, cache"
+   "reason": "function `_sns_poll_guild` has unannotated parameter(s): guild, store"
   }
  ],
  "partial_notes": [
@@ -789,6 +807,12 @@
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
+   "src": "core/support/sns.py:51:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
    "src": "core/support/sns.py:80:87",
    "node": "SetLit",
    "rule": "py-set",
@@ -799,12 +823,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/support/sns.py:241:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `sns_youtube_kind_allowed` inferred from same-module call sites/defaults: settings: Value"
   },
   {
    "src": "core/support/sns.py:257:4",
@@ -849,6 +867,18 @@
    "reason": "unicode character classes may differ in rare codepoints"
   },
   {
+   "src": "core/support/sns.py:396:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/sns.py:416:11",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
    "src": "core/support/sns.py:425:12",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -877,12 +907,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/support/sns.py:668:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `poll` inferred from same-module call sites/defaults: sub: Value"
   },
   {
    "src": "core/support/sns.py:1293:12",

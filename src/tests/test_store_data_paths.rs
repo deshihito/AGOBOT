@@ -16,6 +16,8 @@
 //!
 //! を13ストア分確認する。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 use std::path::PathBuf;
@@ -6323,7 +6325,20 @@ pub fn __data_REPO_ROOT() -> &'static PathBuf {
     })
 }
 
-// UNIMPLEMENTED: function _clean_env: return type annotation has no Rust equivalent in v1 (tests/test_store_data_paths.py:63:0)
+pub fn _clean_env() -> Value {
+    std::env::vars()
+        .collect::<Vec<(String, String)>>()
+        .iter()
+        .filter_map(|__comp_item| {
+            let (k, v) = __comp_item.clone();
+            if !ALL_ENV_NAMES.contains(&k) {
+                Some((k, v))
+            } else {
+                None
+            }
+        })
+        .collect::<std::collections::HashMap<_, _>>()
+}
 
 pub struct DefaultPathRegressionTest {
     pub __base: __XlateTestCase,

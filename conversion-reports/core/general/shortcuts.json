@@ -2,9 +2,9 @@
  "source": "core/general/shortcuts.py",
  "from": "python",
  "to": "rust",
- "total": 178,
- "full": 139,
- "partial": 7,
+ "total": 247,
+ "full": 203,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/general/shortcuts.py:6:0",
@@ -13,16 +13,28 @@
    "reason": "project import `miq.miq` has unresolved symbol(s): is_miq_trigger"
   },
   {
-   "src": "core/general/shortcuts.py:8:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function shortcut_vc_params: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/shortcuts.py:37:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
   },
   {
-   "src": "core/general/shortcuts.py:28:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/general/shortcuts.py:37:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .action attribute is unsupported"
+  },
+  {
+   "src": "core/general/shortcuts.py:37:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .item attribute is unsupported"
+  },
+  {
+   "src": "core/general/shortcuts.py:43:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/shortcuts.py:63:0",
@@ -184,7 +196,7 @@
    "src": "core/general/shortcuts.py:451:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `execute_shortcut` has unannotated parameter(s): message, item, invoker"
+   "reason": "function `execute_shortcut` has unannotated parameter(s): message, invoker"
   },
   {
    "src": "core/general/shortcuts.py:499:0",
@@ -205,6 +217,24 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/shortcuts.py:20:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/shortcuts.py:22:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/general/shortcuts.py:24:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/general/shortcuts.py:338:18",

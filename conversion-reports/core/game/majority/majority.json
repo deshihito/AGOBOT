@@ -2,29 +2,10 @@
  "source": "core/game/majority/majority.py",
  "from": "python",
  "to": "rust",
- "total": 163,
- "full": 153,
- "partial": 7,
- "unsupported": [
-  {
-   "src": "core/game/majority/majority.py:87:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `tally` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/majority/majority.py:104:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `standings` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/majority/majority.py:108:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `winners` return type annotation has no Rust equivalent"
-  }
- ],
+ "total": 280,
+ "full": 267,
+ "partial": 13,
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "core/game/majority/majority.py:9:0",
@@ -67,6 +48,36 @@
    "node": "Function",
    "rule": "param-type-inference",
    "reason": "parameter type(s) of `submit` inferred from same-module call sites/defaults: user_id: i64"
+  },
+  {
+   "src": "core/game/majority/majority.py:90:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/majority/majority.py:91:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/game/majority/majority.py:93:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/majority/majority.py:105:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/majority/majority.py:113:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

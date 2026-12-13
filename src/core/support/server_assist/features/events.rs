@@ -4312,10 +4312,13 @@ pub async fn _handle_rsvp(cog: &Value, interaction: __XlateNamespace, choice: St
         .map(|(_, v)| v.clone())
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if message.is_none() {
-        return (interaction
-            .get_attr("response")
-            .send_message("イベントメッセージを取得できませんでした。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("イベントメッセージを取得できませんでした。"))
+            .await;
+            return;
+        }
     }
     let mut user_id = interaction.get_attr("user").id;
     let mut cooldown_key = (message.id, user_id);
@@ -4330,10 +4333,13 @@ pub async fn _handle_rsvp(cog: &Value, interaction: __XlateNamespace, choice: St
             .unwrap_or(0.0)
         < RSVP_COOLDOWN
     {
-        return (interaction
-            .get_attr("response")
-            .send_message("少し待ってから回答してください。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("少し待ってから回答してください。"))
+            .await;
+            return;
+        }
     }
     {
         let __k = cooldown_key;
@@ -4356,10 +4362,13 @@ pub async fn handle_close(cog: &Value, interaction: __XlateNamespace) {
         .map(|(_, v)| v.clone())
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if message.is_none() {
-        return (interaction
-            .get_attr("response")
-            .send_message("イベントメッセージを取得できませんでした。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("イベントメッセージを取得できませんでした。"))
+            .await;
+            return;
+        }
     }
     (interaction.get_attr("response").defer()).await;
     let mut changed = false;
@@ -4378,16 +4387,22 @@ pub async fn handle_close(cog: &Value, interaction: __XlateNamespace) {
         .await;
     }
     if !(edited) {
-        return (interaction
-            .get_attr("followup")
-            .send("終了は保存しましたが、表示を更新できませんでした。もう一度押してください。"))
-        .await;
+        {
+            let _ = (interaction.get_attr("followup").send(
+                "終了は保存しましたが、表示を更新できませんでした。もう一度押してください。",
+            ))
+            .await;
+            return;
+        }
     }
     if changed {
-        return (interaction
-            .get_attr("followup")
-            .send("イベントを終了しました。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("followup")
+                .send("イベントを終了しました。"))
+            .await;
+            return;
+        }
     }
 }
 
@@ -4399,10 +4414,13 @@ pub async fn handle_refresh(cog: &Value, interaction: __XlateNamespace) {
         .map(|(_, v)| v.clone())
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if message.is_none() {
-        return (interaction
-            .get_attr("response")
-            .send_message("イベントメッセージを取得できませんでした。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("イベントメッセージを取得できませんでした。"))
+            .await;
+            return;
+        }
     }
     let mut now = __xlate_monotonic();
     if now
@@ -4415,10 +4433,13 @@ pub async fn handle_refresh(cog: &Value, interaction: __XlateNamespace) {
             .unwrap_or(0.0)
         < REFRESH_COOLDOWN
     {
-        return (interaction
-            .get_attr("response")
-            .send_message("少し待ってから更新してください。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("少し待ってから更新してください。"))
+            .await;
+            return;
+        }
     }
     {
         let __k = message.id;

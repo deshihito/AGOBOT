@@ -7115,13 +7115,7 @@ impl ShiritoriFlowTest {
                 ))
                 .await)
                     .iter()
-                    .map(|__pyv_35| {
-                        let __pyt_36 = (__pyv_35);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_36.0)),
-                            __xlate_py_from_json((&__pyt_36.1)),
-                        ])
-                    })
+                    .map(|__pyv_34| __xlate_py_from_json((__pyv_34)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![

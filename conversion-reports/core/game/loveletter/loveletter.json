@@ -2,27 +2,21 @@
  "source": "core/game/loveletter/loveletter.py",
  "from": "python",
  "to": "rust",
- "total": 218,
- "full": 191,
- "partial": 14,
+ "total": 484,
+ "full": 446,
+ "partial": 21,
  "unsupported": [
   {
-   "src": "core/game/loveletter/loveletter.py:44:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function build_deck: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/loveletter/loveletter.py:45:11",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
   },
   {
-   "src": "core/game/loveletter/loveletter.py:67:20",
+   "src": "core/game/loveletter/loveletter.py:46:4",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "core/game/loveletter/loveletter.py:70:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
+   "reason": "method `shuffle` has no rule"
   },
   {
    "src": "core/game/loveletter/loveletter.py:72:27",
@@ -49,18 +43,6 @@
    "reason": "method `pop` has no rule"
   },
   {
-   "src": "core/game/loveletter/loveletter.py:109:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `legal_cards` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/loveletter/loveletter.py:116:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `valid_targets` return type annotation has no Rust equivalent"
-  },
-  {
    "src": "core/game/loveletter/loveletter.py:127:4",
    "node": "Function",
    "rule": "py-class-data",
@@ -73,16 +55,58 @@
    "reason": "method `_eliminate` has unannotated parameter `player`"
   },
   {
-   "src": "core/game/loveletter/loveletter.py:207:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_after_play` has unannotated parameter `event`"
+   "src": "core/game/loveletter/loveletter.py:217:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
-   "src": "core/game/loveletter/loveletter.py:229:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_finish_round` has unannotated parameter `winners`"
+   "src": "core/game/loveletter/loveletter.py:217:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:217:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:222:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `index` has no rule"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:226:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `index` has no rule"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:239:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:241:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:241:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:241:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   }
  ],
  "partial_notes": [
@@ -169,6 +193,48 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `begin_turn` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:121:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:214:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:216:23",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:218:24",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:233:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:237:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:242:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

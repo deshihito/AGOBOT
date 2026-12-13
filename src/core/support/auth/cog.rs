@@ -1,3 +1,22 @@
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3086,7 +3105,32 @@ pub const WEBHOOK_NAME: &str = "AGOBOT 自己紹介";
 
 pub const PANEL_SETTINGS_ID: &str = "verify_button:settings";
 
-// UNIMPLEMENTED: function auth_settings: return type annotation has no Rust equivalent in v1 (core/support/auth/cog.py:19:0)
+pub fn auth_settings(guild_id: i64) -> Value {
+    let mut saved = get_store().get(guild_id, "auth".to_string());
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                (__get_or(&saved, "enabled", serde_json::to_value(&(true)).unwrap())).clone(),
+            ),
+            (("role_id").to_string(), (__get(&saved, "role_id")).clone()),
+            (
+                ("intro_channel_id").to_string(),
+                ({
+                    let __v = (__get(&saved, "intro_channel_id")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(INTRO_CHANNEL_ID)).unwrap()
+                    }
+                })
+                .clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn sanitize_webhook_name(name: Option<String>) -> String {
     let mut text = {

@@ -4105,7 +4105,7 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
                     if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
-                        serde_json::to_value(&(vec![])).unwrap()
+                        serde_json::Value::Array(vec![])
                     }
                 },
                 {
@@ -4113,7 +4113,7 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
                     if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
-                        serde_json::to_value(&(vec![])).unwrap()
+                        serde_json::Value::Array(vec![])
                     }
                 },
             );
@@ -4296,7 +4296,7 @@ impl QuestItem {
     }
 }
 
-// UNIMPLEMENTED: function `_quest_from_discord` has unannotated parameter(s): row (core/support/quest.py:140:0)
+// UNIMPLEMENTED: function _quest_from_discord: return type annotation has no Rust equivalent in v1 (core/support/quest.py:140:0)
 
 pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
     data = data.removeprefix(vec![239u8, 187u8, 191u8]);
@@ -4359,7 +4359,7 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
                 continue;
             }
             if ({ let __v = &(__get(&row, "config")); (__v.is_object()) }) || row.get("rewards_config").is_some() || ({ let __v = &(__get(&row, "messages")); (__v.is_object()) }) {
-                let mut converted = _quest_from_discord(row);
+                let mut converted = _quest_from_discord(&(row));
                 if converted.is_some() {
                     items.push(converted.clone().unwrap().clone());
                 }
@@ -4738,7 +4738,84 @@ impl QuestFetcher {
     }
 }
 
-// UNIMPLEMENTED: function get_quest_settings: return type annotation has no Rust equivalent in v1 (core/support/quest.py:371:0)
+pub fn get_quest_settings(
+    store: crate::core::support::guild_settings::GuildSettings,
+    guild_id: i64,
+) -> Value {
+    let mut raw = store.get(guild_id, QUEST_SECTION.to_string());
+    if !(raw.is_object()) {
+        raw = serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut raw_seen = __get(&raw, "seen");
+    let mut seen = if (raw_seen.is_array()) {
+        __xlate_slice_vec(
+            &raw_seen
+                .as_array()
+                .unwrap()
+                .clone()
+                .iter()
+                .filter(|s| {
+                    ({
+                        let __v = &(**s);
+                        (__v.is_string() || (__v.is_boolean() || __v.is_i64() || __v.is_u64()))
+                    }) && !({
+                        let __v = &(**s);
+                        (__v.is_boolean())
+                    })
+                })
+                .map(|s| __str_of(&(*s)))
+                .collect::<Vec<_>>(),
+            Some(-QUEST_MAX_SEEN as i64),
+            None,
+            None,
+        )
+    } else {
+        vec![]
+    };
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                (if ({
+                    let __v = &(__get(&raw, "enabled"));
+                    (__v.is_boolean())
+                }) {
+                    (__get(&raw, "enabled")).clone()
+                } else {
+                    serde_json::to_value(&(false)).unwrap()
+                })
+                .clone(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(&(_support_int(__get(&raw, "channel_id")))).unwrap(),
+            ),
+            (
+                ("role_id").to_string(),
+                serde_json::to_value(&(_support_int(__get(&raw, "role_id")))).unwrap(),
+            ),
+            (
+                ("orbs_only").to_string(),
+                (if ({
+                    let __v = &(__get(&raw, "orbs_only"));
+                    (__v.is_boolean())
+                }) {
+                    (__get(&raw, "orbs_only")).clone()
+                } else {
+                    serde_json::to_value(&(false)).unwrap()
+                })
+                .clone(),
+            ),
+            (
+                ("primed").to_string(),
+                serde_json::to_value(&(__get(&raw, "primed") == true)).unwrap(),
+            ),
+            (("seen").to_string(), serde_json::to_value(&(seen)).unwrap()),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 #[derive(Clone)]
 pub struct QuestNotifyMessage {
@@ -4891,7 +4968,7 @@ impl QuestSupportMixin {
     // UNIMPLEMENTED: function `quest_language_label` has unannotated parameter(s): guild (core/support/quest.py:704:4)
     // UNIMPLEMENTED: return type of `show_quest_notify_settings` cannot be determined uniquely from its return statements (core/support/quest.py:716:4)
     // UNIMPLEMENTED: return type of `show_quest_manual` cannot be determined uniquely from its return statements (core/support/quest.py:739:4)
-    // UNIMPLEMENTED: function `_quest_channel` has unannotated parameter(s): guild, settings (core/support/quest.py:771:4)
+    // UNIMPLEMENTED: function `_quest_channel` has unannotated parameter(s): guild (core/support/quest.py:771:4)
     pub fn _quest_mentions(role_id: Option<i64>) -> __XlateAllowedMentions {
         discord.AllowedMentions()
     }
@@ -4973,7 +5050,7 @@ impl QuestSupportMixin {
         crate::core::support::common::__data_logger()
             .error("Quest通知の巡回ループが異常終了しました");
     }
-    // UNIMPLEMENTED: function `_quest_poll_guild` has unannotated parameter(s): guild, store, settings (core/support/quest.py:860:4)
+    // UNIMPLEMENTED: function `_quest_poll_guild` has unannotated parameter(s): guild, store (core/support/quest.py:860:4)
 }
 
 pub fn main() {

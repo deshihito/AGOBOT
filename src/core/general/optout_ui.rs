@@ -129,7 +129,8 @@ impl __XlateLogger {
 
 // project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): miq_get_prefs, miq_save_prefs (core/general/optout_ui.py:19:0)
+pub use crate::core::general::miq::miq::miq_get_prefs;
+pub use crate::core::general::miq::miq::miq_save_prefs;
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/general/optout_ui.py:20:0)

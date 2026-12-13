@@ -27,6 +27,27 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -732,6 +753,326 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
     __mu + __z * __sigma
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateColor {
+    value: i64,
+}
+impl __XlateColor {
+    fn new(value: i64) -> Self {
+        Self { value }
+    }
+    fn from_rgb(r: i64, g: i64, b: i64) -> Self {
+        Self {
+            value: (r << 16) + (g << 8) + b,
+        }
+    }
+    fn teal() -> Self {
+        Self::new(0x1abc9c)
+    }
+    fn dark_teal() -> Self {
+        Self::new(0x11806a)
+    }
+    fn green() -> Self {
+        Self::new(0x2ecc71)
+    }
+    fn dark_green() -> Self {
+        Self::new(0x1f8b4c)
+    }
+    fn blue() -> Self {
+        Self::new(0x3498db)
+    }
+    fn dark_blue() -> Self {
+        Self::new(0x206694)
+    }
+    fn purple() -> Self {
+        Self::new(0x9b59b6)
+    }
+    fn dark_purple() -> Self {
+        Self::new(0x71368a)
+    }
+    fn magenta() -> Self {
+        Self::new(0xe91e63)
+    }
+    fn dark_magenta() -> Self {
+        Self::new(0xad1457)
+    }
+    fn gold() -> Self {
+        Self::new(0xf1c40f)
+    }
+    fn dark_gold() -> Self {
+        Self::new(0xc27c0e)
+    }
+    fn orange() -> Self {
+        Self::new(0xe67e22)
+    }
+    fn dark_orange() -> Self {
+        Self::new(0xa84300)
+    }
+    fn red() -> Self {
+        Self::new(0xe74c3c)
+    }
+    fn dark_red() -> Self {
+        Self::new(0x992d22)
+    }
+    fn lighter_grey() -> Self {
+        Self::new(0x95a5a6)
+    }
+    fn dark_grey() -> Self {
+        Self::new(0x607d8b)
+    }
+    fn light_grey() -> Self {
+        Self::new(0x979c9f)
+    }
+    fn darker_grey() -> Self {
+        Self::new(0x546e7a)
+    }
+    fn og_blurple() -> Self {
+        Self::new(0x7289da)
+    }
+    fn blurple() -> Self {
+        Self::new(0x5865f2)
+    }
+    fn greyple() -> Self {
+        Self::new(0x99aab5)
+    }
+    fn dark_theme() -> Self {
+        Self::new(0x1a1a1e)
+    }
+    fn fuchsia() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn yellow() -> Self {
+        Self::new(0xfee75c)
+    }
+    fn brand_green() -> Self {
+        Self::new(0x57f287)
+    }
+    fn brand_red() -> Self {
+        Self::new(0xed4245)
+    }
+    fn pink() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn default() -> Self {
+        Self::new(0)
+    }
+    fn random() -> Self {
+        Self::new(0)
+    }
+}
+impl std::fmt::Display for __XlateColor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "#{:06x}", self.value)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateEmbed {
+    title: Option<String>,
+    description: Option<String>,
+    url: Option<String>,
+    color: Option<i64>,
+    timestamp: Option<String>,
+    footer: Option<serde_json::Value>,
+    image: Option<serde_json::Value>,
+    thumbnail: Option<serde_json::Value>,
+    author: Option<serde_json::Value>,
+    fields: Vec<serde_json::Value>,
+}
+impl __XlateEmbed {
+    fn new(
+        title: Option<String>,
+        description: Option<String>,
+        url: Option<String>,
+        color: Option<i64>,
+        timestamp: Option<String>,
+    ) -> Self {
+        Self {
+            title,
+            description,
+            url,
+            color,
+            timestamp,
+            footer: None,
+            image: None,
+            thumbnail: None,
+            author: None,
+            fields: Vec::new(),
+        }
+    }
+    fn add_field(&mut self, name: String, value: String, inline: bool) -> Self {
+        self.fields
+            .push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
+        self.clone()
+    }
+    fn insert_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index).max(0) as usize
+        } else {
+            (index as usize).min(self.fields.len())
+        };
+        self.fields.insert(
+            i,
+            serde_json::json!({ "inline": inline, "name": name, "value": value }),
+        );
+        self.clone()
+    }
+    fn set_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        self.fields[i] = serde_json::json!({ "inline": inline, "name": name, "value": value });
+        self.clone()
+    }
+    fn remove_field(&mut self, index: i64) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        if i < self.fields.len() {
+            self.fields.remove(i);
+        }
+        self.clone()
+    }
+    fn clear_fields(&mut self) -> Self {
+        self.fields.clear();
+        self.clone()
+    }
+    fn set_footer(&mut self, text: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        if let Some(t) = text {
+            m.insert("text".to_string(), serde_json::Value::String(t));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.footer = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn set_image(&mut self, url: String) -> Self {
+        self.image = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_thumbnail(&mut self, url: String) -> Self {
+        self.thumbnail = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_author(&mut self, name: String, url: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        m.insert("name".to_string(), serde_json::Value::String(name));
+        if let Some(u) = url {
+            m.insert("url".to_string(), serde_json::Value::String(u));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.author = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        if let Some(v) = &self.footer {
+            m.insert("footer".to_string(), v.clone());
+        }
+        if let Some(v) = &self.image {
+            m.insert("image".to_string(), v.clone());
+        }
+        if let Some(v) = &self.thumbnail {
+            m.insert("thumbnail".to_string(), v.clone());
+        }
+        if let Some(v) = &self.author {
+            m.insert("author".to_string(), v.clone());
+        }
+        if !self.fields.is_empty() {
+            m.insert(
+                "fields".to_string(),
+                serde_json::Value::Array(self.fields.clone()),
+            );
+        }
+        m.insert("flags".to_string(), serde_json::json!(0));
+        if let Some(c) = self.color {
+            m.insert("color".to_string(), serde_json::json!(c));
+        }
+        if let Some(t) = &self.timestamp {
+            m.insert(
+                "timestamp".to_string(),
+                serde_json::Value::String(t.clone()),
+            );
+        }
+        m.insert(
+            "type".to_string(),
+            serde_json::Value::String("rich".to_string()),
+        );
+        if let Some(d) = &self.description {
+            if !d.is_empty() {
+                m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String(d.clone()),
+                );
+            }
+        }
+        if let Some(u) = &self.url {
+            if !u.is_empty() {
+                m.insert("url".to_string(), serde_json::Value::String(u.clone()));
+            }
+        }
+        if let Some(t) = &self.title {
+            if !t.is_empty() {
+                m.insert("title".to_string(), serde_json::Value::String(t.clone()));
+            }
+        }
+        serde_json::Value::Object(m)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateSelectOption {
+    label: String,
+    value: String,
+    description: Option<String>,
+    emoji: Option<serde_json::Value>,
+    default: bool,
+}
+impl __XlateSelectOption {
+    fn new(
+        label: String,
+        value: String,
+        description: Option<String>,
+        emoji: Option<serde_json::Value>,
+        default: bool,
+    ) -> Self {
+        Self {
+            label,
+            value,
+            description,
+            emoji,
+            default,
+        }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        m.insert(
+            "label".to_string(),
+            serde_json::Value::String(self.label.clone()),
+        );
+        m.insert(
+            "value".to_string(),
+            serde_json::Value::String(self.value.clone()),
+        );
+        m.insert("default".to_string(), serde_json::json!(self.default));
+        if let Some(d) = &self.description {
+            m.insert(
+                "description".to_string(),
+                serde_json::Value::String(d.clone()),
+            );
+        }
+        if let Some(e) = &self.emoji {
+            m.insert("emoji".to_string(), e.clone());
+        }
+        serde_json::Value::Object(m)
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -843,6 +1184,271 @@ impl __XlateLogger {
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
     }
+}
+fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
+    let __neg = __int_part.starts_with('-');
+    let __digits = if __neg { &__int_part[1..] } else { __int_part };
+    let mut __out = String::new();
+    if __neg {
+        __out.push('-');
+    }
+    for (__i, __c) in __digits.chars().enumerate() {
+        if __i > 0 && (__digits.len() - __i) % 3 == 0 {
+            __out.push(__sep);
+        }
+        __out.push(__c);
+    }
+    __out
+}
+struct __XlateSpec {
+    fill: char,
+    align: Option<char>,
+    sign: Option<char>,
+    zero: bool,
+    width: usize,
+    grouping: Option<char>,
+    precision: Option<usize>,
+    ty: Option<char>,
+}
+fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
+    let __chars: Vec<char> = __spec.chars().collect();
+    let mut __i = 0usize;
+    let mut __fill = ' ';
+    let mut __align = None;
+    if __chars.len() >= 2 && matches!(__chars[1], '<' | '>' | '=' | '^') {
+        __fill = __chars[0];
+        __align = Some(__chars[1]);
+        __i = 2;
+    } else if !__chars.is_empty() && matches!(__chars[0], '<' | '>' | '=' | '^') {
+        __align = Some(__chars[0]);
+        __i = 1;
+    }
+    let mut __sign = None;
+    if __i < __chars.len() && matches!(__chars[__i], '+' | '-' | ' ') {
+        __sign = Some(__chars[__i]);
+        __i += 1;
+    }
+    if __i < __chars.len() && __chars[__i] == '#' {
+        __i += 1;
+    }
+    let mut __zero = false;
+    if __i < __chars.len() && __chars[__i] == '0' {
+        __zero = true;
+        __i += 1;
+    }
+    let mut __width = 0usize;
+    while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+        __width = __width * 10 + (__chars[__i] as usize - '0' as usize);
+        __i += 1;
+    }
+    let mut __grouping = None;
+    if __i < __chars.len() && matches!(__chars[__i], ',' | '_') {
+        __grouping = Some(__chars[__i]);
+        __i += 1;
+    }
+    let mut __precision = None;
+    if __i < __chars.len() && __chars[__i] == '.' {
+        __i += 1;
+        let mut __p = 0usize;
+        while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+            __p = __p * 10 + (__chars[__i] as usize - '0' as usize);
+            __i += 1;
+        }
+        __precision = Some(__p);
+    }
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
+    __XlateSpec {
+        fill: __fill,
+        align: __align,
+        sign: __sign,
+        zero: __zero,
+        width: __width,
+        grouping: __grouping,
+        precision: __precision,
+        ty: __ty,
+    }
+}
+fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> String {
+    let __len = __body.chars().count();
+    if __sp.width <= __len {
+        return __body;
+    }
+    let __pad = __sp.width - __len;
+    let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
+    if __sp.zero && __sp.align.is_none() && __numeric {
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
+        return format!(
+            "{}{}{}",
+            &__body[..__sign_len],
+            "0".repeat(__pad),
+            &__body[__sign_len..]
+        );
+    }
+    match __align {
+        '<' => format!("{}{}", __body, __sp.fill.to_string().repeat(__pad)),
+        '^' => {
+            let __left = __pad / 2;
+            format!(
+                "{}{}{}",
+                __sp.fill.to_string().repeat(__left),
+                __body,
+                __sp.fill.to_string().repeat(__pad - __left)
+            )
+        }
+        '=' if __numeric => {
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
+            format!(
+                "{}{}{}",
+                &__body[..__sign_len],
+                __sp.fill.to_string().repeat(__pad),
+                &__body[__sign_len..]
+            )
+        }
+        _ => format!("{}{}", __sp.fill.to_string().repeat(__pad), __body),
+    }
+}
+fn __xlate_apply_sign(__body: String, __neg: bool, __sp: &__XlateSpec) -> String {
+    if __neg {
+        format!("-{}", __body)
+    } else {
+        match __sp.sign {
+            Some('+') => format!("+{}", __body),
+            Some(' ') => format!(" {}", __body),
+            _ => __body,
+        }
+    }
+}
+fn __xlate_group_body(__body: &str, __sp: &__XlateSpec) -> String {
+    if let Some(__sep) = __sp.grouping {
+        let (__int, __rest) = match __body.find('.') {
+            Some(__p) => (&__body[..__p], &__body[__p..]),
+            None => (__body, ""),
+        };
+        format!("{}{}", __xlate_group_digits(__int, __sep), __rest)
+    } else {
+        __body.to_string()
+    }
+}
+fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __ty = __sp.ty.unwrap_or('g');
+    if __v.is_nan() {
+        let __body = if __ty.is_uppercase() { "NAN" } else { "nan" };
+        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
+        return __xlate_pad_spec(__signed, &__sp, true);
+    }
+    if __v.is_infinite() {
+        let __body = if __ty.is_uppercase() { "INF" } else { "inf" };
+        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
+        return __xlate_pad_spec(__signed, &__sp, true);
+    }
+    let __neg = __v.is_sign_negative();
+    let __a = __v.abs();
+    let __body = match __ty {
+        'f' | 'F' => {
+            let __p = __sp.precision.unwrap_or(6);
+            __xlate_group_body(&format!("{:.*}", __p, __a), &__sp)
+        }
+        '%' => {
+            let __p = __sp.precision.unwrap_or(6);
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
+        }
+        'e' | 'E' => {
+            let __p = __sp.precision.unwrap_or(6);
+            let __raw = format!("{:.*e}", __p, __a);
+            let (__mant, __exp) = __raw.split_once('e').unwrap();
+            let __exp: i32 = __exp.parse().unwrap_or(0);
+            format!(
+                "{}{}{}{:02}",
+                __mant,
+                if __ty == 'E' { 'E' } else { 'e' },
+                if __exp < 0 { '-' } else { '+' },
+                __exp.abs()
+            )
+        }
+        _ => {
+            // 'g' / 'G' / default
+            let __p = __sp.precision.unwrap_or(6).max(1);
+            if __a == 0.0 {
+                "0".to_string()
+            } else {
+                let __exp = __a.log10().floor() as i32;
+                if __exp < -4 || __exp >= __p as i32 {
+                    let __raw = format!("{:.*e}", __p - 1, __a);
+                    let (__mant, __e) = __raw.split_once('e').unwrap();
+                    let __mant = __mant.trim_end_matches('0').trim_end_matches('.');
+                    let __e: i32 = __e.parse().unwrap_or(0);
+                    format!(
+                        "{}{}{}{:02}",
+                        __mant,
+                        if __ty == 'G' { 'E' } else { 'e' },
+                        if __e < 0 { '-' } else { '+' },
+                        __e.abs()
+                    )
+                } else {
+                    let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
+                    let __raw = format!("{:.*}", __dec, __a);
+                    let __trimmed = if __raw.contains('.') {
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
+                    } else {
+                        __raw
+                    };
+                    __xlate_group_body(&__trimmed, &__sp)
+                }
+            }
+        }
+    };
+    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
+    __xlate_pad_spec(__signed, &__sp, true)
+}
+fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __ty = __sp.ty.unwrap_or('d');
+    if matches!(__ty, 'f' | 'F' | 'e' | 'E' | 'g' | 'G' | '%') {
+        return __xlate_pyformat_f64(__v as f64, __spec);
+    }
+    let __neg = __v < 0;
+    let __a = (__v as i128).unsigned_abs() as u64;
+    let __body = match __ty {
+        'x' => format!("{:x}", __a),
+        'X' => format!("{:X}", __a),
+        'o' => format!("{:o}", __a),
+        'b' => format!("{:b}", __a),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
+        _ => __xlate_group_body(&__a.to_string(), &__sp),
+    };
+    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
+    __xlate_pad_spec(__signed, &__sp, true)
+}
+fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __body: String = match __sp.precision {
+        Some(__p) => __v.chars().take(__p).collect(),
+        None => __v.to_string(),
+    };
+    __xlate_pad_spec(__body, &__sp, false)
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -1496,9 +2102,81 @@ pub fn _fmt_minutes(seconds: f64) -> String {
     crate::core::game::hub::prison::format_remaining(seconds)
 }
 
-// UNIMPLEMENTED: function `_next_step_line` has unannotated parameter(s): status (core/general/money_panel/cog.py:93:0)
+pub fn _next_step_line(status: &Value) -> Option<String> {
+    if __truthy(&(__get(&status, "prison_remaining"))) {
+        return { None };
+    }
+    if __truthy(&(__get(&status, "workshop_ready"))) {
+        return Some(("🏭 工房で受け取りができます。").to_string());
+    }
+    if __get(&status, "starter_claimed") == false {
+        return Some(("🎁 スターターを受け取れます。").to_string());
+    }
+    if __get(&status, "daily_claimed") == false {
+        return Some(("🎁 今日のボーナスを受け取れます。").to_string());
+    }
+    if __get(&status, "balance").is_some()
+        && (status)
+            .get("balance")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "balance")))
+            .clone()
+            < crate::core::general::money_panel::starter::GUIDE_BALANCE_THRESHOLD
+    {
+        return Some("まずは採掘と宝くじから始めてみてください。".to_string());
+    }
+    {
+        None
+    }
+}
 
-// UNIMPLEMENTED: function `status_embed` has unannotated parameter(s): status (core/general/money_panel/cog.py:118:0)
+pub fn status_embed(status: &Value, image: bool) -> __XlateEmbed {
+    let mut embed = __XlateEmbed::new(
+        Some("マネーパネル".to_string()),
+        None,
+        None,
+        Some(MONEY_PANEL_COLOR),
+        None,
+    );
+    if image {
+        embed.set_image(format!("attachment://{}", STATUS_FILENAME));
+        return embed;
+    }
+    let mut next_step = _next_step_line(status);
+    if next_step.is_some() {
+        embed.description = Some(next_step.clone().unwrap().clone());
+    }
+    let (mut hero, mut _banner, mut sections) =
+        status_panel_content(status, { None }, "".to_string());
+    embed.add_field("AGOコイン".to_string(), format!("**{}**", hero.value), true);
+    if !(hero.sub).is_empty() {
+        embed.add_field(
+            "総資産".to_string(),
+            format!("**{}**", {
+                let __s = &hero.sub;
+                __s.strip_prefix(&"総資産 ").unwrap_or(__s).to_string()
+            }),
+            true,
+        );
+    }
+    for (section_title, rows) in sections {
+        if section_title.is_none() {
+            for row in rows {
+                embed.add_field(
+                    format!("{}", row.label),
+                    _status_field_value(row),
+                    row.label != "工房",
+                );
+            }
+        } else {
+            let mut lines = rows
+                .into_iter()
+                .map(|row| format!("・{}（{}）", row.label, row.value))
+                .collect::<Vec<_>>();
+            embed.add_field(format!("{}", section_title), lines.join("\n"), false);
+        }
+    }
+    embed
+}
 
 // UNIMPLEMENTED: function `_status_field_value` has unannotated parameter(s): row (core/general/money_panel/cog.py:156:0)
 
@@ -1507,9 +2185,353 @@ pub fn __data__BANNER_EMOJI_RE() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"^[\\U0001F000-\\U0001FAFF☀-➿️]+\\s*"))
 }
 
-// UNIMPLEMENTED: function `status_panel_content` has unannotated parameter(s): status (core/general/money_panel/cog.py:176:0)
+pub fn status_panel_content(
+    status: &Value,
+    user_id: Option<i64>,
+    name: String,
+) -> (crate::core::economy_image::PanelHero, String, Vec<Value>) {
+    let mut next_step = _next_step_line(status);
+    let mut banner = if (next_step).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        __data__BANNER_EMOJI_RE().sub(&"", &next_step.clone().unwrap())
+    } else {
+        "".to_string()
+    };
+    let mut hero = PanelHero::new("AGOコイン".to_string(), format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), if __get(&status, "total_assets").is_some() { format!("総資産 {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")) } else { "".to_string() }, user_id, name);
+    let mut rows: Vec<PanelRow> = Vec::<PanelRow>::new();
+    if __get(&status, "rate").is_some() {
+        rows.push(PanelRow::new(crate::core::general::market::market::TOKEN_NAME, _fmt_tokens((status).get("tokens").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tokens"))).clone()), format!("レート {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,.2f` on a value whose type is not statically known is unsupported")), { None }));
+    }
+    if __get(&status, "items_total").is_some() {
+        let mut sub = format!(
+            "宝箱 {} 個",
+            __str_of(
+                &(status)
+                    .get("boxes")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "boxes")))
+                    .clone()
+            )
+        );
+        if __truthy(
+            &((status)
+                .get("effects")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "effects")))
+                .clone()),
+        ) {
+            sub.push_str(&format!(
+                "／効果発動中 {} 件",
+                __str_of(
+                    &(status)
+                        .get("effects")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "effects")))
+                        .clone()
+                )
+            ));
+        }
+        rows.push(PanelRow::new(
+            "アイテム".to_string(),
+            format!(
+                "全 {} 個（{} 種）",
+                __str_of(
+                    &(status)
+                        .get("items_total")
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", "items_total")
+                        ))
+                        .clone()
+                ),
+                __str_of(
+                    &(status)
+                        .get("items_kinds")
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", "items_kinds")
+                        ))
+                        .clone()
+                )
+            ),
+            sub,
+            { None },
+        ));
+    }
+    if __get(&status, "machines").is_some() {
+        let mut value: String = String::new();
+        if __truthy(
+            &((status)
+                .get("machines")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "machines")))
+                .clone()),
+        ) {
+            let mut sub = format!(
+                "受け取り待ち {} サイクル分",
+                __str_of(
+                    &(status)
+                        .get("pending_cycles")
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", "pending_cycles")
+                        ))
+                        .clone()
+                )
+            );
+            if (status)
+                .get("min_cycles_left")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "min_cycles_left")))
+                .clone()
+                .is_some()
+            {
+                sub.push_str(&format!(
+                    "／最短の残り寿命 {} サイクル",
+                    __str_of(
+                        &(status)
+                            .get("min_cycles_left")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "min_cycles_left")
+                            ))
+                            .clone()
+                    )
+                ));
+            }
+            if __truthy(
+                &((status)
+                    .get("commissions_total")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "commissions_total"))
+                    })
+                    .clone()),
+            ) {
+                sub.push_str(&format!(
+                    "／委託 {} 件（受け取り可能 {} 件）",
+                    __str_of(
+                        &(status)
+                            .get("commissions_total")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "commissions_total")
+                            ))
+                            .clone()
+                    ),
+                    __str_of(
+                        &(status)
+                            .get("commissions_ready")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "commissions_ready")
+                            ))
+                            .clone()
+                    )
+                ));
+            }
+            value = format!(
+                "{} 台",
+                __str_of(
+                    &(status)
+                        .get("machines")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "machines")))
+                        .clone()
+                )
+            );
+        } else {
+            let mut sub = "";
+            value = "加工機なし".to_string();
+        }
+        if __truthy(
+            &((status)
+                .get("streak_days")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "streak_days")))
+                .clone()),
+        ) {
+            sub += format!(
+                "{}ストリーク {} 日（生産ボーナスあり）",
+                if sub { "／" } else { "" },
+                __str_of(
+                    &(status)
+                        .get("streak_days")
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", "streak_days")
+                        ))
+                        .clone()
+                )
+            );
+        }
+        rows.push(PanelRow::new("工房".to_string(), value, sub, { None }));
+    }
+    if __get(&status, "lottery_pool").is_some() {
+        rows.push(PanelRow::new("宝くじ".to_string(), format!("プール {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), format!("自分のチケット {} 枚（締切 {}）", __str_of(&(status).get("lottery_tickets").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lottery_tickets"))).clone()), __str_of(&(status).get("lottery_closes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lottery_closes"))).clone())), { None }));
+    }
+    if __get(&status, "mining_session_left").is_some() {
+        let mut state: String = String::new();
+        if (status)
+            .get("mining_session_left")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mining_session_left")))
+            .clone()
+            > 0
+        {
+            state = format!(
+                "掘れます（セッション残り {} 回）",
+                __str_of(
+                    &(status)
+                        .get("mining_session_left")
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", "mining_session_left")
+                        ))
+                        .clone()
+                )
+            );
+        } else if __truthy(
+            &((status)
+                .get("mining_ready")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mining_ready")))
+                .clone()),
+        ) {
+            state = "いま掘れます".to_string();
+        } else {
+            state = format!(
+                "次まで {}",
+                _fmt_minutes(
+                    ((status)
+                        .get("mining_remaining")
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", "mining_remaining")
+                        ))
+                        .clone())
+                    .as_f64()
+                    .unwrap()
+                )
+            );
+        }
+        rows.push(PanelRow::new("採掘".to_string(), state, format!("プール {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), { None }));
+    }
+    if __truthy(&(__get(&status, "session_kind"))) {
+        let mut label = _SESSION_LABELS
+            .iter()
+            .find(|(__k, _)| {
+                *__k == (status)
+                    .get("session_kind")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "session_kind")))
+                    .clone()
+            })
+            .map(|(_, __v)| *__v)
+            .unwrap_or(
+                (status)
+                    .get("session_kind")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "session_kind")))
+                    .clone(),
+            );
+        rows.push(PanelRow::new(
+            "ギャンブル".to_string(),
+            format!("{} のセッション進行中", label),
+            "".to_string(),
+            { None },
+        ));
+    }
+    if __get(&status, "party_count").is_some() {
+        rows.push(PanelRow::new(
+            "編成".to_string(),
+            format!(
+                "{} 体",
+                __str_of(
+                    &(status)
+                        .get("party_count")
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", "party_count")
+                        ))
+                        .clone()
+                )
+            ),
+            "".to_string(),
+            { None },
+        ));
+    }
+    let mut sections: Vec<Value> = vec![(
+        {
+            let _ = (());
+            serde_json::Value::Null
+        },
+        rows,
+    )];
+    if __truthy(&(__get(&status, "active_effect_details"))) {
+        let mut effect_rows = {
+            let __v = ((status)
+                .get("active_effect_details")
+                .unwrap_or_else(|| {
+                    __xlate_raise("KeyError", format!("'{}'", "active_effect_details"))
+                })
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|detail| {
+            PanelRow::new(
+                __str_of(
+                    &((detail)
+                        .get("name")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                        .clone()),
+                ),
+                format!(
+                    "あと{}",
+                    _fmt_minutes(
+                        ((detail)
+                            .get("remaining")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "remaining")
+                            ))
+                            .clone())
+                        .as_f64()
+                        .unwrap()
+                    )
+                ),
+                "".to_string(),
+                { None },
+            )
+        })
+        .collect::<Vec<_>>();
+        sections.push(("発動中の効果".to_string(), effect_rows));
+    }
+    (hero, banner, sections)
+}
 
-// UNIMPLEMENTED: function `status_panel_png` has unannotated parameter(s): status (core/general/money_panel/cog.py:251:0)
+pub fn status_panel_png(
+    status: &Value,
+    user_id: Option<i64>,
+    name: String,
+    avatar_bytes: Option<Vec<u8>>,
+) -> Vec<u8> {
+    let (mut hero, mut banner, mut sections) = status_panel_content(status, user_id, name);
+    let mut avatars = if user_id.is_some() {
+        HashMap::from([(user_id.unwrap(), avatar_bytes)])
+    } else {
+        serde_json::Value::Object(vec![].into_iter().collect())
+    };
+    render_panel_png(
+        "マネーパネル",
+        sections,
+        MONEY_ACCENT,
+        "",
+        banner,
+        hero,
+        avatars,
+        "データがありません。",
+        "money-status",
+    )
+}
 
 // UNIMPLEMENTED: class MoneyPanelView: inheritance from discord.ui.View is not supported in v1 (core/general/money_panel/cog.py:264:0)
 

@@ -26,6 +26,16 @@ use serde_json::Value;
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -1415,15 +1425,18 @@ impl KoikoiMatch {
     pub fn opponent<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `opponent` has unannotated parameter `player`")
     }
-    pub fn _field_matches<__T0>(&mut self, __arg0: __T0) {
-        todo!(
-            "UNIMPLEMENTED: method `_field_matches` return type annotation has no Rust equivalent"
-        )
+    pub fn _field_matches(&mut self, card_id: i64) -> Vec<Value> {
+        let mut month = CARDS[card_id as usize]["month"];
+        self.field
+            .into_iter()
+            .filter(|c| CARDS[c]["month"] == month)
+            .map(|c| c)
+            .collect::<Vec<_>>()
     }
-    pub fn play_hand<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn play_hand<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
         todo!("UNIMPLEMENTED: method `play_hand` has unannotated parameter `player`")
     }
-    pub fn choose_capture<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn choose_capture<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
         todo!("UNIMPLEMENTED: method `choose_capture` has unannotated parameter `player`")
     }
     pub fn _resolve_placement<__T0, __T1, __T2>(
@@ -1437,27 +1450,104 @@ impl KoikoiMatch {
     pub fn _take<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `_take` has unannotated parameter `player`")
     }
-    pub fn _draw_step<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn _draw_step<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
         todo!("UNIMPLEMENTED: method `_draw_step` has unannotated parameter `player`")
     }
-    pub fn _after_draw<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn _after_draw<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
         todo!("UNIMPLEMENTED: method `_after_draw` has unannotated parameter `player`")
     }
-    pub fn decide<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn decide<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
         todo!("UNIMPLEMENTED: method `decide` has unannotated parameter `player`")
     }
-    pub fn _next_turn_or_finish<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_next_turn_or_finish` has unannotated parameter `event`")
+    pub fn _next_turn_or_finish(&mut self, event: &Value) {
+        if !(__truthy(
+            &((self.hands)
+                .get((self.players[0 as usize]).as_str().unwrap_or(""))
+                .unwrap_or_else(|| {
+                    __xlate_raise("KeyError", format!("'{}'", self.players[0 as usize]))
+                })
+                .clone()),
+        )) && !(__truthy(
+            &((self.hands)
+                .get((self.players[1 as usize]).as_str().unwrap_or(""))
+                .unwrap_or_else(|| {
+                    __xlate_raise("KeyError", format!("'{}'", self.players[1 as usize]))
+                })
+                .clone()),
+        )) {
+            let (mut p0, _) = evaluate(self.captured[self.players[0 as usize]]);
+            let (mut p1, _) = evaluate(self.captured[self.players[1 as usize]]);
+            if p0 == 0 && p1 == 0 {
+                self._finish_round((), 0, event);
+            } else if p0 == p1 {
+                self._finish_round((), 0, event);
+            } else {
+                let mut winner = if p0 > p1 {
+                    self.players[0 as usize]
+                } else {
+                    self.players[1 as usize]
+                };
+                self._finish_round(winner, std::cmp::max(p0, p1), event);
+            }
+            return;
+        }
+        self._advance(event);
     }
-    pub fn _advance<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_advance` has unannotated parameter `event`")
+    pub fn _advance(&mut self, mut event: &Value) {
+        self.current = Some(self.opponent(self.current));
+        self.phase = "play".to_string();
+        event["next"] = serde_json::to_value(&(self.current)).unwrap();
     }
     pub fn _finish_round<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `_finish_round` has unannotated parameter `winner`")
     }
 }
 
-// UNIMPLEMENTED: function `_capture_gain` has unannotated parameter(s): take_id (core/game/koikoi/koikoi.py:307:0)
+pub fn _capture_gain(
+    state: KoikoiMatch,
+    player: Option<Value>,
+    hand_card: i64,
+    take_id: &Value,
+) -> f64 {
+    let mut gained = (vec![hand_card])
+        .iter()
+        .cloned()
+        .chain(
+            (if take_id.is_some() {
+                {
+                    let __src: Vec<&Value> = (vec![take_id]);
+                    __src
+                        .into_iter()
+                        .map(|__x| (__x).clone())
+                        .collect::<Vec<Value>>()
+                }
+            } else {
+                {
+                    let __src: Vec<String> = (vec![]);
+                    __src
+                        .into_iter()
+                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                        .collect::<Vec<Value>>()
+                }
+            })
+            .iter()
+            .cloned(),
+        )
+        .collect::<Vec<_>>();
+    let (mut before, _) = evaluate(state.captured[player]);
+    let (mut after, _) = evaluate(state.captured[player] + gained);
+    gained
+        .into_iter()
+        .map(|c| {
+            KIND_VALUES
+                .iter()
+                .find(|(__k, _)| *__k == CARDS[c]["kind"])
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", CARDS[c]["kind"])))
+        })
+        .sum::<i64>()
+        + (after - before) * 8
+}
 
 pub fn cpu_choose_play(state: KoikoiMatch, player: Option<Value>) -> i64 {
     let mut hand = (state.hands)
@@ -1481,10 +1571,11 @@ pub fn cpu_choose_play(state: KoikoiMatch, player: Option<Value>) -> i64 {
         __items.into_iter()
     } {
         let mut matches = state._field_matches((card).as_i64().unwrap());
-        if matches {
+        if !(matches).is_empty() {
             let mut gain = matches
-                .into_iter()
-                .map(|m| _capture_gain(state, player, (card).as_i64().unwrap(), m))
+                .iter()
+                .cloned()
+                .map(|m| _capture_gain(state, player, (card).as_i64().unwrap(), &(m)))
                 .iter()
                 .cloned()
                 .reduce(|__a: f64, __b: f64| {

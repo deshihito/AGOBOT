@@ -16,7 +16,7 @@
    "src": "cogs/support.py:63:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.auth.cog` has unresolved symbol(s): auth_settings, get_intro_webhook, role_failure_reason, sync_category_perms"
+   "reason": "project import `core.support.auth.cog` has unresolved symbol(s): get_intro_webhook, role_failure_reason, sync_category_perms"
   },
   {
    "src": "cogs/support.py:83:0",

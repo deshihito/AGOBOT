@@ -3640,7 +3640,10 @@ pub const RANKS: (
     "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K",
 );
 
-// UNIMPLEMENTED: function make_deck: return type annotation has no Rust equivalent in v1 (core/game/babanuki/cog.py:46:0)
+pub fn make_deck() -> Vec<Value> {
+    todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
+        + vec![JOKER.to_string()]
+}
 
 pub fn rank(card: String) -> String {
     if card.as_str() == JOKER {
@@ -3658,14 +3661,14 @@ pub fn card_spec_of(card: String) -> (String, String) {
 
 // UNIMPLEMENTED: function `backs_file` has unannotated parameter(s): filename (core/game/babanuki/cog.py:65:0)
 
-// UNIMPLEMENTED: function `discard_pairs` has unannotated parameter(s): hand (core/game/babanuki/cog.py:72:0)
+// UNIMPLEMENTED: function discard_pairs: return type annotation has no Rust equivalent in v1 (core/game/babanuki/cog.py:72:0)
 
-// UNIMPLEMENTED: function `deal` has unannotated parameter(s): player_ids, rng (core/game/babanuki/cog.py:91:0)
+// UNIMPLEMENTED: function `deal` has unannotated parameter(s): rng (core/game/babanuki/cog.py:91:0)
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct BabanukiGame {
     pub players: Value,
-    pub hands: Option<Value>,
+    pub hands: Value,
     pub finished: Vec<Value>,
     pub loser: Option<Value>,
     pub phase: String,
@@ -3677,7 +3680,7 @@ impl BabanukiGame {
     pub fn __xlate_placeholder() -> Self {
         Self {
             players: serde_json::Value::Null,
-            hands: None,
+            hands: serde_json::Value::Null,
             finished: Vec::new(),
             loser: None,
             phase: String::new(),
@@ -3689,7 +3692,7 @@ impl BabanukiGame {
     pub fn new(channel_id: Value, guild_id: Value, host_id: Value) -> Self {
         let mut __this = Self {
             players: serde_json::Value::Null,
-            hands: None,
+            hands: serde_json::Value::Null,
             finished: Vec::new(),
             loser: None,
             phase: String::new(),
@@ -3701,7 +3704,7 @@ impl BabanukiGame {
         __this.guild_id = guild_id.clone();
         __this.host_id = host_id.clone();
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.hands = Some(serde_json::Value::Object(vec![].into_iter().collect()));
+        __this.hands = serde_json::Value::Object(vec![].into_iter().collect());
         __this.finished = Vec::<serde_json::Value>::new();
         __this.loser = None;
         __this.phase = "recruit".to_string();
@@ -3713,8 +3716,25 @@ impl BabanukiGame {
     pub fn name<__T0>(&mut self, __arg0: __T0) -> String {
         todo!("UNIMPLEMENTED: method `name` has unannotated parameter `uid`")
     }
-    pub fn active(&mut self) {
-        todo!("UNIMPLEMENTED: method `active` return type annotation has no Rust equivalent")
+    pub fn active(&mut self) -> Vec<Value> {
+        {
+            let __v = (self.players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|uid| __truthy(&(__get(&self.hands, uid))))
+        .map(|uid| uid)
+        .collect::<Vec<_>>()
     }
     pub fn current(&mut self) -> Option<Value> {
         let mut order = {
@@ -3738,15 +3758,7 @@ impl BabanukiGame {
                 &order,
                 __pymod(self.turn_index + k, ((order).len() as i64)) as i64,
             );
-            if __truthy(
-                &(match &(self.hands) {
-                    Some(__xlate_dict) => __get(&__xlate_dict, uid),
-                    None => __xlate_raise(
-                        "AttributeError",
-                        "'NoneType' object has no attribute 'get'".to_string(),
-                    ),
-                }),
-            ) {
+            if __truthy(&(__get(&self.hands, uid))) {
                 return Some(uid);
             }
         }
@@ -3779,16 +3791,7 @@ impl BabanukiGame {
             }
             __items.into_iter()
         } {
-            if !(__truthy(
-                &(match &(self.hands) {
-                    Some(__xlate_dict) => __get(&__xlate_dict, uid),
-                    None => __xlate_raise(
-                        "AttributeError",
-                        "'NoneType' object has no attribute 'get'".to_string(),
-                    ),
-                }),
-            )) && !self.finished.contains(&(uid))
-            {
+            if !(__truthy(&(__get(&self.hands, uid)))) && !self.finished.contains(&(uid)) {
                 self.finished.push(uid.clone());
             }
         }
@@ -3947,14 +3950,7 @@ impl Babanuki {
                 format!(
                     "{}: {}枚",
                     g.name(uid),
-                    __len(&match &(g.hands) {
-                        Some(__xlate_dict) =>
-                            __get_or(&__xlate_dict, uid, serde_json::to_value(&(vec![])).unwrap()),
-                        None => __xlate_raise(
-                            "AttributeError",
-                            "'NoneType' object has no attribute 'get'".to_string()
-                        ),
-                    })
+                    __len(&__get_or(&g.hands, uid, serde_json::Value::Array(vec![])))
                 ),
                 if g.finished.contains(&(uid)) {
                     "（上がり）"
@@ -4017,11 +4013,39 @@ impl Babanuki {
                     ("hands").to_string(),
                     serde_json::to_value(
                         &(g.hands
-                            .items()
-                            .into_iter()
+                            .as_object()
+                            .unwrap()
+                            .iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<(String, serde_json::Value)>>()
+                            .iter()
                             .filter_map(|__comp_item| {
                                 let (uid, cards) = __comp_item.clone();
-                                Some(vec![uid, cards.into_iter().collect::<Vec<_>>()])
+                                Some(vec![
+                                    serde_json::to_value(&(uid)).unwrap(),
+                                    serde_json::to_value(
+                                        &({
+                                            let __v = (cards);
+                                            let mut __items: Vec<Value> = Vec::new();
+                                            if let Some(__o) = __v.as_object() {
+                                                __items = __o
+                                                    .keys()
+                                                    .map(|__k| Value::String(__k.clone()))
+                                                    .collect();
+                                            } else if let Some(__a) = __v.as_array() {
+                                                __items = __a.clone();
+                                            } else if let Some(__s) = __v.as_str() {
+                                                __items = __s
+                                                    .chars()
+                                                    .map(|__c| Value::String(__c.to_string()))
+                                                    .collect();
+                                            }
+                                            __items.into_iter()
+                                        }
+                                        .collect::<Vec<_>>()),
+                                    )
+                                    .unwrap(),
+                                ])
                             })
                             .collect::<Vec<_>>()),
                     )

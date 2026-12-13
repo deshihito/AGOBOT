@@ -3386,7 +3386,61 @@ impl GameGenreSelect {
 
 pub const SELECT_PAGE_SIZE: i64 = 25;
 
-// UNIMPLEMENTED: function game_select_pages: return type annotation has no Rust equivalent in v1 (core/game/hub/cog.py:305:0)
+pub fn game_select_pages(genre: Option<String>) -> Vec<Value> {
+    let mut ids = (GAME_ORDER)
+        .iter()
+        .cloned()
+        .filter(|g| {
+            genre.is_none()
+                || (GAME_GENRE_BY_GAME)
+                    .get(g)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", g)))
+                    .clone()
+                    .as_str()
+                    == Some(genre.clone().unwrap().as_str())
+        })
+        .map(|g| g)
+        .collect::<Vec<_>>();
+    {
+        let __src: Vec<Vec<String>> = ({
+            let __v = ({
+                let __start = 0;
+                let __stop = ((ids).len() as i64);
+                let __step = SELECT_PAGE_SIZE;
+                if __step == 0 {
+                    __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string());
+                }
+                let mut __v = Vec::new();
+                let mut __i = __start;
+                while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) {
+                    __v.push(__i);
+                    __i += __step;
+                }
+                __v
+            }
+            .iter()
+            .map(|i| {
+                __xlate_slice_vec(
+                    &ids,
+                    Some((*i) as i64),
+                    Some((*i) + SELECT_PAGE_SIZE as i64),
+                    None,
+                )
+            })
+            .collect::<Vec<_>>())
+            .clone();
+            if !(__v).is_empty() {
+                __v
+            } else {
+                vec![Vec::<String>::new()]
+            }
+        });
+        __src
+            .into_iter()
+            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+            .collect::<Vec<Value>>()
+    }
+}
 
 #[derive(Clone)]
 pub struct GameSelect {
@@ -3437,19 +3491,38 @@ impl GameSelect {
                     .enumerate()
                     .map(|(__i, __x)| (__i as i64 + 0, __x))
                 {
-                    if chunk.contains(&(selected)) {
+                    if chunk.get(&selected).is_some() {
                         page = Some(i);
                         break;
                     }
                 }
             }
         }
-        let mut options = __xlate_index(&pages, page as i64)
-            .iter()
-            .map(|g| {
-                __XlateSelectOption::new(select_label((*g)), (*g), None, None, (*g) == selected)
-            })
-            .collect::<Vec<_>>();
+        let mut options = {
+            let __v = (__xlate_index(&pages, page as i64));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|g| {
+            __XlateSelectOption::new(
+                select_label(__str_of(&(g))),
+                __str_of(&g),
+                None,
+                None,
+                g.as_str() == Some(selected.as_str()),
+            )
+        })
+        .collect::<Vec<_>>();
         let mut placeholder = "ゲームを選択してください";
         if ((pages).len() as i64) > 1 {
             placeholder = format!(
@@ -3874,7 +3947,7 @@ impl GameHubView {
     }
     // UNIMPLEMENTED: function `_monthly_callback` has unannotated parameter(s): interaction (core/game/hub/cog.py:466:4)
     pub fn shortcut_action(&self) {
-        ()
+        let _ = ();
     }
     pub fn embed(&self) -> __XlateEmbed {
         if {

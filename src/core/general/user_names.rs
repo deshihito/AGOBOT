@@ -12,6 +12,14 @@
 
 use std::collections::HashMap;
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -252,12 +260,13 @@ pub async fn display_name(bot: FakeBot, user_id: i64, stored: Option<String>) ->
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                return Some(
-                    names
-                        .get(&(user_id as i64))
-                        .cloned()
-                        .unwrap_or(fallback_name(user_id)),
-                );
+                return Some(__str_of(
+                    &(__get_or(
+                        &names,
+                        (user_id as i64),
+                        serde_json::to_value(&(fallback_name(user_id))).unwrap(),
+                    )),
+                ));
                 None
             }));
         match __try_res_0 {

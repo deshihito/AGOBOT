@@ -2,8 +2,6 @@
 
 use std::collections::HashMap;
 
-use std::collections::HashSet;
-
 use serde_json::Value;
 
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
@@ -17,6 +15,14 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::String(s) => !s.is_empty(),
         serde_json::Value::Array(a) => !a.is_empty(),
         serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
     }
 }
 #[derive(Debug, Clone)]
@@ -6561,7 +6567,15 @@ impl ScoreTest {
     }
     pub fn test_word_lists(&mut self) {
         __xlate_assert_cmp(
-            __XlatePyVal::Int(((w.ANSWERS).len() as i64) as i128),
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::List(
+                    (w.ANSWERS)
+                        .iter()
+                        .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
+                        .collect(),
+                )],
+            ),
             __XlatePyVal::Int((2000) as i128),
             "greater",
             self.__base.long_message,
@@ -6570,25 +6584,41 @@ impl ScoreTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (w.ANSWERS
-                    .into_iter()
-                    .all(|a| ((*a).len() as i64) == 5 && (*a).isalpha() && (*a).islower())),
+                    .iter()
+                    .all(|a| __len(&(*a)) == 5 && (*a).isalpha() && (*a).islower())),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(
-                (w.ANSWERS
-                    .into_iter()
-                    .copied()
-                    .collect::<std::collections::HashSet<_>>()
-                    <= w.VALID),
-            ),
+            __XlatePyVal::Bool({
+                let __pyc_26 = __xlate_py_set_of(__XlatePyVal::List(
+                    (w.ANSWERS)
+                        .iter()
+                        .map(|__pyv_25| __xlate_py_from_json((__pyv_25)))
+                        .collect(),
+                ));
+                let __pyc_29 = __XlatePyVal::Set(
+                    (w.VALID)
+                        .iter()
+                        .map(|__pyv_28| __xlate_py_from_json((__pyv_28)))
+                        .collect(),
+                );
+                __xlate_py_compare("<=", &__pyc_26, &__pyc_29)
+            }),
             self.__base.long_message,
             None,
         );
         __xlate_assert_cmp(
-            __XlatePyVal::Int(((w.VALID).len() as i64) as i128),
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::Set(
+                    (w.VALID)
+                        .iter()
+                        .map(|__pyv_32| __xlate_py_from_json((__pyv_32)))
+                        .collect(),
+                )],
+            ),
             __XlatePyVal::Int((10000) as i128),
             "greater",
             self.__base.long_message,
@@ -6598,12 +6628,12 @@ impl ScoreTest {
     pub fn test_check_guess(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyt_2 =
+                let __pyt_35 =
                     (crate::core::game::wordle::cog::check_guess((" CRANE ").to_string())).clone();
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_2.0).to_string()),
-                    match (&__pyt_2.1) {
-                        Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                    __XlatePyVal::Str((&__pyt_35.0).to_string()),
+                    match (&__pyt_35.1) {
+                        Some(__pyv_36) => __XlatePyVal::Str((__pyv_36).to_string()),
                         None => __XlatePyVal::Null,
                     },
                 ])
@@ -6618,12 +6648,12 @@ impl ScoreTest {
         {
             let __v = __xlate_py_subscript(
                 {
-                    let __pyt_8 =
+                    let __pyt_41 =
                         (crate::core::game::wordle::cog::check_guess("cran".to_string())).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_8.0).to_string()),
-                        match (&__pyt_8.1) {
-                            Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                        __XlatePyVal::Str((&__pyt_41.0).to_string()),
+                        match (&__pyt_41.1) {
+                            Some(__pyv_42) => __XlatePyVal::Str((__pyv_42).to_string()),
                             None => __XlatePyVal::Null,
                         },
                     ])
@@ -6641,12 +6671,12 @@ impl ScoreTest {
         {
             let __v = __xlate_py_subscript(
                 {
-                    let __pyt_14 =
+                    let __pyt_47 =
                         (crate::core::game::wordle::cog::check_guess("cr4ne".to_string())).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_14.0).to_string()),
-                        match (&__pyt_14.1) {
-                            Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
+                        __XlatePyVal::Str((&__pyt_47.0).to_string()),
+                        match (&__pyt_47.1) {
+                            Some(__pyv_48) => __XlatePyVal::Str((__pyv_48).to_string()),
                             None => __XlatePyVal::Null,
                         },
                     ])
@@ -6664,13 +6694,13 @@ impl ScoreTest {
         {
             let __v = __xlate_py_subscript(
                 {
-                    let __pyt_20 =
+                    let __pyt_53 =
                         (crate::core::game::wordle::cog::check_guess("ｃｒａｎｅ".to_string()))
                             .clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_20.0).to_string()),
-                        match (&__pyt_20.1) {
-                            Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
+                        __XlatePyVal::Str((&__pyt_53.0).to_string()),
+                        match (&__pyt_53.1) {
+                            Some(__pyv_54) => __XlatePyVal::Str((__pyv_54).to_string()),
                             None => __XlatePyVal::Null,
                         },
                     ])
@@ -6689,12 +6719,12 @@ impl ScoreTest {
             __XlatePyVal::Str(("単語リストにありません").to_string()),
             __xlate_py_subscript(
                 {
-                    let __pyt_26 =
+                    let __pyt_59 =
                         (crate::core::game::wordle::cog::check_guess("zzzzz".to_string())).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_26.0).to_string()),
-                        match (&__pyt_26.1) {
-                            Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()),
+                        __XlatePyVal::Str((&__pyt_59.0).to_string()),
+                        match (&__pyt_59.1) {
+                            Some(__pyv_60) => __XlatePyVal::Str((__pyv_60).to_string()),
                             None => __XlatePyVal::Null,
                         },
                     ])
@@ -6716,41 +6746,41 @@ impl ScoreTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("wordle").to_string()),
             {
-                let __pyt_29 = (crate::core::game::hub::party_ranking::KNOWN_GAMES).clone();
+                let __pyt_62 = (crate::core::game::hub::party_ranking::KNOWN_GAMES).clone();
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_29.0).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.1).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.2).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.3).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.4).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.5).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.6).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.7).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.8).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.9).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.10).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.11).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.12).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.13).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.14).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.15).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.16).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.17).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.18).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.19).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.20).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.21).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.22).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.23).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.24).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.25).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.26).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.27).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.28).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.29).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.30).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.31).to_string()),
-                    __XlatePyVal::Str((&__pyt_29.32).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.18).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.19).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.20).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.21).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.22).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.23).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.24).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.25).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.26).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.27).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.28).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.29).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.30).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.31).to_string()),
+                    __XlatePyVal::Str((&__pyt_62.32).to_string()),
                 ])
             },
             self.__base.long_message,
@@ -7370,7 +7400,7 @@ impl WordleRealMessageTest {
                 vec![__XlatePyVal::List(
                     (self.channel.sent)
                         .iter()
-                        .map(|__pyv_32| __xlate_py_from_json((__pyv_32)))
+                        .map(|__pyv_65| __xlate_py_from_json((__pyv_65)))
                         .collect(),
                 )],
             ),
@@ -7526,14 +7556,14 @@ impl WordleRealMessageTest {
                 vec![__XlatePyVal::List(
                     (panel.edits)
                         .iter()
-                        .map(|__pyv_39| {
+                        .map(|__pyv_72| {
                             __XlatePyVal::Dict(
-                                (__pyv_39)
+                                (__pyv_72)
                                     .iter()
-                                    .map(|(__pyk_40, __pyv_41)| {
+                                    .map(|(__pyk_73, __pyv_74)| {
                                         (
-                                            __XlatePyVal::Str((__pyk_40).to_string()),
-                                            __xlate_py_from_json((__pyv_41)),
+                                            __XlatePyVal::Str((__pyk_73).to_string()),
+                                            __xlate_py_from_json((__pyv_74)),
                                         )
                                     })
                                     .collect(),
@@ -7553,7 +7583,7 @@ impl WordleRealMessageTest {
                 vec![__XlatePyVal::List(
                     (channel2.__base.sent)
                         .iter()
-                        .map(|__pyv_44| __xlate_py_from_json((__pyv_44)))
+                        .map(|__pyv_77| __xlate_py_from_json((__pyv_77)))
                         .collect(),
                 )],
             ),

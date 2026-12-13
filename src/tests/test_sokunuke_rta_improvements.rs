@@ -8619,8 +8619,10 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `core.game.sokunuke_rta` resolved via crate::
 
+pub use crate::core::game::sokunuke_rta::cog::_global_worst_records;
+pub use crate::core::game::sokunuke_rta::cog::_rank_of;
 pub use crate::core::game::sokunuke_rta::cog::SokuNukeRta;
-// UNIMPLEMENTED: project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokunukeBoardView, SokunukeNotifyChannelSelect, SokunukeSettingsView, _global_worst_records, _rank_of, _resolve_notify_channel (tests/test_sokunuke_rta_improvements.py:29:0)
+// UNIMPLEMENTED: project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokunukeBoardView, SokunukeNotifyChannelSelect, SokunukeSettingsView, _resolve_notify_channel (tests/test_sokunuke_rta_improvements.py:29:0)
 
 pub fn __data_SECTION() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
@@ -8668,7 +8670,7 @@ impl FakeStore {
         __this
     }
     pub async fn ensure_loaded(&mut self) {
-        ()
+        let _ = ();
     }
     pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `guild_id`")
@@ -8786,7 +8788,7 @@ impl RankHelpersTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((_rank_of(1.0, vec![], false)) as i128),
+            __XlatePyVal::Int((_rank_of(1.0, Vec::<serde_json::Value>::new(), false)) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
@@ -9000,7 +9002,7 @@ impl RankHelpersTest {
             .into_iter()
             .collect(),
         );
-        let mut rows = _global_worst_records(all_settings);
+        let mut rows = _global_worst_records(&(all_settings));
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (rows
@@ -9049,7 +9051,7 @@ impl RankHelpersTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (_global_worst_records(serde_json::Value::Object(vec![].into_iter().collect())))
+                (_global_worst_records(&(serde_json::Value::Object(vec![].into_iter().collect()))))
                     .iter()
                     .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                     .collect(),

@@ -5904,7 +5904,7 @@ impl MemoryStore {
     // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_action_usage.py:16:4)
     // UNIMPLEMENTED: function `update` has unannotated parameter(s): guild_id, section (tests/test_action_usage.py:19:4)
     pub async fn ensure_loaded(&self) {
-        ()
+        let _ = ();
     }
 }
 

@@ -146,6 +146,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -917,9 +925,9 @@ pub struct NyokkiSession {
     pub eliminated: HashSet<Value>,
     pub round_no: i64,
     pub finished: bool,
-    pub champions: Option<Value>,
+    pub champions: Vec<Value>,
     pub draw: bool,
-    pub active: Option<Value>,
+    pub active: Vec<Value>,
     pub escaped: HashSet<Value>,
     pub round_out: HashSet<Value>,
     pub target: i64,
@@ -939,9 +947,9 @@ impl NyokkiSession {
             eliminated: std::collections::HashSet::new(),
             round_no: 0i64,
             finished: false,
-            champions: None,
+            champions: Vec::new(),
             draw: false,
-            active: None,
+            active: Vec::new(),
             escaped: std::collections::HashSet::new(),
             round_out: std::collections::HashSet::new(),
             target: 0i64,
@@ -961,9 +969,9 @@ impl NyokkiSession {
             eliminated: std::collections::HashSet::new(),
             round_no: 0i64,
             finished: false,
-            champions: None,
+            champions: Vec::new(),
             draw: false,
-            active: None,
+            active: Vec::new(),
             escaped: std::collections::HashSet::new(),
             round_out: std::collections::HashSet::new(),
             target: 0i64,
@@ -1034,9 +1042,9 @@ impl NyokkiSession {
         __this.eliminated = std::collections::HashSet::new();
         __this.round_no = 0;
         __this.finished = false;
-        __this.champions = Some(serde_json::to_value(&(vec![])).unwrap());
+        __this.champions = Vec::<serde_json::Value>::new();
         __this.draw = false;
-        __this.active = Some(serde_json::to_value(&(vec![])).unwrap());
+        __this.active = Vec::<serde_json::Value>::new();
         __this.escaped = std::collections::HashSet::new();
         __this.round_out = std::collections::HashSet::new();
         __this.target = 1;
@@ -1047,31 +1055,52 @@ impl NyokkiSession {
         __this._cpu_plans = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
-    pub fn remaining(&mut self) {
-        todo!("UNIMPLEMENTED: method `remaining` return type annotation has no Rust equivalent")
+    pub fn remaining(&mut self) -> Vec<Value> {
+        self.active
+            .iter()
+            .filter(|uid| !self.escaped.contains(&(**uid)) && !self.round_out.contains(&(**uid)))
+            .map(|uid| (*uid).clone())
+            .collect::<Vec<_>>()
     }
     pub fn is_cpu<__T0>(&mut self, __arg0: __T0) -> bool {
         todo!("UNIMPLEMENTED: method `is_cpu` has unannotated parameter `user_id`")
     }
-    pub fn result_rows(&mut self) {
-        todo!("UNIMPLEMENTED: method `result_rows` return type annotation has no Rust equivalent")
+    pub fn result_rows(&mut self) -> Vec<Value> {
+        {
+            let mut __v = self
+                .players
+                .into_iter()
+                .map(|uid| (uid, self.outs[uid], self.eliminated.contains(&uid)))
+                .clone();
+            let __kf = |row| {
+                (
+                    row[2 as usize],
+                    row[1 as usize],
+                    self.players.index(row[0 as usize]),
+                )
+            };
+            __v.sort_by(|__a, __b| {
+                __kf(__a)
+                    .partial_cmp(&__kf(__b))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            if false {
+                __v.reverse();
+            }
+            __v
+        }
     }
     pub fn start_round(&mut self, now: f64) {
         if self.finished {
             return;
         }
         self.round_no += 1;
-        self.active = Some(
-            serde_json::to_value(
-                &(self
-                    .players
-                    .into_iter()
-                    .filter(|uid| !self.eliminated.contains(&uid))
-                    .map(|uid| uid)
-                    .collect::<Vec<_>>()),
-            )
-            .unwrap(),
-        );
+        self.active = self
+            .players
+            .into_iter()
+            .filter(|uid| !self.eliminated.contains(&uid))
+            .map(|uid| uid)
+            .collect::<Vec<_>>();
         self.escaped = std::collections::HashSet::new();
         self.round_out = std::collections::HashSet::new();
         self.target = 1;
@@ -1081,27 +1110,259 @@ impl NyokkiSession {
         self.round_over = false;
         self._plan_cpu(now);
     }
-    pub fn declare<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn declare<__T0, __T1, __T2>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+    ) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `declare` has unannotated parameter `user_id`")
     }
-    pub fn _wrong_number<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn _wrong_number<__T0, __T1, __T2>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+    ) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `_wrong_number` has unannotated parameter `user_id`")
     }
-    pub fn _last_one_check(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: method `_last_one_check` return type annotation has no Rust equivalent"
-        )
+    pub fn _last_one_check(&mut self) -> Vec<Value> {
+        let mut rem = self.remaining();
+        if ((rem).len() as i64) != 1 {
+            return Vec::<serde_json::Value>::new();
+        }
+        let mut last = __xlate_index(&rem, 0 as i64);
+        self.outs[last] += 1;
+        {
+            self.round_out.insert(last);
+        };
+        let mut events = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("type").to_string(),
+                    serde_json::to_value(&("last_one_out")).unwrap(),
+                ),
+                (("user").to_string(), (last).clone()),
+            ]
+            .into_iter()
+            .collect(),
+        )];
+        events.extend(self._finish_round());
+        events
     }
-    pub fn _confirm_escape<__T0>(&mut self, __arg0: __T0) {
-        todo!(
-            "UNIMPLEMENTED: method `_confirm_escape` return type annotation has no Rust equivalent"
-        )
+    pub fn _confirm_escape(&mut self, now: f64) -> Vec<Value> {
+        let mut user_id = self.pending[0 as usize];
+        let mut number = self.target;
+        self.pending = None;
+        {
+            self.escaped.insert(user_id);
+        };
+        let mut events = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("type").to_string(),
+                    serde_json::to_value(&("escape")).unwrap(),
+                ),
+                (("user").to_string(), (user_id).clone()),
+                (
+                    ("number").to_string(),
+                    serde_json::to_value(&(number)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )];
+        self.target += 1;
+        self.window_start = (now as f64);
+        self.extended = false;
+        if ((self.remaining()).len() as i64) == 1 {
+            events.extend(self._last_one_check());
+        } else if !(!(self.remaining()).is_empty()) {
+            events.extend(self._finish_round());
+        } else {
+            self._plan_cpu(now);
+        }
+        events
     }
-    pub fn tick<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `tick` return type annotation has no Rust equivalent")
+    pub fn tick(&mut self, now: f64) -> Vec<Value> {
+        let mut events: Vec<Value> = Vec::<serde_json::Value>::new();
+        if self.finished || self.round_over {
+            return events;
+        }
+        if self.pending.is_some() {
+            if now >= self.pending[1 as usize] {
+                events.extend(self._confirm_escape(now));
+            }
+            return events;
+        }
+        if now - self.window_start >= WINDOW_SECONDS {
+            if !(self.extended) {
+                self.extended = true;
+                self.window_start = (now as f64);
+                events.push(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("type").to_string(),
+                            serde_json::to_value(&("extended")).unwrap(),
+                        ),
+                        (
+                            ("number").to_string(),
+                            serde_json::to_value(&(self.target)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ));
+            } else {
+                events.push(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("type").to_string(),
+                            serde_json::to_value(&("forced_end")).unwrap(),
+                        ),
+                        (
+                            ("number").to_string(),
+                            serde_json::to_value(&(self.target)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ));
+                events.extend(self._finish_round());
+            }
+        }
+        events
     }
-    pub fn _finish_round(&mut self) {
-        todo!("UNIMPLEMENTED: method `_finish_round` return type annotation has no Rust equivalent")
+    pub fn _finish_round(&mut self) -> Vec<Value> {
+        self.round_over = true;
+        self.pending = None;
+        self._cpu_plans = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut newly = self
+            .active
+            .iter()
+            .filter(|uid| self.outs[(**uid)] >= MAX_OUTS && !self.eliminated.contains(&(**uid)))
+            .map(|uid| (*uid).clone())
+            .collect::<Vec<_>>();
+        self.eliminated.extend(newly.iter().cloned());
+        let mut events = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("type").to_string(),
+                    serde_json::to_value(&("round_end")).unwrap(),
+                ),
+                (
+                    ("round").to_string(),
+                    serde_json::to_value(&(self.round_no)).unwrap(),
+                ),
+                (
+                    ("eliminated").to_string(),
+                    serde_json::to_value(&(newly)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )];
+        let mut alive = self
+            .players
+            .into_iter()
+            .filter(|uid| !self.eliminated.contains(&uid))
+            .map(|uid| uid)
+            .collect::<Vec<_>>();
+        if ((alive).len() as i64) == 1 {
+            self.finished = true;
+            self.champions = alive.into_iter().collect::<Vec<_>>();
+            events.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("match_end")).unwrap(),
+                    ),
+                    (
+                        ("champions").to_string(),
+                        serde_json::to_value(&(alive.into_iter().collect::<Vec<_>>())).unwrap(),
+                    ),
+                    (
+                        ("draw").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("reason").to_string(),
+                        serde_json::to_value(&("last_alive")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        } else if !(alive) {
+            self.finished = true;
+            self.draw = true;
+            self.champions = Vec::<serde_json::Value>::new();
+            events.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("match_end")).unwrap(),
+                    ),
+                    (
+                        ("champions").to_string(),
+                        serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                    ),
+                    (("draw").to_string(), serde_json::to_value(&(true)).unwrap()),
+                    (
+                        ("reason").to_string(),
+                        serde_json::to_value(&("all_out")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        } else if self.round_no >= MAX_ROUNDS {
+            self.finished = true;
+            let mut fewest = alive
+                .into_iter()
+                .map(|uid| self.outs[uid])
+                .iter()
+                .cloned()
+                .reduce(|__a: Value, __b: Value| {
+                    if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) {
+                        __b
+                    } else {
+                        __a
+                    }
+                })
+                .unwrap_or_else(|| {
+                    __xlate_raise("ValueError", "min() arg is an empty sequence".to_string())
+                });
+            self.champions = alive
+                .into_iter()
+                .filter(|uid| self.outs[uid] == fewest)
+                .map(|uid| uid)
+                .collect::<Vec<_>>();
+            events.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("match_end")).unwrap(),
+                    ),
+                    (
+                        ("champions").to_string(),
+                        serde_json::to_value(&(self.champions.iter().cloned().collect::<Vec<_>>()))
+                            .unwrap(),
+                    ),
+                    (
+                        ("draw").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("reason").to_string(),
+                        serde_json::to_value(&("round_limit")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+        events
     }
     pub fn _plan_cpu(&mut self, now: f64) {
         self._cpu_plans = serde_json::Value::Object(vec![].into_iter().collect());
@@ -1117,8 +1378,38 @@ impl NyokkiSession {
             }
         }
     }
-    pub fn due_cpu<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `due_cpu` return type annotation has no Rust equivalent")
+    pub fn due_cpu(&mut self, now: f64) -> Vec<Value> {
+        if self.finished || self.round_over {
+            return Vec::<serde_json::Value>::new();
+        }
+        let mut due = self
+            ._cpu_plans
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (uid, at) = __comp_item.clone();
+                if at <= now {
+                    Some(uid)
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>();
+        for uid in due {
+            (self._cpu_plans)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&uid)
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+        }
+        due.into_iter()
+            .filter(|uid| self.remaining().contains(&(uid)))
+            .map(|uid| uid)
+            .collect::<Vec<_>>()
     }
     pub fn cpu_number<__T0>(&mut self, __arg0: __T0) -> i64 {
         todo!("UNIMPLEMENTED: method `cpu_number` has unannotated parameter `user_id`")

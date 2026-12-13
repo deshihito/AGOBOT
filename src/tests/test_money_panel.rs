@@ -9452,15 +9452,19 @@ impl _FakeWallet {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
-    pub _cogs: Option<Value>,
+    pub _cogs: Value,
 }
 impl _FakeBot {
     pub fn __xlate_placeholder() -> Self {
-        Self { _cogs: None }
+        Self {
+            _cogs: serde_json::Value::Null,
+        }
     }
     pub fn new(cogs: Value) -> Self {
-        let mut __this = Self { _cogs: None };
-        __this._cogs = Some(serde_json::to_value(&(cogs)).unwrap_or(serde_json::Value::Null));
+        let mut __this = Self {
+            _cogs: serde_json::Value::Null,
+        };
+        __this._cogs = serde_json::to_value(&(cogs)).unwrap_or(serde_json::Value::Null);
         __this
     }
     pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
@@ -9487,7 +9491,7 @@ impl _FakeGeneral {
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeResponse {
     pub modal: Option<Value>,
-    pub sent: Vec<(Vec<Value>, HashMap<String, Value>)>,
+    pub sent: Vec<Value>,
     pub edited: Option<HashMap<String, Value>>,
     pub deferred: bool,
 }
@@ -9508,7 +9512,7 @@ impl _FakeResponse {
             deferred: false,
         };
         __this.modal = None;
-        __this.sent = Vec::<(Vec<Value>, HashMap<String, Value>)>::new();
+        __this.sent = Vec::<serde_json::Value>::new();
         __this.edited = None;
         __this.deferred = false;
         __this
@@ -9517,7 +9521,8 @@ impl _FakeResponse {
         todo!("UNIMPLEMENTED: method `send_modal` has unannotated parameter `modal`")
     }
     pub async fn send_message(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
-        self.sent.push((args, kwargs));
+        self.sent
+            .push(serde_json::to_value(&((args, kwargs))).unwrap());
     }
     pub async fn defer(&mut self, kwargs: HashMap<String, Value>) {
         self.deferred = true;
@@ -9529,37 +9534,39 @@ impl _FakeResponse {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeFollowup {
-    pub sent: Vec<(Vec<Value>, HashMap<String, Value>)>,
+    pub sent: Vec<Value>,
 }
 impl _FakeFollowup {
     pub fn __xlate_placeholder() -> Self {
         Self { sent: Vec::new() }
     }
     pub fn new() -> Self {
-        let mut __this = Self { sent: Vec::new() };
-        __this.sent = Vec::<(Vec<Value>, HashMap<String, Value>)>::new();
-        __this
+        Self {
+            sent: Vec::<serde_json::Value>::new(),
+        }
     }
-    pub async fn send(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
-        self.sent.push((args, kwargs));
+    pub async fn send(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
+        self.sent
+            .push(serde_json::to_value(&((args, kwargs))).unwrap());
     }
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeMessage {
-    pub edits: Vec<HashMap<String, Value>>,
+    pub edits: Vec<Value>,
 }
 impl _FakeMessage {
     pub fn __xlate_placeholder() -> Self {
         Self { edits: Vec::new() }
     }
     pub fn new() -> Self {
-        let mut __this = Self { edits: Vec::new() };
-        __this.edits = Vec::<HashMap<String, Value>>::new();
-        __this
+        Self {
+            edits: Vec::<serde_json::Value>::new(),
+        }
     }
-    pub async fn edit(&mut self, kwargs: HashMap<String, Value>) {
-        self.edits.push(kwargs.clone());
+    pub async fn edit(&self, kwargs: HashMap<String, Value>) {
+        self.edits
+            .push(serde_json::to_value(&(kwargs.clone())).unwrap());
     }
 }
 
@@ -9656,53 +9663,65 @@ pub fn _build(tmp: String, wallet: _FakeWallet) -> __XlateNamespace {
     );
     let mut bot = _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect()));
     let mut general = _FakeGeneral::new();
-    bot._cogs.update(serde_json::Value::Object(
-        vec![
-            (
-                ("WalletCog").to_string(),
-                serde_json::to_value(&(wallet)).unwrap(),
-            ),
-            (
-                ("MarketCog").to_string(),
-                serde_json::to_value(&(MarketCog::new(bot, market_store, ()))).unwrap(),
-            ),
-            (
-                ("ItemsCog").to_string(),
-                serde_json::to_value(&(ItemsCog::new(bot, item_store))).unwrap(),
-            ),
-            (
-                ("WorkshopCog").to_string(),
-                serde_json::to_value(&(WorkshopCog::new(bot, workshop_store, item_store))).unwrap(),
-            ),
-            (
-                ("CirculationCog").to_string(),
-                serde_json::to_value(
-                    &(CirculationCog::new(
-                        bot,
-                        mining_store,
-                        lottery_store,
-                        steal_store,
-                        item_store,
-                        |uid| wallet.balances.get(&uid).cloned().unwrap_or(0),
-                        economy_store,
-                        (),
-                        (),
-                    )),
-                )
-                .unwrap(),
-            ),
-            (
-                ("GamblingCog").to_string(),
-                serde_json::to_value(&(GamblingCog::new(bot, gambling_store, (), (), ()))).unwrap(),
-            ),
-            (
-                ("GeneralCog").to_string(),
-                serde_json::to_value(&(general)).unwrap(),
-            ),
-        ]
-        .into_iter()
-        .collect(),
-    ));
+    {
+        let __src = serde_json::Value::Object(
+            vec![
+                (
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(wallet)).unwrap(),
+                ),
+                (
+                    ("MarketCog").to_string(),
+                    serde_json::to_value(&(MarketCog::new(bot, market_store, ()))).unwrap(),
+                ),
+                (
+                    ("ItemsCog").to_string(),
+                    serde_json::to_value(&(ItemsCog::new(bot, item_store))).unwrap(),
+                ),
+                (
+                    ("WorkshopCog").to_string(),
+                    serde_json::to_value(&(WorkshopCog::new(bot, workshop_store, item_store)))
+                        .unwrap(),
+                ),
+                (
+                    ("CirculationCog").to_string(),
+                    serde_json::to_value(
+                        &(CirculationCog::new(
+                            bot,
+                            mining_store,
+                            lottery_store,
+                            steal_store,
+                            item_store,
+                            |uid| wallet.balances.get(&uid).cloned().unwrap_or(0),
+                            economy_store,
+                            (),
+                            (),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("GamblingCog").to_string(),
+                    serde_json::to_value(&(GamblingCog::new(bot, gambling_store, (), (), ())))
+                        .unwrap(),
+                ),
+                (
+                    ("GeneralCog").to_string(),
+                    serde_json::to_value(&(general)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        if let Some(__o) = __src.as_object() {
+            for (__k, __v) in __o {
+                (bot._cogs)
+                    .as_object_mut()
+                    .unwrap()
+                    .insert(__k.clone(), __v.clone());
+            }
+        }
+    };
     let mut panel_cog = MoneyPanelCog::new(
         bot,
         |uid| {
@@ -10348,28 +10367,7 @@ impl DirectExecutionTest {
                 vec![__XlatePyVal::List(
                     (interaction.followup.sent)
                         .iter()
-                        .map(|__pyv_36| {
-                            let __pyt_37 = (__pyv_36);
-                            __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::List(
-                                    (&__pyt_37.0)
-                                        .iter()
-                                        .map(|__pyv_38| __xlate_py_from_json((__pyv_38)))
-                                        .collect(),
-                                ),
-                                __XlatePyVal::Dict(
-                                    (&__pyt_37.1)
-                                        .iter()
-                                        .map(|(__pyk_39, __pyv_40)| {
-                                            (
-                                                __XlatePyVal::Str((__pyk_39).to_string()),
-                                                __xlate_py_from_json((__pyv_40)),
-                                            )
-                                        })
-                                        .collect(),
-                                ),
-                            ])
-                        })
+                        .map(|__pyv_28| __xlate_py_from_json((__pyv_28)))
                         .collect(),
                 )],
             ),
@@ -10377,10 +10375,13 @@ impl DirectExecutionTest {
             self.__base.long_message,
             None,
         );
-        let mut sent_text = __xlate_index(
-            &(__xlate_index(&interaction.followup.sent, 0 as i64)).0,
-            0 as i64,
-        );
+        let mut sent_text = ((__xlate_index(&interaction.followup.sent, 0 as i64))
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone())
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
         __xlate_assert_in(
             __XlatePyVal::Str(("採掘").to_string()),
             __xlate_py_from_json(&(sent_text)),
@@ -10410,8 +10411,8 @@ impl DirectExecutionTest {
         __td_25.exit();
     }
     pub fn test_claim_button_reports_and_refreshes(&mut self) {
-        let __td_41 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_41.name();
+        let __td_29 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_29.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
         let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         view.message = _FakeMessage::new();
@@ -10425,28 +10426,7 @@ impl DirectExecutionTest {
                 vec![__XlatePyVal::List(
                     (interaction.followup.sent)
                         .iter()
-                        .map(|__pyv_52| {
-                            let __pyt_53 = (__pyv_52);
-                            __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::List(
-                                    (&__pyt_53.0)
-                                        .iter()
-                                        .map(|__pyv_54| __xlate_py_from_json((__pyv_54)))
-                                        .collect(),
-                                ),
-                                __XlatePyVal::Dict(
-                                    (&__pyt_53.1)
-                                        .iter()
-                                        .map(|(__pyk_55, __pyv_56)| {
-                                            (
-                                                __XlatePyVal::Str((__pyk_55).to_string()),
-                                                __xlate_py_from_json((__pyv_56)),
-                                            )
-                                        })
-                                        .collect(),
-                                ),
-                            ])
-                        })
+                        .map(|__pyv_32| __xlate_py_from_json((__pyv_32)))
                         .collect(),
                 )],
             ),
@@ -10469,7 +10449,7 @@ impl DirectExecutionTest {
             self.__base.long_message,
             None,
         );
-        __td_41.exit();
+        __td_29.exit();
     }
 }
 

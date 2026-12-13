@@ -19,6 +19,9 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -7038,7 +7041,32 @@ pub const MODES: ((&str, &str), &[&str]) = (
     &["solo", "ひとりで（始めた人だけ）"],
 );
 
-// UNIMPLEMENTED: function _load: return type annotation has no Rust equivalent in v1 (core/game/wordle/cog.py:44:0)
+pub fn _load(name: String) -> Vec<Value> {
+    let mut path = DATA_DIR.join(&name);
+    {
+        let __src: Vec<String> = (std::fs::read_to_string(&path)
+            .unwrap()
+            .split_whitespace()
+            .map(|__s| __s.to_string())
+            .collect::<Vec<String>>()
+            .iter()
+            .filter(|w| {
+                (((**w).trim().to_string()).chars().count() as i64) == WORD_LEN
+                    && (!(**w).trim().to_string().is_empty()
+                        && (**w)
+                            .trim()
+                            .to_string()
+                            .chars()
+                            .all(|__c| __c.is_alphabetic()))
+            })
+            .map(|w| (*w).trim().to_string().to_lowercase())
+            .collect::<Vec<_>>());
+        __src
+            .into_iter()
+            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+            .collect::<Vec<Value>>()
+    }
+}
 
 pub fn daily_key(now: __XlateDatetime) -> String {
     {
@@ -7065,10 +7093,51 @@ pub fn daily_answer(mut key: String) -> String {
         }
     };
     let mut seed = __xlate_parse_int(&key.replace(&"-", &""));
-    __XlateRandom::new_seeded(seed).choice(&ANSWERS)
+    __str_of(&(__XlateRandom::new_seeded(seed).choice(&ANSWERS)))
 }
 
-// UNIMPLEMENTED: function score: return type annotation has no Rust equivalent in v1 (core/game/wordle/cog.py:66:0)
+pub fn score(mut guess: String, mut answer: String) -> Vec<Value> {
+    let (mut guess, mut answer) = (guess.to_lowercase(), answer.to_lowercase());
+    let mut result = vec![GRAY] * WORD_LEN;
+    let mut left = serde_json::Value::Object(vec![].into_iter().collect());
+    for (i, (g, a)) in guess
+        .chars()
+        .map(|__c| __c.to_string())
+        .zip(answer.chars().map(|__c| __c.to_string()))
+        .map(|(__a, __b)| (__a.clone(), __b.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        if g == a {
+            // UNIMPLEMENTED: assignment target is unsupported (core/game/wordle/cog.py:73:12)
+        } else {
+            left[a] = serde_json::to_value(
+                &(__get_or(&left, a, serde_json::to_value(&(0)).unwrap()) + 1),
+            )
+            .unwrap();
+        }
+    }
+    for (i, g) in guess
+        .chars()
+        .map(|__c| __c.to_string())
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        if result[i as usize] != GREEN
+            && __get_or(&left, &g, serde_json::to_value(&(0)).unwrap()) > 0
+        {
+            // UNIMPLEMENTED: assignment target is unsupported (core/game/wordle/cog.py:78:12)
+            (left)
+                .get(g.as_str())
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", g.as_str())))
+                .clone() -= 1;
+        }
+    }
+    result
+}
 
 pub fn check_guess(word: String) -> (String, Option<String>) {
     let mut w = {
@@ -7185,8 +7254,67 @@ impl WordleGame {
     pub fn over(&mut self) -> bool {
         self.winner.is_some() || ((self.guesses).len() as i64) >= MAX_GUESSES
     }
-    pub fn letter_status(&mut self) {
-        todo!("UNIMPLEMENTED: method `letter_status` return type annotation has no Rust equivalent")
+    pub fn letter_status(&mut self) -> Value {
+        let mut status = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut rank = serde_json::Value::Object(
+            vec![
+                ((GRAY).to_string(), serde_json::to_value(&(0)).unwrap()),
+                ((YELLOW).to_string(), serde_json::to_value(&(1)).unwrap()),
+                ((GREEN).to_string(), serde_json::to_value(&(2)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        for (_, word, colors) in self.guesses {
+            for (c, col) in word
+                .into_iter()
+                .zip(colors.into_iter())
+                .map(|(__a, __b)| (__a.clone(), __b.clone()))
+                .collect::<Vec<_>>()
+            {
+                if !status.get(&c).is_some()
+                    || (rank)
+                        .get((col) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                        > (rank)
+                            .get(
+                                ((status)
+                                    .get((c) as usize)
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise(
+                                            "IndexError",
+                                            "list index out of range".to_string(),
+                                        )
+                                    })
+                                    .clone())
+                                .as_str()
+                                .unwrap_or(""),
+                            )
+                            .unwrap_or_else(|| {
+                                __xlate_raise(
+                                    "KeyError",
+                                    format!(
+                                        "'{}'",
+                                        (status)
+                                            .get((c) as usize)
+                                            .unwrap_or_else(|| __xlate_raise(
+                                                "IndexError",
+                                                "list index out of range".to_string()
+                                            ))
+                                            .clone()
+                                    ),
+                                )
+                            })
+                            .clone()
+                {
+                    status[c] = serde_json::to_value(&(col)).unwrap();
+                }
+            }
+        }
+        status
     }
     pub fn board_title(&mut self) -> String {
         let mut mode = if self.mode.as_str() == "shared" {
@@ -7603,7 +7731,7 @@ impl Wordle {
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
-                    serde_json::to_value(&(vec![])).unwrap()
+                    serde_json::Value::Array(vec![])
                 }
             });
             let mut __items: Vec<Value> = Vec::new();
@@ -7759,13 +7887,20 @@ impl Wordle {
         }
         let mut rows = crate::core::game::hub::game_records::shared()
             .wordle_daily_for(__str_of(&((g.date_key).unwrap())), g.guild_id);
-        if !(rows) {
+        if !(!(rows).is_empty()) {
             return "".to_string();
         }
         let mut lines = vec![format!("📅 今日（{}）のデイリー結果:", g.date_key)];
-        for (uid, entry) in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
+        for (uid, entry) in __xlate_slice_vec(&rows, None, Some(10 as i64), None) {
             let mut mark = if entry["won"] { "🏆" } else { "―" };
-            lines.push(format!("{}{}", format!("{} <@{}> — {}/{}", mark, uid, entry["attempts"], MAX_GUESSES), if entry["won"] { " 正解！" } else { "" }));
+            lines.push(format!(
+                "{}{}",
+                format!(
+                    "{} <@{}> — {}/{}",
+                    mark, uid, entry["attempts"], MAX_GUESSES
+                ),
+                if entry["won"] { " 正解！" } else { "" }
+            ));
         }
         lines.join("\n")
     }

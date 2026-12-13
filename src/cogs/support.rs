@@ -794,6 +794,7 @@ pub fn __global_FAILED_FEATURES() -> &'static std::sync::Mutex<HashMap<String, S
 
 pub use crate::core::support::guild_settings::get_store;
 
+pub use crate::core::support::auth::cog::auth_settings;
 pub use crate::core::support::auth::cog::sanitize_webhook_name;
 pub use crate::core::support::auth::cog::QuestionModal;
 pub use crate::core::support::auth::cog::VerificationCog;
@@ -803,7 +804,7 @@ pub use crate::core::support::auth::cog::PANEL_SETTINGS_ID;
 pub use crate::core::support::auth::cog::WEBHOOK_NAME;
 pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::SUCCESS;
-// UNIMPLEMENTED: project import `core.support.auth.cog` has unresolved symbol(s): auth_settings, get_intro_webhook, role_failure_reason, sync_category_perms (cogs/support.py:63:0)
+// UNIMPLEMENTED: project import `core.support.auth.cog` has unresolved symbol(s): get_intro_webhook, role_failure_reason, sync_category_perms (cogs/support.py:63:0)
 
 pub use crate::core::support::clear::cog::ClearCog;
 pub use crate::core::support::clear::cog::MAX_CLEAR;

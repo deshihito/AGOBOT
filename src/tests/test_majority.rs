@@ -5978,8 +5978,20 @@ impl SessionTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_sorted_of(__XlatePyVal::List(
+                (s.winners())
+                    .iter()
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                    .collect(),
+            )),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((4) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_duplicate_submit_rejected_and_empty_rejected(&mut self) {

@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 831,
- "full": 758,
+ "full": 760,
  "partial": 36,
  "unsupported": [
-  {
-   "src": "tests/test_bg_cutout.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.bg_cutout` has unresolved symbol(s): bgcut_result_post_plan, bgcut_result_text"
-  },
   {
    "src": "tests/test_bg_cutout.py:53:12",
    "node": "Call",
@@ -221,12 +215,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bg_cutout.py:357:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bgcut_result_text` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

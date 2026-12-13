@@ -674,7 +674,43 @@ pub const TURN_SECONDS: i64 = 30;
 
 pub const MAX_PLAYERS: i64 = 8;
 
-// UNIMPLEMENTED: function `state_text` has unannotated parameter(s): members (core/game/thirtyone/cog.py:29:0)
+pub fn state_text(
+    game: crate::core::game::thirtyone::thirtyone::ThirtyOneGame,
+    members: &Value,
+    note: String,
+) -> String {
+    let mut alive = (game.alive.into_iter().map(|pid| {
+        (members)
+            .get((pid) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()
+            .mention
+    }))
+    .collect::<Vec<_>>()
+    .join("、");
+    let mut text = format!("現在のカウント: **{}**\n生存: {}\n", game.total, alive);
+    if !(game.eliminated).is_empty() {
+        text.push_str(&format!(
+            "{}{}",
+            format!(
+                "{}{}",
+                "脱落: ",
+                (game.eliminated.iter().cloned().map(|pid| (members)
+                    .get((pid).as_str().unwrap_or(""))
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid)))
+                    .clone()
+                    .mention))
+                .collect::<Vec<_>>()
+                .join("、")
+            ),
+            "\n"
+        ));
+    }
+    if !(note).is_empty() {
+        text.push_str(&note);
+    }
+    text
+}
 
 // UNIMPLEMENTED: class CountPanel: inheritance from GamePanelView is not supported in v1 (core/game/thirtyone/cog.py:39:0)
 

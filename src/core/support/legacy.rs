@@ -351,13 +351,13 @@ impl Responder {
         __this
     }
     pub fn guild(&mut self) {
-        {
+        let _ = {
             let __xlate_default = serde_json::to_value(&(())).unwrap();
             (self.source)
                 .as_ref()
                 .and_then(|__v| __v.get("guild").cloned())
                 .unwrap_or(__xlate_default)
-        }
+        };
     }
     pub fn guild_id(&mut self) -> Option<i64> {
         let mut guild = self.guild();
@@ -374,7 +374,7 @@ impl Responder {
         }
     }
     pub fn user(&mut self) {
-        if self.is_interaction {
+        let _ = if self.is_interaction {
             {
                 let __xlate_default = serde_json::to_value(&(())).unwrap();
                 (self.source)
@@ -390,30 +390,76 @@ impl Responder {
                     .and_then(|__v| __v.get("author").cloned())
                     .unwrap_or(__xlate_default)
             }
-        }
+        };
     }
     pub fn channel(&mut self) {
-        {
+        let _ = {
             let __xlate_default = serde_json::to_value(&(())).unwrap();
             (self.source)
                 .as_ref()
                 .and_then(|__v| __v.get("channel").cloned())
                 .unwrap_or(__xlate_default)
-        }
+        };
     }
     pub fn voice_client(&mut self) {
         let mut guild = self.guild();
-        if guild.is_some() {
+        let _ = if guild.is_some() {
             {
                 let _ = &guild;
                 ()
             }
         } else {
             ()
-        }
+        };
     }
-    pub fn attachments(&mut self) {
-        todo!("UNIMPLEMENTED: method `attachments` return type annotation has no Rust equivalent")
+    pub fn attachments(&mut self) -> Vec<Value> {
+        let mut message = {
+            let __xlate_default = serde_json::to_value(&(())).unwrap();
+            (self.source)
+                .as_ref()
+                .and_then(|__v| __v.get("message").cloned())
+                .unwrap_or(__xlate_default)
+        };
+        {
+            let __src: Vec<String> = (if !(self.is_interaction) {
+                {
+                    let __src: Vec<String> = ({
+                        let __v = ({
+                            let _ = &message;
+                            ()
+                        })
+                        .clone();
+                        if {
+                            let _ = (__v);
+                            false
+                        } {
+                            __v
+                        } else {
+                            vec![]
+                        }
+                    }
+                    .iter()
+                    .cloned()
+                    .collect::<Vec<_>>());
+                    __src
+                        .into_iter()
+                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                        .collect::<Vec<Value>>()
+                }
+            } else {
+                {
+                    let __src: Vec<String> = (vec![]);
+                    __src
+                        .into_iter()
+                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                        .collect::<Vec<Value>>()
+                }
+            });
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        }
     }
     pub fn is_done(&mut self) -> bool {
         self.is_interaction && self.source.response.is_done()

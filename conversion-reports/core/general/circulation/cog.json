@@ -2,8 +2,8 @@
  "source": "core/general/circulation/cog.py",
  "from": "python",
  "to": "rust",
- "total": 433,
- "full": 398,
+ "total": 447,
+ "full": 410,
  "partial": 15,
  "unsupported": [
   {
@@ -67,10 +67,10 @@
    "reason": "method `current_round` has no rule"
   },
   {
-   "src": "core/general/circulation/cog.py:160:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `sections` has an unsupported type annotation"
+   "src": "core/general/circulation/cog.py:162:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tickets_of` has no rule"
   },
   {
    "src": "core/general/circulation/cog.py:164:11",
@@ -89,6 +89,18 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/circulation/cog.py:212:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/general/circulation/cog.py:213:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
   },
   {
    "src": "core/general/circulation/cog.py:222:0",
@@ -186,7 +198,7 @@
    "src": "core/general/circulation/cog.py:147:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type of `lottery_panel_content` inferred as `(PanelHero, Vec<((), Vec<PanelRow>)>)`"
+   "reason": "return type of `lottery_panel_content` inferred as `(PanelHero, Vec<Value>)`"
   },
   {
    "src": "core/general/circulation/cog.py:159:22",

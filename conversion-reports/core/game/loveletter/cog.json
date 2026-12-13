@@ -2,9 +2,9 @@
  "source": "core/game/loveletter/cog.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 35,
- "partial": 7,
+ "total": 178,
+ "full": 159,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/loveletter/cog.py:18:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
-  },
-  {
-   "src": "core/game/loveletter/cog.py:33:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `public_state_text` has unannotated parameter(s): members"
   },
   {
    "src": "core/game/loveletter/cog.py:49:0",
@@ -53,12 +47,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_run_turn` has unannotated parameter(s): session"
-  },
-  {
-   "src": "core/game/loveletter/cog.py:261:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_auto_play` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/loveletter/cog.py:269:4",
@@ -109,6 +97,30 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/loveletter/cog.py:37:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/loveletter/cog.py:261:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_auto_play` inferred as `(Value, Option<Value>, Option<i64>)`"
+  },
+  {
+   "src": "core/game/loveletter/cog.py:263:15",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/game/loveletter/cog.py:266:30",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

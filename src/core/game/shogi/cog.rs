@@ -8,6 +8,24 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -4413,9 +4431,180 @@ impl ShogiRenderer {
     }
 }
 
-// UNIMPLEMENTED: function serialize_shogi_game: return type annotation has no Rust equivalent in v1 (core/game/shogi/cog.py:330:0)
+pub fn serialize_shogi_game(game: crate::core::game::shogi::shogi_engine::ShogiGame) -> Value {
+    let mut board = game
+        .board
+        .iter()
+        .map(|row| {
+            (*row)
+                .iter()
+                .map(|piece| {
+                    if {
+                        let _ = (*piece);
+                        false
+                    } {
+                        vec![(*piece).r#type.name, (*piece).color.name, (*piece).promoted]
+                    } else {
+                        ()
+                    }
+                })
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    let mut hands = {
+        let __t = ((Color::SENTE, Color::GOTE));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    }
+    .map(|color| {
+        (
+            color.name(),
+            PieceType::__xlate_members()
+                .into_iter()
+                .map(|pt| {
+                    (
+                        pt.name(),
+                        (game
+                            .hands
+                            .get(&color)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", color)))
+                            .clone()
+                            .get(&pt)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", pt)))
+                            .clone() as i64),
+                    )
+                })
+                .collect::<std::collections::HashMap<_, _>>(),
+        )
+    })
+    .collect::<std::collections::HashMap<_, _>>();
+    serde_json::Value::Object(
+        vec![
+            (
+                ("board").to_string(),
+                serde_json::to_value(&(board)).unwrap(),
+            ),
+            (
+                ("hands").to_string(),
+                serde_json::to_value(&(hands)).unwrap(),
+            ),
+            (
+                ("turn").to_string(),
+                serde_json::to_value(&(game.turn.name())).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function `deserialize_shogi_game` has unannotated parameter(s): data (core/game/shogi/cog.py:346:0)
+pub fn deserialize_shogi_game(data: &Value) -> crate::core::game::shogi::shogi_engine::ShogiGame {
+    let mut board_data = (data)
+        .get("board")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "board")))
+        .clone();
+    if __len(&board_data) != 9 || {
+        let __v = (board_data);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .any(|row| __len(&(*row)) != 9)
+    {
+        __xlate_raise("ValueError", format!("{}", "shogi board must be 9x9"));
+    }
+    let mut game = ShogiGame::new();
+    let mut board = vec![];
+    for row in {
+        let __v = (board_data);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        let mut new_row = vec![];
+        for cell in {
+            let __v = (row);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if cell.is_none() {
+                new_row.push(());
+                continue;
+            }
+            let (mut type_name, mut color_name, mut promoted) = cell;
+            new_row.push(Piece::new(
+                PieceType[type_name],
+                Color[color_name],
+                __truthy(&(promoted)),
+            ));
+        }
+        board.push(new_row);
+    }
+    game.board = board;
+    for color in {
+        let __t = ((Color::SENTE, Color::GOTE));
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    } {
+        let mut hand = PieceType::__xlate_members()
+            .into_iter()
+            .map(|pt| (pt, 0))
+            .collect::<std::collections::HashMap<_, _>>();
+        for (type_name, count) in {
+            let __v = (__get(
+                &(data)
+                    .get("hands")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hands")))
+                    .clone(),
+                &color.name(),
+            ))
+            .clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        }
+        .as_object()
+        .unwrap()
+        .iter()
+        {
+            hand.insert(PieceType[type_name], (count as i64));
+        }
+        game.hands.insert(color, hand);
+    }
+    game.turn = Color[(data)
+        .get("turn")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn")))
+        .clone()];
+    game
+}
 
 #[derive(Clone, serde::Serialize)]
 pub struct ShogiSession {

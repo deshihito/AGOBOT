@@ -746,17 +746,24 @@ impl Store {
         }
         __this
     }
-    pub fn _exec<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_exec` has unannotated parameter `params`")
-    }
+    // UNIMPLEMENTED: return type of `_exec` cannot be determined uniquely from its return statements (code-harness/harness/web/store.py:84:4)
     pub fn _one<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `_one` has unannotated parameter `params`")
     }
     pub fn _all<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `_all` has unannotated parameter `params`")
     }
-    pub fn upsert_user<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `upsert_user` return type annotation has no Rust equivalent")
+    pub fn upsert_user(
+        &mut self,
+        discord_id: String,
+        username: String,
+        avatar: Option<String>,
+    ) -> Value {
+        self._exec(("INSERT INTO users(discord_id, username, avatar, created_at) VALUES(?,?,?,?) ON CONFLICT(discord_id) DO UPDATE SET username=excluded.username, avatar=excluded.avatar").to_string(), (discord_id, serde_json::to_value(&(username)).unwrap(), avatar, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
+        self._one(
+            ("SELECT * FROM users WHERE discord_id=?").to_string(),
+            (discord_id,),
+        )
     }
     pub fn create_session(&mut self, user_id: i64) -> String {
         let mut token =
@@ -768,7 +775,7 @@ impl Store {
             ("INSERT INTO sessions(token, user_id, expires_at) VALUES(?,?,?)").to_string(),
             (
                 token,
-                user_id,
+                serde_json::to_value(&(user_id)).unwrap(),
                 (std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
                     .unwrap()
@@ -807,7 +814,7 @@ impl Store {
         );
     }
     pub fn set_github(&mut self, user_id: i64, token: String, login: String) {
-        self._exec(("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at").to_string(), (user_id, token.clone().unwrap(), login, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
+        self._exec(("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at").to_string(), (user_id, serde_json::to_value(&(token.clone().unwrap())).unwrap(), login, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
     }
     pub fn github(&mut self, user_id: i64) -> Option<Value> {
         self._one(
@@ -821,18 +828,42 @@ impl Store {
             (user_id,),
         );
     }
-    pub fn create_project<__T0, __T1, __T2, __T3, __T4, __T5>(
+    pub fn create_project(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-        __arg4: __T4,
-        __arg5: __T5,
-    ) {
-        todo!(
-            "UNIMPLEMENTED: method `create_project` return type annotation has no Rust equivalent"
-        )
+        user_id: i64,
+        name: String,
+        source: String,
+        github_full_name: Option<String>,
+        workspace: String,
+        github_repos: Option<Vec<String>>,
+    ) -> Value {
+        let mut pid = __xlate_random_bytes(6 as usize)
+            .iter()
+            .map(|__b| format!("{:02x}", __b))
+            .collect::<String>();
+        let mut repos = {
+            let __v = (github_repos).clone();
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                {
+                    let __src: Vec<String> = (__v.unwrap());
+                    __src
+                        .into_iter()
+                        .map(|__x| Some(__x))
+                        .collect::<Vec<Option<String>>>()
+                }
+            } else {
+                if (github_full_name)
+                    .as_ref()
+                    .is_some_and(|__x| !__x.is_empty())
+                {
+                    vec![github_full_name.clone().unwrap()]
+                } else {
+                    vec![]
+                }
+            }
+        };
+        self._exec(("INSERT INTO projects(id, user_id, name, source, github_full_name, github_repos, workspace, created_at) VALUES(?,?,?,?,?,?,?,?)").to_string(), (pid, serde_json::to_value(&(user_id)).unwrap(), name.clone(), source, github_full_name, __import__("json").dumps(repos), workspace, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
+        self._one(("SELECT * FROM projects WHERE id=?").to_string(), (pid,))
     }
     pub fn projects_of(&mut self, user_id: i64) -> Vec<Value> {
         self._all(
@@ -843,15 +874,24 @@ impl Store {
     pub fn project(&mut self, pid: String) -> Option<Value> {
         self._one(("SELECT * FROM projects WHERE id=?").to_string(), (pid,))
     }
-    pub fn create_job<__T0, __T1, __T2, __T3, __T4>(
+    pub fn create_job(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-        __arg4: __T4,
-    ) {
-        todo!("UNIMPLEMENTED: method `create_job` return type annotation has no Rust equivalent")
+        user_id: i64,
+        project_id: String,
+        task: String,
+        profile: String,
+        mode: String,
+    ) -> Value {
+        let mut jid = __xlate_random_bytes(6 as usize)
+            .iter()
+            .map(|__b| format!("{:02x}", __b))
+            .collect::<String>();
+        let mut now = (std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64() as i64);
+        self._exec(("INSERT INTO jobs(id, user_id, project_id, task, profile, mode, status, created_at, updated_at) VALUES(?,?,?,?,?,?, 'queued', ?, ?)").to_string(), (jid, serde_json::to_value(&(user_id)).unwrap(), project_id, task, profile, mode, now, now));
+        self._one(("SELECT * FROM jobs WHERE id=?").to_string(), (jid,))
     }
     pub fn job(&mut self, jid: String) -> Option<Value> {
         self._one(("SELECT * FROM jobs WHERE id=?").to_string(), (jid,))
@@ -901,10 +941,13 @@ impl Store {
             format!("UPDATE jobs SET {}, updated_at=? WHERE id=?", cols),
             (
                 todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-                (std::time::SystemTime::now()
-                    .duration_since(std::time::UNIX_EPOCH)
-                    .unwrap()
-                    .as_secs_f64() as i64),
+                serde_json::to_value(
+                    &(std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .unwrap()
+                        .as_secs_f64() as i64),
+                )
+                .unwrap(),
                 jid,
             ),
         );

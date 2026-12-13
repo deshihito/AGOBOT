@@ -15,6 +15,146 @@
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "Forbidden" | "NotFound" => Some("HTTPException"),
+        "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
+        "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "DiscordException" => Some("Exception"),
+        "ClientError" => Some("Exception"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
+        "CancelledError" => Some("BaseException"),
+        "ParseError" => Some("SyntaxError"),
+        "gaierror" => Some("OSError"),
+        "HTTPError" => Some("URLError"),
+        "URLError" => Some("OSError"),
+        "ZoneInfoNotFoundError" => Some("KeyError"),
+        "PackageNotFoundError" => Some("ModuleNotFoundError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.rsplit('.').next().unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+
 // from __future__ import annotations (compile-time only)
 
 pub fn __data_CATEGORIES() -> &'static Vec<Value> {
@@ -624,8 +764,102 @@ pub fn __data_COMMAND_META() -> &'static Value {
     })
 }
 
-// UNIMPLEMENTED: function game_guides: return type annotation has no Rust equivalent in v1 (core/help/help/command_meta.py:159:0)
+pub fn game_guides() -> Value {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Value> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                // project import `core.game.hub` resolved via crate::
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ImportError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                return Some(serde_json::Value::Object(
+                                    vec![].into_iter().collect(),
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    {
+        let __v = (getattr(
+            module,
+            "GAME_GUIDES",
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .clone();
+        if __truthy(&(__v)) {
+            __v
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    }
+}
 
-// UNIMPLEMENTED: function `resolve_guide` has unannotated parameter(s): meta (core/help/help/command_meta.py:168:0)
+pub fn resolve_guide(meta: &Value) -> Option<String> {
+    if __truthy(&(__get(&meta, "guide"))) {
+        return Some(__str_of(
+            &((meta)
+                .get("guide")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide")))
+                .clone()),
+        ));
+    }
+    let mut key = __get(&meta, "guide_key");
+    if __truthy(&(key)) {
+        let mut guide = __get(
+            &{
+                let __v = (__get(&game_guides(), key)).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                }
+            },
+            "guide",
+        );
+        if __truthy(&(guide)) {
+            return guide;
+        }
+    }
+    {
+        None
+    }
+}
 
 fn main() {}

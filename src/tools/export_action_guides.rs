@@ -20,6 +20,35 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -148,6 +177,98 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -210,9 +331,286 @@ pub fn _vc_genre_by_value() -> HashMap<String, String> {
     todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
 }
 
-// UNIMPLEMENTED: function build_action_guides: return type annotation has no Rust equivalent in v1 (tools/export_action_guides.py:60:0)
+pub fn build_action_guides() -> Value {
+    // project import `core.game.hub.game_guides` resolved via crate::
+    use crate::core::general::action_registry::default_registry;
+    use crate::core::general::action_registry::ROOT_LABELS;
+    use crate::core::general::action_registry::ROOT_ORDER;
+    let mut registry = default_registry();
+    let mut vc_genres = _vc_genre_by_value();
+    let mut roots: Vec<Value> = Vec::<serde_json::Value>::new();
+    let mut counts: HashMap<String, i64> = HashMap::new();
+    for root in {
+        let __t = (ROOT_ORDER);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+        ]
+        .into_iter()
+    } {
+        let mut meta = _genre_meta(root.to_string());
+        let mut genres: Value = serde_json::Value::Object(vec![].into_iter().collect());
+        for spec in registry.by_root(root.to_string()) {
+            let mut genre_key: String = String::new();
+            if root == "vc" {
+                genre_key = vc_genres
+                    .get(&spec.value)
+                    .cloned()
+                    .unwrap_or("vc".to_string());
+            } else if root == "game" {
+                genre_key = "games".to_string();
+            } else if root == "help" {
+                genre_key = "help".to_string();
+            } else {
+                genre_key = spec.genre;
+            }
+            let (mut genre_label, mut genre_desc) = meta
+                .get(&genre_key)
+                .cloned()
+                .unwrap_or((spec.genre_label, "".to_string()));
+            let mut genre = (genres)
+                .as_object_mut()
+                .unwrap()
+                .entry(genre_key)
+                .or_insert(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("key").to_string(),
+                            serde_json::to_value(&(genre_key)).unwrap(),
+                        ),
+                        (
+                            ("label").to_string(),
+                            serde_json::to_value(&(genre_label)).unwrap(),
+                        ),
+                        (
+                            ("description").to_string(),
+                            serde_json::to_value(&(genre_desc)).unwrap(),
+                        ),
+                        (
+                            ("functions").to_string(),
+                            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone();
+            let mut description = spec.description;
+            if !(!(description).is_empty()) || description == genre_desc {
+                description = "".to_string();
+            }
+            let mut note = "";
+            if root == "game" && spec.value.starts_with(&"game:") {
+                let mut guide = {
+                    let __v = (__get(
+                        &crate::core::game::hub::game_guides::__global_GAME_GUIDES()
+                            .lock()
+                            .unwrap()
+                            .clone(),
+                        &__xlate_slice_str(
+                            &spec.value,
+                            Some((("game:").chars().count() as i64) as i64),
+                            None,
+                            None,
+                        ),
+                    ))
+                    .clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                };
+                description = __str_of(
+                    &({
+                        let __v = (__get(&guide, "summary")).clone();
+                        if __truthy(&(__v)) {
+                            (__v).clone()
+                        } else {
+                            serde_json::to_value(&(description)).unwrap()
+                        }
+                    }),
+                );
+                let mut players = {
+                    let __v = (__get(&guide, "players")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("").to_string())
+                    }
+                };
+                let mut duration = {
+                    let __v = (__get(&guide, "duration")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("").to_string())
+                    }
+                };
+                note = ({
+                    let __t = ((players, duration));
+                    vec![__t.0.clone(), __t.1.clone()].into_iter()
+                }
+                .filter(|part| __truthy(&(part)))
+                .map(|part| part))
+                .collect::<Vec<_>>()
+                .join("／");
+            }
+            let mut entry = serde_json::Value::Object(
+                vec![
+                    (
+                        ("id").to_string(),
+                        serde_json::to_value(&(spec.id)).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&(spec.value)).unwrap(),
+                    ),
+                    (
+                        ("title").to_string(),
+                        serde_json::to_value(&(spec.label)).unwrap(),
+                    ),
+                    (
+                        ("description").to_string(),
+                        serde_json::to_value(&(description)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            );
+            if !(note).is_empty() {
+                entry["note"] = serde_json::to_value(&(note)).unwrap();
+            }
+            if (spec.permission)
+                .as_ref()
+                .is_some_and(|__x| !__x.is_empty())
+            {
+                entry["permission"] = serde_json::to_value(&(spec.permission)).unwrap();
+            }
+            (genre)
+                .get("functions")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "functions")))
+                .clone()
+                .push(entry.clone());
+        }
+        counts.insert(
+            root.to_string(),
+            genres
+                .as_object()
+                .unwrap()
+                .values()
+                .map(|g| {
+                    __len(
+                        &(g).get("functions")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "functions"))
+                            })
+                            .clone(),
+                    )
+                })
+                .sum::<i64>(),
+        );
+        let mut ordered = (meta)
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
+            .into_iter()
+            .filter(|key| genres.get(&key).is_some())
+            .map(|key| {
+                (genres)
+                    .get(key.as_str())
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
+                    .clone()
+            })
+            .collect::<Vec<_>>();
+        ordered += genres
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (key, g) = __comp_item.clone();
+                if !meta.contains_key(&key) {
+                    Some(g)
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>();
+        roots.push(serde_json::Value::Object(
+            vec![
+                (("root").to_string(), serde_json::to_value(&(root)).unwrap()),
+                (
+                    ("command").to_string(),
+                    serde_json::to_value(
+                        &(ROOT_LABELS
+                            .iter()
+                            .find(|(__k, _)| *__k == root)
+                            .map(|(_, __v)| *__v)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root)))),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("genres").to_string(),
+                    serde_json::to_value(&(ordered)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    serde_json::Value::Object(
+        vec![
+            (("version").to_string(), serde_json::to_value(&(1)).unwrap()),
+            (
+                ("total").to_string(),
+                serde_json::to_value(
+                    &(counts
+                        .values()
+                        .cloned()
+                        .collect::<Vec<_>>()
+                        .iter()
+                        .cloned()
+                        .sum::<i64>()),
+                )
+                .unwrap(),
+            ),
+            (
+                ("counts").to_string(),
+                serde_json::to_value(&(counts)).unwrap(),
+            ),
+            (
+                ("game_count").to_string(),
+                serde_json::to_value(
+                    &(__len(
+                        &crate::core::game::hub::game_guides::__global_GAME_GUIDES()
+                            .lock()
+                            .unwrap()
+                            .clone(),
+                    )),
+                )
+                .unwrap(),
+            ),
+            (
+                ("roots").to_string(),
+                serde_json::to_value(&(roots)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function export_action_guides: return type annotation has no Rust equivalent in v1 (tools/export_action_guides.py:133:0)
+pub fn export_action_guides() -> Value {
+    use crate::tools::export_commands::offline_environment;
+    // UNIMPLEMENTED: `with` context manager is unsupported (tools/export_action_guides.py:136:4)
+}
 
 // UNIMPLEMENTED: function `__py_main` has unannotated parameter(s): argv (tools/export_action_guides.py:140:0)
 

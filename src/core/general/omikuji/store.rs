@@ -1725,12 +1725,12 @@ impl OmikujiStore {
                     || -> Option<(Fortune, bool)> {
                         return Some((
                             crate::core::general::omikuji::fortunes::Fortune::from_dict(
-                                (entry)
+                                &((entry)
                                     .get("fortune")
                                     .unwrap_or_else(|| {
                                         __xlate_raise("KeyError", format!("'{}'", "fortune"))
                                     })
-                                    .clone(),
+                                    .clone()),
                             ),
                             false,
                         ));

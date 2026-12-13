@@ -3012,7 +3012,7 @@ impl Insider {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/insider/cog.py:47:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/insider/cog.py:90:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/insider/cog.py:90:4)
     // UNIMPLEMENTED: function `_question_panel` has unannotated parameter(s): channel (core/game/insider/cog.py:124:4)
     // UNIMPLEMENTED: function `apply_guess` has unannotated parameter(s): interaction (core/game/insider/cog.py:179:4)
     // UNIMPLEMENTED: function `_vote_panel` has unannotated parameter(s): channel (core/game/insider/cog.py:186:4)

@@ -2,9 +2,9 @@
  "source": "core/general/panel.py",
  "from": "python",
  "to": "rust",
- "total": 83,
- "full": 70,
- "partial": 3,
+ "total": 119,
+ "full": 107,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/general/panel.py:9:0",
@@ -29,18 +29,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
-  },
-  {
-   "src": "core/general/panel.py:170:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function general_panel_actions: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/panel.py:181:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function general_action_pages: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/panel.py:195:0",
@@ -82,6 +70,12 @@
   },
   {
    "src": "core/general/panel.py:167:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/panel.py:191:11",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

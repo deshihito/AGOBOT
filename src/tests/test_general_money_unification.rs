@@ -8541,8 +8541,9 @@ pub use crate::core::general::common::GENERAL_ACTIONS;
 pub use crate::core::general::common::GENERAL_GENRES;
 pub use crate::core::general::common::MONEY_PANEL_CATEGORY_VALUES;
 
+pub use crate::core::general::panel::general_panel_actions;
 pub use crate::core::general::panel::general_panel_genres;
-// UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): GeneralActionSelect, GeneralGenreSelect, GeneralPanel, general_panel_actions (tests/test_general_money_unification.py:32:0)
+// UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): GeneralActionSelect, GeneralGenreSelect, GeneralPanel (tests/test_general_money_unification.py:32:0)
 
 // project import `core.general.money_panel` resolved via crate::
 
@@ -9023,7 +9024,15 @@ impl ShortcutModeCatalogTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((general_panel_actions("money", true)).len() as i64) as i128),
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::List(
+                    (general_panel_actions("money".to_string(), true))
+                        .iter()
+                        .map(|__pyv_49| __xlate_py_from_json((__pyv_49)))
+                        .collect(),
+                )],
+            ),
             __XlatePyVal::Int((10) as i128),
             self.__base.long_message,
             None,
@@ -9196,7 +9205,7 @@ impl MoneyCategoryDispatchTest {
     }
     pub async fn test_each_category_value_opens_panel_at_category(&mut self) {
         for (value, category) in MONEY_PANEL_CATEGORY_VALUES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (panel_cog, cog, calls) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (calls, panel_cog, cog) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
         }
     }
 }
@@ -9363,8 +9372,8 @@ impl ShowPanelCategoryTest {
         todo!("UNIMPLEMENTED: method `_sent_panel` has unannotated parameter `interaction`")
     }
     pub async fn test_show_panel_opens_at_given_category(&mut self) {
-        let __td_47 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_47.name();
+        let __td_50 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_50.name();
         let mut cog = self._panel_cog(tmp);
         for (category, label) in {
             let __t = ((
@@ -9374,13 +9383,13 @@ impl ShowPanelCategoryTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (labels, interaction, panel) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, panel, labels) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
         }
-        __td_47.exit();
+        __td_50.exit();
     }
     pub async fn test_show_panel_defaults_to_home(&mut self) {
-        let __td_48 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_48.name();
+        let __td_51 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_51.name();
         let mut cog = self._panel_cog(tmp);
         let mut interaction = self._interaction();
         (cog.show_panel(interaction, "home".to_string())).await;
@@ -9404,7 +9413,7 @@ impl ShowPanelCategoryTest {
             self.__base.long_message,
             None,
         );
-        __td_48.exit();
+        __td_51.exit();
     }
 }
 

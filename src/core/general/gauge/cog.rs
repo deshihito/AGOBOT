@@ -3046,12 +3046,12 @@ impl Gauge {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/general/gauge/cog.py:63:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/general/gauge/cog.py:99:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/general/gauge/cog.py:99:4)
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): channel (core/general/gauge/cog.py:124:4)
     // UNIMPLEMENTED: function `_psychic_panel` has unannotated parameter(s): channel (core/general/gauge/cog.py:152:4)
     // UNIMPLEMENTED: function `begin_guess` has unannotated parameter(s): channel (core/general/gauge/cog.py:180:4)
     // UNIMPLEMENTED: function `_counter_phase` has unannotated parameter(s): channel (core/general/gauge/cog.py:212:4)
-    // UNIMPLEMENTED: function `_reveal` has unannotated parameter(s): channel, result (core/general/gauge/cog.py:244:4)
+    // UNIMPLEMENTED: function `_reveal` has unannotated parameter(s): channel (core/general/gauge/cog.py:244:4)
     // UNIMPLEMENTED: function `_finish` has unannotated parameter(s): channel (core/general/gauge/cog.py:254:4)
 }
 

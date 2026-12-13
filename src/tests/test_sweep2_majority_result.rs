@@ -3353,7 +3353,7 @@ impl MajorityFinalResultTest {
         let mut sent = vec![];
         async fn fake_send(kwargs: HashMap<String, Value>) {
             sent.push(kwargs.clone());
-            ()
+            let _ = ();
         }
         let mut channel = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::to_value(&(999)).unwrap()),

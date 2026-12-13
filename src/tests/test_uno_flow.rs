@@ -7396,7 +7396,10 @@ impl UnoFlowTest {
         );
         let mut view = crate::core::game::uno::cog::GameControlView::new(
             game,
-            vec!["赤の1".to_string(), "青の2".to_string()],
+            vec![
+                serde_json::Value::String(("赤の1").to_string()),
+                serde_json::Value::String(("青の2").to_string()),
+            ],
             self.cog,
             "".to_string(),
             (),

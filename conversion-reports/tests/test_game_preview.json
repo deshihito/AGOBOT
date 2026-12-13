@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 620,
- "full": 562,
+ "full": 563,
  "partial": 23,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView"
-  },
-  {
-   "src": "tests/test_game_preview.py:25:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.cog` has unresolved symbol(s): game_select_pages"
   },
   {
    "src": "tests/test_game_preview.py:30:0",

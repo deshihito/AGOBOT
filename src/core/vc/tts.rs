@@ -2419,13 +2419,13 @@ impl TTSCog {
                 })
                 .clone();
                 if __v {
-                    speakers[speaker as usize]
+                    __xlate_index(&speakers, speaker as i64)
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
                 }
             }),
         ) {
-            return __str_of(&speakers[speaker as usize]);
+            return __str_of(&__xlate_index(&speakers, speaker as i64));
         }
         format!("話者ID {}", speaker)
     }
@@ -2463,40 +2463,32 @@ impl TTSCog {
         }
         if speaker.is_some() {
             let mut speakers = (self._load_speakers()).await;
-            if ({
-                let __v = (speakers).clone();
-                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                    Some(
+            if __truthy(
+                &({
+                    let __v = (speakers).clone();
+                    if !(__v).is_empty() {
                         serde_json::to_value(
                             &(!(__truthy(
                                 &({
                                     let __v = ({
                                         let __cmp_10 = speaker.unwrap();
-                                        (0 <= __cmp_10)
-                                            && (__cmp_10
-                                                < ((speakers.clone().unwrap()).len() as i64))
+                                        (0 <= __cmp_10) && (__cmp_10 < ((speakers).len() as i64))
                                     })
                                     .clone();
                                     if __v {
-                                        __xlate_index(
-                                            &speakers.clone().unwrap(),
-                                            speaker.unwrap() as i64,
-                                        )
+                                        __xlate_index(&speakers, speaker.unwrap() as i64)
                                     } else {
                                         serde_json::to_value(&(__v)).unwrap()
                                     }
                                 }),
                             ))),
                         )
-                        .unwrap(),
-                    )
-                } else {
-                    (__v).map(|__x| serde_json::to_value(&(__x)).unwrap())
-                }
-            })
-            .as_ref()
-            .is_some_and(|__x| __truthy(__x))
-            {
+                        .unwrap()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
                 __xlate_raise("ValueError", format!("{}", format!("話者ID {} は使えません。設定画面では名前の一部（例: ずんだ）でも指定できます。", speaker.unwrap())));
             }
             if speaker.unwrap() < 0 {
@@ -2565,7 +2557,80 @@ impl TTSCog {
         }
         (self._session).unwrap()
     }
-    // UNIMPLEMENTED: function _load_speakers: return type annotation has no Rust equivalent in v1 (core/vc/tts.py:270:4)
+    pub async fn _load_speakers(&self) -> Vec<Value> {
+        if self._speakers.is_some() {
+            return (self._speakers).unwrap();
+        }
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_14: Option<Vec<Value>> = None;
+            let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_13 = __xlate_catch_future((async || -> Option<Vec<Value>> {
+                let mut session = (self._get_session()).await;
+                // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/vc/tts.py:275:12)
+                let mut speakers = data.get("speakers");
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                    self._speakers = speakers;
+                }
+                None
+            })())
+            .await;
+            match __try_res_13 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_14 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_16 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                                    __data_logger()
+                                        .warning(&format!("{}", "話者一覧を取得できませんでした"));
+                                    None
+                                }),
+                            );
+                            match __h_res_16 {
+                                Ok(__hr) => {
+                                    __try_ret_14 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_15 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_15 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_15 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_15 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_14 {
+                return __v;
+            }
+        }
+        {
+            let __v = (self._speakers).clone();
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                __v.unwrap()
+            } else {
+                {
+                    let __src: Vec<String> = (vec![]);
+                    __src
+                        .into_iter()
+                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                        .collect::<Vec<Value>>()
+                }
+            }
+        }
+    }
     pub async fn _synthesize(&self, text: String, speaker: i64) -> String {
         let mut session = (self._get_session()).await;
         let mut params = serde_json::Value::Object(
@@ -2585,7 +2650,7 @@ impl TTSCog {
         {
             params["key"] = serde_json::to_value(&(__data_TTS_API_KEY())).unwrap();
         }
-        // UNIMPLEMENTED: annotated assignment `data` has an unsupported type annotation (core/vc/tts.py:290:8)
+        let mut data: Value = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: `for ... else` is unsupported (core/vc/tts.py:291:8)
         // UNIMPLEMENTED: `for ... else` is unsupported (core/vc/tts.py:303:8)
         let mut audio = ();
@@ -2614,9 +2679,9 @@ impl TTSCog {
             let mut paths: Vec<String> = Vec::<String>::new();
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_14: Option<Vec<String>> = None;
-                let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_13 = __xlate_catch_future((async || -> Option<Vec<String>> {
+                let mut __try_ret_18: Option<Vec<String>> = None;
+                let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_17 = __xlate_catch_future((async || -> Option<Vec<String>> {
                     for chunk in
                         split_tts_text(text, crate::core::general::ai::sarashina::TTS_MAX_CHARS)
                     {
@@ -2625,10 +2690,10 @@ impl TTSCog {
                     None
                 })())
                 .await;
-                match __try_res_13 {
+                match __try_res_17 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_14 = __r;
+                            __try_ret_18 = __r;
                         } else {
                         }
                     }
@@ -2636,7 +2701,7 @@ impl TTSCog {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_16 = std::panic::catch_unwind(
+                                let __h_res_20 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
                                         for path in paths {
                                             {
@@ -2648,26 +2713,26 @@ impl TTSCog {
                                         None
                                     }),
                                 );
-                                match __h_res_16 {
+                                match __h_res_20 {
                                     Ok(__hr) => {
-                                        __try_ret_14 = __hr;
+                                        __try_ret_18 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_15 = Some(__hp);
+                                        __try_pend_19 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_15 = Some(__payload);
+                                __try_pend_19 = Some(__payload);
                             }
                         } else {
-                            __try_pend_15 = Some(__payload);
+                            __try_pend_19 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_15 {
+                if let Some(__p) = __try_pend_19 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_14 {
+                if let Some(__v) = __try_ret_18 {
                     return __v;
                 }
             }
@@ -2696,17 +2761,17 @@ impl TTSCog {
     pub fn _remove(path: String) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_18: Option<()> = None;
-            let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_17 =
+            let mut __try_ret_22: Option<()> = None;
+            let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_21 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     std::fs::remove_file(&path).unwrap();
                     None
                 }));
-            match __try_res_17 {
+            match __try_res_21 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_18 = __r;
+                        __try_ret_22 = __r;
                     } else {
                     }
                 }
@@ -2714,7 +2779,7 @@ impl TTSCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "OSError") {
-                            let __h_res_20 = std::panic::catch_unwind(
+                            let __h_res_24 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().debug(&format!(
                                         "読み上げ: 一時ファイルの削除に失敗しました: {}",
@@ -2723,26 +2788,26 @@ impl TTSCog {
                                     None
                                 }),
                             );
-                            match __h_res_20 {
+                            match __h_res_24 {
                                 Ok(__hr) => {
-                                    __try_ret_18 = __hr;
+                                    __try_ret_22 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_19 = Some(__hp);
+                                    __try_pend_23 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_19 = Some(__payload);
+                            __try_pend_23 = Some(__payload);
                         }
                     } else {
-                        __try_pend_19 = Some(__payload);
+                        __try_pend_23 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_19 {
+            if let Some(__p) = __try_pend_23 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_18 {
+            if let Some(__v) = __try_ret_22 {
                 return;
             }
         }
@@ -2855,7 +2920,7 @@ impl TTSCog {
             return __xlate_parse_int(&value);
         }
         let mut speakers = (self._load_speakers()).await;
-        if !((speakers).as_ref().is_some_and(|__x| !__x.is_empty())) {
+        if !(!(speakers).is_empty()) {
             __xlate_raise(
                 "ValueError",
                 format!(
@@ -2865,8 +2930,6 @@ impl TTSCog {
             );
         }
         let mut matches = speakers
-            .clone()
-            .unwrap()
             .iter()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))

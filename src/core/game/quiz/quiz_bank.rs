@@ -6,6 +6,8 @@
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -721,7 +723,9 @@ impl QuizSource {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function get_questions: return type annotation has no Rust equivalent in v1 (core/game/quiz/quiz_bank.py:65:4)
+    pub fn get_questions(&self, count: i64, rng: __XlateRandom) -> Vec<Value> {
+        __xlate_raise("NotImplementedError", String::new());
+    }
 }
 
 // UNIMPLEMENTED: class BankQuizSource: inheritance from QuizSource is not supported in v1 (core/game/quiz/quiz_bank.py:69:0)

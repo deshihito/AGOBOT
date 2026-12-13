@@ -1,7 +1,5 @@
 //! ハイ＆ロー（core/game/highlow/highlow.py）のテスト。同点は引き分け扱い（2026-11-07 仕様変更）。
 
-use std::collections::HashSet;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -6367,9 +6365,10 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
+pub use crate::core::game::highlow::highlow::new_deck;
 pub use crate::core::game::highlow::highlow::rank_label;
 pub use crate::core::game::highlow::highlow::HighLowGame;
-// UNIMPLEMENTED: project import `core.game.highlow.highlow` has unresolved symbol(s): card_label, new_deck (tests/test_highlow.py:6:0)
+// UNIMPLEMENTED: project import `core.game.highlow.highlow` has unresolved symbol(s): card_label (tests/test_highlow.py:6:0)
 
 pub struct DeckTest {
     pub __base: __XlateTestCase,
@@ -6416,18 +6415,28 @@ impl DeckTest {
     pub fn test_deck_has_52_unique_cards(&mut self) {
         let mut deck = new_deck(__XlateRandom::new_seeded(1));
         __xlate_assert_eq(
-            __XlatePyVal::Int(((deck).len() as i64) as i128),
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::List(
+                    (deck)
+                        .iter()
+                        .map(|__pyv_2| __xlate_py_from_json((__pyv_2)))
+                        .collect(),
+                )],
+            ),
             __XlatePyVal::Int((52) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(
-                ((deck
-                    .into_iter()
-                    .copied()
-                    .collect::<std::collections::HashSet<_>>())
-                .len() as i64) as i128,
+            __xlate_py_builtin(
+                "len",
+                vec![__xlate_py_set_of(__XlatePyVal::List(
+                    (deck)
+                        .iter()
+                        .map(|__pyv_6| __xlate_py_from_json((__pyv_6)))
+                        .collect(),
+                ))],
             ),
             __XlatePyVal::Int((52) as i128),
             self.__base.long_message,
@@ -6538,7 +6547,7 @@ impl GuessTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(game.current) {
-                    Some(__pyv_2) => __xlate_py_from_json((__pyv_2)),
+                    Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -6600,7 +6609,7 @@ impl GuessTest {
         );
         __xlate_assert_eq(
             match &(game.last_outcome) {
-                Some(__pyv_4) => __XlatePyVal::Str((__pyv_4).to_string()),
+                Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("tie").to_string()),
@@ -6621,7 +6630,7 @@ impl GuessTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(game.current) {
-                    Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                    Some(__pyv_14) => __xlate_py_from_json((__pyv_14)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((0) as i128),
@@ -6643,7 +6652,7 @@ impl GuessTest {
         );
         __xlate_assert_eq(
             match &(game.last_outcome) {
-                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("correct").to_string()),
@@ -6665,7 +6674,7 @@ impl GuessTest {
         );
         __xlate_assert_eq(
             match &(game.last_outcome) {
-                Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
+                Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("tie").to_string()),

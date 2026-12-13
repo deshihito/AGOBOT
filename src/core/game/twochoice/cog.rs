@@ -1133,8 +1133,10 @@ impl std::fmt::Display for __XlateInteraction {
 pub use crate::core::game::hub::game_v2::text_panel;
 pub use crate::core::game::hub::game_v2::GamePanelView;
 
+pub use crate::core::game::twochoice::twochoice::minority_side;
+pub use crate::core::game::twochoice::twochoice::pick_questions;
 pub use crate::core::game::twochoice::twochoice::QUESTIONS_PER_SESSION;
-// UNIMPLEMENTED: project import `core.game.twochoice.twochoice` has unresolved symbol(s): minority_side, pick_questions, tally (core/game/twochoice/cog.py:18:0)
+// UNIMPLEMENTED: project import `core.game.twochoice.twochoice` has unresolved symbol(s): tally (core/game/twochoice/cog.py:18:0)
 
 pub const GAME_ID: &str = "twochoice";
 

@@ -5869,7 +5869,8 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // project import `cogs.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SupportPanelView, support_action_pages (tests/test_support_pager.py:16:0)
+pub use crate::core::support::panel::support_action_pages;
+// UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SupportPanelView (tests/test_support_pager.py:16:0)
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 

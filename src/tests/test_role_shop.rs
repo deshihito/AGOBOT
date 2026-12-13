@@ -7094,13 +7094,17 @@ impl ProductHelpersTest {
         );
     }
     pub fn test_cap_and_update(&mut self) {
-        // UNIMPLEMENTED: annotated assignment `section` has an unsupported type annotation (tests/test_role_shop.py:149:8)
+        let mut section: Value = serde_json::Value::Object(vec![].into_iter().collect());
         for role_id in 1..crate::core::general::role_shop::role_shop::MAX_ITEMS_PER_GUILD + 1 {
-            let mut section =
-                crate::core::general::role_shop::role_shop::with_product(section, role_id, 100, 30);
+            section = crate::core::general::role_shop::role_shop::with_product(
+                Some(section),
+                role_id,
+                100,
+                30,
+            );
         }
         let __ut_res_3 = __xlate_catch(|| {
-            crate::core::general::role_shop::role_shop::with_product(section, 999, 100, 30);
+            crate::core::general::role_shop::role_shop::with_product(Some(section), 999, 100, 30);
         });
         let _ = __xlate_check_raises(
             __ut_res_3,
@@ -7110,8 +7114,8 @@ impl ProductHelpersTest {
             self.__base.long_message,
             None,
         );
-        let mut section =
-            crate::core::general::role_shop::role_shop::with_product(section, 1, 200, 7);
+        section =
+            crate::core::general::role_shop::role_shop::with_product(Some(section), 1, 200, 7);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(crate::core::general::role_shop::role_shop::find_product(Some(section), 1))

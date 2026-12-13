@@ -16,6 +16,10 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -4627,8 +4631,8 @@ pub fn __py_main() -> i64 {
     let mut now =
         __XlateDatetime::now(Some(__XlateTimezone::utc())).isoformat_sep_timespec("T", "seconds");
     let mut started_at = now;
-    // UNIMPLEMENTED: annotated assignment `existing` has an unsupported type annotation (deploy/write_build_status.py:106:4)
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (existing, fh) escape into enclosing scope (deploy/write_build_status.py:107:4)
+    let mut existing: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (fh) escape into enclosing scope (deploy/write_build_status.py:107:4)
     let mut prs = if !(head).is_empty() {
         collect_prs(args.clone().get_string("repo"), head, base)
     } else {
@@ -4641,10 +4645,16 @@ pub fn __py_main() -> i64 {
         }
     };
     if !(!(prs).is_empty())
-        && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-        && existing.get("commit") == head
+        && ({
+            let __v = &(__get(&existing, "prs"));
+            (__v.is_array())
+        })
+        && __get(&existing, "commit").as_str() == Some(head.as_str())
     {
-        prs = existing["prs"];
+        prs = (existing)
+            .get("prs")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "prs")))
+            .clone();
     }
     let mut payload = serde_json::Value::Object(
         vec![

@@ -2,17 +2,10 @@
  "source": "tests/test_majority.py",
  "from": "python",
  "to": "rust",
- "total": 177,
- "full": 175,
+ "total": 183,
+ "full": 182,
  "partial": 1,
- "unsupported": [
-  {
-   "src": "tests/test_majority.py:34:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "tests/test_majority.py:22:8",

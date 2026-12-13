@@ -16,7 +16,7 @@
    "src": "tests/test_general_money_unification.py:32:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralActionSelect, GeneralGenreSelect, GeneralPanel, general_panel_actions"
+   "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralActionSelect, GeneralGenreSelect, GeneralPanel"
   },
   {
    "src": "tests/test_general_money_unification.py:46:45",
@@ -112,7 +112,7 @@
    "src": "tests/test_general_money_unification.py:170:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (panel_cog, cog, calls) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (calls, panel_cog, cog) escape into enclosing scope"
   },
   {
    "src": "tests/test_general_money_unification.py:184:4",
@@ -130,7 +130,7 @@
    "src": "tests/test_general_money_unification.py:226:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (labels, interaction, panel) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (interaction, panel, labels) escape into enclosing scope"
   }
  ],
  "partial_notes": [

@@ -2,9 +2,9 @@
  "source": "core/game/jinrou/ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 277,
- "full": 230,
- "partial": 20,
+ "total": 417,
+ "full": 369,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/game/jinrou/ai_fill.py:93:0",
@@ -77,12 +77,6 @@
    "node": "AsyncWith",
    "rule": null,
    "reason": "statement AsyncWith is not supported in v1"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:298:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `parse_response` has unannotated parameter(s): legal_names"
   },
   {
    "src": "core/game/jinrou/ai_fill.py:336:0",

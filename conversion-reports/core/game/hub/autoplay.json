@@ -2,15 +2,15 @@
  "source": "core/game/hub/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 281,
- "full": 254,
+ "total": 360,
+ "full": 334,
  "partial": 21,
  "unsupported": [
   {
-   "src": "core/game/hub/autoplay.py:64:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_build_payload` has unannotated parameter(s): state"
+   "src": "core/game/hub/autoplay.py:69:28",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
    "src": "core/game/hub/autoplay.py:114:4",
@@ -25,22 +25,16 @@
    "reason": "unknown function `fallback` (no rule; not defined in this module)"
   },
   {
-   "src": "core/game/hub/autoplay.py:135:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `choose_action_detailed` has unannotated parameter(s): state"
-  },
-  {
-   "src": "core/game/hub/autoplay.py:161:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `choose_action` has unannotated parameter(s): state"
+   "src": "core/game/hub/autoplay.py:143:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
   },
   {
    "src": "core/game/hub/autoplay.py:175:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `take_idle_turn` has unannotated parameter(s): state, describe"
+   "reason": "function `take_idle_turn` has unannotated parameter(s): describe"
   }
  ],
  "partial_notes": [
@@ -133,12 +127,6 @@
    "node": "Call",
    "rule": "py-str-method",
    "reason": "unicode character classes may differ in rare codepoints"
-  },
-  {
-   "src": "core/game/hub/autoplay.py:113:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_ask_d1` inferred from same-module call sites/defaults: payload: Value"
   },
   {
    "src": "core/game/hub/autoplay.py:129:12",

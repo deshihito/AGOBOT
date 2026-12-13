@@ -440,7 +440,7 @@ impl GuildSettings {
         };
         __this._data = ({
             let _ = &__this;
-            GuildSettings::_clean(__this.kv.load_local())
+            GuildSettings::_clean(&(__this.kv.load_local()))
         });
         __this._loaded = false;
         __this._loaded_at = None;
@@ -449,8 +449,32 @@ impl GuildSettings {
         __this.reload_interval = RELOAD_INTERVAL;
         __this
     }
-    pub fn _clean() {
-        todo!("UNIMPLEMENTED: method `_clean` return type annotation has no Rust equivalent")
+    pub fn _clean(data: &Value) -> Value {
+        serde_json::Value::Object(
+            {
+                let __v = (data).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                }
+            }
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (k, v) = __comp_item.clone();
+                if (v.is_object()) {
+                    Some((format!("{}", k), (v).clone()))
+                } else {
+                    None
+                }
+            })
+            .collect::<serde_json::Map<_, _>>(),
+        )
     }
     pub fn _is_fresh(&mut self) -> bool {
         if !(self._loaded) || self._loaded_at.is_none() {
@@ -867,10 +891,10 @@ pub fn news_settings(guild_id: i64) -> Value {
         .collect::<Vec<_>>()),
     )
     .unwrap();
-    result["seen"] = serde_json::to_value(&(vec![])).unwrap();
-    result["custom_feeds"] = serde_json::to_value(&(vec![])).unwrap();
-    result["custom_seen"] = serde_json::to_value(&(vec![])).unwrap();
-    result["custom_seeded"] = serde_json::to_value(&(vec![])).unwrap();
+    result["seen"] = serde_json::Value::Array(vec![]);
+    result["custom_feeds"] = serde_json::Value::Array(vec![]);
+    result["custom_seen"] = serde_json::Value::Array(vec![]);
+    result["custom_seeded"] = serde_json::Value::Array(vec![]);
     if ({
         let __v = &(__get(&raw, "enabled"));
         (__v.is_boolean())

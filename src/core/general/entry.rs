@@ -1344,14 +1344,18 @@ pub use crate::core::general::exp::exp_ui::*;
 pub use crate::core::general::ai_ui::*;
 
 pub use crate::core::general::exp::exp::_exp_ensure;
+pub use crate::core::general::exp::exp::_exp_load;
 pub use crate::core::general::exp::exp::_exp_lock;
+pub use crate::core::general::exp::exp::_exp_root;
 pub use crate::core::general::exp::exp::_exp_save;
 pub use crate::core::general::exp::exp::_grant_chat_exp;
 pub use crate::core::general::exp::exp::_grant_vc_exp;
+pub use crate::core::general::exp::exp::_merge_exp;
+pub use crate::core::general::exp::exp::_read_exp_file;
 pub use crate::core::general::exp::exp::_store_fetch;
 pub use crate::core::general::exp::exp::_user_general_level;
 pub use crate::core::general::exp::exp::_write_exp_file;
-// UNIMPLEMENTED: project import `core.general.exp.exp` has unresolved symbol(s): _as_float, _as_int, _exp_load, _exp_root, _iter_voice_user_channels, _iter_voice_user_ids, _merge_exp, _read_exp_file (core/general/entry.py:70:0)
+// UNIMPLEMENTED: project import `core.general.exp.exp` has unresolved symbol(s): _as_float, _as_int, _iter_voice_user_channels, _iter_voice_user_ids (core/general/entry.py:70:0)
 
 pub use crate::core::general::exp::levelup::_levelup_pick_display_font;
 pub use crate::core::general::exp::levelup::_levelup_pick_font;
@@ -1375,6 +1379,8 @@ pub use crate::core::general::miq::miq::_miq_font_has_char;
 pub use crate::core::general::miq::miq::_miq_is_emoji_unit;
 pub use crate::core::general::miq::miq::_miq_is_image_attachment;
 pub use crate::core::general::miq::miq::_miq_lock;
+pub use crate::core::general::miq::miq::_miq_read_file;
+pub use crate::core::general::miq::miq::_miq_root;
 pub use crate::core::general::miq::miq::_miq_split_units;
 pub use crate::core::general::miq::miq::_miq_sticker_renderable;
 pub use crate::core::general::miq::miq::_miq_unit_bases;
@@ -1384,7 +1390,7 @@ pub use crate::core::general::miq::miq::_MIQ_EMOJI_PATHS;
 pub use crate::core::general::miq::miq::_MIQ_EMOJI_SIZE;
 pub use crate::core::general::miq::miq::_MIQ_JP_PROBE;
 pub use crate::core::general::miq::miq::_MIQ_SYMBOL_PATHS;
-// UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _miq_contrast, _miq_draw_centered, _miq_line_message_has_media, _miq_load_font, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_unit_width, _miq_wrap (core/general/entry.py:72:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_FONT_DEFS, _miq_contrast, _miq_draw_centered, _miq_line_message_has_media, _miq_load_font, _miq_lum, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_unit_width, _miq_wrap (core/general/entry.py:72:0)
 
 pub use crate::core::general::miq::miq_styles::_miq_circle_avatar;
 pub use crate::core::general::miq::miq_styles::_miq_date_str;
@@ -1400,11 +1406,13 @@ pub use crate::core::general::miq::miq_cards::_MIQ_CARD_FRAME_STOPS;
 pub use crate::core::general::miq::miq_cards::_MIQ_CARD_RARITIES;
 pub use crate::core::general::miq::miq_cards::_MIQ_TICKET_PALETTES;
 
+pub use crate::core::general::miq::miq_line::_miq_ago_images;
 pub use crate::core::general::miq::miq_line::_miq_line_atom_width;
 pub use crate::core::general::miq::miq_line::_miq_line_fit_media;
+pub use crate::core::general::miq::miq_line::_miq_line_split_segments;
 pub use crate::core::general::miq::miq_line::_miq_line_wrap_atoms;
 pub use crate::core::general::miq::miq_line::_miq_unicode_emoji_supported;
-// UNIMPLEMENTED: project import `core.general.miq.miq_line` has unresolved symbol(s): _miq_ago_images, _miq_line_avatar_image, _miq_line_draw_atoms, _miq_line_entry_atoms, _miq_line_field, _miq_line_media_image, _miq_line_split_segments, _miq_line_time_str (core/general/entry.py:75:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq_line` has unresolved symbol(s): _miq_line_avatar_image, _miq_line_draw_atoms, _miq_line_entry_atoms, _miq_line_field, _miq_line_media_image, _miq_line_time_str (core/general/entry.py:75:0)
 
 pub use crate::core::general::meme::_meme_fit;
 pub use crate::core::general::meme::_meme_font_path;

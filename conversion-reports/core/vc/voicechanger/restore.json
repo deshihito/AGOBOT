@@ -2,9 +2,9 @@
  "source": "core/vc/voicechanger/restore.py",
  "from": "python",
  "to": "rust",
- "total": 55,
- "full": 36,
- "partial": 9,
+ "total": 236,
+ "full": 203,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/vc/voicechanger/restore.py:5:0",
@@ -61,10 +61,70 @@
    "reason": "function `_save_resume_snapshot` has unannotated parameter(s): voice_channel, text_channel, user, sink"
   },
   {
-   "src": "core/vc/voicechanger/restore.py:58:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_restore_session` has unannotated parameter(s): snapshot"
+   "src": "core/vc/voicechanger/restore.py:59:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_guild` has no rule"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:63:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:83:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_resolve_buffer` has no rule"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:89:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:91:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (vc) escape into enclosing scope"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:102:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:102:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update_settings` has no rule"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:103:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `listen` has no rule"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:105:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:110:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:110:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   }
  ],
  "partial_notes": [
@@ -118,6 +178,30 @@
   },
   {
    "src": "core/vc/voicechanger/restore.py:51:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:65:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:68:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:112:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:113:8",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"

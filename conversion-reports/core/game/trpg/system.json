@@ -2,39 +2,27 @@
  "source": "core/game/trpg/system.py",
  "from": "python",
  "to": "rust",
- "total": 233,
- "full": 220,
- "partial": 8,
+ "total": 616,
+ "full": 591,
+ "partial": 22,
  "unsupported": [
   {
-   "src": "core/game/trpg/system.py:104:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `skill_table_for_pack` has unannotated parameter(s): pack"
+   "src": "core/game/trpg/system.py:130:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "core/game/trpg/system.py:114:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `create_character` has unannotated parameter(s): pack"
+   "src": "core/game/trpg/system.py:133:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "core/game/trpg/system.py:155:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `abilities_text` has unannotated parameter(s): abilities"
-  },
-  {
-   "src": "core/game/trpg/system.py:160:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `full_sheet_text` has unannotated parameter(s): character"
-  },
-  {
-   "src": "core/game/trpg/system.py:190:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `sheet_text` has unannotated parameter(s): character"
+   "src": "core/game/trpg/system.py:150:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   }
  ],
  "partial_notes": [
@@ -85,6 +73,78 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/trpg/system.py:107:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/trpg/system.py:109:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/trpg/system.py:110:22",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/trpg/system.py:126:55",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/trpg/system.py:126:13",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/trpg/system.py:128:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/trpg/system.py:131:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/trpg/system.py:167:47",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/trpg/system.py:168:72",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/trpg/system.py:168:31",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/trpg/system.py:169:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/trpg/system.py:180:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

@@ -6108,7 +6108,7 @@ impl EchoSinkTest {
                             vec![__XlatePyVal::List(
                                 (sink._echo_tasks)
                                     .iter()
-                                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                                     .collect(),
                             )],
                         ),
@@ -6161,7 +6161,7 @@ impl EchoSinkTest {
             __XlatePyVal::List(
                 (sink._echo_tasks)
                     .iter()
-                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6198,7 +6198,7 @@ impl EchoSinkTest {
             __XlatePyVal::List(
                 (sink._echo_tasks)
                     .iter()
-                    .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),

@@ -713,6 +713,8 @@ pub use crate::core::vc::globalvc::rooms::_load_rooms;
 pub use crate::core::vc::globalvc::rooms::_persist_rooms;
 pub use crate::core::vc::globalvc::rooms::_prune_dead_clients;
 pub use crate::core::vc::globalvc::rooms::_remove_vc_from_rooms;
+pub use crate::core::vc::globalvc::rooms::_room_members;
+pub use crate::core::vc::globalvc::rooms::_room_to_dict;
 pub use crate::core::vc::globalvc::rooms::_room_user_count;
 pub use crate::core::vc::globalvc::rooms::_safe_webhook_username;
 pub use crate::core::vc::globalvc::rooms::_watchdog_interval_seconds;
@@ -720,7 +722,7 @@ pub use crate::core::vc::globalvc::rooms::ensure_official_rooms;
 pub use crate::core::vc::globalvc::rooms::rotate_room_themes;
 pub use crate::core::vc::globalvc::rooms::RoomConfig;
 pub use crate::core::vc::globalvc::rooms::_WEBHOOK_BANNED_WORDS;
-// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): _room_to_dict, _room_from_dict, _persist_join, _room_members (core/vc/globalvc/entry.py:33:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): _room_from_dict, _persist_join (core/vc/globalvc/entry.py:33:0)
 
 pub use crate::core::vc::globalvc::themes::pool_for;
 pub use crate::core::vc::globalvc::themes::theme_day;
@@ -737,8 +739,9 @@ pub use crate::core::vc::globalvc::lang::LOCALE_LABELS;
 
 pub use crate::core::vc::globalvc::textlink::_persist_text_links;
 pub use crate::core::vc::globalvc::textlink::_remove_text_link;
+pub use crate::core::vc::globalvc::textlink::_text_link_to_dict;
 pub use crate::core::vc::globalvc::textlink::TextLink;
-// UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): _text_link_to_dict, _restore_text_links (core/vc/globalvc/entry.py:36:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): _restore_text_links (core/vc/globalvc/entry.py:36:0)
 
 pub use crate::core::vc::globalvc::ui::_RoomJoinButton;
 // UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): _PrivateRoomJoinModal, GlobalRoomListView, _TextChatToggleView (core/vc/globalvc/entry.py:37:0)

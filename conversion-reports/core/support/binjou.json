@@ -2,9 +2,9 @@
  "source": "core/support/binjou.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 40,
- "partial": 1,
+ "total": 96,
+ "full": 85,
+ "partial": 2,
  "unsupported": [
   {
    "src": "core/support/binjou.py:9:0",
@@ -43,12 +43,6 @@
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "core/support/binjou.py:163:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `binjou_embed` has unannotated parameter(s): settings"
-  },
-  {
    "src": "core/support/binjou.py:179:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -73,6 +67,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/support/binjou.py:165:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

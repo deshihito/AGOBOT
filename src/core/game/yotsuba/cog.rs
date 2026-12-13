@@ -3928,7 +3928,7 @@ impl Yotsuba {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/yotsuba/cog.py:109:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/yotsuba/cog.py:146:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/yotsuba/cog.py:146:4)
     // UNIMPLEMENTED: function `_hint_phase` has unannotated parameter(s): channel (core/game/yotsuba/cog.py:176:4)
     // UNIMPLEMENTED: function `_solve_phase` has unannotated parameter(s): channel (core/game/yotsuba/cog.py:216:4)
     // UNIMPLEMENTED: function `_send_board` has unannotated parameter(s): channel (core/game/yotsuba/cog.py:238:4)

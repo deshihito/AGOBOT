@@ -3520,7 +3520,7 @@ impl Ito {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/ito/cog.py:35:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/ito/cog.py:72:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/ito/cog.py:72:4)
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): channel (core/game/ito/cog.py:92:4)
     pub async fn _round_panel(
         &self,

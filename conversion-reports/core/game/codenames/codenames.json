@@ -2,23 +2,10 @@
  "source": "core/game/codenames/codenames.py",
  "from": "python",
  "to": "rust",
- "total": 422,
- "full": 417,
- "partial": 3,
- "unsupported": [
-  {
-   "src": "core/game/codenames/codenames.py:82:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `guess` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/codenames/codenames.py:117:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_end_turn` has unannotated parameter `event`"
-  }
- ],
+ "total": 545,
+ "full": 541,
+ "partial": 4,
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "core/game/codenames/codenames.py:11:0",
@@ -37,6 +24,12 @@
    "node": "Call",
    "rule": "py-stdlib-random",
    "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
+  },
+  {
+   "src": "core/game/codenames/codenames.py:98:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

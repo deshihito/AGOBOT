@@ -2783,7 +2783,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
-            serde_json::to_value(&(vec![])).unwrap()
+            serde_json::Value::Array(vec![])
         }
     });
     let mut down = __len(&{
@@ -2791,7 +2791,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
-            serde_json::to_value(&(vec![])).unwrap()
+            serde_json::Value::Array(vec![])
         }
     });
     let mut embed = __XlateEmbed::new(
@@ -3180,17 +3180,23 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
         .map(|(_, v)| v.clone())
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if message.is_none() {
-        return (interaction
-            .get_attr("response")
-            .send_message("提案メッセージを取得できませんでした。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("提案メッセージを取得できませんでした。"))
+            .await;
+            return;
+        }
     }
     let mut entry = __get(&(_entries_cache()).await, &format!("{}", message.id));
     if entry.is_none() {
-        return (interaction
-            .get_attr("response")
-            .send_message("この提案は見つかりません。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("この提案は見つかりません。"))
+            .await;
+            return;
+        }
     }
     let mut user_id = interaction.get_attr("user").id;
     let mut up = {
@@ -3199,7 +3205,7 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         });
         let mut __items: Vec<Value> = Vec::new();
@@ -3224,7 +3230,7 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         });
         let mut __items: Vec<Value> = Vec::new();
@@ -3248,7 +3254,7 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
-            serde_json::to_value(&(vec![])).unwrap()
+            serde_json::Value::Array(vec![])
         }
     }
     .get(&user_id)
@@ -3258,22 +3264,28 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
-            serde_json::to_value(&(vec![])).unwrap()
+            serde_json::Value::Array(vec![])
         }
     }
     .get(&user_id)
     .is_some();
     if action.as_str() == "up" && !(was_up) && ((up).len() as i64) >= 500 {
-        return (interaction
-            .get_attr("response")
-            .send_message("賛成票が上限（500件）に達しています。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("賛成票が上限（500件）に達しています。"))
+            .await;
+            return;
+        }
     }
     if action.as_str() == "down" && !(was_down) && ((down).len() as i64) >= 500 {
-        return (interaction
-            .get_attr("response")
-            .send_message("反対票が上限（500件）に達しています。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("反対票が上限（500件）に達しています。"))
+            .await;
+            return;
+        }
     }
     if action.as_str() == "up" && !(was_up) {
         up.push(user_id);
@@ -3285,7 +3297,7 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
     entry["down"] =
         serde_json::to_value(&(__xlate_slice_vec(&down, None, Some(500 as i64), None))).unwrap();
     (_put_entry(message.id, entry)).await;
-    (interaction.get_attr("response").edit_message()).await
+    let _ = (interaction.get_attr("response").edit_message()).await;
 }
 
 #[derive(Clone)]

@@ -10226,7 +10226,7 @@ impl ResendGuardTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (crate::core::support::server_setup::cog::_welcomed_recently(
-                    serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("welcomed_at").to_string(),
                             serde_json::to_value(
@@ -10237,7 +10237,7 @@ impl ResendGuardTest {
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                     Some(now),
                 )),
             ),
@@ -10247,7 +10247,7 @@ impl ResendGuardTest {
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::support::server_setup::cog::_welcomed_recently(
-                    serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("welcomed_at").to_string(),
                             serde_json::to_value(
@@ -10258,7 +10258,7 @@ impl ResendGuardTest {
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                     Some(now),
                 )),
             ),
@@ -10268,7 +10268,7 @@ impl ResendGuardTest {
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::support::server_setup::cog::_welcomed_recently(
-                    serde_json::Value::Object(vec![].into_iter().collect()),
+                    &(serde_json::Value::Object(vec![].into_iter().collect())),
                     Some(now),
                 )),
             ),
@@ -10278,14 +10278,14 @@ impl ResendGuardTest {
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::support::server_setup::cog::_welcomed_recently(
-                    serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("welcomed_at").to_string(),
                             serde_json::to_value(&("not-a-date")).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                     Some(now),
                 )),
             ),

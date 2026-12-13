@@ -2,8 +2,8 @@
  "source": "core/game/nonogram/nonogram.py",
  "from": "python",
  "to": "rust",
- "total": 341,
- "full": 325,
+ "total": 339,
+ "full": 323,
  "partial": 9,
  "unsupported": [
   {

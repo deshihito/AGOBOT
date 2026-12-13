@@ -4050,7 +4050,7 @@ pub fn settings(guild_id: i64) -> Value {
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         });
         let mut __items: Vec<Value> = Vec::new();
@@ -4090,7 +4090,7 @@ pub fn settings(guild_id: i64) -> Value {
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         });
         let mut __items: Vec<Value> = Vec::new();
@@ -4210,11 +4210,7 @@ pub fn due_schedules(current: &Value, now: __XlateDatetime) -> Vec<Value> {
     let mut now_minutes = now.hour * 60 + now.minute;
     let mut due: Vec<Value> = Vec::new();
     for schedule in {
-        let __v = (__get_or(
-            &current,
-            "schedules",
-            serde_json::to_value(&(vec![])).unwrap(),
-        ));
+        let __v = (__get_or(&current, "schedules", serde_json::Value::Array(vec![])));
         let mut __items: Vec<Value> = Vec::new();
         if let Some(__o) = __v.as_object() {
             __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -4350,11 +4346,7 @@ pub async fn send_due(guild: &Value, current: &Value, mut now: Option<__XlateDat
 pub fn due_reminders(current: &Value, now: __XlateDatetime) -> Vec<Value> {
     let mut due: Vec<Value> = Vec::new();
     for reminder in {
-        let __v = (__get_or(
-            &current,
-            "reminders",
-            serde_json::to_value(&(vec![])).unwrap(),
-        ));
+        let __v = (__get_or(&current, "reminders", serde_json::Value::Array(vec![])));
         let mut __items: Vec<Value> = Vec::new();
         if let Some(__o) = __v.as_object() {
             __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();

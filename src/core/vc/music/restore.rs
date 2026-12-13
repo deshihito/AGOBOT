@@ -1,5 +1,19 @@
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1298,6 +1312,80 @@ impl __XlateTempFile {
     }
 }
 
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
+
 // import discord (subset mapped)
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2 (core/vc/music/restore.py:2:0)
@@ -1365,7 +1453,7 @@ pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;
 pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/restore.py:33:0)
+pub use crate::core::vc::music::music_activity::build_music_activity_snapshot;
 
 pub use crate::core::vc::music::common::*;
 
@@ -1915,8 +2003,421 @@ impl RestoreMixin {
             }
         }
     }
-    // UNIMPLEMENTED: function `_restore_guild_music` has unannotated parameter(s): snapshot (core/vc/music/restore.py:182:4)
-    // UNIMPLEMENTED: function `_restore_current_track` has unannotated parameter(s): state, current (core/vc/music/restore.py:262:4)
+    pub async fn _restore_guild_music(&self, guild_id: i64, snapshot: &Value) -> bool {
+        let mut guild = self.bot.get_guild(guild_id);
+        if guild.is_none() {
+            return false;
+        }
+        let mut channel_id = __get(&snapshot, "voice_channel_id");
+        let mut channel = if __truthy(&(channel_id)) {
+            guild.get_channel(channel_id)
+        } else {
+            ()
+        };
+        if channel.is_none() {
+            __data_logger().info(&format!(
+                "guild {}: 復旧先の VC が見つからないため音楽を復旧しません",
+                guild_id
+            ));
+            return false;
+        }
+        let mut members = {
+            let __v = (getattr(channel, "members", ())).clone();
+            if {
+                let _ = (__v);
+                false
+            } {
+                __v
+            } else {
+                vec![]
+            }
+        };
+        if !(members.iter().any(|m| {
+            !({
+                let _ = &(*m);
+                false
+            })
+        })) {
+            __data_logger().info(&format!(
+                "guild {}: VC に人がいないため音楽を復旧しません",
+                guild_id
+            ));
+            return false;
+        }
+        let mut text_channel = ();
+        if __truthy(&(__get(&snapshot, "text_channel_id"))) {
+            text_channel = self.bot.get_channel(
+                (snapshot)
+                    .get("text_channel_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "text_channel_id"))
+                    })
+                    .clone(),
+            );
+        }
+        let mut user = ();
+        let mut user_id = __get(&snapshot, "user_id");
+        if __truthy(&(user_id)) {
+            let mut get_member = getattr(guild, "get_member", ());
+            user = if {
+                let _ = &get_member;
+                false
+            } {
+                get_member(user_id)
+            } else {
+                ()
+            };
+        }
+        if user.is_none() {
+            user = __XlateNamespace::new(vec![
+                ("id".to_string(), {
+                    let __v = (user_id).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(0)).unwrap()
+                    }
+                }),
+                ("name".to_string(), {
+                    let __v = (__get(&snapshot, "user_name")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("だれか").to_string())
+                    }
+                }),
+                ("display_name".to_string(), {
+                    let __v = (__get(&snapshot, "user_name")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("だれか").to_string())
+                    }
+                }),
+            ]);
+        }
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_25: Option<bool> = None;
+            let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_24 = __xlate_catch_future((async || -> Option<bool> {
+                (self._acquire_music(
+                    guild,
+                    channel,
+                    user,
+                    {
+                        let _ = (text_channel);
+                        false
+                    } || channel,
+                ))
+                .await;
+                None
+            })())
+            .await;
+            match __try_res_24 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_25 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_27 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                    __data_logger().warning(&format!(
+                                        "guild {}: VC へ再接続できないため音楽を復旧しません",
+                                        guild_id
+                                    ));
+                                    return Some(false);
+                                    None
+                                }),
+                            );
+                            match __h_res_27 {
+                                Ok(__hr) => {
+                                    __try_ret_25 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_26 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_26 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_26 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_26 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_25 {
+                return __v;
+            }
+        }
+        let mut state = self.get_state(guild_id);
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/restore.py:216:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/restore.py:218:8)
+        for key in {
+            let __t = ((
+                "volume".to_string(),
+                "speed".to_string(),
+                "eq".to_string(),
+                "custom_eq_filter".to_string(),
+                "loop_mode".to_string(),
+            ));
+            vec![
+                __t.0.clone(),
+                __t.1.clone(),
+                __t.2.clone(),
+                __t.3.clone(),
+                __t.4.clone(),
+            ]
+            .into_iter()
+        } {
+            if __get(&snapshot, &key).is_some() {
+                // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/restore.py:221:16)
+            }
+        }
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/restore.py:222:8)
+        for item in {
+            let __v = ({
+                let __v = (__get(&snapshot, "queue")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::Array(vec![])
+                }
+            });
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/music/restore.py:224:12)
+            if state["queue"].full() {
+                break;
+            }
+            state["queue"].put_nowait((target_input, filename, b62_id, is_yt));
+        }
+        let mut panel_ref = __get(&snapshot, "panel");
+        if __truthy(&(panel_ref)) {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_29: Option<bool> = None;
+                let mut __try_pend_30: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_28 = __xlate_catch_future((async || -> Option<bool> {
+                    let mut panel_channel = self.bot.get_channel(__get(&panel_ref, "channel_id"));
+                    if panel_channel.is_some() {
+                        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/restore.py:239:20)
+                    }
+                    None
+                })())
+                .await;
+                match __try_res_28 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_29 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_31 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                        __data_logger().debug(&format!(
+                                            "guild {}: 音楽パネルの再取得に失敗しました",
+                                            guild_id
+                                        ));
+                                        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/restore.py:242:16)
+                                        None
+                                    }),
+                                );
+                                match __h_res_31 {
+                                    Ok(__hr) => {
+                                        __try_ret_29 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_30 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_30 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_30 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_30 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_29 {
+                    return __v;
+                }
+            }
+        }
+        let mut current = __get(&snapshot, "current");
+        if __truthy(&(current)) {
+            if !((self._restore_current_track(
+                guild_id,
+                state,
+                current,
+                __truthy(&(__get(&snapshot, "is_paused"))),
+            ))
+            .await)
+            {
+                return false;
+            }
+        } else if !(state["queue"].empty()) {
+            (self.check_queue(guild_id)).await;
+        } else if state.get("autoplay_enabled") {
+            (self.check_queue(guild_id)).await;
+        } else {
+            (self.update_panel(guild_id)).await;
+        }
+        self._save_music_snapshot(guild_id);
+        __data_logger().info(&format!("guild {}: 音楽の再生状態を復旧しました", guild_id));
+        true
+    }
+    pub async fn _restore_current_track(
+        &self,
+        guild_id: i64,
+        mut state: &Value,
+        current: &Value,
+        paused: bool,
+    ) -> bool {
+        let mut is_yt = __truthy(&(__get(&current, "is_yt")));
+        let mut filename = __get(&current, "filename");
+        let mut b62_id = __get(&current, "b62_id");
+        let mut elapsed = ({
+            let __v = (__get(&current, "elapsed")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(0)).unwrap()
+            }
+        } as f64);
+        if is_yt {
+            let mut page_url = __get(&current, "page_url");
+            if !(__truthy(&(page_url))) {
+                return false;
+            }
+            if paused {
+                let mut info = (self.get_yt_info(page_url)).await;
+                state["current_yt_page_url"] =
+                    serde_json::to_value(&(info["webpage_url"])).unwrap();
+                state["current_thumbnail_url"] = serde_json::to_value(
+                    &(info.get("thumbnail") || {
+                        let _ = (());
+                        false
+                    }),
+                )
+                .unwrap();
+                state["current_yt_headers"] =
+                    serde_json::to_value(&(info["http_headers"])).unwrap();
+                state["current_track"] = serde_json::to_value(
+                    &((
+                        info["stream_url"],
+                        __truthy(&(filename)) || info["title"],
+                        info["duration"],
+                        b62_id,
+                        true,
+                    )),
+                )
+                .unwrap();
+            } else {
+                (state)
+                    .get("queue")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue")))
+                    .clone()
+                    ._queue
+                    .appendleft((page_url, filename, b62_id, true));
+            }
+        } else {
+            let mut url = __get(&current, "stream_url");
+            if __truthy(
+                &({
+                    let __v = (b62_id).clone();
+                    if __truthy(&(__v)) {
+                        {
+                            let __v = (b62_id.is_string()).clone();
+                            if __v {
+                                serde_json::to_value(
+                                    &(!(b62_id
+                                        .as_str()
+                                        .unwrap()
+                                        .to_string()
+                                        .starts_with(&"http://")
+                                        || b62_id
+                                            .as_str()
+                                            .unwrap()
+                                            .to_string()
+                                            .starts_with(&"https://"))),
+                                )
+                                .unwrap()
+                            } else {
+                                serde_json::to_value(&(__v)).unwrap()
+                            }
+                        }
+                    } else {
+                        (__v).clone()
+                    }
+                }),
+            ) {
+                let (mut fresh_url, _) = (self
+                    .get_attachment_info(b62_id.as_str().unwrap().to_string(), guild_id))
+                .await;
+                if fresh_url {
+                    url = fresh_url;
+                }
+            }
+            if !(__truthy(&(url))) {
+                return false;
+            }
+            if paused {
+                state["current_yt_page_url"] = serde_json::to_value(&(())).unwrap();
+                state["current_thumbnail_url"] = serde_json::to_value(&(())).unwrap();
+                state["current_yt_headers"] = serde_json::to_value(
+                    &(serde_json::Value::Object(vec![].into_iter().collect())),
+                )
+                .unwrap();
+                state["current_track"] = serde_json::to_value(
+                    &((url, filename, __get(&current, "duration"), b62_id, false)),
+                )
+                .unwrap();
+            } else {
+                (state)
+                    .get("queue")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue")))
+                    .clone()
+                    ._queue
+                    .appendleft((url, filename, b62_id, false));
+            }
+        }
+        state["elapsed_offset"] = serde_json::to_value(&(elapsed)).unwrap();
+        if paused {
+            state["is_paused"] = serde_json::to_value(&(true)).unwrap();
+            (self.update_panel(guild_id)).await;
+        } else {
+            state["is_paused"] = serde_json::to_value(&(false)).unwrap();
+            (self.check_queue(guild_id)).await;
+        }
+        true
+    }
 }
 
 fn main() {}

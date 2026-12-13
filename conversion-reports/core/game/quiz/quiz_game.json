@@ -2,33 +2,15 @@
  "source": "core/game/quiz/quiz_game.py",
  "from": "python",
  "to": "rust",
- "total": 136,
- "full": 128,
- "partial": 4,
+ "total": 269,
+ "full": 260,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/quiz/quiz_game.py:53:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `submit` has unannotated parameter `user_id`"
-  },
-  {
-   "src": "core/game/quiz/quiz_game.py:66:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `close_question` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/quiz/quiz_game.py:91:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `standings` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/quiz/quiz_game.py:96:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `winners` return type annotation has no Rust equivalent"
   }
  ],
  "partial_notes": [
@@ -55,6 +37,24 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `next_question` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:72:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:93:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:101:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

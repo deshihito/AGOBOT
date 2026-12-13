@@ -6706,13 +6706,7 @@ impl NGWordTest {
                 ))
                 .await)
                     .iter()
-                    .map(|__pyv_6| {
-                        let __pyt_7 = (__pyv_6);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_7.0)),
-                            __xlate_py_from_json((&__pyt_7.1)),
-                        ])
-                    })
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![

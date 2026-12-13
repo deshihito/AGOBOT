@@ -6195,7 +6195,7 @@ impl VoiceTriggerLabelTest {
         __errs
     }
     pub fn test_label_matches_panel(&mut self) {
-        // UNIMPLEMENTED: project import `core.general.action_registry` has unresolved symbol(s): build_support_actions (tests/test_nav_opt_genres.py:59:8)
+        use crate::core::general::action_registry::build_support_actions;
         use crate::core::support::common::SUPPORT_GENRES;
         // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_nav_opt_genres.py:60:8)
         let mut specs = build_support_actions(
@@ -6204,17 +6204,25 @@ impl VoiceTriggerLabelTest {
             SUPPORT_GENRES,
         );
         let mut spec = specs
-            .into_iter()
-            .filter(|s| s.value == "voice_trigger")
+            .iter()
+            .cloned()
+            .filter(|s| s.value.as_str() == "voice_trigger")
             .map(|s| s)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((spec.label).to_string()),
+            __XlatePyVal::Str(("音声トリガーのサーバー設定").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((spec.id).to_string()),
+            __XlatePyVal::Str(("support:voice_trigger").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

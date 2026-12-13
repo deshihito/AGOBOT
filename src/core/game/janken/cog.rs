@@ -3522,7 +3522,45 @@ pub const BEATS: &[(&str, &str)] = &[
     ("paper", "rock"),
 ];
 
-// UNIMPLEMENTED: function `judge` has unannotated parameter(s): choices (core/game/janken/cog.py:52:0)
+pub fn judge(choices: &Value) -> Vec<Value> {
+    let mut kinds = choices
+        .as_object()
+        .unwrap()
+        .values()
+        .copied()
+        .collect::<std::collections::HashSet<_>>();
+    if ((kinds).len() as i64) != 2 {
+        return Vec::<serde_json::Value>::new();
+    }
+    let (mut a, mut b) = kinds;
+    let mut win = if BEATS
+        .iter()
+        .find(|(__k, _)| *__k == a)
+        .map(|(_, __v)| *__v)
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", a)))
+        == b
+    {
+        a
+    } else {
+        b
+    };
+    choices
+        .as_object()
+        .unwrap()
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<(String, serde_json::Value)>>()
+        .iter()
+        .filter_map(|__comp_item| {
+            let (uid, h) = __comp_item.clone();
+            if h == win {
+                Some(uid)
+            } else {
+                None
+            }
+        })
+        .collect::<Vec<_>>()
+}
 
 // UNIMPLEMENTED: function `auto_hand` has unannotated parameter(s): rng (core/game/janken/cog.py:62:0)
 
@@ -3579,11 +3617,8 @@ impl EscrowLedger {
                                 (__get_or(&entry, "wager", serde_json::to_value(&(0)).unwrap())
                                     as i64);
                             let mut users = {
-                                let __v = (__get_or(
-                                    &entry,
-                                    "users",
-                                    serde_json::to_value(&(vec![])).unwrap(),
-                                ));
+                                let __v =
+                                    (__get_or(&entry, "users", serde_json::Value::Array(vec![])));
                                 let mut __items: Vec<Value> = Vec::new();
                                 if let Some(__o) = __v.as_object() {
                                     __items =
@@ -4329,7 +4364,7 @@ impl Janken {
     pub async fn on_ready(&self) {
         (self._refund_orphaned()).await;
     }
-    // UNIMPLEMENTED: function `finish` has unannotated parameter(s): channel, winners (core/game/janken/cog.py:421:4)
+    // UNIMPLEMENTED: function `finish` has unannotated parameter(s): channel (core/game/janken/cog.py:421:4)
 }
 
 pub async fn setup(bot: __XlateBot) {

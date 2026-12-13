@@ -52,7 +52,7 @@
    "src": "core/game/liardice/cog.py:136:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_run` has unannotated parameter(s): channel, state"
+   "reason": "function `_run` has unannotated parameter(s): channel"
   },
   {
    "src": "core/game/liardice/cog.py:168:8",

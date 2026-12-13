@@ -7317,7 +7317,8 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 pub use crate::core::member_access::bot_client_kwargs;
 pub use crate::core::member_access::build_intents;
-// UNIMPLEMENTED: project import `core.member_access` has unresolved symbol(s): get_or_fetch_member, list_all_members (tests/test_memory_footprint.py:27:0)
+pub use crate::core::member_access::list_all_members;
+// UNIMPLEMENTED: project import `core.member_access` has unresolved symbol(s): get_or_fetch_member (tests/test_memory_footprint.py:27:0)
 
 // project import `core.support.bot_status` resolved via crate::
 

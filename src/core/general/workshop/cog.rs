@@ -4650,13 +4650,7 @@ pub fn _tier_lines() -> Vec<String> {
         .collect::<Vec<_>>()
 }
 
-pub fn workshop_panel_content(
-    cog: WorkshopCog,
-    user_id: i64,
-) -> (
-    String,
-    Vec<(String, Vec<crate::core::economy_image::PanelRow>)>,
-) {
+pub fn workshop_panel_content(cog: WorkshopCog, user_id: i64) -> (String, Vec<Value>) {
     let mut uid = format!("{}", user_id);
     let mut now = __XlateDatetime::now(Some(crate::config::__data_JST()));
     let mut store = cog.workshop_store;
@@ -4711,7 +4705,10 @@ pub fn workshop_panel_content(
             )))),
         ));
     }
-    // UNIMPLEMENTED: annotated assignment `sections` has an unsupported type annotation (core/general/workshop/cog.py:112:4)
+    let mut sections: Vec<Value> = vec![(
+        serde_json::Value::String(("所有加工機").to_string()),
+        machine_rows,
+    )];
     let mut streak = store.streak_status(uid, now);
     let mut banner = "";
     if streak["days"] {

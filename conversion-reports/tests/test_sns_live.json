@@ -3,14 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 344,
- "full": 326,
+ "full": 328,
  "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_sns_live.py:12:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.sns` has unresolved symbol(s): SnsNotifyMessage, get_sns_settings"
+   "reason": "project import `core.support.sns` has unresolved symbol(s): get_sns_settings"
   },
   {
    "src": "tests/test_sns_live.py:61:11",
@@ -47,18 +47,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_texts` has unannotated parameter `view`"
-  },
-  {
-   "src": "tests/test_sns_live.py:138:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SnsNotifyMessage` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sns_live.py:146:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SnsNotifyMessage` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

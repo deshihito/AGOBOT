@@ -8,6 +8,13 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -38,6 +45,15 @@ fn __floordiv(a: i64, b: i64) -> i64 {
     } else {
         q
     }
+}
+fn __pypow_f64(__a: f64, __b: f64) -> f64 {
+    if __a == 0.0 && __b < 0.0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "0.0 cannot be raised to a negative power".to_string(),
+        );
+    }
+    __a.powf(__b)
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -2088,6 +2104,20 @@ pub const _MIQ_SYMBOL_PATHS: (&str, &str, &str, &str) = (
     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
 );
 
+pub fn __global__MIQ_FONT_CMAP_CACHE() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect()))
+    })
+}
+
+pub fn __global__MIQ_FONT_OBJ_CACHE() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect()))
+    })
+}
+
 pub fn __global__MIQ_EMOJI_PATH_CACHE() -> &'static std::sync::Mutex<()> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::sync::Mutex::new(None))
@@ -2137,9 +2167,15 @@ pub fn _miq_emoji_font_path() -> Option<String> {
 }
 
 pub fn _miq_font_cmap(path: String) -> Option<Value> {
-    if _MIQ_FONT_CMAP_CACHE.get(&path).is_some() {
+    if __global__MIQ_FONT_CMAP_CACHE()
+        .lock()
+        .unwrap()
+        .clone()
+        .get(&path)
+        .is_some()
+    {
         return Some(
-            (_MIQ_FONT_CMAP_CACHE)
+            (__global__MIQ_FONT_CMAP_CACHE().lock().unwrap().clone())
                 .get(path.as_str())
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", path.as_str())))
                 .clone(),
@@ -2200,7 +2236,11 @@ pub fn _miq_font_cmap(path: String) -> Option<Value> {
             return __v;
         }
     }
-    _MIQ_FONT_CMAP_CACHE[path] = serde_json::to_value(&(cmap)).unwrap();
+    {
+        let __k = path;
+        let __v = cmap;
+        __global__MIQ_FONT_CMAP_CACHE().lock().unwrap()[__k as usize] = __v;
+    }
     {
         let _ = (cmap);
         None
@@ -2579,7 +2619,226 @@ pub fn __data__MIQ_NO_LINE_START() -> &'static HashSet<String> {
 
 // UNIMPLEMENTED: function `_miq_contrast` has unannotated parameter(s): color (core/general/miq/miq.py:788:0)
 
-// UNIMPLEMENTED: function `render_miq_frames` has unannotated parameter(s): frames (core/general/miq/miq.py:800:0)
+pub fn render_miq_frames(
+    frames: Vec<Value>,
+    text: String,
+    name: String,
+    username: String,
+    watermark: String,
+    grayscale: bool,
+    color_text: bool,
+    flip: bool,
+    bold: bool,
+    full: bool,
+    font_path: Option<String>,
+    theme: String,
+) -> Vec<Value> {
+    // PIL import (subset mapped)
+    let (mut W, mut H) = (MIQ_W, MIQ_H);
+    let (mut _label, mut _emoji, mut bg, mut fg) = {
+        let __v = (MIQ_THEMES
+            .iter()
+            .find(|(__k, _)| *__k == theme)
+            .map(|(_, __v)| *__v))
+        .clone();
+        if !(__v).is_empty() {
+            serde_json::Value::String((__v).to_string())
+        } else {
+            serde_json::to_value(
+                &(MIQ_THEMES
+                    .iter()
+                    .find(|(__k, _)| *__k == "bw")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bw")))),
+            )
+            .unwrap()
+        }
+    };
+    let mut dark_bg = _miq_lum(bg) < 128.0;
+    if __truthy(
+        &({
+            let __v = (color_text).clone();
+            if __v {
+                serde_json::to_value(&(frames)).unwrap()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
+        let mut avg = __xlate_index(&frames, 0 as i64)
+            .convert("RGB")
+            .resize((1, 1), Image.BILINEAR)
+            .getpixel((0, 0));
+        fg = _miq_contrast(avg, dark_bg);
+    }
+    let mut sub = _miq_mix(fg, bg, 0.42);
+    let mut layer = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
+    let mut d = __XlateImageDraw {
+        img: (layer).clone(),
+    };
+    if full {
+        let (mut cx, mut text_w) = (__floordiv(W, 2), 960);
+    } else {
+        let mut side = W - H;
+        let mut cx = if flip {
+            __floordiv(side, 2)
+        } else {
+            H + __floordiv(side, 2)
+        };
+        let mut text_w = side - 80;
+    }
+    let mut _miq_can_cjk: bool = false;
+    if (font_path).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        _miq_can_cjk = _font_covers_japanese(font_path.clone().unwrap());
+    } else {
+        _miq_can_cjk = (_levelup_pick_font()).1;
+    }
+    let mut shown_name = {
+        let __v = (_miq_display_text(Some(name))).clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            {
+                let __v = (_miq_display_text(Some(username))).clone();
+                if !(__v).is_empty() {
+                    __v
+                } else {
+                    "unknown".to_string()
+                }
+            }
+        }
+    };
+    let mut shown_user = _miq_display_text(Some(username));
+    let (mut font, mut lines, mut lh, mut size) = _miq_fit(d, text, font_path, text_w, 350, 72, 22);
+    let mut name_size = 34;
+    let mut name_font = _miq_load_font(font_path, name_size);
+    while name_size > 18
+        && _miq_units_width(d, format!("- {}", shown_name), font_path, name_size) > text_w
+    {
+        name_size -= 2;
+        name_font = _miq_load_font(font_path, name_size);
+    }
+    let mut user_font = _miq_load_font(font_path, 22);
+    let mut wm_font = _miq_load_font(font_path, 20);
+    let (mut name_lh, mut user_lh, mut gap) = (((name_size as f64) * 1.4 as i64), 32, 26);
+    let mut block_h = ((lines).len() as i64) * lh
+        + gap
+        + name_lh
+        + (if !(shown_user).is_empty() { user_lh } else { 0 });
+    let mut y = std::cmp::max(24, __floordiv(H - block_h, 2));
+    let mut sw = if bold {
+        std::cmp::max(1, __floordiv(size, 36))
+    } else {
+        0
+    };
+    let mut fg4 = {
+        let __v = (fg);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .collect::<Vec<_>>()
+        + (255,);
+    for line in lines {
+        if line {
+            _miq_draw_centered(layer, d, cx, y, line, size, fg4, sw, font_path);
+        }
+        y += lh;
+    }
+    y += gap;
+    let mut nsw = if bold { 1 } else { 0 };
+    _miq_draw_centered(
+        layer,
+        d,
+        cx,
+        y,
+        format!("- {}", shown_name),
+        name_size,
+        fg4,
+        nsw,
+        font_path,
+    );
+    y += name_lh;
+    if !(shown_user).is_empty() {
+        _miq_draw_centered(
+            layer,
+            d,
+            cx,
+            y,
+            format!("@{}", shown_user),
+            22,
+            sub.into_iter().collect::<Vec<_>>() + (255,),
+            0,
+            font_path,
+        );
+    }
+    if !(watermark).is_empty() {
+        let mut wm = _levelup_safe_name(watermark, _miq_can_cjk);
+        if flip && !(full) {
+            todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+        } else {
+            todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+        }
+    }
+    let mut mask = ();
+    if !(full) {
+        mask = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
+        let mut md =
+            todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+        for x in 0..H {
+            let mut t = __truediv((x as f64), (H - 1 as f64));
+            let mut a = if t <= 0.32 {
+                255
+            } else {
+                (255 * __pypow_f64(
+                    ((0.0).max(1 - __truediv((t - 0.32 as f64), 0.68)) as f64),
+                    1.15,
+                ) as i64)
+            };
+            let mut px = if flip { H - 1 - x } else { x };
+            todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (points shape not proven)");
+        }
+    }
+    let mut out = vec![];
+    for frame in frames {
+        if ("RGBA".to_string(), "LA".to_string(), "P".to_string()).contains(&frame.mode) {
+            let mut rgba = frame.convert("RGBA");
+            let mut av =
+                todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
+            todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (argument shape not proven)");
+        } else {
+            let mut av = frame.convert("RGB");
+        }
+        if grayscale {
+            let mut av = (todo!(
+                "UNIMPLEMENTED: PIL ImageOps.grayscale is unsupported (image type not proven)"
+            ))
+            .convert("RGB");
+        }
+        if full {
+            let mut av = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
+            let mut base =
+                todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
+        } else {
+            let mut av = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
+            let mut base =
+                todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
+            todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (source type not proven)");
+        }
+        base.paste(layer, (0, 0), layer);
+        out.push(base);
+    }
+    out
+}
 
 // UNIMPLEMENTED: return type of `_miq_open_avatar` cannot be determined uniquely from its return statements (core/general/miq/miq.py:911:0)
 
@@ -2733,7 +2992,225 @@ pub fn _miq_lock() -> Lock {
     (__global__MIQ_LOCK().lock().unwrap().clone()).unwrap()
 }
 
-// UNIMPLEMENTED: function _miq_read_file: return type annotation has no Rust equivalent in v1 (core/general/miq/miq.py:1001:0)
+pub fn _miq_read_file() -> Value {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_31: Option<Value> = None;
+        let mut __try_pend_32: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_30 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                let f = MIQ_FILE.to_string();
+                let mut data = json.load(f);
+                return Some(
+                    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                        data
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    },
+                );
+                None
+            }));
+        match __try_res_30 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_31 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "FileNotFoundError") {
+                        let __h_res_33 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                if !((std::env::var(&"MIQ_DATA_PATH").ok())
+                                    .as_ref()
+                                    .is_some_and(|__x| !__x.is_empty()))
+                                    && __data__MIQ_STRAY_FILE().is_file()
+                                {
+                                    {
+                                        __xlate_install_exc_hook();
+                                        let mut __try_ret_35: Option<Value> = None;
+                                        let mut __try_pend_36: Option<
+                                            Box<dyn std::any::Any + Send>,
+                                        > = None;
+                                        let __try_res_34 = std::panic::catch_unwind(
+                                            std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                                let f = __data__MIQ_STRAY_FILE().to_string();
+                                                let mut data = json.load(f);
+                                                return Some(if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { data } else { serde_json::Value::Object(vec![].into_iter().collect()) });
+                                                None
+                                            }),
+                                        );
+                                        match __try_res_34 {
+                                            Ok(__r) => {
+                                                if __r.is_some() {
+                                                    __try_ret_35 = __r;
+                                                } else {
+                                                }
+                                            }
+                                            Err(__payload) => {
+                                                if let Some(__exc) =
+                                                    __payload.downcast_ref::<__XlateExc>()
+                                                {
+                                                    let __exc = __exc.clone();
+                                                    if __xlate_exc_matches(&__exc, "Exception") {
+                                                        let __h_res_37 = std::panic::catch_unwind(
+                                                            std::panic::AssertUnwindSafe(
+                                                                || -> Option<Value> {
+                                                                    crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: 旧保存先の読み込みに失敗しました"));
+                                                                    None
+                                                                },
+                                                            ),
+                                                        );
+                                                        match __h_res_37 {
+                                                            Ok(__hr) => {
+                                                                __try_ret_35 = __hr;
+                                                            }
+                                                            Err(__hp) => {
+                                                                __try_pend_36 = Some(__hp);
+                                                            }
+                                                        }
+                                                    } else {
+                                                        __try_pend_36 = Some(__payload);
+                                                    }
+                                                } else {
+                                                    __try_pend_36 = Some(__payload);
+                                                }
+                                            }
+                                        }
+                                        if let Some(__p) = __try_pend_36 {
+                                            std::panic::resume_unwind(__p);
+                                        }
+                                        if let Some(__v) = __try_ret_35 {
+                                            return Some(__v);
+                                        }
+                                    }
+                                }
+                                return Some(serde_json::Value::Object(
+                                    vec![].into_iter().collect(),
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_33 {
+                            Ok(__hr) => {
+                                __try_ret_31 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_32 = Some(__hp);
+                            }
+                        }
+                    } else if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_38 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                crate::core::general::common::__data_logger().exception(&format!("MIQ: {} の読み込みに失敗しました。壊れたファイルを退避して続行します", MIQ_FILE));
+                                {
+                                    __xlate_install_exc_hook();
+                                    let mut __try_ret_40: Option<Value> = None;
+                                    let mut __try_pend_41: Option<Box<dyn std::any::Any + Send>> =
+                                        None;
+                                    let __try_res_39 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                            std::fs::rename(
+                                                &MIQ_FILE,
+                                                &MIQ_FILE.with_file_name(&format!(
+                                                    "{}{}",
+                                                    MIQ_FILE
+                                                        .file_name()
+                                                        .map(|__s| __s
+                                                            .to_string_lossy()
+                                                            .into_owned())
+                                                        .unwrap_or_default(),
+                                                    format!(
+                                                        ".broken-{}",
+                                                        (std::time::SystemTime::now()
+                                                            .duration_since(std::time::UNIX_EPOCH)
+                                                            .unwrap()
+                                                            .as_secs_f64()
+                                                            as i64)
+                                                    )
+                                                )),
+                                            )
+                                            .unwrap();
+                                            None
+                                        }),
+                                    );
+                                    match __try_res_39 {
+                                        Ok(__r) => {
+                                            if __r.is_some() {
+                                                __try_ret_40 = __r;
+                                            } else {
+                                            }
+                                        }
+                                        Err(__payload) => {
+                                            if let Some(__exc) =
+                                                __payload.downcast_ref::<__XlateExc>()
+                                            {
+                                                let __exc = __exc.clone();
+                                                if __xlate_exc_matches(&__exc, "OSError") {
+                                                    let __h_res_42 = std::panic::catch_unwind(
+                                                        std::panic::AssertUnwindSafe(
+                                                            || -> Option<Value> {
+                                                                crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: 壊れたファイルの退避に失敗しました"));
+                                                                None
+                                                            },
+                                                        ),
+                                                    );
+                                                    match __h_res_42 {
+                                                        Ok(__hr) => {
+                                                            __try_ret_40 = __hr;
+                                                        }
+                                                        Err(__hp) => {
+                                                            __try_pend_41 = Some(__hp);
+                                                        }
+                                                    }
+                                                } else {
+                                                    __try_pend_41 = Some(__payload);
+                                                }
+                                            } else {
+                                                __try_pend_41 = Some(__payload);
+                                            }
+                                        }
+                                    }
+                                    if let Some(__p) = __try_pend_41 {
+                                        std::panic::resume_unwind(__p);
+                                    }
+                                    if let Some(__v) = __try_ret_40 {
+                                        return Some(__v);
+                                    }
+                                }
+                                return Some(serde_json::Value::Object(
+                                    vec![].into_iter().collect(),
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_38 {
+                            Ok(__hr) => {
+                                __try_ret_31 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_32 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_32 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_32 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_32 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_31 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
 pub fn _miq_write_file(payload: String) {
     {
@@ -2776,9 +3253,57 @@ pub fn _miq_write_file(payload: String) {
     std::fs::rename(&tmp, &MIQ_FILE).unwrap();
 }
 
-// UNIMPLEMENTED: function _miq_root: return type annotation has no Rust equivalent in v1 (core/general/miq/miq.py:1037:0)
+pub fn _miq_root() -> Value {
+    if __global__MIQ_DATA().lock().unwrap().clone().is_none() {
+        let mut data = _miq_read_file();
+        if !({
+            let __v = &(__get(&data, "users"));
+            (__v.is_object())
+        }) {
+            data["users"] =
+                serde_json::to_value(&(serde_json::Value::Object(vec![].into_iter().collect())))
+                    .unwrap();
+        }
+        *__global__MIQ_DATA().lock().unwrap() = Some(data);
+    }
+    (__global__MIQ_DATA().lock().unwrap().clone()).unwrap()
+}
 
-// UNIMPLEMENTED: function miq_get_prefs: return type annotation has no Rust equivalent in v1 (core/general/miq/miq.py:1047:0)
+pub fn miq_get_prefs(user_id: i64) -> Value {
+    let mut raw = __get(
+        &(_miq_root())
+            .get("users")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+            .clone(),
+        &format!("{}", user_id),
+    );
+    let mut prefs =
+        serde_json::to_value(&(__data_MIQ_DEFAULT_PREFS())).unwrap_or(serde_json::Value::Null);
+    if (raw.is_object()) {
+        for (key, default) in __data_MIQ_DEFAULT_PREFS().as_object().unwrap().iter() {
+            let mut value = __get(&raw, key);
+            if (default.is_boolean()) {
+                if (value.is_boolean()) {
+                    prefs[key] = serde_json::to_value(&(value.as_bool().unwrap())).unwrap();
+                }
+            } else if key == "theme" {
+                if MIQ_THEMES.iter().any(|(__k, _)| *__k == value) {
+                    prefs[key] = serde_json::to_value(&(value)).unwrap();
+                }
+            } else if key == "format" {
+                if __data_MIQ_FORMATS().get(&value).is_some() {
+                    prefs[key] = serde_json::to_value(&(value)).unwrap();
+                }
+            } else if key == "font" {
+                if (value.is_string()) {
+                    prefs[key] =
+                        serde_json::to_value(&(value.as_str().unwrap().to_string())).unwrap();
+                }
+            }
+        }
+    }
+    prefs
+}
 
 pub fn miq_is_refusing(user_id: Option<i64>) -> bool {
     if user_id.is_none() {
@@ -2792,9 +3317,41 @@ pub fn miq_is_refusing(user_id: Option<i64>) -> bool {
     )
 }
 
-// UNIMPLEMENTED: function `miq_save_prefs` has unannotated parameter(s): prefs (core/general/miq/miq.py:1076:0)
+pub async fn miq_save_prefs(user_id: i64, prefs: &Value) -> bool {
+    let mut users = (_miq_root())
+        .get("users")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+        .clone();
+    let mut clean = serde_json::Value::Object(
+        __data_MIQ_DEFAULT_PREFS()
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (key, default) = __comp_item.clone();
+                Some((key, (__get_or(&prefs, &key, default)).clone()))
+            })
+            .collect::<serde_json::Map<_, _>>(),
+    );
+    if !__data_MIQ_FORMATS().get(&clean.get("format")).is_some() {
+        // UNIMPLEMENTED: assignment target is unsupported (core/general/miq/miq.py:1080:8)
+    }
+    if clean == __data_MIQ_DEFAULT_PREFS() {
+        (users)
+            .as_object_mut()
+            .unwrap()
+            .shift_remove(&format!("{}", user_id))
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+    } else {
+        users[format!("{}", user_id)] = serde_json::to_value(&(clean)).unwrap();
+    }
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq.py:1085:4)
+}
 
-// UNIMPLEMENTED: function `miq_render_options` has unannotated parameter(s): prefs, bot_user (core/general/miq/miq.py:1095:0)
+// UNIMPLEMENTED: function `miq_render_options` has unannotated parameter(s): bot_user (core/general/miq/miq.py:1095:0)
 
 // UNIMPLEMENTED: function `is_miq_trigger` has unannotated parameter(s): message, bot_user (core/general/miq/miq.py:1112:0)
 
@@ -2959,8 +3516,6 @@ pub fn main() {
                 ),
             ),
         );
-        // UNIMPLEMENTED: annotated assignment `_MIQ_FONT_CMAP_CACHE` has an unsupported type annotation (core/general/miq/miq.py:290:0)
-        // UNIMPLEMENTED: annotated assignment `_MIQ_FONT_OBJ_CACHE` has an unsupported type annotation (core/general/miq/miq.py:291:0)
         let mut MIQ_FILE = std::path::PathBuf::from({
             let __v = (std::env::var(&"MIQ_DATA_PATH").ok()).clone();
             if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {

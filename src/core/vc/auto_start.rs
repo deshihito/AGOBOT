@@ -17,6 +17,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -474,7 +476,27 @@ pub fn get_vc_auto_start_settings(
     settings
 }
 
-// UNIMPLEMENTED: function `plan_auto_start` has unannotated parameter(s): settings (core/vc/auto_start.py:103:0)
+pub fn plan_auto_start(
+    settings: &Value,
+    active_session_features: HashSet<String>,
+) -> (Vec<String>, Vec<(String, String)>) {
+    let mut start: Vec<String> = Vec::<String>::new();
+    let mut skipped: Vec<(String, String)> = Vec::<(String, String)>::new();
+    for (key, _label, session_feature) in __data_AUTO_START_FEATURES() {
+        if !(__truthy(&(__get(&settings, &key)))) {
+            continue;
+        }
+        if key.as_str() != "music_panel" && active_session_features.contains(&session_feature) {
+            continue;
+        }
+        if key.as_str() == "global" && !(__truthy(&(__get(&settings, "global_room")))) {
+            skipped.push((key, "ルーム名が未設定".to_string()));
+            continue;
+        }
+        start.push(key.clone());
+    }
+    (start, skipped)
+}
 
 pub fn _flatten_send(
     content: &Value,
@@ -547,7 +569,7 @@ impl _CaptureContext {
         if !(text).is_empty() {
             self.sent.push(text.clone());
         }
-        ()
+        let _ = ();
     }
 }
 

@@ -15,6 +15,12 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -157,6 +163,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -3464,11 +3562,11 @@ pub use crate::core::game::hub::game_v2::GamePanelView;
 
 // project import `core.game.trpg` resolved via crate::
 
+pub use crate::core::game::trpg::packs::get_pack;
 pub use crate::core::game::trpg::packs::PACK_ORDER;
-// UNIMPLEMENTED: project import `core.game.trpg.packs` has unresolved symbol(s): get_pack (core/game/trpg/cog.py:22:0)
 
+pub use crate::core::game::trpg::session::TrpgSession;
 pub use crate::core::game::trpg::session::MAX_PLAYERS;
-// UNIMPLEMENTED: project import `core.game.trpg.session` has unresolved symbol(s): TrpgSession (core/game/trpg/cog.py:23:0)
 
 pub use crate::core::game::trpg::store::get_store;
 
@@ -3483,17 +3581,758 @@ pub const GAME_ID: &str = "trpg";
 
 pub const GAME_NAME: &str = "AI TRPG";
 
-// UNIMPLEMENTED: class _CharacterNameModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/trpg/cog.py:38:0)
+#[derive(Clone)]
+pub struct _CharacterNameModal {
+    pub __base: __XlateModal,
+    pub name_input: __XlateTextInput,
+    pub background_input: __XlateTextInput,
+    pub _view: _CharacterCreateView,
+}
+impl _CharacterNameModal {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateModal::new(Some(String::new()), None, None),
+            name_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            background_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            _view: _CharacterCreateView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(view: _CharacterCreateView) -> Self {
+        let __item_name_input: __XlateTextInput = {
+            let __ui_0 = Some("名前".to_string());
+            let __ui_1 = Some(32);
+            __XlateTextInput::new(
+                __ui_0, 1i64, None, None, None, true, None, __ui_1, None, None,
+            )
+        };
+        let __item_background_input: __XlateTextInput = {
+            let __ui_2 = Some("背景（任意）".to_string());
+            let __ui_3 = 2i64;
+            let __ui_4 = false;
+            let __ui_5 = Some(200);
+            __XlateTextInput::new(
+                __ui_2, __ui_3, None, None, None, __ui_4, None, __ui_5, None, None,
+            )
+        };
+        let __base: __XlateModal = {
+            let __ui_6 = Some("キャラクター作成".to_string());
+            __XlateModal::new(__ui_6, None, None)
+        };
+        let mut __this = Self {
+            __base,
+            name_input: __item_name_input.clone(),
+            background_input: __item_background_input.clone(),
+            _view: _CharacterCreateView::__xlate_placeholder(),
+        };
+        __this.__base = {
+            let __ui_7 = Some("キャラクター作成".to_string());
+            __XlateModal::new(__ui_7, None, None)
+        };
+        __this.__base.init_children(vec![
+            __item_name_input.clone().into_item(),
+            __item_background_input.clone().into_item(),
+        ]);
+        __this._view = view.clone();
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        self.__base.to_dict()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_title(&self) -> String {
+        self.__base.get_title()
+    }
+    pub fn set_title(&self, __v: String) {
+        self.__base.set_title(__v)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/game/trpg/cog.py:47:4)
+}
 
-// UNIMPLEMENTED: class _CharacterConfirmView: inheritance from discord.ui.View is not supported in v1 (core/game/trpg/cog.py:51:0)
+#[derive(Clone)]
+pub struct _CharacterConfirmView {
+    pub __base: __XlateView,
+    pub user_id: i64,
+    pub character: Value,
+}
+impl _CharacterConfirmView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            user_id: 0i64,
+            character: serde_json::Value::Null,
+        }
+    }
+    pub fn new(user_id: i64, character: &Value) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            user_id: 0i64,
+            character: serde_json::Value::Null,
+        };
+        __this.__base = {
+            let __ui_8 = Some(600 as f64);
+            __XlateView::new(__ui_8)
+        };
+        __this.user_id = user_id;
+        __this.character = character.clone();
+        let mut save_button = {
+            let __ui_9 = Some("保存する".to_string());
+            let __ui_10 = 1i64;
+            __XlateButton::new(__ui_10, __ui_9, false, None, None, None, None, None, None)
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:60:8)
+        __this.clone().add_item(save_button.clone().into_item());
+        let mut cancel_button = {
+            let __ui_11 = Some("やめる".to_string());
+            let __ui_12 = 2i64;
+            __XlateButton::new(__ui_12, __ui_11, false, None, None, None, None, None, None)
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:63:8)
+        __this.clone().add_item(cancel_button.clone().into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `_on_save` has unannotated parameter(s): interaction (core/game/trpg/cog.py:66:4)
+    // UNIMPLEMENTED: function `_on_cancel` has unannotated parameter(s): interaction (core/game/trpg/cog.py:74:4)
+}
 
-// UNIMPLEMENTED: class _CharacterCreateView: inheritance from discord.ui.View is not supported in v1 (core/game/trpg/cog.py:81:0)
+#[derive(Clone)]
+pub struct _CharacterCreateView {
+    pub __base: __XlateView,
+    pub cog: TrpgCog,
+    pub user_id: i64,
+    pub pack: Value,
+    pub occupation: Option<String>,
+    pub interests: Vec<String>,
+    pub abilities: HashMap<String, i64>,
+    pub rerolls_left: i64,
+    pub reroll_button: __XlateButton,
+}
+impl _CharacterCreateView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            cog: TrpgCog::__xlate_placeholder(),
+            user_id: 0i64,
+            pack: serde_json::Value::Null,
+            occupation: None,
+            interests: Vec::new(),
+            abilities: std::collections::HashMap::new(),
+            rerolls_left: 0i64,
+            reroll_button: __XlateButton::new(
+                2i64, None, false, None, None, None, None, None, None,
+            ),
+        }
+    }
+    pub fn new(cog: TrpgCog, user_id: i64, pack: &Value) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            cog: TrpgCog::__xlate_placeholder(),
+            user_id: 0i64,
+            pack: serde_json::Value::Null,
+            occupation: None,
+            interests: Vec::new(),
+            abilities: std::collections::HashMap::new(),
+            rerolls_left: 0i64,
+            reroll_button: __XlateButton::new(
+                2i64, None, false, None, None, None, None, None, None,
+            ),
+        };
+        __this.__base = {
+            let __ui_13 = Some(600 as f64);
+            __XlateView::new(__ui_13)
+        };
+        __this.cog = cog.clone();
+        __this.user_id = user_id;
+        __this.pack = pack.clone();
+        __this.occupation = {
+            let _ = (());
+            None
+        };
+        __this.interests = vec![];
+        let mut rng = cog.rng;
+        __this.abilities = crate::core::game::trpg::system::roll_abilities(rng);
+        __this.rerolls_left = crate::core::game::trpg::system::MAX_REROLLS;
+        let mut occupation_select = {
+            let __ui_14 = Some("職業を選ぶ".to_string());
+            let __ui_15 = {
+                let __v = ((pack)
+                    .get("occupations")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "occupations")))
+                    .clone());
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .map(|name| {
+                __XlateSelectOption::new(__str_of(&name), __str_of(&name), None, None, false)
+            })
+            .collect::<Vec<_>>();
+            __XlateSelect::new(
+                3i64,
+                None,
+                __ui_14,
+                1i64,
+                1i64,
+                false,
+                true,
+                __ui_15,
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            )
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:97:8)
+        __this
+            .clone()
+            .add_item(occupation_select.clone().into_item());
+        let mut table = crate::core::game::trpg::system::skill_table_for_pack(&(pack));
+        let mut interest_select = {
+            let __ui_16 = Some("興味技能を2つまで選ぶ（任意）".to_string());
+            let __ui_17 = 0;
+            let __ui_18 = 2;
+            let __ui_19 = __xlate_slice_vec(
+                &(table)
+                    .keys()
+                    .cloned()
+                    .collect::<Vec<_>>()
+                    .into_iter()
+                    .collect::<Vec<_>>(),
+                None,
+                Some(25 as i64),
+                None,
+            )
+            .iter()
+            .map(|name| __XlateSelectOption::new((*name), (*name), None, None, false))
+            .collect::<Vec<_>>();
+            __XlateSelect::new(
+                3i64,
+                None,
+                __ui_16,
+                __ui_17,
+                __ui_18,
+                false,
+                true,
+                __ui_19,
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            )
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:106:8)
+        __this.clone().add_item(interest_select.clone().into_item());
+        __this.reroll_button = {
+            let __ui_20 = Some(format!("能力値を振り直す（残り{}回）", __this.rerolls_left));
+            let __ui_21 = 2i64;
+            __XlateButton::new(__ui_21, __ui_20, false, None, None, None, None, None, None)
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:112:8)
+        __this.clone().add_item(__this.reroll_button.into_item());
+        let mut create_button = {
+            let __ui_22 = Some("名前を決めて作成".to_string());
+            let __ui_23 = 1i64;
+            __XlateButton::new(__ui_23, __ui_22, false, None, None, None, None, None, None)
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:116:8)
+        __this.clone().add_item(create_button.clone().into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    pub fn preview_text(&self) -> String {
+        let mut hp = crate::core::game::trpg::system::max_hp_for(self.abilities);
+        let mut dodge = crate::core::game::trpg::system::dodge_for(self.abilities);
+        let mut line = format!(
+            "能力: {}\nHP {}　回避 {}",
+            crate::core::game::trpg::system::abilities_text(
+                &(serde_json::to_value(&(self.abilities)).unwrap())
+            ),
+            hp,
+            dodge
+        );
+        if __truthy(&(__get(&self.pack, "mental"))) {
+            line.push_str(&format!(
+                "　精神 {}",
+                self.abilities.get("精神").cloned().unwrap_or(0)
+            ));
+        }
+        line
+    }
+    // UNIMPLEMENTED: function `_check_owner` has unannotated parameter(s): interaction (core/game/trpg/cog.py:127:4)
+    // UNIMPLEMENTED: function `_on_occupation` has unannotated parameter(s): interaction (core/game/trpg/cog.py:133:4)
+    // UNIMPLEMENTED: function `_on_interests` has unannotated parameter(s): interaction (core/game/trpg/cog.py:139:4)
+    // UNIMPLEMENTED: function `_on_reroll` has unannotated parameter(s): interaction (core/game/trpg/cog.py:145:4)
+    // UNIMPLEMENTED: function `_on_create` has unannotated parameter(s): interaction (core/game/trpg/cog.py:159:4)
+    // UNIMPLEMENTED: function `finish` has unannotated parameter(s): interaction (core/game/trpg/cog.py:166:4)
+}
 
-// UNIMPLEMENTED: class _CharacterEditModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/trpg/cog.py:180:0)
+#[derive(Clone)]
+pub struct _CharacterEditModal {
+    pub __base: __XlateModal,
+    pub _view: _CharacterManageView,
+    pub name_input: __XlateTextInput,
+    pub background_input: __XlateTextInput,
+}
+impl _CharacterEditModal {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateModal::new(Some(String::new()), None, None),
+            _view: _CharacterManageView::__xlate_placeholder(),
+            name_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            background_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+        }
+    }
+    pub fn new(view: _CharacterManageView) -> Self {
+        let __base: __XlateModal = {
+            let __ui_24 = Some("名前・背景を編集".to_string());
+            __XlateModal::new(__ui_24, None, None)
+        };
+        let mut __this = Self {
+            __base,
+            _view: _CharacterManageView::__xlate_placeholder(),
+            name_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            background_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+        };
+        __this.__base = {
+            let __ui_25 = Some("名前・背景を編集".to_string());
+            __XlateModal::new(__ui_25, None, None)
+        };
+        __this._view = view.clone();
+        let mut character = {
+            let __v = (view.character).clone();
+            if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
+                __v.unwrap()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        };
+        __this.name_input = {
+            let __ui_26 = Some("名前".to_string());
+            let __ui_27 = Some(32);
+            let __ui_28 = Some(format!("{}", __get_str(&character, "name", "")));
+            __XlateTextInput::new(
+                __ui_26, 1i64, None, None, __ui_28, true, None, __ui_27, None, None,
+            )
+        };
+        __this.clone().add_item(__this.name_input.into_item());
+        __this.background_input = {
+            let __ui_29 = Some("背景（任意）".to_string());
+            let __ui_30 = 2i64;
+            let __ui_31 = false;
+            let __ui_32 = Some(200);
+            let __ui_33 = Some(format!("{}", __get_str(&character, "background", "")));
+            __XlateTextInput::new(
+                __ui_29, __ui_30, None, None, __ui_33, __ui_31, None, __ui_32, None, None,
+            )
+        };
+        __this.clone().add_item(__this.background_input.into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        self.__base.to_dict()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_title(&self) -> String {
+        self.__base.get_title()
+    }
+    pub fn set_title(&self, __v: String) {
+        self.__base.set_title(__v)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/game/trpg/cog.py:193:4)
+}
 
-// UNIMPLEMENTED: class _CharacterDeleteConfirmView: inheritance from discord.ui.View is not supported in v1 (core/game/trpg/cog.py:198:0)
+#[derive(Clone)]
+pub struct _CharacterDeleteConfirmView {
+    pub __base: __XlateView,
+    pub user_id: i64,
+    pub pack: Value,
+}
+impl _CharacterDeleteConfirmView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            user_id: 0i64,
+            pack: serde_json::Value::Null,
+        }
+    }
+    pub fn new(user_id: i64, pack: &Value) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            user_id: 0i64,
+            pack: serde_json::Value::Null,
+        };
+        __this.__base = {
+            let __ui_34 = Some(300 as f64);
+            __XlateView::new(__ui_34)
+        };
+        __this.user_id = user_id;
+        __this.pack = pack.clone();
+        let mut delete_button = {
+            let __ui_35 = Some("削除する".to_string());
+            let __ui_36 = 4i64;
+            __XlateButton::new(__ui_36, __ui_35, false, None, None, None, None, None, None)
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:205:8)
+        __this.clone().add_item(delete_button.clone().into_item());
+        let mut cancel_button = {
+            let __ui_37 = Some("やめる".to_string());
+            let __ui_38 = 2i64;
+            __XlateButton::new(__ui_38, __ui_37, false, None, None, None, None, None, None)
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:208:8)
+        __this.clone().add_item(cancel_button.clone().into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `_on_delete` has unannotated parameter(s): interaction (core/game/trpg/cog.py:211:4)
+    // UNIMPLEMENTED: function `_on_cancel` has unannotated parameter(s): interaction (core/game/trpg/cog.py:219:4)
+}
 
-// UNIMPLEMENTED: class _CharacterManageView: inheritance from discord.ui.View is not supported in v1 (core/game/trpg/cog.py:226:0)
+#[derive(Clone)]
+pub struct _CharacterManageView {
+    pub __base: __XlateView,
+    pub cog: TrpgCog,
+    pub user_id: i64,
+    pub pack: Value,
+    pub character: Option<Value>,
+}
+impl _CharacterManageView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            cog: TrpgCog::__xlate_placeholder(),
+            user_id: 0i64,
+            pack: serde_json::Value::Null,
+            character: None,
+        }
+    }
+    pub fn new(cog: TrpgCog, user_id: i64, pack: &Value) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            cog: TrpgCog::__xlate_placeholder(),
+            user_id: 0i64,
+            pack: serde_json::Value::Null,
+            character: None,
+        };
+        __this.__base = {
+            let __ui_39 = Some(600 as f64);
+            __XlateView::new(__ui_39)
+        };
+        __this.cog = cog.clone();
+        __this.user_id = user_id;
+        __this.pack = pack.clone();
+        __this.character = get_store().get(
+            user_id,
+            __str_of(
+                &((pack)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone()),
+            ),
+        );
+        if __this.character.is_none() {
+            let mut create_button = {
+                let __ui_40 = Some("作成する".to_string());
+                let __ui_41 = 1i64;
+                __XlateButton::new(__ui_41, __ui_40, false, None, None, None, None, None, None)
+            };
+            // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:238:12)
+            __this.clone().add_item(create_button.clone().into_item());
+        } else {
+            let mut edit_button = {
+                let __ui_42 = Some("名前・背景を編集".to_string());
+                let __ui_43 = 2i64;
+                __XlateButton::new(__ui_43, __ui_42, false, None, None, None, None, None, None)
+            };
+            // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:242:12)
+            __this.clone().add_item(edit_button.clone().into_item());
+            let mut recreate_button = {
+                let __ui_44 = Some("作り直す".to_string());
+                let __ui_45 = 1i64;
+                __XlateButton::new(__ui_45, __ui_44, false, None, None, None, None, None, None)
+            };
+            // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:245:12)
+            __this.clone().add_item(recreate_button.clone().into_item());
+            let mut delete_button = {
+                let __ui_46 = Some("削除する".to_string());
+                let __ui_47 = 4i64;
+                __XlateButton::new(__ui_47, __ui_46, false, None, None, None, None, None, None)
+            };
+            // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:248:12)
+            __this.clone().add_item(delete_button.clone().into_item());
+        }
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    pub fn body_text(&self) -> String {
+        if self.character.is_none() {
+            return format!(
+                "「{}」のキャラクターはまだありません。",
+                __str_of(
+                    &(self.pack)
+                        .get("name")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                        .clone()
+                )
+            );
+        }
+        crate::core::game::trpg::system::full_sheet_text(
+            &(serde_json::to_value(&(self.character)).unwrap()),
+        )
+    }
+    // UNIMPLEMENTED: function `_check_owner` has unannotated parameter(s): interaction (core/game/trpg/cog.py:256:4)
+    // UNIMPLEMENTED: function `_on_create` has unannotated parameter(s): interaction (core/game/trpg/cog.py:262:4)
+    // UNIMPLEMENTED: function `_on_edit` has unannotated parameter(s): interaction (core/game/trpg/cog.py:269:4)
+    // UNIMPLEMENTED: function `_on_delete` has unannotated parameter(s): interaction (core/game/trpg/cog.py:276:4)
+    // UNIMPLEMENTED: function `apply_edit` has unannotated parameter(s): interaction (core/game/trpg/cog.py:285:4)
+}
 
 #[derive(Clone)]
 pub struct TrpgCog {
@@ -3551,12 +4390,12 @@ impl TrpgCog {
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/trpg/cog.py:311:4)
     pub fn _lobby_body(&self, lobby: &Value) -> String {
-        let mut pack = get_pack(
-            (lobby)
+        let mut pack = get_pack(__str_of(
+            &((lobby)
                 .get("pack_id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pack_id")))
-                .clone(),
-        );
+                .clone()),
+        ));
         let mut players = ({
             let __v = ((lobby)
                 .get("players")
@@ -3580,7 +4419,17 @@ impl TrpgCog {
         .join(" ");
         format!("テーマ: **{}**\nAIがGMを務めるTRPGです。参加にはテーマごとのキャラクターが必要です（「キャラ作成・シート」から作成できます）。\n参加者（{}/{}名）: {}", __str_of(&(pack).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), __len(&(lobby).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone()), MAX_PLAYERS, players)
     }
-    // UNIMPLEMENTED: function `_lobby_panel` has unannotated parameter(s): lobby (core/game/trpg/cog.py:385:4)
+    pub fn _lobby_panel(&self, lobby: &Value) -> crate::core::game::hub::game_v2::GamePanelView {
+        GamePanelView::new(
+            format!("🎲 {} 参加者募集", GAME_NAME),
+            self._lobby_body(lobby),
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            preview_notice_line(GAME_ID.to_string()),
+        )
+    }
     // UNIMPLEMENTED: function `_start_session` has unannotated parameter(s): interaction, channel (core/game/trpg/cog.py:392:4)
     pub fn _gm_panel(
         &self,
@@ -3596,27 +4445,27 @@ impl TrpgCog {
             preview_notice_line(GAME_ID.to_string()),
         );
         let mut resolve_btn = {
-            let __ui_0 = Some("GM進行".to_string());
-            let __ui_1 = 1i64;
-            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, None, None, None)
+            let __ui_48 = Some("GM進行".to_string());
+            let __ui_49 = 1i64;
+            __XlateButton::new(__ui_49, __ui_48, false, None, None, None, None, None, None)
         };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:436:8)
         let mut dice_btn = {
-            let __ui_2 = Some("判定を振る".to_string());
-            let __ui_3 = 3i64;
-            __XlateButton::new(__ui_3, __ui_2, false, None, None, None, None, None, None)
+            let __ui_50 = Some("判定を振る".to_string());
+            let __ui_51 = 3i64;
+            __XlateButton::new(__ui_51, __ui_50, false, None, None, None, None, None, None)
         };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:438:8)
         let mut status_btn = {
-            let __ui_4 = Some("状態を見る".to_string());
-            let __ui_5 = 2i64;
-            __XlateButton::new(__ui_5, __ui_4, false, None, None, None, None, None, None)
+            let __ui_52 = Some("状態を見る".to_string());
+            let __ui_53 = 2i64;
+            __XlateButton::new(__ui_53, __ui_52, false, None, None, None, None, None, None)
         };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:440:8)
         let mut end_btn = {
-            let __ui_6 = Some("終了する（ホスト）".to_string());
-            let __ui_7 = 4i64;
-            __XlateButton::new(__ui_7, __ui_6, false, None, None, None, None, None, None)
+            let __ui_54 = Some("終了する（ホスト）".to_string());
+            let __ui_55 = 4i64;
+            __XlateButton::new(__ui_55, __ui_54, false, None, None, None, None, None, None)
         };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:442:8)
         panel.add_row(vec![resolve_btn, dice_btn, status_btn, end_btn]);

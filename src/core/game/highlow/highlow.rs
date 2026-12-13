@@ -10,16 +10,6 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -745,12 +735,17 @@ pub fn rank_label(rank: i64) -> String {
 
 // UNIMPLEMENTED: function `card_label` has unannotated parameter(s): card (core/game/highlow/highlow.py:22:0)
 
-// UNIMPLEMENTED: function new_deck: return type annotation has no Rust equivalent in v1 (core/game/highlow/highlow.py:27:0)
+pub fn new_deck(rng: __XlateRandom) -> Vec<Value> {
+    let mut deck =
+        todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+    rng.shuffle(deck);
+    deck
+}
 
 #[derive(Clone, Debug)]
 pub struct HighLowGame {
     pub rng: __XlateRandom,
-    pub deck: Option<Value>,
+    pub deck: Vec<Value>,
     pub current: Option<Value>,
     pub streak: i64,
     pub finished: bool,
@@ -762,7 +757,7 @@ impl HighLowGame {
     pub fn __xlate_placeholder() -> Self {
         Self {
             rng: __XlateRandom::new_seeded(0),
-            deck: None,
+            deck: Vec::new(),
             current: None,
             streak: 0i64,
             finished: false,
@@ -774,7 +769,7 @@ impl HighLowGame {
     pub fn new(rng: __XlateRandom) -> Self {
         let mut __this = Self {
             rng: __XlateRandom::new_seeded(0),
-            deck: None,
+            deck: Vec::new(),
             current: None,
             streak: 0i64,
             finished: false,
@@ -793,8 +788,8 @@ impl HighLowGame {
                 __XlateRandom::new_unseeded()
             }
         };
-        __this.deck = Some(serde_json::to_value(&(new_deck(__this.rng))).unwrap());
-        __this.current = Some(serde_json::to_value(&(__this.deck.pop())).unwrap());
+        __this.deck = new_deck(__this.rng);
+        __this.current = Some(__this.deck.pop().unwrap());
         __this.streak = 0;
         __this.finished = false;
         __this.cleared = false;
@@ -806,26 +801,43 @@ impl HighLowGame {
         ((self.deck).len() as i64)
     }
     pub fn guess(&mut self, direction: String) -> bool {
-        if self.finished || !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
+        if self.finished || !(!(self.deck).is_empty()) {
             return false;
         }
-        let mut nxt = self.deck.pop();
-        self.last_drawn = Some(serde_json::to_value(&(nxt)).unwrap());
-        if nxt[0 as usize] == self.current[0 as usize] {
+        let mut nxt = self.deck.pop().unwrap();
+        self.last_drawn = Some(nxt);
+        if (nxt)
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()
+            == self.current[0 as usize]
+        {
             self.last_outcome = Some("tie".to_string());
-            self.current = Some(serde_json::to_value(&(nxt)).unwrap());
-            if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
+            self.current = Some(nxt);
+            if !(!(self.deck).is_empty()) {
                 self.finished = true;
             }
             return false;
         }
         let mut correct: bool = false;
         if direction.as_str() == "high" {
-            correct = nxt[0 as usize] > self.current[0 as usize];
+            correct = (nxt)
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()
+                > self.current[0 as usize];
         } else {
-            correct = nxt[0 as usize] < self.current[0 as usize];
+            correct = (nxt)
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()
+                < self.current[0 as usize];
         }
-        self.current = Some(serde_json::to_value(&(nxt)).unwrap());
+        self.current = Some(nxt);
         self.last_outcome = Some(
             if correct {
                 Some("correct".to_string())
@@ -836,7 +848,7 @@ impl HighLowGame {
         );
         if correct {
             self.streak += 1;
-            if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
+            if !(!(self.deck).is_empty()) {
                 self.finished = true;
                 self.cleared = true;
             }

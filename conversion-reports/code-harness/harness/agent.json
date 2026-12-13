@@ -2,9 +2,9 @@
  "source": "code-harness/harness/agent.py",
  "from": "python",
  "to": "rust",
- "total": 271,
- "full": 242,
- "partial": 18,
+ "total": 488,
+ "full": 460,
+ "partial": 21,
  "unsupported": [
   {
    "src": "code-harness/harness/agent.py:9:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `prepass` has unresolved symbol(s): build_project_map"
-  },
-  {
-   "src": "code-harness/harness/agent.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tools` has unresolved symbol(s): execute_tool"
   },
   {
    "src": "code-harness/harness/agent.py:51:51",
@@ -53,24 +47,6 @@
    "node": "DictLit",
    "rule": "py-dict-unpack",
    "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "code-harness/harness/agent.py:565:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_short_text` has unannotated parameter(s): text"
-  },
-  {
-   "src": "code-harness/harness/agent.py:570:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `describe_action` has unannotated parameter(s): args"
-  },
-  {
-   "src": "code-harness/harness/agent.py:612:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_brief` has unannotated parameter(s): args"
   }
  ],
  "partial_notes": [
@@ -148,6 +124,18 @@
   },
   {
    "src": "code-harness/harness/agent.py:547:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/agent.py:565:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_short_text` inferred from same-module call sites/defaults: text: Value"
+  },
+  {
+   "src": "code-harness/harness/agent.py:614:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

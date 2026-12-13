@@ -4019,7 +4019,7 @@ impl WireCut {
         "".to_string()
     }
     // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/game/wirecut/cog.py:158:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/wirecut/cog.py:196:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/wirecut/cog.py:196:4)
     pub fn _panel(
         &self,
         game: crate::core::game::wirecut::wirecut::WireCutGame,

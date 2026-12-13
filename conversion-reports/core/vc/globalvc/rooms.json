@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/rooms.py",
  "from": "python",
  "to": "rust",
- "total": 492,
- "full": 425,
- "partial": 43,
+ "total": 593,
+ "full": 523,
+ "partial": 46,
  "unsupported": [
   {
    "src": "core/vc/globalvc/rooms.py:2:0",
@@ -43,12 +43,6 @@
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
   },
   {
-   "src": "core/vc/globalvc/rooms.py:59:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _room_to_dict: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/vc/globalvc/rooms.py:77:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -61,10 +55,16 @@
    "reason": "function `_persist_join` has unannotated parameter(s): voice_channel_id, text_channel_id, user"
   },
   {
-   "src": "core/vc/globalvc/rooms.py:215:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _room_members: return type annotation has no Rust equivalent in v1"
+   "src": "core/vc/globalvc/rooms.py:220:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:228:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/globalvc/rooms.py:243:16",
@@ -331,6 +331,24 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:217:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:219:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:221:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/vc/globalvc/rooms.py:239:35",

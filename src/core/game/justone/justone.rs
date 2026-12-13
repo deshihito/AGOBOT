@@ -11,6 +11,11 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -523,7 +528,51 @@ pub fn normalize(text: String) -> String {
     .to_lowercase()
 }
 
-// UNIMPLEMENTED: function `eliminate_duplicates` has unannotated parameter(s): hints (core/game/justone/justone.py:40:0)
+pub fn eliminate_duplicates(hints: &Value) -> (Value, Vec<Value>) {
+    let mut groups: HashMap<String, Vec<Value>> = HashMap::new();
+    for (uid, hint) in hints.as_object().unwrap().iter() {
+        groups
+            .entry(normalize(hint))
+            .or_insert({
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            })
+            .clone()
+            .push(serde_json::Value::String((uid).to_string()));
+    }
+    let mut kept = serde_json::Value::Object(
+        hints
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (uid, hint) = __comp_item.clone();
+                if ((groups
+                    .get(&normalize(__str_of(&(hint))))
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("{:?}", normalize(__str_of(&(hint)))))
+                    })
+                    .clone())
+                .len() as i64)
+                    == 1
+                {
+                    Some((uid, (hint).clone()))
+                } else {
+                    None
+                }
+            })
+            .collect::<serde_json::Map<_, _>>(),
+    );
+    let mut removed =
+        todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+    (kept, removed)
+}
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct JustOneSession {

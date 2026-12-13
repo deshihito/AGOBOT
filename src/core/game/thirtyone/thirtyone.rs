@@ -207,7 +207,7 @@ impl ThirtyOneGame {
         __this.total = 0;
         __this.turn_index = Some(serde_json::to_value(&(0)).unwrap());
         __this.eliminated = Vec::<serde_json::Value>::new();
-        __this.last_said = Some(serde_json::to_value(&(vec![])).unwrap());
+        __this.last_said = Some(serde_json::Value::Array(vec![]));
         __this.finished = false;
         __this.winner = None;
         __this
@@ -218,8 +218,67 @@ impl ThirtyOneGame {
         }
         Some(self.alive[__pymod(self.turn_index, ((self.alive).len() as i64))])
     }
-    pub fn apply<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `apply` return type annotation has no Rust equivalent")
+    pub fn apply(&mut self, step: i64) -> Value {
+        if self.finished {
+            __xlate_raise("ValueError", format!("{}", "ゲームは終了しています"));
+        }
+        if !({
+            let __cmp_1 = step;
+            (1 <= __cmp_1) && (__cmp_1 <= MAX_STEP)
+        }) {
+            __xlate_raise("ValueError", format!("{}", "1〜3個までです"));
+        }
+        let mut player = self.current();
+        let mut said = (self.total + 1..self.total + step + 1)
+            .collect::<Vec<i64>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>();
+        self.last_said = Some(serde_json::to_value(&(said)).unwrap());
+        let mut hit31 = said.contains(&(TARGET));
+        let mut eliminated = ();
+        if hit31 {
+            eliminated = player;
+            self.eliminated.push((player.clone()).unwrap());
+            let mut idx = self.alive.index(player);
+            self.alive.pop(idx);
+            self.total = 0;
+            if ((self.alive).len() as i64) == 1 {
+                self.finished = true;
+                self.winner = Some(self.alive[0 as usize]);
+                self.turn_index = Some(serde_json::to_value(&(0)).unwrap());
+            } else {
+                self.turn_index = Some(
+                    serde_json::to_value(&(__pymod(idx, ((self.alive).len() as i64)))).unwrap(),
+                );
+            }
+        } else {
+            self.total += step;
+            self.turn_index = __pymod(self.turn_index + 1, ((self.alive).len() as i64));
+        }
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("player").to_string(),
+                    serde_json::to_value(&(player)).unwrap(),
+                ),
+                (("said").to_string(), serde_json::to_value(&(said)).unwrap()),
+                (
+                    ("hit31").to_string(),
+                    serde_json::to_value(&(hit31)).unwrap(),
+                ),
+                (
+                    ("eliminated").to_string(),
+                    serde_json::to_value(&(eliminated)).unwrap(),
+                ),
+                (
+                    ("winner").to_string(),
+                    serde_json::to_value(&(self.winner)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
 }
 

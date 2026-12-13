@@ -5780,7 +5780,8 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot, extract_youtube_video_id (tests/test_music_activity.py:3:0)
+pub use crate::core::vc::music::music_activity::build_music_activity_snapshot;
+pub use crate::core::vc::music::music_activity::extract_youtube_video_id;
 
 pub const VIDEO_ID: &str = "dQw4w9WgXcQ";
 
@@ -5842,7 +5843,7 @@ impl YouTubeVideoIdTest {
             .join(", ");
             let __ut_res_0 = __xlate_catch(|| {
                 __xlate_assert_eq(
-                    match &(extract_youtube_video_id(url)) {
+                    match &(extract_youtube_video_id(&(serde_json::to_value(&(url)).unwrap()))) {
                         Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
                         None => __XlatePyVal::Null,
                     },
@@ -5862,10 +5863,12 @@ impl YouTubeVideoIdTest {
     }
     pub fn test_rejects_untrusted_or_invalid_urls(&mut self) {
         {
-            let __v = match &(extract_youtube_video_id(format!(
-                "https://youtube.com.evil.test/watch?v={}",
-                VIDEO_ID
-            ))) {
+            let __v = match &(extract_youtube_video_id(
+                &(serde_json::to_value(
+                    &(format!("https://youtube.com.evil.test/watch?v={}", VIDEO_ID)),
+                )
+                .unwrap()),
+            )) {
                 Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -5878,10 +5881,10 @@ impl YouTubeVideoIdTest {
             }
         };
         {
-            let __v = match &(extract_youtube_video_id(format!(
-                "https://example.com/watch?v={}",
-                VIDEO_ID
-            ))) {
+            let __v = match &(extract_youtube_video_id(
+                &(serde_json::to_value(&(format!("https://example.com/watch?v={}", VIDEO_ID)))
+                    .unwrap()),
+            )) {
                 Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -5920,11 +5923,16 @@ impl YouTubeVideoIdTest {
             }
         };
         {
-            let __v = match &(extract_youtube_video_id(format!(
-                "{}{}",
-                "https://youtube.com/",
-                ("a").repeat((2049).max(0) as usize)
-            ))) {
+            let __v = match &(extract_youtube_video_id(
+                &(serde_json::to_value(
+                    &(format!(
+                        "{}{}",
+                        "https://youtube.com/",
+                        ("a").repeat((2049).max(0) as usize)
+                    )),
+                )
+                .unwrap()),
+            )) {
                 Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -6048,8 +6056,11 @@ impl MusicActivitySnapshotTest {
         state
     }
     pub fn test_playing_position_includes_elapsed_time_and_rate(&mut self) {
-        let mut snapshot =
-            build_music_activity_snapshot(self.make_state(HashMap::new()), true, 110);
+        let mut snapshot = build_music_activity_snapshot(
+            &(self.make_state(HashMap::new())),
+            true,
+            Some(((110) as f64)),
+        );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(snapshot)),
@@ -6101,12 +6112,12 @@ impl MusicActivitySnapshotTest {
     }
     pub fn test_paused_position_does_not_advance(&mut self) {
         let mut snapshot = build_music_activity_snapshot(
-            self.make_state(HashMap::from([(
+            &(self.make_state(HashMap::from([(
                 "is_paused".to_string(),
                 serde_json::to_value(&(true)).unwrap(),
-            )])),
+            )]))),
             false,
-            110,
+            Some(((110) as f64)),
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -6136,16 +6147,16 @@ impl MusicActivitySnapshotTest {
             false,
         );
         let mut snapshot = build_music_activity_snapshot(
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![(
                     ("current_track").to_string(),
                     serde_json::to_value(&(local_track)).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
             true,
-            100,
+            Some(((100) as f64)),
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -6163,12 +6174,12 @@ impl MusicActivitySnapshotTest {
             None,
         );
         let mut invalid = build_music_activity_snapshot(
-            self.make_state(HashMap::from([(
+            &(self.make_state(HashMap::from([(
                 "current_yt_page_url".to_string(),
                 serde_json::Value::String(("https://example.com/video").to_string()),
-            )])),
+            )]))),
             true,
-            100,
+            Some(((100) as f64)),
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -6190,9 +6201,9 @@ impl MusicActivitySnapshotTest {
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(build_music_activity_snapshot(
-                    serde_json::Value::Object(vec![].into_iter().collect()),
+                    &(serde_json::Value::Object(vec![].into_iter().collect())),
                     false,
-                    100,
+                    Some(((100) as f64)),
                 )),
             ),
             __XlatePyVal::Dict(vec![
@@ -6208,8 +6219,11 @@ impl MusicActivitySnapshotTest {
             self.__base.long_message,
             None,
         );
-        let mut loading =
-            build_music_activity_snapshot(self.make_state(HashMap::new()), false, 110);
+        let mut loading = build_music_activity_snapshot(
+            &(self.make_state(HashMap::new())),
+            false,
+            Some(((110) as f64)),
+        );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(loading)),
@@ -6220,7 +6234,7 @@ impl MusicActivitySnapshotTest {
             None,
         );
         let mut bounded = build_music_activity_snapshot(
-            self.make_state(HashMap::from([
+            &(self.make_state(HashMap::from([
                 (
                     "elapsed_offset".to_string(),
                     serde_json::to_value(&(400)).unwrap(),
@@ -6229,9 +6243,9 @@ impl MusicActivitySnapshotTest {
                     "start_time".to_string(),
                     serde_json::to_value(&(0)).unwrap(),
                 ),
-            ])),
+            ]))),
             false,
-            110,
+            Some(((110) as f64)),
         );
         __xlate_assert_eq(
             __xlate_py_subscript(

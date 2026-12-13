@@ -3535,7 +3535,17 @@ pub fn welcome_stats() -> Option<Value> {
     unreachable!();
 }
 
-// UNIMPLEMENTED: function _welcome_texts: return type annotation has no Rust equivalent in v1 (core/support/server_setup/cog.py:145:0)
+pub fn _welcome_texts(locale: String) -> Value {
+    if crate::core::support::localization::localization::normalize_locale(
+        &(serde_json::to_value(&(locale)).unwrap()),
+    )
+    .as_str()
+        == "en"
+    {
+        return serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&("## 👋 Thanks for adding {bot_name}!")).unwrap()), (("catchphrase").to_string(), serde_json::to_value(&("One bot for everything you want to do.")).unwrap()), (("stats").to_string(), serde_json::to_value(&("-# {commands} commands · {actions} features · {games} games")).unwrap()), (("body").to_string(), serde_json::to_value(&("Just pick from buttons and panels — no setup required to start.\nReach your favorite features instantly with /quick, and manage server settings from the web dashboard too.")).unwrap()), (("missing_permissions").to_string(), serde_json::to_value(&(format!("-# {} Some permissions are missing. See \"Check permissions\" for details.", FAILED))).unwrap()), (("footer").to_string(), serde_json::to_value(&(format!("-# [Terms]({}/terms) ・ [Privacy]({}/privacy) ・ Run /help if you get stuck", SITE_URL, SITE_URL))).unwrap()), (("labels").to_string(), (serde_json::Value::Object(vec![(("game").to_string(), serde_json::to_value(&("Games")).unwrap()), (("money").to_string(), serde_json::to_value(&("Money")).unwrap()), (("music").to_string(), serde_json::to_value(&("Music")).unwrap()), (("help").to_string(), serde_json::to_value(&("How to use")).unwrap()), (("support").to_string(), serde_json::to_value(&("Server settings")).unwrap()), (("permissions").to_string(), serde_json::to_value(&("Check permissions")).unwrap()), (("site").to_string(), serde_json::to_value(&("Official site")).unwrap()), (("dashboard").to_string(), serde_json::to_value(&("Web dashboard")).unwrap()), (("support_server").to_string(), serde_json::to_value(&("Support server")).unwrap())].into_iter().collect())).clone()), (("placeholder").to_string(), serde_json::to_value(&("🌐 Language / 言語")).unwrap()), (("locale_descriptions").to_string(), (serde_json::Value::Object(vec![(("ja").to_string(), serde_json::to_value(&("Default (Japanese)")).unwrap()), (("en").to_string(), serde_json::to_value(&("Some screens in English")).unwrap()), (("other").to_string(), serde_json::to_value(&("Coming soon (shown in Japanese)")).unwrap())].into_iter().collect())).clone())].into_iter().collect());
+    }
+    serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&("## 👋 {bot_name} を追加してくれてありがとう！")).unwrap()), (("catchphrase").to_string(), serde_json::to_value(&("使いたいこと、全部このボットでいい。")).unwrap()), (("stats").to_string(), serde_json::to_value(&("-# コマンド{commands}つ ・ 機能{actions} ・ ゲーム{games}種")).unwrap()), (("body").to_string(), serde_json::to_value(&("操作はボタンとパネルで選ぶだけ。設定なしでも使い始められます。\nよく使う機能は /quick からすぐ呼び出せて、サーバーの設定は Webダッシュボードからもできます。")).unwrap()), (("missing_permissions").to_string(), serde_json::to_value(&(format!("-# {} 不足している権限があります。「権限チェック」で詳細が見られます", FAILED))).unwrap()), (("footer").to_string(), serde_json::to_value(&(format!("-# [利用規約]({}/terms) ・ [プライバシーポリシー]({}/privacy) ・ 困ったときは /help", SITE_URL, SITE_URL))).unwrap()), (("labels").to_string(), (serde_json::Value::Object(vec![(("game").to_string(), serde_json::to_value(&("ゲーム")).unwrap()), (("money").to_string(), serde_json::to_value(&("マネー")).unwrap()), (("music").to_string(), serde_json::to_value(&("音楽")).unwrap()), (("help").to_string(), serde_json::to_value(&("使い方")).unwrap()), (("support").to_string(), serde_json::to_value(&("サーバー設定")).unwrap()), (("permissions").to_string(), serde_json::to_value(&("権限チェック")).unwrap()), (("site").to_string(), serde_json::to_value(&("公式サイト")).unwrap()), (("dashboard").to_string(), serde_json::to_value(&("Webで設定")).unwrap()), (("support_server").to_string(), serde_json::to_value(&("サポートサーバー")).unwrap())].into_iter().collect())).clone()), (("placeholder").to_string(), serde_json::to_value(&("🌐 言語 / Language")).unwrap()), (("locale_descriptions").to_string(), (serde_json::Value::Object(vec![(("ja").to_string(), serde_json::to_value(&("標準")).unwrap()), (("en").to_string(), serde_json::to_value(&("一部の表示が英語になります")).unwrap()), (("other").to_string(), serde_json::to_value(&("準備中（表示は日本語）")).unwrap())].into_iter().collect())).clone())].into_iter().collect())
+}
 
 pub fn _app_emoji(markup: String) -> Option<__XlatePartialEmoji> {
     {
@@ -3640,7 +3650,10 @@ impl WelcomeView {
         if (stats).as_ref().is_some_and(|__x| __truthy(__x)) {
             heading.push(todo!("UNIMPLEMENTED: keyword arguments are not supported"));
         }
-        // UNIMPLEMENTED: annotated assignment `items` has an unsupported type annotation (core/support/server_setup/cog.py:214:8)
+        let mut items: Vec<Value> = vec![
+            __XlateTextDisplay::new(heading.join("\n"), None),
+            __XlateSeparator::new(true, 1i64, None),
+        ];
         let mut body = (texts)
             .get("body")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "body")))
@@ -3808,7 +3821,7 @@ pub fn _welcomed_recently(onboarding: &Value, now: Option<__XlateDatetime>) -> b
 
 // UNIMPLEMENTED: function `_channel_missing` has unannotated parameter(s): channel, me (core/support/server_setup/cog.py:296:0)
 
-// UNIMPLEMENTED: function `check_permissions` has unannotated parameter(s): guild, channel, auth, global_channel_ids (core/support/server_setup/cog.py:305:0)
+// UNIMPLEMENTED: function `check_permissions` has unannotated parameter(s): guild, channel, global_channel_ids (core/support/server_setup/cog.py:305:0)
 
 pub fn format_permission_report(results: Vec<Value>) -> String {
     let mut lines: Vec<String> = Vec::new();
@@ -4081,7 +4094,7 @@ impl ServerSetup {
     // UNIMPLEMENTED: function `_open_welcome_panel` has unannotated parameter(s): interaction (core/support/server_setup/cog.py:525:4)
     // UNIMPLEMENTED: function `_open_welcome_money` has unannotated parameter(s): interaction (core/support/server_setup/cog.py:534:4)
     // UNIMPLEMENTED: function `_handle_welcome_permissions` has unannotated parameter(s): interaction (core/support/server_setup/cog.py:546:4)
-    // UNIMPLEMENTED: function `_handle_welcome_language` has unannotated parameter(s): interaction, data (core/support/server_setup/cog.py:560:4)
+    // UNIMPLEMENTED: function `_handle_welcome_language` has unannotated parameter(s): interaction (core/support/server_setup/cog.py:560:4)
 }
 
 pub async fn setup(bot: __XlateBot) {

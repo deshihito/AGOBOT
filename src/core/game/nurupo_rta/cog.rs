@@ -15,6 +15,20 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -964,7 +978,17 @@ impl PendingNurupo {
     // UNIMPLEMENTED: return type of `match` cannot be determined uniquely from its return statements (core/game/nurupo_rta/cog.py:94:4)
 }
 
-// UNIMPLEMENTED: function _settings: return type annotation has no Rust equivalent in v1 (core/game/nurupo_rta/cog.py:112:0)
+pub fn _settings(
+    store: crate::core::support::guild_settings::GuildSettings,
+    guild_id: i64,
+) -> Value {
+    let mut raw = store.get(guild_id, SECTION.to_string());
+    if (raw.is_object()) {
+        raw
+    } else {
+        serde_json::Value::Object(vec![].into_iter().collect())
+    }
+}
 
 // UNIMPLEMENTED: function `_elapsed_ms_or_none` has unannotated parameter(s): row (core/game/nurupo_rta/cog.py:117:0)
 
@@ -972,7 +996,33 @@ impl PendingNurupo {
 
 // UNIMPLEMENTED: function `_pair_records` has unannotated parameter(s): records (core/game/nurupo_rta/cog.py:137:0)
 
-// UNIMPLEMENTED: function `_global_pair_records` has unannotated parameter(s): all_settings (core/game/nurupo_rta/cog.py:160:0)
+pub fn _global_pair_records(all_settings: &Value, slowest: bool) -> Vec<Value> {
+    let mut merged: Vec<Value> = Vec::<serde_json::Value>::new();
+    for settings in {
+        let __v = (all_settings).clone();
+        if __truthy(&(__v)) {
+            (__v).clone()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    }
+    .as_object()
+    .unwrap()
+    .values()
+    {
+        if (settings.is_object()) {
+            merged.extend({
+                let __v = (__get(&settings, "records")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::Array(vec![])
+                }
+            });
+        }
+    }
+    _pair_records(merged, slowest)
+}
 
 // UNIMPLEMENTED: function `_pair_best_ms` has unannotated parameter(s): records (core/game/nurupo_rta/cog.py:169:0)
 
@@ -1048,13 +1098,17 @@ impl NurupoRta {
     pub fn _lock(&self, guild_id: i64) -> Lock {
         self._locks.entry(guild_id).or_insert(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")).clone()
     }
-    // UNIMPLEMENTED: function _get_settings: return type annotation has no Rust equivalent in v1 (core/game/nurupo_rta/cog.py:201:4)
+    pub async fn _get_settings(&self, guild_id: i64) -> Value {
+        let mut store = crate::core::support::guild_settings::get_store();
+        (store.ensure_loaded()).await;
+        _settings(store, guild_id)
+    }
     pub async fn _save(&self, guild_id: i64, values: HashMap<String, Value>) -> Value {
         (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await
     }
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/game/nurupo_rta/cog.py:213:4)
     // UNIMPLEMENTED: function `_record` has unannotated parameter(s): message (core/game/nurupo_rta/cog.py:251:4)
-    // UNIMPLEMENTED: function `_announce` has unannotated parameter(s): message, guild_records (core/game/nurupo_rta/cog.py:280:4)
+    // UNIMPLEMENTED: function `_announce` has unannotated parameter(s): message (core/game/nurupo_rta/cog.py:280:4)
     // UNIMPLEMENTED: return type of `build_board` cannot be determined uniquely from its return statements (core/game/nurupo_rta/cog.py:326:4)
     // UNIMPLEMENTED: function `leaderboard` has unannotated parameter(s): interaction (core/game/nurupo_rta/cog.py:392:4)
 }

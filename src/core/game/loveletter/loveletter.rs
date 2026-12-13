@@ -163,6 +163,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -790,7 +798,12 @@ pub fn card_name(rank: i64) -> String {
         .to_string()
 }
 
-// UNIMPLEMENTED: function build_deck: return type annotation has no Rust equivalent in v1 (core/game/loveletter/loveletter.py:44:0)
+pub fn build_deck(rng: __XlateRandom) -> Vec<Value> {
+    let mut deck =
+        todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+    rng.shuffle(deck);
+    deck
+}
 
 #[derive(Clone, Debug)]
 pub struct LoveLetterGame {
@@ -799,7 +812,7 @@ pub struct LoveLetterGame {
     pub tokens: Option<Value>,
     pub round_no: i64,
     pub game_winner: Option<Value>,
-    pub last_round_winners: Option<Value>,
+    pub last_round_winners: Vec<Value>,
     pub burn: Option<Value>,
     pub removed: Option<Value>,
     pub deck: Option<Value>,
@@ -809,7 +822,7 @@ pub struct LoveLetterGame {
     pub protected: HashSet<Value>,
     pub turn_index: Option<Value>,
     pub round_over: bool,
-    pub round_winners: Option<Value>,
+    pub round_winners: Vec<Value>,
     pub drawn: Option<Value>,
 }
 impl LoveLetterGame {
@@ -820,7 +833,7 @@ impl LoveLetterGame {
             tokens: None,
             round_no: 0i64,
             game_winner: None,
-            last_round_winners: None,
+            last_round_winners: Vec::new(),
             burn: None,
             removed: None,
             deck: None,
@@ -830,7 +843,7 @@ impl LoveLetterGame {
             protected: std::collections::HashSet::new(),
             turn_index: None,
             round_over: false,
-            round_winners: None,
+            round_winners: Vec::new(),
             drawn: None,
         }
     }
@@ -841,7 +854,7 @@ impl LoveLetterGame {
             tokens: None,
             round_no: 0i64,
             game_winner: None,
-            last_round_winners: None,
+            last_round_winners: Vec::new(),
             burn: None,
             removed: None,
             deck: None,
@@ -851,7 +864,7 @@ impl LoveLetterGame {
             protected: std::collections::HashSet::new(),
             turn_index: None,
             round_over: false,
-            round_winners: None,
+            round_winners: Vec::new(),
             drawn: None,
         };
         let mut ids = {
@@ -899,22 +912,22 @@ impl LoveLetterGame {
         );
         __this.round_no = 0;
         __this.game_winner = None;
-        __this.last_round_winners = Some(serde_json::to_value(&(vec![])).unwrap());
+        __this.last_round_winners = Vec::<serde_json::Value>::new();
         __this.start_round(true);
         __this
     }
     pub fn start_round(&mut self, first: bool) {
         self.round_no += 1;
         let mut deck = build_deck(self.rng);
-        self.burn = Some(serde_json::to_value(&(deck.pop())).unwrap());
-        self.removed = Some(serde_json::to_value(&(vec![])).unwrap());
+        self.burn = Some(deck.pop().unwrap());
+        self.removed = Some(serde_json::Value::Array(vec![]));
         if ((self.players).len() as i64) == 2 {
             self.removed = Some(
                 serde_json::to_value(
                     &((0..3)
                         .collect::<Vec<i64>>()
                         .iter()
-                        .map(|_| deck.pop())
+                        .map(|_| deck.pop().unwrap())
                         .collect::<Vec<_>>()),
                 )
                 .unwrap(),
@@ -945,18 +958,14 @@ impl LoveLetterGame {
             Some(serde_json::to_value(&(self.players.into_iter().collect::<Vec<_>>())).unwrap());
         self.protected = std::collections::HashSet::new();
         let mut starter: Value = serde_json::Value::Null;
-        if first
-            || !((self.last_round_winners)
-                .as_ref()
-                .is_some_and(|__x| __truthy(__x)))
-        {
+        if first || !(!(self.last_round_winners).is_empty()) {
             starter = self.players[0 as usize];
         } else {
-            starter = self.last_round_winners[0 as usize];
+            starter = __xlate_index(&self.last_round_winners, 0 as i64);
         }
         self.turn_index = Some(serde_json::to_value(&(self.players.index(starter))).unwrap());
         self.round_over = false;
-        self.round_winners = Some(serde_json::to_value(&(vec![])).unwrap());
+        self.round_winners = Vec::<serde_json::Value>::new();
         self.drawn = None;
     }
     pub fn current(&mut self) -> Option<Value> {
@@ -965,7 +974,7 @@ impl LoveLetterGame {
         }
         Some(self.players[__pymod(self.turn_index, ((self.players).len() as i64))])
     }
-    pub fn current_cards<__T0>(&mut self, __arg0: __T0) {
+    pub fn current_cards<__T0>(&mut self, __arg0: __T0) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `current_cards` has unannotated parameter `player`")
     }
     pub fn begin_turn(&mut self) -> Option<Value> {
@@ -980,23 +989,159 @@ impl LoveLetterGame {
         }
         player
     }
-    pub fn legal_cards(&mut self) {
-        todo!("UNIMPLEMENTED: method `legal_cards` return type annotation has no Rust equivalent")
+    pub fn legal_cards(&mut self) -> Vec<Value> {
+        let mut cards = self.current_cards(());
+        if cards.contains(&(serde_json::to_value(&(7)).unwrap()))
+            && (cards.contains(&(serde_json::to_value(&(5)).unwrap()))
+                || cards.contains(&(serde_json::to_value(&(6)).unwrap())))
+        {
+            return vec![serde_json::to_value(&(7)).unwrap()];
+        }
+        cards.iter().cloned().collect::<Vec<_>>()
     }
-    pub fn valid_targets<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `valid_targets` return type annotation has no Rust equivalent")
+    pub fn valid_targets(&mut self, rank: i64) -> Vec<Value> {
+        if !__data_NEEDS_TARGET().contains(&rank) {
+            return Vec::<serde_json::Value>::new();
+        }
+        let mut me = self.current();
+        let mut targets = self
+            .alive
+            .into_iter()
+            .filter(|pid| pid != me && !self.protected.contains(&pid))
+            .map(|pid| pid)
+            .collect::<Vec<_>>();
+        if __data_SELF_TARGET_OK().contains(&rank) {
+            targets.push(me.clone());
+        }
+        targets
     }
-    pub fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Value {
         todo!("UNIMPLEMENTED: method `play` has unannotated parameter `target`")
     }
     pub fn _eliminate<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `_eliminate` has unannotated parameter `player`")
     }
-    pub fn _after_play<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_after_play` has unannotated parameter `event`")
+    pub fn _after_play(&mut self, event: &Value) {
+        if ((self.alive).len() as i64) == 1 {
+            self._finish_round(vec![self.alive[0 as usize]], event);
+            return;
+        }
+        if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
+            let mut best = self
+                .alive
+                .into_iter()
+                .map(|pid| self.hands[pid])
+                .iter()
+                .cloned()
+                .reduce(|__a: Value, __b: Value| {
+                    if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                        __b
+                    } else {
+                        __a
+                    }
+                })
+                .unwrap_or_else(|| {
+                    __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                });
+            let mut cands = self
+                .alive
+                .into_iter()
+                .filter(|pid| self.hands[pid] == best)
+                .map(|pid| pid)
+                .collect::<Vec<_>>();
+            if ((cands).len() as i64) > 1 {
+                let mut sums = cands
+                    .into_iter()
+                    .map(|pid| {
+                        (
+                            pid,
+                            {
+                                let __v = (self.discards[pid]);
+                                let mut __items: Vec<Value> = Vec::new();
+                                if let Some(__o) = __v.as_object() {
+                                    __items =
+                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                                } else if let Some(__a) = __v.as_array() {
+                                    __items = __a.clone();
+                                } else if let Some(__s) = __v.as_str() {
+                                    __items = __s
+                                        .chars()
+                                        .map(|__c| Value::String(__c.to_string()))
+                                        .collect();
+                                }
+                                __items.into_iter()
+                            }
+                            .sum::<i64>(),
+                        )
+                    })
+                    .collect::<std::collections::HashMap<_, _>>();
+                let mut top = max(sums.values());
+                cands = cands
+                    .into_iter()
+                    .filter(|pid| sums[pid] == top)
+                    .map(|pid| pid)
+                    .collect::<Vec<_>>();
+            }
+            self._finish_round(cands, event);
+            return;
+        }
+        let mut idx = self.players.index(
+            (event)
+                .get("actor")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actor")))
+                .clone(),
+        );
+        for step in 1..((self.players).len() as i64) + 1 {
+            let mut nxt = self.players[__pymod(idx + step, ((self.players).len() as i64))];
+            if self.alive.contains(&nxt) {
+                self.turn_index = Some(serde_json::to_value(&(self.players.index(nxt))).unwrap());
+                break;
+            }
+        }
     }
-    pub fn _finish_round<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_finish_round` has unannotated parameter `winners`")
+    pub fn _finish_round(&mut self, winners: Vec<Value>, mut event: &Value) {
+        self.round_over = true;
+        self.round_winners = winners.iter().cloned().collect::<Vec<_>>();
+        self.last_round_winners = winners.iter().cloned().collect::<Vec<_>>();
+        for pid in winners {
+            self.tokens[pid] += 1;
+        }
+        event["round_winners"] =
+            serde_json::to_value(&(winners.iter().cloned().collect::<Vec<_>>())).unwrap();
+        let mut target = TARGET_TOKENS
+            .iter()
+            .find(|(__k, _)| *__k == ((self.players).len() as i64))
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| {
+                __xlate_raise("KeyError", format!("{:?}", ((self.players).len() as i64)))
+            });
+        let mut reached = self
+            .players
+            .into_iter()
+            .filter(|pid| self.tokens[pid] >= target)
+            .map(|pid| pid)
+            .collect::<Vec<_>>();
+        if reached {
+            self.game_winner = Some(serde_json::to_value(&(max(reached))).unwrap());
+        } else if self.round_no >= MAX_ROUNDS {
+            let mut best = max(self.tokens.values());
+            let mut cands = self
+                .players
+                .into_iter()
+                .filter(|pid| self.tokens[pid] == best)
+                .map(|pid| pid)
+                .collect::<Vec<_>>();
+            self.game_winner = Some(
+                serde_json::to_value(
+                    &(if ((cands).len() as i64) == 1 {
+                        cands[0 as usize]
+                    } else {
+                        __xlate_index(&self.last_round_winners, 0 as i64)
+                    }),
+                )
+                .unwrap(),
+            );
+        }
     }
 }
 

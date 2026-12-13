@@ -76,7 +76,7 @@
    "src": "core/game/yotsuba/cog.py:146:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_run` has unannotated parameter(s): channel, state"
+   "reason": "function `_run` has unannotated parameter(s): channel"
   },
   {
    "src": "core/game/yotsuba/cog.py:176:4",

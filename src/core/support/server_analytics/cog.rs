@@ -4382,7 +4382,7 @@ impl ServerAnalyticsView {
         ))
         .date();
         let mut overview = crate::core::support::server_analytics::metrics::build_overview(
-            snapshot,
+            &(snapshot),
             today,
             crate::core::support::server_analytics::store::WINDOW_DAYS,
             5,
@@ -4404,7 +4404,7 @@ impl ServerAnalyticsView {
         let mut member_count = getattr(guild, "member_count", ());
         if self.mode.as_str() == MODE_HEATMAP {
             let mut matrix = crate::core::support::server_analytics::metrics::build_heatmap(
-                snapshot,
+                &(snapshot),
                 today,
                 crate::core::support::server_analytics::store::WINDOW_DAYS,
             );

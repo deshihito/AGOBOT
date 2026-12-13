@@ -17,6 +17,12 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1752,7 +1758,19 @@ pub const _BAR: (i64, i64, i64) = (46, 160, 113);
 
 pub const _BAR_PEAK: (i64, i64, i64) = (241, 196, 15);
 
-// UNIMPLEMENTED: function `_record_dt` has unannotated parameter(s): record (core/game/seizon/analysis.py:42:0)
+pub fn _record_dt(record: &Value) -> Option<__XlateDatetime> {
+    let mut raw = __get(&record, "detected_at");
+    if (raw.is_string()) {
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (dt) escape into enclosing scope (core/game/seizon/analysis.py:45:8)
+        return if dt.tzinfo { dt } else { dt.replace() };
+    }
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        return if raw.tzinfo { raw } else { raw.replace() };
+    }
+    {
+        None
+    }
+}
 
 pub fn analysis_window(now: __XlateDatetime) -> (__XlateDate, __XlateDate) {
     let mut today = now.astimezone(__data_JST()).date();

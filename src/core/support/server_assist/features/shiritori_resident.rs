@@ -3031,7 +3031,7 @@ pub fn apply_word(mut state: &Value, word: &Value, user_id: &Value) -> (String, 
     )
     .unwrap();
     state["last_word"] = serde_json::to_value(&(())).unwrap();
-    state["used"] = serde_json::to_value(&(vec![])).unwrap();
+    state["used"] = serde_json::Value::Array(vec![]);
     state["chain"] = serde_json::to_value(&(0)).unwrap();
     (state)
         .get("breaks")

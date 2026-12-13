@@ -3346,13 +3346,7 @@ impl UnoRankingTest {
                 ((crate::core::game::hub::party_ranking::shared().top(5, "uno".to_string(), 10))
                     .await)
                     .iter()
-                    .map(|__pyv_2| {
-                        let __pyt_3 = (__pyv_2);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_3.0)),
-                            __xlate_py_from_json((&__pyt_3.1)),
-                        ])
-                    })
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![

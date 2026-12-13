@@ -2,9 +2,9 @@
  "source": "tests/test_voice_recv_patch.py",
  "from": "python",
  "to": "rust",
- "total": 296,
- "full": 249,
- "partial": 17,
+ "total": 294,
+ "full": 245,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_voice_recv_patch.py:14:0",

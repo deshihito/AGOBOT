@@ -4172,7 +4172,7 @@ impl FakeMessage {
                         if __truthy(&(__v)) {
                             __v
                         } else {
-                            serde_json::to_value(&(vec![])).unwrap()
+                            serde_json::Value::Array(vec![])
                         }
                     });
                     let mut __items: Vec<Value> = Vec::new();
@@ -4412,7 +4412,7 @@ impl FakeMember {
         __this.mention = format!("<@{}>", __str_of(&user_id));
         __this.bot = false;
         __this.guild = Some(guild);
-        __this.roles = Some(serde_json::to_value(&(vec![])).unwrap());
+        __this.roles = Some(serde_json::Value::Array(vec![]));
         __this.dms = Vec::<serde_json::Value>::new();
         __this.guild_permissions = __XlatePermissions::none();
         // UNIMPLEMENTED: assignment target is unsupported (tests/game_fakes.py:133:8)

@@ -3,42 +3,10 @@
  "from": "python",
  "to": "rust",
  "total": 163,
- "full": 158,
- "partial": 2,
- "unsupported": [
-  {
-   "src": "tests/test_justone.py:4:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.justone.justone` has unresolved symbol(s): eliminate_duplicates"
-  },
-  {
-   "src": "tests/test_justone.py:18:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `eliminate_duplicates` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_justone.py:23:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `eliminate_duplicates` (no rule; not defined in this module)"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_justone.py:18:45",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_justone.py:23:39",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  }
- ],
+ "full": 163,
+ "partial": 0,
+ "unsupported": [],
+ "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

@@ -6080,10 +6080,11 @@ impl SnapshotTest {
         let mut state =
             crate::core::game::jinrou::jinrou_snapshot::build_state(game, "day_start".to_string());
         let mut restored = JinrouGame::new();
-        let mut ok =
-            crate::core::game::jinrou::jinrou_snapshot::apply_state(restored, state, |r#ref| {
-                member(r#ref["id"], r#ref["name"])
-            });
+        let mut ok = crate::core::game::jinrou::jinrou_snapshot::apply_state(
+            restored,
+            &(serde_json::to_value(&(state)).unwrap()),
+            |r#ref| member(r#ref["id"], r#ref["name"]),
+        );
         __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6144,7 +6145,7 @@ impl SnapshotTest {
             __XlatePyVal::Bool(
                 (crate::core::game::jinrou::jinrou_snapshot::apply_state(
                     restored,
-                    state,
+                    &(serde_json::to_value(&(state)).unwrap()),
                     |r#ref| member(r#ref["id"], ()),
                 )),
             ),

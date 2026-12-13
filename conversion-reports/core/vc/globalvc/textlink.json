@@ -2,8 +2,8 @@
  "source": "core/vc/globalvc/textlink.py",
  "from": "python",
  "to": "rust",
- "total": 124,
- "full": 87,
+ "total": 145,
+ "full": 107,
  "partial": 23,
  "unsupported": [
   {
@@ -55,10 +55,16 @@
    "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "core/vc/globalvc/textlink.py:47:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _text_link_to_dict: return type annotation has no Rust equivalent in v1"
+   "src": "core/vc/globalvc/textlink.py:50:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (webhook_url) escape into enclosing scope"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:57:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/globalvc/textlink.py:75:0",

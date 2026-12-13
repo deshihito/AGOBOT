@@ -2,15 +2,15 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "c4a57f0a41ae92e430fefbc19c311bd93981261b",
+ "engine_commit": "3726f313a731f402e1082fddfd202169d2f8df82",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 315659,
- "full": 283648,
- "partial": 16997,
- "converted_nodes": 300645,
- "unsupported": 15014,
- "node_coverage_percent": 95.24,
+ "total_nodes": 332203,
+ "full": 299751,
+ "partial": 17443,
+ "converted_nodes": 317194,
+ "unsupported": 15009,
+ "node_coverage_percent": 95.48,
  "dependencies": [
   "regex = \"1\"",
   "serde = { version = \"1.0\", features = [\"derive\"] }",
@@ -24,39 +24,39 @@
  "unsupported_by_node": [
   [
    "Call",
-   5612
+   5650
   ],
   [
    "Function",
-   3065
+   2856
   ],
   [
    "MethodCall",
-   2509
+   2647
   ],
   [
    "Import",
-   1693
+   1652
   ],
   [
    "Class",
-   585
+   566
   ],
   [
    "Assign",
-   379
+   414
   ],
   [
    "With",
-   376
+   381
   ],
   [
    "Try",
-   184
+   203
   ],
   [
    "Slice",
-   110
+   112
   ],
   [
    "Decorator",
@@ -64,35 +64,35 @@
   ],
   [
    "JoinedStr",
-   64
+   73
   ],
   [
    "AsyncWith",
-   54
+   59
   ],
   [
    "Starred",
-   50
-  ],
-  [
-   "AnnAssign",
-   36
+   52
   ],
   [
    "DictLit",
-   35
+   40
   ],
   [
    "Attribute",
-   35
+   37
   ],
   [
    "ListComp",
-   23
+   30
+  ],
+  [
+   "AnnAssign",
+   24
   ],
   [
    "Delete",
-   20
+   21
   ],
   [
    "Yield",
@@ -100,15 +100,15 @@
   ],
   [
    "Subscript",
-   13
+   15
+  ],
+  [
+   "BinOp",
+   11
   ],
   [
    "GeneratorExp",
    10
-  ],
-  [
-   "BinOp",
-   9
   ],
   [
    "SetComp",
@@ -123,6 +123,10 @@
    8
   ],
   [
+   "DictComp",
+   7
+  ],
+  [
    "Stmt",
    7
   ],
@@ -131,8 +135,8 @@
    6
   ],
   [
-   "DictComp",
-   6
+   "NamedExpr",
+   5
   ],
   [
    "For",
@@ -143,12 +147,8 @@
    4
   ],
   [
-   "NamedExpr",
-   3
-  ],
-  [
    "AugAssign",
-   1
+   2
   ],
   [
    "Nonlocal",
@@ -162,19 +162,19 @@
  "unsupported_by_reason": [
   [
    "argument type cannot be proven for assertion comparison",
-   2481
+   2447
   ],
   [
    "keyword arguments are not supported",
-   491
+   514
   ],
   [
    "method `get` has no rule",
-   221
+   231
   ],
   [
    "isinstance target/class is not statically known",
-   184
+   192
   ],
   [
    "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)",
@@ -182,7 +182,15 @@
   ],
   [
    "unknown function `getattr` (no rule; not defined in this module)",
-   142
+   155
+  ],
+  [
+   "assignment target is unsupported",
+   118
+  ],
+  [
+   "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)",
+   118
   ],
   [
    "method `assert_awaited_once` has no rule",
@@ -190,27 +198,27 @@
   ],
   [
    "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
-   108
-  ],
-  [
-   "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)",
-   108
-  ],
-  [
-   "assignment target is unsupported",
-   105
+   110
   ],
   [
    "function `callback` has unannotated parameter(s): interaction",
-   94
-  ],
-  [
-   "inheritance from discord.ui.View is not supported in v1",
-   86
+   99
   ],
   [
    "import `numpy` has no Rust mapping",
    83
+  ],
+  [
+   "assignment to discord UI .callback attribute is unsupported",
+   79
+  ],
+  [
+   "inheritance from discord.ui.View is not supported in v1",
+   78
+  ],
+  [
+   "`with` context manager is unsupported",
+   77
   ],
   [
    "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)",
@@ -225,35 +233,27 @@
    73
   ],
   [
-   "`with` context manager is unsupported",
-   72
-  ],
-  [
    "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)",
    70
   ],
   [
-   "assignment to discord UI .callback attribute is unsupported",
-   65
+   "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported",
+   66
   ],
   [
    "import `discord.ext` has no Rust mapping",
    64
   ],
   [
-   "inheritance from discord.ui.Modal is not supported in v1",
-   63
-  ],
-  [
-   "inheritance from discord.ui.Select is not supported in v1",
-   60
-  ],
-  [
    "project import `core.vc.voice_session` has unresolved symbol(s): get_manager",
    60
   ],
   [
-   "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported",
+   "inheritance from discord.ui.Modal is not supported in v1",
+   59
+  ],
+  [
+   "statement AsyncWith is not supported in v1",
    59
   ],
   [
@@ -265,7 +265,11 @@
    58
   ],
   [
-   "statement AsyncWith is not supported in v1",
+   "inheritance from discord.ui.Select is not supported in v1",
+   56
+  ],
+  [
+   "comprehensions with multiple generators are not supported",
    54
   ],
   [
@@ -273,15 +277,19 @@
    53
   ],
   [
+   "starred unpacking expression is unsupported",
+   52
+  ],
+  [
+   "f-string format spec `,` on a value whose type is not statically known is unsupported",
+   52
+  ],
+  [
    "import `discord` has no Rust mapping",
    51
   ],
   [
-   "starred unpacking expression is unsupported",
-   50
-  ],
-  [
-   "comprehensions with multiple generators are not supported",
+   "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)",
    47
   ],
   [
@@ -289,45 +297,37 @@
    47
   ],
   [
-   "method `items` has no rule",
-   46
-  ],
-  [
-   "f-string format spec `,` on a value whose type is not statically known is unsupported",
-   46
-  ],
-  [
-   "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)",
-   46
-  ],
-  [
    "inheritance from discord.ui.Button is not supported in v1",
    45
+  ],
+  [
+   "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)",
+   44
+  ],
+  [
+   "method `strip` has no rule",
+   43
   ],
   [
    "function `start_recruit` has unannotated parameter(s): interaction",
    43
   ],
   [
-   "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)",
-   43
-  ],
-  [
-   "method `strip` has no rule",
+   "inheritance from GamePanelView is not supported in v1",
    42
   ],
   [
-   "inheritance from GamePanelView is not supported in v1",
+   "method `convert` has no rule",
    42
   ]
  ],
  "worst_files": [
   {
    "file": "core/general/miq/miq_styles.py",
-   "total": 2770,
-   "full": 2521,
+   "total": 2771,
+   "full": 2524,
    "partial": 45,
-   "unsupported": 204
+   "unsupported": 202
   },
   {
    "file": "core/general/miq/miq_cards.py",
@@ -351,6 +351,13 @@
    "unsupported": 126
   },
   {
+   "file": "core/support/sns.py",
+   "total": 1647,
+   "full": 1483,
+   "partial": 40,
+   "unsupported": 124
+  },
+  {
    "file": "tests/test_luna_ai.py",
    "total": 3991,
    "full": 3705,
@@ -360,23 +367,16 @@
   {
    "file": "tests/test_miq_formats.py",
    "total": 3113,
-   "full": 2889,
-   "partial": 101,
+   "full": 2890,
+   "partial": 100,
    "unsupported": 123
-  },
-  {
-   "file": "core/support/sns.py",
-   "total": 1202,
-   "full": 1043,
-   "partial": 38,
-   "unsupported": 121
   },
   {
    "file": "tests/test_command_catalog.py",
    "total": 1437,
-   "full": 1241,
+   "full": 1244,
    "partial": 84,
-   "unsupported": 112
+   "unsupported": 109
   },
   {
    "file": "tests/test_seizon.py",
@@ -388,9 +388,9 @@
   {
    "file": "tests/test_support.py",
    "total": 1150,
-   "full": 942,
+   "full": 943,
    "partial": 106,
-   "unsupported": 102
+   "unsupported": 101
   },
   {
    "file": "tests/test_all_commands.py",
@@ -407,11 +407,11 @@
    "unsupported": 98
   },
   {
-   "file": "core/support/storage.py",
-   "total": 1259,
-   "full": 1128,
-   "partial": 37,
-   "unsupported": 94
+   "file": "core/general/miq/miq.py",
+   "total": 1761,
+   "full": 1579,
+   "partial": 91,
+   "unsupported": 91
   },
   {
    "file": "tests/test_nurupo_rta.py",
@@ -421,18 +421,18 @@
    "unsupported": 90
   },
   {
-   "file": "tests/test_sokunuke_rta_improvements.py",
-   "total": 1326,
-   "full": 1134,
-   "partial": 107,
-   "unsupported": 85
-  },
-  {
    "file": "tests/test_bump_rta_slowest.py",
    "total": 1132,
    "full": 1008,
    "partial": 40,
    "unsupported": 84
+  },
+  {
+   "file": "core/support/storage.py",
+   "total": 1297,
+   "full": 1171,
+   "partial": 43,
+   "unsupported": 83
   },
   {
    "file": "tests/test_errorhandler.py",
@@ -442,11 +442,25 @@
    "unsupported": 82
   },
   {
+   "file": "tests/test_sokunuke_rta_improvements.py",
+   "total": 1326,
+   "full": 1137,
+   "partial": 107,
+   "unsupported": 82
+  },
+  {
    "file": "api/app.py",
    "total": 773,
    "full": 626,
    "partial": 67,
    "unsupported": 80
+  },
+  {
+   "file": "core/game/clan/cog.py",
+   "total": 945,
+   "full": 850,
+   "partial": 17,
+   "unsupported": 78
   },
   {
    "file": "tests/test_chess_ai.py",
@@ -463,13 +477,6 @@
    "unsupported": 78
   },
   {
-   "file": "core/game/clan/cog.py",
-   "total": 882,
-   "full": 792,
-   "partial": 15,
-   "unsupported": 75
-  },
-  {
    "file": "core/game/hub/board_image.py",
    "total": 1084,
    "full": 991,
@@ -484,13 +491,6 @@
    "unsupported": 72
   },
   {
-   "file": "core/general/miq/miq.py",
-   "total": 1207,
-   "full": 1068,
-   "partial": 68,
-   "unsupported": 71
-  },
-  {
    "file": "core/support/server_analytics/render.py",
    "total": 1125,
    "full": 1013,
@@ -498,11 +498,18 @@
    "unsupported": 71
   },
   {
+   "file": "core/vc/music/restore.py",
+   "total": 867,
+   "full": 761,
+   "partial": 35,
+   "unsupported": 71
+  },
+  {
    "file": "core/support/quest.py",
-   "total": 1007,
-   "full": 910,
-   "partial": 29,
-   "unsupported": 68
+   "total": 1081,
+   "full": 981,
+   "partial": 31,
+   "unsupported": 69
   },
   {
    "file": "core/general/web_search.py",
@@ -512,13 +519,6 @@
    "unsupported": 67
   },
   {
-   "file": "core/game/shogi/cog.py",
-   "total": 675,
-   "full": 580,
-   "partial": 33,
-   "unsupported": 62
-  },
-  {
    "file": "core/general/exp/levelup.py",
    "total": 903,
    "full": 823,
@@ -526,10 +526,10 @@
    "unsupported": 62
   },
   {
-   "file": "keep_alive.py",
-   "total": 700,
-   "full": 577,
-   "partial": 61,
+   "file": "tests/test_nav_opt_game.py",
+   "total": 508,
+   "full": 417,
+   "partial": 29,
    "unsupported": 62
   }
  ]

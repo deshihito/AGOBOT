@@ -6,6 +6,36 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -140,6 +170,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -858,14 +980,540 @@ pub fn dodge_for(abilities: HashMap<String, i64>) -> i64 {
     __floordiv((abilities.get("敏捷").cloned().unwrap_or(50) as i64), 2)
 }
 
-// UNIMPLEMENTED: function `skill_table_for_pack` has unannotated parameter(s): pack (core/game/trpg/system.py:104:0)
+pub fn skill_table_for_pack(pack: &Value) -> HashMap<String, (String, i64)> {
+    let mut table = __data_CORE_SKILLS().clone();
+    for name in {
+        let __v = (__get_or(&pack, "remove_skills", serde_json::to_value(&(())).unwrap()));
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        table.remove(&name).map(|__v| Some(__v)).unwrap_or({
+            let _ = (());
+            None
+        });
+    }
+    for (name, spec) in __get_or(
+        &pack,
+        "extra_skills",
+        serde_json::Value::Object(vec![].into_iter().collect()),
+    )
+    .as_object()
+    .unwrap()
+    .iter()
+    {
+        table.insert(
+            name.to_string(),
+            {
+                let __v = (spec);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .collect::<Vec<_>>(),
+        );
+    }
+    table
+}
 
-// UNIMPLEMENTED: function `create_character` has unannotated parameter(s): pack (core/game/trpg/system.py:114:0)
+pub fn create_character(
+    name: String,
+    occupation: String,
+    background: String,
+    pack: &Value,
+    interest_skills: Vec<String>,
+    rng: Option<__XlateRandom>,
+    abilities: Option<HashMap<String, i64>>,
+) -> Value {
+    let mut table = skill_table_for_pack(pack);
+    let mut skills = table
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .filter_map(|__comp_item| {
+            let (skill, (_group, base)) = __comp_item.clone();
+            Some((skill, base))
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+    let mut occupation_skills = __get_or(
+        &__get_or(
+            &pack,
+            "occupations",
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ),
+        &occupation,
+        serde_json::Value::Array(vec![]),
+    );
+    for skill in {
+        let __v = (occupation_skills);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        if skills.contains(&skill) {
+            // UNIMPLEMENTED: assignment target is unsupported (core/game/trpg/system.py:130:12)
+        }
+    }
+    for skill in interest_skills {
+        if skills.contains(&skill) {
+            // UNIMPLEMENTED: assignment target is unsupported (core/game/trpg/system.py:133:12)
+        }
+    }
+    let mut rolled = if (abilities).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        abilities.clone().unwrap().clone()
+    } else {
+        roll_abilities(rng)
+    };
+    let mut max_hp = max_hp_for(rolled);
+    let mut character = serde_json::Value::Object(
+        vec![
+            (
+                ("name").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = (__xlate_slice_str(
+                            &{
+                                let __v = (name).clone();
+                                if !(__v).is_empty() {
+                                    __v
+                                } else {
+                                    "名無し".to_string()
+                                }
+                            }
+                            .trim()
+                            .to_string(),
+                            None,
+                            Some(32 as i64),
+                            None,
+                        ))
+                        .clone();
+                        if !(__v).is_empty() {
+                            __v
+                        } else {
+                            "名無し".to_string()
+                        }
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("occupation").to_string(),
+                serde_json::to_value(&(occupation)).unwrap(),
+            ),
+            (
+                ("background").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_str(
+                        &{
+                            let __v = (background).clone();
+                            if !(__v).is_empty() {
+                                __v
+                            } else {
+                                "".to_string()
+                            }
+                        },
+                        None,
+                        Some(200 as i64),
+                        None,
+                    )),
+                )
+                .unwrap(),
+            ),
+            (
+                ("pack_id").to_string(),
+                ((pack)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone())
+                .clone(),
+            ),
+            (
+                ("abilities").to_string(),
+                serde_json::to_value(&(rolled)).unwrap(),
+            ),
+            (
+                ("skills").to_string(),
+                serde_json::to_value(&(skills)).unwrap(),
+            ),
+            (
+                ("max_hp").to_string(),
+                serde_json::to_value(&(max_hp)).unwrap(),
+            ),
+            (("hp").to_string(), serde_json::to_value(&(max_hp)).unwrap()),
+            (
+                ("dodge").to_string(),
+                serde_json::to_value(&(dodge_for(rolled))).unwrap(),
+            ),
+            (
+                ("items").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = (__get_or(
+                            &pack,
+                            "starting_items",
+                            serde_json::to_value(&(())).unwrap(),
+                        ));
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .collect::<Vec<_>>()),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    if __truthy(&(__get(&pack, "mental"))) {
+        character["max_mental"] = serde_json::to_value(&(rolled.get("精神", 50) as i64)).unwrap();
+        character["mental"] = serde_json::to_value(
+            &((character)
+                .get("max_mental")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max_mental")))
+                .clone()),
+        )
+        .unwrap();
+    }
+    character
+}
 
-// UNIMPLEMENTED: function `abilities_text` has unannotated parameter(s): abilities (core/game/trpg/system.py:155:0)
+pub fn abilities_text(abilities: &Value) -> String {
+    ({
+        let __t = (ABILITIES);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+        ]
+        .into_iter()
+    }
+    .map(|name| {
+        format!(
+            "{}{}",
+            name,
+            __str_of(&__get_or(
+                &abilities,
+                name,
+                serde_json::to_value(&(0)).unwrap()
+            ))
+        )
+    }))
+    .collect::<Vec<_>>()
+    .join(" ")
+}
 
-// UNIMPLEMENTED: function `full_sheet_text` has unannotated parameter(s): character (core/game/trpg/system.py:160:0)
+pub fn full_sheet_text(character: &Value) -> String {
+    use crate::core::game::trpg::packs::get_pack;
+    let mut table = skill_table_for_pack(&(get_pack(__get_str(&character, "pack_id", ""))));
+    let mut groups: HashMap<String, Vec<(String, i64)>> = HashMap::new();
+    let mut group_of: HashMap<String, String> = table
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .filter_map(|__comp_item| {
+            let (name, (group, _base)) = __comp_item.clone();
+            Some((name, group))
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+    for (skill, value) in (character)
+        .get("skills")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "skills")))
+        .clone()
+        .as_object()
+        .unwrap()
+        .iter()
+    {
+        let mut group = group_of.get(skill).cloned().unwrap_or("その他".to_string());
+        groups
+            .entry(group)
+            .or_insert(vec![])
+            .clone()
+            .push((skill.to_string(), value));
+    }
+    let mut lines = vec![
+        format!(
+            "**{}**（{}）",
+            __str_of(
+                &(character)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            ),
+            __str_of(
+                &(character)
+                    .get("occupation")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "occupation")))
+                    .clone()
+            )
+        ),
+        format!(
+            "HP {}/{}　回避 {}",
+            __str_of(
+                &(character)
+                    .get("hp")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hp")))
+                    .clone()
+            ),
+            __str_of(
+                &(character)
+                    .get("max_hp")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max_hp")))
+                    .clone()
+            ),
+            __str_of(
+                &(character)
+                    .get("dodge")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dodge")))
+                    .clone()
+            )
+        ),
+    ];
+    if character.get("mental").is_some() {
+        lines.push(format!(
+            "精神 {}/{}",
+            __str_of(
+                &(character)
+                    .get("mental")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mental")))
+                    .clone()
+            ),
+            __str_of(
+                &(character)
+                    .get("max_mental")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max_mental")))
+                    .clone()
+            )
+        ));
+    }
+    lines.push(format!(
+        "能力: {}",
+        abilities_text(
+            &((character)
+                .get("abilities")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "abilities")))
+                .clone())
+        )
+    ));
+    lines.push("技能:".to_string());
+    for (group, skills) in groups.iter() {
+        let mut joined = (skills.iter().cloned().filter_map(|__comp_item| {
+            let (name, value) = __comp_item.clone();
+            Some(format!("{}{}", name, value))
+        }))
+        .collect::<Vec<_>>()
+        .join(" ");
+        lines.push(format!("　{}: {}", group, joined));
+    }
+    if __truthy(&(__get(&character, "items"))) {
+        lines.push(format!(
+            "{}{}",
+            "所持品: ",
+            (character)
+                .get("items")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items")))
+                .clone()
+                .join("、")
+        ));
+    }
+    if __truthy(&(__get(&character, "background"))) {
+        lines.push(format!(
+            "背景: {}",
+            __str_of(
+                &(character)
+                    .get("background")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "background")))
+                    .clone()
+            )
+        ));
+    }
+    lines.join("\n")
+}
 
-// UNIMPLEMENTED: function `sheet_text` has unannotated parameter(s): character (core/game/trpg/system.py:190:0)
+pub fn sheet_text(character: &Value) -> String {
+    let mut abilities = ((character)
+        .get("abilities")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "abilities")))
+        .clone()
+        .as_object()
+        .unwrap()
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<(String, serde_json::Value)>>()
+        .iter()
+        .cloned()
+        .filter_map(|__comp_item| {
+            let (k, v) = __comp_item.clone();
+            Some(format!("{}{}", k, __str_of(&v)))
+        }))
+    .collect::<Vec<_>>()
+    .join(" ");
+    let mut strong = __xlate_slice_vec(
+        &{
+            let mut __v = (character)
+                .get("skills")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "skills")))
+                .clone()
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .clone();
+            let __kf = |kv| -kv[1 as usize];
+            __v.sort_by(|__a, __b| {
+                __kf(__a)
+                    .partial_cmp(&__kf(__b))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            if false {
+                __v.reverse();
+            }
+            __v
+        },
+        None,
+        Some(6 as i64),
+        None,
+    );
+    let mut skills = (strong.iter().cloned().filter_map(|__comp_item| {
+        let (k, v) = __comp_item.clone();
+        Some(format!("{}{}", k, __str_of(&v)))
+    }))
+    .collect::<Vec<_>>()
+    .join(" ");
+    let mut lines = vec![
+        format!(
+            "**{}**（{}）",
+            __str_of(
+                &(character)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()
+            ),
+            __str_of(
+                &(character)
+                    .get("occupation")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "occupation")))
+                    .clone()
+            )
+        ),
+        format!(
+            "HP {}/{}　回避 {}",
+            __str_of(
+                &(character)
+                    .get("hp")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hp")))
+                    .clone()
+            ),
+            __str_of(
+                &(character)
+                    .get("max_hp")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max_hp")))
+                    .clone()
+            ),
+            __str_of(
+                &(character)
+                    .get("dodge")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dodge")))
+                    .clone()
+            )
+        ),
+        format!("能力: {}", abilities),
+        format!("主な技能: {}", skills),
+    ];
+    if character.get("mental").is_some() {
+        {
+            let __i = 2;
+            let __len = lines.len() as i64;
+            let __pos = if __i < 0 {
+                (__len + __i).max(0)
+            } else {
+                __i.min(__len)
+            };
+            lines.insert(
+                __pos as usize,
+                format!(
+                    "精神 {}/{}",
+                    __str_of(
+                        &(character)
+                            .get("mental")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mental")))
+                            .clone()
+                    ),
+                    __str_of(
+                        &(character)
+                            .get("max_mental")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "max_mental")
+                            ))
+                            .clone()
+                    )
+                ),
+            );
+        };
+    }
+    if __truthy(&(__get(&character, "items"))) {
+        lines.push(format!(
+            "{}{}",
+            "所持品: ",
+            (character)
+                .get("items")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items")))
+                .clone()
+                .join("、")
+        ));
+    }
+    if __truthy(&(__get(&character, "background"))) {
+        lines.push(__str_of(
+            &((character)
+                .get("background")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "background")))
+                .clone()),
+        ));
+    }
+    lines.join("\n")
+}
 
 fn main() {}

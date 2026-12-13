@@ -2,41 +2,10 @@
  "source": "tests/test_nav_opt_help.py",
  "from": "python",
  "to": "rust",
- "total": 95,
- "full": 89,
+ "total": 97,
+ "full": 96,
  "partial": 1,
- "unsupported": [
-  {
-   "src": "tests/test_nav_opt_help.py:23:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.help` has unresolved symbol(s): category_pages"
-  },
-  {
-   "src": "tests/test_nav_opt_help.py:28:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `category_pages` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nav_opt_help.py:34:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.help` has unresolved symbol(s): overview_embed"
-  },
-  {
-   "src": "tests/test_nav_opt_help.py:36:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `overview_embed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nav_opt_help.py:37:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "tests/test_nav_opt_help.py:12:23",

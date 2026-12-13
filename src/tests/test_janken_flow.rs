@@ -6507,27 +6507,131 @@ impl JudgeTest {
         __errs
     }
     pub fn test_two_players(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::game::janken::cog::judge(serde_json::Value::Object(
+                    vec![
+                        ((1).to_string(), serde_json::to_value(&("rock")).unwrap()),
+                        (
+                            (2).to_string(),
+                            serde_json::to_value(&("scissors")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )))
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::game::janken::cog::judge(serde_json::Value::Object(
+                    vec![
+                        ((1).to_string(), serde_json::to_value(&("rock")).unwrap()),
+                        ((2).to_string(), serde_json::to_value(&("paper")).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )))
+                .iter()
+                .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::game::janken::cog::judge(serde_json::Value::Object(
+                    vec![
+                        ((1).to_string(), serde_json::to_value(&("paper")).unwrap()),
+                        (
+                            (2).to_string(),
+                            serde_json::to_value(&("scissors")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )))
+                .iter()
+                .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_draws(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::game::janken::cog::judge(serde_json::Value::Object(
+                    vec![
+                        ((1).to_string(), serde_json::to_value(&("rock")).unwrap()),
+                        ((2).to_string(), serde_json::to_value(&("rock")).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )))
+                .iter()
+                .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::game::janken::cog::judge(serde_json::Value::Object(
+                    vec![
+                        ((1).to_string(), serde_json::to_value(&("rock")).unwrap()),
+                        ((2).to_string(), serde_json::to_value(&("paper")).unwrap()),
+                        (
+                            (3).to_string(),
+                            serde_json::to_value(&("scissors")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )))
+                .iter()
+                .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_multi_winners(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_sorted_of(__XlatePyVal::List(
+                (crate::core::game::janken::cog::judge(serde_json::Value::Object(
+                    vec![
+                        ((1).to_string(), serde_json::to_value(&("paper")).unwrap()),
+                        ((2).to_string(), serde_json::to_value(&("rock")).unwrap()),
+                        ((3).to_string(), serde_json::to_value(&("paper")).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )))
+                .iter()
+                .map(|__pyv_12| __xlate_py_from_json((__pyv_12)))
+                .collect(),
+            )),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((3) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_auto_hand(&mut self) {
@@ -6537,11 +6641,11 @@ impl JudgeTest {
                     .to_string(),
             ),
             {
-                let __pyt_1 = (crate::core::game::janken::cog::HANDS).clone();
+                let __pyt_14 = (crate::core::game::janken::cog::HANDS).clone();
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_1.0).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.1).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_14.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_14.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_14.2).to_string()),
                 ])
             },
             self.__base.long_message,
@@ -6559,41 +6663,41 @@ impl JudgeTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("janken").to_string()),
             {
-                let __pyt_3 = (crate::core::game::hub::party_ranking::KNOWN_GAMES).clone();
+                let __pyt_16 = (crate::core::game::hub::party_ranking::KNOWN_GAMES).clone();
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_3.0).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.1).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.2).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.3).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.4).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.5).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.6).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.7).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.8).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.9).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.10).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.11).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.12).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.13).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.14).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.15).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.16).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.17).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.18).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.19).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.20).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.21).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.22).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.23).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.24).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.25).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.26).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.27).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.28).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.29).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.30).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.31).to_string()),
-                    __XlatePyVal::Str((&__pyt_3.32).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.18).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.19).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.20).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.21).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.22).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.23).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.24).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.25).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.26).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.27).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.28).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.29).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.30).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.31).to_string()),
+                    __XlatePyVal::Str((&__pyt_16.32).to_string()),
                 ])
             },
             self.__base.long_message,
@@ -6803,7 +6907,7 @@ impl JankenFlowTest {
                 vec![__XlatePyVal::List(
                     ((texts.into_iter().map(|t| t.contains(&"あいこ"))).collect::<Vec<_>>())
                         .iter()
-                        .map(|__pyv_6| __XlatePyVal::Bool(*(__pyv_6)))
+                        .map(|__pyv_19| __XlatePyVal::Bool(*(__pyv_19)))
                         .collect(),
                 )],
             ),
@@ -6860,7 +6964,7 @@ impl JankenFlowTest {
                         .map(|t| t.contains(&"時間切れ")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_9| __XlatePyVal::Bool(*(__pyv_9)))
+                    .map(|__pyv_22| __XlatePyVal::Bool(*(__pyv_22)))
                     .collect(),
                 )],
             ),

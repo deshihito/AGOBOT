@@ -6249,7 +6249,7 @@ impl ZetaModokiDeepAITests {
                 .clone()),
         )
         .unwrap();
-        cog.chat_histories[123] = serde_json::to_value(&(vec![])).unwrap();
+        cog.chat_histories[123] = serde_json::Value::Array(vec![]);
         async fn empty_chat(args: Vec<Value>, kwargs: HashMap<String, Value>) -> String {
             "".to_string()
         }
@@ -6292,7 +6292,7 @@ impl ZetaModokiDeepAITests {
                 .clone()),
         )
         .unwrap();
-        cog.chat_histories[123] = serde_json::to_value(&(vec![])).unwrap();
+        cog.chat_histories[123] = serde_json::Value::Array(vec![]);
         async fn failing_chat(args: Vec<Value>, kwargs: HashMap<String, Value>) {
             __xlate_raise("RuntimeError", format!("{}", "temporary error"));
         }

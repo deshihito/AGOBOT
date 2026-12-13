@@ -3046,8 +3046,9 @@ pub use crate::core::general::miq::miq::_miq_split_units;
 pub use crate::core::general::miq::miq::_miq_unit_bases;
 pub use crate::core::general::miq::miq::_miq_unit_font;
 pub use crate::core::general::miq::miq::_miq_units_width;
+pub use crate::core::general::miq::miq::render_miq_frames;
 pub use crate::core::general::miq::miq::MIQ_GIF_MAX_FRAMES;
-// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_H, MIQ_NEW_H, MIQ_NEW_W, MIQ_W, _miq_draw_centered, _miq_draw_name_units, _miq_draw_units_line, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_wrap, render_miq_frames (core/general/miq/miq_styles.py:6:0)
+// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_H, MIQ_NEW_H, MIQ_NEW_W, MIQ_W, _miq_draw_centered, _miq_draw_name_units, _miq_draw_units_line, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_wrap (core/general/miq/miq_styles.py:6:0)
 
 pub fn render_miq_gif(
     avatar_bytes: Option<Vec<u8>>,
@@ -3059,7 +3060,7 @@ pub fn render_miq_gif(
 ) -> Vec<u8> {
     // PIL import (subset mapped)
     let mut src = _miq_open_avatar(avatar_bytes);
-    // UNIMPLEMENTED: annotated assignment `raw` has an unsupported type annotation (core/general/miq/miq_styles.py:21:4)
+    let mut raw: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut durs: Vec<i64> = Vec::<i64>::new();
     for (i, fr) in
         todo!("UNIMPLEMENTED: PIL ImageSequence.Iterator is unsupported (no proven rule)")
@@ -3073,7 +3074,7 @@ pub fn render_miq_gif(
         raw.push(fr.convert("RGBA").copy());
         durs.push((fr.info.get("duration", 80) || (80 != 0) as i64));
     }
-    if !(raw) {
+    if !(!(raw).is_empty()) {
         let (mut raw, mut durs) = (vec![src.convert("RGBA")], vec![100]);
     }
     let mut stride = std::cmp::max(
@@ -3081,7 +3082,7 @@ pub fn render_miq_gif(
         ((__truediv((((raw).len() as i64) as f64), (MIQ_GIF_MAX_FRAMES as f64)) as f64).ceil()
             as i64),
     );
-    let mut picked = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+    let mut picked = __xlate_slice_vec(&raw, None, None, Some(stride as i64));
     let mut picked_durs = {
         let __start = 0;
         let __stop = ((raw).len() as i64);

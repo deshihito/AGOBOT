@@ -2,9 +2,9 @@
  "source": "core/general/exp/exp.py",
  "from": "python",
  "to": "rust",
- "total": 292,
- "full": 259,
- "partial": 17,
+ "total": 507,
+ "full": 455,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/general/exp/exp.py:42:0",
@@ -31,10 +31,16 @@
    "reason": "function `_store_fetch` has unannotated parameter(s): store"
   },
   {
-   "src": "core/general/exp/exp.py:129:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _read_exp_file: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/exp/exp.py:132:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load` has no rule"
+  },
+  {
+   "src": "core/general/exp/exp.py:133:23",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/exp/exp.py:150:8",
@@ -61,16 +67,22 @@
    "reason": "method `fsync` has no rule"
   },
   {
-   "src": "core/general/exp/exp.py:155:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _exp_root: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/exp/exp.py:167:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load` has no rule"
   },
   {
-   "src": "core/general/exp/exp.py:182:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _exp_load: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/exp/exp.py:168:19",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/exp/exp.py:174:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/exp/exp.py:188:4",
@@ -79,16 +91,52 @@
    "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/general/exp/exp.py:201:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_merge_exp` has unannotated parameter(s): dst, src"
+   "src": "core/general/exp/exp.py:207:12",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment (`a = b = ...`) is unsupported"
   },
   {
-   "src": "core/general/exp/exp.py:222:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _exp_ensure: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/exp/exp.py:225:8",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment (`a = b = ...`) is unsupported"
+  },
+  {
+   "src": "core/general/exp/exp.py:228:8",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment (`a = b = ...`) is unsupported"
+  },
+  {
+   "src": "core/general/exp/exp.py:229:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "core/general/exp/exp.py:230:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "core/general/exp/exp.py:231:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "core/general/exp/exp.py:232:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "core/general/exp/exp.py:233:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
   },
   {
    "src": "core/general/exp/exp.py:264:0",
@@ -111,12 +159,6 @@
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
-   "src": "core/general/exp/exp.py:34:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_user_general_level` inferred from same-module call sites/defaults: user: Value"
-  },
-  {
    "src": "core/general/exp/exp.py:77:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -135,6 +177,24 @@
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
+   "src": "core/general/exp/exp.py:131:8",
+   "node": "With",
+   "rule": "py-with-open",
+   "reason": "with open(..., 'r') lowered to std::fs file handle"
+  },
+  {
+   "src": "core/general/exp/exp.py:137:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/general/exp/exp.py:141:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/general/exp/exp.py:146:4",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -147,16 +207,40 @@
    "reason": "with open(..., 'w') lowered to std::fs file handle"
   },
   {
-   "src": "core/general/exp/exp.py:237:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_grant_chat_exp` inferred from same-module call sites/defaults: user: Value"
+   "src": "core/general/exp/exp.py:166:16",
+   "node": "With",
+   "rule": "py-with-open",
+   "reason": "with open(..., 'r') lowered to std::fs file handle"
   },
   {
-   "src": "core/general/exp/exp.py:247:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_grant_vc_exp` inferred from same-module call sites/defaults: user: Value"
+   "src": "core/general/exp/exp.py:171:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/exp/exp.py:177:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/exp/exp.py:202:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/exp/exp.py:208:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/exp/exp.py:215:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

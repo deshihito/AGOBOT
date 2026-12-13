@@ -52,7 +52,7 @@
    "src": "core/vc/globalvc/entry.py:33:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): _room_to_dict, _room_from_dict, _persist_join, _room_members"
+   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): _room_from_dict, _persist_join"
   },
   {
    "src": "core/vc/globalvc/entry.py:34:0",
@@ -64,7 +64,7 @@
    "src": "core/vc/globalvc/entry.py:36:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): _text_link_to_dict, _restore_text_links"
+   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): _restore_text_links"
   },
   {
    "src": "core/vc/globalvc/entry.py:37:0",

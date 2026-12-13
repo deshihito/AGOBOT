@@ -34,7 +34,7 @@
    "src": "tests/test_panel_warps.py:133:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView, support_action_pages"
+   "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView"
   },
   {
    "src": "tests/test_panel_warps.py:136:12",

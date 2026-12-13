@@ -2,9 +2,9 @@
  "source": "core/game/clan/cog.py",
  "from": "python",
  "to": "rust",
- "total": 882,
- "full": 792,
- "partial": 15,
+ "total": 945,
+ "full": 850,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/game/clan/cog.py:25:0",
@@ -211,10 +211,16 @@
    "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/game/clan/cog.py:259:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/game/clan/cog.py:271:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:274:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_on_select` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/clan/cog.py:292:4",
@@ -241,10 +247,22 @@
    "reason": "function `regenerate` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/game/clan/cog.py:339:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/game/clan/cog.py:347:26",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:351:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/clan/cog.py:354:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_on_select` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/clan/cog.py:372:15",
@@ -511,6 +529,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/cog.py:265:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/clan/cog.py:345:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/game/clan/cog.py:385:12",

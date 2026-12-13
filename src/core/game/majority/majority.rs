@@ -7,6 +7,10 @@
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -15,6 +19,14 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::String(s) => !s.is_empty(),
         serde_json::Value::Array(a) => !a.is_empty(),
         serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
     }
 }
 #[derive(Debug, Clone)]
@@ -136,6 +148,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_unicode_normalize(__form: &str, __s: &str) -> String {
     use unicode_normalization::UnicodeNormalization;
@@ -363,7 +383,7 @@ pub fn normalize_answer(text: String) -> String {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct MajoritySession {
-    pub topics: Option<Value>,
+    pub topics: Vec<Value>,
     pub players: Value,
     pub index: i64,
     pub answers: Value,
@@ -372,42 +392,22 @@ pub struct MajoritySession {
 impl MajoritySession {
     pub fn __xlate_placeholder() -> Self {
         Self {
-            topics: None,
+            topics: Vec::new(),
             players: serde_json::Value::Null,
             index: 0i64,
             answers: serde_json::Value::Null,
             finished: false,
         }
     }
-    pub fn new(topics: Value) -> Self {
+    pub fn new(topics: Vec<Value>) -> Self {
         let mut __this = Self {
-            topics: None,
+            topics: Vec::new(),
             players: serde_json::Value::Null,
             index: 0i64,
             answers: serde_json::Value::Null,
             finished: false,
         };
-        __this.topics = Some(
-            serde_json::to_value(
-                &({
-                    let __v = (topics);
-                    let mut __items: Vec<Value> = Vec::new();
-                    if let Some(__o) = __v.as_object() {
-                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                    } else if let Some(__a) = __v.as_array() {
-                        __items = __a.clone();
-                    } else if let Some(__s) = __v.as_str() {
-                        __items = __s
-                            .chars()
-                            .map(|__c| Value::String(__c.to_string()))
-                            .collect();
-                    }
-                    __items.into_iter()
-                }
-                .collect::<Vec<_>>()),
-            )
-            .unwrap(),
-        );
+        __this.topics = topics.iter().cloned().collect::<Vec<_>>();
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.index = -1;
         __this.answers = serde_json::Value::Object(vec![].into_iter().collect());
@@ -433,7 +433,7 @@ impl MajoritySession {
             let __cmp_0 = self.index;
             (0 <= __cmp_0) && (__cmp_0 < ((self.topics).len() as i64))
         } {
-            return Some(self.topics[self.index as usize]);
+            return Some(__xlate_index(&self.topics, self.index as i64));
         }
         {
             None
@@ -480,14 +480,125 @@ impl MajoritySession {
         }
         .all(|uid| self.answers.get(&(*uid)).is_some())
     }
-    pub fn tally(&mut self) {
-        todo!("UNIMPLEMENTED: method `tally` return type annotation has no Rust equivalent")
+    pub fn tally(&mut self) -> Value {
+        let mut groups: Value = serde_json::Value::Object(vec![].into_iter().collect());
+        for (uid, raw) in self.answers.as_object().unwrap().iter() {
+            (groups)
+                .as_object_mut()
+                .unwrap()
+                .entry(normalize_answer(raw))
+                .or_insert(serde_json::Value::Array(vec![]))
+                .clone()
+                .push(uid);
+        }
+        let mut gained = serde_json::Value::Object(vec![].into_iter().collect());
+        for uid in {
+            let __v = (self.players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            let mut raw = __get(&self.answers, uid);
+            if raw.is_none() {
+                gained[uid] = serde_json::to_value(&(0)).unwrap();
+                continue;
+            }
+            let mut count = __len(
+                &(groups)
+                    .get(normalize_answer(raw).as_str())
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", normalize_answer(raw).as_str()))
+                    })
+                    .clone(),
+            );
+            let mut pts = if count >= 2 { count } else { 0 };
+            ((self.players)
+                .get((uid).as_str().unwrap_or(""))
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid)))
+                .clone())
+            .get("score")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "score")))
+            .clone() += pts;
+            gained[uid] = serde_json::to_value(&(pts)).unwrap();
+        }
+        serde_json::Value::Object(
+            vec![
+                (("groups").to_string(), (groups).clone()),
+                (("gained").to_string(), (gained).clone()),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
-    pub fn standings(&mut self) {
-        todo!("UNIMPLEMENTED: method `standings` return type annotation has no Rust equivalent")
+    pub fn standings(&mut self) -> Vec<Value> {
+        let mut rows = self
+            .players
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (uid, e) = __comp_item.clone();
+                Some((
+                    uid,
+                    (e).get("score")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "score")))
+                        .clone(),
+                ))
+            })
+            .collect::<Vec<_>>();
+        {
+            let mut __v = rows.clone();
+            let __kf = |r| (-r[1 as usize], r[0 as usize]);
+            __v.sort_by(|__a, __b| {
+                __kf(__a)
+                    .partial_cmp(&__kf(__b))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            if false {
+                __v.reverse();
+            }
+            __v
+        }
     }
-    pub fn winners(&mut self) {
-        todo!("UNIMPLEMENTED: method `winners` return type annotation has no Rust equivalent")
+    pub fn winners(&mut self) -> Vec<Value> {
+        let mut rows = self.standings();
+        if !(!(rows).is_empty())
+            || (__xlate_index(&rows, 0 as i64))
+                .get((1) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()
+                <= 0
+        {
+            return Vec::<serde_json::Value>::new();
+        }
+        let mut top = (__xlate_index(&rows, 0 as i64))
+            .get((1) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
+        rows.iter()
+            .filter_map(|__comp_item| {
+                let (uid, score) = __comp_item.clone();
+                if score == top {
+                    Some(uid)
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>()
     }
 }
 

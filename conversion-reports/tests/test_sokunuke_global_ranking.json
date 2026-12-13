@@ -3,39 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 340,
- "full": 296,
+ "full": 301,
  "partial": 27,
  "unsupported": [
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:25:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): _global_best_records"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:43:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_global_best_records` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:58:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_global_best_records` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:60:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_global_best_records` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:61:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_global_best_records` (no rule; not defined in this module)"
-  },
   {
    "src": "tests/test_sokunuke_global_ranking.py:75:33",
    "node": "Call",

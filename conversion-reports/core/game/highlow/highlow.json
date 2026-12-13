@@ -2,8 +2,8 @@
  "source": "core/game/highlow/highlow.py",
  "from": "python",
  "to": "rust",
- "total": 142,
- "full": 134,
+ "total": 151,
+ "full": 144,
  "partial": 4,
  "unsupported": [
   {
@@ -13,22 +13,16 @@
    "reason": "function `card_label` has unannotated parameter(s): card"
   },
   {
-   "src": "core/game/highlow/highlow.py:27:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function new_deck: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/highlow/highlow.py:28:11",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
   },
   {
-   "src": "core/game/highlow/highlow.py:39:23",
+   "src": "core/game/highlow/highlow.py:29:4",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "core/game/highlow/highlow.py:60:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
+   "reason": "method `shuffle` has no rule"
   }
  ],
  "partial_notes": [

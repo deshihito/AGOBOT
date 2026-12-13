@@ -1639,39 +1639,109 @@ impl KVStore {
             (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         }
     }
-    // UNIMPLEMENTED: function _read_file: return type annotation has no Rust equivalent in v1 (core/support/storage.py:318:4)
-    // UNIMPLEMENTED: function `_write_file` has unannotated parameter(s): data (core/support/storage.py:329:4)
+    pub fn _read_file(&self) -> Value {
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (core/support/storage.py:319:8)
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            data
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    }
+    pub fn _write_file(&self, data: &Value) {
+        let mut folder = std::path::Path::new(&__xlate_abspath(&self.path))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_17: Option<()> = None;
+            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_16 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    let (mut fd, mut tmp) =
+                        __xlate_mkstemp(Some(".json"), Some(".bot_kv_"), Some(&*folder), false);
+                    // UNIMPLEMENTED: `with` context manager is unsupported (core/support/storage.py:333:12)
+                    std::fs::rename(&tmp, &self.path).unwrap();
+                    None
+                }));
+            match __try_res_16 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_17 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "OSError") {
+                            let __h_res_19 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "保存ファイルに書けませんでした: {}",
+                                        self.path
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_19 {
+                                Ok(__hr) => {
+                                    __try_ret_17 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_18 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_18 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_18 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_17 {
+                return;
+            }
+        }
+    }
     pub fn load_local(&self) -> Value {
-        let __lock_16 = {
+        let __lock_20 = {
             let __l = (_lock_for(self.path)).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut section = self._read_file().get(self.namespace);
-        drop(__lock_16);
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            dict(section)
+        let mut section = __get(&self._read_file(), &self.namespace);
+        drop(__lock_20);
+        if (section.is_object()) {
+            serde_json::to_value(&(section)).unwrap_or(serde_json::Value::Null)
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
         }
     }
     // UNIMPLEMENTED: function `_update_local` has unannotated parameter(s): change (core/support/storage.py:344:4)
     pub fn _load_pending(&self) -> Value {
-        let __lock_17 = {
+        let __lock_21 = {
             let __l = (_lock_for(self.path)).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
         let mut data = self._read_file();
-        drop(__lock_17);
-        let mut group = data.get(PENDING_SECTION);
-        let mut raw = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            group.get(self.namespace)
+        drop(__lock_21);
+        let mut group = __get(&data, PENDING_SECTION);
+        let mut raw = if (group.is_object()) {
+            Some((__get(&group, &self.namespace)).clone())
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         let mut pending: Value = serde_json::Value::Object(vec![].into_iter().collect());
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        if (raw).as_ref().map_or(false, |__v| (__v.is_object())) {
             for (key, item) in raw.iter() {
                 if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
                     continue;
@@ -1706,28 +1776,32 @@ impl KVStore {
         pending
     }
     pub fn _persist_pending(&self) {
-        let __lock_18 = {
+        let __lock_22 = {
             let __l = (_lock_for(self.path)).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
         let mut data = self._read_file();
-        let mut group = data.get(PENDING_SECTION);
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        let mut group = __get(&data, PENDING_SECTION);
+        if !(group.is_object()) {
             group = serde_json::Value::Object(vec![].into_iter().collect());
         }
         if __truthy(&(self._pending)) {
-            // UNIMPLEMENTED: assignment target is unsupported (core/support/storage.py:380:16)
+            group[self.namespace] = serde_json::to_value(&(self._pending)).unwrap();
         } else {
             group.pop(self.namespace, ());
         }
-        if group {
-            // UNIMPLEMENTED: assignment target is unsupported (core/support/storage.py:384:16)
+        if __truthy(&(group)) {
+            data[PENDING_SECTION] = serde_json::to_value(&(group)).unwrap();
         } else {
-            data.pop(PENDING_SECTION, ());
+            (data)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&(PENDING_SECTION).to_string())
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
         }
-        self._write_file(data);
-        drop(__lock_18);
+        self._write_file(&(data));
+        drop(__lock_22);
     }
     pub fn _record_pending(&self, key: String, item: &Value) -> bool {
         if self.client.is_none() && !(__truthy(&(self._pending))) {
@@ -1757,9 +1831,9 @@ impl KVStore {
             let mut versions = self._local_versions.clone();
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_20: Option<Value> = None;
-                let mut __try_pend_21: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_19 = __xlate_catch_future((async || -> Option<Value> {
+                let mut __try_ret_24: Option<Value> = None;
+                let mut __try_pend_25: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_23 = __xlate_catch_future((async || -> Option<Value> {
                     let mut result: Value = serde_json::Value::Object(vec![].into_iter().collect());
                     let mut start = 0;
                     while true {
@@ -1797,12 +1871,12 @@ impl KVStore {
                     None
                 })())
                 .await;
-                match __try_res_19 {
+                match __try_res_23 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_20 = __r;
+                            __try_ret_24 = __r;
                         } else {
-                            let __else_res_22 = __xlate_catch_future((async || -> Option<Value> {
+                            let __else_res_26 = __xlate_catch_future((async || -> Option<Value> {
                                 let mut merged = dict(result);
                                 for pending in { let __t = ((snapshot, self._pending)); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
                                     for (key, item) in pending.as_object().unwrap().iter() {
@@ -1834,12 +1908,12 @@ impl KVStore {
                                 return Some(merged);
                                 None
                             })()).await;
-                            match __else_res_22 {
+                            match __else_res_26 {
                                 Ok(__er) => {
-                                    __try_ret_20 = __er;
+                                    __try_ret_24 = __er;
                                 }
                                 Err(__ep) => {
-                                    __try_pend_21 = Some(__ep);
+                                    __try_pend_25 = Some(__ep);
                                 }
                             }
                         }
@@ -1848,33 +1922,33 @@ impl KVStore {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_23 = std::panic::catch_unwind(
+                                let __h_res_27 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<Value> {
                                         let error: String = __exc.msg.clone();
                                         self._remote_failed("読み込み".to_string(), error);
                                         None
                                     }),
                                 );
-                                match __h_res_23 {
+                                match __h_res_27 {
                                     Ok(__hr) => {
-                                        __try_ret_20 = __hr;
+                                        __try_ret_24 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_21 = Some(__hp);
+                                        __try_pend_25 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_21 = Some(__payload);
+                                __try_pend_25 = Some(__payload);
                             }
                         } else {
-                            __try_pend_21 = Some(__payload);
+                            __try_pend_25 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_21 {
+                if let Some(__p) = __try_pend_25 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_20 {
+                if let Some(__v) = __try_ret_24 {
                     return __v;
                 }
             }
@@ -1944,9 +2018,9 @@ impl KVStore {
             let mut version = self._local_versions.get(&key).cloned().unwrap_or(0);
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_25: Option<Value> = None;
-                let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_24 = __xlate_catch_future((async || -> Option<Value> {
+                let mut __try_ret_29: Option<Value> = None;
+                let mut __try_pend_30: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_28 = __xlate_catch_future((async || -> Option<Value> {
                     let mut response = (self._run(|| {
                         self.client
                             .table(TABLE)
@@ -1973,12 +2047,12 @@ impl KVStore {
                     None
                 })())
                 .await;
-                match __try_res_24 {
+                match __try_res_28 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_25 = __r;
+                            __try_ret_29 = __r;
                         } else {
-                            let __else_res_27 = __xlate_catch_future((async || -> Option<Value> {
+                            let __else_res_31 = __xlate_catch_future((async || -> Option<Value> {
                                 self._remote_recovered("読み込み".to_string());
                                 let mut found = rows;
                                 let mut value = if found { todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type").get("value") } else { () };
@@ -2003,12 +2077,12 @@ impl KVStore {
                                 return Some(if found { value } else { () });
                                 None
                             })()).await;
-                            match __else_res_27 {
+                            match __else_res_31 {
                                 Ok(__er) => {
-                                    __try_ret_25 = __er;
+                                    __try_ret_29 = __er;
                                 }
                                 Err(__ep) => {
-                                    __try_pend_26 = Some(__ep);
+                                    __try_pend_30 = Some(__ep);
                                 }
                             }
                         }
@@ -2017,33 +2091,33 @@ impl KVStore {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_28 = std::panic::catch_unwind(
+                                let __h_res_32 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<Value> {
                                         let error: String = __exc.msg.clone();
                                         self._remote_failed("読み込み".to_string(), error);
                                         None
                                     }),
                                 );
-                                match __h_res_28 {
+                                match __h_res_32 {
                                     Ok(__hr) => {
-                                        __try_ret_25 = __hr;
+                                        __try_ret_29 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_26 = Some(__hp);
+                                        __try_pend_30 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_26 = Some(__payload);
+                                __try_pend_30 = Some(__payload);
                             }
                         } else {
-                            __try_pend_26 = Some(__payload);
+                            __try_pend_30 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_26 {
+                if let Some(__p) = __try_pend_30 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_25 {
+                if let Some(__v) = __try_ret_29 {
                     return __v;
                 }
             }
@@ -2065,17 +2139,17 @@ impl KVStore {
             }
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_30: Option<()> = None;
-                let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_34: Option<()> = None;
+                let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_33 = __xlate_catch_future((async || -> Option<()> {
                     (self._upsert_remote(key, value)).await;
                     None
                 })())
                 .await;
-                match __try_res_29 {
+                match __try_res_33 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_30 = __r;
+                            __try_ret_34 = __r;
                         } else {
                         }
                     }
@@ -2083,7 +2157,7 @@ impl KVStore {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_32 = std::panic::catch_unwind(
+                                let __h_res_36 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         let error: String = __exc.msg.clone();
                                         self._remote_failed("保存".to_string(), error);
@@ -2091,26 +2165,26 @@ impl KVStore {
                                         None
                                     }),
                                 );
-                                match __h_res_32 {
+                                match __h_res_36 {
                                     Ok(__hr) => {
-                                        __try_ret_30 = __hr;
+                                        __try_ret_34 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_31 = Some(__hp);
+                                        __try_pend_35 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_31 = Some(__payload);
+                                __try_pend_35 = Some(__payload);
                             }
                         } else {
-                            __try_pend_31 = Some(__payload);
+                            __try_pend_35 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_31 {
+                if let Some(__p) = __try_pend_35 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_30 {
+                if let Some(__v) = __try_ret_34 {
                     return;
                 }
             }
@@ -2149,17 +2223,17 @@ impl KVStore {
             }
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_34: Option<()> = None;
-                let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_33 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_38: Option<()> = None;
+                let mut __try_pend_39: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_37 = __xlate_catch_future((async || -> Option<()> {
                     (self._delete_remote(key)).await;
                     None
                 })())
                 .await;
-                match __try_res_33 {
+                match __try_res_37 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_34 = __r;
+                            __try_ret_38 = __r;
                         } else {
                         }
                     }
@@ -2167,7 +2241,7 @@ impl KVStore {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_36 = std::panic::catch_unwind(
+                                let __h_res_40 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         let error: String = __exc.msg.clone();
                                         self._remote_failed("削除".to_string(), error);
@@ -2175,26 +2249,26 @@ impl KVStore {
                                         None
                                     }),
                                 );
-                                match __h_res_36 {
+                                match __h_res_40 {
                                     Ok(__hr) => {
-                                        __try_ret_34 = __hr;
+                                        __try_ret_38 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_35 = Some(__hp);
+                                        __try_pend_39 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_35 = Some(__payload);
+                                __try_pend_39 = Some(__payload);
                             }
                         } else {
-                            __try_pend_35 = Some(__payload);
+                            __try_pend_39 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_35 {
+                if let Some(__p) = __try_pend_39 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_34 {
+                if let Some(__v) = __try_ret_38 {
                     return;
                 }
             }

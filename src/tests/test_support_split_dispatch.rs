@@ -6994,21 +6994,57 @@ impl PresetUnitTest {
             .collect(),
         );
         let mut panel = SnsNotifyPanel::new((), settings, (), "x", false);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (panel
+                    .visible_subs()
+                    .iter()
+                    .map(|s| {
+                        (*s).get("platform")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "platform"))
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_25| __xlate_py_from_json((__pyv_25)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("x").to_string())]),
+            self.__base.long_message,
+            None,
         );
         let mut live = SnsNotifyPanel::new((), settings, (), (), true);
         __xlate_assert_eq(
             match &(live.platform) {
-                Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()),
+                Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("youtube").to_string()),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (live
+                    .visible_subs()
+                    .iter()
+                    .map(|s| {
+                        (*s).get("platform")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "platform"))
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("youtube").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
 }

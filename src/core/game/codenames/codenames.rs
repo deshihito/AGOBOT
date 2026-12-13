@@ -1154,17 +1154,75 @@ impl CodenamesGame {
         self.guesses_left = count + 1;
         self.last_hint = (word.trim().to_string(), count);
     }
-    pub fn guess<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `guess` return type annotation has no Rust equivalent")
+    pub fn guess(&mut self, team: String, index: i64) -> Value {
+        if self.phase.as_str() != "guess" || team != self.turn {
+            __xlate_raise("ValueError", format!("{}", "今は選べる状態ではありません"));
+        }
+        if !({
+            let __cmp_0 = index;
+            (0 <= __cmp_0) && (__cmp_0 < BOARD_SIZE)
+        }) || __xlate_index(&self.revealed, index as i64)
+        {
+            __xlate_raise("ValueError", format!("{}", "その単語は選べません"));
+        }
+        self.revealed[index as usize] = true;
+        let mut kind = self.key[index as usize];
+        let mut event = serde_json::Value::Object(
+            vec![
+                (
+                    ("index").to_string(),
+                    serde_json::to_value(&(index)).unwrap(),
+                ),
+                (("word").to_string(), (self.words[index as usize]).clone()),
+                (("kind").to_string(), (kind).clone()),
+                (
+                    ("turn_end").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (("winner").to_string(), serde_json::to_value(&(())).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        if kind.as_str() == Some("assassin") {
+            self.winner = Some(serde_json::to_value(&(other_team(team))).unwrap());
+            self.loser_reason = "assassin".to_string();
+            self.phase = "done".to_string();
+            event["winner"] = serde_json::to_value(&(self.winner)).unwrap();
+            return event;
+        }
+        for t in {
+            let __t = (TEAMS);
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            if self.remaining(t.to_string()) == 0 {
+                self.winner = Some(serde_json::to_value(&(t)).unwrap());
+                self.phase = "done".to_string();
+                event["winner"] = serde_json::to_value(&(t)).unwrap();
+                return event;
+            }
+        }
+        if kind.as_str() == Some(team.as_str()) {
+            self.guesses_left -= 1;
+            if self.guesses_left <= 0 {
+                self._end_turn(&(event));
+            }
+        } else {
+            self._end_turn(&(event));
+        }
+        event
     }
     pub fn pass_turn(&mut self, team: String) {
         if self.phase.as_str() != "guess" || team != self.turn {
             __xlate_raise("ValueError", format!("{}", "今はパスできません"));
         }
-        self._end_turn(serde_json::Value::Object(vec![].into_iter().collect()));
+        self._end_turn(&(serde_json::Value::Object(vec![].into_iter().collect())));
     }
-    pub fn _end_turn<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_end_turn` has unannotated parameter `event`")
+    pub fn _end_turn(&mut self, mut event: &Value) {
+        self.turn = other_team(self.turn);
+        self.phase = "hint".to_string();
+        self.guesses_left = 0;
+        event["turn_end"] = serde_json::to_value(&(true)).unwrap();
     }
 }
 

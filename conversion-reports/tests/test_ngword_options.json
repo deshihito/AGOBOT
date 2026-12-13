@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 324,
  "full": 295,
- "partial": 15,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_ngword_options.py:8:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `game_fakes` has unresolved symbol(s): choose, fast_time, press, real_sleep"
-  },
-  {
-   "src": "tests/test_ngword_options.py:48:58",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   },
   {
    "src": "tests/test_ngword_options.py:50:8",

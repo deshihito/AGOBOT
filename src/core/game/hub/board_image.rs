@@ -1661,11 +1661,7 @@ pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
         .cloned()
         .map(|r| {
             (__get_or(&r, "stack", serde_json::to_value(&(0)).unwrap()) as i64)
-                + __len(&__get_or(
-                    &r,
-                    "flipped",
-                    serde_json::to_value(&(vec![])).unwrap(),
-                ))
+                + __len(&__get_or(&r, "flipped", serde_json::Value::Array(vec![])))
         })
         .iter()
         .cloned()
@@ -1707,7 +1703,7 @@ pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
         let mut x = PAD + label_w;
         let mut cy = y + __floordiv(row_h, 2);
         for kind in {
-            let __v = (__get_or(&row, "flipped", serde_json::to_value(&(vec![])).unwrap()));
+            let __v = (__get_or(&row, "flipped", serde_json::Value::Array(vec![])));
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();

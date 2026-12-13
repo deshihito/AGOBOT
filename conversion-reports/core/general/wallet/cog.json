@@ -2,9 +2,9 @@
  "source": "core/general/wallet/cog.py",
  "from": "python",
  "to": "rust",
- "total": 220,
- "full": 167,
- "partial": 18,
+ "total": 335,
+ "full": 274,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/general/wallet/cog.py:10:0",
@@ -25,16 +25,34 @@
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, fmt_int, render_leaderboard_png"
   },
   {
-   "src": "core/general/wallet/cog.py:37:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function fetch_all_balances: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/wallet/cog.py:42:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
   },
   {
-   "src": "core/general/wallet/cog.py:53:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `compute_asset_ranking` has unannotated parameter(s): balances, token_balances"
+   "src": "core/general/wallet/cog.py:42:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/general/wallet/cog.py:42:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `range` has no rule"
+  },
+  {
+   "src": "core/general/wallet/cog.py:42:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/general/wallet/cog.py:47:48",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/wallet/cog.py:89:0",
@@ -277,6 +295,36 @@
    "node": "Call",
    "rule": "py-builtin-object",
    "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "core/general/wallet/cog.py:39:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/wallet/cog.py:46:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/wallet/cog.py:61:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/wallet/cog.py:61:31",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/wallet/cog.py:63:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/general/wallet/cog.py:140:12",

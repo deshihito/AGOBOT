@@ -3599,7 +3599,7 @@ pub struct NGGame {
     pub guild_id: i64,
     pub host_id: i64,
     pub players: Value,
-    pub words: Option<Value>,
+    pub words: Value,
     pub out: Vec<Value>,
     pub phase: String,
 }
@@ -3613,7 +3613,7 @@ impl NGGame {
             guild_id: 0i64,
             host_id: 0i64,
             players: serde_json::Value::Null,
-            words: None,
+            words: serde_json::Value::Null,
             out: Vec::new(),
             phase: String::new(),
         }
@@ -3627,7 +3627,7 @@ impl NGGame {
             guild_id: 0i64,
             host_id: 0i64,
             players: serde_json::Value::Null,
-            words: None,
+            words: serde_json::Value::Null,
             out: Vec::new(),
             phase: String::new(),
         };
@@ -3646,7 +3646,7 @@ impl NGGame {
         __this.guild_id = guild_id;
         __this.host_id = host_id;
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.words = Some(serde_json::Value::Object(vec![].into_iter().collect()));
+        __this.words = serde_json::Value::Object(vec![].into_iter().collect());
         __this.out = Vec::<serde_json::Value>::new();
         __this.phase = "recruit".to_string();
         __this
@@ -3684,31 +3684,29 @@ impl NGGame {
                 .collect::<Vec<_>>()
         };
         let mut picked = rng.sample(&pool, __len(&self.players));
-        self.words = Some(
-            serde_json::to_value(
-                &({
-                    let __v = (self.players);
-                    let mut __items: Vec<Value> = Vec::new();
-                    if let Some(__o) = __v.as_object() {
-                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                    } else if let Some(__a) = __v.as_array() {
-                        __items = __a.clone();
-                    } else if let Some(__s) = __v.as_str() {
-                        __items = __s
-                            .chars()
-                            .map(|__c| Value::String(__c.to_string()))
-                            .collect();
-                    }
-                    __items.into_iter()
+        self.words = serde_json::to_value(
+            &({
+                let __v = (self.players);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
                 }
-                .zip(picked.iter())
-                .map(|(__a, __b)| (__a.clone(), __b.clone()))
-                .collect::<Vec<_>>()
-                .into_iter()
-                .collect::<std::collections::HashMap<_, _>>()),
-            )
-            .unwrap(),
-        );
+                __items.into_iter()
+            }
+            .zip(picked.iter())
+            .map(|(__a, __b)| (__a.clone(), __b.clone()))
+            .collect::<Vec<_>>()
+            .into_iter()
+            .collect::<std::collections::HashMap<_, _>>()),
+        )
+        .unwrap();
     }
 }
 

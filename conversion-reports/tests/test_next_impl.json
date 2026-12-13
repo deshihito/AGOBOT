@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 2758,
- "full": 2574,
+ "full": 2575,
  "partial": 139,
  "unsupported": [
-  {
-   "src": "tests/test_next_impl.py:42:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.wallet.cog` has unresolved symbol(s): compute_asset_ranking"
-  },
   {
    "src": "tests/test_next_impl.py:44:0",
    "node": "Import",

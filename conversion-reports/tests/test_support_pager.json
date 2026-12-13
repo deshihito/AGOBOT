@@ -10,7 +10,7 @@
    "src": "tests/test_support_pager.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView, support_action_pages"
+   "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView"
   },
   {
    "src": "tests/test_support_pager.py:34:0",

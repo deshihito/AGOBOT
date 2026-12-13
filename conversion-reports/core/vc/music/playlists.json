@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 164,
- "full": 116,
+ "full": 117,
  "partial": 21,
  "unsupported": [
   {
@@ -83,12 +83,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
-  },
-  {
-   "src": "core/vc/music/playlists.py:34:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
   },
   {
    "src": "core/vc/music/playlists.py:35:0",

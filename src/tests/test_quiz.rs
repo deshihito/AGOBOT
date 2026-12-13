@@ -122,15 +122,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
-    }
-    __chars[__i as usize].to_string()
-}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -6513,7 +6504,7 @@ impl BankTest {
                 vec![__XlatePyVal::List(
                     (picked)
                         .iter()
-                        .map(|__pyv_27| __XlatePyVal::Str((__pyv_27).to_string()))
+                        .map(|__pyv_27| __xlate_py_from_json((__pyv_27)))
                         .collect(),
                 )],
             ),
@@ -6534,7 +6525,7 @@ impl BankTest {
         for q in picked {
             __xlate_assert_in(
                 __xlate_py_subscript(
-                    __XlatePyVal::Str((q).to_string()),
+                    __xlate_py_from_json(&(q)),
                     __XlatePyVal::Str(("q").to_string()),
                 ),
                 __XlatePyVal::Set(
@@ -6560,7 +6551,10 @@ impl BankTest {
                         .find(|(__k, _)| *__k == "q")
                         .map(|(_, __v)| *__v)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "q")))
-                        == __xlate_str_index(&q, "q" as i64)
+                        == (q)
+                            .get("q")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "q")))
+                            .clone()
                 })
                 .map(|o| o)
                 .iter()
@@ -6570,11 +6564,11 @@ impl BankTest {
             __xlate_assert_eq(
                 __xlate_py_subscript(
                     __xlate_py_subscript(
-                        __XlatePyVal::Str((q).to_string()),
+                        __xlate_py_from_json(&(q)),
                         __XlatePyVal::Str(("choices").to_string()),
                     ),
                     __xlate_py_subscript(
-                        __XlatePyVal::Str((q).to_string()),
+                        __xlate_py_from_json(&(q)),
                         __XlatePyVal::Str(("answer").to_string()),
                     ),
                 ),
@@ -6615,7 +6609,7 @@ impl BankTest {
             );
             __xlate_assert_eq(
                 __xlate_py_sorted_of(__xlate_py_subscript(
-                    __XlatePyVal::Str((q).to_string()),
+                    __xlate_py_from_json(&(q)),
                     __XlatePyVal::Str(("choices").to_string()),
                 )),
                 __xlate_py_sorted_of(__xlate_py_subscript(
@@ -6864,15 +6858,51 @@ impl SessionTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (s.winners())
+                    .iter()
+                    .map(|__pyv_57| __xlate_py_from_json((__pyv_57)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
         );
         let mut rows = s.standings();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __XlatePyVal::List(
+                        (rows)
+                            .iter()
+                            .map(|__pyv_61| __xlate_py_from_json((__pyv_61)))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                __XlatePyVal::Int((0) as i128),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __XlatePyVal::List(
+                        (rows)
+                            .iter()
+                            .map(|__pyv_65| __xlate_py_from_json((__pyv_65)))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                __XlatePyVal::Int((1) as i128),
+            ),
+            __XlatePyVal::Int((260) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_late_joiner_scores_from_next_answers(&mut self) {
@@ -6897,7 +6927,26 @@ impl SessionTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Int((9) as i128),
+            __XlatePyVal::List(
+                (s.standings()
+                    .iter()
+                    .map(|r| {
+                        (*r).get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_67| __xlate_py_from_json((__pyv_67)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_unanswered_resets_streak(&mut self) {
         let mut s = self.make_session();

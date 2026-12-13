@@ -14,6 +14,10 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -1251,8 +1255,79 @@ impl CipherGame {
         }
         true
     }
-    pub fn resolve_round(&mut self) {
-        todo!("UNIMPLEMENTED: method `resolve_round` return type annotation has no Rust equivalent")
+    pub fn resolve_round(&mut self) -> Value {
+        if self.phase.as_str() != "guesses" {
+            return serde_json::Value::Object(vec![].into_iter().collect());
+        }
+        let mut events = serde_json::Value::Object(vec![].into_iter().collect());
+        for team in {
+            let __t = ((0, 1));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            let mut opp = 1 - team;
+            let mut intercepted =
+                self.round_index > 0 && __get(&self.intercepts, opp) == self.codes[team as usize];
+            if intercepted {
+                __xlate_index(&self.intercept_tokens, opp as i64) += 1;
+            }
+            let mut decoded = __get(&self.decodes, team) == self.codes[team as usize];
+            if !(decoded) {
+                __xlate_index(&self.miscom_tokens, team as i64) += 1;
+            }
+            self.history
+                .get(&team)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", team)))
+                .clone()
+                .push(serde_json::Value::Object(
+                    vec![
+                        (("code").to_string(), (self.codes[team as usize]).clone()),
+                        (
+                            ("hints").to_string(),
+                            serde_json::to_value(
+                                &(self
+                                    .hints
+                                    .get(&team)
+                                    .cloned()
+                                    .unwrap_or(vec![])
+                                    .iter()
+                                    .cloned()
+                                    .collect::<Vec<_>>()),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("intercepted").to_string(),
+                            serde_json::to_value(&(intercepted)).unwrap(),
+                        ),
+                        (
+                            ("decoded").to_string(),
+                            serde_json::to_value(&(decoded)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ));
+            events[team] = serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("intercepted").to_string(),
+                            serde_json::to_value(&(intercepted)).unwrap(),
+                        ),
+                        (
+                            ("decoded").to_string(),
+                            serde_json::to_value(&(decoded)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap();
+        }
+        self.phase = "resolved".to_string();
+        self._check_end();
+        events
     }
     pub fn _team_lost(&mut self, team: i64) -> bool {
         __xlate_index(&self.miscom_tokens, team as i64) >= LOSE_TOKENS

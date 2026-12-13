@@ -6769,7 +6769,7 @@ impl FakeTextChannel {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
     pub async fn _edit(&mut self, kwargs: HashMap<String, Value>) {
-        ()
+        let _ = ();
     }
     pub fn text(&mut self) -> String {
         (self.sent.into_iter().map(|x| format!("{}", x)))

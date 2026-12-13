@@ -2,28 +2,10 @@
  "source": "core/game/trpg/gm.py",
  "from": "python",
  "to": "rust",
- "total": 129,
- "full": 113,
- "partial": 10,
+ "total": 246,
+ "full": 229,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "core/game/trpg/gm.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.trpg.packs` has unresolved symbol(s): get_pack"
-  },
-  {
-   "src": "core/game/trpg/gm.py:74:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_scenario_context` has unannotated parameter(s): pack"
-  },
-  {
-   "src": "core/game/trpg/gm.py:91:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function generate_scenario: return type annotation has no Rust equivalent in v1"
-  },
   {
    "src": "core/game/trpg/gm.py:113:0",
    "node": "Function",
@@ -91,6 +73,30 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/trpg/gm.py:81:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/trpg/gm.py:82:12",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/trpg/gm.py:103:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/game/trpg/gm.py:104:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   }
  ],
  "llm_filled": 0,

@@ -973,7 +973,64 @@ pub fn _label(action: &Value) -> String {
     )
 }
 
-// UNIMPLEMENTED: function `_build_payload` has unannotated parameter(s): state (core/game/hub/autoplay.py:64:0)
+pub fn _build_payload(state: &Value, legal_actions: Vec<Value>, instructions: String) -> Value {
+    let mut options = (legal_actions
+        .iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .filter_map(|__comp_item| {
+            let (i, a) = __comp_item.clone();
+            Some(format!("{}: {}", i, _label(&(a))))
+        }))
+    .collect::<Vec<_>>()
+    .join("\n");
+    let mut text = format!("{}\n次の選択肢から 1 つだけ選び、選択肢の文字列そのもの（または番号）だけを答えてください。\n{}", instructions, options);
+    serde_json::Value::Object(
+        vec![
+            (
+                ("state").to_string(),
+                serde_json::to_value(
+                    &(serde_json::to_string(&todo!(
+                        "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
+                    ))
+                    .unwrap()),
+                )
+                .unwrap(),
+            ),
+            (
+                ("questions").to_string(),
+                (serde_json::Value::Object(
+                    vec![(
+                        (QUESTION_KEY).to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("type").to_string(),
+                                    serde_json::to_value(&(__data_QUESTION_TYPE())).unwrap(),
+                                ),
+                                (
+                                    ("instructions").to_string(),
+                                    serde_json::to_value(&(text)).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn _extract_answer(data: &Value) -> Value {
     if (data.is_object()) {
@@ -1244,9 +1301,116 @@ pub fn _fallback(legal_actions: Vec<Value>, fallback: &Value) -> Value {
     __xlate_with_global_random(|__r| __r.choice(&legal_actions.iter().cloned().collect::<Vec<_>>()))
 }
 
-// UNIMPLEMENTED: function `choose_action_detailed` has unannotated parameter(s): state (core/game/hub/autoplay.py:135:0)
+pub async fn choose_action_detailed(
+    game: &Value,
+    state: &Value,
+    legal_actions: Vec<Value>,
+    instructions: String,
+    timeout: f64,
+    fallback: &Value,
+) -> AutoplayResult {
+    let mut legal = {
+        let __v = (legal_actions).clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            {
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }
+        }
+    }
+    .iter()
+    .cloned()
+    .collect::<Vec<_>>();
+    if !(!(legal).is_empty()) {
+        return AutoplayResult::new((), SOURCE_FALLBACK.to_string(), "".to_string());
+    }
+    if ((legal).len() as i64) == 1 {
+        return AutoplayResult::new(
+            &(__xlate_index(&legal, 0 as i64)),
+            SOURCE_FALLBACK.to_string(),
+            "".to_string(),
+        );
+    }
+    // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/game/hub/autoplay.py:143:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_8: Option<AutoplayResult> = None;
+        let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<AutoplayResult> {
+                return Some(AutoplayResult::new(
+                    &(_fallback(legal, fallback)),
+                    SOURCE_FALLBACK.to_string(),
+                    "".to_string(),
+                ));
+                None
+            },
+        ));
+        match __try_res_7 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_8 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<AutoplayResult> {
+                                return Some(AutoplayResult::new(
+                                    &(__xlate_index(&legal, 0 as i64)),
+                                    SOURCE_FALLBACK.to_string(),
+                                    "".to_string(),
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_10 {
+                            Ok(__hr) => {
+                                __try_ret_8 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_9 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_9 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_9 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_9 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_8 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
-// UNIMPLEMENTED: function `choose_action` has unannotated parameter(s): state (core/game/hub/autoplay.py:161:0)
+pub async fn choose_action(
+    game: &Value,
+    state: &Value,
+    legal_actions: Vec<Value>,
+    instructions: String,
+    timeout: f64,
+    fallback: &Value,
+) -> Value {
+    (choose_action_detailed(game, state, legal_actions, instructions, timeout, fallback))
+        .await
+        .action
+        .clone()
+}
 
 pub fn idle_notice(player_name: String, action_text: String) -> String {
     format!(
@@ -1255,6 +1419,6 @@ pub fn idle_notice(player_name: String, action_text: String) -> String {
     )
 }
 
-// UNIMPLEMENTED: function `take_idle_turn` has unannotated parameter(s): state, describe (core/game/hub/autoplay.py:175:0)
+// UNIMPLEMENTED: function `take_idle_turn` has unannotated parameter(s): describe (core/game/hub/autoplay.py:175:0)
 
 fn main() {}

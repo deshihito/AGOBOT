@@ -2,9 +2,9 @@
  "source": "core/game/uno/cog.py",
  "from": "python",
  "to": "rust",
- "total": 345,
- "full": 294,
- "partial": 20,
+ "total": 534,
+ "full": 481,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/game/uno/cog.py:2:0",
@@ -43,10 +43,16 @@
    "reason": "inheritance from LobbyView is not supported in v1"
   },
   {
-   "src": "core/game/uno/cog.py:174:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "src": "core/game/uno/cog.py:198:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/uno/cog.py:331:39",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .get_channel() is unsupported"
   },
   {
    "src": "core/game/uno/cog.py:334:0",
@@ -295,6 +301,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "core/game/uno/cog.py:181:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/game/uno/cog.py:840:8",

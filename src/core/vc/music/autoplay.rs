@@ -1,5 +1,7 @@
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
@@ -1514,7 +1516,7 @@ pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;
 pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/autoplay.py:33:0)
+pub use crate::core::vc::music::music_activity::build_music_activity_snapshot;
 
 pub use crate::core::vc::music::common::*;
 
@@ -1736,7 +1738,7 @@ impl AutoplayMixin {
             })
             .collect::<std::collections::HashMap<_, _>>();
         for _attempt in 0..3 {
-            let mut picked = crate::core::vc::music::history::select_autoplay_candidate(histories, related, Some(global_pool), exclude, todo!("UNIMPLEMENTED: stdlib module used as a value is unsupported outside method dispatch"), state.get("autoplay_last_user_id"));
+            let mut picked = crate::core::vc::music::history::select_autoplay_candidate(histories, Some(related), Some(global_pool), exclude, todo!("UNIMPLEMENTED: stdlib module used as a value is unsupported outside method dispatch"), state.get("autoplay_last_user_id"));
             if picked.is_none() {
                 return false;
             }
@@ -1774,7 +1776,19 @@ impl AutoplayMixin {
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/vc/music/autoplay.py:282:8)
     }
     // UNIMPLEMENTED: function `_fetch_related_tracks` has unannotated parameter(s): state (core/vc/music/autoplay.py:299:4)
-    // UNIMPLEMENTED: function _extract_flat_entries: return type annotation has no Rust equivalent in v1 (core/vc/music/autoplay.py:363:4)
+    pub async fn _extract_flat_entries(&self, target: String, limit: i64) -> Vec<Value> {
+        let mut r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");
+        // UNIMPLEMENTED: return type of `_extract` cannot be determined uniquely from its return statements (core/vc/music/autoplay.py:367:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (core/vc/music/autoplay.py:377:8)
+        if !(data) {
+            return Vec::<serde_json::Value>::new();
+        }
+        let mut entries = data.get("entries");
+        if entries.is_none() {
+            return vec![data];
+        }
+        todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
+    }
 }
 
 fn main() {}

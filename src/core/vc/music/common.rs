@@ -1966,7 +1966,7 @@ pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;
 pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/common.py:34:0)
+pub use crate::core::vc::music::music_activity::build_music_activity_snapshot;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

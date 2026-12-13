@@ -1012,8 +1012,77 @@ impl GaugeGame {
         self.guess = Some(position);
         true
     }
-    pub fn settle<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `settle` return type annotation has no Rust equivalent")
+    pub fn settle(&mut self, counter: Option<String>) -> Value {
+        if self.guess.is_none() || self.center.is_none() {
+            __xlate_raise("ValueError", format!("{}", "予想がまだ決まっていません"));
+        }
+        let mut gained = points_for((self.center).unwrap(), (self.guess).unwrap());
+        (self.scores)
+            .get(self.turn_team().as_str())
+            .unwrap_or_else(|| {
+                __xlate_raise("KeyError", format!("'{}'", self.turn_team().as_str()))
+            })
+            .clone() += gained;
+        let mut counter_point = 0;
+        if gained < 4 && ("left".to_string(), "right".to_string()).contains(&counter) {
+            let mut actual = if self.center < self.guess {
+                "left"
+            } else {
+                if self.center > self.guess {
+                    "right"
+                } else {
+                    {
+                        let _ = (());
+                        None
+                    }
+                }
+            };
+            if actual.is_some() && counter == actual {
+                counter_point = 1;
+                (self.scores)
+                    .get(self.other_team().as_str())
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", self.other_team().as_str()))
+                    })
+                    .clone() += 1;
+            }
+        }
+        let mut result = serde_json::Value::Object(
+            vec![
+                (
+                    ("points").to_string(),
+                    serde_json::to_value(&(gained)).unwrap(),
+                ),
+                (
+                    ("counter_point").to_string(),
+                    serde_json::to_value(&(counter_point)).unwrap(),
+                ),
+                (
+                    ("center").to_string(),
+                    serde_json::to_value(&(self.center)).unwrap(),
+                ),
+                (
+                    ("guess").to_string(),
+                    serde_json::to_value(&(self.guess)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let (mut a, mut b) = (
+            (self.scores)
+                .get("A")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "A")))
+                .clone(),
+            (self.scores)
+                .get("B")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "B")))
+                .clone(),
+        );
+        if a >= TARGET_SCORE || b >= TARGET_SCORE {
+            self._finish_by_score();
+        }
+        result
     }
     pub fn _finish_by_score(&mut self) {
         self.finished = true;

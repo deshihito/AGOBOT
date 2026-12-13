@@ -3242,8 +3242,9 @@ pub use crate::core::general::common::*;
 
 pub use crate::core::general::miq::miq::_miq_available_fonts;
 pub use crate::core::general::miq::miq::_miq_clean_text;
+pub use crate::core::general::miq::miq::miq_get_prefs;
 pub use crate::core::general::miq::miq::miq_is_refusing;
-// UNIMPLEMENTED: project import `miq.miq` has unresolved symbol(s): _miq_load_font, _miq_save_png, _miq_wrap, miq_get_prefs (core/general/meme.py:11:0)
+// UNIMPLEMENTED: project import `miq.miq` has unresolved symbol(s): _miq_load_font, _miq_save_png, _miq_wrap (core/general/meme.py:11:0)
 
 pub const MEME_MAX_EDGE: i64 = 1200;
 

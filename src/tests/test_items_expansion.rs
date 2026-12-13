@@ -7628,20 +7628,18 @@ impl _FakeWallet {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
-    pub _cogs: Option<Value>,
+    pub _cogs: Value,
 }
 impl _FakeBot {
     pub fn __xlate_placeholder() -> Self {
-        Self { _cogs: None }
+        Self {
+            _cogs: serde_json::Value::Null,
+        }
     }
-    pub fn new(cogs: Value) -> Self {
-        let mut __this = Self { _cogs: None };
-        __this._cogs = Some(cogs);
-        __this
+    pub fn new(cogs: &Value) -> Self {
+        Self { _cogs: cogs }
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
-    }
+    // UNIMPLEMENTED: function `get_cog` has unannotated parameter(s): name (tests/test_items_expansion.py:125:4)
 }
 
 pub fn _item_store(tmp: String) -> crate::core::general::items::items::ItemStore {
@@ -8815,19 +8813,14 @@ impl CraftCatalystTest {
         let __td_48 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_48.name();
         let mut item_store = _item_store(tmp);
-        let mut bot = _FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(_FakeWallet::new(HashMap::new()))).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        );
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(_FakeWallet::new(HashMap::new()))).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut cog = WorkshopCog::new(bot, (), item_store);
         let mut captured = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `fake_execute` has unannotated parameter(s): store, uid, a, b (tests/test_items_expansion.py:359:12)
@@ -9484,19 +9477,14 @@ impl WorkshopHasteTest {
             20,
             60.0,
         );
-        let mut bot = _FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(_FakeWallet::new(HashMap::new()))).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        );
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(_FakeWallet::new(HashMap::new()))).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut cog = WorkshopCog::new(bot, workshop_store, item_store);
         let mut anchor =
             ((__XlateDatetime::now(Some(crate::core::general::items::items::__data_JST())))
@@ -9642,35 +9630,32 @@ impl TradeVipTest {
             ("2".to_string(), __pypow_i64(10 as i64, 9 as u32)),
         ]));
         let mut items_cog = ItemsCog::new(
-            _FakeBot::new(
-                serde_json::to_value(
-                    &(serde_json::Value::Object(
-                        vec![(
-                            ("WalletCog").to_string(),
-                            serde_json::to_value(&(wallet)).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )),
-                )
-                .unwrap(),
-            ),
-            item_store,
-        );
-        let mut bot = _FakeBot::new(serde_json::Value::Object(
-            vec![
-                (
+            _FakeBot::new(serde_json::Value::Object(
+                vec![(
                     ("WalletCog").to_string(),
                     serde_json::to_value(&(wallet)).unwrap(),
-                ),
-                (
-                    ("ItemsCog").to_string(),
-                    serde_json::to_value(&(items_cog)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+                )]
+                .into_iter()
+                .collect(),
+            )),
+            item_store,
+        );
+        let mut bot = _FakeBot::new(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    ),
+                    (
+                        ("ItemsCog").to_string(),
+                        serde_json::to_value(&(items_cog)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut market_cog = MarketCog::new(bot, market_store, economy);
         let mut message = __xlate_block_on(market_cog.execute_buy(1, 15000));
         __xlate_assert_in(
@@ -9779,19 +9764,14 @@ impl LotteryBurnRecycleTest {
         let __td_82 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_82.name();
         let mut wallet = _FakeWallet::new(HashMap::new());
-        let mut bot = _FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(wallet)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        );
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut cog = CirculationCog::new(
             bot,
             crate::core::game::mining::MiningStore::new(

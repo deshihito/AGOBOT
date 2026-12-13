@@ -20,6 +20,31 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -725,6 +750,62 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
     __mu + __z * __sigma
 }
 
+fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
+    // Python round(): ties to even on the exact binary value.
+    match __ndigits {
+        None => {
+            let __f = __v.floor();
+            let __diff = __v - __f;
+            if __diff < 0.5 {
+                __f
+            } else if __diff > 0.5 {
+                __f + 1.0
+            } else if (__f % 2.0).abs() == 0.0 {
+                __f
+            } else {
+                __f + 1.0
+            }
+        }
+        Some(__n) => {
+            let __p = 10f64.powi(__n as i32);
+            __xlate_round_f64(__v * __p, None) / __p
+        }
+    }
+}
+fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
+    if __b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let __q = __floordiv(__a, __b);
+    (__q, __a - __q * __b)
+}
+fn __xlate_ord(__s: &str) -> i64 {
+    let mut __chars = __s.chars();
+    match (__chars.next(), __chars.next()) {
+        (Some(__c), None) => __c as i64,
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
+        ),
+    }
+}
+fn __xlate_chr(__n: i64) -> String {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
+        Some(__c) => __c.to_string(),
+        None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
+    }
+}
+
 // import random (mapped)
 
 pub const TREASURES: &[i64] = &[1, 2, 3, 4, 5, 5, 7, 7, 9, 11, 11, 13, 14, 15, 17];
@@ -813,7 +894,7 @@ impl RuinsGame {
             .collect::<std::collections::HashMap<_, _>>();
         __this.removed_hazards = std::collections::HashSet::new();
         __this.round_index = -1;
-        __this.deck = Some(serde_json::to_value(&(vec![])).unwrap());
+        __this.deck = Some(serde_json::Value::Array(vec![]));
         __this.in_ruin = std::collections::HashSet::new();
         __this.carrying = HashMap::new();
         __this.path_gems = Some(serde_json::to_value(&(0)).unwrap());
@@ -864,8 +945,119 @@ impl RuinsGame {
         self.path = Vec::<serde_json::Value>::new();
         self.phase = "decide".to_string();
     }
-    pub fn reveal(&mut self) {
-        todo!("UNIMPLEMENTED: method `reveal` return type annotation has no Rust equivalent")
+    pub fn reveal(&mut self) -> Value {
+        if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
+            return self._end_round("山札が尽きました".to_string());
+        }
+        let mut card = self.deck.pop();
+        self.path.push(card);
+        let (mut kind, mut value) = card;
+        if kind == "treasure" {
+            let (mut share, mut rest) = __xlate_divmod_i64(value, ((self.in_ruin).len() as i64));
+            for uid in self.in_ruin.iter().cloned() {
+                self.carrying
+                    .get(&uid)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                    .clone() += share;
+            }
+            // UNIMPLEMENTED: augmented assignment to dynamically typed field `path_gems` is unsupported (core/game/ruins/ruins.py:91:12)
+            self.last_event = Some(serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("treasure")).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&(value)).unwrap(),
+                    ),
+                    (
+                        ("share").to_string(),
+                        serde_json::to_value(&(share)).unwrap(),
+                    ),
+                    (
+                        ("path_gems").to_string(),
+                        serde_json::to_value(&(self.path_gems)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        } else if kind == "artifact" {
+            self.path_artifacts.push(value);
+            self.last_event = Some(serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("artifact")).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&(value)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        } else {
+            self.seen_hazards.insert(
+                value,
+                self.seen_hazards.get(&value).cloned().unwrap_or(0) + 1,
+            );
+            if self
+                .seen_hazards
+                .get(&value)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value)))
+                .clone()
+                >= 2
+            {
+                let mut lost = self
+                    .in_ruin
+                    .iter()
+                    .map(|uid| {
+                        (
+                            (*uid),
+                            self.carrying
+                                .get(&(*uid))
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("{:?}", (*uid)))
+                                })
+                                .clone(),
+                        )
+                    })
+                    .collect::<std::collections::HashMap<_, _>>();
+                for uid in self.in_ruin.iter().cloned() {
+                    self.carrying.insert(uid, 0);
+                }
+                {
+                    self.removed_hazards.insert(value);
+                };
+                let mut event =
+                    self._end_round(format!("危険「{}」が2枚目！ バーストしました", value));
+                event["lost"] = serde_json::to_value(&(lost)).unwrap();
+                event["hazard"] = serde_json::to_value(&(value)).unwrap();
+                self.last_event = Some(event);
+                return event;
+            }
+            self.last_event = Some(serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("hazard")).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&(value)).unwrap(),
+                    ),
+                    (("count").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+        self.decisions = HashMap::new();
+        self.phase = "decide".to_string();
+        (self.last_event).unwrap()
     }
     pub fn decide(&mut self, user_id: i64, go_further: bool) -> bool {
         if self.phase.as_str() != "decide" || !self.in_ruin.contains(&user_id) {
@@ -879,11 +1071,122 @@ impl RuinsGame {
             .iter()
             .all(|uid| self.decisions.contains_key(&(*uid)))
     }
-    pub fn resolve_decisions<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `resolve_decisions` return type annotation has no Rust equivalent")
+    pub fn resolve_decisions(&mut self, default_go: bool) -> Value {
+        let mut leavers = vec![];
+        for uid in {
+            let mut __v = self.in_ruin.iter().cloned().collect::<Vec<_>>();
+            __v.sort();
+            if false {
+                __v.reverse();
+            }
+            __v
+        } {
+            if !(self.decisions.get(&uid).cloned().unwrap_or(default_go)) {
+                leavers.push(uid);
+            }
+        }
+        let mut gained: HashMap<i64, i64> = HashMap::new();
+        if !(leavers).is_empty() {
+            let (mut share, mut rest) =
+                __xlate_divmod_i64(self.path_gems, ((leavers).len() as i64));
+            for uid in leavers {
+                let mut total = self
+                    .carrying
+                    .get(&uid)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                    .clone()
+                    + share;
+                let mut gained_artifacts: Vec<Value> = Vec::new();
+                if __truthy(
+                    &({
+                        let __v = (((leavers).len() as i64) == 1).clone();
+                        if __v {
+                            serde_json::to_value(&(self.path_artifacts)).unwrap()
+                        } else {
+                            serde_json::to_value(&(__v)).unwrap()
+                        }
+                    }),
+                ) {
+                    total += self.path_artifacts.iter().cloned().sum::<i64>();
+                    gained_artifacts = {
+                        let __src: Vec<i64> =
+                            (self.path_artifacts.iter().cloned().collect::<Vec<_>>());
+                        __src
+                            .into_iter()
+                            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                            .collect::<Vec<Value>>()
+                    };
+                    self.path_artifacts = Vec::<i64>::new();
+                } else {
+                    gained_artifacts = vec![];
+                }
+                self.banked
+                    .get(&uid)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                    .clone() += total;
+                gained.insert(uid, total);
+                if !(gained_artifacts).is_empty() {
+                    gained.insert(format!("artifact:{}", uid), gained_artifacts);
+                }
+                self.carrying.insert(uid, 0);
+                {
+                    self.in_ruin.remove(&uid);
+                };
+            }
+            self.path_gems = Some(serde_json::to_value(&(rest)).unwrap());
+        }
+        self.decisions = HashMap::new();
+        if !(!(self.in_ruin).is_empty()) {
+            return self._end_round("全員が帰還しました".to_string());
+        }
+        self.phase = "decide".to_string();
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("type").to_string(),
+                    serde_json::to_value(&("continue")).unwrap(),
+                ),
+                (
+                    ("leavers").to_string(),
+                    serde_json::to_value(&(leavers)).unwrap(),
+                ),
+                (
+                    ("gained").to_string(),
+                    serde_json::to_value(&(gained)).unwrap(),
+                ),
+                (
+                    ("path_gems").to_string(),
+                    serde_json::to_value(&(self.path_gems)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
-    pub fn _end_round<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_end_round` return type annotation has no Rust equivalent")
+    pub fn _end_round(&mut self, reason: String) -> Value {
+        for uid in self.in_ruin.iter().cloned() {
+            self.carrying.insert(uid, 0);
+        }
+        self.in_ruin = std::collections::HashSet::new();
+        self.phase = "round_end".to_string();
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("type").to_string(),
+                    serde_json::to_value(&("round_end")).unwrap(),
+                ),
+                (
+                    ("reason").to_string(),
+                    serde_json::to_value(&(reason)).unwrap(),
+                ),
+                (
+                    ("round").to_string(),
+                    serde_json::to_value(&(self.round_index + 1)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
     pub fn winners(&mut self) -> Vec<i64> {
         let mut best = self

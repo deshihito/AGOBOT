@@ -172,6 +172,106 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_parse_int(s: &str) -> i64 {
     match s.trim().parse::<i64>() {
         Ok(v) => v,
@@ -1103,15 +1203,115 @@ impl DeepAIClient {
         }
         std::cmp::max(1, base)
     }
-    pub fn chat<__T0, __T1, __T2, __T3, __T4>(
+    pub fn chat(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-        __arg4: __T4,
-    ) {
-        todo!("UNIMPLEMENTED: method `chat` return type annotation has no Rust equivalent")
+        model: String,
+        mut messages: Vec<Value>,
+        tools: Option<Vec<Value>>,
+        mut max_tokens: Option<i64>,
+        tool_choice: String,
+    ) -> Value {
+        self.ensure_free(model);
+        max_tokens = Some(self.resolve_max_tokens(model, messages, max_tokens));
+        if !(!(messages).is_empty())
+            || !("system".to_string(), "developer".to_string())
+                .contains(&__get(&__xlate_index(&messages, 0 as i64), "role"))
+        {
+            messages = (vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("role").to_string(),
+                        serde_json::to_value(&("system")).unwrap(),
+                    ),
+                    (
+                        ("content").to_string(),
+                        serde_json::to_value(&("You are a coding assistant.")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )])
+            .iter()
+            .cloned()
+            .chain(
+                (messages.iter().cloned().collect::<Vec<_>>())
+                    .iter()
+                    .cloned(),
+            )
+            .collect::<Vec<_>>();
+        }
+        let mut payload: Value = serde_json::Value::Object(
+            vec![
+                (
+                    ("model").to_string(),
+                    serde_json::to_value(&(model)).unwrap(),
+                ),
+                (
+                    ("messages").to_string(),
+                    serde_json::to_value(&(messages)).unwrap(),
+                ),
+                (
+                    ("max_tokens").to_string(),
+                    serde_json::to_value(&(max_tokens.unwrap())).unwrap(),
+                ),
+                (
+                    ("stream").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        if (tools).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            payload["tools"] = serde_json::to_value(&(tools.clone().unwrap())).unwrap();
+            payload["tool_choice"] = serde_json::to_value(&(tool_choice)).unwrap();
+        }
+        let (mut status, mut body) =
+            self._request("/chat/completions".to_string(), Some(payload), { None });
+        if (301, 302).contains(&status) {
+            __xlate_raise(
+                "DeepAIError|RuntimeError|Exception",
+                format!("{}", "authentication failed (redirect from chat endpoint)"),
+            );
+        }
+        if status == 403 {
+            __xlate_raise(
+                "DeepAIError|RuntimeError|Exception",
+                format!(
+                    "{}",
+                    format!(
+                        "HTTP 403 from DeepAI Code: {}",
+                        __xlate_slice_str(
+                            &serde_json::to_string(&body).unwrap(),
+                            None,
+                            Some(300 as i64),
+                            None
+                        )
+                    )
+                ),
+            );
+        }
+        if status != 200
+            || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+        {
+            __xlate_raise(
+                "DeepAIError|RuntimeError|Exception",
+                format!(
+                    "{}",
+                    format!(
+                        "chat failed: HTTP {}: {}",
+                        status,
+                        __xlate_slice_str(
+                            &serde_json::to_string(&body).unwrap(),
+                            None,
+                            Some(500 as i64),
+                            None
+                        )
+                    )
+                ),
+            );
+        }
+        body
     }
 }
 
@@ -1149,20 +1349,104 @@ impl GatewayClient {
         __this._models_cache = None;
         __this
     }
-    pub fn _post<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_post` has unannotated parameter `payload`")
+    pub fn _post(&mut self, path: String, payload: &Value) -> Value {
+        let mut req = urllib.request.Request(format!("{}{}", self.base_url, path));
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_9: Option<Value> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/deepai.py:306:12)
+                    None
+                }));
+            match __try_res_8 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_9 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "urllib.error.HTTPError") {
+                            let __h_res_11 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    let exc: String = __exc.msg.clone();
+                                    let mut raw = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+                                    __xlate_raise(
+                                        "DeepAIError|RuntimeError|Exception",
+                                        format!(
+                                            "{}",
+                                            format!("model gateway HTTP {}: {}", exc.code, raw)
+                                        ),
+                                    );
+                                    None
+                                }),
+                            );
+                            match __h_res_11 {
+                                Ok(__hr) => {
+                                    __try_ret_9 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_10 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_12 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    let exc: String = __exc.msg.clone();
+                                    __xlate_raise(
+                                        "DeepAIError|RuntimeError|Exception",
+                                        format!(
+                                            "{}",
+                                            format!(
+                                                "model gateway unreachable: {}: {}",
+                                                "str".to_string(),
+                                                exc
+                                            )
+                                        ),
+                                    );
+                                    None
+                                }),
+                            );
+                            match __h_res_12 {
+                                Ok(__hr) => {
+                                    __try_ret_9 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_10 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_10 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_9 {
+                return __v;
+            }
+        }
+        unreachable!();
     }
     pub fn ensure_free(&mut self, model: String) {
         let mut body = self._post(
             "/internal/model/check".to_string(),
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![(
                     ("model").to_string(),
                     serde_json::to_value(&(model)).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         if !(__truthy(&(__get(&body, "free")))) {
             __xlate_raise(
@@ -1193,19 +1477,19 @@ impl GatewayClient {
                 let mut value: i64 = 0i64;
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_9: Option<Option<i64>> = None;
-                    let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    let mut __try_ret_14: Option<Option<i64>> = None;
+                    let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                         || -> Option<Option<i64>> {
                             value =
                                 __xlate_parse_int(&__str_of(&__get(&m, &field)).trim().to_string());
                             None
                         },
                     ));
-                    match __try_res_8 {
+                    match __try_res_13 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_9 = __r;
+                                __try_ret_14 = __r;
                             } else {
                             }
                         }
@@ -1213,32 +1497,32 @@ impl GatewayClient {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                                    let __h_res_11 = std::panic::catch_unwind(
+                                    let __h_res_16 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
                                             return Some({ None });
                                             None
                                         }),
                                     );
-                                    match __h_res_11 {
+                                    match __h_res_16 {
                                         Ok(__hr) => {
-                                            __try_ret_9 = __hr;
+                                            __try_ret_14 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_10 = Some(__hp);
+                                            __try_pend_15 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_10 = Some(__payload);
+                                    __try_pend_15 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_10 = Some(__payload);
+                                __try_pend_15 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_10 {
+                    if let Some(__p) = __try_pend_15 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_9 {
+                    if let Some(__v) = __try_ret_14 {
                         return __v;
                     }
                 }
@@ -1262,15 +1546,43 @@ impl GatewayClient {
     pub fn model_context_window(&mut self, model: String) -> Option<i64> {
         self._catalog_int(model, "contextWindow".to_string())
     }
-    pub fn chat<__T0, __T1, __T2, __T3, __T4>(
+    pub fn chat(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-        __arg4: __T4,
-    ) {
-        todo!("UNIMPLEMENTED: method `chat` return type annotation has no Rust equivalent")
+        model: String,
+        messages: Vec<Value>,
+        tools: Option<Vec<Value>>,
+        max_tokens: Option<i64>,
+        tool_choice: String,
+    ) -> Value {
+        self._post(
+            "/internal/model/chat".to_string(),
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("model").to_string(),
+                        serde_json::to_value(&(model)).unwrap(),
+                    ),
+                    (
+                        ("messages").to_string(),
+                        serde_json::to_value(&(messages)).unwrap(),
+                    ),
+                    (
+                        ("tools").to_string(),
+                        serde_json::to_value(&(tools)).unwrap(),
+                    ),
+                    (
+                        ("max_tokens").to_string(),
+                        serde_json::to_value(&(max_tokens)).unwrap(),
+                    ),
+                    (
+                        ("tool_choice").to_string(),
+                        serde_json::to_value(&(tool_choice)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
     }
 }
 
@@ -1316,7 +1628,216 @@ impl FakeDeepAIClient {
             );
         }
     }
-    // UNIMPLEMENTED: function chat: return type annotation has no Rust equivalent in v1 (code-harness/harness/deepai.py:374:4)
+    pub fn chat(
+        &self,
+        model: String,
+        messages: Vec<Value>,
+        tools: Option<Vec<Value>>,
+        max_tokens: Option<i64>,
+        tool_choice: String,
+    ) -> Value {
+        self.calls += 1;
+        if ({
+            let __v = (self.calls == 1).clone();
+            if __v {
+                (tools).map(|__x| serde_json::to_value(&(__x)).unwrap())
+            } else {
+                Some(serde_json::to_value(&(__v)).unwrap())
+            }
+        })
+        .as_ref()
+        .is_some_and(|__x| __truthy(__x))
+        {
+            let mut msg = serde_json::Value::Object(
+                vec![
+                    (
+                        ("role").to_string(),
+                        serde_json::to_value(&("assistant")).unwrap(),
+                    ),
+                    (
+                        ("content").to_string(),
+                        serde_json::to_value(&(())).unwrap(),
+                    ),
+                    (
+                        ("tool_calls").to_string(),
+                        serde_json::to_value(
+                            &(vec![serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("id").to_string(),
+                                        serde_json::to_value(&("fake1")).unwrap(),
+                                    ),
+                                    (
+                                        ("type").to_string(),
+                                        serde_json::to_value(&("function")).unwrap(),
+                                    ),
+                                    (
+                                        ("function").to_string(),
+                                        (serde_json::Value::Object(
+                                            vec![
+                                                (
+                                                    ("name").to_string(),
+                                                    serde_json::to_value(&("edit_file")).unwrap(),
+                                                ),
+                                                (
+                                                    ("arguments").to_string(),
+                                                    serde_json::to_value(
+                                                        &(serde_json::to_string(
+                                                            &serde_json::Value::Object(
+                                                                vec![
+                                                                    (
+                                                                        ("path").to_string(),
+                                                                        serde_json::to_value(
+                                                                            &("calc.py"),
+                                                                        )
+                                                                        .unwrap(),
+                                                                    ),
+                                                                    (
+                                                                        ("old_text").to_string(),
+                                                                        serde_json::to_value(
+                                                                            &("return a - b"),
+                                                                        )
+                                                                        .unwrap(),
+                                                                    ),
+                                                                    (
+                                                                        ("new_text").to_string(),
+                                                                        serde_json::to_value(
+                                                                            &("return a + b"),
+                                                                        )
+                                                                        .unwrap(),
+                                                                    ),
+                                                                ]
+                                                                .into_iter()
+                                                                .collect(),
+                                                            ),
+                                                        )
+                                                        .unwrap()),
+                                                    )
+                                                    .unwrap(),
+                                                ),
+                                            ]
+                                            .into_iter()
+                                            .collect(),
+                                        ))
+                                        .clone(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            )]),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            );
+            return serde_json::Value::Object(
+                vec![
+                    (
+                        ("choices").to_string(),
+                        serde_json::to_value(
+                            &(vec![serde_json::Value::Object(
+                                vec![
+                                    (("message").to_string(), (msg).clone()),
+                                    (
+                                        ("finish_reason").to_string(),
+                                        serde_json::to_value(&("tool_calls")).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            )]),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("usage").to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("prompt_tokens").to_string(),
+                                    serde_json::to_value(&(10)).unwrap(),
+                                ),
+                                (
+                                    ("completion_tokens").to_string(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                ),
+                                (
+                                    ("total_tokens").to_string(),
+                                    serde_json::to_value(&(15)).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            );
+        }
+        let mut msg = serde_json::Value::Object(
+            vec![
+                (
+                    ("role").to_string(),
+                    serde_json::to_value(&("assistant")).unwrap(),
+                ),
+                (
+                    ("content").to_string(),
+                    serde_json::to_value(&("Fake run finished.")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("choices").to_string(),
+                    serde_json::to_value(
+                        &(vec![serde_json::Value::Object(
+                            vec![
+                                (("message").to_string(), (msg).clone()),
+                                (
+                                    ("finish_reason").to_string(),
+                                    serde_json::to_value(&("stop")).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("usage").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("prompt_tokens").to_string(),
+                                serde_json::to_value(&(8)).unwrap(),
+                            ),
+                            (
+                                ("completion_tokens").to_string(),
+                                serde_json::to_value(&(3)).unwrap(),
+                            ),
+                            (
+                                ("total_tokens").to_string(),
+                                serde_json::to_value(&(11)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    }
 }
 
 fn main() {}

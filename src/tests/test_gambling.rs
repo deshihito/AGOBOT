@@ -9439,7 +9439,43 @@ pub fn _store(
     )
 }
 
-// UNIMPLEMENTED: function _user_state: return type annotation has no Rust equivalent in v1 (tests/test_gambling.py:70:0)
+pub fn _user_state(overrides: HashMap<String, Value>) -> Value {
+    let mut base = serde_json::Value::Object(
+        vec![
+            (("kakuhen").to_string(), serde_json::to_value(&(0)).unwrap()),
+            (
+                ("six_counter").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("lose_streak").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("win_streak").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("internal_mode").to_string(),
+                serde_json::to_value(&("NORMAL")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    {
+        let __src = serde_json::to_value(&(overrides)).unwrap();
+        if let Some(__o) = __src.as_object() {
+            for (__k, __v) in __o {
+                (base)
+                    .as_object_mut()
+                    .unwrap()
+                    .insert(__k.clone(), __v.clone());
+            }
+        }
+    };
+    base
+}
 
 pub fn _funded_economy(
     tmp: String,
@@ -9467,7 +9503,26 @@ pub fn _funded_economy(
     crate::core::general::circulation::economy_pool::EconomyPoolStore::new(path, 20, 60.0, { None })
 }
 
-// UNIMPLEMENTED: function _slot_session: return type annotation has no Rust equivalent in v1 (tests/test_gambling.py:85:0)
+pub fn _slot_session(remaining: i64, total: i64) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("kind").to_string(),
+                serde_json::to_value(&("slot")).unwrap(),
+            ),
+            (
+                ("remaining").to_string(),
+                serde_json::to_value(&(remaining)).unwrap(),
+            ),
+            (
+                ("total").to_string(),
+                serde_json::to_value(&(total)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub struct DefinitionTest {
     pub __base: __XlateTestCase,
@@ -11853,20 +11908,18 @@ impl _FakeWallet {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
-    pub _cogs: Option<Value>,
+    pub _cogs: Value,
 }
 impl _FakeBot {
     pub fn __xlate_placeholder() -> Self {
-        Self { _cogs: None }
+        Self {
+            _cogs: serde_json::Value::Null,
+        }
     }
-    pub fn new(cogs: Value) -> Self {
-        let mut __this = Self { _cogs: None };
-        __this._cogs = Some(cogs);
-        __this
+    pub fn new(cogs: &Value) -> Self {
+        Self { _cogs: cogs }
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
-    }
+    // UNIMPLEMENTED: function `get_cog` has unannotated parameter(s): name (tests/test_gambling.py:554:4)
 }
 
 pub struct CogFlowTest {
@@ -12559,19 +12612,14 @@ impl CogFlowTest {
             .collect(),
         );
         let mut store = _store(tmp, { None }, Some(state));
-        let mut bot = _FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(wallet)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        );
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut cog = GamblingCog::new(
             bot,
             store,
@@ -12646,7 +12694,7 @@ impl CogFlowTest {
 pub struct _FakeResponse {
     pub deferred: bool,
     pub modal: Option<Value>,
-    pub sent: Vec<(Vec<Value>, HashMap<String, Value>)>,
+    pub sent: Vec<Value>,
     pub edited: Option<HashMap<String, Value>>,
 }
 impl _FakeResponse {
@@ -12667,7 +12715,7 @@ impl _FakeResponse {
         };
         __this.deferred = false;
         __this.modal = None;
-        __this.sent = Vec::<(Vec<Value>, HashMap<String, Value>)>::new();
+        __this.sent = Vec::<serde_json::Value>::new();
         __this.edited = None;
         __this
     }
@@ -12678,7 +12726,8 @@ impl _FakeResponse {
         todo!("UNIMPLEMENTED: method `send_modal` has unannotated parameter `modal`")
     }
     pub async fn send_message(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
-        self.sent.push((args, kwargs));
+        self.sent
+            .push(serde_json::to_value(&((args, kwargs))).unwrap());
     }
     pub async fn edit_message(&mut self, kwargs: HashMap<String, Value>) {
         self.edited = Some(kwargs);
@@ -12687,37 +12736,39 @@ impl _FakeResponse {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeFollowup {
-    pub sent: Vec<(Vec<Value>, HashMap<String, Value>)>,
+    pub sent: Vec<Value>,
 }
 impl _FakeFollowup {
     pub fn __xlate_placeholder() -> Self {
         Self { sent: Vec::new() }
     }
     pub fn new() -> Self {
-        let mut __this = Self { sent: Vec::new() };
-        __this.sent = Vec::<(Vec<Value>, HashMap<String, Value>)>::new();
-        __this
+        Self {
+            sent: Vec::<serde_json::Value>::new(),
+        }
     }
-    pub async fn send(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
-        self.sent.push((args, kwargs));
+    pub async fn send(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
+        self.sent
+            .push(serde_json::to_value(&((args, kwargs))).unwrap());
     }
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakePanelMessage {
-    pub edits: Vec<HashMap<String, Value>>,
+    pub edits: Vec<Value>,
 }
 impl _FakePanelMessage {
     pub fn __xlate_placeholder() -> Self {
         Self { edits: Vec::new() }
     }
     pub fn new() -> Self {
-        let mut __this = Self { edits: Vec::new() };
-        __this.edits = Vec::<HashMap<String, Value>>::new();
-        __this
+        Self {
+            edits: Vec::<serde_json::Value>::new(),
+        }
     }
-    pub async fn edit(&mut self, kwargs: HashMap<String, Value>) {
-        self.edits.push(kwargs.clone());
+    pub async fn edit(&self, kwargs: HashMap<String, Value>) {
+        self.edits
+            .push(serde_json::to_value(&(kwargs.clone())).unwrap());
     }
 }
 
@@ -12726,7 +12777,7 @@ pub struct _FakeInteraction {
     pub user: __XlateNamespace,
     pub response: _FakeResponse,
     pub followup: _FakeFollowup,
-    pub edited_original: Vec<HashMap<String, Value>>,
+    pub edited_original: Vec<Value>,
 }
 impl _FakeInteraction {
     pub fn __xlate_placeholder() -> Self {
@@ -12750,11 +12801,12 @@ impl _FakeInteraction {
         )]);
         __this.response = _FakeResponse::new();
         __this.followup = _FakeFollowup::new();
-        __this.edited_original = Vec::<HashMap<String, Value>>::new();
+        __this.edited_original = Vec::<serde_json::Value>::new();
         __this
     }
     pub async fn edit_original_response(&mut self, kwargs: HashMap<String, Value>) {
-        self.edited_original.push(kwargs.clone());
+        self.edited_original
+            .push(serde_json::to_value(&(kwargs.clone())).unwrap());
     }
 }
 
@@ -12861,28 +12913,7 @@ impl ViewEditTest {
             __XlatePyVal::List(
                 (interaction.followup.sent)
                     .iter()
-                    .map(|__pyv_121| {
-                        let __pyt_122 = (__pyv_121);
-                        __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::List(
-                                (&__pyt_122.0)
-                                    .iter()
-                                    .map(|__pyv_123| __xlate_py_from_json((__pyv_123)))
-                                    .collect(),
-                            ),
-                            __XlatePyVal::Dict(
-                                (&__pyt_122.1)
-                                    .iter()
-                                    .map(|(__pyk_124, __pyv_125)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_124).to_string()),
-                                            __xlate_py_from_json((__pyv_125)),
-                                        )
-                                    })
-                                    .collect(),
-                            ),
-                        ])
-                    })
+                    .map(|__pyv_117| __xlate_py_from_json((__pyv_117)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -12895,19 +12926,7 @@ impl ViewEditTest {
                 vec![__XlatePyVal::List(
                     (interaction.edited_original)
                         .iter()
-                        .map(|__pyv_132| {
-                            __XlatePyVal::Dict(
-                                (__pyv_132)
-                                    .iter()
-                                    .map(|(__pyk_133, __pyv_134)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_133).to_string()),
-                                            __xlate_py_from_json((__pyv_134)),
-                                        )
-                                    })
-                                    .collect(),
-                            )
-                        })
+                        .map(|__pyv_120| __xlate_py_from_json((__pyv_120)))
                         .collect(),
                 )],
             ),
@@ -12915,9 +12934,9 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = __xlate_index(&interaction.edited_original, 0 as i64)
+        let mut embed = (__xlate_index(&interaction.edited_original, 0 as i64))
             .get("embed")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
         __xlate_assert_in(
             __XlatePyVal::Str(("2揃い").to_string()),
@@ -12933,7 +12952,7 @@ impl ViewEditTest {
         );
         __xlate_assert_eq(
             match &(view.session_pnl) {
-                Some(__pyv_136) => __XlatePyVal::Int((*(__pyv_136)) as i128),
+                Some(__pyv_122) => __XlatePyVal::Int((*(__pyv_122)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((1100) as i128),
@@ -12947,8 +12966,8 @@ impl ViewEditTest {
         __td_115.exit();
     }
     pub fn test_slot_bulk_spins_edit_once(&mut self) {
-        let __td_137 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_137.name();
+        let __td_123 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_123.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new(
             (),
@@ -12975,28 +12994,7 @@ impl ViewEditTest {
             __XlatePyVal::List(
                 (interaction.followup.sent)
                     .iter()
-                    .map(|__pyv_143| {
-                        let __pyt_144 = (__pyv_143);
-                        __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::List(
-                                (&__pyt_144.0)
-                                    .iter()
-                                    .map(|__pyv_145| __xlate_py_from_json((__pyv_145)))
-                                    .collect(),
-                            ),
-                            __XlatePyVal::Dict(
-                                (&__pyt_144.1)
-                                    .iter()
-                                    .map(|(__pyk_146, __pyv_147)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_146).to_string()),
-                                            __xlate_py_from_json((__pyv_147)),
-                                        )
-                                    })
-                                    .collect(),
-                            ),
-                        ])
-                    })
+                    .map(|__pyv_125| __xlate_py_from_json((__pyv_125)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -13009,19 +13007,7 @@ impl ViewEditTest {
                 vec![__XlatePyVal::List(
                     (interaction.edited_original)
                         .iter()
-                        .map(|__pyv_154| {
-                            __XlatePyVal::Dict(
-                                (__pyv_154)
-                                    .iter()
-                                    .map(|(__pyk_155, __pyv_156)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_155).to_string()),
-                                            __xlate_py_from_json((__pyv_156)),
-                                        )
-                                    })
-                                    .collect(),
-                            )
-                        })
+                        .map(|__pyv_128| __xlate_py_from_json((__pyv_128)))
                         .collect(),
                 )],
             ),
@@ -13029,9 +13015,9 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = __xlate_index(&interaction.edited_original, 0 as i64)
+        let mut embed = (__xlate_index(&interaction.edited_original, 0 as i64))
             .get("embed")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
         let mut result = _field(embed, "結果".to_string());
         __xlate_assert_in(
@@ -13048,7 +13034,7 @@ impl ViewEditTest {
         );
         {
             let __v = match &(store.session("1".to_string())) {
-                Some(__pyv_158) => __xlate_py_from_json((__pyv_158)),
+                Some(__pyv_130) => __xlate_py_from_json((__pyv_130)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -13094,11 +13080,11 @@ impl ViewEditTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        __td_137.exit();
+        __td_123.exit();
     }
     pub fn test_slot_confiscate_is_highlighted_in_same_embed(&mut self) {
-        let __td_159 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_159.name();
+        let __td_131 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_131.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, rng);
@@ -13111,37 +13097,16 @@ impl ViewEditTest {
             __XlatePyVal::List(
                 (interaction.followup.sent)
                     .iter()
-                    .map(|__pyv_165| {
-                        let __pyt_166 = (__pyv_165);
-                        __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::List(
-                                (&__pyt_166.0)
-                                    .iter()
-                                    .map(|__pyv_167| __xlate_py_from_json((__pyv_167)))
-                                    .collect(),
-                            ),
-                            __XlatePyVal::Dict(
-                                (&__pyt_166.1)
-                                    .iter()
-                                    .map(|(__pyk_168, __pyv_169)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_168).to_string()),
-                                            __xlate_py_from_json((__pyv_169)),
-                                        )
-                                    })
-                                    .collect(),
-                            ),
-                        ])
-                    })
+                    .map(|__pyv_133| __xlate_py_from_json((__pyv_133)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
             None,
         );
-        let mut embed = __xlate_index(&interaction.edited_original, 0 as i64)
+        let mut embed = (__xlate_index(&interaction.edited_original, 0 as i64))
             .get("embed")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
         __xlate_assert_in(
             __XlatePyVal::Str(("全額没収").to_string()),
@@ -13170,11 +13135,11 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        __td_159.exit();
+        __td_131.exit();
     }
     pub fn test_slot_embed_shows_internal_state(&mut self) {
-        let __td_170 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_170.name();
+        let __td_134 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_134.name();
         let mut state = serde_json::Value::Object(
             vec![
                 (
@@ -13214,22 +13179,15 @@ impl ViewEditTest {
             .collect(),
         );
         let mut store = _store(tmp, { None }, Some(state));
-        let mut bot = _FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(
-                            &(_FakeWallet::new(HashMap::from([("1".to_string(), 0)]))),
-                        )
-                        .unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        );
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(_FakeWallet::new(HashMap::from([("1".to_string(), 0)]))))
+                    .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut cog = GamblingCog::new(bot, store, |uid| 0, (), ());
         let mut embed = _slot_embed(cog, 1, (), 12345, ());
         let mut internal = _field(embed, "内部状態".to_string());
@@ -13257,11 +13215,11 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        __td_170.exit();
+        __td_134.exit();
     }
     pub fn test_double_go_and_cashout_edit_in_place(&mut self) {
-        let __td_171 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_171.name();
+        let __td_135 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_135.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, rng);
@@ -13274,28 +13232,7 @@ impl ViewEditTest {
             __XlatePyVal::List(
                 (interaction.followup.sent)
                     .iter()
-                    .map(|__pyv_177| {
-                        let __pyt_178 = (__pyv_177);
-                        __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::List(
-                                (&__pyt_178.0)
-                                    .iter()
-                                    .map(|__pyv_179| __xlate_py_from_json((__pyv_179)))
-                                    .collect(),
-                            ),
-                            __XlatePyVal::Dict(
-                                (&__pyt_178.1)
-                                    .iter()
-                                    .map(|(__pyk_180, __pyv_181)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_180).to_string()),
-                                            __xlate_py_from_json((__pyv_181)),
-                                        )
-                                    })
-                                    .collect(),
-                            ),
-                        ])
-                    })
+                    .map(|__pyv_137| __xlate_py_from_json((__pyv_137)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -13308,19 +13245,7 @@ impl ViewEditTest {
                 vec![__XlatePyVal::List(
                     (interaction.edited_original)
                         .iter()
-                        .map(|__pyv_188| {
-                            __XlatePyVal::Dict(
-                                (__pyv_188)
-                                    .iter()
-                                    .map(|(__pyk_189, __pyv_190)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_189).to_string()),
-                                            __xlate_py_from_json((__pyv_190)),
-                                        )
-                                    })
-                                    .collect(),
-                            )
-                        })
+                        .map(|__pyv_140| __xlate_py_from_json((__pyv_140)))
                         .collect(),
                 )],
             ),
@@ -13328,9 +13253,9 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = __xlate_index(&interaction.edited_original, 0 as i64)
+        let mut embed = (__xlate_index(&interaction.edited_original, 0 as i64))
             .get("embed")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
         __xlate_assert_in(
             __XlatePyVal::Str(("成功").to_string()),
@@ -13373,19 +13298,7 @@ impl ViewEditTest {
                 vec![__XlatePyVal::List(
                     (interaction.edited_original)
                         .iter()
-                        .map(|__pyv_197| {
-                            __XlatePyVal::Dict(
-                                (__pyv_197)
-                                    .iter()
-                                    .map(|(__pyk_198, __pyv_199)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_198).to_string()),
-                                            __xlate_py_from_json((__pyv_199)),
-                                        )
-                                    })
-                                    .collect(),
-                            )
-                        })
+                        .map(|__pyv_143| __xlate_py_from_json((__pyv_143)))
                         .collect(),
                 )],
             ),
@@ -13397,28 +13310,7 @@ impl ViewEditTest {
             __XlatePyVal::List(
                 (interaction.followup.sent)
                     .iter()
-                    .map(|__pyv_205| {
-                        let __pyt_206 = (__pyv_205);
-                        __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::List(
-                                (&__pyt_206.0)
-                                    .iter()
-                                    .map(|__pyv_207| __xlate_py_from_json((__pyv_207)))
-                                    .collect(),
-                            ),
-                            __XlatePyVal::Dict(
-                                (&__pyt_206.1)
-                                    .iter()
-                                    .map(|(__pyk_208, __pyv_209)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_208).to_string()),
-                                            __xlate_py_from_json((__pyv_209)),
-                                        )
-                                    })
-                                    .collect(),
-                            ),
-                        ])
-                    })
+                    .map(|__pyv_145| __xlate_py_from_json((__pyv_145)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -13427,7 +13319,7 @@ impl ViewEditTest {
         );
         {
             let __v = match &(store.session("1".to_string())) {
-                Some(__pyv_211) => __xlate_py_from_json((__pyv_211)),
+                Some(__pyv_147) => __xlate_py_from_json((__pyv_147)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -13463,11 +13355,11 @@ impl ViewEditTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        __td_171.exit();
+        __td_135.exit();
     }
     pub fn test_double_modal_start_refreshes_panel_message(&mut self) {
-        let __td_212 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_212.name();
+        let __td_148 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_148.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut store) = self._cog(tmp, wallet, ());
         let mut view = DoubleView(cog, 1);
@@ -13481,28 +13373,7 @@ impl ViewEditTest {
             __XlatePyVal::List(
                 (interaction.followup.sent)
                     .iter()
-                    .map(|__pyv_218| {
-                        let __pyt_219 = (__pyv_218);
-                        __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::List(
-                                (&__pyt_219.0)
-                                    .iter()
-                                    .map(|__pyv_220| __xlate_py_from_json((__pyv_220)))
-                                    .collect(),
-                            ),
-                            __XlatePyVal::Dict(
-                                (&__pyt_219.1)
-                                    .iter()
-                                    .map(|(__pyk_221, __pyv_222)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_221).to_string()),
-                                            __xlate_py_from_json((__pyv_222)),
-                                        )
-                                    })
-                                    .collect(),
-                            ),
-                        ])
-                    })
+                    .map(|__pyv_150| __xlate_py_from_json((__pyv_150)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -13515,19 +13386,7 @@ impl ViewEditTest {
                 vec![__XlatePyVal::List(
                     (panel_message.edits)
                         .iter()
-                        .map(|__pyv_229| {
-                            __XlatePyVal::Dict(
-                                (__pyv_229)
-                                    .iter()
-                                    .map(|(__pyk_230, __pyv_231)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_230).to_string()),
-                                            __xlate_py_from_json((__pyv_231)),
-                                        )
-                                    })
-                                    .collect(),
-                            )
-                        })
+                        .map(|__pyv_153| __xlate_py_from_json((__pyv_153)))
                         .collect(),
                 )],
             ),
@@ -13535,9 +13394,9 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = __xlate_index(&panel_message.edits, 0 as i64)
+        let mut embed = (__xlate_index(&panel_message.edits, 0 as i64))
             .get("embed")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
         __xlate_assert_in(
             __XlatePyVal::Str(("ダブルアップ開始").to_string()),
@@ -13547,7 +13406,7 @@ impl ViewEditTest {
         );
         {
             let __v = match &(store.session("1".to_string())) {
-                Some(__pyv_233) => __xlate_py_from_json((__pyv_233)),
+                Some(__pyv_155) => __xlate_py_from_json((__pyv_155)),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -13558,11 +13417,11 @@ impl ViewEditTest {
                 );
             }
         };
-        __td_212.exit();
+        __td_148.exit();
     }
     pub fn test_blackjack_hit_edits_and_bust_disables_buttons(&mut self) {
-        let __td_234 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_234.name();
+        let __td_156 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_156.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 6, 5], ());
         let (mut cog, mut store) = self._cog(tmp, wallet, rng);
@@ -13578,28 +13437,7 @@ impl ViewEditTest {
             __XlatePyVal::List(
                 (interaction.followup.sent)
                     .iter()
-                    .map(|__pyv_240| {
-                        let __pyt_241 = (__pyv_240);
-                        __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::List(
-                                (&__pyt_241.0)
-                                    .iter()
-                                    .map(|__pyv_242| __xlate_py_from_json((__pyv_242)))
-                                    .collect(),
-                            ),
-                            __XlatePyVal::Dict(
-                                (&__pyt_241.1)
-                                    .iter()
-                                    .map(|(__pyk_243, __pyv_244)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_243).to_string()),
-                                            __xlate_py_from_json((__pyv_244)),
-                                        )
-                                    })
-                                    .collect(),
-                            ),
-                        ])
-                    })
+                    .map(|__pyv_158| __xlate_py_from_json((__pyv_158)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -13612,19 +13450,7 @@ impl ViewEditTest {
                 vec![__XlatePyVal::List(
                     (interaction.edited_original)
                         .iter()
-                        .map(|__pyv_251| {
-                            __XlatePyVal::Dict(
-                                (__pyv_251)
-                                    .iter()
-                                    .map(|(__pyk_252, __pyv_253)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_252).to_string()),
-                                            __xlate_py_from_json((__pyv_253)),
-                                        )
-                                    })
-                                    .collect(),
-                            )
-                        })
+                        .map(|__pyv_161| __xlate_py_from_json((__pyv_161)))
                         .collect(),
                 )],
             ),
@@ -13632,9 +13458,9 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = __xlate_index(&interaction.edited_original, 0 as i64)
+        let mut embed = (__xlate_index(&interaction.edited_original, 0 as i64))
             .get("embed")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
         __xlate_assert_in(
             __XlatePyVal::Str(("バースト").to_string()),
@@ -13644,7 +13470,7 @@ impl ViewEditTest {
         );
         {
             let __v = match &(store.session("1".to_string())) {
-                Some(__pyv_255) => __xlate_py_from_json((__pyv_255)),
+                Some(__pyv_163) => __xlate_py_from_json((__pyv_163)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -13660,11 +13486,11 @@ impl ViewEditTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        __td_234.exit();
+        __td_156.exit();
     }
     pub fn test_dice_modal_result_goes_to_panel(&mut self) {
-        let __td_256 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_256.name();
+        let __td_164 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_164.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), (), (), vec![7]);
         let (mut cog, mut store) = self._cog(tmp, wallet, rng);
@@ -13681,28 +13507,7 @@ impl ViewEditTest {
             __XlatePyVal::List(
                 (interaction.followup.sent)
                     .iter()
-                    .map(|__pyv_262| {
-                        let __pyt_263 = (__pyv_262);
-                        __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::List(
-                                (&__pyt_263.0)
-                                    .iter()
-                                    .map(|__pyv_264| __xlate_py_from_json((__pyv_264)))
-                                    .collect(),
-                            ),
-                            __XlatePyVal::Dict(
-                                (&__pyt_263.1)
-                                    .iter()
-                                    .map(|(__pyk_265, __pyv_266)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_265).to_string()),
-                                            __xlate_py_from_json((__pyv_266)),
-                                        )
-                                    })
-                                    .collect(),
-                            ),
-                        ])
-                    })
+                    .map(|__pyv_166| __xlate_py_from_json((__pyv_166)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -13715,19 +13520,7 @@ impl ViewEditTest {
                 vec![__XlatePyVal::List(
                     (panel_message.edits)
                         .iter()
-                        .map(|__pyv_273| {
-                            __XlatePyVal::Dict(
-                                (__pyv_273)
-                                    .iter()
-                                    .map(|(__pyk_274, __pyv_275)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_274).to_string()),
-                                            __xlate_py_from_json((__pyv_275)),
-                                        )
-                                    })
-                                    .collect(),
-                            )
-                        })
+                        .map(|__pyv_169| __xlate_py_from_json((__pyv_169)))
                         .collect(),
                 )],
             ),
@@ -13735,9 +13528,9 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = __xlate_index(&panel_message.edits, 0 as i64)
+        let mut embed = (__xlate_index(&panel_message.edits, 0 as i64))
             .get("embed")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
         __xlate_assert_in(
             __XlatePyVal::Str(("当たり").to_string()),
@@ -13769,11 +13562,11 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        __td_256.exit();
+        __td_164.exit();
     }
     pub fn test_slot_modal_start_refreshes_panel_and_seeds_pnl(&mut self) {
-        let __td_276 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_276.name();
+        let __td_170 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_170.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let (mut cog, mut store) = self._cog(tmp, wallet, ());
         let mut view = SlotView(cog, 1);
@@ -13787,28 +13580,7 @@ impl ViewEditTest {
             __XlatePyVal::List(
                 (interaction.followup.sent)
                     .iter()
-                    .map(|__pyv_282| {
-                        let __pyt_283 = (__pyv_282);
-                        __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::List(
-                                (&__pyt_283.0)
-                                    .iter()
-                                    .map(|__pyv_284| __xlate_py_from_json((__pyv_284)))
-                                    .collect(),
-                            ),
-                            __XlatePyVal::Dict(
-                                (&__pyt_283.1)
-                                    .iter()
-                                    .map(|(__pyk_285, __pyv_286)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_285).to_string()),
-                                            __xlate_py_from_json((__pyv_286)),
-                                        )
-                                    })
-                                    .collect(),
-                            ),
-                        ])
-                    })
+                    .map(|__pyv_172| __xlate_py_from_json((__pyv_172)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -13821,19 +13593,7 @@ impl ViewEditTest {
                 vec![__XlatePyVal::List(
                     (panel_message.edits)
                         .iter()
-                        .map(|__pyv_293| {
-                            __XlatePyVal::Dict(
-                                (__pyv_293)
-                                    .iter()
-                                    .map(|(__pyk_294, __pyv_295)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_294).to_string()),
-                                            __xlate_py_from_json((__pyv_295)),
-                                        )
-                                    })
-                                    .collect(),
-                            )
-                        })
+                        .map(|__pyv_175| __xlate_py_from_json((__pyv_175)))
                         .collect(),
                 )],
             ),
@@ -13841,9 +13601,9 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = __xlate_index(&panel_message.edits, 0 as i64)
+        let mut embed = (__xlate_index(&panel_message.edits, 0 as i64))
             .get("embed")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
         __xlate_assert_in(
             __XlatePyVal::Str(("スロット開始").to_string()),
@@ -13853,7 +13613,7 @@ impl ViewEditTest {
         );
         __xlate_assert_eq(
             match &(view.session_pnl) {
-                Some(__pyv_297) => __XlatePyVal::Int((*(__pyv_297)) as i128),
+                Some(__pyv_177) => __XlatePyVal::Int((*(__pyv_177)) as i128),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_binop(
@@ -13868,11 +13628,11 @@ impl ViewEditTest {
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        __td_276.exit();
+        __td_170.exit();
     }
     pub fn test_timeout_disables_all_buttons(&mut self) {
-        let __td_298 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_298.name();
+        let __td_178 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_178.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut store) = self._cog(tmp, wallet, ());
         let mut view = SlotView(cog, 1);
@@ -13888,19 +13648,7 @@ impl ViewEditTest {
                 vec![__XlatePyVal::List(
                     (panel_message.edits)
                         .iter()
-                        .map(|__pyv_305| {
-                            __XlatePyVal::Dict(
-                                (__pyv_305)
-                                    .iter()
-                                    .map(|(__pyk_306, __pyv_307)| {
-                                        (
-                                            __XlatePyVal::Str((__pyk_306).to_string()),
-                                            __xlate_py_from_json((__pyv_307)),
-                                        )
-                                    })
-                                    .collect(),
-                            )
-                        })
+                        .map(|__pyv_181| __xlate_py_from_json((__pyv_181)))
                         .collect(),
                 )],
             ),
@@ -13908,7 +13656,7 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        __td_298.exit();
+        __td_178.exit();
     }
 }
 
@@ -13985,7 +13733,7 @@ impl RegistryTest {
                 __XlatePyVal::Set(
                     (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
                         .iter()
-                        .map(|__pyv_309| __XlatePyVal::Str((__pyv_309).to_string()))
+                        .map(|__pyv_183| __XlatePyVal::Str((__pyv_183).to_string()))
                         .collect(),
                 ),
                 self.__base.long_message,

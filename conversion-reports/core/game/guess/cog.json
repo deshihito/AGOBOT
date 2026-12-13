@@ -2,8 +2,8 @@
  "source": "core/game/guess/cog.py",
  "from": "python",
  "to": "rust",
- "total": 410,
- "full": 366,
+ "total": 454,
+ "full": 403,
  "partial": 10,
  "unsupported": [
   {
@@ -43,12 +43,6 @@
    "reason": "method `send_message` has no rule"
   },
   {
-   "src": "core/game/guess/cog.py:83:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/game/guess/cog.py:85:18",
    "node": "Call",
    "rule": null,
@@ -109,10 +103,58 @@
    "reason": "method `send_message` has no rule"
   },
   {
-   "src": "core/game/guess/cog.py:132:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _get_profile: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/guess/cog.py:134:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:134:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:134:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:134:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:133:23",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/game/guess/cog.py:139:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:139:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:139:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:138:25",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/game/guess/cog.py:155:24",

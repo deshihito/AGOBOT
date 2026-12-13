@@ -13,6 +13,18 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -1141,8 +1153,95 @@ impl HoshiGame {
         }
         true
     }
-    pub fn flip<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `flip` return type annotation has no Rust equivalent")
+    pub fn flip(&mut self, user_id: i64, target: i64) -> Value {
+        if self.phase.as_str() != "reveal" || user_id != self.challenger {
+            return serde_json::Value::Object(
+                vec![(("ok").to_string(), serde_json::to_value(&(false)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            );
+        }
+        if __truthy(
+            &({
+                let __v = (self
+                    .stacks
+                    .get(&user_id)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+                    .clone())
+                .clone();
+                if !(__v).is_empty() {
+                    serde_json::to_value(&(target != user_id)).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
+            return serde_json::Value::Object(
+                vec![
+                    (("ok").to_string(), serde_json::to_value(&(false)).unwrap()),
+                    (
+                        ("reason").to_string(),
+                        serde_json::to_value(&("まず自分の山からめくってください")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            );
+        }
+        if !self.stacks.contains_key(&target)
+            || !(!(self
+                .stacks
+                .get(&target)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", target)))
+                .clone())
+            .is_empty())
+        {
+            return serde_json::Value::Object(
+                vec![(("ok").to_string(), serde_json::to_value(&(false)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            );
+        }
+        let mut kind = self
+            .stacks
+            .get(&target)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", target)))
+            .clone()
+            .pop()
+            .unwrap();
+        self.flipped.push((target, kind));
+        if kind.as_str() == BOMB {
+            return self._fail(user_id);
+        }
+        if ((self
+            .flipped
+            .iter()
+            .filter_map(|__comp_item| {
+                let (_, k) = __comp_item.clone();
+                if k.as_str() == FLOWER {
+                    Some(1)
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>())
+        .len() as i64)
+            >= self.bid_amount
+        {
+            return self._succeed(user_id);
+        }
+        serde_json::Value::Object(
+            vec![
+                (("ok").to_string(), serde_json::to_value(&(true)).unwrap()),
+                (("kind").to_string(), serde_json::to_value(&(kind)).unwrap()),
+                (
+                    ("done").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
     pub fn _discard_random(&mut self, user_id: i64) -> Option<String> {
         let mut pool = vec![];
@@ -1293,11 +1392,87 @@ impl HoshiGame {
         }
         self.flipped = Vec::<(i64, String)>::new();
     }
-    pub fn _fail<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_fail` return type annotation has no Rust equivalent")
+    pub fn _fail(&mut self, challenger: i64) -> Value {
+        let mut lost = self._discard_random(challenger);
+        self._return_stacks();
+        let mut total = self
+            .owned
+            .get(&challenger)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", challenger)))
+            .clone()
+            .values()
+            .cloned()
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
+            .sum::<i64>();
+        self.last_loser = Some(challenger);
+        if total <= 0 {
+            {
+                self.eliminated.insert(challenger);
+            };
+        }
+        let mut alive = self._alive();
+        if ((alive).len() as i64) == 1 {
+            self.phase = "done".to_string();
+            self.winner = Some(__xlate_index(&alive, 0 as i64));
+        } else {
+            let mut nxt = if !self.eliminated.contains(&challenger) {
+                challenger
+            } else {
+                __xlate_index(&alive, 0 as i64)
+            };
+            self._start_round(nxt);
+        }
+        serde_json::Value::Object(
+            vec![
+                (("ok").to_string(), serde_json::to_value(&(true)).unwrap()),
+                (("kind").to_string(), serde_json::to_value(&(BOMB)).unwrap()),
+                (("done").to_string(), serde_json::to_value(&(true)).unwrap()),
+                (
+                    ("success").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (("lost").to_string(), serde_json::to_value(&(lost)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
-    pub fn _succeed<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_succeed` return type annotation has no Rust equivalent")
+    pub fn _succeed(&mut self, challenger: i64) -> Value {
+        self.wins
+            .get(&challenger)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", challenger)))
+            .clone() += 1;
+        self._return_stacks();
+        if self
+            .wins
+            .get(&challenger)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", challenger)))
+            .clone()
+            >= 2
+        {
+            self.phase = "done".to_string();
+            self.winner = Some(challenger);
+        } else {
+            self._start_round(challenger);
+        }
+        serde_json::Value::Object(
+            vec![
+                (("ok").to_string(), serde_json::to_value(&(true)).unwrap()),
+                (
+                    ("kind").to_string(),
+                    serde_json::to_value(&(FLOWER)).unwrap(),
+                ),
+                (("done").to_string(), serde_json::to_value(&(true)).unwrap()),
+                (
+                    ("success").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
 }
 

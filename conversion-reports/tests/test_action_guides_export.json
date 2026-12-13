@@ -3,21 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 142,
- "full": 121,
+ "full": 123,
  "partial": 17,
  "unsupported": [
-  {
-   "src": "tests/test_action_guides_export.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tools.export_action_guides` has unresolved symbol(s): build_action_guides"
-  },
-  {
-   "src": "tests/test_action_guides_export.py:28:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_action_guides` (no rule; not defined in this module)"
-  },
   {
    "src": "tests/test_action_guides_export.py:40:19",
    "node": "ListComp",

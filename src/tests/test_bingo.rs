@@ -8861,7 +8861,7 @@ impl SessionTest {
             __XlatePyVal::List(
                 (session.winners)
                     .iter()
-                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
                     .collect(),
             ),
             self.__base.long_message,

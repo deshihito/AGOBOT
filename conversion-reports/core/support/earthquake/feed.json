@@ -2,9 +2,9 @@
  "source": "core/support/earthquake/feed.py",
  "from": "python",
  "to": "rust",
- "total": 365,
- "full": 333,
- "partial": 22,
+ "total": 523,
+ "full": 476,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/support/earthquake/feed.py:104:0",
@@ -55,16 +55,70 @@
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "core/support/earthquake/feed.py:231:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `plan_posts` has unannotated parameter(s): state"
+   "src": "core/support/earthquake/feed.py:250:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/earthquake/feed.py:281:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `prune_state` has unannotated parameter(s): state"
+   "src": "core/support/earthquake/feed.py:250:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:253:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:254:42",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:254:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:255:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:258:16",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"Option<__XlateDatetime>\")) is unsupported"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:275:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:276:52",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:272:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:295:32",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"()\")) is unsupported"
   }
  ],
  "partial_notes": [
@@ -166,6 +220,30 @@
   },
   {
    "src": "core/support/earthquake/feed.py:217:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:245:16",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:249:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:252:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:285:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

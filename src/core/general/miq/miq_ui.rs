@@ -2438,9 +2438,11 @@ impl std::fmt::Display for __XlateModal {
 pub use crate::core::general::common::*;
 
 pub use crate::core::general::miq::miq::_miq_available_fonts;
+pub use crate::core::general::miq::miq::miq_get_prefs;
+pub use crate::core::general::miq::miq::miq_save_prefs;
 pub use crate::core::general::miq::miq::MIQ_MAX_CHARS;
 pub use crate::core::general::miq::miq::MIQ_THEMES;
-// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): miq_get_prefs, miq_resolve_format, miq_save_prefs (core/general/miq/miq_ui.py:6:0)
+// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): miq_resolve_format (core/general/miq/miq_ui.py:6:0)
 
 pub use crate::core::general::meme::MEME_MAX_TEXT;
 

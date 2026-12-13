@@ -2,9 +2,9 @@
  "source": "core/vc/auto_start.py",
  "from": "python",
  "to": "rust",
- "total": 250,
- "full": 213,
- "partial": 20,
+ "total": 296,
+ "full": 259,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/vc/auto_start.py:22:0",
@@ -47,12 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/vc/auto_start.py:103:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `plan_auto_start` has unannotated parameter(s): settings"
   },
   {
    "src": "core/vc/auto_start.py:154:0",
@@ -160,6 +154,12 @@
   },
   {
    "src": "core/vc/auto_start.py:94:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/auto_start.py:110:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

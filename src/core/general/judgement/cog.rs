@@ -1312,7 +1312,7 @@ pub const JUDGE_TYPES: &[(&str, &[(&str, &str)])] = &[
     ),
 ];
 
-// UNIMPLEMENTED: function `_build_rating_model` has unannotated parameter(s): info (core/general/judgement/cog.py:81:0)
+// UNIMPLEMENTED: return type of `_build_rating_model` cannot be determined uniquely from its return statements (core/general/judgement/cog.py:81:0)
 
 // UNIMPLEMENTED: class JudgeCog: inheritance from commands.Cog is not supported in v1 (core/general/judgement/cog.py:98:0)
 

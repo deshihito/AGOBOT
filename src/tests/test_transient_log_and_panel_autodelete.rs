@@ -8959,7 +8959,8 @@ impl RootPanelTimeoutDeleteTest {
         // UNIMPLEMENTED: project import `core.vc.hub` has unresolved symbol(s): VoicePanelView (tests/test_transient_log_and_panel_autodelete.py:227:8)
         use crate::core::game::hub::cog::GameHubView;
         // UNIMPLEMENTED: project import `core.game.hub.cog` has unresolved symbol(s): GameDetailView (tests/test_transient_log_and_panel_autodelete.py:228:8)
-        // UNIMPLEMENTED: project import `core.help.help.cog` has unresolved symbol(s): BackView, CommandView, HelpView (tests/test_transient_log_and_panel_autodelete.py:229:8)
+        use crate::core::help::help::cog::CommandView;
+        // UNIMPLEMENTED: project import `core.help.help.cog` has unresolved symbol(s): BackView, HelpView (tests/test_transient_log_and_panel_autodelete.py:229:8)
         for cls in (
             GeneralPanel,
             SupportPanelView,

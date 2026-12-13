@@ -6367,11 +6367,12 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
+pub use crate::core::game::onenight::onenight::build_deck;
 pub use crate::core::game::onenight::onenight::ROBBER;
 pub use crate::core::game::onenight::onenight::SEER;
 pub use crate::core::game::onenight::onenight::VILLAGER;
 pub use crate::core::game::onenight::onenight::WOLF;
-// UNIMPLEMENTED: project import `core.game.onenight.onenight` has unresolved symbol(s): OneNightSession, build_deck (tests/test_onenight.py:6:0)
+// UNIMPLEMENTED: project import `core.game.onenight.onenight` has unresolved symbol(s): OneNightSession (tests/test_onenight.py:6:0)
 
 pub fn session_with(
     roles: Vec<String>,
@@ -6462,7 +6463,7 @@ impl DeckTest {
                     vec![__XlatePyVal::List(
                         (deck)
                             .iter()
-                            .map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string()))
+                            .map(|__pyv_2| __xlate_py_from_json((__pyv_2)))
                             .collect(),
                     )],
                 ),
@@ -6479,7 +6480,7 @@ impl DeckTest {
                     __XlatePyVal::List(
                         (deck)
                             .iter()
-                            .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                            .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                             .collect(),
                     ),
                     "count",
@@ -6494,7 +6495,7 @@ impl DeckTest {
                     __XlatePyVal::List(
                         (deck)
                             .iter()
-                            .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
+                            .map(|__pyv_8| __xlate_py_from_json((__pyv_8)))
                             .collect(),
                     ),
                     "count",
@@ -6509,7 +6510,7 @@ impl DeckTest {
                     __XlatePyVal::List(
                         (deck)
                             .iter()
-                            .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                            .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
                             .collect(),
                     ),
                     "count",
@@ -6594,11 +6595,27 @@ impl NightTest {
     }
     pub fn test_wolf_partners(&mut self) {
         let mut s = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (s.wolf_partners(1))
+                    .iter()
+                    .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((3) as i128)]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (s.wolf_partners(3))
+                    .iter()
+                    .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_seer_views_initial_role(&mut self) {
@@ -6609,8 +6626,19 @@ impl NightTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (s.seer_view_center(1))
+                    .iter()
+                    .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str((VILLAGER).to_string()),
+                __XlatePyVal::Str((VILLAGER).to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_robber_swap_changes_final_and_win_team(&mut self) {
@@ -6711,8 +6739,19 @@ impl NightTest {
         s.vote(2, 1);
         s.vote(3, 1);
         s.vote(4, 2);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_sorted_of(__XlatePyVal::List(
+                (s.executed())
+                    .iter()
+                    .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
+                    .collect(),
+            )),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }

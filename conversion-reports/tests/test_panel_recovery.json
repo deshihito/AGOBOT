@@ -22,7 +22,7 @@
    "src": "tests/test_panel_recovery.py:22:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.help` has unresolved symbol(s): BackView, CommandView, HelpView"
+   "reason": "project import `cogs.help` has unresolved symbol(s): BackView, HelpView"
   },
   {
    "src": "tests/test_panel_recovery.py:23:0",

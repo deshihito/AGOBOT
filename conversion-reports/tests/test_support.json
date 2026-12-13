@@ -3,14 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 1150,
- "full": 942,
+ "full": 943,
  "partial": 106,
  "unsupported": [
   {
    "src": "tests/test_support.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, AutoReactSettingsView, EmojiBinjouView, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, get_activity_log_settings, get_binjou_settings, get_vc_log_settings"
+   "reason": "project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, EmojiBinjouView, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, get_activity_log_settings, get_binjou_settings, get_vc_log_settings"
   },
   {
    "src": "tests/test_support.py:19:4",
@@ -335,12 +335,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support.py:279:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AutoReactSettingsView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_support.py:291:14",

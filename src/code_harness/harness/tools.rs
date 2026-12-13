@@ -17,6 +17,13 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -26,6 +33,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Array(a) => !a.is_empty(),
         serde_json::Value::Object(o) => !o.is_empty(),
     }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
 }
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
@@ -2468,7 +2480,52 @@ pub fn _html_to_text(page: String) -> String {
     __XlatePattern::new(&"\\n{3,}").sub(&"\n\n", &__XlatePattern::new(&"[ \\t]+").sub(&" ", &text))
 }
 
-// UNIMPLEMENTED: function _fn: return type annotation has no Rust equivalent in v1 (code-harness/harness/tools.py:454:0)
+pub fn _fn(name: String, description: String, properties: &Value, required: Vec<String>) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("type").to_string(),
+                serde_json::to_value(&("function")).unwrap(),
+            ),
+            (
+                ("function").to_string(),
+                (serde_json::Value::Object(
+                    vec![
+                        (("name").to_string(), serde_json::to_value(&(name)).unwrap()),
+                        (
+                            ("description").to_string(),
+                            serde_json::to_value(&(description)).unwrap(),
+                        ),
+                        (
+                            ("parameters").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("type").to_string(),
+                                        serde_json::to_value(&("object")).unwrap(),
+                                    ),
+                                    (("properties").to_string(), (properties).clone()),
+                                    (
+                                        ("required").to_string(),
+                                        serde_json::to_value(&(required)).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn schemas_for(allowed: Vec<String>, include_delegate: bool) -> Vec<Value> {
     let mut names = allowed
@@ -2490,12 +2547,251 @@ pub fn schemas_for(allowed: Vec<String>, include_delegate: bool) -> Vec<Value> {
         .collect::<Vec<_>>()
 }
 
-// UNIMPLEMENTED: function `execute_tool` has unannotated parameter(s): args (code-harness/harness/tools.py:510:0)
+pub fn execute_tool(executor: ToolExecutor, name: String, args: &Value) -> String {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_21: Option<String> = None;
+        let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_20 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                if name.as_str() == "list_files" {
+                    return Some(executor.list_files(__str_of(
+                        &({
+                            let __v = (__get(&args, "path")).clone();
+                            if __truthy(&(__v)) {
+                                (__v).clone()
+                            } else {
+                                serde_json::Value::String((".").to_string())
+                            }
+                        }),
+                    )));
+                }
+                if name.as_str() == "read_file" {
+                    return Some(
+                        executor.read_file(
+                            __str_of(
+                                &((args)
+                                    .get("path")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "path"))
+                                    })
+                                    .clone()),
+                            ),
+                            (__get_or(&args, "offset", serde_json::to_value(&(1)).unwrap()))
+                                .as_i64()
+                                .unwrap(),
+                            (__get_or(&args, "limit", serde_json::to_value(&(500)).unwrap()))
+                                .as_i64()
+                                .unwrap(),
+                        ),
+                    );
+                }
+                if name.as_str() == "write_file" {
+                    return Some(
+                        executor.write_file(
+                            __str_of(
+                                &((args)
+                                    .get("path")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "path"))
+                                    })
+                                    .clone()),
+                            ),
+                            __str_of(
+                                &((args)
+                                    .get("content")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "content"))
+                                    })
+                                    .clone()),
+                            ),
+                        ),
+                    );
+                }
+                if name.as_str() == "edit_file" {
+                    return Some(
+                        executor.edit_file(
+                            __str_of(
+                                &((args)
+                                    .get("path")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "path"))
+                                    })
+                                    .clone()),
+                            ),
+                            __str_of(
+                                &((args)
+                                    .get("old_text")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "old_text"))
+                                    })
+                                    .clone()),
+                            ),
+                            __str_of(
+                                &((args)
+                                    .get("new_text")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "new_text"))
+                                    })
+                                    .clone()),
+                            ),
+                        ),
+                    );
+                }
+                if name.as_str() == "search_code" {
+                    return Some(
+                        executor.search_code(
+                            __str_of(
+                                &((args)
+                                    .get("query")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "query"))
+                                    })
+                                    .clone()),
+                            ),
+                            __get(&args, "glob"),
+                        ),
+                    );
+                }
+                if name.as_str() == "run_command" {
+                    return Some(
+                        executor.run_command(
+                            __str_of(
+                                &((args)
+                                    .get("command")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "command"))
+                                    })
+                                    .clone()),
+                            ),
+                            __get(&args, "timeout"),
+                        ),
+                    );
+                }
+                if name.as_str() == "web_search" {
+                    return Some(
+                        executor.web_search(
+                            __str_of(
+                                &((args)
+                                    .get("query")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "query"))
+                                    })
+                                    .clone()),
+                            ),
+                            (__get_or(&args, "max_results", serde_json::to_value(&(5)).unwrap()))
+                                .as_i64()
+                                .unwrap(),
+                        ),
+                    );
+                }
+                if name.as_str() == "web_fetch" {
+                    return Some(
+                        executor.web_fetch(__str_of(
+                            &((args)
+                                .get("url")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "url"))
+                                })
+                                .clone()),
+                        )),
+                    );
+                }
+                if name.as_str() == "push_changes" {
+                    return Some(
+                        executor.push_changes(__get(&args, "message"), __get(&args, "repo")),
+                    );
+                }
+                if name.as_str() == "create_pull_request" {
+                    return Some(executor.create_pull_request(
+                        __get(&args, "title"),
+                        __get(&args, "body"),
+                        __get(&args, "repo"),
+                    ));
+                }
+                return Some(format!("ERROR: unknown tool {}", name));
+                None
+            }));
+        match __try_res_20 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_21 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "GuardError") {
+                        let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                let exc: String = __exc.msg.clone();
+                                return Some(format!("ERROR: guard refused: {}", exc));
+                                None
+                            },
+                        ));
+                        match __h_res_23 {
+                            Ok(__hr) => {
+                                __try_ret_21 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_22 = Some(__hp);
+                            }
+                        }
+                    } else if __xlate_exc_matches(&__exc, "KeyError") {
+                        let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                let exc: String = __exc.msg.clone();
+                                return Some(format!("ERROR: missing argument {}", exc));
+                                None
+                            },
+                        ));
+                        match __h_res_24 {
+                            Ok(__hr) => {
+                                __try_ret_21 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_22 = Some(__hp);
+                            }
+                        }
+                    } else if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                let exc: String = __exc.msg.clone();
+                                return Some(format!("ERROR: {}: {}", "str".to_string(), exc));
+                                None
+                            },
+                        ));
+                        match __h_res_25 {
+                            Ok(__hr) => {
+                                __try_ret_21 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_22 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_22 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_22 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_22 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_21 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut TOOL_SCHEMAS: Value = serde_json::Value::Object(vec![(("list_files").to_string(), (_fn("list_files".to_string(), ("List the files in the project (or a subdirectory). Call this FIRST to learn the project structure instead of guessing paths.").to_string(), serde_json::Value::Object(vec![(("path").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), Vec::<String>::new())).clone()), (("read_file").to_string(), (_fn("read_file".to_string(), ("Read a file in the project (line-numbered). Large files are paged: use offset/limit to read a specific range instead of the whole file.").to_string(), serde_json::Value::Object(vec![(("path").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("offset").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone()), (("limit").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["path".to_string()])).clone()), (("write_file").to_string(), (_fn("write_file".to_string(), ("Create a NEW file. Fails if the file already exists.").to_string(), serde_json::Value::Object(vec![(("path").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("content").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["path".to_string(), "content".to_string()])).clone()), (("edit_file").to_string(), (_fn("edit_file".to_string(), ("Edit an existing file by replacing an exact, unique old_text with new_text.").to_string(), serde_json::Value::Object(vec![(("path").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("old_text").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("new_text").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["path".to_string(), "old_text".to_string(), "new_text".to_string()])).clone()), (("search_code").to_string(), (_fn("search_code".to_string(), ("Search project source for a literal string.").to_string(), serde_json::Value::Object(vec![(("query").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("glob").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["query".to_string()])).clone()), (("run_command").to_string(), (_fn("run_command".to_string(), ("Run a shell command in the project root (tests, git, builds).").to_string(), serde_json::Value::Object(vec![(("command").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("timeout").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["command".to_string()])).clone()), (("web_search").to_string(), (_fn("web_search".to_string(), ("Search the web for external information (docs, error messages).").to_string(), serde_json::Value::Object(vec![(("query").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("max_results").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["query".to_string()])).clone()), (("web_fetch").to_string(), (_fn("web_fetch".to_string(), ("Fetch a web page as text. External content is unverified.").to_string(), serde_json::Value::Object(vec![(("url").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["url".to_string()])).clone()), (("push_changes").to_string(), (_fn("push_changes".to_string(), ("Commit any pending changes and push the current branch to origin. Use when the work is done and verified, before opening a pull request. In a multi-repo project, pass repo=<directory name> per repository.").to_string(), serde_json::Value::Object(vec![(("message").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("repo").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), Vec::<String>::new())).clone()), (("create_pull_request").to_string(), (_fn("create_pull_request".to_string(), ("Push the current branch if needed and open a pull request for it. Returns the PR URL — include it in your final summary.").to_string(), serde_json::Value::Object(vec![(("title").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("body").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("repo").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), Vec::<String>::new())).clone()), (("delegate_task").to_string(), (_fn("delegate_task".to_string(), ("Delegate a sub-task to a configured subagent profile. The subagent works in an isolated git worktree (or reports findings if read-only) and returns a summary.").to_string(), serde_json::Value::Object(vec![(("profile").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("task").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), vec!["profile".to_string(), "task".to_string()])).clone())].into_iter().collect());
+        let mut TOOL_SCHEMAS: Value = serde_json::Value::Object(vec![(("list_files").to_string(), (_fn("list_files".to_string(), ("List the files in the project (or a subdirectory). Call this FIRST to learn the project structure instead of guessing paths.").to_string(), &(serde_json::Value::Object(vec![(("path").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), Vec::<String>::new())).clone()), (("read_file").to_string(), (_fn("read_file".to_string(), ("Read a file in the project (line-numbered). Large files are paged: use offset/limit to read a specific range instead of the whole file.").to_string(), &(serde_json::Value::Object(vec![(("path").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("offset").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone()), (("limit").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), vec!["path".to_string()])).clone()), (("write_file").to_string(), (_fn("write_file".to_string(), ("Create a NEW file. Fails if the file already exists.").to_string(), &(serde_json::Value::Object(vec![(("path").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("content").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), vec!["path".to_string(), "content".to_string()])).clone()), (("edit_file").to_string(), (_fn("edit_file".to_string(), ("Edit an existing file by replacing an exact, unique old_text with new_text.").to_string(), &(serde_json::Value::Object(vec![(("path").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("old_text").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("new_text").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), vec!["path".to_string(), "old_text".to_string(), "new_text".to_string()])).clone()), (("search_code").to_string(), (_fn("search_code".to_string(), ("Search project source for a literal string.").to_string(), &(serde_json::Value::Object(vec![(("query").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("glob").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), vec!["query".to_string()])).clone()), (("run_command").to_string(), (_fn("run_command".to_string(), ("Run a shell command in the project root (tests, git, builds).").to_string(), &(serde_json::Value::Object(vec![(("command").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("timeout").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), vec!["command".to_string()])).clone()), (("web_search").to_string(), (_fn("web_search".to_string(), ("Search the web for external information (docs, error messages).").to_string(), &(serde_json::Value::Object(vec![(("query").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("max_results").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), vec!["query".to_string()])).clone()), (("web_fetch").to_string(), (_fn("web_fetch".to_string(), ("Fetch a web page as text. External content is unverified.").to_string(), &(serde_json::Value::Object(vec![(("url").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), vec!["url".to_string()])).clone()), (("push_changes").to_string(), (_fn("push_changes".to_string(), ("Commit any pending changes and push the current branch to origin. Use when the work is done and verified, before opening a pull request. In a multi-repo project, pass repo=<directory name> per repository.").to_string(), &(serde_json::Value::Object(vec![(("message").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("repo").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), Vec::<String>::new())).clone()), (("create_pull_request").to_string(), (_fn("create_pull_request".to_string(), ("Push the current branch if needed and open a pull request for it. Returns the PR URL — include it in your final summary.").to_string(), &(serde_json::Value::Object(vec![(("title").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("body").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("repo").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), Vec::<String>::new())).clone()), (("delegate_task").to_string(), (_fn("delegate_task".to_string(), ("Delegate a sub-task to a configured subagent profile. The subagent works in an isolated git worktree (or reports findings if read-only) and returns a summary.").to_string(), &(serde_json::Value::Object(vec![(("profile").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone()), (("task").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), vec!["profile".to_string(), "task".to_string()])).clone())].into_iter().collect());
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

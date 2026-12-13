@@ -2,16 +2,10 @@
  "source": "core/game/trpg/store.py",
  "from": "python",
  "to": "rust",
- "total": 163,
- "full": 135,
+ "total": 180,
+ "full": 153,
  "partial": 25,
  "unsupported": [
-  {
-   "src": "core/game/trpg/store.py:63:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `put` has unannotated parameter `character`"
-  },
   {
    "src": "core/game/trpg/store.py:73:12",
    "node": "Delete",

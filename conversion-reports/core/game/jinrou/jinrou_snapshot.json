@@ -34,7 +34,7 @@
    "src": "core/game/jinrou/jinrou_snapshot.py:127:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `apply_state` has unannotated parameter(s): game, state, resolve_member"
+   "reason": "function `apply_state` has unannotated parameter(s): game, resolve_member"
   }
  ],
  "partial_notes": [

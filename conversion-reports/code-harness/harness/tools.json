@@ -2,8 +2,8 @@
  "source": "code-harness/harness/tools.py",
  "from": "python",
  "to": "rust",
- "total": 1146,
- "full": 1025,
+ "total": 1317,
+ "full": 1198,
  "partial": 67,
  "unsupported": [
   {
@@ -317,18 +317,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `feed` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:454:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _fn: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "code-harness/harness/tools.py:510:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `execute_tool` has unannotated parameter(s): args"
   }
  ],
  "partial_notes": [

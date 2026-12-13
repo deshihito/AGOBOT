@@ -1275,7 +1275,7 @@ pub fn _get_encodec_model() {
         model.eval();
         *__global__ENCODEC_MODEL().lock().unwrap() = model;
     }
-    __global__ENCODEC_MODEL().lock().unwrap().clone()
+    let _ = __global__ENCODEC_MODEL().lock().unwrap().clone();
 }
 
 pub fn _trim_to_wav(src_path: String, dst_path: String, max_seconds: f64) {
@@ -1647,7 +1647,7 @@ impl VoiceTriggerCog {
         )
         .unwrap_or(serde_json::Value::Null)
     }
-    // UNIMPLEMENTED: function `_play` has unannotated parameter(s): guild, meta (core/vc/trigger.py:226:4)
+    // UNIMPLEMENTED: function `_play` has unannotated parameter(s): guild (core/vc/trigger.py:226:4)
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/vc/trigger.py:258:4)
 }
 

@@ -11,6 +11,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
@@ -4714,7 +4716,10 @@ pub fn items_panel_png(
     user_id: i64,
 ) -> Vec<u8> {
     let (mut plain, mut consumables) = _shop_rows();
-    // UNIMPLEMENTED: annotated assignment `sections` has an unsupported type annotation (core/general/items/cog.py:124:4)
+    let mut sections: Vec<Value> = vec![(
+        serde_json::Value::String(("所持アイテム").to_string()),
+        _inventory_rows(store, user_id),
+    )];
     let mut effect_rows = _effect_rows(store, user_id);
     if !(effect_rows).is_empty() {
         sections.push(("発動中の効果".to_string(), effect_rows));

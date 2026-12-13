@@ -11,6 +11,14 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -7979,7 +7987,8 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 pub use crate::core::general::common::GENERAL_ACTIONS;
 pub use crate::core::general::common::GENERAL_GENRES;
 
-// UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): GeneralActionSelect, GeneralPanel, general_action_pages (tests/test_nav_opt_round4_paging.py:14:0)
+pub use crate::core::general::panel::general_action_pages;
+// UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): GeneralActionSelect, GeneralPanel (tests/test_nav_opt_round4_paging.py:14:0)
 
 pub fn _action_select(panel: crate::core::general::panel::GeneralPanel) -> __XlateUiItem {
     panel
@@ -8299,7 +8308,15 @@ impl EconomyGenreSplitTest {
                 Some(format!("{}", genre)),
             );
             __xlate_assert_eq(
-                __XlatePyVal::Int(((general_action_pages(genre, false)).len() as i64) as i128),
+                __xlate_py_builtin(
+                    "len",
+                    vec![__XlatePyVal::List(
+                        (general_action_pages(genre, false))
+                            .iter()
+                            .map(|__pyv_32| __xlate_py_from_json((__pyv_32)))
+                            .collect(),
+                    )],
+                ),
                 __XlatePyVal::Int((1) as i128),
                 self.__base.long_message,
                 Some(format!("{}", genre)),
@@ -8325,8 +8342,8 @@ impl EconomyGenreSplitTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_32| match (__pyv_32) {
-                        Some(__pyv_33) => __XlatePyVal::Str((__pyv_33).to_string()),
+                    .map(|__pyv_35| match (__pyv_35) {
+                        Some(__pyv_36) => __XlatePyVal::Str((__pyv_36).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -8339,8 +8356,8 @@ impl EconomyGenreSplitTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_36| match (__pyv_36) {
-                        Some(__pyv_37) => __XlatePyVal::Str((__pyv_37).to_string()),
+                    .map(|__pyv_39| match (__pyv_39) {
+                        Some(__pyv_40) => __XlatePyVal::Str((__pyv_40).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -8353,8 +8370,8 @@ impl EconomyGenreSplitTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_40| match (__pyv_40) {
-                        Some(__pyv_41) => __XlatePyVal::Str((__pyv_41).to_string()),
+                    .map(|__pyv_43| match (__pyv_43) {
+                        Some(__pyv_44) => __XlatePyVal::Str((__pyv_44).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -8503,16 +8520,13 @@ impl PagingMachineryTest {
         GENERAL_ACTIONS.pop(PagingMachineryTest::GENRE, ());
     }
     pub fn test_pages_split_at_limit(&mut self) {
-        let mut pages = general_action_pages(PagingMachineryTest::GENRE, false);
+        let mut pages = general_action_pages(PagingMachineryTest::GENRE.to_string(), false);
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (pages
-                    .into_iter()
-                    .map(|p| ((p).len() as i64))
-                    .collect::<Vec<_>>())
-                .iter()
-                .map(|__pyv_43| __XlatePyVal::Int((*(__pyv_43)) as i128))
-                .collect(),
+                (pages.iter().map(|p| __len(&(*p))).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_46| __XlatePyVal::Int((*(__pyv_46)) as i128))
+                    .collect(),
             ),
             __XlatePyVal::List(vec![
                 __XlatePyVal::Int((25) as i128),
@@ -8538,7 +8552,7 @@ impl PagingMachineryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("1/2").to_string()),
             match &(select.clone().get_placeholder()) {
-                Some(__pyv_45) => __XlatePyVal::Str((__pyv_45).to_string()),
+                Some(__pyv_48) => __XlatePyVal::Str((__pyv_48).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -8556,7 +8570,7 @@ impl PagingMachineryTest {
                     .map(|o| ((*o).value).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string()))
+                .map(|__pyv_50| __XlatePyVal::Str((__pyv_50).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(
@@ -8566,7 +8580,7 @@ impl PagingMachineryTest {
                     .map(|i| format!("v{}", (*i)))
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string()))
+                .map(|__pyv_52| __XlatePyVal::Str((__pyv_52).to_string()))
                 .collect(),
             ),
             self.__base.long_message,
@@ -8575,7 +8589,7 @@ impl PagingMachineryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("2/2").to_string()),
             match &(select.clone().get_placeholder()) {
-                Some(__pyv_51) => __XlatePyVal::Str((__pyv_51).to_string()),
+                Some(__pyv_54) => __XlatePyVal::Str((__pyv_54).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -8623,7 +8637,7 @@ impl PagingMachineryTest {
                 .clone()
                 .get_label())
             {
-                Some(__pyv_53) => __XlatePyVal::Str((__pyv_53).to_string()),
+                Some(__pyv_56) => __XlatePyVal::Str((__pyv_56).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("1 / 2ページ").to_string()),

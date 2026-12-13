@@ -8055,8 +8055,13 @@ pub use crate::core::game::highlow::cog::HighLow;
 
 pub fn make_game() -> crate::core::game::highlow::highlow::HighLowGame {
     let mut game = crate::core::game::highlow::highlow::HighLowGame::__xlate_placeholder();
-    game.deck =
-        Some(serde_json::to_value(&(vec![(9, "♥".to_string()), (7, "♥".to_string())])).unwrap());
+    game.deck = {
+        let __src: Vec<(i64, String)> = (vec![(9, "♥".to_string()), (7, "♥".to_string())]);
+        __src
+            .into_iter()
+            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+            .collect::<Vec<Value>>()
+    };
     game.current = Some(serde_json::to_value(&((7, "♠".to_string()))).unwrap());
     game.streak = 0;
     game.finished = false;

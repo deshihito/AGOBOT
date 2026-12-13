@@ -2,9 +2,9 @@
  "source": "core/game/koikoi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 87,
- "full": 62,
- "partial": 8,
+ "total": 291,
+ "full": 260,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/game/koikoi/cog.py:19:0",
@@ -25,16 +25,10 @@
    "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, evaluate"
   },
   {
-   "src": "core/game/koikoi/cog.py:44:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `public_board_rows` has unannotated parameter(s): members"
-  },
-  {
-   "src": "core/game/koikoi/cog.py:65:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `public_board_file` has unannotated parameter(s): members"
+   "src": "core/game/koikoi/cog.py:73:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/koikoi/cog.py:77:0",
@@ -49,10 +43,10 @@
    "reason": "function `hand_file` has unannotated parameter(s): pid"
   },
   {
-   "src": "core/game/koikoi/cog.py:95:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `public_state_text` has unannotated parameter(s): members"
+   "src": "core/game/koikoi/cog.py:100:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/koikoi/cog.py:110:0",
@@ -157,6 +151,48 @@
    "node": "Function",
    "rule": "param-type-inference",
    "reason": "parameter type(s) of `_cards_text` inferred from same-module call sites/defaults: cards: Option<Value>"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:53:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:55:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:65:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `public_board_file` inferred as `Option<__XlateDiscordFile>`"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:70:27",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:71:11",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:72:11",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:99:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

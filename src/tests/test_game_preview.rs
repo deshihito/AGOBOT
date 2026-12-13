@@ -8673,11 +8673,11 @@ pub use crate::core::game::hub::game_v2::GamePanelView;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView (tests/test_game_preview.py:24:0)
 
 pub use crate::core::game::hub::cog::detail_embed;
+pub use crate::core::game::hub::cog::game_select_pages;
 pub use crate::core::game::hub::cog::select_label;
 pub use crate::core::game::hub::cog::GameHub;
 pub use crate::core::game::hub::cog::GameSelect;
 pub use crate::core::game::hub::cog::GAME_COGS;
-// UNIMPLEMENTED: project import `core.game.hub.cog` has unresolved symbol(s): game_select_pages (tests/test_game_preview.py:25:0)
 
 pub fn __data_EXPECTED_PREVIEW() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
@@ -9016,7 +9016,7 @@ impl HubDisplayTest {
     }
     pub fn _all_options(&mut self) -> Value {
         let mut options = serde_json::Value::Object(vec![].into_iter().collect());
-        let mut pages = game_select_pages(());
+        let mut pages = game_select_pages({ None });
         for i in 0..((pages).len() as i64) {
             let mut select = GameSelect::new({ None }, (), Some(i));
             for option in select.clone().get_options() {

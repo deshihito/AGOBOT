@@ -2,15 +2,21 @@
  "source": "core/game/thirtyone/thirtyone.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 51,
+ "total": 160,
+ "full": 156,
  "partial": 2,
  "unsupported": [
   {
-   "src": "core/game/thirtyone/thirtyone.py:34:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `apply` return type annotation has no Rust equivalent"
+   "src": "core/game/thirtyone/thirtyone.py:52:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `index` has no rule"
+  },
+  {
+   "src": "core/game/thirtyone/thirtyone.py:53:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
   }
  ],
  "partial_notes": [

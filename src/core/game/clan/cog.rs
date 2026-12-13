@@ -12,6 +12,11 @@
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -145,6 +150,98 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
         }
     })
     .await
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -3465,7 +3562,130 @@ impl CreateClanModal {
     // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/game/clan/cog.py:253:4)
 }
 
-// UNIMPLEMENTED: class JoinClanView: inheritance from discord.ui.View is not supported in v1 (core/game/clan/cog.py:259:0)
+#[derive(Clone)]
+pub struct JoinClanView {
+    pub __base: __XlateView,
+    pub cog: ClanCog,
+}
+impl JoinClanView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            cog: ClanCog::__xlate_placeholder(),
+        }
+    }
+    pub fn new(cog: ClanCog, clans: Vec<Value>) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            cog: ClanCog::__xlate_placeholder(),
+        };
+        __this.__base = {
+            let __ui_6 = Some(180 as f64);
+            __XlateView::new(__ui_6)
+        };
+        __this.cog = cog.clone();
+        let mut select = {
+            let __ui_7 = Some("参加するクラン".to_string());
+            let __ui_8 = __xlate_slice_vec(&clans, None, Some(25 as i64), None)
+                .iter()
+                .map(|c| {
+                    __XlateSelectOption::new(
+                        __xlate_slice_str(
+                            &format!(
+                                "{}（{}人）",
+                                __str_of(
+                                    &(*c)
+                                        .get("name")
+                                        .unwrap_or_else(|| __xlate_raise(
+                                            "KeyError",
+                                            format!("'{}'", "name")
+                                        ))
+                                        .clone()
+                                ),
+                                __str_of(
+                                    &(*c)
+                                        .get("member_count")
+                                        .unwrap_or_else(|| __xlate_raise(
+                                            "KeyError",
+                                            format!("'{}'", "member_count")
+                                        ))
+                                        .clone()
+                                )
+                            ),
+                            None,
+                            Some(100 as i64),
+                            None,
+                        ),
+                        __str_of(
+                            &(*c)
+                                .get("id")
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                                .clone(),
+                        ),
+                        None,
+                        None,
+                        false,
+                    )
+                })
+                .collect::<Vec<_>>();
+            __XlateSelect::new(
+                3i64,
+                None,
+                __ui_7,
+                1i64,
+                1i64,
+                false,
+                true,
+                __ui_8,
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            )
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/clan/cog.py:271:8)
+        __this.clone().add_item(select.clone().into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `_on_select` has unannotated parameter(s): interaction (core/game/clan/cog.py:274:4)
+}
 
 #[derive(Clone)]
 pub struct CodeJoinModal {
@@ -3483,16 +3703,16 @@ impl CodeJoinModal {
     }
     pub fn new(cog: ClanCog) -> Self {
         let __item_code: __XlateTextInput = {
-            let __ui_6 = Some("招待コード".to_string());
-            let __ui_7 = Some("招待コード".to_string());
-            let __ui_8 = Some(64);
+            let __ui_9 = Some("招待コード".to_string());
+            let __ui_10 = Some("招待コード".to_string());
+            let __ui_11 = Some(64);
             __XlateTextInput::new(
-                __ui_6, 1i64, None, __ui_7, None, true, None, __ui_8, None, None,
+                __ui_9, 1i64, None, __ui_10, None, true, None, __ui_11, None, None,
             )
         };
         let __base: __XlateModal = {
-            let __ui_9 = Some("招待コードで参加".to_string());
-            __XlateModal::new(__ui_9, None, None)
+            let __ui_12 = Some("招待コードで参加".to_string());
+            __XlateModal::new(__ui_12, None, None)
         };
         let mut __this = Self {
             __base,
@@ -3500,8 +3720,8 @@ impl CodeJoinModal {
             cog: ClanCog::__xlate_placeholder(),
         };
         __this.__base = {
-            let __ui_10 = Some("招待コードで参加".to_string());
-            __XlateModal::new(__ui_10, None, None)
+            let __ui_13 = Some("招待コードで参加".to_string());
+            __XlateModal::new(__ui_13, None, None)
         };
         __this
             .__base
@@ -3579,19 +3799,19 @@ impl RenameClanModal {
     }
     pub fn new(cog: ClanCog) -> Self {
         let __item_name: __XlateTextInput = {
-            let __ui_11 = Some(format!(
+            let __ui_14 = Some(format!(
                 "新しいクラン名（{} AGO）",
                 __xlate_pyformat_i64(crate::core::game::clan::clan::RENAME_COST, ",")
             ));
-            let __ui_12 = Some("クラン名".to_string());
-            let __ui_13 = Some(crate::core::game::clan::clan::MAX_NAME_LENGTH);
+            let __ui_15 = Some("クラン名".to_string());
+            let __ui_16 = Some(crate::core::game::clan::clan::MAX_NAME_LENGTH);
             __XlateTextInput::new(
-                __ui_11, 1i64, None, __ui_12, None, true, None, __ui_13, None, None,
+                __ui_14, 1i64, None, __ui_15, None, true, None, __ui_16, None, None,
             )
         };
         let __base: __XlateModal = {
-            let __ui_14 = Some("クラン名を変更".to_string());
-            __XlateModal::new(__ui_14, None, None)
+            let __ui_17 = Some("クラン名を変更".to_string());
+            __XlateModal::new(__ui_17, None, None)
         };
         let mut __this = Self {
             __base,
@@ -3599,8 +3819,8 @@ impl RenameClanModal {
             cog: ClanCog::__xlate_placeholder(),
         };
         __this.__base = {
-            let __ui_15 = Some("クラン名を変更".to_string());
-            __XlateModal::new(__ui_15, None, None)
+            let __ui_18 = Some("クラン名を変更".to_string());
+            __XlateModal::new(__ui_18, None, None)
         };
         __this
             .__base
@@ -3680,9 +3900,9 @@ impl InviteCodeView {
     }
     pub fn new(cog: ClanCog, user_id: i64) -> Self {
         let __item_regenerate: __XlateButton = {
-            let __ui_16 = Some("コードを再発行する".to_string());
-            let __ui_17 = 4i64;
-            __XlateButton::new(__ui_17, __ui_16, false, None, None, None, None, None, None)
+            let __ui_19 = Some("コードを再発行する".to_string());
+            let __ui_20 = 4i64;
+            __XlateButton::new(__ui_20, __ui_19, false, None, None, None, None, None, None)
         };
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
         let mut __this = Self {
@@ -3692,8 +3912,8 @@ impl InviteCodeView {
             user_id: 0i64,
         };
         __this.__base = {
-            let __ui_18 = Some(180 as f64);
-            __XlateView::new(__ui_18)
+            let __ui_21 = Some(180 as f64);
+            __XlateView::new(__ui_21)
         };
         __this
             .__base
@@ -3742,7 +3962,89 @@ impl InviteCodeView {
     // UNIMPLEMENTED: function `regenerate` has unannotated parameter(s): interaction (core/game/clan/cog.py:325:4)
 }
 
-// UNIMPLEMENTED: class KickMemberView: inheritance from discord.ui.View is not supported in v1 (core/game/clan/cog.py:339:0)
+#[derive(Clone)]
+pub struct KickMemberView {
+    pub __base: __XlateView,
+    pub cog: ClanCog,
+}
+impl KickMemberView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            cog: ClanCog::__xlate_placeholder(),
+        }
+    }
+    pub fn new(cog: ClanCog, targets: Vec<Value>) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            cog: ClanCog::__xlate_placeholder(),
+        };
+        __this.__base = {
+            let __ui_22 = Some(180 as f64);
+            __XlateView::new(__ui_22)
+        };
+        __this.cog = cog.clone();
+        let mut select = {
+            let __ui_23 = Some("追放するメンバー".to_string());
+            let __ui_24 = __xlate_slice_vec(&targets, None, Some(25 as i64), None).iter().map(|m| __XlateSelectOption::new(__xlate_slice_str(&format!("{}（{} pt）", __str_of(&((*m)).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), None, Some(100 as i64), None), __str_of(&((*m)).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()), None, None, false)).collect::<Vec<_>>();
+            __XlateSelect::new(
+                3i64,
+                None,
+                __ui_23,
+                1i64,
+                1i64,
+                false,
+                true,
+                __ui_24,
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            )
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/clan/cog.py:351:8)
+        __this.clone().add_item(select.clone().into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `_on_select` has unannotated parameter(s): interaction (core/game/clan/cog.py:354:4)
+}
 
 #[derive(Clone)]
 pub struct ClanCog {
@@ -3806,17 +4108,17 @@ impl ClanCog {
     pub async fn flush_loop(&self) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_20: Option<()> = None;
-            let mut __try_pend_21: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_19 =
+            let mut __try_ret_26: Option<()> = None;
+            let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_25 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     self.store.maybe_flush();
                     None
                 }));
-            match __try_res_19 {
+            match __try_res_25 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_20 = __r;
+                        __try_ret_26 = __r;
                     } else {
                     }
                 }
@@ -3824,7 +4126,7 @@ impl ClanCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_22 = std::panic::catch_unwind(
+                            let __h_res_28 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
@@ -3833,26 +4135,26 @@ impl ClanCog {
                                     None
                                 }),
                             );
-                            match __h_res_22 {
+                            match __h_res_28 {
                                 Ok(__hr) => {
-                                    __try_ret_20 = __hr;
+                                    __try_ret_26 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_21 = Some(__hp);
+                                    __try_pend_27 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_21 = Some(__payload);
+                            __try_pend_27 = Some(__payload);
                         }
                     } else {
-                        __try_pend_21 = Some(__payload);
+                        __try_pend_27 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_21 {
+            if let Some(__p) = __try_pend_27 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_20 {
+            if let Some(__v) = __try_ret_26 {
                 return;
             }
         }
@@ -3873,16 +4175,16 @@ impl ClanCog {
     ) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_24: Option<()> = None;
-            let mut __try_pend_25: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_23 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_30: Option<()> = None;
+            let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
                 (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
                 None
             })()).await;
-            match __try_res_23 {
+            match __try_res_29 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_24 = __r;
+                        __try_ret_30 = __r;
                     } else {
                     }
                 }
@@ -3890,7 +4192,7 @@ impl ClanCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_26 = std::panic::catch_unwind(
+                            let __h_res_32 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "clan: 取引履歴の記録に失敗 sender={} amount={}",
@@ -3899,26 +4201,26 @@ impl ClanCog {
                                     None
                                 }),
                             );
-                            match __h_res_26 {
+                            match __h_res_32 {
                                 Ok(__hr) => {
-                                    __try_ret_24 = __hr;
+                                    __try_ret_30 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_25 = Some(__hp);
+                                    __try_pend_31 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_25 = Some(__payload);
+                            __try_pend_31 = Some(__payload);
                         }
                     } else {
-                        __try_pend_25 = Some(__payload);
+                        __try_pend_31 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_25 {
+            if let Some(__p) = __try_pend_31 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_24 {
+            if let Some(__v) = __try_ret_30 {
                 return;
             }
         }
@@ -4059,9 +4361,9 @@ impl ClanCog {
         let mut items_cog = self.bot.get_cog_meta("ItemsCog");
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_28: Option<String> = None;
-            let mut __try_pend_29: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_27 =
+            let mut __try_ret_34: Option<String> = None;
+            let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_33 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
                     if items_cog.is_none() {
                         __xlate_raise("RuntimeError", format!("{}", "items cog not loaded"));
@@ -4069,10 +4371,10 @@ impl ClanCog {
                     items_cog.clone().unwrap().store.add(uid, "treasure_box", 1);
                     None
                 }));
-            match __try_res_27 {
+            match __try_res_33 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_28 = __r;
+                        __try_ret_34 = __r;
                     } else {
                     }
                 }
@@ -4080,7 +4382,7 @@ impl ClanCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_30 = std::panic::catch_unwind(
+                            let __h_res_36 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<String> {
                                     __data_logger().exception(&format!(
                                         "clan: クランボーナスの付与に失敗 user={}",
@@ -4091,26 +4393,26 @@ impl ClanCog {
                                     None
                                 }),
                             );
-                            match __h_res_30 {
+                            match __h_res_36 {
                                 Ok(__hr) => {
-                                    __try_ret_28 = __hr;
+                                    __try_ret_34 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_29 = Some(__hp);
+                                    __try_pend_35 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_29 = Some(__payload);
+                            __try_pend_35 = Some(__payload);
                         }
                     } else {
-                        __try_pend_29 = Some(__payload);
+                        __try_pend_35 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_29 {
+            if let Some(__p) = __try_pend_35 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_28 {
+            if let Some(__v) = __try_ret_34 {
                 return __v;
             }
         }

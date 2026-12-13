@@ -981,11 +981,113 @@ impl HanabiGame {
         };
         card
     }
-    pub fn play<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `play` return type annotation has no Rust equivalent")
+    pub fn play(&mut self, user_id: i64, index: i64) -> Value {
+        if self.finished || user_id != self.current() {
+            return serde_json::Value::Object(
+                vec![(("ok").to_string(), serde_json::to_value(&(false)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            );
+        }
+        if !({
+            let __cmp_1 = index;
+            (0 <= __cmp_1)
+                && (__cmp_1
+                    < ((self
+                        .hands
+                        .get(&user_id)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+                        .clone())
+                    .len() as i64))
+        }) {
+            return serde_json::Value::Object(
+                vec![(("ok").to_string(), serde_json::to_value(&(false)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            );
+        }
+        let mut card = self._take(user_id, index);
+        let (mut color, mut num) = card;
+        let mut success = num
+            == self
+                .piles
+                .get(&color)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", color)))
+                .clone()
+                + 1;
+        if success {
+            self.piles.insert(color, num);
+            if num == 5 && self.hints < MAX_HINTS {
+                self.hints += 1;
+            }
+        } else {
+            self.discards.push(card.clone());
+            self.fuse -= 1;
+        }
+        self._after_action(user_id);
+        serde_json::Value::Object(
+            vec![
+                (("ok").to_string(), serde_json::to_value(&(true)).unwrap()),
+                (("card").to_string(), serde_json::to_value(&(card)).unwrap()),
+                (
+                    ("success").to_string(),
+                    serde_json::to_value(&(success)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
-    pub fn discard<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `discard` return type annotation has no Rust equivalent")
+    pub fn discard(&mut self, user_id: i64, index: i64) -> Value {
+        if self.finished || user_id != self.current() {
+            return serde_json::Value::Object(
+                vec![(("ok").to_string(), serde_json::to_value(&(false)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            );
+        }
+        if !({
+            let __cmp_2 = index;
+            (0 <= __cmp_2)
+                && (__cmp_2
+                    < ((self
+                        .hands
+                        .get(&user_id)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+                        .clone())
+                    .len() as i64))
+        }) {
+            return serde_json::Value::Object(
+                vec![(("ok").to_string(), serde_json::to_value(&(false)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            );
+        }
+        if self.hints >= MAX_HINTS {
+            return serde_json::Value::Object(
+                vec![
+                    (("ok").to_string(), serde_json::to_value(&(false)).unwrap()),
+                    (
+                        ("reason").to_string(),
+                        serde_json::to_value(&("ヒントが満タンのときは捨てられません")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            );
+        }
+        let mut card = self._take(user_id, index);
+        self.discards.push(card.clone());
+        self.hints += 1;
+        self._after_action(user_id);
+        serde_json::Value::Object(
+            vec![
+                (("ok").to_string(), serde_json::to_value(&(true)).unwrap()),
+                (("card").to_string(), serde_json::to_value(&(card)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
     pub fn hint<__T0, __T1, __T2, __T3>(
         &mut self,
@@ -993,7 +1095,7 @@ impl HanabiGame {
         __arg1: __T1,
         __arg2: __T2,
         __arg3: __T3,
-    ) {
+    ) -> Value {
         todo!("UNIMPLEMENTED: method `hint` has unannotated parameter `value`")
     }
 }

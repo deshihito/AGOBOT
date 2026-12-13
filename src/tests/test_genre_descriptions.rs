@@ -5790,7 +5790,7 @@ pub use crate::core::general::common::GENERAL_ACTIONS;
 pub use crate::core::general::common::GENERAL_GENRES;
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralPanel, ShortcutRootPanel (tests/test_genre_descriptions.py:9:0)
 
-// UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): overview_embed (tests/test_genre_descriptions.py:10:0)
+pub use crate::core::help::help::cog::overview_embed;
 
 pub use crate::core::vc::common::VOICE_GENRES;
 // UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, VoicePanelView (tests/test_genre_descriptions.py:11:0)
@@ -5891,14 +5891,16 @@ impl PanelEmbedTest {
         self.assert_title_only(ShortcutRootPanel::new(()), "ショートカット登録");
     }
     pub fn test_help_overview_keeps_only_useful_lines(&mut self) {
-        let mut embed = overview_embed(serde_json::Value::Object(
-            vec![(
-                ("categories").to_string(),
-                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut embed = overview_embed(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("categories").to_string(),
+                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("`/help command:`").to_string()),
             match &(embed.description) {
@@ -6505,11 +6507,8 @@ impl GenreDescriptionPolicyTest {
                     continue;
                 }
                 let mut labels = {
-                    let __v = (__get_or(
-                        &actions_by_genre,
-                        genre,
-                        serde_json::to_value(&(vec![])).unwrap(),
-                    ));
+                    let __v =
+                        (__get_or(&actions_by_genre, genre, serde_json::Value::Array(vec![])));
                     let mut __items: Vec<Value> = Vec::new();
                     if let Some(__o) = __v.as_object() {
                         __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();

@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1207,
- "full": 1068,
- "partial": 68,
+ "total": 1761,
+ "full": 1579,
+ "partial": 91,
  "unsupported": [
   {
    "src": "core/general/miq/miq.py:9:0",
@@ -241,10 +241,124 @@
    "reason": "function `_miq_contrast` has unannotated parameter(s): color"
   },
   {
-   "src": "core/general/miq/miq.py:800:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `render_miq_frames` has unannotated parameter(s): frames"
+   "src": "core/general/miq/miq.py:823:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:823:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resize` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:823:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getpixel` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:828:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
+  },
+  {
+   "src": "core/general/miq/miq.py:874:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/miq/miq.py:876:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/miq/miq.py:881:15",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
+  },
+  {
+   "src": "core/general/miq/miq.py:882:13",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+  },
+  {
+   "src": "core/general/miq/miq.py:887:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (points shape not proven)"
+  },
+  {
+   "src": "core/general/miq/miq.py:892:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:893:17",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
+  },
+  {
+   "src": "core/general/miq/miq.py:894:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (argument shape not proven)"
+  },
+  {
+   "src": "core/general/miq/miq.py:896:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:898:17",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.grayscale is unsupported (image type not proven)"
+  },
+  {
+   "src": "core/general/miq/miq.py:900:17",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/miq/miq.py:901:19",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.blend is unsupported (image type not proven)"
+  },
+  {
+   "src": "core/general/miq/miq.py:903:17",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/miq/miq.py:904:19",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
+  },
+  {
+   "src": "core/general/miq/miq.py:905:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
+  },
+  {
+   "src": "core/general/miq/miq.py:906:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paste` has no rule"
   },
   {
    "src": "core/general/miq/miq.py:911:0",
@@ -301,10 +415,28 @@
    "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/general/miq/miq.py:1001:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _miq_read_file: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/miq/miq.py:1004:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:1005:23",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/miq/miq.py:1013:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq.py:1014:31",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/miq/miq.py:1032:8",
@@ -331,28 +463,28 @@
    "reason": "method `fsync` has no rule"
   },
   {
-   "src": "core/general/miq/miq.py:1037:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _miq_root: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/miq/miq.py:1079:7",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/miq/miq.py:1047:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function miq_get_prefs: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/miq/miq.py:1080:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "core/general/miq/miq.py:1076:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `miq_save_prefs` has unannotated parameter(s): prefs"
+   "src": "core/general/miq/miq.py:1085:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/general/miq/miq.py:1095:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `miq_render_options` has unannotated parameter(s): prefs, bot_user"
+   "reason": "function `miq_render_options` has unannotated parameter(s): bot_user"
   },
   {
    "src": "core/general/miq/miq.py:1112:0",
@@ -419,18 +551,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_miq_from_reply` has unannotated parameter(s): message"
-  },
-  {
-   "src": "core/general/miq/miq.py:290:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_MIQ_FONT_CMAP_CACHE` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/miq/miq.py:291:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_MIQ_FONT_OBJ_CACHE` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -523,6 +643,18 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/miq/miq.py:290:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/miq/miq.py:291:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
    "src": "core/general/miq/miq.py:292:0",
@@ -627,6 +759,36 @@
    "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/general/miq/miq.py:816:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/general/miq/miq.py:860:10",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/general/miq/miq.py:861:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq.py:870:66",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/general/miq/miq.py:890:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/general/miq/miq.py:937:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -669,6 +831,36 @@
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
+   "src": "core/general/miq/miq.py:1003:8",
+   "node": "With",
+   "rule": "py-with-open",
+   "reason": "with open(..., 'r') lowered to std::fs file handle"
+  },
+  {
+   "src": "core/general/miq/miq.py:1012:16",
+   "node": "With",
+   "rule": "py-with-open",
+   "reason": "with open(..., 'r') lowered to std::fs file handle"
+  },
+  {
+   "src": "core/general/miq/miq.py:1016:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/miq/miq.py:1019:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/general/miq/miq.py:1023:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/general/miq/miq.py:1028:4",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -679,6 +871,24 @@
    "node": "With",
    "rule": "py-with-open",
    "reason": "with open(..., 'w') lowered to std::fs file handle"
+  },
+  {
+   "src": "core/general/miq/miq.py:1052:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq.py:1078:12",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "core/general/miq/miq.py:1082:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "core/general/miq/miq.py:1140:29",

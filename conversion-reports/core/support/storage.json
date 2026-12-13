@@ -2,9 +2,9 @@
  "source": "core/support/storage.py",
  "from": "python",
  "to": "rust",
- "total": 1259,
- "full": 1128,
- "partial": 37,
+ "total": 1297,
+ "full": 1171,
+ "partial": 43,
  "unsupported": [
   {
    "src": "core/support/storage.py:27:0",
@@ -217,64 +217,28 @@
    "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/storage.py:318:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _read_file: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/storage.py:319:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
   },
   {
-   "src": "core/support/storage.py:329:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_write_file` has unannotated parameter(s): data"
-  },
-  {
-   "src": "core/support/storage.py:341:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/storage.py:342:32",
+   "src": "core/support/storage.py:327:23",
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/storage.py:342:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
+   "src": "core/support/storage.py:333:12",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "core/support/storage.py:344:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_update_local` has unannotated parameter(s): change"
-  },
-  {
-   "src": "core/support/storage.py:360:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/storage.py:361:43",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/storage.py:361:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/storage.py:363:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/storage.py:365:23",
@@ -289,37 +253,7 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/storage.py:376:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/storage.py:377:19",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/storage.py:380:16",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "core/support/storage.py:382:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "core/support/storage.py:384:16",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/support/storage.py:386:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pop` has no rule"
@@ -705,10 +639,22 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/storage.py:337:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
    "src": "core/support/storage.py:364:12",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/storage.py:386:16",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "core/support/storage.py:439:20",

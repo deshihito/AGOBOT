@@ -6588,8 +6588,16 @@ impl DailyAnswerTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str((daily_answer(key)).to_string()),
+                __XlatePyVal::List(
+                    (ANSWERS)
+                        .iter()
+                        .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
             );
         }
     }
@@ -6605,7 +6613,7 @@ impl DailyAnswerTest {
                 vec![__XlatePyVal::Set(
                     (answers)
                         .iter()
-                        .map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string()))
+                        .map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string()))
                         .collect(),
                 )],
             ),
@@ -6748,8 +6756,29 @@ impl DailyRecordTest {
         self.store
             .record_wordle_daily(4, 200, "2026-11-06".to_string(), 2, true, false);
         let mut rows = self.store.wordle_daily_for("2026-11-06".to_string(), 100);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (rows
+                    .iter()
+                    .map(|r| {
+                        (*r).get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_6| __xlate_py_from_json((__pyv_6)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((3) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }

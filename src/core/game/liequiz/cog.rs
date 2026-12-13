@@ -3597,7 +3597,7 @@ impl LieQuiz {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/liequiz/cog.py:57:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/liequiz/cog.py:100:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/liequiz/cog.py:100:4)
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): channel (core/game/liequiz/cog.py:120:4)
     // UNIMPLEMENTED: function `_vote_phase` has unannotated parameter(s): channel (core/game/liequiz/cog.py:157:4)
 }

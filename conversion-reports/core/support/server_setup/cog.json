@@ -2,9 +2,9 @@
  "source": "core/support/server_setup/cog.py",
  "from": "python",
  "to": "rust",
- "total": 475,
- "full": 415,
- "partial": 21,
+ "total": 580,
+ "full": 523,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/support/server_setup/cog.py:19:0",
@@ -43,12 +43,6 @@
    "reason": "function `pick_welcome_channel_v2` has unannotated parameter(s): guild"
   },
   {
-   "src": "core/support/server_setup/cog.py:145:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _welcome_texts: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/support/server_setup/cog.py:211:19",
    "node": "Call",
    "rule": null,
@@ -65,12 +59,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:214:8",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `items` has an unsupported type annotation"
   },
   {
    "src": "core/support/server_setup/cog.py:219:21",
@@ -196,7 +184,7 @@
    "src": "core/support/server_setup/cog.py:305:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `check_permissions` has unannotated parameter(s): guild, channel, auth, global_channel_ids"
+   "reason": "function `check_permissions` has unannotated parameter(s): guild, channel, global_channel_ids"
   },
   {
    "src": "core/support/server_setup/cog.py:383:0",
@@ -238,7 +226,7 @@
    "src": "core/support/server_setup/cog.py:560:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_handle_welcome_language` has unannotated parameter(s): interaction, data"
+   "reason": "function `_handle_welcome_language` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [
@@ -307,12 +295,6 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:277:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_welcomed_recently` inferred from same-module call sites/defaults: onboarding: Value"
   },
   {
    "src": "core/support/server_setup/cog.py:368:4",

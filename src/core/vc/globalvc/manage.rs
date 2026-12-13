@@ -291,8 +291,8 @@ pub use crate::core::vc::globalvc::rooms::_can_delete_room;
 pub use crate::core::vc::globalvc::rooms::_disconnect_and_cleanup;
 pub use crate::core::vc::globalvc::rooms::_persist_rooms;
 pub use crate::core::vc::globalvc::rooms::_prune_dead_clients;
+pub use crate::core::vc::globalvc::rooms::_room_members;
 pub use crate::core::vc::globalvc::rooms::RoomConfig;
-// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): _room_members (core/vc/globalvc/manage.py:34:0)
 
 pub use crate::core::vc::globalvc::themes::theme_day;
 pub use crate::core::vc::globalvc::themes::theme_for;

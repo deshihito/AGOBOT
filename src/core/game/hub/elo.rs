@@ -649,7 +649,12 @@ impl EloStore {
     ) -> Value {
         todo!("UNIMPLEMENTED: method `record_draw` has unannotated parameter `guild_id`")
     }
-    pub fn top<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn top<__T0, __T1, __T2>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+    ) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `top` has unannotated parameter `guild_id`")
     }
 }

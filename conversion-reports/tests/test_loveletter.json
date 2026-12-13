@@ -2,27 +2,15 @@
  "source": "tests/test_loveletter.py",
  "from": "python",
  "to": "rust",
- "total": 829,
- "full": 798,
+ "total": 832,
+ "full": 804,
  "partial": 25,
  "unsupported": [
-  {
-   "src": "tests/test_loveletter.py:7:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.loveletter.loveletter` has unresolved symbol(s): build_deck"
-  },
   {
    "src": "tests/test_loveletter.py:26:17",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Counter` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_loveletter.py:26:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_deck` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_loveletter.py:27:8",
@@ -35,12 +23,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_loveletter.py:92:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

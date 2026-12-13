@@ -3904,7 +3904,7 @@ impl Cipher {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/cipher/cog.py:103:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/cipher/cog.py:140:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/cipher/cog.py:140:4)
     pub fn _keywords_button(
         &self,
         game: crate::core::game::cipher::cipher::CipherGame,
@@ -3919,7 +3919,7 @@ impl Cipher {
         btn
     }
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): channel (core/game/cipher/cog.py:181:4)
-    // UNIMPLEMENTED: function `_announce_round` has unannotated parameter(s): channel, events (core/game/cipher/cog.py:256:4)
+    // UNIMPLEMENTED: function `_announce_round` has unannotated parameter(s): channel (core/game/cipher/cog.py:256:4)
     // UNIMPLEMENTED: function `_finish` has unannotated parameter(s): channel (core/game/cipher/cog.py:271:4)
 }
 

@@ -8952,8 +8952,10 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `core.help.help` resolved via crate::
 
+pub use crate::core::help::help::command_catalog::build_catalog;
 pub use crate::core::help::help::command_catalog::command_key;
-// UNIMPLEMENTED: project import `core.help.help.command_catalog` has unresolved symbol(s): build_catalog, registered_commands, validate_catalog (tests/test_command_catalog.py:31:0)
+pub use crate::core::help::help::command_catalog::validate_catalog;
+// UNIMPLEMENTED: project import `core.help.help.command_catalog` has unresolved symbol(s): registered_commands (tests/test_command_catalog.py:31:0)
 
 pub const LIMITS: &[(&str, i64)] = &[
     ("title", 256),
@@ -9151,7 +9153,7 @@ impl CommandCatalogTest {
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     // UNIMPLEMENTED: assignment target is unsupported (tests/test_command_catalog.py:84:12)
                     *CommandCatalogTest::__classvar_catalog().lock().unwrap() =
-                        build_catalog(CommandCatalogTest.bot, (), (), ());
+                        build_catalog(CommandCatalogTest.bot, { None }, { None }, { None });
                     *CommandCatalogTest::__classvar_cog().lock().unwrap() = Some(
                         serde_json::to_value(&(CommandCatalogTest.bot.get_cog("HelpCog"))).unwrap(),
                     );
@@ -9444,10 +9446,10 @@ impl CommandCatalogTest {
                 );
                 {
                     let __v = match &(crate::core::help::help::command_catalog::find_command(
-                        CommandCatalogTest::__classvar_catalog()
+                        &(CommandCatalogTest::__classvar_catalog()
                             .lock()
                             .unwrap()
-                            .clone(),
+                            .clone()),
                         key,
                         true,
                     )) {
@@ -9790,10 +9792,10 @@ impl CommandCatalogTest {
                 );
                 {
                     let __v = match &(crate::core::help::help::command_catalog::find_command(
-                        CommandCatalogTest::__classvar_catalog()
+                        &(CommandCatalogTest::__classvar_catalog()
                             .lock()
                             .unwrap()
-                            .clone(),
+                            .clone()),
                         key,
                         true,
                     )) {
@@ -10111,10 +10113,10 @@ impl CommandCatalogTest {
     }
     pub fn test_visible_commands_have_summary_and_usage(&mut self) {
         for entry in crate::core::help::help::command_catalog::visible_commands(
-            CommandCatalogTest::__classvar_catalog()
+            &(CommandCatalogTest::__classvar_catalog()
                 .lock()
                 .unwrap()
-                .clone(),
+                .clone()),
             { None },
         ) {
             let __ut_label_58 = vec![format!(
@@ -10287,10 +10289,10 @@ impl CommandCatalogTest {
                     );
                     {
                         let __v = match &(crate::core::help::help::command_catalog::find_command(
-                            CommandCatalogTest::__classvar_catalog()
+                            &(CommandCatalogTest::__classvar_catalog()
                                 .lock()
                                 .unwrap()
-                                .clone(),
+                                .clone()),
                             command_key(
                                 __str_of(
                                     &((entry)
@@ -10461,10 +10463,10 @@ impl CommandCatalogTest {
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (validate_catalog(
-                    CommandCatalogTest::__classvar_catalog()
+                    &(CommandCatalogTest::__classvar_catalog()
                         .lock()
                         .unwrap()
-                        .clone(),
+                        .clone()),
                 ))
                 .iter()
                 .map(|__pyv_74| __XlatePyVal::Str((__pyv_74).to_string()))
@@ -10485,7 +10487,7 @@ impl CommandCatalogTest {
         let mut catalog = serde_json::from_str::<serde_json::Value>(&text).unwrap();
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (validate_catalog(catalog))
+                (validate_catalog(&(catalog)))
                     .iter()
                     .map(|__pyv_77| __XlatePyVal::Str((__pyv_77).to_string()))
                     .collect(),
@@ -10533,7 +10535,7 @@ impl CommandCatalogTest {
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (validate_catalog(
-                    serde_json::from_str::<serde_json::Value>(&out.getvalue()).unwrap(),
+                    &(serde_json::from_str::<serde_json::Value>(&out.getvalue()).unwrap()),
                 ))
                 .iter()
                 .map(|__pyv_79| __XlatePyVal::Str((__pyv_79).to_string()))
@@ -10548,7 +10550,7 @@ impl CommandCatalogTest {
         // project import `cogs` resolved via crate::
         async fn check() {
             let mut overview = crate::core::help::help::cog::HelpView::new(
-                self.catalog,
+                &(self.catalog),
                 { None },
                 0,
                 false,
@@ -10577,7 +10579,7 @@ impl CommandCatalogTest {
                 __items.into_iter()
             } {
                 let mut pages = crate::core::help::help::cog::category_pages(
-                    self.catalog,
+                    &(self.catalog),
                     __str_of(
                         &((category)
                             .get("id")
@@ -10612,7 +10614,7 @@ impl CommandCatalogTest {
                         ),
                     );
                     let mut view = crate::core::help::help::cog::HelpView::new(
-                        self.catalog,
+                        &(self.catalog),
                         Some(__str_of(
                             &((category)
                                 .get("id")
@@ -10643,7 +10645,7 @@ impl CommandCatalogTest {
                     );
                 }
                 for entry in crate::core::help::help::command_catalog::visible_commands(
-                    self.catalog,
+                    &(self.catalog),
                     Some(__str_of(
                         &((category)
                             .get("id")
@@ -10755,12 +10757,14 @@ impl CommandCatalogTest {
                 );
                 assert_embed_ok(
                     self,
-                    crate::core::help::help::cog::command_embed(entry, Some(self.catalog)),
+                    crate::core::help::help::cog::command_embed(&(entry), Some(self.catalog)),
                     label,
                 );
                 assert_view_ok(
                     self,
-                    crate::core::help::help::cog::CommandView::new(self.catalog, entry, { None }),
+                    crate::core::help::help::cog::CommandView::new(&(self.catalog), &(entry), {
+                        None
+                    }),
                     label,
                 );
                 if __truthy(
@@ -10792,10 +10796,10 @@ impl CommandCatalogTest {
     pub fn test_long_guide_and_many_commands_are_clipped(&mut self) {
         // project import `cogs` resolved via crate::
         let mut entry = dict(crate::core::help::help::command_catalog::find_command(
-            CommandCatalogTest::__classvar_catalog()
+            &(CommandCatalogTest::__classvar_catalog()
                 .lock()
                 .unwrap()
-                .clone(),
+                .clone()),
             "/vc".to_string(),
             false,
         ));
@@ -10849,7 +10853,8 @@ impl CommandCatalogTest {
             }
             __d
         };
-        let mut pages = crate::core::help::help::cog::category_pages(many, "economy".to_string());
+        let mut pages =
+            crate::core::help::help::cog::category_pages(&(many), "economy".to_string());
         __xlate_assert_cmp(
             __XlatePyVal::Int(((pages).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -10879,10 +10884,10 @@ impl CommandCatalogTest {
                 "len",
                 vec![__XlatePyVal::List(
                     (crate::core::help::help::command_catalog::visible_commands(
-                        CommandCatalogTest::__classvar_catalog()
+                        &(CommandCatalogTest::__classvar_catalog()
                             .lock()
                             .unwrap()
-                            .clone(),
+                            .clone()),
                         { None },
                     ))
                     .iter()
@@ -11011,7 +11016,7 @@ impl CommandCatalogTest {
         async fn run() {
             let mut interaction = fake_interaction(self.bot);
             let mut view = crate::core::help::help::cog::HelpView::new(
-                self.catalog,
+                &(self.catalog),
                 { None },
                 0,
                 false,
@@ -11042,7 +11047,7 @@ impl CommandCatalogTest {
             self.assertIsNone(kwargs["embed"]);
             self.assertEqual(kwargs["view"].panel.embed().title, "コマンド一覧");
             let mut game_view = crate::core::help::help::cog::HelpView::new(
-                self.catalog,
+                &(self.catalog),
                 Some("game".to_string()),
                 0,
                 false,

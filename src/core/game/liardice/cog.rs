@@ -3140,7 +3140,7 @@ impl LiarDice {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/liardice/cog.py:98:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/liardice/cog.py:136:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/liardice/cog.py:136:4)
     pub fn _panel(
         &self,
         game: crate::core::game::liardice::liardice::LiarDiceGame,

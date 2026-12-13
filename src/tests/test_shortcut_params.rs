@@ -5929,7 +5929,7 @@ impl MemoryStore {
     // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_shortcut_params.py:31:4)
     // UNIMPLEMENTED: function `update` has unannotated parameter(s): guild_id, section (tests/test_shortcut_params.py:34:4)
     pub async fn ensure_loaded(&self) {
-        ()
+        let _ = ();
     }
 }
 
@@ -7432,7 +7432,7 @@ impl ExecuteShortcutParamsTest {
             .into_iter()
             .collect(),
         );
-        let mut result = (cog.execute_shortcut(_message(10), item, ())).await;
+        let mut result = (cog.execute_shortcut(_message(10), &(item), ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7491,7 +7491,7 @@ impl ExecuteShortcutParamsTest {
             .into_iter()
             .collect(),
         );
-        let mut result = (cog.execute_shortcut(_message(10), item, ())).await;
+        let mut result = (cog.execute_shortcut(_message(10), &(item), ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7538,7 +7538,7 @@ impl ExecuteShortcutParamsTest {
             .into_iter()
             .collect(),
         );
-        (cog.execute_shortcut(_message(10), item, ())).await;
+        (cog.execute_shortcut(_message(10), &(item), ())).await;
         let (mut _args, mut kwargs) = hub.get_attr("dispatch_voice_action").call_args;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -7597,7 +7597,7 @@ impl ExecuteShortcutParamsTest {
             .into_iter()
             .collect(),
         );
-        let mut result = (cog.execute_shortcut(_message(10), item, ())).await;
+        let mut result = (cog.execute_shortcut(_message(10), &(item), ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7662,7 +7662,7 @@ impl ExecuteShortcutParamsTest {
             .into_iter()
             .collect(),
         );
-        (cog.execute_shortcut(_message(10), item, ())).await;
+        (cog.execute_shortcut(_message(10), &(item), ())).await;
         let (mut _args, mut kwargs) = hub.get_attr("start_game").call_args;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

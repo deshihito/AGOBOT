@@ -2,9 +2,9 @@
  "source": "core/game/shinkei/cog.py",
  "from": "python",
  "to": "rust",
- "total": 399,
- "full": 350,
- "partial": 21,
+ "total": 454,
+ "full": 403,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/game/shinkei/cog.py:17:0",
@@ -13,10 +13,16 @@
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
   },
   {
-   "src": "core/game/shinkei/cog.py:40:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function deal: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/shinkei/cog.py:41:12",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:42:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `shuffle` has no rule"
   },
   {
    "src": "core/game/shinkei/cog.py:59:30",
@@ -25,28 +31,10 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "core/game/shinkei/cog.py:70:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `order` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/shinkei/cog.py:81:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `hidden` return type annotation has no Rust equivalent"
-  },
-  {
    "src": "core/game/shinkei/cog.py:85:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `flip` has unannotated parameter `uid`"
-  },
-  {
-   "src": "core/game/shinkei/cog.py:104:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `winners` return type annotation has no Rust equivalent"
   },
   {
    "src": "core/game/shinkei/cog.py:115:0",
@@ -213,6 +201,12 @@
    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
+   "src": "core/game/shinkei/cog.py:40:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `deal` inferred from same-module call sites/defaults: rng: __XlateRandom"
+  },
+  {
    "src": "core/game/shinkei/cog.py:48:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -229,6 +223,18 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:83:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:108:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/game/shinkei/cog.py:143:8",

@@ -2,9 +2,9 @@
  "source": "core/vc/rec/restore.py",
  "from": "python",
  "to": "rust",
- "total": 64,
- "full": 38,
- "partial": 14,
+ "total": 233,
+ "full": 187,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/vc/rec/restore.py:9:0",
@@ -73,10 +73,88 @@
    "reason": "function `_save_resume_snapshot` has unannotated parameter(s): voice_channel, text_channel, user"
   },
   {
-   "src": "core/vc/rec/restore.py:64:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_restore_session` has unannotated parameter(s): snapshot"
+   "src": "core/vc/rec/restore.py:65:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_guild` has no rule"
+  },
+  {
+   "src": "core/vc/rec/restore.py:69:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
+  },
+  {
+   "src": "core/vc/rec/restore.py:78:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
+  },
+  {
+   "src": "core/vc/rec/restore.py:83:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_loaded` has no rule"
+  },
+  {
+   "src": "core/vc/rec/restore.py:89:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (vc) escape into enclosing scope"
+  },
+  {
+   "src": "core/vc/rec/restore.py:101:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `listen` has no rule"
+  },
+  {
+   "src": "core/vc/rec/restore.py:104:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/rec/restore.py:104:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `release` has no rule"
+  },
+  {
+   "src": "core/vc/rec/restore.py:111:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/rec/restore.py:115:46",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_stop_at_limit` has no rule"
+  },
+  {
+   "src": "core/vc/rec/restore.py:115:26",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/vc/rec/restore.py:107:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/vc/rec/restore.py:121:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/rec/restore.py:121:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   }
  ],
  "partial_notes": [
@@ -160,6 +238,48 @@
   },
   {
    "src": "core/vc/rec/restore.py:57:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/rec/restore.py:71:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/rec/restore.py:74:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/rec/restore.py:81:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/rec/restore.py:84:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/rec/restore.py:103:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/rec/restore.py:131:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/vc/rec/restore.py:132:8",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"

@@ -1874,7 +1874,32 @@ impl GameRecordsStore {
         };
         drop(__lock_10);
     }
-    // UNIMPLEMENTED: function `_daily_better` has unannotated parameter(s): new, old (core/game/hub/game_records.py:438:4)
+    pub fn _daily_better(new: &Value, old: &Value) -> bool {
+        if (new)
+            .get("won")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "won")))
+            .clone()
+            != (old)
+                .get("won")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "won")))
+                .clone()
+        {
+            return ((new)
+                .get("won")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "won")))
+                .clone())
+            .as_bool()
+            .unwrap();
+        }
+        (new)
+            .get("attempts")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "attempts")))
+            .clone()
+            < (old)
+                .get("attempts")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "attempts")))
+                .clone()
+    }
     // UNIMPLEMENTED: function `record_wordle_daily` has unannotated parameter(s): user_id, guild_id (core/game/hub/game_records.py:444:4)
     // UNIMPLEMENTED: function `wordle_daily_for` has unannotated parameter(s): guild_id (core/game/hub/game_records.py:461:4)
     // UNIMPLEMENTED: function `get_guess` has unannotated parameter(s): user_id (core/game/hub/game_records.py:469:4)

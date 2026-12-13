@@ -15,6 +15,10 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -1338,9 +1342,150 @@ pub fn best_reports(events: Vec<QuakeEvent>) -> HashMap<String, QuakeEvent> {
     best
 }
 
-// UNIMPLEMENTED: function `plan_posts` has unannotated parameter(s): state (core/support/earthquake/feed.py:231:0)
+pub fn plan_posts(
+    events: Vec<QuakeEvent>,
+    state: &Value,
+    now: __XlateDatetime,
+    baseline: bool,
+    fresh_window: __XlateTimedelta,
+) -> (Vec<QuakeEvent>, Value) {
+    let mut best = best_reports(events);
+    let mut new_state = serde_json::Value::Object(
+        state
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (key, value) = __comp_item.clone();
+                if (value.is_object()) {
+                    Some((
+                        key,
+                        (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone(),
+                    ))
+                } else {
+                    None
+                }
+            })
+            .collect::<serde_json::Map<_, _>>(),
+    );
+    let mut posts: Vec<QuakeEvent> = Vec::<QuakeEvent>::new();
+    let mut ordered = {
+        let mut __v = best.values().cloned().collect::<Vec<_>>().clone();
+        let __kf = |e| e.occurred_at || datetime.min.replace();
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if false {
+            __v.reverse();
+        }
+        __v
+    };
+    for event in ordered {
+        let mut prev = new_state.get(event.key)
+            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
+        let mut prev_level =
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                prev.get("level")
+            } else {
+                0
+            };
+        let mut prev_posted = prev.get("posted");
+        let mut fresh = event.issue_time.is_some() && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"Option<__XlateDatetime>\")) is unsupported") <= fresh_window && event.issue_time <= ((now ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0)));
+        let mut should_post = !(baseline)
+            && !(prev_posted)
+            && event.level() >= POST_LEVEL
+            && prev_level < POST_LEVEL
+            && event.max_scale > 0
+            && fresh;
+        if should_post {
+            posts.push(event.clone());
+            prev_posted = true;
+        }
+        // UNIMPLEMENTED: assignment target is unsupported (core/support/earthquake/feed.py:272:8)
+    }
+    (posts, new_state)
+}
 
-// UNIMPLEMENTED: function `prune_state` has unannotated parameter(s): state (core/support/earthquake/feed.py:281:0)
+pub fn prune_state(state: &Value, now: __XlateDatetime, keep: __XlateTimedelta) -> Value {
+    let mut result = serde_json::Value::Object(vec![].into_iter().collect());
+    for (key, value) in state.as_object().unwrap().iter() {
+        if !(value.is_object()) {
+            continue;
+        }
+        let mut stamp = __get(&value, "issue_time");
+        let mut when = ();
+        if __truthy(
+            &({
+                let __v = (stamp.is_string()).clone();
+                if __v {
+                    (stamp.as_str().unwrap().to_string()).clone()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_1: Option<Value> = None;
+                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_0 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                        when = __XlateDatetime::fromisoformat(&stamp.as_str().unwrap().to_string());
+                        None
+                    }));
+                match __try_res_0 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_1 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "ValueError") {
+                                let __h_res_3 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        when = ();
+                                        None
+                                    }),
+                                );
+                                match __h_res_3 {
+                                    Ok(__hr) => {
+                                        __try_ret_1 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_2 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_2 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_2 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_1 {
+                    return __v;
+                }
+            }
+        }
+        if when.is_some() && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"()\")) is unsupported") > keep {
+            continue;
+        }
+        result[key] = serde_json::to_value(&(value)).unwrap();
+    }
+    result
+}
 
 pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<String>, i64)> {
     let mut by_scale: HashMap<i64, Vec<QuakePoint>> = HashMap::new();

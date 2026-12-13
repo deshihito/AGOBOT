@@ -2,21 +2,15 @@
  "source": "core/support/daily_report/store.py",
  "from": "python",
  "to": "rust",
- "total": 95,
- "full": 78,
- "partial": 15,
+ "total": 238,
+ "full": 220,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/support/daily_report/store.py:70:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "core/support/daily_report/store.py:152:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_report_lines` has unannotated parameter(s): status"
   }
  ],
  "partial_notes": [
@@ -91,6 +85,18 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/support/daily_report/store.py:158:17",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/daily_report/store.py:159:23",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
   }
  ],
  "llm_filled": 0,

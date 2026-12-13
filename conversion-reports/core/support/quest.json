@@ -2,9 +2,9 @@
  "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total": 1007,
- "full": 910,
- "partial": 29,
+ "total": 1081,
+ "full": 981,
+ "partial": 31,
  "unsupported": [
   {
    "src": "core/support/quest.py:6:0",
@@ -112,7 +112,7 @@
    "src": "core/support/quest.py:140:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_quest_from_discord` has unannotated parameter(s): row"
+   "reason": "function _quest_from_discord: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/quest.py:184:11",
@@ -205,10 +205,16 @@
    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/quest.py:371:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function get_quest_settings: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/quest.py:384:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_support_int` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:385:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_support_int` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/quest.py:403:16",
@@ -322,7 +328,7 @@
    "src": "core/support/quest.py:771:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_quest_channel` has unannotated parameter(s): guild, settings"
+   "reason": "function `_quest_channel` has unannotated parameter(s): guild"
   },
   {
    "src": "core/support/quest.py:786:15",
@@ -400,7 +406,7 @@
    "src": "core/support/quest.py:860:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_quest_poll_guild` has unannotated parameter(s): guild, store, settings"
+   "reason": "function `_quest_poll_guild` has unannotated parameter(s): guild, store"
   },
   {
    "src": "core/support/quest.py:28:17",
@@ -535,6 +541,18 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/quest.py:371:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `get_quest_settings` inferred from same-module call sites/defaults: store: GuildSettings"
+  },
+  {
+   "src": "core/support/quest.py:378:8",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/support/quest.py:843:8",

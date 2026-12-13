@@ -2,8 +2,8 @@
  "source": "deploy/write_build_status.py",
  "from": "python",
  "to": "rust",
- "total": 294,
- "full": 261,
+ "total": 298,
+ "full": 268,
  "partial": 25,
  "unsupported": [
   {
@@ -13,28 +13,10 @@
    "reason": "starred unpacking expression is unsupported"
   },
   {
-   "src": "deploy/write_build_status.py:106:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `existing` has an unsupported type annotation"
-  },
-  {
    "src": "deploy/write_build_status.py:107:4",
    "node": "Try",
    "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (existing, fh) escape into enclosing scope"
-  },
-  {
-   "src": "deploy/write_build_status.py:116:19",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "deploy/write_build_status.py:116:61",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "reason": "variable(s) assigned inside `try`/`except` (fh) escape into enclosing scope"
   },
   {
    "src": "deploy/write_build_status.py:129:28",

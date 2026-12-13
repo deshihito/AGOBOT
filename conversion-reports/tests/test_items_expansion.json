@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1738,
- "full": 1616,
- "partial": 93,
+ "full": 1617,
+ "partial": 92,
  "unsupported": [
   {
    "src": "tests/test_items_expansion.py:30:0",
@@ -75,8 +75,8 @@
   {
    "src": "tests/test_items_expansion.py:125:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `get_cog` has unannotated parameter `name`"
+   "rule": "py-fn-def",
+   "reason": "function `get_cog` has unannotated parameter(s): name"
   },
   {
    "src": "tests/test_items_expansion.py:183:8",
@@ -238,12 +238,6 @@
   },
   {
    "src": "tests/test_items_expansion.py:105:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_items_expansion.py:121:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"

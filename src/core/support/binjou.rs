@@ -1,5 +1,37 @@
 //! 便乗 (binjou) の UI と設定取得。元 cogs/support.py から分割。
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2359,7 +2391,38 @@ impl BinjouSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function `binjou_embed` has unannotated parameter(s): settings (core/support/binjou.py:163:4)
+    pub fn binjou_embed(settings: &Value) -> __XlateEmbed {
+        let mut rules = __get_or(&settings, "custom", serde_json::Value::Array(vec![]));
+        let mut lines = {
+            let __v = (rules);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|r| {
+            format!(
+                "{} → {}",
+                __str_of(&__get(&r, "source")),
+                __str_of(&__get(&r, "target"))
+            )
+        })
+        .collect::<Vec<_>>();
+        let mut custom_text = if !(lines).is_empty() {
+            lines.join("\n")
+        } else {
+            "登録なし".to_string()
+        };
+        __XlateEmbed::new(Some("絵文字便乗設定（binjou）".to_string()), Some(format!("{} → {}: **{}**\n👍 → 👍: **{}**\n\nカスタム便乗（{}/20）\n{}\n\n同じ絵文字ならその絵文字を付加し、異なる場合は追加リアクションとして動作します。", THINKING_EMOJI, THINKING_EMOJI, if __truthy(&((settings).get("thinking").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "thinking"))).clone())) { "オン" } else { "オフ" }, if __truthy(&((settings).get("thumbsup").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "thumbsup"))).clone())) { "オン" } else { "オフ" }, __len(&rules), custom_text)), None, Some(16777215), None)
+    }
     // UNIMPLEMENTED: function `_missing` has unannotated parameter(s): interaction (core/support/binjou.py:179:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/support/binjou.py:187:4)
     // UNIMPLEMENTED: function `on_raw_reaction_add` has unannotated parameter(s): payload (core/support/binjou.py:187:4)

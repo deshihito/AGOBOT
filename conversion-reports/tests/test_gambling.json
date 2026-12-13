@@ -2,9 +2,9 @@
  "source": "tests/test_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 3657,
- "full": 3432,
- "partial": 176,
+ "total": 3683,
+ "full": 3462,
+ "partial": 174,
  "unsupported": [
   {
    "src": "tests/test_gambling.py:28:0",
@@ -19,18 +19,6 @@
    "reason": "inheritance from random.Random is not supported in v1"
   },
   {
-   "src": "tests/test_gambling.py:70:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _user_state: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "tests/test_gambling.py:85:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _slot_session: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "tests/test_gambling.py:538:4",
    "node": "Function",
    "rule": "py-class-data",
@@ -39,8 +27,8 @@
   {
    "src": "tests/test_gambling.py:554:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `get_cog` has unannotated parameter `name`"
+   "rule": "py-fn-def",
+   "reason": "function `get_cog` has unannotated parameter(s): name"
   },
   {
    "src": "tests/test_gambling.py:559:4",
@@ -355,6 +343,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
+   "src": "tests/test_gambling.py:73:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_gambling.py:80:4",
@@ -849,12 +843,6 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
-   "src": "tests/test_gambling.py:550:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
    "src": "tests/test_gambling.py:570:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -1072,18 +1060,6 @@
   },
   {
    "src": "tests/test_gambling.py:732:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_gambling.py:752:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_gambling.py:760:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"

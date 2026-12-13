@@ -8120,7 +8120,7 @@ impl StreakTest {
         }
         __errs
     }
-    pub fn _claim_next_day<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn _claim_next_day<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
         todo!("UNIMPLEMENTED: method `_claim_next_day` has unannotated parameter `store`")
     }
     pub fn test_streak_increments_caps_and_resets(&mut self) {
@@ -8129,8 +8129,14 @@ impl StreakTest {
         let mut store = _ws_store(tmp, __XlateRandom::new_seeded(1));
         store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
         let mut day0 = self._claim_next_day(store, 0);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(day0)),
+                __XlatePyVal::Str(("cycles").to_string()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut first = store.claim_production(
             "1".to_string(),
@@ -8156,22 +8162,52 @@ impl StreakTest {
             None,
         );
         let mut second = self._claim_next_day(store, 1);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(second)),
+                __XlatePyVal::Str(("streak_days").to_string()),
+            ),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(second)),
+                __XlatePyVal::Str(("bonus_rate").to_string()),
+            ),
+            __XlatePyVal::Float((0.05)),
+            self.__base.long_message,
+            None,
         );
         let mut fourth = self._claim_next_day(store, 3);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(fourth)),
+                __XlatePyVal::Str(("streak_days").to_string()),
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut seventh = self._claim_next_day(store, 6);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(seventh)),
+                __XlatePyVal::Str(("streak_days").to_string()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(seventh)),
+                __XlatePyVal::Str(("bonus_rate").to_string()),
+            ),
+            __XlatePyVal::Float((0.0)),
+            self.__base.long_message,
+            None,
         );
         __td_5.exit();
     }
@@ -9516,20 +9552,18 @@ impl _FakeWallet {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
-    pub _cogs: Option<Value>,
+    pub _cogs: Value,
 }
 impl _FakeBot {
     pub fn __xlate_placeholder() -> Self {
-        Self { _cogs: None }
+        Self {
+            _cogs: serde_json::Value::Null,
+        }
     }
-    pub fn new(cogs: Value) -> Self {
-        let mut __this = Self { _cogs: None };
-        __this._cogs = Some(cogs);
-        __this
+    pub fn new(cogs: &Value) -> Self {
+        Self { _cogs: cogs }
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
-    }
+    // UNIMPLEMENTED: function `get_cog` has unannotated parameter(s): name (tests/test_workshop.py:431:4)
 }
 
 pub struct BuyMachineFlowTest {
@@ -9595,19 +9629,14 @@ impl BuyMachineFlowTest {
         let mut wallet = _FakeWallet::new(balances);
         let mut item_store = _item_store(tmp);
         let mut ws_store = _ws_store(tmp, ());
-        let mut bot = _FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(wallet)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        );
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut cog = WorkshopCog::new(bot, ws_store, item_store);
         (cog, wallet, ws_store)
     }

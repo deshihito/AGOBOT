@@ -2,9 +2,9 @@
  "source": "scripts/export_jinrou_roles.py",
  "from": "python",
  "to": "rust",
- "total": 243,
- "full": 199,
- "partial": 35,
+ "total": 362,
+ "full": 312,
+ "partial": 39,
  "unsupported": [
   {
    "src": "scripts/export_jinrou_roles.py:13:0",
@@ -13,10 +13,28 @@
    "reason": "import `ast` has no Rust mapping"
   },
   {
-   "src": "scripts/export_jinrou_roles.py:31:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function load_help_roles: return type annotation has no Rust equivalent in v1"
+   "src": "scripts/export_jinrou_roles.py:32:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `ast.parse` has no rule"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:35:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:37:13",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:40:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `ast.literal_eval` has no rule"
   },
   {
    "src": "scripts/export_jinrou_roles.py:46:16",
@@ -41,12 +59,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `ast.literal_eval` has no rule"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:55:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `normalize` has unannotated parameter(s): entry"
   },
   {
    "src": "scripts/export_jinrou_roles.py:102:12",
@@ -117,6 +129,18 @@
    "reason": "module-level data `IMG_DIR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "scripts/export_jinrou_roles.py:32:21",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:33:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "scripts/export_jinrou_roles.py:46:26",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -127,6 +151,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:55:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `normalize` inferred from same-module call sites/defaults: entry: Value"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:62:35",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
   },
   {
    "src": "scripts/export_jinrou_roles.py:80:4",

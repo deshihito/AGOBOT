@@ -2,15 +2,15 @@
  "source": "tests/test_onenight.py",
  "from": "python",
  "to": "rust",
- "total": 293,
- "full": 273,
+ "total": 314,
+ "full": 299,
  "partial": 6,
  "unsupported": [
   {
    "src": "tests/test_onenight.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.onenight.onenight` has unresolved symbol(s): OneNightSession, build_deck"
+   "reason": "project import `core.game.onenight.onenight` has unresolved symbol(s): OneNightSession"
   },
   {
    "src": "tests/test_onenight.py:16:14",
@@ -19,40 +19,16 @@
    "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_onenight.py:27:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_deck` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_onenight.py:41:12",
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_onenight.py:42:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_onenight.py:43:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_onenight.py:46:12",
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_onenight.py:48:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_onenight.py:52:12",
@@ -83,12 +59,6 @@
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_onenight.py:91:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

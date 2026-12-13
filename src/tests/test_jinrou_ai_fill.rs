@@ -6749,7 +6749,7 @@ impl FillAndRolesTest {
                     Some(__XlateRandom::new_seeded(1)),
                 ))
                 .iter()
-                .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7098,13 +7098,10 @@ impl ParseResponseTest {
         let mut out = crate::core::game::jinrou::ai_fill::parse_response(
             Some(("{\"speech\": \"あの人が怪しい\", \"memo\": \"様子見\"}").to_string()),
             "discussion".to_string(),
-            &(serde_json::to_value(
-                &(vec![
-                    serde_json::Value::String(("A").to_string()),
-                    serde_json::Value::String(("B").to_string()),
-                ]),
-            )
-            .unwrap()),
+            vec![
+                serde_json::Value::String(("A").to_string()),
+                serde_json::Value::String(("B").to_string()),
+            ],
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -7131,7 +7128,7 @@ impl ParseResponseTest {
                 "\"}\n```"
             )),
             "discussion".to_string(),
-            &(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()),
+            Vec::<serde_json::Value>::new(),
         );
         __xlate_assert_eq(
             __xlate_py_builtin(
@@ -7154,13 +7151,10 @@ impl ParseResponseTest {
             let __v = match &(crate::core::game::jinrou::ai_fill::parse_response(
                 Some(("{\"target_name\": \"別人\"}").to_string()),
                 "vote".to_string(),
-                &(serde_json::to_value(
-                    &(vec![
-                        serde_json::Value::String(("A").to_string()),
-                        serde_json::Value::String(("B").to_string()),
-                    ]),
-                )
-                .unwrap()),
+                vec![
+                    serde_json::Value::String(("A").to_string()),
+                    serde_json::Value::String(("B").to_string()),
+                ],
             )) {
                 Some(__pyv_22) => __xlate_py_from_json((__pyv_22)),
                 None => __XlatePyVal::Null,
@@ -7176,13 +7170,10 @@ impl ParseResponseTest {
         let mut out = crate::core::game::jinrou::ai_fill::parse_response(
             Some(("{\"target_name\": \"B\"}").to_string()),
             "vote".to_string(),
-            &(serde_json::to_value(
-                &(vec![
-                    serde_json::Value::String(("A").to_string()),
-                    serde_json::Value::String(("B").to_string()),
-                ]),
-            )
-            .unwrap()),
+            vec![
+                serde_json::Value::String(("A").to_string()),
+                serde_json::Value::String(("B").to_string()),
+            ],
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -7202,8 +7193,7 @@ impl ParseResponseTest {
             let __v = match &(crate::core::game::jinrou::ai_fill::parse_response(
                 Some(("not json").to_string()),
                 "vote".to_string(),
-                &(serde_json::to_value(&(vec![serde_json::Value::String(("A").to_string())]))
-                    .unwrap()),
+                vec![serde_json::Value::String(("A").to_string())],
             )) {
                 Some(__pyv_27) => __xlate_py_from_json((__pyv_27)),
                 None => __XlatePyVal::Null,
@@ -7220,8 +7210,7 @@ impl ParseResponseTest {
             let __v = match &(crate::core::game::jinrou::ai_fill::parse_response(
                 { None },
                 "vote".to_string(),
-                &(serde_json::to_value(&(vec![serde_json::Value::String(("A").to_string())]))
-                    .unwrap()),
+                vec![serde_json::Value::String(("A").to_string())],
             )) {
                 Some(__pyv_29) => __xlate_py_from_json((__pyv_29)),
                 None => __XlatePyVal::Null,
@@ -7829,7 +7818,11 @@ impl SnapshotAiTest {
         let mut restored = JinrouGame::new();
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::game::jinrou::jinrou_snapshot::apply_state(restored, state, resolve)),
+                (crate::core::game::jinrou::jinrou_snapshot::apply_state(
+                    restored,
+                    &(serde_json::to_value(&(state)).unwrap()),
+                    resolve,
+                )),
             ),
             self.__base.long_message,
             None,

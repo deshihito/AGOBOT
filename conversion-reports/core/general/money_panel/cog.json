@@ -2,9 +2,9 @@
  "source": "core/general/money_panel/cog.py",
  "from": "python",
  "to": "rust",
- "total": 95,
- "full": 69,
- "partial": 13,
+ "total": 560,
+ "full": 525,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/general/money_panel/cog.py:32:0",
@@ -43,34 +43,46 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, edit_panel_v2, wrap_panel_view"
   },
   {
-   "src": "core/general/money_panel/cog.py:93:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_next_step_line` has unannotated parameter(s): status"
-  },
-  {
-   "src": "core/general/money_panel/cog.py:118:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `status_embed` has unannotated parameter(s): status"
-  },
-  {
    "src": "core/general/money_panel/cog.py:156:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_status_field_value` has unannotated parameter(s): row"
   },
   {
-   "src": "core/general/money_panel/cog.py:176:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `status_panel_content` has unannotated parameter(s): status"
+   "src": "core/general/money_panel/cog.py:187:14",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/general/money_panel/cog.py:251:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `status_panel_png` has unannotated parameter(s): status"
+   "src": "core/general/money_panel/cog.py:188:13",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:194:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_fmt_tokens` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:195:16",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,.2f` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:222:25",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:233:33",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/money_panel/cog.py:264:0",
@@ -153,6 +165,24 @@
    "reason": "module-level data `CATEGORY_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/general/money_panel/cog.py:144:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:146:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:151:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "core/general/money_panel/cog.py:172:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -163,6 +193,24 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:176:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `status_panel_content` inferred as `(PanelHero, String, Vec<Value>)`"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:242:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/money_panel/cog.py:257:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

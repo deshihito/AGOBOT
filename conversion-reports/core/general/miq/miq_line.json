@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq_line.py",
  "from": "python",
  "to": "rust",
- "total": 222,
- "full": 174,
- "partial": 16,
+ "total": 847,
+ "full": 762,
+ "partial": 35,
  "unsupported": [
   {
    "src": "core/general/miq/miq_line.py:6:0",
@@ -19,10 +19,16 @@
    "reason": "project import `miq_styles` has unresolved symbol(s): _miq_heart"
   },
   {
-   "src": "core/general/miq/miq_line.py:65:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _miq_ago_images: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/miq/miq_line.py:73:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (paths) escape into enclosing scope"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:79:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (im) escape into enclosing scope"
   },
   {
    "src": "core/general/miq/miq_line.py:88:0",
@@ -73,12 +79,6 @@
    "reason": "unknown function `_miq_unit_width` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_line.py:305:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _miq_line_wrap_atoms: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/general/miq/miq_line.py:325:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -109,34 +109,124 @@
    "reason": "function `miq_collect_line_chain` has unannotated parameter(s): message, channel_resolver"
   },
   {
-   "src": "core/general/miq/miq_line.py:842:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_line_split_segments` has unannotated parameter(s): emoji_images"
+   "src": "core/general/miq/miq_line.py:851:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `finditer` has no rule"
   },
   {
-   "src": "core/general/miq/miq_line.py:874:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_render_line_file` has unannotated parameter(s): entries, prefs"
+   "src": "core/general/miq/miq_line.py:852:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
   },
   {
-   "src": "core/general/miq/miq_line.py:889:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_render_pair_file` has unannotated parameter(s): entries, prefs"
+   "src": "core/general/miq/miq_line.py:853:61",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
   },
   {
-   "src": "core/general/miq/miq_line.py:904:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_render_versus_file` has unannotated parameter(s): entries, prefs"
+   "src": "core/general/miq/miq_line.py:854:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:857:54",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:859:57",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:860:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `end` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:876:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `miq_render_options` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:878:12",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:881:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `BytesIO` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:883:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_miq_pillow_missing` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:891:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `miq_render_options` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:893:12",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:896:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `BytesIO` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:898:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_miq_pillow_missing` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:906:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `miq_render_options` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:908:12",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:911:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `BytesIO` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:913:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_miq_pillow_missing` has no rule"
   },
   {
    "src": "core/general/miq/miq_line.py:919:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_line_segments_for` has unannotated parameter(s): msg, emoji_cache"
+   "reason": "function `_miq_line_segments_for` has unannotated parameter(s): msg"
   },
   {
    "src": "core/general/miq/miq_line.py:942:4",
@@ -151,28 +241,46 @@
    "reason": "function `_miq_line_sticker_bytes_for` has unannotated parameter(s): msg"
   },
   {
-   "src": "core/general/miq/miq_line.py:977:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_build_line_file` has unannotated parameter(s): chain_messages, prefs"
+   "src": "core/general/miq/miq_line.py:1006:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/general/miq/miq_line.py:1023:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_build_pair_file` has unannotated parameter(s): chain_messages, prefs"
+   "src": "core/general/miq/miq_line.py:1006:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_miq_fetch_avatar_bytes` has no rule"
   },
   {
-   "src": "core/general/miq/miq_line.py:1061:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_miq_build_versus_file` has unannotated parameter(s): chain_messages, prefs"
+   "src": "core/general/miq/miq_line.py:1045:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:1045:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_miq_fetch_avatar_bytes` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:1084:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:1084:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_miq_fetch_avatar_bytes` has no rule"
   },
   {
    "src": "core/general/miq/miq_line.py:1100:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_build_file` has unannotated parameter(s): author, prefs, created_at"
+   "reason": "function `_miq_build_file` has unannotated parameter(s): author, created_at"
   },
   {
    "src": "core/general/miq/miq_line.py:1191:4",
@@ -184,19 +292,19 @@
    "src": "core/general/miq/miq_line.py:1202:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_line_file_for` has unannotated parameter(s): target, prefs"
+   "reason": "function `_miq_line_file_for` has unannotated parameter(s): target"
   },
   {
    "src": "core/general/miq/miq_line.py:1221:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_pair_file_for` has unannotated parameter(s): target, prefs"
+   "reason": "function `_miq_pair_file_for` has unannotated parameter(s): target"
   },
   {
    "src": "core/general/miq/miq_line.py:1240:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_versus_file_for` has unannotated parameter(s): target, prefs"
+   "reason": "function `_miq_versus_file_for` has unannotated parameter(s): target"
   }
  ],
  "partial_notes": [
@@ -243,6 +351,18 @@
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
+   "src": "core/general/miq/miq_line.py:70:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:78:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/general/miq/miq_line.py:130:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -259,6 +379,18 @@
    "node": "Function",
    "rule": "param-type-inference",
    "reason": "parameter type(s) of `_miq_line_atom_width` inferred from same-module call sites/defaults: atom: String, draw: __XlateImageDraw, chain: Vec<String>, emoji_path: Option<String>"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:305:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_miq_line_wrap_atoms` inferred from same-module call sites/defaults: atoms: String, draw: __XlateImageDraw, chain: Vec<String>, emoji_path: Option<String>"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:310:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/general/miq/miq_line.py:352:0",
@@ -283,6 +415,48 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:851:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:885:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:900:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:915:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:989:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:1035:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:1074:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

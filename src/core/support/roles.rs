@@ -2738,16 +2738,23 @@ impl RoleSupportMixin {
             target_mode = "humans".to_string();
         }
         // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (core/support/roles.py:760:8)
-        // UNIMPLEMENTED: project import `core.member_access` has unresolved symbol(s): list_all_members (core/support/roles.py:764:8)
+        use crate::core::member_access::list_all_members;
         for member in (list_all_members(guild)).await {
-            let mut is_bot = getattr(member, "bot", false);
+            let mut is_bot = member
+                .get("bot")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(false)).unwrap());
             if (target_mode.as_str() == "humans" && is_bot)
                 || (target_mode.as_str() == "bots" && !(is_bot))
             {
                 skipped += 1;
                 continue;
             }
-            let mut has_role = getattr(member, "roles", vec![]).contains(&(role));
+            let mut has_role = member
+                .get("roles")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())
+                .contains(&(role));
             if (adding && has_role) || (!(adding) && !(has_role)) {
                 skipped += 1;
                 continue;

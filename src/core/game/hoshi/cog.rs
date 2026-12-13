@@ -1689,7 +1689,7 @@ impl Hoshi {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/hoshi/cog.py:72:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/hoshi/cog.py:109:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/hoshi/cog.py:109:4)
     // UNIMPLEMENTED: function `_phase_panel` has unannotated parameter(s): channel (core/game/hoshi/cog.py:136:4)
     // UNIMPLEMENTED: function `_do_place` has unannotated parameter(s): inter (core/game/hoshi/cog.py:253:4)
     // UNIMPLEMENTED: function `_do_flip` has unannotated parameter(s): inter (core/game/hoshi/cog.py:261:4)

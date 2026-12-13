@@ -9444,8 +9444,13 @@ impl PanelTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(view.settings)),
+                __XlatePyVal::Str(("enabled").to_string()),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_cooldown_select_saves(&mut self) {

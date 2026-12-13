@@ -1,3 +1,19 @@
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -329,7 +345,7 @@ impl RestoreMixin {
                 let mut __try_ret_1: Option<()> = None;
                 let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-                    restored = (self._restore_session(guild_id, snapshot)).await;
+                    restored = (self._restore_session(guild_id, &(snapshot))).await;
                     None
                 })())
                 .await;
@@ -386,21 +402,104 @@ impl RestoreMixin {
         }
         crate::core::vc::vc_feature_restore::flush_store();
     }
-    // UNIMPLEMENTED: function `_restore_session` has unannotated parameter(s): snapshot (core/vc/transcription/restore.py:69:4)
-}
-
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+    pub async fn _restore_session(&self, guild_id: i64, snapshot: &Value) -> bool {
+        if !((crate::core::general::ai::sarashina::api_key())
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty()))
+        {
+            __data_logger().info(&format!(
+                "guild {}: SARASHINA_API_KEY が無いため文字起こしを再開しません",
+                guild_id
+            ));
+            return false;
+        }
+        let mut guild = self.bot.get_guild(guild_id);
+        if guild.is_none() {
+            return false;
+        }
+        let mut channel_id = __get(&snapshot, "voice_channel_id");
+        let mut channel = if __truthy(&(channel_id)) {
+            guild.get_channel(channel_id)
+        } else {
+            ()
+        };
+        if channel.is_none() {
+            __data_logger().info(&format!(
+                "guild {}: 復旧先の VC が見つからないため文字起こしを再開しません",
+                guild_id
+            ));
+            return false;
+        }
+        if !(crate::core::vc::vc_feature_restore::has_humans(channel)) {
+            __data_logger().info(&format!(
+                "guild {}: VC に人がいないため文字起こしを再開しません",
+                guild_id
+            ));
+            return false;
+        }
+        let mut settings = __get(&snapshot, "settings");
+        if settings.is_none() {
+            settings = serde_json::Value::Object(vec![].into_iter().collect());
+        } else if !(settings.is_object()) {
+            return false;
+        }
+        let mut target_id = {
+            let __v = (__get(&settings, "target_channel_id")).clone();
+            if __truthy(&(__v)) {
+                __v
+            } else {
+                __get(&snapshot, "text_channel_id")
+            }
+        };
+        let mut target_channel = if __truthy(&(target_id)) {
+            self.bot.get_channel(target_id)
+        } else {
+            ()
+        };
+        if target_channel.is_none() {
+            __data_logger().info(&format!(
+                "guild {}: 送信先チャンネルが見つからないため文字起こしを再開しません",
+                guild_id
+            ));
+            return false;
+        }
+        let mut notice_channel = ();
+        if __truthy(&(__get(&snapshot, "text_channel_id"))) {
+            notice_channel = self.bot.get_channel(
+                (snapshot)
+                    .get("text_channel_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "text_channel_id"))
+                    })
+                    .clone(),
+            );
+        }
+        if notice_channel.is_none() {
+            notice_channel = target_channel;
+        }
+        if self.sessions.contains(&guild_id) {
+            return false;
+        }
+        let mut user = crate::core::vc::vc_feature_restore::resolve_user(guild, snapshot);
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (vc) escape into enclosing scope (core/vc/transcription/restore.py:102:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (webhook) escape into enclosing scope (core/vc/transcription/restore.py:110:8)
+        let mut sink = TranscriptionSink::new(
+            self.bot,
+            vc,
+            self._build_sender(guild_id, webhook, notice_channel),
+        );
+        add_receive_sink(vc, "transcribe", sink);
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/transcription/restore.py:124:8)
+        self._save_resume_snapshot(guild_id, channel, notice_channel, user, target_channel);
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<()> = None;
+            let mut __try_ret_5: Option<bool> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    // UNIMPLEMENTED: import `scipy.signal` has no Rust mapping (core/vc/transcription/restore.py:27:4)
-                    None
-                }));
+            let __try_res_4 = __xlate_catch_future((async || -> Option<bool> {
+                (notice_channel.send()).await;
+                None
+            })())
+            .await;
             match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -413,8 +512,11 @@ pub fn main() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> {
-                                    let mut resample_poly = ();
+                                || -> Option<bool> {
+                                    __data_logger().debug(&format!(
+                                        "{}",
+                                        "文字起こし: 再開通知の送信に失敗しました"
+                                    ));
                                     None
                                 },
                             ));
@@ -438,6 +540,63 @@ pub fn main() {
                 std::panic::resume_unwind(__p);
             }
             if let Some(__v) = __try_ret_5 {
+                return __v;
+            }
+        }
+        __data_logger().info(&format!("guild {}: 文字起こしを自動再開しました", guild_id));
+        true
+    }
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_9: Option<()> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    // UNIMPLEMENTED: import `scipy.signal` has no Rust mapping (core/vc/transcription/restore.py:27:4)
+                    None
+                }));
+            match __try_res_8 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_9 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_11 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    let mut resample_poly = ();
+                                    None
+                                }),
+                            );
+                            match __h_res_11 {
+                                Ok(__hr) => {
+                                    __try_ret_9 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_10 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_10 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_9 {
                 return;
             }
         }

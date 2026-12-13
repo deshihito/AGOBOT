@@ -1681,7 +1681,7 @@ pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;
 pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/playlists.py:34:0)
+pub use crate::core::vc::music::music_activity::build_music_activity_snapshot;
 
 // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): PlaylistLibraryView (core/vc/music/playlists.py:35:0)
 

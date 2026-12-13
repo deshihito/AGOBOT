@@ -40,7 +40,7 @@
    "src": "core/general/exp/exp_board.py:72:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_rows` has unannotated parameter(s): data, guild_id"
+   "reason": "function `build_rows` has unannotated parameter(s): guild_id"
   },
   {
    "src": "core/general/exp/exp_board.py:129:0",

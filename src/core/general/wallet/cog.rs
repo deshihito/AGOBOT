@@ -1,5 +1,30 @@
+use std::collections::HashMap;
+
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -133,6 +158,98 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
         }
     })
     .await
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 
 #[allow(dead_code)]
@@ -1951,9 +2068,135 @@ pub const COIN_FILENAME: &str = "coin.png";
 
 pub const COIN_COLOR: i64 = 15844367;
 
-// UNIMPLEMENTED: function fetch_all_balances: return type annotation has no Rust equivalent in v1 (core/general/wallet/cog.py:37:0)
+pub fn fetch_all_balances() -> Value {
+    let mut balances: HashMap<String, i64> = HashMap::new();
+    let mut offset = 0;
+    while true {
+        let mut response = config
+            .db_api
+            .table("users")
+            .select("user_id, balance")
+            .range(offset, offset + 999)
+            .execute();
+        let mut rows = response.data || !(vec![]).is_empty();
+        for row in rows {
+            balances.insert(
+                format!("{}", row["user_id"]),
+                (row.get("balance") || (0 != 0) as i64),
+            );
+        }
+        if ((rows).len() as i64) < 1000 {
+            return serde_json::to_value(&(balances)).unwrap();
+        }
+        offset += 1000;
+    }
+}
 
-// UNIMPLEMENTED: function `compute_asset_ranking` has unannotated parameter(s): balances, token_balances (core/general/wallet/cog.py:53:0)
+pub fn compute_asset_ranking(
+    balances: &Value,
+    token_balances: &Value,
+    rate: f64,
+    limit: i64,
+) -> Vec<Value> {
+    let mut user_ids = ({
+        let __v = (balances);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .cloned()
+    .collect::<std::collections::HashSet<_>>())
+    .union(
+        &({
+            let __v = (token_balances);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()),
+    )
+    .cloned()
+    .collect::<std::collections::HashSet<_>>();
+    let mut rows: Vec<Value> = Vec::new();
+    for uid in user_ids.iter().cloned() {
+        let mut balance = ({
+            let __v = (__get(&balances, uid)).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(0)).unwrap()
+            }
+        } as i64);
+        let mut tokens = ({
+            let __v = (__get(&token_balances, uid)).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(0.0)).unwrap()
+            }
+        } as f64);
+        let mut token_value = (tokens * (rate as f64) as i64);
+        rows.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(__str_of(&uid))).unwrap(),
+                ),
+                (
+                    ("balance").to_string(),
+                    serde_json::to_value(&(balance)).unwrap(),
+                ),
+                (
+                    ("token_value").to_string(),
+                    serde_json::to_value(&(token_value)).unwrap(),
+                ),
+                (
+                    ("total").to_string(),
+                    serde_json::to_value(&(balance + token_value)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    rows.sort_by_cached_key(|row| {
+        (
+            -(*row)
+                .get("total")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total")))
+                .clone(),
+            (*row)
+                .get("user_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id")))
+                .clone(),
+        )
+    });
+    __xlate_slice_vec(
+        &rows,
+        None,
+        Some(std::cmp::max(0, (limit as i64)) as i64),
+        None,
+    )
+}
 
 pub fn coin_embed(title: String, description: Option<String>) -> (__XlateEmbed, Value) {
     let mut embed = __XlateEmbed::new(

@@ -5896,8 +5896,8 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `core.game.sokunuke_rta` resolved via crate::
 
+pub use crate::core::game::sokunuke_rta::cog::_global_best_records;
 pub use crate::core::game::sokunuke_rta::cog::SokuNukeRta;
-// UNIMPLEMENTED: project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): _global_best_records (tests/test_sokunuke_global_ranking.py:25:0)
 
 pub use crate::core::support::guild_settings::GuildSettings;
 
@@ -6043,7 +6043,7 @@ impl GlobalBestRecordsTest {
             .into_iter()
             .collect(),
         );
-        let mut rows = _global_best_records(all_settings);
+        let mut rows = _global_best_records(&(all_settings));
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (rows
@@ -6159,7 +6159,7 @@ impl GlobalBestRecordsTest {
             .into_iter()
             .collect(),
         );
-        let mut rows = _global_best_records(all_settings);
+        let mut rows = _global_best_records(&(all_settings));
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (rows
@@ -6198,7 +6198,7 @@ impl GlobalBestRecordsTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (_global_best_records(serde_json::Value::Object(vec![].into_iter().collect())))
+                (_global_best_records(&(serde_json::Value::Object(vec![].into_iter().collect()))))
                     .iter()
                     .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
                     .collect(),
@@ -6408,7 +6408,7 @@ impl FakeStore {
         __this
     }
     pub async fn ensure_loaded(&mut self) {
-        ()
+        let _ = ();
     }
     pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `guild_id`")

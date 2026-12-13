@@ -8491,7 +8491,120 @@ impl RendererBasicsTest {
     }
 }
 
-// UNIMPLEMENTED: function _status: return type annotation has no Rust equivalent in v1 (tests/test_economy_image.py:95:0)
+pub fn _status() -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("balance").to_string(),
+                serde_json::to_value(&(12345)).unwrap(),
+            ),
+            (
+                ("rate").to_string(),
+                serde_json::to_value(&(105.5)).unwrap(),
+            ),
+            (
+                ("tokens").to_string(),
+                serde_json::to_value(&(12.5)).unwrap(),
+            ),
+            (
+                ("total_assets").to_string(),
+                serde_json::to_value(&(13664)).unwrap(),
+            ),
+            (
+                ("items_total").to_string(),
+                serde_json::to_value(&(5)).unwrap(),
+            ),
+            (
+                ("items_kinds").to_string(),
+                serde_json::to_value(&(2)).unwrap(),
+            ),
+            (("boxes").to_string(), serde_json::to_value(&(2)).unwrap()),
+            (("effects").to_string(), serde_json::to_value(&(1)).unwrap()),
+            (
+                ("machines").to_string(),
+                serde_json::to_value(&(1)).unwrap(),
+            ),
+            (
+                ("pending_cycles").to_string(),
+                serde_json::to_value(&(3)).unwrap(),
+            ),
+            (
+                ("min_cycles_left").to_string(),
+                serde_json::to_value(&(40)).unwrap(),
+            ),
+            (
+                ("commissions_total").to_string(),
+                serde_json::to_value(&(1)).unwrap(),
+            ),
+            (
+                ("commissions_ready").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("streak_days").to_string(),
+                serde_json::to_value(&(2)).unwrap(),
+            ),
+            (
+                ("lottery_pool").to_string(),
+                serde_json::to_value(&(98765)).unwrap(),
+            ),
+            (
+                ("lottery_tickets").to_string(),
+                serde_json::to_value(&(3)).unwrap(),
+            ),
+            (
+                ("lottery_closes").to_string(),
+                serde_json::to_value(&("11/09 21:00")).unwrap(),
+            ),
+            (
+                ("mining_session_left").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("mining_ready").to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            ),
+            (
+                ("mining_remaining").to_string(),
+                serde_json::to_value(&(0)).unwrap(),
+            ),
+            (
+                ("mining_pool").to_string(),
+                serde_json::to_value(&(4321)).unwrap(),
+            ),
+            (
+                ("session_kind").to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                ("party_count").to_string(),
+                serde_json::to_value(&(4)).unwrap(),
+            ),
+            (
+                ("active_effect_details").to_string(),
+                serde_json::to_value(
+                    &(vec![serde_json::Value::Object(
+                        vec![
+                            (
+                                ("name").to_string(),
+                                serde_json::to_value(&("防犯チャーム")).unwrap(),
+                            ),
+                            (
+                                ("remaining").to_string(),
+                                serde_json::to_value(&(90.0)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )]),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub struct MoneyPanelImageTest {
     pub __base: __XlateTestCase,
@@ -8540,7 +8653,7 @@ impl MoneyPanelImageTest {
     }
     pub fn test_rows_match_legacy_embed(&mut self) {
         let mut status = _status();
-        let mut embed = crate::core::general::money_panel::cog::status_embed(status, false);
+        let mut embed = crate::core::general::money_panel::cog::status_embed(&(status), false);
         let mut fields = embed
             .fields
             .iter()
@@ -8548,7 +8661,7 @@ impl MoneyPanelImageTest {
             .collect::<std::collections::HashMap<_, _>>();
         let (mut hero, mut _banner, mut sections) =
             crate::core::general::money_panel::cog::status_panel_content(
-                status,
+                &(status),
                 { None },
                 "".to_string(),
             );
@@ -8601,7 +8714,7 @@ impl MoneyPanelImageTest {
         );
     }
     pub fn test_image_embed_has_only_image(&mut self) {
-        let mut embed = crate::core::general::money_panel::cog::status_embed(_status(), true);
+        let mut embed = crate::core::general::money_panel::cog::status_embed(&(_status()), true);
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (embed.fields)
@@ -8619,7 +8732,7 @@ impl MoneyPanelImageTest {
     }
     pub fn test_status_png_renders(&mut self) {
         let mut png = crate::core::general::money_panel::cog::status_panel_png(
-            _status(),
+            &(_status()),
             Some(1),
             "taro".to_string(),
             { None },
@@ -9193,18 +9306,83 @@ impl RoleShopImageTest {
         }
         __errs
     }
-    pub fn _snapshot(&mut self) {
-        todo!("UNIMPLEMENTED: method `_snapshot` return type annotation has no Rust equivalent")
+    pub fn _snapshot(&mut self) -> Value {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("products").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("name").to_string(),
+                                        serde_json::to_value(&("VIPロール")).unwrap(),
+                                    ),
+                                    (
+                                        ("price").to_string(),
+                                        serde_json::to_value(&(3000)).unwrap(),
+                                    ),
+                                    (("days").to_string(), serde_json::to_value(&(30)).unwrap()),
+                                    (
+                                        ("role_id").to_string(),
+                                        serde_json::to_value(&(111)).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ),
+                            serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("name").to_string(),
+                                        serde_json::to_value(&("応援ロール")).unwrap(),
+                                    ),
+                                    (("price").to_string(), serde_json::to_value(&(500)).unwrap()),
+                                    (("days").to_string(), serde_json::to_value(&(7)).unwrap()),
+                                    (
+                                        ("role_id").to_string(),
+                                        serde_json::to_value(&(222)).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("grants").to_string(),
+                    serde_json::to_value(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                (111).to_string(),
+                                serde_json::to_value(
+                                    &(__XlateDatetime::new(2026, 11, 20, 12, 0, 0, 0, None)),
+                                )
+                                .unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
     pub fn test_rows_match_legacy_embed(&mut self) {
         let mut snapshot = self._snapshot();
-        let mut embed = crate::core::general::role_shop::cog::shop_embed(snapshot, false);
+        let mut embed = crate::core::general::role_shop::cog::shop_embed(&(snapshot), false);
         let mut fields = embed
             .fields
             .iter()
             .map(|f| ((*f).name, (*f).value))
             .collect::<std::collections::HashMap<_, _>>();
-        let mut rows = crate::core::general::role_shop::cog::role_shop_rows(snapshot);
+        let mut rows = crate::core::general::role_shop::cog::role_shop_rows(&(snapshot));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -9215,7 +9393,7 @@ impl RoleShopImageTest {
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
             }
         }
-        let mut png = crate::core::general::role_shop::cog::role_shop_panel_png(snapshot);
+        let mut png = crate::core::general::role_shop::cog::role_shop_panel_png(&(snapshot));
         {
             let __v = match &(png) {
                 Some(__pyv_51) => __XlatePyVal::Bytes((__pyv_51).clone()),
@@ -9258,10 +9436,11 @@ impl RoleShopImageTest {
             .collect(),
         );
         {
-            let __v = match &(crate::core::general::role_shop::cog::role_shop_panel_png(snapshot)) {
-                Some(__pyv_56) => __XlatePyVal::Bytes((__pyv_56).clone()),
-                None => __XlatePyVal::Null,
-            };
+            let __v =
+                match &(crate::core::general::role_shop::cog::role_shop_panel_png(&(snapshot))) {
+                    Some(__pyv_56) => __XlatePyVal::Bytes((__pyv_56).clone()),
+                    None => __XlatePyVal::Null,
+                };
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
                     self.__base.long_message,
@@ -9270,7 +9449,7 @@ impl RoleShopImageTest {
                 );
             }
         };
-        let mut embed = crate::core::general::role_shop::cog::shop_embed(snapshot, true);
+        let mut embed = crate::core::general::role_shop::cog::shop_embed(&(snapshot), true);
         __xlate_assert_eq(
             match &(embed.description) {
                 Some(__pyv_58) => __XlatePyVal::Str((__pyv_58).to_string()),

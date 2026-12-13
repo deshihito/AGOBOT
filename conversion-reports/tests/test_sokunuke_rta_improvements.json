@@ -3,14 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 1326,
- "full": 1134,
+ "full": 1137,
  "partial": 107,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_rta_improvements.py:29:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokunukeBoardView, SokunukeNotifyChannelSelect, SokunukeSettingsView, _global_worst_records, _rank_of, _resolve_notify_channel"
+   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokunukeBoardView, SokunukeNotifyChannelSelect, SokunukeSettingsView, _resolve_notify_channel"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:47:4",
@@ -41,24 +41,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `use_store` has unannotated parameter(s): case"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:107:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_global_worst_records` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:110:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_global_worst_records` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:111:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_global_worst_records` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:136:18",

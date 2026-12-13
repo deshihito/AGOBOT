@@ -28,13 +28,13 @@
    "src": "core/game/jinrou/jinrou_review.py:57:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `record_night` has unannotated parameter(s): game, actions, attacks, died"
+   "reason": "function `record_night` has unannotated parameter(s): game"
   },
   {
    "src": "core/game/jinrou/jinrou_review.py:89:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `record_day` has unannotated parameter(s): game, executed"
+   "reason": "function `record_day` has unannotated parameter(s): game"
   },
   {
    "src": "core/game/jinrou/jinrou_review.py:98:0",

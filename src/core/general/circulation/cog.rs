@@ -19,6 +19,8 @@
 //! （general:mining / general:lottery / general:lottery_buy /
 //! general:steal）だけ。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2456,10 +2458,7 @@ pub fn _mining_embed(cog: CirculationCog, user_id: i64, result: Option<String>) 
 pub fn lottery_panel_content(
     cog: CirculationCog,
     user_id: i64,
-) -> (
-    crate::core::economy_image::PanelHero,
-    Vec<((), Vec<crate::core::economy_image::PanelRow>)>,
-) {
+) -> (crate::core::economy_image::PanelHero, Vec<Value>) {
     let mut store = cog.lottery_store;
     let mut current = store.current_round();
     let mut closes_at = __XlateDatetime::fromisoformat(&current["closes_at"]);
@@ -2473,7 +2472,22 @@ pub fn lottery_panel_content(
         { None },
         "".to_string(),
     );
-    // UNIMPLEMENTED: annotated assignment `sections` has an unsupported type annotation (core/general/circulation/cog.py:160:4)
+    let mut sections: Vec<Value> = vec![(
+        {
+            let _ = (());
+            serde_json::Value::Null
+        },
+        vec![PanelRow::new(
+            "あなたのチケット".to_string(),
+            format!(
+                "{} / {} 枚",
+                store.tickets_of(format!("{}", user_id)),
+                crate::core::game::lottery::MAX_TICKETS_PER_USER
+            ),
+            "".to_string(),
+            { None },
+        )],
+    )];
     let mut last = store.last_result();
     if last.is_some() {
         let mut rows: Vec<PanelRow> = Vec::new();
@@ -2543,20 +2557,20 @@ pub fn _lottery_embed(cog: CirculationCog, user_id: i64, image: bool) -> __Xlate
     for (section_title, rows) in sections {
         if section_title.is_none() {
             for row in rows {
-                embed.add_field(row.label, row.value, true);
+                embed.add_field(format!("{}", row.label), format!("{}", row.value), true);
             }
             continue;
         }
         let mut lines = vec![];
         for row in rows {
-            if !(row.value).is_empty() {
+            if row.value {
                 lines.push(format!(
                     "・{} — **{}**（{}）",
                     row.label,
                     row.value,
-                    row.sub.replace(&" ", &"")
+                    row.sub.replace(" ", "")
                 ));
-            } else if row.label.starts_with(&"国庫") {
+            } else if row.label.startswith("国庫") {
                 lines.push(format!("🪙 {}", row.label));
             } else {
                 lines.push(row.label);

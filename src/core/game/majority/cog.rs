@@ -3925,11 +3925,12 @@ impl Majority {
         ]);
         let mut text = {
             let __v = ((rows
-                .into_iter()
+                .iter()
                 .enumerate()
                 .map(|(__i, __x)| (__i as i64 + 1, __x.clone()))
                 .collect::<Vec<_>>()
-                .into_iter()
+                .iter()
+                .cloned()
                 .filter_map(|__comp_item| {
                     let (i, (uid, score)) = __comp_item.clone();
                     Some(format!(
@@ -3954,9 +3955,9 @@ impl Majority {
         };
         (crate::core::game::hub::game_panels::clear(channel, "party".to_string())).await;
         let mut final_file = ();
-        if rows {
+        if !(rows).is_empty() {
             final_file = self._bars_file(
-                rows.into_iter()
+                rows.iter()
                     .filter_map(|__comp_item| {
                         let (uid, score) = __comp_item.clone();
                         Some((

@@ -2,8 +2,8 @@
  "source": "core/general/workshop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 950,
- "full": 868,
+ "total": 954,
+ "full": 873,
  "partial": 28,
  "unsupported": [
   {
@@ -59,12 +59,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:112:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `sections` has an unsupported type annotation"
   },
   {
    "src": "core/general/workshop/cog.py:113:13",
@@ -390,7 +384,7 @@
    "src": "core/general/workshop/cog.py:86:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type of `workshop_panel_content` inferred as `(String, Vec<(String, Vec<PanelRow>)>)`"
+   "reason": "return type of `workshop_panel_content` inferred as `(String, Vec<Value>)`"
   },
   {
    "src": "core/general/workshop/cog.py:93:10",

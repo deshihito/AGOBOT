@@ -2,9 +2,9 @@
  "source": "core/game/ruins/ruins.py",
  "from": "python",
  "to": "rust",
- "total": 189,
- "full": 167,
- "partial": 17,
+ "total": 467,
+ "full": 436,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/game/ruins/ruins.py:27:0",
@@ -19,22 +19,16 @@
    "reason": "statement Delete is not supported in v1"
   },
   {
-   "src": "core/game/ruins/ruins.py:80:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `reveal` return type annotation has no Rust equivalent"
+   "src": "core/game/ruins/ruins.py:84:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
   },
   {
-   "src": "core/game/ruins/ruins.py:123:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `resolve_decisions` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/ruins/ruins.py:153:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_end_round` return type annotation has no Rust equivalent"
+   "src": "core/game/ruins/ruins.py:91:12",
+   "node": "AugAssign",
+   "rule": "py-stdlib-unittest",
+   "reason": "augmented assignment to dynamically typed field `path_gems` is unsupported"
   }
  ],
  "partial_notes": [
@@ -121,6 +115,66 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:89:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:99:23",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:100:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:109:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:126:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:129:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:132:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:147:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:155:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:157:23",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/game/ruins/ruins.py:162:19",

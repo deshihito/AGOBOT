@@ -9588,7 +9588,7 @@ impl AggregationTest {
     }
     pub fn test_general_sort_uses_level_then_total(&mut self) {
         let mut rows = crate::core::general::exp::exp_board::build_rows(
-            sample_data(),
+            &(sample_data()),
             "general".to_string(),
             100,
         );
@@ -9658,7 +9658,7 @@ impl AggregationTest {
     }
     pub fn test_chat_sort_uses_chat_exp(&mut self) {
         let mut rows = crate::core::general::exp::exp_board::build_rows(
-            sample_data(),
+            &(sample_data()),
             "chat".to_string(),
             100,
         );
@@ -9733,8 +9733,11 @@ impl AggregationTest {
         );
     }
     pub fn test_vc_sort_uses_vc_exp(&mut self) {
-        let mut rows =
-            crate::core::general::exp::exp_board::build_rows(sample_data(), "vc".to_string(), 100);
+        let mut rows = crate::core::general::exp::exp_board::build_rows(
+            &(sample_data()),
+            "vc".to_string(),
+            100,
+        );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (rows
@@ -9761,8 +9764,11 @@ impl AggregationTest {
         );
     }
     pub fn test_global_merges_guilds(&mut self) {
-        let mut rows =
-            crate::core::general::exp::exp_board::build_rows(sample_data(), "chat".to_string(), ());
+        let mut rows = crate::core::general::exp::exp_board::build_rows(
+            &(sample_data()),
+            "chat".to_string(),
+            (),
+        );
         let mut by_id = rows
             .iter()
             .map(|r| {
@@ -9822,7 +9828,7 @@ impl AggregationTest {
     }
     pub fn test_unknown_axis_falls_back_to_general(&mut self) {
         let mut rows = crate::core::general::exp::exp_board::build_rows(
-            sample_data(),
+            &(sample_data()),
             "bogus".to_string(),
             100,
         );
@@ -9857,7 +9863,7 @@ impl AggregationTest {
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             for row in crate::core::general::exp::exp_board::build_rows(
-                sample_data(),
+                &(sample_data()),
                 axis.to_string(),
                 100,
             ) {
@@ -9972,7 +9978,8 @@ impl PaginateTest {
             .into_iter()
             .collect(),
         );
-        self.rows = crate::core::general::exp::exp_board::build_rows(data, "chat".to_string(), 1);
+        self.rows =
+            crate::core::general::exp::exp_board::build_rows(&(data), "chat".to_string(), 1);
     }
     pub fn test_pages_of_ten(&mut self) {
         let (mut page0, mut total, mut idx) =
@@ -10121,7 +10128,7 @@ impl RivalTest {
     }
     pub fn setUp(&mut self) {
         self.rows = crate::core::general::exp::exp_board::build_rows(
-            sample_data(),
+            &(sample_data()),
             "chat".to_string(),
             100,
         );
@@ -10238,7 +10245,7 @@ impl RivalTest {
     }
     pub fn test_general_gap_uses_total_exp(&mut self) {
         let mut rows = crate::core::general::exp::exp_board::build_rows(
-            sample_data(),
+            &(sample_data()),
             "general".to_string(),
             100,
         );
@@ -10346,7 +10353,7 @@ impl RenderTest {
     }
     pub fn setUp(&mut self) {
         self.rows = crate::core::general::exp::exp_board::build_rows(
-            sample_data(),
+            &(sample_data()),
             "general".to_string(),
             100,
         );
@@ -10380,7 +10387,7 @@ impl RenderTest {
     }
     pub fn test_board_later_page_and_missing_avatars(&mut self) {
         let mut rows = crate::core::general::exp::exp_board::build_rows(
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![(
                     ("1").to_string(),
                     (serde_json::Value::Object(
@@ -10413,7 +10420,7 @@ impl RenderTest {
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
             "chat".to_string(),
             1,
         );

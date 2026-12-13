@@ -6,10 +6,32 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
         .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
 }
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
@@ -2030,7 +2052,62 @@ impl std::fmt::Display for _HlsFailed {
     }
 }
 
-// UNIMPLEMENTED: function `_pick_video_source` has unannotated parameter(s): info (keep_alive.py:233:0)
+pub fn _pick_video_source(info: &Value) -> (String, Value) {
+    let mut candidates = {
+        let __v = (__get(&info, "requested_formats")).clone();
+        if __truthy(&(__v)) {
+            (__v).clone()
+        } else {
+            serde_json::to_value(&(vec![info])).unwrap()
+        }
+    };
+    for fmt in {
+        let __v = (candidates);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        let mut url = __get(&fmt, "url");
+        if !(url.is_string()) || !(!(url.as_str().unwrap().to_string()).is_empty()) {
+            continue;
+        }
+        if ((), "none".to_string()).contains(&__get(&fmt, "vcodec"))
+            && fmt != info
+            && __len(&candidates) > 1
+        {
+            continue;
+        }
+        let mut headers = {
+            let __v = (__get(&fmt, "http_headers")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                {
+                    let __v = (__get(&info, "http_headers")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                }
+            }
+        };
+        return (url.as_str().unwrap().to_string(), headers);
+    }
+    __xlate_raise(
+        "RuntimeError",
+        format!("{}", "yt-dlp did not return a playable video stream URL"),
+    );
+}
 
 pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
     let mut process: Option<Popen> = { None };

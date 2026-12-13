@@ -2,21 +2,15 @@
  "source": "tests/test_highlow.py",
  "from": "python",
  "to": "rust",
- "total": 244,
+ "total": 242,
  "full": 238,
- "partial": 2,
+ "partial": 1,
  "unsupported": [
   {
    "src": "tests/test_highlow.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.highlow.highlow` has unresolved symbol(s): card_label, new_deck"
-  },
-  {
-   "src": "tests/test_highlow.py:11:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `new_deck` (no rule; not defined in this module)"
+   "reason": "project import `core.game.highlow.highlow` has unresolved symbol(s): card_label"
   },
   {
    "src": "tests/test_highlow.py:18:25",
@@ -37,12 +31,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_highlow.py:13:29",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

@@ -1878,7 +1878,60 @@ pub fn _market_changes(state: &Value) -> (f64, f64) {
     (change_1h, change_day)
 }
 
-// UNIMPLEMENTED: function _chart_stats: return type annotation has no Rust equivalent in v1 (core/general/market/cog.py:91:0)
+pub fn _chart_stats(store: crate::core::general::market::market::MarketStore) -> Value {
+    let mut state = store.snapshot();
+    let (mut change_1h, mut change_day) = _market_changes(&(state));
+    serde_json::Value::Object(
+        vec![
+            (
+                ("rate").to_string(),
+                serde_json::to_value(
+                    &((state)
+                        .get("rate")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate")))
+                        .clone() as f64),
+                )
+                .unwrap(),
+            ),
+            (
+                ("change_1h").to_string(),
+                serde_json::to_value(&(change_1h)).unwrap(),
+            ),
+            (
+                ("change_day").to_string(),
+                serde_json::to_value(&(change_day)).unwrap(),
+            ),
+            (
+                ("supply").to_string(),
+                serde_json::to_value(
+                    &(crate::core::general::market::market::TOTAL_TOKEN_SUPPLY as i64),
+                )
+                .unwrap(),
+            ),
+            (
+                ("circulating").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = (__get(&state, "balances")).clone();
+                        if __truthy(&(__v)) {
+                            (__v).clone()
+                        } else {
+                            serde_json::Value::Object(vec![].into_iter().collect())
+                        }
+                    }
+                    .as_object()
+                    .unwrap()
+                    .values()
+                    .map(|v| (v as f64))
+                    .sum::<i64>() as i64),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn _market_embed(
     store: crate::core::general::market::market::MarketStore,

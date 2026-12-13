@@ -22,7 +22,7 @@
    "src": "core/general/gauge/cog.py:99:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_run` has unannotated parameter(s): channel, state"
+   "reason": "function `_run` has unannotated parameter(s): channel"
   },
   {
    "src": "core/general/gauge/cog.py:124:4",
@@ -52,7 +52,7 @@
    "src": "core/general/gauge/cog.py:244:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_reveal` has unannotated parameter(s): channel, result"
+   "reason": "function `_reveal` has unannotated parameter(s): channel"
   },
   {
    "src": "core/general/gauge/cog.py:254:4",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 3113,
- "full": 2889,
- "partial": 101,
+ "full": 2890,
+ "partial": 100,
  "unsupported": [
   {
    "src": "tests/test_miq_formats.py:31:0",
@@ -919,12 +919,6 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-  },
-  {
-   "src": "tests/test_miq_formats.py:728:47",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_miq_formats.py:770:0",

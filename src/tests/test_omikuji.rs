@@ -6693,7 +6693,7 @@ impl PoolCoverageTest {
     }
     pub fn test_all_ranks_have_full_pools(&mut self) {
         for rank in crate::core::general::omikuji::fortunes::__data_RANKS() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope (tests/test_omikuji.py:65:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (name, pools) escape into enclosing scope (tests/test_omikuji.py:65:12)
         }
     }
     pub fn test_text_lengths_fit_the_slip_layout(&mut self) {
@@ -9105,7 +9105,7 @@ impl FormatStorageTest {
             __xlate_assert_eq(
                 {
                     let __pyo_197 = &(crate::core::general::omikuji::fortunes::Fortune::from_dict(
-                        fortune.to_dict(),
+                        &(fortune.to_dict()),
                     ));
                     __XlatePyVal::Object(
                         format!("{:?}", __pyo_197),
@@ -9211,7 +9211,7 @@ impl FormatStorageTest {
         // UNIMPLEMENTED: statement Delete is not supported in v1 (tests/test_omikuji.py:501:8)
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::omikuji::fortunes::Fortune::from_dict(raw).format)
+                (crate::core::general::omikuji::fortunes::Fortune::from_dict(&(raw)).format)
                     .to_string(),
             ),
             __XlatePyVal::Str(("normal").to_string()),
@@ -9224,7 +9224,7 @@ impl FormatStorageTest {
         raw["format"] = serde_json::to_value(&("rainbow")).unwrap();
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::omikuji::fortunes::Fortune::from_dict(raw).format)
+                (crate::core::general::omikuji::fortunes::Fortune::from_dict(&(raw)).format)
                     .to_string(),
             ),
             __XlatePyVal::Str(("normal").to_string()),

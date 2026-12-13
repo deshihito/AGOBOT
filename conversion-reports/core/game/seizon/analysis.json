@@ -2,15 +2,45 @@
  "source": "core/game/seizon/analysis.py",
  "from": "python",
  "to": "rust",
- "total": 278,
- "full": 255,
+ "total": 306,
+ "full": 278,
  "partial": 10,
  "unsupported": [
   {
-   "src": "core/game/seizon/analysis.py:42:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_record_dt` has unannotated parameter(s): record"
+   "src": "core/game/seizon/analysis.py:45:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (dt) escape into enclosing scope"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:49:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:49:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:50:7",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:51:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:51:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
   },
   {
    "src": "core/game/seizon/analysis.py:73:0",

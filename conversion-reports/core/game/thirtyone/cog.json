@@ -2,8 +2,8 @@
  "source": "core/game/thirtyone/cog.py",
  "from": "python",
  "to": "rust",
- "total": 48,
- "full": 35,
+ "total": 88,
+ "full": 76,
  "partial": 5,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView"
-  },
-  {
-   "src": "core/game/thirtyone/cog.py:29:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `state_text` has unannotated parameter(s): members"
   },
   {
    "src": "core/game/thirtyone/cog.py:39:0",

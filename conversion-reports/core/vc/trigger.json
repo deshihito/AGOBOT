@@ -178,7 +178,7 @@
    "src": "core/vc/trigger.py:226:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_play` has unannotated parameter(s): guild, meta"
+   "reason": "function `_play` has unannotated parameter(s): guild"
   },
   {
    "src": "core/vc/trigger.py:258:4",

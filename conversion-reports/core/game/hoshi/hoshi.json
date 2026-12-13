@@ -2,33 +2,15 @@
  "source": "core/game/hoshi/hoshi.py",
  "from": "python",
  "to": "rust",
- "total": 531,
- "full": 504,
- "partial": 23,
+ "total": 720,
+ "full": 694,
+ "partial": 25,
  "unsupported": [
-  {
-   "src": "core/game/hoshi/hoshi.py:138:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `flip` return type annotation has no Rust equivalent"
-  },
   {
    "src": "core/game/hoshi/hoshi.py:168:12",
    "node": "Delete",
    "rule": null,
    "reason": "statement Delete is not supported in v1"
-  },
-  {
-   "src": "core/game/hoshi/hoshi.py:185:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_fail` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/hoshi/hoshi.py:202:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_succeed` return type annotation has no Rust equivalent"
   }
  ],
  "partial_notes": [
@@ -141,6 +123,12 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "core/game/hoshi/hoshi.py:150:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "core/game/hoshi/hoshi.py:157:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -169,6 +157,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hoshi/hoshi.py:188:20",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

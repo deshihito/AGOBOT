@@ -2,15 +2,15 @@
  "source": "tests/test_nav_opt_round4_paging.py",
  "from": "python",
  "to": "rust",
- "total": 383,
- "full": 357,
+ "total": 382,
+ "full": 356,
  "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_round4_paging.py:14:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralActionSelect, GeneralPanel, general_action_pages"
+   "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralActionSelect, GeneralPanel"
   },
   {
    "src": "tests/test_nav_opt_round4_paging.py:22:45",

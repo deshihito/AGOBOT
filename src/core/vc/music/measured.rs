@@ -280,20 +280,23 @@ pub fn __global__speaker_cache() -> &'static std::sync::Mutex<()> {
 
 pub fn load_speakers() {
     if __global__speaker_cache().lock().unwrap().clone().is_some() {
-        return {
-            let __v = (__global__speaker_cache().lock().unwrap().clone()).clone();
-            if {
-                let _ = (__v);
-                false
-            } {
-                __v
-            } else {
-                ()
-            }
-        };
+        {
+            let _ = {
+                let __v = (__global__speaker_cache().lock().unwrap().clone()).clone();
+                if {
+                    let _ = (__v);
+                    false
+                } {
+                    __v
+                } else {
+                    ()
+                }
+            };
+            return;
+        }
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_speaker_cache) escape into enclosing scope (core/vc/music/measured.py:31:4)
-    {
+    let _ = {
         let __v = (__global__speaker_cache().lock().unwrap().clone()).clone();
         if {
             let _ = (__v);
@@ -303,7 +306,7 @@ pub fn load_speakers() {
         } else {
             ()
         }
-    }
+    };
 }
 
 pub fn _iso9613_alpha_db_per_m(freq_hz: f64) -> f64 {

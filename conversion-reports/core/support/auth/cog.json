@@ -2,16 +2,10 @@
  "source": "core/support/auth/cog.py",
  "from": "python",
  "to": "rust",
- "total": 141,
- "full": 118,
+ "total": 164,
+ "full": 142,
  "partial": 8,
  "unsupported": [
-  {
-   "src": "core/support/auth/cog.py:19:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function auth_settings: return type annotation has no Rust equivalent in v1"
-  },
   {
    "src": "core/support/auth/cog.py:32:44",
    "node": "MethodCall",

@@ -3,14 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 1209,
- "full": 1161,
+ "full": 1164,
  "partial": 28,
  "unsupported": [
   {
    "src": "tests/test_sns_fxtwitter.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.sns` has unresolved symbol(s): SnsNotifyMessage, parse_fx_profile, parse_fx_statuses"
+   "reason": "project import `core.support.sns` has unresolved symbol(s): parse_fx_profile, parse_fx_statuses"
   },
   {
    "src": "tests/test_sns_fxtwitter.py:143:16",
@@ -71,24 +71,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_gallery_urls` has unannotated parameter `view`"
-  },
-  {
-   "src": "tests/test_sns_fxtwitter.py:275:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SnsNotifyMessage` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sns_fxtwitter.py:287:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SnsNotifyMessage` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sns_fxtwitter.py:292:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SnsNotifyMessage` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_sns_fxtwitter.py:301:20",

@@ -1,3 +1,19 @@
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -3971,7 +3987,14 @@ impl Guess {
             let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_6 = __xlate_catch_future((async || -> Option<()> {
                 let mut profile = (self._get_profile(user_id)).await;
-                balance = (profile.get("balance") || (0 != 0) as i64);
+                balance = ({
+                    let __v = (__get(&profile, "balance")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(0)).unwrap()
+                    }
+                } as i64);
                 None
             })())
             .await;
@@ -4131,7 +4154,14 @@ impl Guess {
         ));
         (interaction.response.send_message()).await;
     }
-    // UNIMPLEMENTED: function _get_profile: return type annotation has no Rust equivalent in v1 (core/game/guess/cog.py:132:4)
+    pub async fn _get_profile(&self, user_id: String) -> Value {
+        let mut result = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        if result.data {
+            return result.data[0 as usize];
+        }
+        let mut inserted = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        inserted.data[0 as usize]
+    }
     pub async fn _apply_delta(&self, user_id: String, delta: i64, won: bool) -> Option<(i64, i64)> {
         for _ in 0..UPDATE_ATTEMPTS {
             let mut current = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;

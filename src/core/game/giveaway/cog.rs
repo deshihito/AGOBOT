@@ -3901,7 +3901,7 @@ pub fn build_embed(g: &Value) -> (__XlateEmbed, Value) {
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         };
         embed.description = Some(if __truthy(&(winners)) {

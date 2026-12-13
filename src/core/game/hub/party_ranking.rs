@@ -1107,7 +1107,12 @@ impl PartyRanking {
     pub async fn record_win<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `record_win` has unannotated parameter `guild_id`")
     }
-    pub async fn top<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn top<__T0, __T1, __T2>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+    ) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `top` has unannotated parameter `guild_id`")
     }
     pub async fn monthly_top<__T0, __T1, __T2>(
@@ -1115,7 +1120,7 @@ impl PartyRanking {
         __arg0: __T0,
         __arg1: __T1,
         __arg2: __T2,
-    ) {
+    ) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `monthly_top` has unannotated parameter `guild_id`")
     }
 }

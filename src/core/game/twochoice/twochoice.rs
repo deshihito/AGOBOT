@@ -4,6 +4,8 @@
 //! 前提のため v1 では無し）。1 セッション 5 題、参加者の少数派回数などを
 //! core/game/hub/game_records.py の twochoice 区分に残す。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -753,10 +755,32 @@ pub const QUESTIONS: &[(&str, &str)] = &[
     ("冬はこたつでみかん", "冬は暖炉でホットミルク"),
 ];
 
-// UNIMPLEMENTED: function pick_questions: return type annotation has no Rust equivalent in v1 (core/game/twochoice/twochoice.py:54:0)
+pub fn pick_questions(rng: __XlateRandom, count: i64) -> Vec<Value> {
+    {
+        let __src: Vec<(&str, &str)> =
+            (rng.sample(QUESTIONS, std::cmp::min(count, ((QUESTIONS).len() as i64))));
+        __src
+            .into_iter()
+            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+            .collect::<Vec<Value>>()
+    }
+}
 
-// UNIMPLEMENTED: function `tally` has unannotated parameter(s): votes (core/game/twochoice/twochoice.py:58:0)
+// UNIMPLEMENTED: function tally: return type annotation has no Rust equivalent in v1 (core/game/twochoice/twochoice.py:58:0)
 
-// UNIMPLEMENTED: function `minority_side` has unannotated parameter(s): votes (core/game/twochoice/twochoice.py:64:0)
+pub fn minority_side(votes: &Value) -> Option<String> {
+    let (mut a, mut b) = tally(votes);
+    if a == b {
+        return { None };
+    }
+    Some(
+        (if a < b {
+            Some("A".to_string())
+        } else {
+            Some("B".to_string())
+        })
+        .to_string(),
+    )
+}
 
 fn main() {}

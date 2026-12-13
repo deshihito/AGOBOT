@@ -3031,7 +3031,7 @@ impl PanelLayoutView {
     // UNIMPLEMENTED: function `on_error` has unannotated parameter(s): item (core/support/panel_v2.py:240:4)
     // UNIMPLEMENTED: return type of `refresh` cannot be determined uniquely from its return statements (core/support/panel_v2.py:261:4)
     pub fn embed(&self) {
-        ()
+        let _ = ();
     }
     // UNIMPLEMENTED: function `show` has unannotated parameter(s): interaction, category_id, page (core/support/panel_v2.py:297:4)
 }

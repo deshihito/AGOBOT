@@ -2,9 +2,9 @@
  "source": "core/support/roles.py",
  "from": "python",
  "to": "rust",
- "total": 184,
- "full": 146,
- "partial": 10,
+ "total": 180,
+ "full": 144,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/support/roles.py:19:4",
@@ -119,30 +119,6 @@
    "node": "Assign",
    "rule": "py-assign-chained",
    "reason": "chained assignment (`a = b = ...`) is unsupported"
-  },
-  {
-   "src": "core/support/roles.py:764:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.member_access` has unresolved symbol(s): list_all_members"
-  },
-  {
-   "src": "core/support/roles.py:765:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list_all_members` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/roles.py:766:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/roles.py:772:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/roles.py:779:26",

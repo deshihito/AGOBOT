@@ -3634,7 +3634,12 @@ pub const ROW_SIZES: (i64, i64, i64, i64, i64) = (5, 5, 5, 5, 4);
 
 pub const BACK: &str = "?";
 
-// UNIMPLEMENTED: function deal: return type annotation has no Rust equivalent in v1 (core/game/shinkei/cog.py:40:0)
+pub fn deal(rng: __XlateRandom) -> Vec<Value> {
+    let mut cards =
+        todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+    rng.shuffle(cards);
+    cards
+}
 
 pub fn row_of(index: i64) -> i64 {
     let mut total = 0;
@@ -3665,7 +3670,7 @@ pub struct ShinkeiGame {
     pub players: Value,
     pub cards: Option<Value>,
     pub matched: Value,
-    pub face_up: Vec<i64>,
+    pub face_up: Vec<Value>,
     pub scores: Value,
     pub turn_index: i64,
     pub phase: String,
@@ -3705,9 +3710,21 @@ impl ShinkeiGame {
         __this.guild_id = guild_id.clone();
         __this.host_id = host_id.clone();
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.cards = Some(serde_json::to_value(&(__truthy(&(cards)) || todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))).unwrap());
+        __this.cards = Some(
+            ({
+                let __v = (cards).clone();
+                if __truthy(&(__v)) {
+                    __v
+                } else {
+                    {
+                        let _ = (todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+                        serde_json::Value::Null
+                    }
+                }
+            }),
+        );
         __this.matched = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.face_up = Vec::<i64>::new();
+        __this.face_up = Vec::<serde_json::Value>::new();
         __this.scores = serde_json::Value::Object(vec![].into_iter().collect());
         __this.turn_index = 0;
         __this.phase = "recruit".to_string();
@@ -3716,8 +3733,23 @@ impl ShinkeiGame {
         __this.last_notice = None;
         __this
     }
-    pub fn order(&mut self) {
-        todo!("UNIMPLEMENTED: method `order` return type annotation has no Rust equivalent")
+    pub fn order(&mut self) -> Vec<Value> {
+        {
+            let __v = (self.players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>()
     }
     pub fn current(&mut self) -> Option<Value> {
         if __truthy(&(self.players)) {
@@ -3735,18 +3767,62 @@ impl ShinkeiGame {
     pub fn finished(&mut self) -> bool {
         __len(&self.matched) == ((self.cards).len() as i64)
     }
-    pub fn hidden(&mut self) {
-        todo!("UNIMPLEMENTED: method `hidden` return type annotation has no Rust equivalent")
+    pub fn hidden(&mut self) -> Vec<Value> {
+        {
+            let __src: Vec<i64> = ((0..((self.cards).len() as i64))
+                .collect::<Vec<i64>>()
+                .iter()
+                .filter(|i| {
+                    !self.matched.get(&(**i)).is_some()
+                        && !self
+                            .face_up
+                            .contains(&(serde_json::to_value(&(**i)).unwrap()))
+                })
+                .map(|i| (*i))
+                .collect::<Vec<_>>());
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        }
     }
     pub fn flip<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> String {
         todo!("UNIMPLEMENTED: method `flip` has unannotated parameter `uid`")
     }
     pub fn next_turn(&mut self) {
-        self.face_up = Vec::<i64>::new();
+        self.face_up = Vec::<serde_json::Value>::new();
         self.turn_index = __pymod(self.turn_index + 1, ((self.order()).len() as i64));
     }
-    pub fn winners(&mut self) {
-        todo!("UNIMPLEMENTED: method `winners` return type annotation has no Rust equivalent")
+    pub fn winners(&mut self) -> Vec<Value> {
+        if !(__truthy(&(self.scores))) {
+            return Vec::<serde_json::Value>::new();
+        }
+        let mut best = self
+            .scores
+            .as_object()
+            .unwrap()
+            .values()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+            .iter()
+            .cloned()
+            .reduce(|__a: Value, __b: Value| {
+                if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+            .unwrap_or_else(|| {
+                __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+            });
+        self.order()
+            .iter()
+            .filter(|uid| {
+                __get_or(&self.scores, (**uid), serde_json::to_value(&(0)).unwrap()) == best
+            })
+            .map(|uid| (*uid).clone())
+            .collect::<Vec<_>>()
     }
     pub fn score_text(&mut self) -> String {
         (self

@@ -150,15 +150,6 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
-    }
-    __chars[__i as usize].to_string()
-}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -16325,13 +16316,13 @@ impl FakeSarashinaSession {
         let mut __this = Self {};
         __this
     }
-    pub fn __classvar_responses() -> Vec<String> {
-        static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| Vec::<String>::new()).clone()
+    pub fn __classvar_responses() -> Vec<Value> {
+        static DATA: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| Vec::<serde_json::Value>::new()).clone()
     }
-    pub fn __classvar_captured() -> Vec<String> {
-        static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| Vec::<String>::new()).clone()
+    pub fn __classvar_captured() -> Vec<Value> {
+        static DATA: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| Vec::<serde_json::Value>::new()).clone()
     }
     pub async fn __aenter__(&mut self) -> FakeSarashinaSession {
         self
@@ -16603,8 +16594,20 @@ impl SarashinaTest {
     }
     pub fn setUp(&mut self) {
         luna._sarashina_key_cursor = 0;
-        FakeSarashinaSession.responses = vec![];
-        FakeSarashinaSession.captured = vec![];
+        FakeSarashinaSession.responses = {
+            let __src: Vec<String> = (vec![]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        };
+        FakeSarashinaSession.captured = {
+            let __src: Vec<String> = (vec![]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        };
     }
     pub fn _env(&mut self, extra: HashMap<String, Value>) -> __XlateMockPatcher {
         let mut env = serde_json::Value::Object(
@@ -17090,7 +17093,7 @@ impl SarashinaTest {
         let mut sent = __xlate_index(&FakeSarashinaSession::__classvar_captured(), 0 as i64);
         __xlate_assert_eq(
             __xlate_py_subscript(
-                __XlatePyVal::Str((sent).to_string()),
+                __xlate_py_from_json(&(sent)),
                 __XlatePyVal::Str(("url").to_string()),
             ),
             __XlatePyVal::Str(("https://api.sarashina.ai/v1/chat/completions").to_string()),
@@ -17100,7 +17103,7 @@ impl SarashinaTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __XlatePyVal::Str((sent).to_string()),
+                    __xlate_py_from_json(&(sent)),
                     __XlatePyVal::Str(("headers").to_string()),
                 ),
                 __XlatePyVal::Str(("Authorization").to_string()),
@@ -17112,7 +17115,7 @@ impl SarashinaTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __XlatePyVal::Str((sent).to_string()),
+                    __xlate_py_from_json(&(sent)),
                     __XlatePyVal::Str(("json").to_string()),
                 ),
                 __XlatePyVal::Str(("model").to_string()),
@@ -17124,7 +17127,7 @@ impl SarashinaTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __XlatePyVal::Str((sent).to_string()),
+                    __xlate_py_from_json(&(sent)),
                     __XlatePyVal::Str(("json").to_string()),
                 ),
                 __XlatePyVal::Str(("max_completion_tokens").to_string()),
@@ -17136,7 +17139,7 @@ impl SarashinaTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __XlatePyVal::Str((sent).to_string()),
+                    __xlate_py_from_json(&(sent)),
                     __XlatePyVal::Str(("json").to_string()),
                 ),
                 __XlatePyVal::Str(("reasoning_effort").to_string()),
@@ -17201,17 +17204,20 @@ impl SarashinaTest {
         let mut auths = FakeSarashinaSession::__classvar_captured()
             .iter()
             .map(|call| {
-                __xlate_str_index(
-                    &__xlate_str_index(&(*call), "headers" as i64),
-                    "Authorization" as i64,
-                )
+                ((*call)
+                    .get("headers")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "headers")))
+                    .clone())
+                .get("Authorization")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "Authorization")))
+                .clone()
             })
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (auths)
                     .iter()
-                    .map(|__pyv_277| __XlatePyVal::Str((__pyv_277).to_string()))
+                    .map(|__pyv_277| __xlate_py_from_json((__pyv_277)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -17245,7 +17251,7 @@ impl SarashinaTest {
                 vec![__XlatePyVal::List(
                     (FakeSarashinaSession::__classvar_captured())
                         .iter()
-                        .map(|__pyv_281| __XlatePyVal::Str((__pyv_281).to_string()))
+                        .map(|__pyv_281| __xlate_py_from_json((__pyv_281)))
                         .collect(),
                 )],
             ),
@@ -17270,7 +17276,7 @@ impl SarashinaTest {
                 vec![__XlatePyVal::List(
                     (FakeSarashinaSession::__classvar_captured())
                         .iter()
-                        .map(|__pyv_285| __XlatePyVal::Str((__pyv_285).to_string()))
+                        .map(|__pyv_285| __xlate_py_from_json((__pyv_285)))
                         .collect(),
                 )],
             ),

@@ -3505,8 +3505,8 @@ impl WordWolfSession {
         __this.channel_id = Some(serde_json::to_value(&(channel.id)).unwrap());
         __this.wordlist = wordlist;
         __this.game_running = false;
-        __this.players = Some(serde_json::to_value(&(vec![])).unwrap());
-        __this.alive_players = Some(serde_json::to_value(&(vec![])).unwrap());
+        __this.players = Some(serde_json::Value::Array(vec![]));
+        __this.alive_players = Some(serde_json::Value::Array(vec![]));
         __this.wolf = None;
         __this.player_words = serde_json::Value::Object(vec![].into_iter().collect());
         __this.remaining_challenges = 3;

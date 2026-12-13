@@ -8279,7 +8279,8 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView, GameHubView (tests/test_panel_recovery.py:21:0)
 
-// UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): BackView, CommandView, HelpView (tests/test_panel_recovery.py:22:0)
+pub use crate::core::help::help::cog::CommandView;
+// UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): BackView, HelpView (tests/test_panel_recovery.py:22:0)
 
 // UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): VoicePanelView (tests/test_panel_recovery.py:23:0)
 

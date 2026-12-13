@@ -16,6 +16,10 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
@@ -1443,7 +1447,10 @@ pub const ORDER: (
     "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A", "2",
 );
 
-// UNIMPLEMENTED: function make_deck: return type annotation has no Rust equivalent in v1 (core/game/daifugo/cog.py:46:0)
+pub fn make_deck() -> Vec<Value> {
+    todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
+        + vec![JOKER.to_string()]
+}
 
 pub fn rank(card: String) -> String {
     if card.as_str() == JOKER {
@@ -1465,7 +1472,21 @@ pub fn strength(r: String, revolution: bool) -> i64 {
     }
 }
 
-// UNIMPLEMENTED: function `sort_hand` has unannotated parameter(s): hand (core/game/daifugo/cog.py:62:0)
+pub fn sort_hand(hand: Vec<Value>) -> Vec<Value> {
+    {
+        let mut __v = hand.clone();
+        let __kf = |c| (strength(rank(c), false), c);
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if false {
+            __v.reverse();
+        }
+        __v
+    }
+}
 
 pub const SUIT_MARKS: &[(&str, &str)] = &[
     ("S", "スペード"),
@@ -1491,14 +1512,70 @@ pub fn card_label(card: String) -> String {
 
 // UNIMPLEMENTED: function `label` has unannotated parameter(s): play (core/game/daifugo/cog.py:80:0)
 
-// UNIMPLEMENTED: function `legal_plays` has unannotated parameter(s): hand, table (core/game/daifugo/cog.py:84:0)
+// UNIMPLEMENTED: function `legal_plays` has unannotated parameter(s): table (core/game/daifugo/cog.py:84:0)
 
-// UNIMPLEMENTED: function titles: return type annotation has no Rust equivalent in v1 (core/game/daifugo/cog.py:104:0)
+pub fn titles(n: i64) -> Vec<Value> {
+    if n <= 1 {
+        return {
+            let __src: Vec<String> =
+                (__xlate_slice_vec(&vec!["大富豪".to_string()], None, Some(n as i64), None));
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        };
+    }
+    if n == 2 {
+        return vec![
+            serde_json::Value::String(("大富豪").to_string()),
+            serde_json::Value::String(("大貧民").to_string()),
+        ];
+    }
+    if n == 3 {
+        return vec![
+            serde_json::Value::String(("大富豪").to_string()),
+            serde_json::Value::String(("平民").to_string()),
+            serde_json::Value::String(("大貧民").to_string()),
+        ];
+    }
+    {
+        let __src: Vec<String> = (((vec!["大富豪".to_string(), "富豪".to_string()])
+            .iter()
+            .cloned()
+            .chain(
+                ({
+                    let __seq = (vec!["平民".to_string()]);
+                    let __n = (n - 4).max(0) as usize;
+                    __seq
+                        .iter()
+                        .cloned()
+                        .cycle()
+                        .take(__seq.len() * __n)
+                        .collect::<Vec<_>>()
+                })
+                .iter()
+                .cloned(),
+            )
+            .collect::<Vec<_>>())
+        .iter()
+        .cloned()
+        .chain(
+            (vec!["貧民".to_string(), "大貧民".to_string()])
+                .iter()
+                .cloned(),
+        )
+        .collect::<Vec<_>>());
+        __src
+            .into_iter()
+            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+            .collect::<Vec<Value>>()
+    }
+}
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct DaifugoGame {
     pub players: Value,
-    pub hands: Option<Value>,
+    pub hands: Value,
     pub finished: Vec<Value>,
     pub phase: String,
     pub turn: Option<Value>,
@@ -1518,7 +1595,7 @@ impl DaifugoGame {
     pub fn __xlate_placeholder() -> Self {
         Self {
             players: serde_json::Value::Null,
-            hands: None,
+            hands: serde_json::Value::Null,
             finished: Vec::new(),
             phase: String::new(),
             turn: None,
@@ -1538,7 +1615,7 @@ impl DaifugoGame {
     pub fn new(channel_id: Value, guild_id: Value, host_id: Value) -> Self {
         let mut __this = Self {
             players: serde_json::Value::Null,
-            hands: None,
+            hands: serde_json::Value::Null,
             finished: Vec::new(),
             phase: String::new(),
             turn: None,
@@ -1558,7 +1635,7 @@ impl DaifugoGame {
         __this.guild_id = guild_id.clone();
         __this.host_id = host_id.clone();
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.hands = Some(serde_json::Value::Object(vec![].into_iter().collect()));
+        __this.hands = serde_json::Value::Object(vec![].into_iter().collect());
         __this.finished = Vec::<serde_json::Value>::new();
         __this.phase = "recruit".to_string();
         __this.turn = None;
@@ -1581,8 +1658,25 @@ impl DaifugoGame {
     pub fn name<__T0>(&mut self, __arg0: __T0) -> String {
         todo!("UNIMPLEMENTED: method `name` has unannotated parameter `uid`")
     }
-    pub fn active(&mut self) {
-        todo!("UNIMPLEMENTED: method `active` return type annotation has no Rust equivalent")
+    pub fn active(&mut self) -> Vec<Value> {
+        {
+            let __v = (self.players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|u| __truthy(&(__get(&self.hands, u))))
+        .map(|u| u)
+        .collect::<Vec<_>>()
     }
     pub fn next_active<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `next_active` has unannotated parameter `uid`")
@@ -1590,7 +1684,7 @@ impl DaifugoGame {
     pub fn start<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `start` has unannotated parameter `rng`")
     }
-    pub fn legal<__T0>(&mut self, __arg0: __T0) {
+    pub fn legal<__T0>(&mut self, __arg0: __T0) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `legal` has unannotated parameter `uid`")
     }
     pub fn can_play<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> bool {
@@ -1645,15 +1739,7 @@ impl DaifugoGame {
             let mut __v = active.clone();
             let __kf = |u| {
                 (
-                    __len(&match &(self.hands) {
-                        Some(__xlate_dict) => {
-                            __get_or(&__xlate_dict, u, serde_json::to_value(&(vec![])).unwrap())
-                        }
-                        None => __xlate_raise(
-                            "AttributeError",
-                            "'NoneType' object has no attribute 'get'".to_string(),
-                        ),
-                    }),
+                    __len(&__get_or(&self.hands, u, serde_json::Value::Array(vec![]))),
                     {
                         let __v = u;
                         match order.iter().position(|__x| __x == &__v) {
@@ -1681,8 +1767,22 @@ impl DaifugoGame {
     pub fn _advance<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_advance` has unannotated parameter `uid`")
     }
-    pub fn results(&mut self) {
-        todo!("UNIMPLEMENTED: method `results` return type annotation has no Rust equivalent")
+    pub fn results(&mut self) -> Vec<Value> {
+        {
+            let __src: Vec<(Value, Value)> = (self
+                .finished
+                .iter()
+                .zip(titles(((self.finished).len() as i64)).iter())
+                .map(|(__a, __b)| (__a.clone(), __b.clone()))
+                .collect::<Vec<_>>()
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>());
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        }
     }
 }
 
@@ -1801,14 +1901,7 @@ impl Daifugo {
                 format!(
                     "{}: {}枚",
                     g.name(u),
-                    __len(&match &(g.hands) {
-                        Some(__xlate_dict) =>
-                            __get_or(&__xlate_dict, u, serde_json::to_value(&(vec![])).unwrap()),
-                        None => __xlate_raise(
-                            "AttributeError",
-                            "'NoneType' object has no attribute 'get'".to_string()
-                        ),
-                    })
+                    __len(&__get_or(&g.hands, u, serde_json::Value::Array(vec![])))
                 ),
                 if g.finished.contains(&(u)) {
                     "（上がり）"
@@ -1874,11 +1967,39 @@ impl Daifugo {
                     ("hands").to_string(),
                     serde_json::to_value(
                         &(g.hands
-                            .items()
-                            .into_iter()
+                            .as_object()
+                            .unwrap()
+                            .iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<(String, serde_json::Value)>>()
+                            .iter()
                             .filter_map(|__comp_item| {
                                 let (uid, cards) = __comp_item.clone();
-                                Some(vec![uid, cards.into_iter().collect::<Vec<_>>()])
+                                Some(vec![
+                                    serde_json::to_value(&(uid)).unwrap(),
+                                    serde_json::to_value(
+                                        &({
+                                            let __v = (cards);
+                                            let mut __items: Vec<Value> = Vec::new();
+                                            if let Some(__o) = __v.as_object() {
+                                                __items = __o
+                                                    .keys()
+                                                    .map(|__k| Value::String(__k.clone()))
+                                                    .collect();
+                                            } else if let Some(__a) = __v.as_array() {
+                                                __items = __a.clone();
+                                            } else if let Some(__s) = __v.as_str() {
+                                                __items = __s
+                                                    .chars()
+                                                    .map(|__c| Value::String(__c.to_string()))
+                                                    .collect();
+                                            }
+                                            __items.into_iter()
+                                        }
+                                        .collect::<Vec<_>>()),
+                                    )
+                                    .unwrap(),
+                                ])
                             })
                             .collect::<Vec<_>>()),
                     )

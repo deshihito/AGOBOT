@@ -28,7 +28,7 @@
    "src": "core/general/judgement/cog.py:81:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_build_rating_model` has unannotated parameter(s): info"
+   "reason": "return type of `_build_rating_model` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/judgement/cog.py:98:0",

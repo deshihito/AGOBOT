@@ -2,21 +2,15 @@
  "source": "core/support/guild_settings.py",
  "from": "python",
  "to": "rust",
- "total": 512,
- "full": 478,
- "partial": 24,
+ "total": 524,
+ "full": 489,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/support/guild_settings.py:37:24",
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/support/guild_settings.py:46:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_clean` return type annotation has no Rust equivalent"
   },
   {
    "src": "core/support/guild_settings.py:64:25",
@@ -109,6 +103,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/guild_settings.py:47:15",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "core/support/guild_settings.py:81:15",

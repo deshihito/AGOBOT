@@ -28,6 +28,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -388,17 +392,16 @@ pub fn fill_merge(canonical: &Value, stray: &Value) -> Value {
     if !(canonical.is_object()) || !(stray.is_object()) {
         return (stray).clone();
     }
-    // UNIMPLEMENTED: annotated assignment `merged` has an unsupported type annotation (core/support/data_paths.py:100:4)
+    let mut merged: Value = serde_json::to_value(&(canonical)).unwrap_or(serde_json::Value::Null);
     for (key, stray_value) in stray.as_object().unwrap().iter() {
-        let mut canonical_value = merged.get(key);
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && (stray_value.is_object())
-        {
-            let mut inner = dict(canonical_value);
+        let mut canonical_value = __get(&merged, key);
+        if (canonical_value.is_object()) && (stray_value.is_object()) {
+            let mut inner =
+                serde_json::to_value(&(canonical_value)).unwrap_or(serde_json::Value::Null);
             inner.update(stray_value);
-            // UNIMPLEMENTED: assignment target is unsupported (core/support/data_paths.py:106:12)
+            merged[key] = serde_json::to_value(&(inner)).unwrap();
         } else {
-            // UNIMPLEMENTED: assignment target is unsupported (core/support/data_paths.py:108:12)
+            merged[key] = serde_json::to_value(&(stray_value)).unwrap();
         }
     }
     merged

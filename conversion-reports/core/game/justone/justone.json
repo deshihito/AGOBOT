@@ -2,15 +2,15 @@
  "source": "core/game/justone/justone.py",
  "from": "python",
  "to": "rust",
- "total": 336,
- "full": 329,
- "partial": 6,
+ "total": 368,
+ "full": 357,
+ "partial": 10,
  "unsupported": [
   {
-   "src": "core/game/justone/justone.py:40:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `eliminate_duplicates` has unannotated parameter(s): hints"
+   "src": "core/game/justone/justone.py:49:14",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
   }
  ],
  "partial_notes": [
@@ -25,6 +25,24 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
+  },
+  {
+   "src": "core/game/justone/justone.py:45:30",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/justone/justone.py:46:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/justone/justone.py:48:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "core/game/justone/justone.py:54:0",

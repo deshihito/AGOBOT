@@ -1,5 +1,7 @@
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -134,6 +136,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
 }
 fn __xlate_slice_indices(
     __len: i64,
@@ -1675,7 +1691,83 @@ impl DeliverMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function `_deliver` has unannotated parameter(s): session (core/vc/rec/deliver.py:47:4)
+    pub async fn _deliver(&self, session: &Value, audio: HashMap<String, Vec<u8>>, reason: String) {
+        let mut channel = (session)
+            .get("text_channel")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text_channel")))
+            .clone();
+        let mut elapsed = (std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64()
+            - (session)
+                .get("start")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "start")))
+                .clone() as i64);
+        let mut headline = self.STOP_REASONS.get(reason, self.STOP_REASONS["stop"]);
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                (self._send_recording(
+                    channel,
+                    (session)
+                        .get("guild")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild")))
+                        .clone(),
+                    audio,
+                    elapsed,
+                    headline,
+                ))
+                .await;
+                None
+            })())
+            .await;
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "[REC] 録音ファイルの送信に失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
+    }
     // UNIMPLEMENTED: function `_send_recording` has unannotated parameter(s): ctx, guild, audio, elapsed, headline (core/vc/rec/deliver.py:58:4)
     pub async fn build_files(
         &self,

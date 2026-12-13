@@ -920,7 +920,7 @@ pub fn build_snapshot(
                         if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
-                            serde_json::to_value(&(vec![])).unwrap()
+                            serde_json::Value::Array(vec![])
                         }
                     });
                     let mut __items: Vec<Value> = Vec::new();
@@ -946,7 +946,7 @@ pub fn build_snapshot(
                         if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
-                            serde_json::to_value(&(vec![])).unwrap()
+                            serde_json::Value::Array(vec![])
                         }
                     });
                     let mut __items: Vec<Value> = Vec::new();
@@ -1097,7 +1097,7 @@ pub fn build_snapshot(
 
 pub async fn collect_snapshot(bot: &Value) -> Value {
     // import asyncio (mapped)
-    // UNIMPLEMENTED: project import `core.general.exp.exp` has unresolved symbol(s): _exp_load (core/support/public_ranking/snapshot.py:274:4)
+    use crate::core::general::exp::exp::_exp_load;
     // UNIMPLEMENTED: project import `core.general.exp.exp_board` has unresolved symbol(s): build_rows (core/support/public_ranking/snapshot.py:275:4)
     // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): resolve_display_names (core/support/public_ranking/snapshot.py:276:4)
     let mut exp_data = (_exp_load()).await;

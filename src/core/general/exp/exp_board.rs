@@ -1353,7 +1353,7 @@ pub const RANK_GOLD: (i64, i64, i64) = (184, 134, 11);
 
 // UNIMPLEMENTED: function `_row_from` has unannotated parameter(s): user_id (core/general/exp/exp_board.py:42:0)
 
-// UNIMPLEMENTED: function `build_rows` has unannotated parameter(s): data, guild_id (core/general/exp/exp_board.py:72:0)
+// UNIMPLEMENTED: function `build_rows` has unannotated parameter(s): guild_id (core/general/exp/exp_board.py:72:0)
 
 pub fn paginate(rows: Vec<Value>, mut page: i64, per_page: i64) -> (Vec<Value>, i64, i64) {
     let mut total_pages = std::cmp::max(

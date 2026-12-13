@@ -2,9 +2,9 @@
  "source": "tools/export_commands.py",
  "from": "python",
  "to": "rust",
- "total": 175,
- "full": 135,
- "partial": 26,
+ "total": 198,
+ "full": 153,
+ "partial": 28,
  "unsupported": [
   {
    "src": "tools/export_commands.py:15:0",
@@ -79,10 +79,28 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "tools/export_commands.py:132:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function export_catalog: return type annotation has no Rust equivalent in v1"
+   "src": "tools/export_commands.py:138:20",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tools/export_commands.py:139:27",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.current_task()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tools/export_commands.py:140:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel` has no rule"
+  },
+  {
+   "src": "tools/export_commands.py:143:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "tools/export_commands.py:147:0",
@@ -202,6 +220,18 @@
   },
   {
    "src": "tools/export_commands.py:113:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/export_commands.py:135:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `run` inferred as `Value`"
+  },
+  {
+   "src": "tools/export_commands.py:138:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

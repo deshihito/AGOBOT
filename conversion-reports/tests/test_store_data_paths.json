@@ -2,16 +2,10 @@
  "source": "tests/test_store_data_paths.py",
  "from": "python",
  "to": "rust",
- "total": 1682,
- "full": 1597,
- "partial": 60,
+ "total": 1690,
+ "full": 1604,
+ "partial": 62,
  "unsupported": [
-  {
-   "src": "tests/test_store_data_paths.py:63:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _clean_env: return type annotation has no Rust equivalent in v1"
-  },
   {
    "src": "tests/test_store_data_paths.py:71:8",
    "node": "With",
@@ -193,6 +187,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `REPO_ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:64:29",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:64:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "tests/test_store_data_paths.py:98:19",

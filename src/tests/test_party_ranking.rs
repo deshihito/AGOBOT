@@ -6055,13 +6055,7 @@ impl PartyRankingTest {
             __XlatePyVal::List(
                 ((r.top(1, "ngword".to_string(), 10)).await)
                     .iter()
-                    .map(|__pyv_5| {
-                        let __pyt_6 = (__pyv_5);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_6.0)),
-                            __xlate_py_from_json((&__pyt_6.1)),
-                        ])
-                    })
+                    .map(|__pyv_4| __xlate_py_from_json((__pyv_4)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -6103,14 +6097,14 @@ impl PartyRankingTest {
         let mut client = FakeRPCClient::new(true);
         let mut r = crate::core::game::hub::party_ranking::PartyRanking::new(client, 5.0);
         __xlate_log_capture_begin(Some("core.game.hub.party_ranking".to_string()), 30i64);
-        let __ut_res_7 = __xlate_catch_future(async {
+        let __ut_res_5 = __xlate_catch_future(async {
             (r.record_win(1, 10, "ngword".to_string())).await;
         })
         .await;
-        let __ut_records_8 = __xlate_log_capture_end();
+        let __ut_records_6 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(
-            __ut_res_7,
-            __ut_records_8,
+            __ut_res_5,
+            __ut_records_6,
             "core.game.hub.party_ranking".to_string(),
             30i64,
             false,
@@ -6128,7 +6122,7 @@ impl PartyRankingTest {
                 vec![__XlatePyVal::List(
                     (client.calls)
                         .iter()
-                        .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                        .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
                         .collect(),
                 )],
             ),
@@ -6140,13 +6134,7 @@ impl PartyRankingTest {
             __XlatePyVal::List(
                 ((r.top(1, "ngword".to_string(), 10)).await)
                     .iter()
-                    .map(|__pyv_14| {
-                        let __pyt_15 = (__pyv_14);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_15.0)),
-                            __xlate_py_from_json((&__pyt_15.1)),
-                        ])
-                    })
+                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
@@ -6166,7 +6154,7 @@ impl PartyRankingTest {
             __XlatePyVal::List(
                 (client.calls)
                     .iter()
-                    .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
+                    .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6187,13 +6175,7 @@ impl PartyRankingTest {
             __XlatePyVal::List(
                 ((r.top(1, "ngword".to_string(), 10)).await)
                     .iter()
-                    .map(|__pyv_20| {
-                        let __pyt_21 = (__pyv_20);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_21.0)),
-                            __xlate_py_from_json((&__pyt_21.1)),
-                        ])
-                    })
+                    .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
@@ -6207,13 +6189,7 @@ impl PartyRankingTest {
             __XlatePyVal::List(
                 ((r.top(2, "ngword".to_string(), 10)).await)
                     .iter()
-                    .map(|__pyv_24| {
-                        let __pyt_25 = (__pyv_24);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_25.0)),
-                            __xlate_py_from_json((&__pyt_25.1)),
-                        ])
-                    })
+                    .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6359,7 +6335,7 @@ impl RankingButtonTest {
                 .await
                 .description)
             {
-                Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()),
+                Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -6386,13 +6362,7 @@ impl RankingButtonTest {
             __XlatePyVal::List(
                 (rows)
                     .iter()
-                    .map(|__pyv_30| {
-                        let __pyt_31 = (__pyv_30);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_31.0)),
-                            __xlate_py_from_json((&__pyt_31.1)),
-                        ])
-                    })
+                    .map(|__pyv_21| __xlate_py_from_json((__pyv_21)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -6416,7 +6386,7 @@ impl RankingButtonTest {
         __xlate_assert_not_in(
             __XlatePyVal::Str(("<@").to_string()),
             match &(embed_only.title) {
-                Some(__pyv_35) => __XlatePyVal::Str((__pyv_35).to_string()),
+                Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,

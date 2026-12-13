@@ -2,9 +2,9 @@
  "source": "activity_media_worker.py",
  "from": "python",
  "to": "rust",
- "total": 621,
- "full": 503,
- "partial": 75,
+ "total": 673,
+ "full": 555,
+ "partial": 76,
  "unsupported": [
   {
    "src": "activity_media_worker.py:23:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `flask` has no Rust mapping"
-  },
-  {
-   "src": "activity_media_worker.py:52:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_pick_video_source` has unannotated parameter(s): info"
   },
   {
    "src": "activity_media_worker.py:80:16",
@@ -463,6 +457,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "activity_media_worker.py:59:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "activity_media_worker.py:83:11",

@@ -4230,9 +4230,9 @@ impl _Result {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    pub fn __classvar_data() -> Vec<String> {
-        static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| Vec::<String>::new()).clone()
+    pub fn __classvar_data() -> Vec<Value> {
+        static DATA: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| Vec::<serde_json::Value>::new()).clone()
     }
     pub const count: i64 = 0;
 }
@@ -4347,7 +4347,20 @@ pub async fn load_offline_bot() -> (__XlateBot, Value) {
     (bot, skipped)
 }
 
-// UNIMPLEMENTED: function export_catalog: return type annotation has no Rust equivalent in v1 (tools/export_commands.py:132:0)
+pub fn export_catalog() -> Value {
+    use crate::core::help::help::command_catalog::build_catalog;
+    async fn run() -> Value {
+        let (mut bot, _) = (load_offline_bot()).await;
+        let mut catalog = build_catalog(bot, { None }, { None }, { None });
+        for task in todo!("UNIMPLEMENTED: `asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported") {
+            if task != todo!("UNIMPLEMENTED: `asyncio.current_task()` requires an async runtime (tokio/async-std) and is unsupported") {
+                task.cancel();
+            }
+        }
+        catalog
+    }
+    // UNIMPLEMENTED: `with` context manager is unsupported (tools/export_commands.py:143:4)
+}
 
 // UNIMPLEMENTED: function `__py_main` has unannotated parameter(s): argv (tools/export_commands.py:147:0)
 

@@ -1111,8 +1111,80 @@ impl LieQuizSession {
         self.votes.insert(user_id, choice_index);
         true
     }
-    pub fn tally(&mut self) {
-        todo!("UNIMPLEMENTED: method `tally` return type annotation has no Rust equivalent")
+    pub fn tally(&mut self) -> Value {
+        let mut gained = self
+            .players
+            .iter()
+            .map(|uid| ((*uid), 0))
+            .collect::<std::collections::HashMap<_, _>>();
+        let mut fooled_by = serde_json::Value::Object(vec![].into_iter().collect());
+        for (voter, idx) in self.votes.iter() {
+            let mut choice = __xlate_index(&self.choices, idx as i64);
+            if (choice)
+                .get("author")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author")))
+                .clone()
+                .is_none()
+            {
+                gained
+                    .get(&voter)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", voter)))
+                    .clone() += POINTS_TRUTH;
+            } else {
+                gained
+                    .get(
+                        &(choice)
+                            .get("author")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author")))
+                            .clone(),
+                    )
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "{:?}",
+                                (choice)
+                                    .get("author")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "author")
+                                    ))
+                                    .clone()
+                            ),
+                        )
+                    })
+                    .clone() += POINTS_FOOL;
+                (fooled_by)
+                    .as_object_mut()
+                    .unwrap()
+                    .entry(
+                        (choice)
+                            .get("author")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author")))
+                            .clone(),
+                    )
+                    .or_insert(serde_json::Value::Array(vec![]))
+                    .clone()
+                    .push(voter);
+            }
+        }
+        for (uid, pts) in gained.iter() {
+            self.scores
+                .get(&uid)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                .clone() += pts;
+        }
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("gained").to_string(),
+                    serde_json::to_value(&(gained)).unwrap(),
+                ),
+                (("fooled_by").to_string(), (fooled_by).clone()),
+            ]
+            .into_iter()
+            .collect(),
+        )
     }
     pub fn standings(&mut self) -> Vec<(i64, i64)> {
         {

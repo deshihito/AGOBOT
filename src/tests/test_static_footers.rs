@@ -6155,7 +6155,8 @@ pub use crate::tests::test_all_commands::USER_ID;
 
 // project import `core.game.uno.cog` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): category_pages, overview_embed (tests/test_static_footers.py:29:0)
+pub use crate::core::help::help::cog::category_pages;
+pub use crate::core::help::help::cog::overview_embed;
 
 pub use crate::core::game::hub::game_guides::GAME_ORDER;
 
@@ -6295,7 +6296,7 @@ impl HelpFooterTest {
         __errs
     }
     pub fn test_category_pages_have_no_book_legend_footer(&mut self) {
-        let mut pages = category_pages(_catalog(), "general");
+        let mut pages = category_pages(&(_catalog()), "general".to_string());
         __xlate_assert_true(
             __XlatePyVal::List(
                 (pages)
@@ -6540,7 +6541,7 @@ impl HelpFooterTest {
         }
     }
     pub fn test_overview_explains_book_icon(&mut self) {
-        let mut embed = overview_embed(_catalog());
+        let mut embed = overview_embed(&(_catalog()));
         __xlate_assert_in(
             __XlatePyVal::Str((BOOK_LEGEND).to_string()),
             match &(embed.description) {

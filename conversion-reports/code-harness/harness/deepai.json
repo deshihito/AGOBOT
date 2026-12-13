@@ -2,9 +2,9 @@
  "source": "code-harness/harness/deepai.py",
  "from": "python",
  "to": "rust",
- "total": 468,
- "full": 425,
- "partial": 19,
+ "total": 681,
+ "full": 631,
+ "partial": 22,
  "unsupported": [
   {
    "src": "code-harness/harness/deepai.py:27:0",
@@ -109,16 +109,52 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "code-harness/harness/deepai.py:255:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `chat` return type annotation has no Rust equivalent"
+   "src": "code-harness/harness/deepai.py:278:32",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "code-harness/harness/deepai.py:298:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_post` has unannotated parameter `payload`"
+   "src": "code-harness/harness/deepai.py:299:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:299:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Request` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:306:12",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:309:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:309:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:309:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `decode` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:309:18",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "code-harness/harness/deepai.py:321:18",
@@ -137,18 +173,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:345:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `chat` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:374:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function chat: return type annotation has no Rust equivalent in v1"
   }
  ],
  "partial_notes": [

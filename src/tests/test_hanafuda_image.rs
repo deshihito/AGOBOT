@@ -7966,7 +7966,7 @@ impl KoikoiImageIntegrationTest {
             ],
             __XlateRandom::new_seeded(3),
         );
-        r#match.field = Some(serde_json::to_value(&(vec![])).unwrap());
+        r#match.field = Some(serde_json::Value::Array(vec![]));
         r#match.captured = HashMap::from([(111, vec![]), (222, vec![])]);
         {
             let __v =

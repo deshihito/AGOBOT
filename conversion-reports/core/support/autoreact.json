@@ -2,9 +2,9 @@
  "source": "core/support/autoreact.py",
  "from": "python",
  "to": "rust",
- "total": 9,
- "full": 3,
- "partial": 1,
+ "total": 84,
+ "full": 72,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/support/autoreact.py:6:0",
@@ -19,22 +19,40 @@
    "reason": "project import `binjou` has unresolved symbol(s): normalize_binjou_emoji"
   },
   {
-   "src": "core/support/autoreact.py:11:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
+   "src": "core/support/autoreact.py:21:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/autoreact.py:28:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/support/autoreact.py:41:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/autoreact.py:45:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/support/autoreact.py:53:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `can_manage` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/autoreact.py:67:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `refresh` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/autoreact.py:71:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `configure` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/autoreact.py:78:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `save` has unannotated parameter(s): interaction, text"
   }
  ],
  "partial_notes": [
@@ -43,9 +61,23 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/support/autoreact.py:56:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `__XlateEmbed`"
+  },
+  {
+   "src": "core/support/autoreact.py:58:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

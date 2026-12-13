@@ -2,39 +2,15 @@
  "source": "tests/test_game_hub_round5.py",
  "from": "python",
  "to": "rust",
- "total": 131,
- "full": 111,
+ "total": 128,
+ "full": 112,
  "partial": 13,
  "unsupported": [
-  {
-   "src": "tests/test_game_hub_round5.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.cog` has unresolved symbol(s): game_select_pages"
-  },
-  {
-   "src": "tests/test_game_hub_round5.py:23:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `game_select_pages` (no rule; not defined in this module)"
-  },
   {
    "src": "tests/test_game_hub_round5.py:25:15",
    "node": "ListComp",
    "rule": "py-list-comprehension",
    "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "tests/test_game_hub_round5.py:31:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `game_select_pages` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_hub_round5.py:33:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `game_select_pages` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_game_hub_round5.py:35:15",

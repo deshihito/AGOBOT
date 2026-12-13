@@ -2110,7 +2110,7 @@ pub fn _parse_models(payload: &Value) -> Vec<Value> {
         raw = __get_or(
             &payload,
             "data",
-            __get_or(&payload, "models", serde_json::to_value(&(vec![])).unwrap()),
+            __get_or(&payload, "models", serde_json::Value::Array(vec![])),
         );
     } else if (payload.is_array()) {
         raw = serde_json::to_value(&(payload.as_array().unwrap().clone())).unwrap();
@@ -2183,7 +2183,7 @@ pub fn _parse_models(payload: &Value) -> Vec<Value> {
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         };
         models.push(todo!(

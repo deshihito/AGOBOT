@@ -2,9 +2,9 @@
  "source": "core/support/legacy.py",
  "from": "python",
  "to": "rust",
- "total": 126,
- "full": 102,
- "partial": 14,
+ "total": 144,
+ "full": 120,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/support/legacy.py:18:0",
@@ -29,12 +29,6 @@
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.ensure_future()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/support/legacy.py:75:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `attachments` return type annotation has no Rust equivalent"
   },
   {
    "src": "core/support/legacy.py:80:44",

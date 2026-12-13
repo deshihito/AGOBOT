@@ -3,14 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 115,
- "full": 100,
- "partial": 8,
+ "full": 107,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_twochoice.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.twochoice.twochoice` has unresolved symbol(s): minority_side, pick_questions, tally"
+   "reason": "project import `core.game.twochoice.twochoice` has unresolved symbol(s): tally"
   },
   {
    "src": "tests/test_twochoice.py:25:25",
@@ -23,30 +23,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `tally` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_twochoice.py:29:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `minority_side` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_twochoice.py:30:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `minority_side` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_twochoice.py:31:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `minority_side` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_twochoice.py:32:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `minority_side` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -76,24 +52,6 @@
   },
   {
    "src": "tests/test_twochoice.py:25:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_twochoice.py:29:39",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_twochoice.py:30:39",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_twochoice.py:31:40",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

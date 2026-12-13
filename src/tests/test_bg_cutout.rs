@@ -6438,11 +6438,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `core.general` resolved via crate::
 
+pub use crate::core::general::bg_cutout::bgcut_result_post_plan;
+pub use crate::core::general::bg_cutout::bgcut_result_text;
 pub use crate::core::general::bg_cutout::create_bgcut_token;
 pub use crate::core::general::bg_cutout::verify_bgcut_token;
 pub use crate::core::general::bg_cutout::BgCutoutMixin;
 pub use crate::core::general::bg_cutout::BG_CUTOUT_RESULTS_NAMESPACE;
-// UNIMPLEMENTED: project import `core.general.bg_cutout` has unresolved symbol(s): bgcut_result_post_plan, bgcut_result_text (tests/test_bg_cutout.py:26:0)
 
 pub const _TEST_KEY: &str = "test-bot-api-key";
 
@@ -7340,7 +7341,7 @@ impl PostPlanTest {
             .into_iter()
             .collect(),
         );
-        let (mut posts, mut discards) = bgcut_result_post_plan(records, _NOW);
+        let (mut posts, mut discards) = bgcut_result_post_plan(&(records), _NOW);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7358,7 +7359,7 @@ impl PostPlanTest {
     }
     pub fn test_expired_and_malformed_records_are_discarded(&mut self) {
         let mut records = serde_json::Value::Object(vec![(("old").to_string(), (_record(HashMap::from([("created_at".to_string(), serde_json::to_value(&(_NOW - crate::core::general::bg_cutout::__data_BG_CUTOUT_RESULT_TTL_SECONDS() - 1.0)).unwrap())]))).clone()), (("bad").to_string(), (_record(HashMap::from([("data_b64".to_string(), serde_json::Value::String(("").to_string()))]))).clone()), (("done").to_string(), (_record(HashMap::from([("status".to_string(), serde_json::Value::String(("posted").to_string()))]))).clone()), (("junk").to_string(), serde_json::to_value(&("not-a-dict")).unwrap()), (("ok").to_string(), (_record(HashMap::new())).clone())].into_iter().collect());
-        let (mut posts, mut discards) = bgcut_result_post_plan(records, _NOW);
+        let (mut posts, mut discards) = bgcut_result_post_plan(&(records), _NOW);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7898,7 +7899,7 @@ impl RegistryTest {
         );
     }
     pub fn test_result_text_includes_purpose_and_sizes(&mut self) {
-        let mut text = bgcut_result_text(_record(HashMap::new()));
+        let mut text = bgcut_result_text(&(_record(HashMap::new())));
         __xlate_assert_in(
             __XlatePyVal::Str(("絵文字用").to_string()),
             __XlatePyVal::Str((text).to_string()),

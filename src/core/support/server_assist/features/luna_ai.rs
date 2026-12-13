@@ -6514,7 +6514,7 @@ pub fn prune_reply_times(reply_times: &Value, now: f64, window: f64) -> Vec<f64>
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
-                    serde_json::to_value(&(vec![])).unwrap()
+                    serde_json::Value::Array(vec![])
                 }
             });
             let mut __items: Vec<Value> = Vec::new();
@@ -6922,7 +6922,7 @@ pub fn format_turn_lines(turns: &Value, luna_name: String) -> String {
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         });
         let mut __items: Vec<Value> = Vec::new();
@@ -7042,7 +7042,7 @@ pub fn build_context_text(
                     if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
-                        serde_json::to_value(&(vec![])).unwrap()
+                        serde_json::Value::Array(vec![])
                     }
                 });
                 let mut __items: Vec<Value> = Vec::new();
@@ -7070,7 +7070,7 @@ pub fn build_context_text(
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
-                    serde_json::to_value(&(vec![])).unwrap()
+                    serde_json::Value::Array(vec![])
                 }
             });
             let mut __items: Vec<Value> = Vec::new();
@@ -7140,7 +7140,7 @@ pub fn prune_keep_from_id(recent_ids_desc: &Value) -> Option<i64> {
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         });
         let mut __items: Vec<Value> = Vec::new();
@@ -8081,7 +8081,7 @@ pub fn _search_blocks(results: &Value, budget: i64) -> String {
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
-                    serde_json::to_value(&(vec![])).unwrap()
+                    serde_json::Value::Array(vec![])
                 }
             });
             let mut __items: Vec<Value> = Vec::new();

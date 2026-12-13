@@ -2,9 +2,9 @@
  "source": "code-harness/harness/gitpub.py",
  "from": "python",
  "to": "rust",
- "total": 328,
- "full": 303,
- "partial": 9,
+ "total": 371,
+ "full": 339,
+ "partial": 10,
  "unsupported": [
   {
    "src": "code-harness/harness/gitpub.py:20:0",
@@ -97,10 +97,46 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "code-harness/harness/gitpub.py:146:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_post` has unannotated parameter `payload`"
+   "src": "code-harness/harness/gitpub.py:147:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:147:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Request` has no rule"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:154:12",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:157:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:157:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:157:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `decode` has no rule"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:161:43",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   }
  ],
  "partial_notes": [

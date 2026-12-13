@@ -1878,7 +1878,7 @@ impl Doubt {
                 __len(&__get_or(
                     &game.get_attr("hands"),
                     p_id,
-                    serde_json::to_value(&(vec![])).unwrap()
+                    serde_json::Value::Array(vec![])
                 ))
             )
         })

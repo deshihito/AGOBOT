@@ -20,6 +20,21 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -3261,7 +3276,101 @@ pub fn _fmt_bytes(n: i64) -> String {
     )
 }
 
-// UNIMPLEMENTED: function `bgcut_result_text` has unannotated parameter(s): meta (core/general/bg_cutout.py:69:0)
+pub fn bgcut_result_text(meta: &Value) -> String {
+    let mut purpose_label = if (meta)
+        .get("purpose")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "purpose")))
+        .clone()
+        .as_str()
+        == Some("emoji")
+    {
+        "絵文字用"
+    } else {
+        "スタンプ用"
+    };
+    let mut lines = vec![
+        format!(
+            "背景透過が完了しました（{}・{}）",
+            purpose_label,
+            __str_of(
+                &(meta)
+                    .get("format")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "format")))
+                    .clone()
+            )
+        ),
+        format!(
+            "変換前：{}（{}×{}） → 変換後：{}（{}×{}）",
+            _fmt_bytes(
+                ((meta)
+                    .get("in_bytes")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "in_bytes")))
+                    .clone())
+                .as_i64()
+                .unwrap()
+            ),
+            __str_of(
+                &(meta)
+                    .get("in_width")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "in_width")))
+                    .clone()
+            ),
+            __str_of(
+                &(meta)
+                    .get("in_height")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "in_height")))
+                    .clone()
+            ),
+            _fmt_bytes(
+                ((meta)
+                    .get("out_bytes")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "out_bytes")))
+                    .clone())
+                .as_i64()
+                .unwrap()
+            ),
+            __str_of(
+                &(meta)
+                    .get("width")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "width")))
+                    .clone()
+            ),
+            __str_of(
+                &(meta)
+                    .get("height")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "height")))
+                    .clone()
+            )
+        ),
+    ];
+    for note in {
+        let __v = ({
+            let __v = (__get(&meta, "notes")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::Array(vec![])
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        lines.push(format!("※ {}", __str_of(&note)));
+    }
+    lines
+        .push("このままダウンロードして、絵文字／スタンプとしてアップロードできます。".to_string());
+    lines.join("\n")
+}
 
 pub fn _b64url_encode(raw: Vec<u8>) -> String {
     __xlate_b64encode(&raw, true)
@@ -3515,9 +3624,124 @@ pub const _RESULT_INT_FIELDS: (&str, &str, &str, &str, &str, &str, &str, &str) =
     "in_height",
 );
 
-// UNIMPLEMENTED: function `_result_record_ok` has unannotated parameter(s): record (core/general/bg_cutout.py:180:0)
+pub fn _result_record_ok(record: &Value) -> bool {
+    if !(record.is_object()) {
+        return false;
+    }
+    if __get(&record, "status").as_str() != Some("pending") {
+        return false;
+    }
+    if !BG_CUTOUT_PURPOSES
+        .iter()
+        .any(|(__k, _)| *__k == __get(&record, "purpose"))
+    {
+        return false;
+    }
+    if !({
+        let __v = &(__get(&record, "format"));
+        (__v.is_string())
+    }) || !(__truthy(
+        &((record)
+            .get("format")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "format")))
+            .clone()),
+    )) {
+        return false;
+    }
+    if !({
+        let __v = &(__get(&record, "filename"));
+        (__v.is_string())
+    }) || !(__truthy(
+        &((record)
+            .get("filename")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "filename")))
+            .clone()),
+    )) {
+        return false;
+    }
+    if !({
+        let __v = &(__get(&record, "data_b64"));
+        (__v.is_string())
+    }) || !(__truthy(
+        &((record)
+            .get("data_b64")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "data_b64")))
+            .clone()),
+    )) {
+        return false;
+    }
+    let mut created = __get(&record, "created_at");
+    if !((created.is_boolean() || created.is_i64() || created.is_u64()) || created.is_f64())
+        || (created.is_boolean())
+    {
+        return false;
+    }
+    for field in {
+        let __t = (_RESULT_INT_FIELDS);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+            __t.6.clone(),
+            __t.7.clone(),
+        ]
+        .into_iter()
+    } {
+        let mut value = __get(&record, field);
+        if !((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64())
+            || (value.is_boolean())
+        {
+            return false;
+        }
+    }
+    true
+}
 
-// UNIMPLEMENTED: function `bgcut_result_post_plan` has unannotated parameter(s): records (core/general/bg_cutout.py:203:0)
+pub fn bgcut_result_post_plan(records: &Value, now: f64) -> (Vec<(String, Value)>, Vec<String>) {
+    let mut posts: Vec<(String, Value)> = Vec::<(String, Value)>::new();
+    let mut discards: Vec<String> = Vec::<String>::new();
+    for key in {
+        let mut __v = records.clone();
+        __v.sort();
+        if false {
+            __v.reverse();
+        }
+        __v
+    } {
+        let mut record = (records)
+            .get((key).as_str().unwrap_or(""))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key)))
+            .clone();
+        if !(_result_record_ok(&(record))) {
+            discards.push(__str_of(&(key.clone())));
+            continue;
+        }
+        if now
+            - ((record)
+                .get("created_at")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at")))
+                .clone() as f64)
+            > __data_BG_CUTOUT_RESULT_TTL_SECONDS()
+        {
+            discards.push(__str_of(&(key.clone())));
+            continue;
+        }
+        posts.push({
+            let __t = ((key, record));
+            (__str_of(&(__t.0)), __t.1)
+        });
+    }
+    posts.sort_by_cached_key(|item| {
+        (((*item).1)
+            .get("created_at")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at")))
+            .clone() as f64)
+    });
+    (posts, discards)
+}
 
 #[derive(Clone)]
 pub struct BgCutoutStartView {

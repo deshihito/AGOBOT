@@ -3182,7 +3182,7 @@ impl Hanabi {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/hanabi/cog.py:123:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/hanabi/cog.py:160:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/hanabi/cog.py:160:4)
     // UNIMPLEMENTED: function `_watchdog` has unannotated parameter(s): channel (core/game/hanabi/cog.py:184:4)
     pub fn _panel(
         &self,

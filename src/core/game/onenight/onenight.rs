@@ -737,7 +737,45 @@ pub const MIN_PLAYERS: i64 = 3;
 
 pub const MAX_PLAYERS: i64 = 6;
 
-// UNIMPLEMENTED: function build_deck: return type annotation has no Rust equivalent in v1 (core/game/onenight/onenight.py:33:0)
+pub fn build_deck(player_count: i64, rng: __XlateRandom) -> Vec<Value> {
+    if !({
+        let __cmp_0 = player_count;
+        (MIN_PLAYERS <= __cmp_0) && (__cmp_0 <= MAX_PLAYERS)
+    }) {
+        __xlate_raise("ValueError", format!("{}", "player_count out of range"));
+    }
+    let mut deck = (vec![
+        WOLF.to_string(),
+        WOLF.to_string(),
+        SEER.to_string(),
+        ROBBER.to_string(),
+    ])
+    .iter()
+    .cloned()
+    .chain(
+        ({
+            let __seq = (vec![VILLAGER.to_string()]);
+            let __n = (player_count + 2 - 4).max(0) as usize;
+            __seq
+                .iter()
+                .cloned()
+                .cycle()
+                .take(__seq.len() * __n)
+                .collect::<Vec<_>>()
+        })
+        .iter()
+        .cloned(),
+    )
+    .collect::<Vec<_>>();
+    rng.shuffle(&mut deck);
+    {
+        let __src: Vec<String> = (deck);
+        __src
+            .into_iter()
+            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+            .collect::<Vec<Value>>()
+    }
+}
 
 // UNIMPLEMENTED: class OneNightSession: field `players` has no usable type annotation (from the __init__ parameter) (core/game/onenight/onenight.py:41:0)
 

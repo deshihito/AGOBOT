@@ -3731,7 +3731,7 @@ impl JustOne {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/justone/cog.py:66:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/justone/cog.py:110:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/justone/cog.py:110:4)
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): channel (core/game/justone/cog.py:133:4)
     // UNIMPLEMENTED: function `_round_panel` has unannotated parameter(s): channel (core/game/justone/cog.py:161:4)
     pub async fn maybe_reveal(&self, channel_id: i64, force: bool) {

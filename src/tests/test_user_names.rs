@@ -6015,48 +6015,36 @@ impl UserNamesTest {
         ))
         .await;
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (names
-                    .get(&1)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
-                    .clone())
-                .to_string(),
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(names)),
+                __XlatePyVal::Int((1) as i128),
             ),
             __XlatePyVal::Str(("保存次郎").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (names
-                    .get(&2)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2)))
-                    .clone())
-                .to_string(),
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(names)),
+                __XlatePyVal::Int((2) as i128),
             ),
             __XlatePyVal::Str(("キャッシュ太郎").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (names
-                    .get(&3)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3)))
-                    .clone())
-                .to_string(),
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(names)),
+                __XlatePyVal::Int((3) as i128),
             ),
             __XlatePyVal::Str(("取得花子").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (names
-                    .get(&4)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 4)))
-                    .clone())
-                .to_string(),
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(names)),
+                __XlatePyVal::Int((4) as i128),
             ),
             __XlatePyVal::Str(("ユーザー(…0004)").to_string()),
             self.__base.long_message,
@@ -6068,17 +6056,7 @@ impl UserNamesTest {
                 __XlatePyVal::Str(("").to_string()),
                 "join",
                 vec![__xlate_py_method(
-                    __XlatePyVal::Dict(
-                        (names)
-                            .iter()
-                            .map(|(__pyk_6, __pyv_7)| {
-                                (
-                                    __XlatePyVal::Int((*(__pyk_6)) as i128),
-                                    __XlatePyVal::Str((__pyv_7).to_string()),
-                                )
-                            })
-                            .collect(),
-                    ),
+                    __xlate_py_from_json(&(names)),
                     "values",
                     vec![],
                 )],
@@ -6106,12 +6084,9 @@ impl UserNamesTest {
         let mut bot2 = FakeBot::new(serde_json::Value::Null, serde_json::Value::Null);
         let mut names = (resolve_display_names(bot2, vec![9], ())).await;
         __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (names
-                    .get(&9)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 9)))
-                    .clone())
-                .to_string(),
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(names)),
+                __XlatePyVal::Int((9) as i128),
             ),
             __XlatePyVal::Str(("一度だけ").to_string()),
             self.__base.long_message,
@@ -6121,7 +6096,7 @@ impl UserNamesTest {
             __XlatePyVal::List(
                 (bot2.fetch_calls)
                     .iter()
-                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),

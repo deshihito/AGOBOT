@@ -6,6 +6,21 @@
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -125,6 +140,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -1268,7 +1291,82 @@ pub const TURN_SECONDS: i64 = 60;
 
 pub const MAX_PLAYERS: i64 = 4;
 
-// UNIMPLEMENTED: function `public_state_text` has unannotated parameter(s): members (core/game/loveletter/cog.py:33:0)
+pub fn public_state_text(
+    game: crate::core::game::loveletter::loveletter::LoveLetterGame,
+    members: &Value,
+) -> String {
+    let mut lines = vec![format!(
+        "ラウンド {}／山札の残り: {}枚",
+        game.round_no,
+        ((game.deck).len() as i64)
+    )];
+    if (game.removed).as_ref().is_some_and(|__x| __truthy(__x)) {
+        lines.push(format!(
+            "{}{}",
+            "公開除外: ",
+            (game.removed.into_iter().map(|r| card_name(r)))
+                .collect::<Vec<_>>()
+                .join("、")
+        ));
+    }
+    for pid in game.players.into_iter() {
+        let mut status: Vec<String> = Vec::new();
+        if !game.alive.contains(&pid) {
+            status.push("脱落".to_string());
+        }
+        if game.protected.contains(&pid) {
+            status.push("侍女の守り".to_string());
+        }
+        let mut discards = {
+            let __v = (({
+                let __v = (game.discards[pid]);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .map(|r| card_name((r).as_i64().unwrap())))
+            .collect::<Vec<_>>()
+            .join("、"))
+            .clone();
+            if !(__v).is_empty() {
+                __v
+            } else {
+                "なし".to_string()
+            }
+        };
+        lines.push(format!(
+            "{}{}",
+            format!(
+                "{}: 手紙 {}通／捨て札: {}",
+                (members)
+                    .get((pid) as usize)
+                    .unwrap_or_else(|| __xlate_raise(
+                        "IndexError",
+                        "list index out of range".to_string()
+                    ))
+                    .clone()
+                    .mention,
+                __str_of(&game.tokens[pid]),
+                discards
+            ),
+            if !(status).is_empty() {
+                format!("（{}）", status.join("・"))
+            } else {
+                "".to_string()
+            }
+        ));
+    }
+    lines.join("\n")
+}
 
 // UNIMPLEMENTED: class PlayConfirmView: inheritance from discord.ui.View is not supported in v1 (core/game/loveletter/cog.py:49:0)
 
@@ -1320,7 +1418,49 @@ impl LoveLetter {
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/loveletter/cog.py:178:4)
     // UNIMPLEMENTED: function `_run_match` has unannotated parameter(s): session (core/game/loveletter/cog.py:213:4)
     // UNIMPLEMENTED: function `_run_turn` has unannotated parameter(s): session (core/game/loveletter/cog.py:239:4)
-    // UNIMPLEMENTED: return type of `_auto_play` cannot be determined uniquely from its return statements (core/game/loveletter/cog.py:261:4)
+    pub fn _auto_play(
+        &self,
+        game: crate::core::game::loveletter::loveletter::LoveLetterGame,
+    ) -> (Value, Option<Value>, Option<i64>) {
+        let mut legal = game.legal_cards();
+        let mut rank = legal
+            .iter()
+            .cloned()
+            .filter(|r| {
+                !crate::core::game::loveletter::loveletter::__data_NEEDS_TARGET().contains(&r)
+            })
+            .map(|r| r)
+            .iter()
+            .cloned()
+            .next()
+            .unwrap_or(__xlate_index(&legal, 0 as i64));
+        let mut targets = game.valid_targets((rank).as_i64().unwrap());
+        let mut target = if !(targets).is_empty() {
+            Some(__xlate_index(&targets, 0 as i64))
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        };
+        let mut guess = if rank == 1 {
+            Some(__xlate_with_global_random(|__r| {
+                __r.choice(
+                    &(2..9)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|r| (*r))
+                        .collect::<Vec<_>>(),
+                )
+            }))
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        };
+        (rank, target, guess)
+    }
     // UNIMPLEMENTED: function `_announce` has unannotated parameter(s): session, event (core/game/loveletter/cog.py:269:4)
 }
 

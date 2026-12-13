@@ -52,7 +52,7 @@
    "src": "core/game/cipher/cog.py:140:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_run` has unannotated parameter(s): channel, state"
+   "reason": "function `_run` has unannotated parameter(s): channel"
   },
   {
    "src": "core/game/cipher/cog.py:169:8",
@@ -76,7 +76,7 @@
    "src": "core/game/cipher/cog.py:256:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_announce_round` has unannotated parameter(s): channel, events"
+   "reason": "function `_announce_round` has unannotated parameter(s): channel"
   },
   {
    "src": "core/game/cipher/cog.py:271:4",

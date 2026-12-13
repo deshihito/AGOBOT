@@ -1,3 +1,19 @@
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -327,7 +343,7 @@ impl RestoreMixin {
                 let mut __try_ret_1: Option<()> = None;
                 let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-                    restored = (self._restore_session(guild_id, snapshot)).await;
+                    restored = (self._restore_session(guild_id, &(snapshot))).await;
                     None
                 })())
                 .await;
@@ -381,7 +397,172 @@ impl RestoreMixin {
         }
         crate::core::vc::vc_feature_restore::flush_store();
     }
-    // UNIMPLEMENTED: function `_restore_session` has unannotated parameter(s): snapshot (core/vc/rec/restore.py:64:4)
+    pub async fn _restore_session(&self, guild_id: i64, snapshot: &Value) -> bool {
+        let mut guild = self.bot.get_guild(guild_id);
+        if guild.is_none() {
+            return false;
+        }
+        let mut channel_id = __get(&snapshot, "voice_channel_id");
+        let mut channel = if __truthy(&(channel_id)) {
+            guild.get_channel(channel_id)
+        } else {
+            ()
+        };
+        if channel.is_none() {
+            __data_logger().info(&format!(
+                "guild {}: 復旧先の VC が見つからないため録音を再開しません",
+                guild_id
+            ));
+            return false;
+        }
+        if !(crate::core::vc::vc_feature_restore::has_humans(channel)) {
+            __data_logger().info(&format!(
+                "guild {}: VC に人がいないため録音を再開しません",
+                guild_id
+            ));
+            return false;
+        }
+        let mut text_channel = ();
+        if __truthy(&(__get(&snapshot, "text_channel_id"))) {
+            text_channel = self.bot.get_channel(
+                (snapshot)
+                    .get("text_channel_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "text_channel_id"))
+                    })
+                    .clone(),
+            );
+        }
+        if text_channel.is_none() {
+            __data_logger().info(&format!(
+                "guild {}: 告知先のテキストチャンネルが見つからないため録音を再開しません",
+                guild_id
+            ));
+            return false;
+        }
+        if !(discord.opus.is_loaded()) {
+            __data_logger().info(&format!(
+                "guild {}: Opus が使えないため録音を再開しません",
+                guild_id
+            ));
+            return false;
+        }
+        if self.sessions.contains(&guild_id) {
+            return false;
+        }
+        let mut user = crate::core::vc::vc_feature_restore::resolve_user(guild, snapshot);
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (vc) escape into enclosing scope (core/vc/rec/restore.py:89:8)
+        let mut sink = RecordingSink::new(self.bot, vc, (), false, 2.0);
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<bool> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                    vc.listen(sink);
+                    None
+                }));
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = __xlate_catch_future((async || -> Option<bool> {
+                                __data_logger().warning(&format!(
+                                    "guild {}: 受信を開始できないため録音を再開しません",
+                                    guild_id
+                                ));
+                                (self.voice_sessions.release(guild_id, "record")).await;
+                                return Some(false);
+                                None
+                            })())
+                            .await;
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return __v;
+            }
+        }
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/rec/restore.py:107:8)
+        self._save_resume_snapshot(guild_id, channel, text_channel, user);
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_9: Option<bool> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 = __xlate_catch_future((async || -> Option<bool> {
+                (text_channel.send()).await;
+                None
+            })())
+            .await;
+            match __try_res_8 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_9 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_11 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                    __data_logger().warning(&format!(
+                                        "{}",
+                                        "[REC] 録音再開のお知らせを送れませんでした"
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_11 {
+                                Ok(__hr) => {
+                                    __try_ret_9 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_10 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_10 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_9 {
+                return __v;
+            }
+        }
+        __data_logger().info(&format!("guild {}: 録音を自動再開しました", guild_id));
+        true
+    }
 }
 
 fn main() {}

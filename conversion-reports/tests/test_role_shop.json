@@ -2,8 +2,8 @@
  "source": "tests/test_role_shop.py",
  "from": "python",
  "to": "rust",
- "total": 697,
- "full": 634,
+ "total": 698,
+ "full": 636,
  "partial": 36,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_cog` has unannotated parameter(s): tmp"
-  },
-  {
-   "src": "tests/test_role_shop.py:149:8",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `section` has an unsupported type annotation"
   },
   {
    "src": "tests/test_role_shop.py:188:8",

@@ -2,9 +2,9 @@
  "source": "tools/export_action_guides.py",
  "from": "python",
  "to": "rust",
- "total": 77,
- "full": 60,
- "partial": 12,
+ "total": 296,
+ "full": 272,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tools/export_action_guides.py:51:4",
@@ -19,16 +19,10 @@
    "reason": "comprehensions with multiple generators are not supported"
   },
   {
-   "src": "tools/export_action_guides.py:60:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function build_action_guides: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "tools/export_action_guides.py:133:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function export_action_guides: return type annotation has no Rust equivalent in v1"
+   "src": "tools/export_action_guides.py:136:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "tools/export_action_guides.py:140:0",
@@ -79,6 +73,48 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tools/export_action_guides.py:69:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tools/export_action_guides.py:70:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/export_action_guides.py:73:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/export_action_guides.py:84:20",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tools/export_action_guides.py:116:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tools/export_action_guides.py:117:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tools/export_action_guides.py:126:21",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "tools/export_action_guides.py:28:20",

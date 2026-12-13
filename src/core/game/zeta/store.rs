@@ -19,6 +19,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -333,8 +338,176 @@ impl CustomSituationStore {
         }
         (self._lock).unwrap()
     }
-    // UNIMPLEMENTED: function _root: return type annotation has no Rust equivalent in v1 (core/game/zeta/store.py:35:4)
-    // UNIMPLEMENTED: function _load: return type annotation has no Rust equivalent in v1 (core/game/zeta/store.py:40:4)
+    pub fn _root(&self) -> Value {
+        if self._data.is_none() {
+            self._data = Some(self._load());
+        }
+        (self._data).unwrap()
+    }
+    pub fn _load(&self) -> Value {
+        if self.path == CUSTOM_FILE
+            && !((std::env::var(&"ZETAMODOKI_CUSTOM_PATH").ok())
+                .as_ref()
+                .is_some_and(|__x| !__x.is_empty()))
+        {
+            let mut raw = crate::core::support::data_paths::load_migrated(
+                &(self.path),
+                STRAY_CUSTOM_FILE,
+                true,
+            );
+            if (raw).as_ref().map_or(false, |__v| (__v.is_object())) {
+                return (raw).unwrap();
+            }
+            if raw.is_some() {
+                return serde_json::Value::Object(vec![].into_iter().collect());
+            }
+        }
+        let mut data: Value = serde_json::Value::Object(vec![].into_iter().collect());
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<Value> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    let f = self.path.to_string();
+                    let mut loaded = json.load(f);
+                    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                        data = loaded;
+                    }
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "FileNotFoundError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Value> { None },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Value> {
+                                    __data_logger().exception(&format!("ZetaModoki: {} の読み込みに失敗しました。壊れたファイルを退避します", self.path));
+                                    {
+                                        __xlate_install_exc_hook();
+                                        let mut __try_ret_6: Option<Value> = None;
+                                        let mut __try_pend_7: Option<
+                                            Box<dyn std::any::Any + Send>,
+                                        > = None;
+                                        let __try_res_5 = std::panic::catch_unwind(
+                                            std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                                std::fs::rename(
+                                                    &self.path,
+                                                    &self.path.with_file_name(&format!(
+                                                        "{}{}",
+                                                        self.path
+                                                            .file_name()
+                                                            .map(|__s| __s
+                                                                .to_string_lossy()
+                                                                .into_owned())
+                                                            .unwrap_or_default(),
+                                                        format!(
+                                                            ".broken-{}",
+                                                            (std::time::SystemTime::now()
+                                                                .duration_since(
+                                                                    std::time::UNIX_EPOCH
+                                                                )
+                                                                .unwrap()
+                                                                .as_secs_f64()
+                                                                as i64)
+                                                        )
+                                                    )),
+                                                )
+                                                .unwrap();
+                                                None
+                                            }),
+                                        );
+                                        match __try_res_5 {
+                                            Ok(__r) => {
+                                                if __r.is_some() {
+                                                    __try_ret_6 = __r;
+                                                } else {
+                                                }
+                                            }
+                                            Err(__payload) => {
+                                                if let Some(__exc) =
+                                                    __payload.downcast_ref::<__XlateExc>()
+                                                {
+                                                    let __exc = __exc.clone();
+                                                    if __xlate_exc_matches(&__exc, "OSError") {
+                                                        let __h_res_8 = std::panic::catch_unwind(
+                                                            std::panic::AssertUnwindSafe(
+                                                                || -> Option<Value> {
+                                                                    __data_logger().debug(&format!("{}", "ZetaModoki: 壊れたファイルの退避に失敗しました"));
+                                                                    None
+                                                                },
+                                                            ),
+                                                        );
+                                                        match __h_res_8 {
+                                                            Ok(__hr) => {
+                                                                __try_ret_6 = __hr;
+                                                            }
+                                                            Err(__hp) => {
+                                                                __try_pend_7 = Some(__hp);
+                                                            }
+                                                        }
+                                                    } else {
+                                                        __try_pend_7 = Some(__payload);
+                                                    }
+                                                } else {
+                                                    __try_pend_7 = Some(__payload);
+                                                }
+                                            }
+                                        }
+                                        if let Some(__p) = __try_pend_7 {
+                                            std::panic::resume_unwind(__p);
+                                        }
+                                        if let Some(__v) = __try_ret_6 {
+                                            return Some(__v);
+                                        }
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+        data
+    }
     pub fn _write(&self, payload: String) {
         {
             let __r = if true {
@@ -380,18 +553,18 @@ impl CustomSituationStore {
     pub async fn _save(&self) -> bool {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<bool> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = __xlate_catch_future((async || -> Option<bool> {
+            let mut __try_ret_10: Option<bool> = None;
+            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_9 = __xlate_catch_future((async || -> Option<bool> {
                 let mut payload = serde_json::to_string(&self._root()).unwrap();
                 (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
                 return Some(true);
                 None
             })()).await;
-            match __try_res_0 {
+            match __try_res_9 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_10 = __r;
                     } else {
                     }
                 }
@@ -399,53 +572,47 @@ impl CustomSituationStore {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<bool> {
+                            let __h_res_12 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<bool> {
                                     __data_logger().exception(&format!(
                                         "ZetaModoki: {} への保存に失敗しました",
                                         self.path
                                     ));
                                     return Some(false);
                                     None
-                                },
-                            ));
-                            match __h_res_3 {
+                                }),
+                            );
+                            match __h_res_12 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_10 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_11 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_11 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_11 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_11 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_10 {
                 return __v;
             }
         }
         unreachable!();
     }
     pub fn list(&self, user_id: i64) -> Vec<Value> {
-        let mut entries = match &(self._root()) {
-            Some(__xlate_dict) => __get_or(
-                &__xlate_dict,
-                &format!("{}", user_id),
-                serde_json::to_value(&(vec![])).unwrap(),
-            ),
-            None => __xlate_raise(
-                "AttributeError",
-                "'NoneType' object has no attribute 'get'".to_string(),
-            ),
-        };
+        let mut entries = __get_or(
+            &self._root(),
+            &format!("{}", user_id),
+            serde_json::Value::Array(vec![]),
+        );
         {
             let __v = (entries);
             let mut __items: Vec<Value> = Vec::new();
@@ -493,10 +660,47 @@ impl CustomSituationStore {
             .next()
             .unwrap_or(())
     }
-    // UNIMPLEMENTED: function `to_persona` has unannotated parameter(s): entry (core/game/zeta/store.py:93:4)
+    pub fn to_persona(&self, entry: &Value) -> crate::core::game::zeta::common::BotPersona {
+        BotPersona::new(
+            __str_of(
+                &((entry)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()),
+            ),
+            __str_of(
+                &((entry)
+                    .get("persona")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "persona")))
+                    .clone()),
+            ),
+            __str_of(
+                &((entry)
+                    .get("situation")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "situation")))
+                    .clone()),
+            ),
+            __str_of(
+                &((entry)
+                    .get("first_message")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "first_message")))
+                    .clone()),
+            ),
+            __str_of(
+                &({
+                    let __v = (__get(&entry, "icon_url")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(DEFAULT_ICON_URL)).unwrap()
+                    }
+                }),
+            ),
+        )
+    }
     // UNIMPLEMENTED: function `_mutate` has unannotated parameter(s): fn (core/game/zeta/store.py:102:4)
-    // UNIMPLEMENTED: function `add` has unannotated parameter(s): fields (core/game/zeta/store.py:117:4)
-    // UNIMPLEMENTED: function `update` has unannotated parameter(s): fields (core/game/zeta/store.py:126:4)
+    // UNIMPLEMENTED: return type of `add` cannot be determined uniquely from its return statements (core/game/zeta/store.py:117:4)
+    // UNIMPLEMENTED: return type of `update` cannot be determined uniquely from its return statements (core/game/zeta/store.py:126:4)
     // UNIMPLEMENTED: return type of `delete` cannot be determined uniquely from its return statements (core/game/zeta/store.py:135:4)
 }
 

@@ -1446,7 +1446,7 @@ pub use crate::core::support::emojis::MUSIC;
 pub use crate::core::support::emojis::PAUSE;
 pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/playback.py:33:0)
+pub use crate::core::vc::music::music_activity::build_music_activity_snapshot;
 
 pub use crate::core::vc::music::common::*;
 

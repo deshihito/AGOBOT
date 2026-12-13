@@ -1,5 +1,18 @@
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -144,6 +157,14 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
         }
     })
     .await
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -3612,8 +3633,8 @@ impl UnoGame {
         __this.host_id = Some(host_id);
         __this.players = Vec::<serde_json::Value>::new();
         __this.hands = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.deck = Some(serde_json::to_value(&(vec![])).unwrap());
-        __this.discard_pile = Some(serde_json::to_value(&(vec![])).unwrap());
+        __this.deck = Some(serde_json::Value::Array(vec![]));
+        __this.discard_pile = Some(serde_json::Value::Array(vec![]));
         __this.current_player_idx = Some(serde_json::to_value(&(0)).unwrap());
         __this.direction = 1;
         __this.is_started = false;
@@ -3648,7 +3669,7 @@ impl UnoGame {
         )
         .collect::<Vec<_>>();
         let mut specials = vec!["Wild".to_string(), "Wild+4".to_string()];
-        self.deck = Some(serde_json::to_value(&(vec![])).unwrap());
+        self.deck = Some(serde_json::Value::Array(vec![]));
         for color in colors {
             for num in numbers {
                 let mut count = if num.as_str() == "0" { 1 } else { 2 };
@@ -3696,7 +3717,252 @@ pub fn _host_ref(host_id: Option<Value>) -> __XlateNamespace {
     ])
 }
 
-// UNIMPLEMENTED: class CardSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/uno/cog.py:174:0)
+#[derive(Clone)]
+pub struct CardSelect {
+    pub __base: __XlateSelect,
+    pub game: UnoGame,
+    pub cog: Uno,
+}
+impl CardSelect {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateSelect::new(
+                3i64,
+                None,
+                None,
+                1i64,
+                1i64,
+                false,
+                true,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            ),
+            game: UnoGame::__xlate_placeholder(),
+            cog: Uno::__xlate_placeholder(),
+        }
+    }
+    pub fn new(
+        game: UnoGame,
+        cards: Vec<Value>,
+        cog: Uno,
+        include_draw: bool,
+        page: i64,
+        pages: i64,
+        row: i64,
+    ) -> Self {
+        let __base: __XlateSelect = __XlateSelect::new(
+            3i64,
+            None,
+            None,
+            1i64,
+            1i64,
+            false,
+            true,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            None,
+            None,
+        );
+        let mut __this = Self {
+            __base,
+            game: UnoGame::__xlate_placeholder(),
+            cog: Uno::__xlate_placeholder(),
+        };
+        __this.game = game.clone();
+        __this.cog = cog.clone();
+        let mut options = cards
+            .iter()
+            .map(|card| {
+                __XlateSelectOption::new(__str_of(&(*card)), __str_of(&(*card)), None, None, false)
+            })
+            .collect::<Vec<_>>();
+        if include_draw {
+            let mut label_text: String = String::new();
+            let mut value_text: String = String::new();
+            if game.pending_draw_count > 0 {
+                label_text = format!("カードを引く (計 {} 枚)", game.pending_draw_count);
+                value_text = "DRAW_PUNISH".to_string();
+            } else {
+                label_text = ("山札から1枚引く (パス)").to_string();
+                value_text = "DRAW_PASS".to_string();
+            }
+            options.push(__XlateSelectOption::new(
+                label_text, value_text, None, None, false,
+            ));
+        }
+        let mut placeholder = "出すカードを選択してください...";
+        if pages > 1 {
+            placeholder += format!("（{}/{}）", page, pages);
+        }
+        __this.__base = {
+            let __ui_0 = Some(placeholder.to_string());
+            let __ui_1 = 1;
+            let __ui_2 = 1;
+            let __ui_3 = options.clone();
+            let __ui_4 = Some(row);
+            __XlateSelect::new(
+                3i64,
+                None,
+                __ui_0,
+                __ui_1,
+                __ui_2,
+                false,
+                true,
+                __ui_3,
+                Vec::new(),
+                Vec::new(),
+                __ui_4,
+                None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn append_option(&self, __opt: __XlateSelectOption) {
+        self.__base.append_option(__opt)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.__base.get_placeholder()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.__base.set_placeholder(__v)
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.__base.get_min_values()
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.__base.set_min_values(__v)
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.__base.get_max_values()
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.__base.set_max_values(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_required(&self) -> bool {
+        self.__base.get_required()
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.__base.set_required(__v)
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.__base.get_options()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.__base.set_options(__v)
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.__base.get_channel_types()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.__base.set_channel_types(__v)
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.__base.get_default_values()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.__base.set_default_values(__v)
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.__base.get_values()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/game/uno/cog.py:198:4)
+    pub async fn process_card_effect(&self, card: String, base_msg: String) {
+        let mut current_player_id =
+            __xlate_index(&self.game.players, self.game.current_player_idx as i64);
+        if __len(
+            &(self.game.hands)
+                .get((current_player_id).as_str().unwrap_or(""))
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", current_player_id)))
+                .clone(),
+        ) == 0
+        {
+            (self.cog.finish_game(
+                ((self.game.channel_id).unwrap()).as_i64().unwrap(),
+                (current_player_id).as_i64().unwrap(),
+            ))
+            .await;
+            return;
+        }
+        let mut next_msg = "";
+        if card.contains("Skip") {
+            let mut skipped_player =
+                __xlate_index(&self.game.players, self.game.next_turn_idx(1) as i64);
+            next_msg = format!(
+                "\n[!] <@{}> さんのターンがスキップされました！",
+                __str_of(&skipped_player)
+            );
+            self.game.advance_turn(2);
+        } else if card.contains("Reverse") {
+            if ((self.game.players).len() as i64) == 2 {
+                let mut skipped_player =
+                    __xlate_index(&self.game.players, self.game.next_turn_idx(1) as i64);
+                next_msg = format!(
+                    "\n[<->] 2人プレイのため、<@{}> さんのターンがスキップされました！",
+                    __str_of(&skipped_player)
+                );
+                self.game.advance_turn(2);
+            } else {
+                self.game.direction *= -1;
+                next_msg = "\n[<->] 順番が逆回転になりました！".to_string();
+                self.game.advance_turn(1);
+            }
+        } else if card.contains("+2") {
+            self.game.pending_draw_count += 2;
+            self.game.active_plus_type = Some(serde_json::Value::String(("+2").to_string()));
+            next_msg = format!(
+                "\n[!] ドロー累積: 計 {} 枚！ 次のプレイヤーは [+2] で対抗できます。",
+                self.game.pending_draw_count
+            );
+            self.game.advance_turn(1);
+        } else {
+            self.game.advance_turn(1);
+        }
+        let mut combined_msg = format!("{}{}", base_msg, next_msg);
+        (self.cog.send_game_panel(
+            todo!("UNIMPLEMENTED: discord transport method .get_channel() is unsupported"),
+            self.game,
+            combined_msg,
+        ))
+        .await;
+    }
+}
 
 // UNIMPLEMENTED: class WildColorView: inheritance from GamePanelView is not supported in v1 (core/game/uno/cog.py:334:0)
 
@@ -3725,9 +3991,9 @@ impl UnoDeclareView {
         __this.game = game.clone();
         __this.player_id = player_id;
         __this.declare_uno = {
-            let __ui_0 = Some("UNO!".to_string());
-            let __ui_1 = 4i64;
-            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, None, None, None)
+            let __ui_5 = Some("UNO!".to_string());
+            let __ui_6 = 4i64;
+            __XlateButton::new(__ui_6, __ui_5, false, None, None, None, None, None, None)
         };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/uno/cog.py:501:8)
         __this.__base.add_row(vec![__this.declare_uno]);
@@ -3833,17 +4099,17 @@ impl Uno {
             let mut restored: bool = false;
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_3: Option<()> = None;
-                let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_2 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_8: Option<()> = None;
+                let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_7 = __xlate_catch_future((async || -> Option<()> {
                     restored = (self._restore_session(channel_id, entry)).await;
                     None
                 })())
                 .await;
-                match __try_res_2 {
+                match __try_res_7 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_3 = __r;
+                            __try_ret_8 = __r;
                         } else {
                         }
                     }
@@ -3851,7 +4117,7 @@ impl Uno {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_5 = std::panic::catch_unwind(
+                                let __h_res_10 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         __data_logger().exception(&format!(
                                             "channel {}: UNO の復旧に失敗しました",
@@ -3861,26 +4127,26 @@ impl Uno {
                                         None
                                     }),
                                 );
-                                match __h_res_5 {
+                                match __h_res_10 {
                                     Ok(__hr) => {
-                                        __try_ret_3 = __hr;
+                                        __try_ret_8 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_4 = Some(__hp);
+                                        __try_pend_9 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_4 = Some(__payload);
+                                __try_pend_9 = Some(__payload);
                             }
                         } else {
-                            __try_pend_4 = Some(__payload);
+                            __try_pend_9 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_4 {
+                if let Some(__p) = __try_pend_9 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_3 {
+                if let Some(__v) = __try_ret_8 {
                     return;
                 }
             }
@@ -3940,17 +4206,17 @@ impl Uno {
             if game.active_panel_message {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_7: Option<()> = None;
-                    let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_6 = __xlate_catch_future((async || -> Option<()> {
+                    let mut __try_ret_12: Option<()> = None;
+                    let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_11 = __xlate_catch_future((async || -> Option<()> {
                         (game.active_panel_message.delete()).await;
                         None
                     })())
                     .await;
-                    match __try_res_6 {
+                    match __try_res_11 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_7 = __r;
+                                __try_ret_12 = __r;
                             } else {
                             }
                         }
@@ -3958,29 +4224,29 @@ impl Uno {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "discord.NotFound") {
-                                    let __h_res_9 = std::panic::catch_unwind(
+                                    let __h_res_14 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
                                     );
-                                    match __h_res_9 {
+                                    match __h_res_14 {
                                         Ok(__hr) => {
-                                            __try_ret_7 = __hr;
+                                            __try_ret_12 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_8 = Some(__hp);
+                                            __try_pend_13 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_8 = Some(__payload);
+                                    __try_pend_13 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_8 = Some(__payload);
+                                __try_pend_13 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_8 {
+                    if let Some(__p) = __try_pend_13 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_7 {
+                    if let Some(__v) = __try_ret_12 {
                         return;
                     }
                 }

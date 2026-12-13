@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 25,
- "full": 17,
+ "full": 18,
  "partial": 4,
  "unsupported": [
-  {
-   "src": "core/general/optout_ui.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): miq_get_prefs, miq_save_prefs"
-  },
   {
    "src": "core/general/optout_ui.py:20:0",
    "node": "Import",

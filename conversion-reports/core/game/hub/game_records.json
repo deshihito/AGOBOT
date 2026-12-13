@@ -2,8 +2,8 @@
  "source": "core/game/hub/game_records.py",
  "from": "python",
  "to": "rust",
- "total": 1679,
- "full": 1556,
+ "total": 1700,
+ "full": 1578,
  "partial": 98,
  "unsupported": [
   {
@@ -71,12 +71,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `record_sweeper` has unannotated parameter(s): user_id"
-  },
-  {
-   "src": "core/game/hub/game_records.py:438:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_daily_better` has unannotated parameter(s): new, old"
   },
   {
    "src": "core/game/hub/game_records.py:444:4",

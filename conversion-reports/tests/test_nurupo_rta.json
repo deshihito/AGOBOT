@@ -10,7 +10,7 @@
    "src": "tests/test_nurupo_rta.py:29:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.nurupo_rta.cog` has unresolved symbol(s): NurupoBoardView, _fmt_time, _global_pair_records, _pair_records"
+   "reason": "project import `core.game.nurupo_rta.cog` has unresolved symbol(s): NurupoBoardView, _fmt_time, _pair_records"
   },
   {
    "src": "tests/test_nurupo_rta.py:47:4",

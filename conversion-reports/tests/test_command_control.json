@@ -2,8 +2,8 @@
  "source": "tests/test_command_control.py",
  "from": "python",
  "to": "rust",
- "total": 901,
- "full": 822,
+ "total": 897,
+ "full": 824,
  "partial": 30,
  "unsupported": [
   {
@@ -214,19 +214,7 @@
    "src": "tests/test_command_control.py:279:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.bot_fixer` has unresolved symbol(s): BotFixerPanel, _actions_of_root"
-  },
-  {
-   "src": "tests/test_command_control.py:283:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_actions_of_root` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_control.py:283:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_actions_of_root` (no rule; not defined in this module)"
+   "reason": "project import `core.support.bot_fixer` has unresolved symbol(s): BotFixerPanel"
   },
   {
    "src": "tests/test_command_control.py:284:8",
@@ -239,30 +227,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_command_control.py:287:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_actions_of_root` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_control.py:290:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.bot_fixer` has unresolved symbol(s): _actions_of_root"
-  },
-  {
-   "src": "tests/test_command_control.py:292:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_actions_of_root` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_control.py:292:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_actions_of_root` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_command_control.py:294:8",

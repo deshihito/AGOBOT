@@ -1,3 +1,5 @@
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1349,7 +1351,7 @@ pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;
 pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/state.py:33:0)
+pub use crate::core::vc::music::music_activity::build_music_activity_snapshot;
 
 pub use crate::core::vc::music::common::*;
 
@@ -1382,7 +1384,9 @@ impl StateMixin {
         }
     }
     // UNIMPLEMENTED: return type of `get_state` cannot be determined uniquely from its return statements (core/vc/music/state.py:50:4)
-    // UNIMPLEMENTED: function activity_snapshot: return type annotation has no Rust equivalent in v1 (core/vc/music/state.py:102:4)
+    pub fn activity_snapshot(&self, guild_id: i64, is_playing: bool, now: Option<f64>) -> Value {
+        build_music_activity_snapshot(self.get_state(guild_id), is_playing, now)
+    }
     pub fn _reset_playback(&self, guild_id: i64) {
         let mut state = self.get_state(guild_id);
         for task_name in {

@@ -6,6 +6,15 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -141,6 +150,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_parse_int(s: &str) -> i64 {
     match s.trim().parse::<i64>() {
         Ok(v) => v,
@@ -198,9 +215,79 @@ pub fn _action_labels() -> HashMap<String, String> {
     (__global__label_cache().lock().unwrap().clone()).unwrap()
 }
 
-// UNIMPLEMENTED: function _message_only_specs: return type annotation has no Rust equivalent in v1 (core/support/bot_fixer.py:43:0)
+pub fn _message_only_specs() -> Vec<Value> {
+    crate::core::support::command_control::__data_MESSAGE_ONLY_ACTION_LABELS()
+        .as_object()
+        .unwrap()
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<(String, serde_json::Value)>>()
+        .iter()
+        .filter_map(|__comp_item| {
+            let (action_id, label) = __comp_item.clone();
+            Some(crate::core::general::action_registry::make_action(
+                "general".to_string(),
+                __xlate_index(
+                    &{
+                        let __m = 1;
+                        if __m < 0 {
+                            action_id
+                                .split(&":")
+                                .map(|__s| __s.to_string())
+                                .collect::<Vec<String>>()
+                        } else {
+                            action_id
+                                .splitn((__m + 1) as usize, &":")
+                                .map(|__s| __s.to_string())
+                                .collect::<Vec<String>>()
+                        }
+                    },
+                    1 as i64,
+                ),
+                __str_of(&(label)),
+                "message_trigger".to_string(),
+                "メッセージ発動".to_string(),
+                HashMap::from([
+                    (
+                        "description".to_string(),
+                        serde_json::Value::String(
+                            ("メッセージをきっかけに発動する機能").to_string(),
+                        ),
+                    ),
+                    (
+                        "surfaces".to_string(),
+                        serde_json::to_value(
+                            &(std::collections::HashSet::from(["panel".to_string()])
+                                .iter()
+                                .cloned()
+                                .collect::<std::collections::HashSet<_>>()),
+                        )
+                        .unwrap(),
+                    ),
+                ]),
+            ))
+        })
+        .collect::<Vec<_>>()
+}
 
-// UNIMPLEMENTED: function _actions_of_root: return type annotation has no Rust equivalent in v1 (core/support/bot_fixer.py:60:0)
+pub fn _actions_of_root(root: String) -> Vec<Value> {
+    let mut specs = crate::core::general::action_registry::default_registry()
+        .by_root(root)
+        .iter()
+        .filter(|spec| {
+            !crate::core::support::command_control::__data_SELF_ACTION_IDS().contains(&(**spec).id)
+        })
+        .map(|spec| (*spec).clone())
+        .collect::<Vec<_>>();
+    if root.as_str() == "general" {
+        specs = (specs)
+            .iter()
+            .cloned()
+            .chain((_message_only_specs()).iter().cloned())
+            .collect::<Vec<_>>();
+    }
+    specs
+}
 
 // UNIMPLEMENTED: class _ModeButton: inheritance from discord.ui.Button is not supported in v1 (core/support/bot_fixer.py:70:0)
 

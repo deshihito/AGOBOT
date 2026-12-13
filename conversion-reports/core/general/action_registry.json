@@ -2,9 +2,9 @@
  "source": "core/general/action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 1377,
- "full": 1279,
- "partial": 80,
+ "total": 1454,
+ "full": 1349,
+ "partial": 84,
  "unsupported": [
   {
    "src": "core/general/action_registry.py:184:4",
@@ -103,10 +103,28 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/general/action_registry.py:600:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_support_actions` has unannotated parameter(s): actions_by_genre"
+   "src": "core/general/action_registry.py:603:21",
+   "node": "DictComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "core/general/action_registry.py:612:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/action_registry.py:618:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
+  },
+  {
+   "src": "core/general/action_registry.py:633:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/action_registry.py:653:4",
@@ -417,12 +435,6 @@
    "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
-   "src": "core/general/action_registry.py:420:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `build_general_actions` inferred from same-module call sites/defaults: general_actions: [(&str, &[(&str, &str)])], general_genres: [(&str, (&str, &str))]"
-  },
-  {
    "src": "core/general/action_registry.py:423:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -513,12 +525,6 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
-   "src": "core/general/action_registry.py:581:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `build_game_actions` inferred from same-module call sites/defaults: game_order: [&str], game_guides: Value"
-  },
-  {
    "src": "core/general/action_registry.py:583:12",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -535,6 +541,42 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/action_registry.py:610:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/action_registry.py:617:33",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:617:43",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:624:33",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:624:43",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/action_registry.py:628:38",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": ":0:0",

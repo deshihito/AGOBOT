@@ -5893,7 +5893,8 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 pub use crate::core::support::sns::parse_youtube_feed;
 pub use crate::core::support::sns::sns_youtube_kind_allowed;
 pub use crate::core::support::sns::SnsItem;
-// UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): SnsNotifyMessage, get_sns_settings (tests/test_sns_live.py:12:0)
+pub use crate::core::support::sns::SnsNotifyMessage;
+// UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): get_sns_settings (tests/test_sns_live.py:12:0)
 
 pub const FEED_TEMPLATE: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:yt=\"http://www.youtube.com/xml/schemas/2015\" xmlns:media=\"http://search.yahoo.com/mrss/\">\n  <title>テストチャンネル</title>\n  <author><name>テストチャンネル</name></author>\n  {entries}\n</feed>\n";
 
@@ -6431,7 +6432,7 @@ impl LiveMessageTest {
             { None },
             (),
         );
-        let mut view = SnsNotifyMessage(sub, item, 777);
+        let mut view = SnsNotifyMessage::new(sub, item, Some(777));
         let mut texts = self._texts(view);
         __xlate_assert_true(
             __xlate_py_builtin(
@@ -6492,7 +6493,7 @@ impl LiveMessageTest {
             { None },
             (),
         );
-        let mut view = SnsNotifyMessage(sub, item, ());
+        let mut view = SnsNotifyMessage::new(sub, item, { None });
         let mut texts = self._texts(view);
         __xlate_assert_true(
             __xlate_py_builtin(

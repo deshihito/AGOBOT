@@ -2997,7 +2997,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         });
         let mut __items: Vec<Value> = Vec::new();
@@ -3244,7 +3244,7 @@ impl PollVoteSelect {
                         if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
-                            serde_json::to_value(&(vec![])).unwrap()
+                            serde_json::Value::Array(vec![])
                         }
                     });
                     let mut __items: Vec<Value> = Vec::new();
@@ -3837,10 +3837,13 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, values: Vec
         .map(|(_, v)| v.clone())
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if message.is_none() {
-        return (interaction
-            .get_attr("response")
-            .send_message("投票メッセージを取得できませんでした。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("投票メッセージを取得できませんでした。"))
+            .await;
+            return;
+        }
     }
     let mut user_id = interaction.get_attr("user").id;
     let mut cooldown_key = (message.id, user_id);
@@ -3855,10 +3858,13 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, values: Vec
             .unwrap_or(0.0)
         < VOTE_COOLDOWN
     {
-        return (interaction
-            .get_attr("response")
-            .send_message("少し待ってから投票してください。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("少し待ってから投票してください。"))
+            .await;
+            return;
+        }
     }
     {
         let __k = cooldown_key;
@@ -3877,26 +3883,35 @@ pub async fn handle_close(cog: &Value, interaction: __XlateNamespace) {
         .map(|(_, v)| v.clone())
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if message.is_none() {
-        return (interaction
-            .get_attr("response")
-            .send_message("投票メッセージを取得できませんでした。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("投票メッセージを取得できませんでした。"))
+            .await;
+            return;
+        }
     }
     (interaction.get_attr("response").defer()).await;
     let mut changed = false;
     let mut edited = false;
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/polls.py:383:4)
     if !(edited) {
-        return (interaction.get_attr("followup").send(
-            "締め切りは保存しましたが、表示を更新できませんでした。もう一度押してください。",
-        ))
-        .await;
+        {
+            let _ = (interaction.get_attr("followup").send(
+                "締め切りは保存しましたが、表示を更新できませんでした。もう一度押してください。",
+            ))
+            .await;
+            return;
+        }
     }
     if changed {
-        return (interaction
-            .get_attr("followup")
-            .send("投票を締め切りました。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("followup")
+                .send("投票を締め切りました。"))
+            .await;
+            return;
+        }
     }
 }
 
@@ -3908,10 +3923,13 @@ pub async fn handle_refresh(cog: &Value, interaction: __XlateNamespace) {
         .map(|(_, v)| v.clone())
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if message.is_none() {
-        return (interaction
-            .get_attr("response")
-            .send_message("投票メッセージを取得できませんでした。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("投票メッセージを取得できませんでした。"))
+            .await;
+            return;
+        }
     }
     let mut now = __xlate_monotonic();
     if now
@@ -3924,10 +3942,13 @@ pub async fn handle_refresh(cog: &Value, interaction: __XlateNamespace) {
             .unwrap_or(0.0)
         < REFRESH_COOLDOWN
     {
-        return (interaction
-            .get_attr("response")
-            .send_message("少し待ってから更新してください。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("少し待ってから更新してください。"))
+            .await;
+            return;
+        }
     }
     {
         let __k = message.id;

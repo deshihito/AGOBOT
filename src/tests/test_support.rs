@@ -5869,13 +5869,14 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // from unittest.mock import AsyncMock, patch (mapped)
 
+pub use crate::core::support::autoreact::AutoReactSettingsView;
 pub use crate::core::support::common::AUTO_REACT_SECTION;
 pub use crate::core::support::common::BINJOU_SECTION;
 pub use crate::core::support::common::MESSAGE_LOG_SECTION;
 pub use crate::core::support::common::MODERATION_LOG_SECTION;
 pub use crate::core::support::common::THINKING_SECTION;
 pub use crate::core::support::common::VC_LOG_SECTION;
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, AutoReactSettingsView, EmojiBinjouView, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, get_activity_log_settings, get_binjou_settings, get_vc_log_settings (tests/test_support.py:6:0)
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, EmojiBinjouView, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, get_activity_log_settings, get_binjou_settings, get_vc_log_settings (tests/test_support.py:6:0)
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeRole {
@@ -6798,7 +6799,7 @@ impl SupportAutoReactTest {
             None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut view = AutoReactSettingsView(serde_json::Value::Object(
+        let mut view = AutoReactSettingsView::new(serde_json::Value::Object(
             vec![(
                 ("channels").to_string(),
                 (serde_json::Value::Object(

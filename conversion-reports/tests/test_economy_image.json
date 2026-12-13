@@ -2,8 +2,8 @@
  "source": "tests/test_economy_image.py",
  "from": "python",
  "to": "rust",
- "total": 809,
- "full": 710,
+ "total": 895,
+ "full": 798,
  "partial": 51,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_economy_image.py:95:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _status: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "tests/test_economy_image.py:116:26",
@@ -269,12 +263,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:269:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_snapshot` return type annotation has no Rust equivalent"
   },
   {
    "src": "tests/test_economy_image.py:285:8",

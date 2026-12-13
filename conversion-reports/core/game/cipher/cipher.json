@@ -2,9 +2,9 @@
  "source": "core/game/cipher/cipher.py",
  "from": "python",
  "to": "rust",
- "total": 564,
- "full": 540,
- "partial": 18,
+ "total": 665,
+ "full": 641,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/game/cipher/cipher.py:42:0",
@@ -35,12 +35,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `submit_decode` has unannotated parameter `code`"
-  },
-  {
-   "src": "core/game/cipher/cipher.py:143:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `resolve_round` return type annotation has no Rust equivalent"
   }
  ],
  "partial_notes": [
@@ -115,6 +109,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:148:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/cipher/cipher.py:171:15",

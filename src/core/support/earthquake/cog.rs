@@ -2167,13 +2167,13 @@ impl EarthquakeCog {
         let mut now =
             __XlateDatetime::now(Some(crate::core::support::earthquake::feed::__data_JST()));
         let mut state = crate::core::support::earthquake::feed::prune_state(
-            self.posted.load(),
+            &(self.posted.load()),
             now,
             timedelta(),
         );
         let (mut posts, mut new_state) = crate::core::support::earthquake::feed::plan_posts(
             events,
-            state,
+            &(state),
             now,
             !(self._baseline_done),
             timedelta(),

@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -5778,10 +5776,10 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
+pub use crate::core::game::justone::justone::eliminate_duplicates;
 pub use crate::core::game::justone::justone::normalize;
 pub use crate::core::game::justone::justone::JustOneSession;
 pub use crate::core::game::justone::justone::WORDS;
-// UNIMPLEMENTED: project import `core.game.justone.justone` has unresolved symbol(s): eliminate_duplicates (tests/test_justone.py:4:0)
 
 pub struct JustOneBankTest {
     pub __base: __XlateTestCase,
@@ -5917,12 +5915,16 @@ impl EliminateTest {
         __errs
     }
     pub fn test_duplicates_removed(&mut self) {
-        let (mut kept, mut removed) = eliminate_duplicates(HashMap::from([
-            (1, ("海").to_string()),
-            (2, ("海").to_string()),
-            (3, ("青い").to_string()),
-            (4, ("波").to_string()),
-        ]));
+        let (mut kept, mut removed) = eliminate_duplicates(serde_json::Value::Object(
+            vec![
+                ((1).to_string(), serde_json::to_value(&("海")).unwrap()),
+                ((2).to_string(), serde_json::to_value(&("海")).unwrap()),
+                ((3).to_string(), serde_json::to_value(&("青い")).unwrap()),
+                ((4).to_string(), serde_json::to_value(&("波")).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         __xlate_assert_eq(
             __xlate_py_set_of(__xlate_py_method(
                 __xlate_py_from_json(&(kept)),
@@ -5949,10 +5951,14 @@ impl EliminateTest {
         );
     }
     pub fn test_fullwidth_duplicate_removed(&mut self) {
-        let (mut kept, _) = eliminate_duplicates(HashMap::from([
-            (1, ("abc").to_string()),
-            (2, ("ＡＢＣ").to_string()),
-        ]));
+        let (mut kept, _) = eliminate_duplicates(serde_json::Value::Object(
+            vec![
+                ((1).to_string(), serde_json::to_value(&("abc")).unwrap()),
+                ((2).to_string(), serde_json::to_value(&("ＡＢＣ")).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         __xlate_assert_eq(
             __xlate_py_from_json(&(kept)),
             __XlatePyVal::Dict(vec![]),

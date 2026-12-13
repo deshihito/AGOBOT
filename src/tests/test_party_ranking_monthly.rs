@@ -5916,13 +5916,7 @@ impl MonthlyRankingTest {
             __XlatePyVal::List(
                 (rows)
                     .iter()
-                    .map(|__pyv_2| {
-                        let __pyt_3 = (__pyv_2);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_3.0)),
-                            __xlate_py_from_json((&__pyt_3.1)),
-                        ])
-                    })
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -5947,13 +5941,7 @@ impl MonthlyRankingTest {
             __XlatePyVal::List(
                 ((self.ranking.monthly_top(100, 10, ())).await)
                     .iter()
-                    .map(|__pyv_6| {
-                        let __pyt_7 = (__pyv_6);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_7.0)),
-                            __xlate_py_from_json((&__pyt_7.1)),
-                        ])
-                    })
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
@@ -5967,13 +5955,7 @@ impl MonthlyRankingTest {
             __XlatePyVal::List(
                 ((self.ranking.monthly_top(200, 10, ())).await)
                     .iter()
-                    .map(|__pyv_10| {
-                        let __pyt_11 = (__pyv_10);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_11.0)),
-                            __xlate_py_from_json((&__pyt_11.1)),
-                        ])
-                    })
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
@@ -5990,13 +5972,7 @@ impl MonthlyRankingTest {
             __XlatePyVal::List(
                 ((self.ranking.monthly_top(100, 10, "1999-01".to_string())).await)
                     .iter()
-                    .map(|__pyv_14| {
-                        let __pyt_15 = (__pyv_14);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_15.0)),
-                            __xlate_py_from_json((&__pyt_15.1)),
-                        ])
-                    })
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6010,13 +5986,7 @@ impl MonthlyRankingTest {
             __XlatePyVal::List(
                 ((self.ranking.monthly_top(100, 10, ())).await)
                     .iter()
-                    .map(|__pyv_18| {
-                        let __pyt_19 = (__pyv_18);
-                        __XlatePyVal::Tuple(vec![
-                            __xlate_py_from_json((&__pyt_19.0)),
-                            __xlate_py_from_json((&__pyt_19.1)),
-                        ])
-                    })
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6035,13 +6005,7 @@ impl MonthlyRankingTest {
                 vec![__XlatePyVal::List(
                     (rows)
                         .iter()
-                        .map(|__pyv_24| {
-                            let __pyt_25 = (__pyv_24);
-                            __XlatePyVal::Tuple(vec![
-                                __xlate_py_from_json((&__pyt_25.0)),
-                                __xlate_py_from_json((&__pyt_25.1)),
-                            ])
-                        })
+                        .map(|__pyv_12| __xlate_py_from_json((__pyv_12)))
                         .collect(),
                 )],
             ),

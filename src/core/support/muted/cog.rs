@@ -1237,7 +1237,7 @@ impl Muted {
         };
         __this.mute_tasks = serde_json::Value::Object(vec![].into_iter().collect());
         __this.admin_roles = serde_json::Value::Object(vec![].into_iter().collect());
-        __this._apply(__this.store.load_local(), true);
+        __this._apply(&(__this.store.load_local()), true);
         __this.embed_color = 16777215;
         __this.check_mute_expiry.start();
         __this
@@ -1254,8 +1254,67 @@ impl Muted {
     pub fn cog_unload(&self) {
         self.check_mute_expiry.cancel();
     }
-    // UNIMPLEMENTED: function `_apply` has unannotated parameter(s): data (core/support/muted/cog.py:54:4)
-    // UNIMPLEMENTED: function guild_value: return type annotation has no Rust equivalent in v1 (core/support/muted/cog.py:69:4)
+    pub fn _apply(&self, data: &Value, replace: bool) {
+        if replace {
+            self.mute_tasks.clear();
+            self.admin_roles.clear();
+        }
+        for (key, value) in data.as_object().unwrap().iter() {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/muted/cog.py:59:12)
+            let (mut mutes, mut role_id) = parse_guild(value);
+            for (user_id, expire) in mutes.iter() {
+                self.mute_tasks.insert((guild_id, user_id), expire);
+            }
+            if role_id.is_some() {
+                self.admin_roles.insert(guild_id, role_id.unwrap());
+            }
+        }
+    }
+    pub fn guild_value(&self, guild_id: i64) -> Value {
+        let mut mutes = serde_json::Value::Object(
+            {
+                let mut __v = self
+                    .mute_tasks
+                    .iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<_>>()
+                    .clone();
+                __v.sort();
+                if false {
+                    __v.reverse();
+                }
+                __v
+            }
+            .iter()
+            .filter_map(|__comp_item| {
+                let ((gid, uid), expire) = __comp_item.clone();
+                if gid == guild_id {
+                    Some((
+                        format!("{}", uid),
+                        serde_json::to_value(&(expire.isoformat())).unwrap(),
+                    ))
+                } else {
+                    None
+                }
+            })
+            .collect::<serde_json::Map<_, _>>(),
+        );
+        let mut value = serde_json::Value::Object(vec![].into_iter().collect());
+        if __truthy(&(mutes)) {
+            value["mutes"] = serde_json::to_value(&(mutes)).unwrap();
+        }
+        if self.admin_roles.contains_key(&guild_id) {
+            value["admin_role_id"] = serde_json::to_value(
+                &(self
+                    .admin_roles
+                    .get(&guild_id)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", guild_id)))
+                    .clone()),
+            )
+            .unwrap();
+        }
+        value
+    }
     pub async fn save(&self, guild_id: i64) {
         let mut value = self.guild_value(guild_id);
         if __truthy(&(value)) {
@@ -1352,14 +1411,14 @@ impl Muted {
         for gid in local_guilds - remote_guilds {
             local_only_values[gid] = serde_json::to_value(&(self.guild_value(gid))).unwrap();
         }
-        self._apply(remote, true);
+        self._apply(&(remote), true);
         for (gid, value) in local_only_values.as_object().unwrap().iter() {
             self._apply(
-                serde_json::Value::Object(
+                &(serde_json::Value::Object(
                     vec![((format!("{}", gid)).to_string(), (value).clone())]
                         .into_iter()
                         .collect(),
-                ),
+                )),
                 false,
             );
             (self.save(gid)).await;

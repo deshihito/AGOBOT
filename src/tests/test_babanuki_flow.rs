@@ -4,6 +4,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
@@ -11,6 +13,14 @@ fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
         .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -6679,13 +6689,41 @@ impl LogicTest {
     pub fn test_deck(&mut self) {
         let mut deck = crate::core::game::babanuki::cog::make_deck();
         __xlate_assert_eq(
-            __XlatePyVal::Int(((deck).len() as i64) as i128),
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::List(
+                    (deck)
+                        .iter()
+                        .map(|__pyv_2| __xlate_py_from_json((__pyv_2)))
+                        .collect(),
+                )],
+            ),
             __XlatePyVal::Int((53) as i128),
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("S10").to_string()),
+            __XlatePyVal::List(
+                (deck)
+                    .iter()
+                    .map(|__pyv_4| __xlate_py_from_json((__pyv_4)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("JOKER").to_string()),
+            __XlatePyVal::List(
+                (deck)
+                    .iter()
+                    .map(|__pyv_6| __xlate_py_from_json((__pyv_6)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::game::babanuki::cog::rank("H10".to_string())).to_string(),
@@ -6705,19 +6743,19 @@ impl LogicTest {
     }
     pub fn test_discard_pairs(&mut self) {
         let (mut rest, mut pairs) = crate::core::game::babanuki::cog::discard_pairs(vec![
-            "S5".to_string(),
-            "H5".to_string(),
-            "D5".to_string(),
-            "CK".to_string(),
-            "JOKER".to_string(),
-            "SK".to_string(),
-            "H2".to_string(),
+            serde_json::Value::String(("S5").to_string()),
+            serde_json::Value::String(("H5").to_string()),
+            serde_json::Value::String(("D5").to_string()),
+            serde_json::Value::String(("CK").to_string()),
+            serde_json::Value::String(("JOKER").to_string()),
+            serde_json::Value::String(("SK").to_string()),
+            serde_json::Value::String(("H2").to_string()),
         ]);
         __xlate_assert_eq(
             __xlate_py_sorted_of(__XlatePyVal::List(
                 (rest)
                     .iter()
-                    .map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string()))
+                    .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
                     .collect(),
             )),
             __XlatePyVal::List(vec![
@@ -6732,7 +6770,7 @@ impl LogicTest {
             __XlatePyVal::List(
                 (pairs)
                     .iter()
-                    .map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string()))
+                    .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -6749,17 +6787,17 @@ impl LogicTest {
             None,
         );
         let (mut rest, mut pairs) = crate::core::game::babanuki::cog::discard_pairs(vec![
-            "S5".to_string(),
-            "H5".to_string(),
-            "D5".to_string(),
-            "C5".to_string(),
+            serde_json::Value::String(("S5").to_string()),
+            serde_json::Value::String(("H5").to_string()),
+            serde_json::Value::String(("D5").to_string()),
+            serde_json::Value::String(("C5").to_string()),
         ]);
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::List(
                     (rest)
                         .iter()
-                        .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
+                        .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
                         .collect(),
                 ),
                 __xlate_py_builtin(
@@ -6767,7 +6805,7 @@ impl LogicTest {
                     vec![__XlatePyVal::List(
                         (pairs)
                             .iter()
-                            .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                            .map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string()))
                             .collect(),
                     )],
                 ),
@@ -6791,10 +6829,18 @@ impl LogicTest {
                     __xlate_py_builtin(
                         "sum",
                         vec![__XlatePyVal::List(
-                            ((g.hands.values().into_iter().map(|h| ((h).len() as i64)))
-                                .collect::<Vec<_>>())
+                            ((g.hands
+                                .as_object()
+                                .unwrap()
+                                .values()
+                                .cloned()
+                                .collect::<Vec<serde_json::Value>>()
+                                .iter()
+                                .cloned()
+                                .map(|h| __len(&h)))
+                            .collect::<Vec<_>>())
                             .iter()
-                            .map(|__pyv_15| __XlatePyVal::Int((*(__pyv_15)) as i128))
+                            .map(|__pyv_22| __XlatePyVal::Int((*(__pyv_22)) as i128))
                             .collect(),
                         )],
                     ),
@@ -6804,9 +6850,9 @@ impl LogicTest {
                 self.__base.long_message,
                 None,
             );
-            for h in g.hands.values() {
+            for h in g.hands.as_object().unwrap().values() {
                 __xlate_assert_cmp(
-                    __XlatePyVal::Int(((h).len() as i64) as i128),
+                    __xlate_py_builtin("len", vec![__xlate_py_from_json((h))]),
                     __XlatePyVal::Int((14) as i128),
                     "less_equal",
                     self.__base.long_message,
@@ -6816,15 +6862,30 @@ impl LogicTest {
                     __xlate_py_builtin(
                         "len",
                         vec![__XlatePyVal::Set(
-                            (h.into_iter()
-                                .map(|c| crate::core::game::babanuki::cog::rank(c))
-                                .collect::<std::collections::HashSet<_>>())
+                            ({
+                                let __v = (h);
+                                let mut __items: Vec<Value> = Vec::new();
+                                if let Some(__o) = __v.as_object() {
+                                    __items =
+                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                                } else if let Some(__a) = __v.as_array() {
+                                    __items = __a.clone();
+                                } else if let Some(__s) = __v.as_str() {
+                                    __items = __s
+                                        .chars()
+                                        .map(|__c| Value::String(__c.to_string()))
+                                        .collect();
+                                }
+                                __items.into_iter()
+                            }
+                            .map(|c| crate::core::game::babanuki::cog::rank(__str_of(&(c))))
+                            .collect::<std::collections::HashSet<_>>())
                             .iter()
-                            .map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string()))
+                            .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
                             .collect(),
                         )],
                     ),
-                    __XlatePyVal::Int(((h).len() as i64) as i128),
+                    __xlate_py_builtin("len", vec![__xlate_py_from_json((h))]),
                     self.__base.long_message,
                     None,
                 );
@@ -6845,7 +6906,7 @@ impl LogicTest {
         );
         __xlate_assert_eq(
             match &(g.target_of(1)) {
-                Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
+                Some(__pyv_27) => __xlate_py_from_json((__pyv_27)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((2) as i128),
@@ -6854,7 +6915,13 @@ impl LogicTest {
         );
         let (mut card, mut pairs) = g.draw(
             1,
-            g.hands[2 as usize].index("H5"),
+            (g.hands)
+                .get((2) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()
+                .index("H5"),
             __XlateRandom::new_seeded(0),
         );
         __xlate_assert_eq(
@@ -6863,7 +6930,7 @@ impl LogicTest {
                 __XlatePyVal::List(
                     (pairs)
                         .iter()
-                        .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
+                        .map(|__pyv_30| __XlatePyVal::Str((__pyv_30).to_string()))
                         .collect(),
                 ),
             ]),
@@ -6881,7 +6948,7 @@ impl LogicTest {
             __XlatePyVal::List(
                 (g.finished)
                     .iter()
-                    .map(|__pyv_25| __xlate_py_from_json((__pyv_25)))
+                    .map(|__pyv_32| __xlate_py_from_json((__pyv_32)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
@@ -6893,7 +6960,7 @@ impl LogicTest {
         );
         __xlate_assert_eq(
             match &(g.target_of(2)) {
-                Some(__pyv_27) => __xlate_py_from_json((__pyv_27)),
+                Some(__pyv_34) => __xlate_py_from_json((__pyv_34)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((3) as i128),
@@ -6905,7 +6972,7 @@ impl LogicTest {
             __XlatePyVal::List(
                 (g.finished)
                     .iter()
-                    .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
+                    .map(|__pyv_36| __xlate_py_from_json((__pyv_36)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -6919,7 +6986,7 @@ impl LogicTest {
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Str((g.phase).to_string()),
                 match &(g.loser) {
-                    Some(__pyv_32) => __xlate_py_from_json((__pyv_32)),
+                    Some(__pyv_39) => __xlate_py_from_json((__pyv_39)),
                     None => __XlatePyVal::Null,
                 },
             ]),
@@ -6942,41 +7009,41 @@ impl LogicTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("babanuki").to_string()),
             {
-                let __pyt_34 = (crate::core::game::hub::party_ranking::KNOWN_GAMES).clone();
+                let __pyt_41 = (crate::core::game::hub::party_ranking::KNOWN_GAMES).clone();
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_34.0).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.1).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.2).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.3).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.4).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.5).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.6).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.7).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.8).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.9).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.10).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.11).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.12).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.13).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.14).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.15).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.16).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.17).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.18).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.19).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.20).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.21).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.22).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.23).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.24).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.25).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.26).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.27).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.28).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.29).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.30).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.31).to_string()),
-                    __XlatePyVal::Str((&__pyt_34.32).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.18).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.19).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.20).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.21).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.22).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.23).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.24).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.25).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.26).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.27).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.28).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.29).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.30).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.31).to_string()),
+                    __XlatePyVal::Str((&__pyt_41.32).to_string()),
                 ])
             },
             self.__base.long_message,
@@ -6995,13 +7062,13 @@ impl LogicTest {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "babanuki")))
                 .clone(),
             ))) {
-                Some(__pyv_36) => __XlatePyVal::Repr(
+                Some(__pyv_43) => __XlatePyVal::Repr(
                     format!(
                         "<re.Match object; span=({}, {}), match={}>",
-                        (__pyv_36).start,
-                        (__pyv_36).end,
+                        (__pyv_43).start,
+                        (__pyv_43).end,
                         __xlate_py_str_repr(
-                            (__pyv_36)
+                            (__pyv_43)
                                 .groups
                                 .first()
                                 .cloned()
@@ -7263,7 +7330,7 @@ impl BabanukiFlowTest {
                 vec![__XlatePyVal::List(
                     ((texts.into_iter().map(|t| t.contains(&"放置したため"))).collect::<Vec<_>>())
                         .iter()
-                        .map(|__pyv_41| __XlatePyVal::Bool(*(__pyv_41)))
+                        .map(|__pyv_48| __XlatePyVal::Bool(*(__pyv_48)))
                         .collect(),
                 )],
             ),
@@ -7298,7 +7365,7 @@ impl BabanukiFlowTest {
                 vec![__XlatePyVal::List(
                     ((texts.into_iter().map(|t| t.contains(&"ランダムに"))).collect::<Vec<_>>())
                         .iter()
-                        .map(|__pyv_44| __XlatePyVal::Bool(*(__pyv_44)))
+                        .map(|__pyv_51| __XlatePyVal::Bool(*(__pyv_51)))
                         .collect(),
                 )],
             ),

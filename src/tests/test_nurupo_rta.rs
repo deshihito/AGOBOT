@@ -8698,12 +8698,13 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `core.game.nurupo_rta` resolved via crate::
 
+pub use crate::core::game::nurupo_rta::cog::_global_pair_records;
 pub use crate::core::game::nurupo_rta::cog::_rank_of;
 pub use crate::core::game::nurupo_rta::cog::is_ga;
 pub use crate::core::game::nurupo_rta::cog::is_nurupo;
 pub use crate::core::game::nurupo_rta::cog::NurupoRta;
 pub use crate::core::game::nurupo_rta::cog::PendingNurupo;
-// UNIMPLEMENTED: project import `core.game.nurupo_rta.cog` has unresolved symbol(s): NurupoBoardView, _fmt_time, _global_pair_records, _pair_records (tests/test_nurupo_rta.py:29:0)
+// UNIMPLEMENTED: project import `core.game.nurupo_rta.cog` has unresolved symbol(s): NurupoBoardView, _fmt_time, _pair_records (tests/test_nurupo_rta.py:29:0)
 
 pub fn __data_SECTION() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
@@ -8758,7 +8759,7 @@ impl FakeStore {
         __this
     }
     pub async fn ensure_loaded(&mut self) {
-        ()
+        let _ = ();
     }
     pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `guild_id`")
@@ -9357,7 +9358,7 @@ impl PairAggregationTest {
             .into_iter()
             .collect(),
         );
-        let mut rows = _global_pair_records(all_settings, false);
+        let mut rows = _global_pair_records(&(all_settings), false);
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (rows

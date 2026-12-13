@@ -1682,7 +1682,7 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
-                    serde_json::to_value(&(vec![])).unwrap()
+                    serde_json::Value::Array(vec![])
                 }
             });
             let mut __items: Vec<Value> = Vec::new();

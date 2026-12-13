@@ -5,8 +5,6 @@
 
 use std::collections::HashMap;
 
-use std::collections::HashSet;
-
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -6698,7 +6696,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.tick(GRACE_SECONDS - 0.1))
                     .iter()
-                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6891,7 +6889,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.tick(WINDOW_SECONDS * 2.0 - 0.1))
                     .iter()
-                    .map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string()))
+                    .map(|__pyv_34| __xlate_py_from_json((__pyv_34)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6933,7 +6931,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(1, 2, 3.0))
                     .iter()
-                    .map(|__pyv_39| __XlatePyVal::Str((__pyv_39).to_string()))
+                    .map(|__pyv_39| __xlate_py_from_json((__pyv_39)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6944,7 +6942,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(99, 2, 3.0))
                     .iter()
-                    .map(|__pyv_41| __XlatePyVal::Str((__pyv_41).to_string()))
+                    .map(|__pyv_41| __xlate_py_from_json((__pyv_41)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6956,7 +6954,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(2, 2, 3.5))
                     .iter()
-                    .map(|__pyv_43| __XlatePyVal::Str((__pyv_43).to_string()))
+                    .map(|__pyv_43| __xlate_py_from_json((__pyv_43)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6968,7 +6966,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(3, 2, 99.0))
                     .iter()
-                    .map(|__pyv_45| __XlatePyVal::Str((__pyv_45).to_string()))
+                    .map(|__pyv_45| __xlate_py_from_json((__pyv_45)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6983,7 +6981,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(1, 1, 0.5))
                     .iter()
-                    .map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string()))
+                    .map(|__pyv_47| __xlate_py_from_json((__pyv_47)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6994,7 +6992,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(1, 2, 0.5))
                     .iter()
-                    .map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string()))
+                    .map(|__pyv_49| __xlate_py_from_json((__pyv_49)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7161,10 +7159,12 @@ impl MatchOutcomeTest {
             None,
         );
         __xlate_assert_eq(
-            match &(s.champions) {
-                Some(__pyv_64) => __xlate_py_from_json((__pyv_64)),
-                None => __XlatePyVal::Null,
-            },
+            __XlatePyVal::List(
+                (s.champions)
+                    .iter()
+                    .map(|__pyv_64| __xlate_py_from_json((__pyv_64)))
+                    .collect(),
+            ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((3) as i128)]),
             self.__base.long_message,
             None,
@@ -7206,10 +7206,12 @@ impl MatchOutcomeTest {
         );
         __xlate_assert_true(__XlatePyVal::Bool((s.draw)), self.__base.long_message, None);
         __xlate_assert_eq(
-            match &(s.champions) {
-                Some(__pyv_68) => __xlate_py_from_json((__pyv_68)),
-                None => __XlatePyVal::Null,
-            },
+            __XlatePyVal::List(
+                (s.champions)
+                    .iter()
+                    .map(|__pyv_68| __xlate_py_from_json((__pyv_68)))
+                    .collect(),
+            ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
             None,
@@ -7238,10 +7240,12 @@ impl MatchOutcomeTest {
             None,
         );
         __xlate_assert_eq(
-            match &(s.champions) {
-                Some(__pyv_70) => __xlate_py_from_json((__pyv_70)),
-                None => __XlatePyVal::Null,
-            },
+            __XlatePyVal::List(
+                (s.champions)
+                    .iter()
+                    .map(|__pyv_70| __xlate_py_from_json((__pyv_70)))
+                    .collect(),
+            ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
             self.__base.long_message,
             None,
@@ -7259,10 +7263,12 @@ impl MatchOutcomeTest {
             None,
         );
         __xlate_assert_eq(
-            __xlate_py_sorted_of(match &(s.champions) {
-                Some(__pyv_73) => __xlate_py_from_json((__pyv_73)),
-                None => __XlatePyVal::Null,
-            }),
+            __xlate_py_sorted_of(__XlatePyVal::List(
+                (s.champions)
+                    .iter()
+                    .map(|__pyv_73| __xlate_py_from_json((__pyv_73)))
+                    .collect(),
+            )),
             __XlatePyVal::List(vec![
                 __XlatePyVal::Int((1) as i128),
                 __XlatePyVal::Int((2) as i128),
@@ -7323,17 +7329,32 @@ impl CpuTest {
         let mut s = make_session((1, 2, 3), std::collections::HashSet::from([2, 3]), 5, 0.0);
         let mut due = s.due_cpu(1000.0);
         __xlate_assert_true(
-            __XlatePyVal::Bool(
-                (due.into_iter()
-                    .copied()
-                    .collect::<std::collections::HashSet<_>>()
-                    <= std::collections::HashSet::from([2, 3])),
-            ),
+            __XlatePyVal::Bool({
+                let __pyc_78 = __xlate_py_set_of(__XlatePyVal::List(
+                    (due)
+                        .iter()
+                        .map(|__pyv_77| __xlate_py_from_json((__pyv_77)))
+                        .collect(),
+                ));
+                let __pyc_79 = __XlatePyVal::Set(vec![
+                    __XlatePyVal::Int((2) as i128),
+                    __XlatePyVal::Int((3) as i128),
+                ]);
+                __xlate_py_compare("<=", &__pyc_78, &__pyc_79)
+            }),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (s.due_cpu(1000.0))
+                    .iter()
+                    .map(|__pyv_81| __xlate_py_from_json((__pyv_81)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_cpu_number_mostly_target(&mut self) {
@@ -7391,25 +7412,29 @@ impl CpuTest {
         );
         if !(s.draw) {
             __xlate_assert_true(
-                match &(s.champions) {
-                    Some(__pyv_75) => __xlate_py_from_json((__pyv_75)),
-                    None => __XlatePyVal::Null,
-                },
+                __XlatePyVal::List(
+                    (s.champions)
+                        .iter()
+                        .map(|__pyv_83| __xlate_py_from_json((__pyv_83)))
+                        .collect(),
+                ),
                 self.__base.long_message,
                 None,
             );
             __xlate_assert_true(
                 __XlatePyVal::Bool({
-                    let __pyc_80 = __xlate_py_set_of(match &(s.champions) {
-                        Some(__pyv_79) => __xlate_py_from_json((__pyv_79)),
-                        None => __XlatePyVal::Null,
-                    });
-                    let __pyc_81 = __XlatePyVal::Set(vec![
+                    let __pyc_88 = __xlate_py_set_of(__XlatePyVal::List(
+                        (s.champions)
+                            .iter()
+                            .map(|__pyv_87| __xlate_py_from_json((__pyv_87)))
+                            .collect(),
+                    ));
+                    let __pyc_89 = __XlatePyVal::Set(vec![
                         __XlatePyVal::Int((1) as i128),
                         __XlatePyVal::Int((2) as i128),
                         __XlatePyVal::Int((3) as i128),
                     ]);
-                    __xlate_py_compare("<=", &__pyc_80, &__pyc_81)
+                    __xlate_py_compare("<=", &__pyc_88, &__pyc_89)
                 }),
                 self.__base.long_message,
                 None,
@@ -7668,7 +7693,7 @@ impl CogMessageTest {
             __XlatePyVal::List(
                 (message.reactions)
                     .iter()
-                    .map(|__pyv_83| __XlatePyVal::Str((__pyv_83).to_string()))
+                    .map(|__pyv_91| __XlatePyVal::Str((__pyv_91).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("🌱").to_string())]),
@@ -7678,7 +7703,7 @@ impl CogMessageTest {
         {
             let __v = __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_86) => __xlate_py_from_json((__pyv_86)),
+                    Some(__pyv_94) => __xlate_py_from_json((__pyv_94)),
                     None => __XlatePyVal::Null,
                 },
                 "pending",
@@ -7698,7 +7723,7 @@ impl CogMessageTest {
             __XlatePyVal::List(
                 (message.reactions)
                     .iter()
-                    .map(|__pyv_88| __XlatePyVal::Str((__pyv_88).to_string()))
+                    .map(|__pyv_96| __XlatePyVal::Str((__pyv_96).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7708,7 +7733,7 @@ impl CogMessageTest {
         {
             let __v = __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_91) => __xlate_py_from_json((__pyv_91)),
+                    Some(__pyv_99) => __xlate_py_from_json((__pyv_99)),
                     None => __XlatePyVal::Null,
                 },
                 "pending",
@@ -7739,7 +7764,7 @@ impl CogMessageTest {
         {
             let __v = __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_94) => __xlate_py_from_json((__pyv_94)),
+                    Some(__pyv_102) => __xlate_py_from_json((__pyv_102)),
                     None => __XlatePyVal::Null,
                 },
                 "pending",
@@ -7757,7 +7782,7 @@ impl CogMessageTest {
             __XlatePyVal::List(
                 (message.reactions)
                     .iter()
-                    .map(|__pyv_96| __XlatePyVal::Str((__pyv_96).to_string()))
+                    .map(|__pyv_104| __XlatePyVal::Str((__pyv_104).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7767,7 +7792,7 @@ impl CogMessageTest {
         {
             let __v = __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_99) => __xlate_py_from_json((__pyv_99)),
+                    Some(__pyv_107) => __xlate_py_from_json((__pyv_107)),
                     None => __XlatePyVal::Null,
                 },
                 "pending",
@@ -7799,7 +7824,7 @@ impl CogMessageTest {
         {
             let __v = __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_102) => __xlate_py_from_json((__pyv_102)),
+                    Some(__pyv_110) => __xlate_py_from_json((__pyv_110)),
                     None => __XlatePyVal::Null,
                 },
                 "pending",
@@ -7820,7 +7845,7 @@ impl CogMessageTest {
             __XlatePyVal::List(
                 (first.reactions)
                     .iter()
-                    .map(|__pyv_104| __XlatePyVal::Str((__pyv_104).to_string()))
+                    .map(|__pyv_112| __XlatePyVal::Str((__pyv_112).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -7834,7 +7859,7 @@ impl CogMessageTest {
             __XlatePyVal::List(
                 (second.reactions)
                     .iter()
-                    .map(|__pyv_106| __XlatePyVal::Str((__pyv_106).to_string()))
+                    .map(|__pyv_114| __XlatePyVal::Str((__pyv_114).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("💥").to_string())]),
@@ -7844,7 +7869,7 @@ impl CogMessageTest {
         __xlate_assert_true(
             __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_109) => __xlate_py_from_json((__pyv_109)),
+                    Some(__pyv_117) => __xlate_py_from_json((__pyv_117)),
                     None => __XlatePyVal::Null,
                 },
                 "round_over",
@@ -7863,7 +7888,7 @@ impl CogMessageTest {
                         .map(|t| t.contains(&"カブり")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_112| __XlatePyVal::Bool(*(__pyv_112)))
+                    .map(|__pyv_120| __XlatePyVal::Bool(*(__pyv_120)))
                     .collect(),
                 )],
             ),
@@ -7879,7 +7904,7 @@ impl CogMessageTest {
             __XlatePyVal::List(
                 (message.reactions)
                     .iter()
-                    .map(|__pyv_114| __XlatePyVal::Str((__pyv_114).to_string()))
+                    .map(|__pyv_122| __XlatePyVal::Str((__pyv_122).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("❌").to_string())]),
@@ -7890,7 +7915,7 @@ impl CogMessageTest {
             __xlate_py_subscript(
                 __xlate_py_attr(
                     match &(self.session) {
-                        Some(__pyv_118) => __xlate_py_from_json((__pyv_118)),
+                        Some(__pyv_126) => __xlate_py_from_json((__pyv_126)),
                         None => __XlatePyVal::Null,
                     },
                     "outs",
@@ -7905,7 +7930,7 @@ impl CogMessageTest {
             __XlatePyVal::Int((1) as i128),
             __xlate_py_attr(
                 match &(self.session) {
-                    Some(__pyv_121) => __xlate_py_from_json((__pyv_121)),
+                    Some(__pyv_129) => __xlate_py_from_json((__pyv_129)),
                     None => __XlatePyVal::Null,
                 },
                 "escaped",
@@ -8035,7 +8060,7 @@ impl CogMatchFlowTest {
                 vec![__XlatePyVal::List(
                     ((texts.into_iter().map(|t| t.contains(&"最終結果"))).collect::<Vec<_>>())
                         .iter()
-                        .map(|__pyv_124| __XlatePyVal::Bool(*(__pyv_124)))
+                        .map(|__pyv_132| __XlatePyVal::Bool(*(__pyv_132)))
                         .collect(),
                 )],
             ),
@@ -8053,7 +8078,7 @@ impl CogMatchFlowTest {
                         .map(|m| m.content || !("").is_empty().contains(&"ニョッキ！")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_127| __XlatePyVal::Bool(*(__pyv_127)))
+                    .map(|__pyv_135| __XlatePyVal::Bool(*(__pyv_135)))
                     .collect(),
                 )],
             ),
@@ -8113,13 +8138,13 @@ impl CogMatchFlowTest {
         }
         __xlate_assert_not_in(
             match &(channel.id) {
-                Some(__pyv_129) => __xlate_py_from_json((__pyv_129)),
+                Some(__pyv_137) => __xlate_py_from_json((__pyv_137)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Set(
                 (cog.channels)
                     .iter()
-                    .map(|__pyv_131| __xlate_py_from_json((__pyv_131)))
+                    .map(|__pyv_139| __xlate_py_from_json((__pyv_139)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -8132,7 +8157,7 @@ impl CogMatchFlowTest {
                     ((channel.texts().into_iter().map(|t| t.contains(&"最終結果")))
                         .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_134| __XlatePyVal::Bool(*(__pyv_134)))
+                    .map(|__pyv_142| __XlatePyVal::Bool(*(__pyv_142)))
                     .collect(),
                 )],
             ),

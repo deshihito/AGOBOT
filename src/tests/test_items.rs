@@ -8244,20 +8244,18 @@ impl _FakeWallet {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
-    pub _cogs: Option<Value>,
+    pub _cogs: Value,
 }
 impl _FakeBot {
     pub fn __xlate_placeholder() -> Self {
-        Self { _cogs: None }
+        Self {
+            _cogs: serde_json::Value::Null,
+        }
     }
-    pub fn new(cogs: Value) -> Self {
-        let mut __this = Self { _cogs: None };
-        __this._cogs = Some(cogs);
-        __this
+    pub fn new(cogs: &Value) -> Self {
+        Self { _cogs: cogs }
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
-    }
+    // UNIMPLEMENTED: function `get_cog` has unannotated parameter(s): name (tests/test_items.py:163:4)
 }
 
 pub struct ShopFlowTest {
@@ -8325,19 +8323,14 @@ impl ShopFlowTest {
     ) {
         let mut wallet = _FakeWallet::new(balances);
         let mut store = _store(tmp, { None });
-        let mut bot = _FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(wallet)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        );
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         (ItemsCog::new(bot, store), wallet, store)
     }
     pub fn test_buy_moves_coins_and_items_together(&mut self) {
@@ -8584,35 +8577,32 @@ impl FeePassMarketTest {
             ("2".to_string(), __pypow_i64(10 as i64, 9 as u32)),
         ]));
         let mut items_cog = ItemsCog::new(
-            _FakeBot::new(
-                serde_json::to_value(
-                    &(serde_json::Value::Object(
-                        vec![(
-                            ("WalletCog").to_string(),
-                            serde_json::to_value(&(wallet)).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )),
-                )
-                .unwrap(),
-            ),
-            item_store,
-        );
-        let mut bot = _FakeBot::new(serde_json::Value::Object(
-            vec![
-                (
+            _FakeBot::new(serde_json::Value::Object(
+                vec![(
                     ("WalletCog").to_string(),
                     serde_json::to_value(&(wallet)).unwrap(),
-                ),
-                (
-                    ("ItemsCog").to_string(),
-                    serde_json::to_value(&(items_cog)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+                )]
+                .into_iter()
+                .collect(),
+            )),
+            item_store,
+        );
+        let mut bot = _FakeBot::new(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    ),
+                    (
+                        ("ItemsCog").to_string(),
+                        serde_json::to_value(&(items_cog)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut market_cog = MarketCog::new(bot, market_store, ());
         let mut plain = __xlate_block_on(market_cog.execute_buy(1, 10000));
         __xlate_assert_in(

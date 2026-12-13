@@ -1,5 +1,19 @@
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -244,6 +258,79 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -532,21 +619,148 @@ impl RestoreMixin {
             }
         }
     }
-    // UNIMPLEMENTED: function `_restore_join` has unannotated parameter(s): info (core/vc/globalvc/restore.py:73:4)
-}
-
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+    pub async fn _restore_join(&self, guild_id: i64, info: &Value) -> bool {
+        let mut guild = self.bot.get_guild(guild_id);
+        if guild.is_none() {
+            return false;
+        }
+        let mut room_name = __get(&info, "room_name");
+        if !(__truthy(&(room_name)))
+            || !crate::core::vc::globalvc::rooms::__global_ROOMS()
+                .lock()
+                .unwrap()
+                .clone()
+                .contains_key(&room_name)
+        {
+            __data_logger().info(&format!(
+                "グローバルVC: guild {} のルーム {} は存在しないため復旧しません",
+                guild_id, room_name
+            ));
+            return false;
+        }
+        let mut channel = ();
+        if __truthy(&(__get(&info, "voice_channel_id"))) {
+            channel = guild.get_channel(
+                (info)
+                    .get("voice_channel_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "voice_channel_id"))
+                    })
+                    .clone(),
+            );
+        }
+        if channel.is_none() {
+            __data_logger().info(&format!(
+                "グローバルVC: guild {} の復旧先 VC が見つからないため復旧しません",
+                guild_id
+            ));
+            return false;
+        }
+        let mut members = {
+            let __v = ({
+                let _ = &channel;
+                ()
+            })
+            .clone();
+            if {
+                let _ = (__v);
+                false
+            } {
+                __v
+            } else {
+                vec![]
+            }
+        };
+        if !(members.iter().any(|m| {
+            !({
+                let _ = &(*m);
+                false
+            })
+        })) {
+            __data_logger().info(&format!(
+                "グローバルVC: guild {} の VC に人がいないため復旧しません",
+                guild_id
+            ));
+            return false;
+        }
+        let mut text_channel = ();
+        if __truthy(&(__get(&info, "text_channel_id"))) {
+            text_channel = self.bot.get_channel(
+                (info)
+                    .get("text_channel_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "text_channel_id"))
+                    })
+                    .clone(),
+            );
+        }
+        let mut user = ();
+        let mut user_id = __get(&info, "user_id");
+        if __truthy(&(user_id)) {
+            let mut get_member = getattr(guild, "get_member", ());
+            user = if {
+                let _ = &get_member;
+                false
+            } {
+                get_member(user_id)
+            } else {
+                ()
+            };
+        }
+        if user.is_none() {
+            user = __XlateNamespace::new(vec![
+                ("id".to_string(), {
+                    let __v = (user_id).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(0)).unwrap()
+                    }
+                }),
+                ("name".to_string(), {
+                    let __v = (__get(&info, "user_name")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("だれか").to_string())
+                    }
+                }),
+                ("display_name".to_string(), {
+                    let __v = (__get(&info, "user_name")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("だれか").to_string())
+                    }
+                }),
+            ]);
+        }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_17: Option<()> = None;
+            let mut __try_ret_17: Option<bool> = None;
             let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_16 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/globalvc/restore.py:24:4)
-                    None
-                }));
+            let __try_res_16 = __xlate_catch_future((async || -> Option<bool> {
+                (self._connect_room(
+                    guild,
+                    channel,
+                    user,
+                    {
+                        let __v = (text_channel).clone();
+                        if {
+                            let _ = (__v);
+                            false
+                        } {
+                            __v
+                        } else {
+                            channel
+                        }
+                    },
+                    room_name,
+                ))
+                .await;
+                None
+            })())
+            .await;
             match __try_res_16 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -559,8 +773,9 @@ pub fn main() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_19 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    let mut np = ();
+                                std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                    __data_logger().warning(&format!("グローバルVC: guild {} のルーム {} へ再接続できないため復旧しません", guild_id, room_name));
+                                    return Some(false);
                                     None
                                 }),
                             );
@@ -584,6 +799,66 @@ pub fn main() {
                 std::panic::resume_unwind(__p);
             }
             if let Some(__v) = __try_ret_17 {
+                return __v;
+            }
+        }
+        __data_logger().info(&format!(
+            "グローバルVC: guild {} のルーム {} 参加を復旧しました",
+            guild_id, room_name
+        ));
+        true
+    }
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_21: Option<()> = None;
+            let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_20 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/globalvc/restore.py:24:4)
+                    None
+                }));
+            match __try_res_20 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_21 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_23 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    let mut np = ();
+                                    None
+                                }),
+                            );
+                            match __h_res_23 {
+                                Ok(__hr) => {
+                                    __try_ret_21 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_22 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_22 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_22 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_22 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_21 {
                 return;
             }
         }

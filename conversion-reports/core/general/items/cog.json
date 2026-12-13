@@ -2,8 +2,8 @@
  "source": "core/general/items/cog.py",
  "from": "python",
  "to": "rust",
- "total": 730,
- "full": 664,
+ "total": 736,
+ "full": 671,
  "partial": 22,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "JoinedStr",
    "rule": "py-fstring",
    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/general/items/cog.py:124:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `sections` has an unsupported type annotation"
   },
   {
    "src": "core/general/items/cog.py:170:0",

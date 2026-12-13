@@ -20,6 +20,8 @@
 //! 各 cog は import 時に ``patch_voice_recv_client()`` を呼ぶ（従来どおり）。
 //! この関数自体が冪等なので、何度呼ばれてもパッチはプロセス内で1回だけ適用される。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -321,6 +323,11 @@ pub fn __global__media_type_audio() -> &'static std::sync::Mutex<__XlateObject> 
 
 pub const _DAVE_SILENCE_FRAME: &[u8] = vec![248u8, 255u8, 254u8];
 
+pub fn __global__candidates_cache() -> &'static std::sync::Mutex<Vec<Value>> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Vec<Value>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(Vec::<serde_json::Value>::new()))
+}
+
 // UNIMPLEMENTED: function `_cached_media_type_candidates` has unannotated parameter(s): session (core/vc/voice_recv_patch.py:87:0)
 
 pub fn patch_voice_recv_client() {
@@ -390,7 +397,6 @@ pub fn main() {
                 return;
             }
         }
-        // UNIMPLEMENTED: annotated assignment `_candidates_cache` has an unsupported type annotation (core/vc/voice_recv_patch.py:84:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

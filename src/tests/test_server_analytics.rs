@@ -7869,7 +7869,7 @@ impl MetricsTest {
             .collect(),
         );
         let mut ov = crate::core::support::server_analytics::metrics::build_overview(
-            snapshot,
+            &(snapshot),
             __XlateDate::new(2026, 11, 9),
             14,
             5,
@@ -8100,7 +8100,7 @@ impl MetricsTest {
             .collect(),
         );
         let mut matrix = crate::core::support::server_analytics::metrics::build_heatmap(
-            snapshot,
+            &(snapshot),
             __XlateDate::new(2026, 11, 9),
             14,
         );
@@ -8312,7 +8312,7 @@ impl RenderTest {
     }
     pub fn test_heatmap_png(&mut self) {
         let mut matrix = crate::core::support::server_analytics::metrics::build_heatmap(
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("started_at").to_string(),
@@ -8356,7 +8356,7 @@ impl RenderTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
             __XlateDate::new(2026, 11, 9),
             14,
         );

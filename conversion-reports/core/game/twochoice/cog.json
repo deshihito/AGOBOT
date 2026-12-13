@@ -16,7 +16,7 @@
    "src": "core/game/twochoice/cog.py:18:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.twochoice.twochoice` has unresolved symbol(s): minority_side, pick_questions, tally"
+   "reason": "project import `core.game.twochoice.twochoice` has unresolved symbol(s): tally"
   },
   {
    "src": "core/game/twochoice/cog.py:25:0",

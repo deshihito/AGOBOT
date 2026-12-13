@@ -19,6 +19,27 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2111,8 +2132,72 @@ impl Fortune {
             format,
         }
     }
-    // UNIMPLEMENTED: function to_dict: return type annotation has no Rust equivalent in v1 (core/general/omikuji/fortunes.py:347:4)
-    // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): raw (core/general/omikuji/fortunes.py:358:4)
+    pub fn to_dict(&self) -> Value {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("number").to_string(),
+                    serde_json::to_value(&(self.number)).unwrap(),
+                ),
+                (
+                    ("rank").to_string(),
+                    serde_json::to_value(&(self.rank)).unwrap(),
+                ),
+                (
+                    ("waka").to_string(),
+                    serde_json::to_value(
+                        &({
+                            let __t = (self.waka);
+                            vec![__t.0.clone(), __t.1.clone()].into_iter()
+                        }
+                        .collect::<Vec<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("summary").to_string(),
+                    serde_json::to_value(&(self.summary)).unwrap(),
+                ),
+                (
+                    ("items").to_string(),
+                    serde_json::to_value(
+                        &(self
+                            .items
+                            .iter()
+                            .filter_map(|__comp_item| {
+                                let (name, text) = __comp_item.clone();
+                                Some(vec![
+                                    serde_json::to_value(&(name)).unwrap(),
+                                    serde_json::to_value(&(text)).unwrap(),
+                                ])
+                            })
+                            .collect::<Vec<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("format").to_string(),
+                    serde_json::to_value(&(self.format)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    }
+    pub fn from_dict(raw: &Value) -> Fortune {
+        let mut fmt = __str_of(&{
+            let __v = (__get(&raw, "format")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("normal").to_string())
+            }
+        });
+        if !__data_FORMATS().contains(&(fmt)) {
+            fmt = "normal".to_string();
+        }
+        cls()
+    }
 }
 
 pub fn _weighted_pick(rng: __XlateRandom, options: Vec<String>, weights: Vec<i64>) -> String {

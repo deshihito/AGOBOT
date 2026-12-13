@@ -8800,7 +8800,10 @@ impl MiqFormatPrefsTest {
         prefs["format"] = serde_json::to_value(&("line")).unwrap();
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (__xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(333, prefs))),
+                (__xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(
+                    333,
+                    &(prefs),
+                ))),
             ),
             self.__base.long_message,
             None,
@@ -8884,7 +8887,7 @@ impl MiqFormatPrefsTest {
                 __XlatePyVal::Bool(
                     (__xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(
                         400 + i,
-                        prefs,
+                        &(prefs),
                     ))),
                 ),
                 self.__base.long_message,
@@ -8910,7 +8913,7 @@ impl MiqFormatPrefsTest {
     pub fn test_render_options_include_format(&mut self) {
         let mut prefs = crate::core::general::miq::miq::miq_get_prefs(555);
         prefs["format"] = serde_json::to_value(&("manga")).unwrap();
-        let mut opts = crate::core::general::miq::miq::miq_render_options(prefs, ());
+        let mut opts = crate::core::general::miq::miq::miq_render_options(&(prefs), ());
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(opts)),
@@ -8924,7 +8927,7 @@ impl MiqFormatPrefsTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(crate::core::general::miq::miq::miq_render_options(prefs, ())),
+                    &(crate::core::general::miq::miq::miq_render_options(&(prefs), ())),
                 ),
                 __XlatePyVal::Str(("format").to_string()),
             ),
@@ -10342,7 +10345,7 @@ impl MiqMoreFormatsTest {
                 vec![__XlatePyVal::List(
                     (columns)
                         .iter()
-                        .map(|__pyv_43| __XlatePyVal::Str((__pyv_43).to_string()))
+                        .map(|__pyv_43| __xlate_py_from_json((__pyv_43)))
                         .collect(),
                 )],
             ),
@@ -10370,7 +10373,7 @@ impl MiqMoreFormatsTest {
             __xlate_assert_cmp(
                 __xlate_py_binop(
                     "*",
-                    __xlate_py_builtin("len", vec![__XlatePyVal::Str((col).to_string())]),
+                    __xlate_py_builtin("len", vec![__xlate_py_from_json(&(col))]),
                     __XlatePyVal::Int((adv) as i128),
                 ),
                 __XlatePyVal::Int((200) as i128),
@@ -11203,17 +11206,24 @@ impl MiqLineMediaTest {
         let mut raw = "前<:party:123>後<a:live:456>";
         let mut segs = crate::core::general::miq::miq_line::_miq_line_split_segments(
             raw.to_string(),
-            HashMap::from([(
-                123,
-                vec![105u8, 109u8, 103u8, 98u8, 121u8, 116u8, 101u8, 115u8],
-            )]),
+            serde_json::Value::Object(
+                vec![(
+                    (123).to_string(),
+                    serde_json::to_value(
+                        &(vec![105u8, 109u8, 103u8, 98u8, 121u8, 116u8, 101u8, 115u8]),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __XlatePyVal::List(
                     (segs)
                         .iter()
-                        .map(|__pyv_171| __XlatePyVal::Str((__pyv_171).to_string()))
+                        .map(|__pyv_171| __xlate_py_from_json((__pyv_171)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -11237,7 +11247,7 @@ impl MiqLineMediaTest {
                     __XlatePyVal::List(
                         (segs)
                             .iter()
-                            .map(|__pyv_175| __XlatePyVal::Str((__pyv_175).to_string()))
+                            .map(|__pyv_175| __xlate_py_from_json((__pyv_175)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((1) as i128),
@@ -11254,7 +11264,7 @@ impl MiqLineMediaTest {
                     __XlatePyVal::List(
                         (segs)
                             .iter()
-                            .map(|__pyv_179| __XlatePyVal::Str((__pyv_179).to_string()))
+                            .map(|__pyv_179| __xlate_py_from_json((__pyv_179)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((1) as i128),
@@ -11272,7 +11282,7 @@ impl MiqLineMediaTest {
                 __XlatePyVal::List(
                     (segs)
                         .iter()
-                        .map(|__pyv_182| __XlatePyVal::Str((__pyv_182).to_string()))
+                        .map(|__pyv_182| __xlate_py_from_json((__pyv_182)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((2) as i128),
@@ -11295,7 +11305,7 @@ impl MiqLineMediaTest {
                 __XlatePyVal::List(
                     (segs)
                         .iter()
-                        .map(|__pyv_185| __XlatePyVal::Str((__pyv_185).to_string()))
+                        .map(|__pyv_185| __xlate_py_from_json((__pyv_185)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((3) as i128),
@@ -11562,7 +11572,7 @@ impl MiqLineChainTest {
                 vec![__XlatePyVal::List(
                     (chain)
                         .iter()
-                        .map(|__pyv_188| __XlatePyVal::Str((__pyv_188).to_string()))
+                        .map(|__pyv_188| __xlate_py_from_json((__pyv_188)))
                         .collect(),
                 )],
             ),
@@ -12463,7 +12473,10 @@ impl MiqRegenerateDispatchTest {
     pub fn test_regenerate_rereads_requester_prefs(&mut self) {
         let mut prefs = crate::core::general::miq::miq::miq_get_prefs(999);
         prefs["font"] = serde_json::to_value(&("gothic")).unwrap();
-        __xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(999, prefs));
+        __xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(
+            999,
+            &(prefs),
+        ));
         let (mut file, mut resolved, mut error) = self._regen(
             self._target(42, "引用したい本文です".to_string()),
             999,
@@ -12516,7 +12529,7 @@ impl MiqRegenerateDispatchTest {
     pub fn test_refusing_author_blocks_regeneration(&mut self) {
         let mut prefs = crate::core::general::miq::miq::miq_get_prefs(42);
         prefs["refuse"] = serde_json::to_value(&(true)).unwrap();
-        __xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(42, prefs));
+        __xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(42, &(prefs)));
         let (mut file, mut resolved, mut error) = self._regen(
             self._target(42, "引用したい本文です".to_string()),
             999,
@@ -12541,7 +12554,7 @@ impl MiqRegenerateDispatchTest {
     pub fn test_own_message_allowed_even_when_refusing(&mut self) {
         let mut prefs = crate::core::general::miq::miq::miq_get_prefs(42);
         prefs["refuse"] = serde_json::to_value(&(true)).unwrap();
-        __xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(42, prefs));
+        __xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(42, &(prefs)));
         let (mut file, mut resolved, mut error) = self._regen(
             self._target(42, "引用したい本文です".to_string()),
             42,

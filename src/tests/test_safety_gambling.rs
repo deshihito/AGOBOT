@@ -6965,20 +6965,18 @@ impl _RefundFailWallet {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
-    pub _cogs: Option<Value>,
+    pub _cogs: Value,
 }
 impl _FakeBot {
     pub fn __xlate_placeholder() -> Self {
-        Self { _cogs: None }
+        Self {
+            _cogs: serde_json::Value::Null,
+        }
     }
-    pub fn new(cogs: Value) -> Self {
-        let mut __this = Self { _cogs: None };
-        __this._cogs = Some(cogs);
-        __this
+    pub fn new(cogs: &Value) -> Self {
+        Self { _cogs: cogs }
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
-    }
+    // UNIMPLEMENTED: function `get_cog` has unannotated parameter(s): name (tests/test_safety_gambling.py:96:4)
 }
 
 // UNIMPLEMENTED: function `_cog` has unannotated parameter(s): wallet (tests/test_safety_gambling.py:100:0)
@@ -7956,14 +7954,16 @@ impl RefundOrphanedFlushOrderTest {
                 .into_iter()
                 .collect(),
         ));
-        let mut bot = _FakeBot::new(serde_json::Value::Object(
-            vec![(
-                ("WalletCog").to_string(),
-                serde_json::to_value(&(wallet)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut bot = _FakeBot::new(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(wallet)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut cog = GamblingCog::new(bot, store, |uid| wallet.balances.get(uid, 0), (), ());
         __xlate_block_on(cog._refund_orphaned());
         todo!(

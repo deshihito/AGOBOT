@@ -6898,7 +6898,7 @@ impl _FakeTyping {
         Self {}
     }
     pub async fn __aenter__(&self) {
-        ()
+        let _ = ();
     }
     pub async fn __aexit__(&self, exc: Vec<Value>) -> bool {
         false

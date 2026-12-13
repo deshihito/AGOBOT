@@ -7084,7 +7084,7 @@ impl ReportLinesTest {
             .collect(),
         );
         let mut text = crate::core::support::daily_report::store::build_report_lines(
-            status,
+            &(status),
             Some(__data_T_2100()),
         )
         .join("\n");
@@ -7127,14 +7127,14 @@ impl ReportLinesTest {
     }
     pub fn test_sparse_status_only_balance(&mut self) {
         let mut text = crate::core::support::daily_report::store::build_report_lines(
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![(
                     ("balance").to_string(),
                     serde_json::to_value(&(10)).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
             Some(__data_T_2100()),
         )
         .join("\n");

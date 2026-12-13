@@ -39,6 +39,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1523,21 +1528,32 @@ impl ActionRegistry {
     }
 }
 
-pub fn build_general_actions(
-    general_actions: [(&str, &[(&str, &str)])],
-    general_genres: [(&str, (&str, &str))],
-) -> Vec<ActionSpec> {
+pub fn build_general_actions(general_actions: &Value, general_genres: &Value) -> Vec<ActionSpec> {
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
-    for (genre, items) in general_actions.iter() {
-        let (mut genre_label, mut genre_desc) = general_genres[genre];
-        for (label, value) in items {
+    for (genre, items) in general_actions.as_object().unwrap().iter() {
+        let (mut genre_label, mut genre_desc) = (general_genres)
+            .get(genre)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", genre)))
+            .clone();
+        for (label, value) in {
+            let __v = (items);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
             let mut kwargs: Value = serde_json::Value::Object(
-                vec![(
-                    ("description").to_string(),
-                    serde_json::to_value(&(genre_desc)).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
+                vec![(("description").to_string(), (genre_desc).clone())]
+                    .into_iter()
+                    .collect(),
             );
             if value == "shortcut_manage" {
                 kwargs["surfaces"] = serde_json::to_value(
@@ -1766,22 +1782,19 @@ pub fn build_vc_actions() -> Vec<ActionSpec> {
     specs
 }
 
-pub fn build_game_actions(game_order: [&str], game_guides: &Value) -> Vec<ActionSpec> {
+pub fn build_game_actions(game_order: Vec<Value>, game_guides: &Value) -> Vec<ActionSpec> {
     let mut specs = game_order
-        .into_iter()
+        .iter()
         .map(|game| {
             make_action(
                 "game".to_string(),
-                format!("game:{}", game),
+                format!("game:{}", __str_of(&(*game))),
                 format!(
                     "{}{}",
                     "ゲーム開始: ",
                     ((game_guides)
-                        .get((game) as usize)
-                        .unwrap_or_else(|| __xlate_raise(
-                            "IndexError",
-                            "list index out of range".to_string()
-                        ))
+                        .get((*game).as_str().unwrap_or(""))
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (*game))))
                         .clone())
                     .get("name")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
@@ -1817,7 +1830,82 @@ pub fn build_game_actions(game_order: [&str], game_guides: &Value) -> Vec<Action
     specs
 }
 
-// UNIMPLEMENTED: function `build_support_actions` has unannotated parameter(s): actions_by_genre (core/general/action_registry.py:600:0)
+pub fn build_support_actions(
+    support_actions: Vec<Value>,
+    actions_by_genre: &Value,
+    support_genres: &Value,
+) -> Vec<ActionSpec> {
+    let mut genre_by_value =
+        todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+    let mut assist_descriptions: Option<HashMap<String, String>> = { None };
+    let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
+    for choice in support_actions {
+        let mut value = choice.value;
+        let mut genre = genre_by_value.get(value, "");
+        let (mut genre_label, mut genre_desc) = __get_or(
+            &support_genres,
+            genre,
+            serde_json::to_value(&(("".to_string(), "".to_string()))).unwrap(),
+        );
+        let mut kwargs: Value = serde_json::Value::Object(
+            vec![(("description").to_string(), (genre_desc).clone())]
+                .into_iter()
+                .collect(),
+        );
+        if __data_SUPPORT_AI_EXCLUDED_VALUES().contains(&value) {
+            kwargs["surfaces"] = serde_json::to_value(
+                &(std::collections::HashSet::from([
+                    "panel".to_string(),
+                    "shortcut".to_string(),
+                    "palette".to_string(),
+                ])
+                .iter()
+                .cloned()
+                .collect::<std::collections::HashSet<_>>()),
+            )
+            .unwrap();
+        }
+        if value.startswith("assist_") {
+            kwargs["surfaces"] = serde_json::to_value(
+                &(std::collections::HashSet::from([
+                    "panel".to_string(),
+                    "shortcut".to_string(),
+                    "palette".to_string(),
+                ])
+                .iter()
+                .cloned()
+                .collect::<std::collections::HashSet<_>>()),
+            )
+            .unwrap();
+            if assist_descriptions.is_none() {
+                use crate::core::support::server_assist::discover_features;
+                assist_descriptions = Some(
+                    discover_features(false)
+                        .iter()
+                        .map(|feature| {
+                            (
+                                format!("assist_{}", (*feature).key),
+                                ((*feature).description).clone(),
+                            )
+                        })
+                        .collect::<std::collections::HashMap<_, _>>(),
+                );
+            }
+            kwargs["description"] = serde_json::to_value(
+                &(assist_descriptions
+                    .clone()
+                    .unwrap()
+                    .get(&value)
+                    .cloned()
+                    .map(|__v| serde_json::to_value(&(__v)).unwrap())
+                    .unwrap_or(genre_desc)),
+            )
+            .unwrap();
+        }
+        specs.push(todo!("UNIMPLEMENTED: keyword arguments are not supported"));
+    }
+    specs
+}
 
 pub fn build_help_actions() -> Vec<ActionSpec> {
     vec![make_action(
@@ -1858,7 +1946,10 @@ pub fn default_action_specs() -> Vec<ActionSpec> {
     specs.extend(build_general_actions(GENERAL_ACTIONS, GENERAL_GENRES));
     specs.extend(build_vc_actions());
     specs.extend(build_game_actions(
-        GAME_ORDER,
+        (GAME_ORDER)
+            .iter()
+            .map(|__x| serde_json::Value::String((*__x).to_string()))
+            .collect::<Vec<_>>(),
         &(crate::core::game::hub::game_guides::__global_GAME_GUIDES()
             .lock()
             .unwrap()

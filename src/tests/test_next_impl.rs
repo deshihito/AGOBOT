@@ -7842,7 +7842,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // project import `core.general.items` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.general.wallet.cog` has unresolved symbol(s): compute_asset_ranking (tests/test_next_impl.py:42:0)
+pub use crate::core::general::wallet::cog::compute_asset_ranking;
 
 // project import `cogs` resolved via crate::
 
@@ -11409,22 +11409,22 @@ impl AssetRankingTest {
     }
     pub fn test_combines_balance_and_token_value(&mut self) {
         let mut ranking = compute_asset_ranking(
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (("1").to_string(), serde_json::to_value(&(100)).unwrap()),
                     (("2").to_string(), serde_json::to_value(&(50)).unwrap()),
                 ]
                 .into_iter()
                 .collect(),
-            ),
-            serde_json::Value::Object(
+            )),
+            &(serde_json::Value::Object(
                 vec![
                     (("2").to_string(), serde_json::to_value(&(10.0)).unwrap()),
                     (("3").to_string(), serde_json::to_value(&(5.0)).unwrap()),
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
             100.0,
             10,
         );
@@ -11509,8 +11509,8 @@ impl AssetRankingTest {
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (compute_asset_ranking(
-                    serde_json::Value::Object(vec![].into_iter().collect()),
-                    serde_json::Value::Object(vec![].into_iter().collect()),
+                    &(serde_json::Value::Object(vec![].into_iter().collect())),
+                    &(serde_json::Value::Object(vec![].into_iter().collect())),
                     100.0,
                     10,
                 ))
@@ -11523,12 +11523,15 @@ impl AssetRankingTest {
             None,
         );
         let mut ranking = compute_asset_ranking(
-            (0..20)
-                .collect::<Vec<i64>>()
-                .iter()
-                .map(|i| (format!("{}", (*i)), (*i)))
-                .collect::<std::collections::HashMap<_, _>>(),
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            &(serde_json::to_value(
+                &((0..20)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .map(|i| (format!("{}", (*i)), (*i)))
+                    .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap()),
+            &(serde_json::Value::Object(vec![].into_iter().collect())),
             1.0,
             5,
         );

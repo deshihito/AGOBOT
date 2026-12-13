@@ -6,6 +6,14 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -809,8 +817,25 @@ impl ModelGateway {
         // UNIMPLEMENTED: except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/web/gateway.py:51:8)
         unreachable!();
     }
-    // UNIMPLEMENTED: function `handle_check` has unannotated parameter(s): payload (code-harness/harness/web/gateway.py:60:4)
-    // UNIMPLEMENTED: function `handle_chat` has unannotated parameter(s): payload (code-harness/harness/web/gateway.py:70:4)
+    pub fn handle_check(&self, token: Option<String>, payload: &Value) -> (i64, Value) {
+        if !(self.valid(Some(token.clone().unwrap()))) {
+            return (
+                401,
+                serde_json::Value::Object(
+                    vec![(
+                        ("error").to_string(),
+                        serde_json::to_value(&("invalid run token")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            );
+        }
+        let mut model = format!("{}", __get_str(&payload, "model", ""));
+        // UNIMPLEMENTED: except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/web/gateway.py:64:8)
+        unreachable!();
+    }
+    // UNIMPLEMENTED: return type of `handle_chat` cannot be determined uniquely from its return statements (code-harness/harness/web/gateway.py:70:4)
 }
 
 fn main() {}

@@ -1,5 +1,7 @@
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use serde_json::Value;
 
 fn __truthy(v: &serde_json::Value) -> bool {
@@ -759,7 +761,66 @@ pub fn __data_GLOBAL_ROOMS() -> &'static HashMap<String, Vec<VoiceRecvClient>> {
     DATA.get_or_init(|| HashMap::new())
 }
 
-// UNIMPLEMENTED: function _room_to_dict: return type annotation has no Rust equivalent in v1 (core/vc/globalvc/rooms.py:59:0)
+pub fn _room_to_dict(room: RoomConfig) -> Value {
+    serde_json::Value::Object(
+        vec![
+            (
+                ("name").to_string(),
+                serde_json::to_value(&(room.name)).unwrap(),
+            ),
+            (
+                ("owner_id").to_string(),
+                serde_json::to_value(&(room.owner_id)).unwrap(),
+            ),
+            (
+                ("owner_guild_id").to_string(),
+                serde_json::to_value(&(room.owner_guild_id)).unwrap(),
+            ),
+            (
+                ("max_servers").to_string(),
+                serde_json::to_value(&(room.max_servers)).unwrap(),
+            ),
+            (
+                ("private").to_string(),
+                serde_json::to_value(&(room.private)).unwrap(),
+            ),
+            (
+                ("password").to_string(),
+                serde_json::to_value(&(room.password)).unwrap(),
+            ),
+            (
+                ("description").to_string(),
+                serde_json::to_value(&(room.description)).unwrap(),
+            ),
+            (
+                ("created_at").to_string(),
+                serde_json::to_value(&(room.created_at)).unwrap(),
+            ),
+            (
+                ("permanent").to_string(),
+                serde_json::to_value(&(room.permanent)).unwrap(),
+            ),
+            (
+                ("theme").to_string(),
+                serde_json::to_value(&(room.theme)).unwrap(),
+            ),
+            (
+                ("theme_auto").to_string(),
+                serde_json::to_value(&(room.theme_auto)).unwrap(),
+            ),
+            (
+                ("text_chat").to_string(),
+                serde_json::to_value(&(room.text_chat)).unwrap(),
+            ),
+            (
+                ("language").to_string(),
+                serde_json::to_value(&(room.language)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 // UNIMPLEMENTED: function `_room_from_dict` has unannotated parameter(s): data (core/vc/globalvc/rooms.py:77:0)
 
@@ -1143,7 +1204,57 @@ pub fn _clear_join(guild_id: i64) {
     }
 }
 
-// UNIMPLEMENTED: function _room_members: return type annotation has no Rust equivalent in v1 (core/vc/globalvc/rooms.py:215:0)
+pub fn _room_members(room_name: String) -> Vec<Value> {
+    let mut seen: HashSet<i64> = {
+        let __src: HashSet<Value> = (std::collections::HashSet::new());
+        __src
+            .into_iter()
+            .map(|__x| (__x).as_i64().unwrap())
+            .collect::<HashSet<i64>>()
+    };
+    let mut members: Vec<Value> = Vec::<serde_json::Value>::new();
+    for vc in __data_GLOBAL_ROOMS()
+        .get(&room_name)
+        .cloned()
+        .unwrap_or(vec![])
+    {
+        let mut channel = getattr(vc, "channel", ());
+        for member in {
+            let __v = ({
+                let _ = &channel;
+                ()
+            })
+            .clone();
+            if {
+                let _ = (__v);
+                false
+            } {
+                __v
+            } else {
+                vec![]
+            }
+        } {
+            if {
+                let _ = &member;
+                false
+            } {
+                continue;
+            }
+            let mut member_id = {
+                let _ = &member;
+                ()
+            };
+            if member_id.is_none() || seen.contains(&member_id) {
+                continue;
+            }
+            {
+                seen.insert(member_id);
+            };
+            members.push(serde_json::to_value(&((member, getattr(vc, "guild", ())))).unwrap());
+        }
+    }
+    members
+}
 
 pub fn _room_user_count(room_name: String) -> i64 {
     ((_room_members(room_name)).len() as i64)

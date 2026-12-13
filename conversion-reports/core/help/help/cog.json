@@ -2,9 +2,9 @@
  "source": "core/help/help/cog.py",
  "from": "python",
  "to": "rust",
- "total": 394,
- "full": 351,
- "partial": 11,
+ "total": 1060,
+ "full": 997,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/help/help/cog.py:13:0",
@@ -16,7 +16,7 @@
    "src": "core/help/help/cog.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.help.help.command_catalog` has unresolved symbol(s): build_catalog, find_command, registered_commands, visible_commands"
+   "reason": "project import `core.help.help.command_catalog` has unresolved symbol(s): registered_commands"
   },
   {
    "src": "core/help/help/cog.py:19:0",
@@ -25,52 +25,64 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, track_panel_from_interaction, wrap_panel_view"
   },
   {
-   "src": "core/help/help/cog.py:47:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_category` has unannotated parameter(s): catalog"
+   "src": "core/help/help/cog.py:204:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
   },
   {
-   "src": "core/help/help/cog.py:118:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `overview_embed` has unannotated parameter(s): catalog"
+   "src": "core/help/help/cog.py:207:46",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
   },
   {
-   "src": "core/help/help/cog.py:135:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `category_pages` has unannotated parameter(s): catalog"
+   "src": "core/help/help/cog.py:211:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
   },
   {
-   "src": "core/help/help/cog.py:163:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `command_embed` has unannotated parameter(s): entry"
-  },
-  {
-   "src": "core/help/help/cog.py:197:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `command_choices` has unannotated parameter(s): catalog"
+   "src": "core/help/help/cog.py:217:95",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/help/help/cog.py:222:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Select keyword 'options' type is not provable"
+  },
+  {
+   "src": "core/help/help/cog.py:235:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/help/help/cog.py:240:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Select keyword 'options' type is not provable"
+  },
+  {
+   "src": "core/help/help/cog.py:254:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/help/help/cog.py:266:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Select keyword 'options' type is not provable"
+  },
+  {
+   "src": "core/help/help/cog.py:281:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/help/help/cog.py:296:0",
@@ -85,10 +97,34 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/help/help/cog.py:400:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/help/help/cog.py:408:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .catalog attribute is unsupported"
+  },
+  {
+   "src": "core/help/help/cog.py:408:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .entry attribute is unsupported"
+  },
+  {
+   "src": "core/help/help/cog.py:414:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/help/help/cog.py:422:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `read_guide` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/help/help/cog.py:429:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `open_category` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/help/help/cog.py:436:0",
@@ -97,10 +133,22 @@
    "reason": "inheritance from commands.HelpCommand is not supported in v1"
   },
   {
-   "src": "core/help/help/cog.py:497:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function catalog: return type annotation has no Rust equivalent in v1"
+   "src": "core/help/help/cog.py:499:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/help/help/cog.py:500:34",
+   "node": "Subscript",
+   "rule": "py-subscript",
+   "reason": "tuple subscript with a non-literal index over mixed element types is unsupported"
+  },
+  {
+   "src": "core/help/help/cog.py:502:15",
+   "node": "Subscript",
+   "rule": "py-subscript",
+   "reason": "tuple subscript with a non-literal index over mixed element types is unsupported"
   },
   {
    "src": "core/help/help/cog.py:516:22",
@@ -219,16 +267,10 @@
    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
   },
   {
-   "src": "core/help/help/cog.py:51:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_permission_note` inferred from same-module call sites/defaults: entry: Value"
-  },
-  {
-   "src": "core/help/help/cog.py:57:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `entry_line` inferred from same-module call sites/defaults: entry: Value"
+   "src": "core/help/help/cog.py:48:11",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   },
   {
    "src": "core/help/help/cog.py:68:0",
@@ -255,10 +297,88 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/help/help/cog.py:126:20",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/help/help/cog.py:126:20",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/help/help/cog.py:126:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/help/help/cog.py:142:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/help/help/cog.py:148:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/help/help/cog.py:155:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/help/help/cog.py:170:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/help/help/cog.py:202:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/help/help/cog.py:217:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/help/help/cog.py:225:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/help/help/cog.py:247:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/help/help/cog.py:274:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/help/help/cog.py:499:20",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
   }
  ],
  "llm_filled": 0,

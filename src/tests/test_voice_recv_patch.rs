@@ -6052,7 +6052,12 @@ impl DaveMethodBehaviorTest {
                 .lock()
                 .unwrap() = __v;
         }
-        vrp._candidates_cache = vec![];
+        {
+            let __v = vec![];
+            *crate::core::vc::voice_recv_patch::__global__candidates_cache()
+                .lock()
+                .unwrap() = __v;
+        }
     }
     pub fn tearDown(&mut self) {
         {
@@ -6061,7 +6066,12 @@ impl DaveMethodBehaviorTest {
                 .lock()
                 .unwrap() = __v;
         }
-        vrp._candidates_cache = vec![];
+        {
+            let __v = vec![];
+            *crate::core::vc::voice_recv_patch::__global__candidates_cache()
+                .lock()
+                .unwrap() = __v;
+        }
     }
     pub fn test_no_session_passthrough(&mut self) {
         let mut client = _make_client({ None }, { None });

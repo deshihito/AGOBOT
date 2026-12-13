@@ -2,16 +2,10 @@
  "source": "core/game/onenight/onenight.py",
  "from": "python",
  "to": "rust",
- "total": 26,
- "full": 22,
+ "total": 55,
+ "full": 52,
  "partial": 2,
  "unsupported": [
-  {
-   "src": "core/game/onenight/onenight.py:33:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function build_deck: return type annotation has no Rust equivalent in v1"
-  },
   {
    "src": "core/game/onenight/onenight.py:41:0",
    "node": "Class",

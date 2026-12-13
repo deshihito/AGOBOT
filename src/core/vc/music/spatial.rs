@@ -1358,7 +1358,7 @@ pub use crate::core::support::emojis::RESTART;
 pub use crate::core::support::emojis::SUCCESS;
 pub use crate::core::support::emojis::VOL;
 
-// UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/spatial.py:36:0)
+pub use crate::core::vc::music::music_activity::build_music_activity_snapshot;
 
 pub use crate::core::vc::music::hrtf::load_hrtf_tables;
 

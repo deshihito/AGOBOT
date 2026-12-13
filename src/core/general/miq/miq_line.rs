@@ -6,6 +6,31 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -131,6 +156,107 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 
 #[derive(Clone, Debug)]
@@ -775,6 +901,794 @@ impl __XlateImageDraw {
     }
 }
 
+macro_rules! __xlate_flag_type {
+    ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        struct $name { value: i64 }
+        impl $name {
+            fn new(value: i64) -> Self { Self { value } }
+            fn from_flags(__flags: Vec<(&str, bool)>) -> Self {
+                let mut __v: i64 = 0;
+                for (__n, __on) in __flags {
+                    let __bit: i64 = match __n {
+                        $($flag => $bit,)+
+                        _ => __xlate_raise("TypeError", format!("'{}' is not a valid {} name.", __n, $kind)),
+                    };
+                    if __on { __v |= __bit; } else { __v &= !__bit; }
+                }
+                Self { value: __v }
+            }
+            fn with_flags(mut self, __flags: Vec<(&str, bool)>) -> Self {
+                for (__n, __on) in __flags {
+                    let __bit: i64 = match __n {
+                        $($flag => $bit,)+
+                        _ => __xlate_raise("TypeError", format!("'{}' is not a valid {} name.", __n, $kind)),
+                    };
+                    if __on { self.value |= __bit; } else { self.value &= !__bit; }
+                }
+                self
+            }
+            fn get_value(&self) -> i64 { self.value }
+            fn get_flag(&self, __n: &str) -> bool {
+                let __bit: i64 = match __n {
+                    $($flag => $bit,)+
+                    _ => __xlate_raise("AttributeError", format!("'{}' object has no attribute '{}'", stringify!($name), __n)),
+                };
+                self.value & __bit == __bit
+            }
+            fn set_flag(&mut self, __n: &str, __on: bool) {
+                let __bit: i64 = match __n {
+                    $($flag => $bit,)+
+                    _ => __xlate_raise("AttributeError", format!("'{}' object has no attribute '{}'", stringify!($name), __n)),
+                };
+                if __on { self.value |= __bit; } else { self.value &= !__bit; }
+            }
+            fn flag_items(&self) -> Vec<(String, bool)> {
+                vec![$(( $flag.to_string(), self.value & ($bit as i64) == ($bit as i64) )),+]
+            }
+            fn is_truthy(&self) -> bool { self.value != 0 }
+        }
+        impl std::ops::BitOr for $name {
+            type Output = Self;
+            fn bitor(self, __o: Self) -> Self { Self { value: self.value | __o.value } }
+        }
+        impl std::ops::BitAnd for $name {
+            type Output = Self;
+            fn bitand(self, __o: Self) -> Self { Self { value: self.value & __o.value } }
+        }
+        impl std::ops::BitXor for $name {
+            type Output = Self;
+            fn bitxor(self, __o: Self) -> Self { Self { value: self.value ^ __o.value } }
+        }
+        impl std::ops::Not for $name {
+            type Output = Self;
+            fn not(self) -> Self { Self { value: !self.value } }
+        }
+        impl std::fmt::Display for $name {
+            fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                write!(__f, "<{} value={}>", stringify!($name).trim_start_matches("__Xlate"), self.value)
+            }
+        }
+    };
+}
+__xlate_flag_type!(
+    __XlatePermissions,
+    "permission",
+    ("create_instant_invite", 1),
+    ("kick_members", 2),
+    ("ban_members", 4),
+    ("administrator", 8),
+    ("manage_channels", 16),
+    ("manage_guild", 32),
+    ("add_reactions", 64),
+    ("view_audit_log", 128),
+    ("priority_speaker", 256),
+    ("stream", 512),
+    ("read_messages", 1024),
+    ("view_channel", 1024),
+    ("send_messages", 2048),
+    ("send_tts_messages", 4096),
+    ("manage_messages", 8192),
+    ("embed_links", 16384),
+    ("attach_files", 32768),
+    ("read_message_history", 65536),
+    ("mention_everyone", 131072),
+    ("external_emojis", 262144),
+    ("use_external_emojis", 262144),
+    ("view_guild_insights", 524288),
+    ("connect", 1048576),
+    ("speak", 2097152),
+    ("mute_members", 4194304),
+    ("deafen_members", 8388608),
+    ("move_members", 16777216),
+    ("use_voice_activation", 33554432),
+    ("change_nickname", 67108864),
+    ("manage_nicknames", 134217728),
+    ("manage_roles", 268435456),
+    ("manage_permissions", 268435456),
+    ("manage_webhooks", 536870912),
+    ("manage_expressions", 1073741824),
+    ("manage_emojis", 1073741824),
+    ("manage_emojis_and_stickers", 1073741824),
+    ("use_application_commands", 2147483648),
+    ("request_to_speak", 4294967296),
+    ("manage_events", 8589934592),
+    ("manage_threads", 17179869184),
+    ("create_public_threads", 34359738368),
+    ("create_private_threads", 68719476736),
+    ("external_stickers", 137438953472),
+    ("use_external_stickers", 137438953472),
+    ("send_messages_in_threads", 274877906944),
+    ("use_embedded_activities", 549755813888),
+    ("moderate_members", 1099511627776),
+    ("view_creator_monetization_analytics", 2199023255552),
+    ("use_soundboard", 4398046511104),
+    ("create_expressions", 8796093022208),
+    ("create_events", 17592186044416),
+    ("use_external_sounds", 35184372088832),
+    ("send_voice_messages", 70368744177664),
+    ("set_voice_channel_status", 281474976710656),
+    ("send_polls", 562949953421312),
+    ("create_polls", 562949953421312),
+    ("use_external_apps", 1125899906842624),
+    ("pin_messages", 2251799813685248),
+    ("bypass_slowmode", 4503599627370496)
+);
+impl __XlatePermissions {
+    fn all() -> Self {
+        Self::new(8866461766385663)
+    }
+    fn none() -> Self {
+        Self::new(0)
+    }
+    fn general() -> Self {
+        Self::new(10996995851440)
+    }
+    fn membership() -> Self {
+        Self::new(1099712954375)
+    }
+    fn text() -> Self {
+        Self::new(8515152769448000)
+    }
+    fn voice() -> Self {
+        Self::new(321607217185536)
+    }
+    fn stage() -> Self {
+        Self::new(4294967296)
+    }
+    fn stage_moderator() -> Self {
+        Self::new(20971536)
+    }
+    fn elevated() -> Self {
+        Self::new(1118570553406)
+    }
+    fn apps() -> Self {
+        Self::new(1126451810140160)
+    }
+    fn events() -> Self {
+        Self::new(17600775979008)
+    }
+    fn advanced() -> Self {
+        Self::new(8)
+    }
+    fn all_channel() -> Self {
+        Self::new(8555290110197585)
+    }
+    fn is_subset(&self, __o: Self) -> bool {
+        self.value & __o.value == self.value
+    }
+    fn is_superset(&self, __o: Self) -> bool {
+        self.value & __o.value == __o.value
+    }
+    fn is_strict_subset(&self, __o: Self) -> bool {
+        self.is_subset(__o) && self.value != __o.value
+    }
+    fn is_strict_superset(&self, __o: Self) -> bool {
+        self.is_superset(__o) && self.value != __o.value
+    }
+    fn update(&mut self, __flags: Vec<(&str, bool)>) {
+        *self = self.with_flags(__flags);
+    }
+    fn handle_overwrite(&mut self, __allow: i64, __deny: i64) {
+        self.value = (self.value & !__deny) | __allow;
+    }
+}
+__xlate_flag_type!(
+    __XlateIntents,
+    "flag",
+    ("guilds", 1),
+    ("members", 2),
+    ("moderation", 4),
+    ("bans", 4),
+    ("emojis", 8),
+    ("emojis_and_stickers", 8),
+    ("expressions", 8),
+    ("integrations", 16),
+    ("webhooks", 32),
+    ("invites", 64),
+    ("voice_states", 128),
+    ("presences", 256),
+    ("messages", 4608),
+    ("guild_messages", 512),
+    ("dm_messages", 4096),
+    ("reactions", 9216),
+    ("guild_reactions", 1024),
+    ("dm_reactions", 8192),
+    ("typing", 18432),
+    ("guild_typing", 2048),
+    ("dm_typing", 16384),
+    ("message_content", 32768),
+    ("guild_scheduled_events", 65536),
+    ("auto_moderation", 3145728),
+    ("auto_moderation_configuration", 1048576),
+    ("auto_moderation_execution", 2097152),
+    ("polls", 50331648),
+    ("guild_polls", 16777216),
+    ("dm_polls", 33554432)
+);
+impl __XlateIntents {
+    fn all() -> Self {
+        Self::new(53608447)
+    }
+    fn default_intents() -> Self {
+        Self::new(53575421)
+    }
+    fn none() -> Self {
+        Self::new(0)
+    }
+}
+__xlate_flag_type!(
+    __XlateMessageFlags,
+    "flag",
+    ("crossposted", 1),
+    ("is_crossposted", 2),
+    ("suppress_embeds", 4),
+    ("source_message_deleted", 8),
+    ("urgent", 16),
+    ("has_thread", 32),
+    ("ephemeral", 64),
+    ("loading", 128),
+    ("failed_to_mention_some_roles_in_thread", 256),
+    ("suppress_notifications", 4096),
+    ("silent", 4096),
+    ("voice", 8192),
+    ("forwarded", 16384),
+    ("components_v2", 32768)
+);
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+struct __XlatePermissionOverwrite {
+    allow: i64,
+    deny: i64,
+}
+impl __XlatePermissionOverwrite {
+    fn new() -> Self {
+        Self { allow: 0, deny: 0 }
+    }
+    fn from_flags(__flags: Vec<(&str, Option<bool>)>) -> Self {
+        let mut __s = Self::new();
+        __s.update(__flags);
+        __s
+    }
+    fn from_pair(__allow: __XlatePermissions, __deny: __XlatePermissions) -> Self {
+        Self {
+            allow: __allow.value,
+            deny: __deny.value,
+        }
+    }
+    fn pair(&self) -> (__XlatePermissions, __XlatePermissions) {
+        (
+            __XlatePermissions::new(self.allow),
+            __XlatePermissions::new(self.deny),
+        )
+    }
+    fn is_empty(&self) -> bool {
+        self.allow == 0 && self.deny == 0
+    }
+    fn get_flag(&self, __n: &str) -> Option<bool> {
+        let __bit = __XlatePermissions::from_flags(vec![(__n, true)]).value;
+        if self.allow & __bit != 0 {
+            Some(true)
+        } else if self.deny & __bit != 0 {
+            Some(false)
+        } else {
+            None
+        }
+    }
+    fn set_flag(&mut self, __n: &str, __v: Option<bool>) {
+        let __bit = __XlatePermissions::from_flags(vec![(__n, true)]).value;
+        match __v {
+            Some(true) => {
+                self.allow |= __bit;
+                self.deny &= !__bit;
+            }
+            Some(false) => {
+                self.deny |= __bit;
+                self.allow &= !__bit;
+            }
+            None => {
+                self.allow &= !__bit;
+                self.deny &= !__bit;
+            }
+        }
+    }
+    fn update(&mut self, __flags: Vec<(&str, Option<bool>)>) {
+        for (__n, __v) in __flags {
+            // PermissionOverwrite raises ValueError for unknown names.
+            if __XlatePermissions::new(0)
+                .flag_items()
+                .iter()
+                .all(|(__f, _)| __f != __n)
+            {
+                __xlate_raise("ValueError", format!("no permission called {}.", __n));
+            }
+            self.set_flag(__n, __v);
+        }
+    }
+}
+impl std::fmt::Display for __XlatePermissionOverwrite {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<PermissionOverwrite allow={} deny={}>",
+            self.allow, self.deny
+        )
+    }
+}
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+struct __XlateDiscordObject {
+    id: i64,
+}
+impl __XlateDiscordObject {
+    fn new(id: i64) -> Self {
+        Self { id }
+    }
+    fn get_id(&self) -> i64 {
+        self.id
+    }
+}
+impl std::fmt::Display for __XlateDiscordObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<Object id={} type=<class 'discord.object.Object'>>",
+            self.id
+        )
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+enum __XlateMentionSet {
+    Default,
+    All,
+    None_,
+    Ids(Vec<i64>),
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateAllowedMentions {
+    everyone: Option<bool>,
+    users: __XlateMentionSet,
+    roles: __XlateMentionSet,
+    replied_user: Option<bool>,
+}
+impl __XlateAllowedMentions {
+    fn new(
+        everyone: Option<bool>,
+        users: __XlateMentionSet,
+        roles: __XlateMentionSet,
+        replied_user: Option<bool>,
+    ) -> Self {
+        Self {
+            everyone,
+            users,
+            roles,
+            replied_user,
+        }
+    }
+    fn all() -> Self {
+        Self::new(
+            Some(true),
+            __XlateMentionSet::All,
+            __XlateMentionSet::All,
+            Some(true),
+        )
+    }
+    fn none() -> Self {
+        Self::new(
+            Some(false),
+            __XlateMentionSet::None_,
+            __XlateMentionSet::None_,
+            Some(false),
+        )
+    }
+    fn get_everyone(&self) -> bool {
+        self.everyone.unwrap_or(true)
+    }
+    fn get_replied_user(&self) -> bool {
+        self.replied_user.unwrap_or(true)
+    }
+    fn merge(&self, __o: Self) -> Self {
+        Self {
+            everyone: if __o.everyone.is_none() {
+                self.everyone
+            } else {
+                __o.everyone
+            },
+            users: if __o.users == __XlateMentionSet::Default {
+                self.users.clone()
+            } else {
+                __o.users
+            },
+            roles: if __o.roles == __XlateMentionSet::Default {
+                self.roles.clone()
+            } else {
+                __o.roles
+            },
+            replied_user: if __o.replied_user.is_none() {
+                self.replied_user
+            } else {
+                __o.replied_user
+            },
+        }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut __parse: Vec<serde_json::Value> = Vec::new();
+        let mut __m = serde_json::Map::new();
+        if self.get_everyone() {
+            __parse.push(serde_json::json!("everyone"));
+        }
+        match &self.users {
+            __XlateMentionSet::Default | __XlateMentionSet::All => {
+                __parse.push(serde_json::json!("users"))
+            }
+            __XlateMentionSet::None_ => {}
+            __XlateMentionSet::Ids(__ids) => {
+                __m.insert(
+                    "users".to_string(),
+                    serde_json::Value::Array(
+                        __ids.iter().map(|__i| serde_json::json!(__i)).collect(),
+                    ),
+                );
+            }
+        }
+        match &self.roles {
+            __XlateMentionSet::Default | __XlateMentionSet::All => {
+                __parse.push(serde_json::json!("roles"))
+            }
+            __XlateMentionSet::None_ => {}
+            __XlateMentionSet::Ids(__ids) => {
+                __m.insert(
+                    "roles".to_string(),
+                    serde_json::Value::Array(
+                        __ids.iter().map(|__i| serde_json::json!(__i)).collect(),
+                    ),
+                );
+            }
+        }
+        if self.get_replied_user() {
+            __m.insert("replied_user".to_string(), serde_json::json!(true));
+        }
+        __m.insert("parse".to_string(), serde_json::Value::Array(__parse));
+        serde_json::Value::Object(__m)
+    }
+}
+impl std::fmt::Display for __XlateAllowedMentions {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "AllowedMentions(everyone={}, replied_user={})",
+            self.get_everyone(),
+            self.get_replied_user()
+        )
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateDiscordFile {
+    data: Vec<u8>,
+    filename: String,
+    spoiler: bool,
+    description: Option<String>,
+    original_pos: usize,
+}
+impl __XlateDiscordFile {
+    fn __finish(
+        __data: Vec<u8>,
+        __filename: Option<String>,
+        __default_name: String,
+        __spoiler: Option<bool>,
+        __description: Option<String>,
+        __pos: usize,
+    ) -> Self {
+        let __name = __filename.unwrap_or(__default_name);
+        let mut __stripped = __name.as_str();
+        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") {
+            __stripped = __rest;
+        }
+        let __filename_spoiler = __stripped != __name;
+        Self {
+            data: __data,
+            filename: __stripped.to_string(),
+            spoiler: __spoiler.unwrap_or(__filename_spoiler),
+            description: __description,
+            original_pos: __pos,
+        }
+    }
+    fn from_bytesio(
+        __fp: __XlateBytesIO,
+        __filename: Option<String>,
+        __spoiler: Option<bool>,
+        __description: Option<String>,
+    ) -> Self {
+        let __pos = __fp.pos;
+        Self::__finish(
+            __fp.buf,
+            __filename,
+            "untitled".to_string(),
+            __spoiler,
+            __description,
+            __pos,
+        )
+    }
+    fn from_path(
+        __path: String,
+        __filename: Option<String>,
+        __spoiler: Option<bool>,
+        __description: Option<String>,
+    ) -> Self {
+        let __data = match std::fs::read(&__path) {
+            Ok(__d) => __d,
+            Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => __xlate_raise(
+                "FileNotFoundError",
+                format!("[Errno 2] No such file or directory: '{}'", __path),
+            ),
+            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+        };
+        let __default = __path.rsplit('/').next().unwrap_or(&__path).to_string();
+        Self::__finish(__data, __filename, __default, __spoiler, __description, 0)
+    }
+    fn get_filename(&self) -> String {
+        if self.spoiler {
+            format!("SPOILER_{}", self.filename)
+        } else {
+            self.filename.clone()
+        }
+    }
+    fn set_filename(&mut self, __v: String) {
+        let mut __stripped = __v.as_str();
+        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") {
+            __stripped = __rest;
+        }
+        self.spoiler = __stripped != __v;
+        self.filename = __stripped.to_string();
+    }
+    fn get_uri(&self) -> String {
+        format!("attachment://{}", self.get_filename())
+    }
+    fn get_spoiler(&self) -> bool {
+        self.spoiler
+    }
+    fn get_description(&self) -> Option<String> {
+        self.description.clone()
+    }
+    fn to_dict(&self, __index: i64) -> serde_json::Value {
+        let mut __m = serde_json::Map::new();
+        __m.insert("id".to_string(), serde_json::json!(__index));
+        __m.insert(
+            "filename".to_string(),
+            serde_json::json!(self.get_filename()),
+        );
+        if let Some(__d) = &self.description {
+            __m.insert("description".to_string(), serde_json::json!(__d));
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn reset(&mut self) {}
+    fn close(&mut self) {}
+}
+impl std::fmt::Display for __XlateDiscordFile {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<File filename={:?}>", self.get_filename())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct __XlateClientTimeout {
+    total: Option<f64>,
+    connect: Option<f64>,
+    sock_read: Option<f64>,
+    sock_connect: Option<f64>,
+    ceil_threshold: f64,
+}
+impl __XlateClientTimeout {
+    fn new(
+        total: Option<f64>,
+        connect: Option<f64>,
+        sock_read: Option<f64>,
+        sock_connect: Option<f64>,
+        ceil_threshold: f64,
+    ) -> Self {
+        Self {
+            total,
+            connect,
+            sock_read,
+            sock_connect,
+            ceil_threshold,
+        }
+    }
+    fn get_total(&self) -> Option<f64> {
+        self.total
+    }
+    fn get_connect(&self) -> Option<f64> {
+        self.connect
+    }
+    fn get_sock_read(&self) -> Option<f64> {
+        self.sock_read
+    }
+    fn get_sock_connect(&self) -> Option<f64> {
+        self.sock_connect
+    }
+    fn get_ceil_threshold(&self) -> f64 {
+        self.ceil_threshold
+    }
+}
+impl std::fmt::Display for __XlateClientTimeout {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "ClientTimeout(total={:?}, connect={:?}, sock_read={:?}, sock_connect={:?}, ceil_threshold={:?})",
+            self.total, self.connect, self.sock_read, self.sock_connect, self.ceil_threshold)
+    }
+}
+
+#[derive(Clone, Debug, Default)]
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
+impl __XlateStringIO {
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
+    fn write(&mut self, s: impl AsRef<str>) -> i64 {
+        let chars: Vec<char> = s.as_ref().chars().collect();
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
+        for ch in &chars {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
+            self.pos += 1;
+        }
+        chars.len() as i64
+    }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
+    fn read(&mut self) -> String {
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let out: String = self.buf[self.pos..].iter().collect();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> String {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out: String = self.buf[self.pos..end].iter().collect();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
+impl __XlateBytesIO {
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
+    fn write(&mut self, b: &[u8]) -> i64 {
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
+        for &byte in b {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
+            self.pos += 1;
+        }
+        b.len() as i64
+    }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
+    fn read(&mut self) -> Vec<u8> {
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let out = self.buf[self.pos..].to_vec();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> Vec<u8> {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out = self.buf[self.pos..end].to_vec();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
 fn __xlate_repr_str(__s: &str) -> String {
     let __quote = if __s.contains('\'') && !__s.contains('"') {
         '"'
@@ -1174,7 +2088,19 @@ pub fn __global__MIQ_AGO_CACHE() -> &'static std::sync::Mutex<Option<Vec<Value>>
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-// UNIMPLEMENTED: function _miq_ago_images: return type annotation has no Rust equivalent in v1 (core/general/miq/miq_line.py:65:0)
+pub fn _miq_ago_images() -> Vec<Value> {
+    if __global__MIQ_AGO_CACHE().lock().unwrap().clone().is_some() {
+        return (__global__MIQ_AGO_CACHE().lock().unwrap().clone()).unwrap();
+    }
+    // PIL import (subset mapped)
+    let mut found = vec![];
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (paths) escape into enclosing scope (core/general/miq/miq_line.py:73:4)
+    for path in paths {
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (im) escape into enclosing scope (core/general/miq/miq_line.py:79:8)
+    }
+    *__global__MIQ_AGO_CACHE().lock().unwrap() = Some(found);
+    found
+}
 
 // UNIMPLEMENTED: function `apply_ago_overlay` has unannotated parameter(s): rng (core/general/miq/miq_line.py:88:0)
 
@@ -1309,7 +2235,43 @@ pub fn _miq_line_atom_width(
     _miq_unit_width(payload, draw, chain, size, emoji_path)
 }
 
-// UNIMPLEMENTED: function _miq_line_wrap_atoms: return type annotation has no Rust equivalent in v1 (core/general/miq/miq_line.py:305:0)
+pub fn _miq_line_wrap_atoms(
+    atoms: String,
+    draw: __XlateImageDraw,
+    chain: Vec<String>,
+    size: i64,
+    emoji_path: Option<String>,
+    max_w: f64,
+) -> Vec<Value> {
+    let mut lines: Vec<Value> = Vec::<serde_json::Value>::new();
+    let mut line: Vec<Value> = Vec::<serde_json::Value>::new();
+    let mut line_w = 0.0;
+    for atom in atoms.chars().map(|__c| __c.to_string()) {
+        if __xlate_str_index(&atom, 0 as i64).as_str() == "newline" {
+            lines.push(serde_json::to_value(&(line.clone())).unwrap());
+            let (mut line, mut line_w) = (vec![], 0.0);
+            continue;
+        }
+        let mut w = _miq_line_atom_width(atom, draw, chain, size, emoji_path);
+        if __truthy(
+            &({
+                let __v = (line).clone();
+                if !(__v).is_empty() {
+                    serde_json::to_value(&(line_w + w > max_w)).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
+            lines.push(serde_json::to_value(&(line.clone())).unwrap());
+            let (mut line, mut line_w) = (vec![], 0.0);
+        }
+        line.push(serde_json::to_value(&((atom, w))).unwrap());
+        line_w += w;
+    }
+    lines.push(serde_json::to_value(&(line.clone())).unwrap());
+    lines
+}
 
 // UNIMPLEMENTED: function `_miq_line_draw_atoms` has unannotated parameter(s): img, line_atoms (core/general/miq/miq_line.py:325:0)
 
@@ -1342,7 +2304,107 @@ pub fn __data__MIQ_CUSTOM_EMOJI_TOKEN() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"<(a?):(\\w+):(\\d+)>"))
 }
 
-// UNIMPLEMENTED: function `_miq_line_split_segments` has unannotated parameter(s): emoji_images (core/general/miq/miq_line.py:842:0)
+pub fn _miq_line_split_segments(mut raw: String, emoji_images: &Value) -> Vec<Value> {
+    raw = {
+        let __v = (raw).clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            "".to_string()
+        }
+    };
+    let mut segments: Vec<Value> = Vec::<serde_json::Value>::new();
+    let mut pos = 0;
+    for m in __data__MIQ_CUSTOM_EMOJI_TOKEN().finditer(raw) {
+        if m.start() > pos {
+            segments.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("text")).unwrap(),
+                    ),
+                    (
+                        ("text").to_string(),
+                        serde_json::to_value(
+                            &(__xlate_slice_str(
+                                &raw,
+                                Some(pos as i64),
+                                Some(m.start() as i64),
+                                None,
+                            )),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+        let mut eid = (m.group(3) as i64);
+        let mut img = __get(
+            &{
+                let __v = (emoji_images).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                }
+            },
+            eid,
+        );
+        if __truthy(&(img)) {
+            segments.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("emoji")).unwrap(),
+                    ),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&(m.group(2))).unwrap(),
+                    ),
+                    (("image").to_string(), (img).clone()),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        } else {
+            segments.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("text")).unwrap(),
+                    ),
+                    (
+                        ("text").to_string(),
+                        serde_json::to_value(&(format!(":{}:", m.group(2)))).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+        pos = m.end();
+    }
+    if pos < ((raw).chars().count() as i64) {
+        segments.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("type").to_string(),
+                    serde_json::to_value(&("text")).unwrap(),
+                ),
+                (
+                    ("text").to_string(),
+                    serde_json::to_value(&(__xlate_slice_str(&raw, Some(pos as i64), None, None)))
+                        .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    segments
+}
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct MiqLineMixin {}
@@ -1350,20 +2412,732 @@ impl MiqLineMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function `_miq_render_line_file` has unannotated parameter(s): entries, prefs (core/general/miq/miq_line.py:874:4)
-    // UNIMPLEMENTED: function `_miq_render_pair_file` has unannotated parameter(s): entries, prefs (core/general/miq/miq_line.py:889:4)
-    // UNIMPLEMENTED: function `_miq_render_versus_file` has unannotated parameter(s): entries, prefs (core/general/miq/miq_line.py:904:4)
-    // UNIMPLEMENTED: function `_miq_line_segments_for` has unannotated parameter(s): msg, emoji_cache (core/general/miq/miq_line.py:919:4)
+    pub async fn _miq_render_line_file(
+        &self,
+        entries: Vec<Value>,
+        prefs: &Value,
+    ) -> Option<__XlateDiscordFile> {
+        let mut opts = miq_render_options(prefs, self.bot.user);
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<Option<__XlateDiscordFile>> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<__XlateDiscordFile>> {
+                    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq_line.py:878:12)
+                    return Some(Some(__XlateDiscordFile::from_bytesio(
+                        io.BytesIO(data),
+                        Some("quote-line.png".to_string()),
+                        None,
+                        None,
+                    )));
+                    None
+                },
+            ));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ImportError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<__XlateDiscordFile>> {
+                                    self._miq_pillow_missing();
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<__XlateDiscordFile>> {
+                                    crate::core::general::common::__data_logger().exception(
+                                        &format!("{}", "MIQ: LINE風引用画像の生成に失敗しました"),
+                                    );
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+        {
+            None
+        }
+    }
+    pub async fn _miq_render_pair_file(
+        &self,
+        entries: Vec<Value>,
+        prefs: &Value,
+    ) -> Option<__XlateDiscordFile> {
+        let mut opts = miq_render_options(prefs, self.bot.user);
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_6: Option<Option<__XlateDiscordFile>> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<__XlateDiscordFile>> {
+                    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq_line.py:893:12)
+                    return Some(Some(__XlateDiscordFile::from_bytesio(
+                        io.BytesIO(data),
+                        Some("quote-pair.png".to_string()),
+                        None,
+                        None,
+                    )));
+                    None
+                },
+            ));
+            match __try_res_5 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_6 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ImportError") {
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<__XlateDiscordFile>> {
+                                    self._miq_pillow_missing();
+                                    None
+                                },
+                            ));
+                            match __h_res_8 {
+                                Ok(__hr) => {
+                                    __try_ret_6 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_7 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<__XlateDiscordFile>> {
+                                    crate::core::general::common::__data_logger().exception(
+                                        &format!(
+                                            "{}",
+                                            "MIQ: ペアハート風引用画像の生成に失敗しました"
+                                        ),
+                                    );
+                                    None
+                                },
+                            ));
+                            match __h_res_9 {
+                                Ok(__hr) => {
+                                    __try_ret_6 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_7 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_7 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_7 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_7 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_6 {
+                return __v;
+            }
+        }
+        {
+            None
+        }
+    }
+    pub async fn _miq_render_versus_file(
+        &self,
+        entries: Vec<Value>,
+        prefs: &Value,
+    ) -> Option<__XlateDiscordFile> {
+        let mut opts = miq_render_options(prefs, self.bot.user);
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_11: Option<Option<__XlateDiscordFile>> = None;
+            let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<__XlateDiscordFile>> {
+                    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq_line.py:908:12)
+                    return Some(Some(__XlateDiscordFile::from_bytesio(
+                        io.BytesIO(data),
+                        Some("quote-versus.png".to_string()),
+                        None,
+                        None,
+                    )));
+                    None
+                },
+            ));
+            match __try_res_10 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_11 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ImportError") {
+                            let __h_res_13 =
+                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                    || -> Option<Option<__XlateDiscordFile>> {
+                                        self._miq_pillow_missing();
+                                        None
+                                    },
+                                ));
+                            match __h_res_13 {
+                                Ok(__hr) => {
+                                    __try_ret_11 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_12 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_14 =
+                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                    || -> Option<Option<__XlateDiscordFile>> {
+                                        crate::core::general::common::__data_logger().exception(
+                                            &format!(
+                                                "{}",
+                                                "MIQ: VS対決風引用画像の生成に失敗しました"
+                                            ),
+                                        );
+                                        None
+                                    },
+                                ));
+                            match __h_res_14 {
+                                Ok(__hr) => {
+                                    __try_ret_11 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_12 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_12 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_12 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_12 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_11 {
+                return __v;
+            }
+        }
+        {
+            None
+        }
+    }
+    // UNIMPLEMENTED: function `_miq_line_segments_for` has unannotated parameter(s): msg (core/general/miq/miq_line.py:919:4)
     // UNIMPLEMENTED: function `_miq_line_image_bytes_for` has unannotated parameter(s): msg (core/general/miq/miq_line.py:942:4)
     // UNIMPLEMENTED: function `_miq_line_sticker_bytes_for` has unannotated parameter(s): msg (core/general/miq/miq_line.py:962:4)
-    // UNIMPLEMENTED: function `_miq_build_line_file` has unannotated parameter(s): chain_messages, prefs (core/general/miq/miq_line.py:977:4)
-    // UNIMPLEMENTED: function `_miq_build_pair_file` has unannotated parameter(s): chain_messages, prefs (core/general/miq/miq_line.py:1023:4)
-    // UNIMPLEMENTED: function `_miq_build_versus_file` has unannotated parameter(s): chain_messages, prefs (core/general/miq/miq_line.py:1061:4)
-    // UNIMPLEMENTED: function `_miq_build_file` has unannotated parameter(s): author, prefs, created_at (core/general/miq/miq_line.py:1100:4)
+    pub async fn _miq_build_line_file(
+        &self,
+        chain_messages: Vec<Value>,
+        prefs: &Value,
+        size_limit: Option<i64>,
+    ) -> Option<__XlateDiscordFile> {
+        let mut limit = std::cmp::min(
+            ({
+                let __v = (size_limit).clone();
+                if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
+                    __v.unwrap()
+                } else {
+                    crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES()
+                }
+            } as i64),
+            crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES(),
+        );
+        let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
+        let mut avatar_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut emoji_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
+        for msg in chain_messages {
+            let mut segments = (self._miq_line_segments_for(msg, &(emoji_cache), limit)).await;
+            let mut images = (self._miq_line_image_bytes_for(msg, limit)).await;
+            let mut stickers = (self._miq_line_sticker_bytes_for(msg, limit)).await;
+            let mut text = _miq_clean_text(Some(
+                (segments.iter().cloned().map(|seg| {
+                    if __get(&seg, "type").as_str() == Some("text") {
+                        __get_str(&seg, "text", "")
+                    } else {
+                        format!(
+                            ":{}:",
+                            __str_of(&{
+                                let __v = (__get(&seg, "name")).clone();
+                                if __truthy(&(__v)) {
+                                    (__v).clone()
+                                } else {
+                                    serde_json::Value::String(("emoji").to_string())
+                                }
+                            })
+                        )
+                    }
+                }))
+                .collect::<Vec<_>>()
+                .join(""),
+            ));
+            let mut has_emoji_image = segments.iter().any(|seg| {
+                __truthy(
+                    &({
+                        let __v = (__get(&(*seg), "type").as_str() == Some("emoji")).clone();
+                        if __v {
+                            (__get(&(*seg), "image")).clone()
+                        } else {
+                            serde_json::to_value(&(__v)).unwrap()
+                        }
+                    }),
+                )
+            });
+            if !(!(text).is_empty())
+                && !(has_emoji_image)
+                && !(!(images).is_empty())
+                && !(!(stickers).is_empty())
+            {
+                continue;
+            }
+            let mut author = msg
+                .get("author")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            let mut author_key = {
+                let _ = &author;
+                ()
+            };
+            if !avatar_cache.get(&author_key).is_some() {
+                avatar_cache[author_key] = serde_json::to_value(
+                    &(if author.is_some() {
+                        (self._miq_fetch_avatar_bytes(author)).await
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap();
+            }
+            entries.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __v = ({
+                                    let _ = &author;
+                                    ()
+                                })
+                                .clone();
+                                if {
+                                    let _ = (__v);
+                                    false
+                                } {
+                                    __v
+                                } else {
+                                    {
+                                        let __v = ({
+                                            let _ = &author;
+                                            ""
+                                        })
+                                        .clone();
+                                        if !(__v).is_empty() {
+                                            __v
+                                        } else {
+                                            ""
+                                        }
+                                    }
+                                }
+                            }),
+                        )
+                        .unwrap(),
+                    ),
+                    (("text").to_string(), serde_json::to_value(&(text)).unwrap()),
+                    (
+                        ("created_at").to_string(),
+                        serde_json::to_value(
+                            &(msg
+                                .get("created_at")
+                                .cloned()
+                                .unwrap_or(serde_json::to_value(&(())).unwrap())),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("avatar_bytes").to_string(),
+                        ((avatar_cache)
+                            .get((author_key) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone())
+                        .clone(),
+                    ),
+                    (
+                        ("author_key").to_string(),
+                        serde_json::to_value(&(author_key)).unwrap(),
+                    ),
+                    (
+                        ("segments").to_string(),
+                        serde_json::to_value(&(segments)).unwrap(),
+                    ),
+                    (
+                        ("images").to_string(),
+                        serde_json::to_value(&(images)).unwrap(),
+                    ),
+                    (
+                        ("stickers").to_string(),
+                        serde_json::to_value(&(stickers)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+        if !(!(entries).is_empty()) {
+            return { None };
+        }
+        (self._miq_render_line_file(entries, prefs)).await
+    }
+    pub async fn _miq_build_pair_file(
+        &self,
+        chain_messages: Vec<Value>,
+        prefs: &Value,
+        size_limit: Option<i64>,
+    ) -> Option<__XlateDiscordFile> {
+        let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
+        let mut avatar_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut emoji_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut limit = std::cmp::min(
+            ({
+                let __v = (size_limit).clone();
+                if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
+                    __v.unwrap()
+                } else {
+                    crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES()
+                }
+            } as i64),
+            crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES(),
+        );
+        for msg in chain_messages {
+            let mut segments = (self._miq_line_segments_for(msg, &(emoji_cache), limit)).await;
+            let mut text = _miq_clean_text(Some(
+                (segments.iter().cloned().map(|seg| {
+                    if __get(&seg, "type").as_str() == Some("text") {
+                        __get_str(&seg, "text", "")
+                    } else {
+                        format!(
+                            ":{}:",
+                            __str_of(&{
+                                let __v = (__get(&seg, "name")).clone();
+                                if __truthy(&(__v)) {
+                                    (__v).clone()
+                                } else {
+                                    serde_json::Value::String(("emoji").to_string())
+                                }
+                            })
+                        )
+                    }
+                }))
+                .collect::<Vec<_>>()
+                .join(""),
+            ));
+            let mut author = msg
+                .get("author")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            let mut author_key = {
+                let _ = &author;
+                ()
+            };
+            if !avatar_cache.get(&author_key).is_some() {
+                avatar_cache[author_key] = serde_json::to_value(
+                    &(if author.is_some() {
+                        (self._miq_fetch_avatar_bytes(author)).await
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap();
+            }
+            entries.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __v = ({
+                                    let _ = &author;
+                                    ()
+                                })
+                                .clone();
+                                if {
+                                    let _ = (__v);
+                                    false
+                                } {
+                                    __v
+                                } else {
+                                    {
+                                        let __v = ({
+                                            let _ = &author;
+                                            ""
+                                        })
+                                        .clone();
+                                        if !(__v).is_empty() {
+                                            __v
+                                        } else {
+                                            ""
+                                        }
+                                    }
+                                }
+                            }),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("username").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __v = ({
+                                    let _ = &author;
+                                    ""
+                                })
+                                .clone();
+                                if !(__v).is_empty() {
+                                    __v
+                                } else {
+                                    ""
+                                }
+                            }),
+                        )
+                        .unwrap(),
+                    ),
+                    (("text").to_string(), serde_json::to_value(&(text)).unwrap()),
+                    (
+                        ("created_at").to_string(),
+                        serde_json::to_value(
+                            &(msg
+                                .get("created_at")
+                                .cloned()
+                                .unwrap_or(serde_json::to_value(&(())).unwrap())),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("avatar_bytes").to_string(),
+                        ((avatar_cache)
+                            .get((author_key) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone())
+                        .clone(),
+                    ),
+                    (
+                        ("author_key").to_string(),
+                        serde_json::to_value(&(author_key)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+        entries = __xlate_slice_vec(&entries, Some(-2 as i64), None, None);
+        if !(!(entries).is_empty()) {
+            return { None };
+        }
+        (self._miq_render_pair_file(entries, prefs)).await
+    }
+    pub async fn _miq_build_versus_file(
+        &self,
+        chain_messages: Vec<Value>,
+        prefs: &Value,
+        size_limit: Option<i64>,
+    ) -> Option<__XlateDiscordFile> {
+        let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
+        let mut avatar_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut emoji_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut limit = std::cmp::min(
+            ({
+                let __v = (size_limit).clone();
+                if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
+                    __v.unwrap()
+                } else {
+                    crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES()
+                }
+            } as i64),
+            crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES(),
+        );
+        for msg in chain_messages {
+            let mut segments = (self._miq_line_segments_for(msg, &(emoji_cache), limit)).await;
+            let mut text = _miq_clean_text(Some(
+                (segments.iter().cloned().map(|seg| {
+                    if __get(&seg, "type").as_str() == Some("text") {
+                        __get_str(&seg, "text", "")
+                    } else {
+                        format!(
+                            ":{}:",
+                            __str_of(&{
+                                let __v = (__get(&seg, "name")).clone();
+                                if __truthy(&(__v)) {
+                                    (__v).clone()
+                                } else {
+                                    serde_json::Value::String(("emoji").to_string())
+                                }
+                            })
+                        )
+                    }
+                }))
+                .collect::<Vec<_>>()
+                .join(""),
+            ));
+            let mut author = msg
+                .get("author")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            let mut author_key = {
+                let _ = &author;
+                ()
+            };
+            if !avatar_cache.get(&author_key).is_some() {
+                avatar_cache[author_key] = serde_json::to_value(
+                    &(if author.is_some() {
+                        (self._miq_fetch_avatar_bytes(author)).await
+                    } else {
+                        ()
+                    }),
+                )
+                .unwrap();
+            }
+            entries.push(serde_json::Value::Object(
+                vec![
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __v = ({
+                                    let _ = &author;
+                                    ()
+                                })
+                                .clone();
+                                if {
+                                    let _ = (__v);
+                                    false
+                                } {
+                                    __v
+                                } else {
+                                    {
+                                        let __v = ({
+                                            let _ = &author;
+                                            ""
+                                        })
+                                        .clone();
+                                        if !(__v).is_empty() {
+                                            __v
+                                        } else {
+                                            ""
+                                        }
+                                    }
+                                }
+                            }),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("username").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __v = ({
+                                    let _ = &author;
+                                    ""
+                                })
+                                .clone();
+                                if !(__v).is_empty() {
+                                    __v
+                                } else {
+                                    ""
+                                }
+                            }),
+                        )
+                        .unwrap(),
+                    ),
+                    (("text").to_string(), serde_json::to_value(&(text)).unwrap()),
+                    (
+                        ("created_at").to_string(),
+                        serde_json::to_value(
+                            &(msg
+                                .get("created_at")
+                                .cloned()
+                                .unwrap_or(serde_json::to_value(&(())).unwrap())),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("avatar_bytes").to_string(),
+                        ((avatar_cache)
+                            .get((author_key) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone())
+                        .clone(),
+                    ),
+                    (
+                        ("author_key").to_string(),
+                        serde_json::to_value(&(author_key)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ));
+        }
+        entries = __xlate_slice_vec(&entries, Some(-2 as i64), None, None);
+        if !(!(entries).is_empty()) {
+            return { None };
+        }
+        (self._miq_render_versus_file(entries, prefs)).await
+    }
+    // UNIMPLEMENTED: function `_miq_build_file` has unannotated parameter(s): author, created_at (core/general/miq/miq_line.py:1100:4)
     // UNIMPLEMENTED: function `_miq_line_channel_resolver` has unannotated parameter(s): channel_id (core/general/miq/miq_line.py:1191:4)
-    // UNIMPLEMENTED: function `_miq_line_file_for` has unannotated parameter(s): target, prefs (core/general/miq/miq_line.py:1202:4)
-    // UNIMPLEMENTED: function `_miq_pair_file_for` has unannotated parameter(s): target, prefs (core/general/miq/miq_line.py:1221:4)
-    // UNIMPLEMENTED: function `_miq_versus_file_for` has unannotated parameter(s): target, prefs (core/general/miq/miq_line.py:1240:4)
+    // UNIMPLEMENTED: function `_miq_line_file_for` has unannotated parameter(s): target (core/general/miq/miq_line.py:1202:4)
+    // UNIMPLEMENTED: function `_miq_pair_file_for` has unannotated parameter(s): target (core/general/miq/miq_line.py:1221:4)
+    // UNIMPLEMENTED: function `_miq_versus_file_for` has unannotated parameter(s): target (core/general/miq/miq_line.py:1240:4)
 }
 
 fn main() {}

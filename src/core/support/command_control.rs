@@ -425,7 +425,7 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         });
         let mut __items: Vec<Value> = Vec::new();
@@ -571,7 +571,7 @@ pub fn mode_blocks(settings: &Value, action_id: String) -> bool {
         if __truthy(&(__v)) {
             (__v).clone()
         } else {
-            serde_json::to_value(&(vec![])).unwrap()
+            serde_json::Value::Array(vec![])
         }
     }
     .get(&action_id)

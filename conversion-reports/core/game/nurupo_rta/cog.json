@@ -2,9 +2,9 @@
  "source": "core/game/nurupo_rta/cog.py",
  "from": "python",
  "to": "rust",
- "total": 183,
- "full": 141,
- "partial": 17,
+ "total": 227,
+ "full": 186,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/game/nurupo_rta/cog.py:28:0",
@@ -55,12 +55,6 @@
    "reason": "return type of `match` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/game/nurupo_rta/cog.py:112:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _settings: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/game/nurupo_rta/cog.py:117:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -77,12 +71,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_pair_records` has unannotated parameter(s): records"
-  },
-  {
-   "src": "core/game/nurupo_rta/cog.py:160:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_global_pair_records` has unannotated parameter(s): all_settings"
   },
   {
    "src": "core/game/nurupo_rta/cog.py:169:0",
@@ -109,12 +97,6 @@
    "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/game/nurupo_rta/cog.py:201:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _get_settings: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/game/nurupo_rta/cog.py:207:21",
    "node": "Call",
    "rule": null,
@@ -136,7 +118,7 @@
    "src": "core/game/nurupo_rta/cog.py:280:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_announce` has unannotated parameter(s): message, guild_records"
+   "reason": "function `_announce` has unannotated parameter(s): message"
   },
   {
    "src": "core/game/nurupo_rta/cog.py:326:4",
@@ -247,6 +229,18 @@
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:112:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_settings` inferred from same-module call sites/defaults: store: GuildSettings"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:163:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/nurupo_rta/cog.py:181:0",

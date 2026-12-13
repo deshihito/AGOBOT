@@ -4,6 +4,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -6369,9 +6371,11 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
+pub use crate::core::game::twochoice::twochoice::minority_side;
+pub use crate::core::game::twochoice::twochoice::pick_questions;
 pub use crate::core::game::twochoice::twochoice::QUESTIONS;
 pub use crate::core::game::twochoice::twochoice::QUESTIONS_PER_SESSION;
-// UNIMPLEMENTED: project import `core.game.twochoice.twochoice` has unresolved symbol(s): minority_side, pick_questions, tally (tests/test_twochoice.py:6:0)
+// UNIMPLEMENTED: project import `core.game.twochoice.twochoice` has unresolved symbol(s): tally (tests/test_twochoice.py:6:0)
 
 pub struct BankTest {
     pub __base: __XlateTestCase,
@@ -6516,13 +6520,7 @@ impl BankTest {
                 vec![__XlatePyVal::List(
                     (picked)
                         .iter()
-                        .map(|__pyv_22| {
-                            let __pyt_23 = (__pyv_22);
-                            __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_23.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_23.1).to_string()),
-                            ])
-                        })
+                        .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
                         .collect(),
                 )],
             ),
@@ -6538,18 +6536,30 @@ impl BankTest {
                         .iter()
                         .map(|q| {
                             {
-                                let __t = (*q);
-                                vec![__t.0.clone(), __t.1.clone()].into_iter()
+                                let __v = (*q);
+                                let mut __items: Vec<Value> = Vec::new();
+                                if let Some(__o) = __v.as_object() {
+                                    __items =
+                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                                } else if let Some(__a) = __v.as_array() {
+                                    __items = __a.clone();
+                                } else if let Some(__s) = __v.as_str() {
+                                    __items = __s
+                                        .chars()
+                                        .map(|__c| Value::String(__c.to_string()))
+                                        .collect();
+                                }
+                                __items.into_iter()
                             }
                             .collect::<Vec<_>>()
                         })
                         .collect::<std::collections::HashSet<_>>())
                     .iter()
-                    .map(|__pyv_28| {
+                    .map(|__pyv_25| {
                         __XlatePyVal::List(
-                            (__pyv_28)
+                            (__pyv_25)
                                 .iter()
-                                .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                                .map(|__pyv_26| __xlate_py_from_json((__pyv_26)))
                                 .collect(),
                         )
                     })
@@ -6608,15 +6618,15 @@ impl TallyTest {
     pub fn test_tally(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyt_31 = (tally(HashMap::from([
+                let __pyt_28 = (tally(HashMap::from([
                     (1, ("A").to_string()),
                     (2, ("A").to_string()),
                     (3, ("B").to_string()),
                 ])))
                 .clone();
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*(&__pyt_31.0)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_31.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_28.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_28.1)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -6628,11 +6638,11 @@ impl TallyTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_33 =
+                let __pyt_30 =
                     (tally(serde_json::Value::Object(vec![].into_iter().collect()))).clone();
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*(&__pyt_33.0)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_33.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_30.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_30.1)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -6645,12 +6655,16 @@ impl TallyTest {
     }
     pub fn test_minority(&mut self) {
         __xlate_assert_eq(
-            match &(minority_side(HashMap::from([
-                (1, ("A").to_string()),
-                (2, ("A").to_string()),
-                (3, ("B").to_string()),
-            ]))) {
-                Some(__pyv_35) => __XlatePyVal::Str((__pyv_35).to_string()),
+            match &(minority_side(serde_json::Value::Object(
+                vec![
+                    ((1).to_string(), serde_json::to_value(&("A")).unwrap()),
+                    ((2).to_string(), serde_json::to_value(&("A")).unwrap()),
+                    ((3).to_string(), serde_json::to_value(&("B")).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ))) {
+                Some(__pyv_32) => __XlatePyVal::Str((__pyv_32).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("B").to_string()),
@@ -6658,12 +6672,16 @@ impl TallyTest {
             None,
         );
         __xlate_assert_eq(
-            match &(minority_side(HashMap::from([
-                (1, ("A").to_string()),
-                (2, ("B").to_string()),
-                (3, ("B").to_string()),
-            ]))) {
-                Some(__pyv_37) => __XlatePyVal::Str((__pyv_37).to_string()),
+            match &(minority_side(serde_json::Value::Object(
+                vec![
+                    ((1).to_string(), serde_json::to_value(&("A")).unwrap()),
+                    ((2).to_string(), serde_json::to_value(&("B")).unwrap()),
+                    ((3).to_string(), serde_json::to_value(&("B")).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ))) {
+                Some(__pyv_34) => __XlatePyVal::Str((__pyv_34).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("A").to_string()),
@@ -6671,11 +6689,15 @@ impl TallyTest {
             None,
         );
         {
-            let __v = match &(minority_side(HashMap::from([
-                (1, ("A").to_string()),
-                (2, ("B").to_string()),
-            ]))) {
-                Some(__pyv_39) => __XlatePyVal::Str((__pyv_39).to_string()),
+            let __v = match &(minority_side(serde_json::Value::Object(
+                vec![
+                    ((1).to_string(), serde_json::to_value(&("A")).unwrap()),
+                    ((2).to_string(), serde_json::to_value(&("B")).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ))) {
+                Some(__pyv_36) => __XlatePyVal::Str((__pyv_36).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6687,11 +6709,12 @@ impl TallyTest {
             }
         };
         {
-            let __v =
-                match &(minority_side(serde_json::Value::Object(vec![].into_iter().collect()))) {
-                    Some(__pyv_41) => __XlatePyVal::Str((__pyv_41).to_string()),
-                    None => __XlatePyVal::Null,
-                };
+            let __v = match &(minority_side(
+                &(serde_json::Value::Object(vec![].into_iter().collect())),
+            )) {
+                Some(__pyv_38) => __XlatePyVal::Str((__pyv_38).to_string()),
+                None => __XlatePyVal::Null,
+            };
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
                     self.__base.long_message,

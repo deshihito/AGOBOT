@@ -14,6 +14,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
@@ -809,8 +811,159 @@ impl GatewayGitBackend {
         __this.timeout = timeout;
         __this
     }
-    pub fn _post<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> (i64, Value) {
-        todo!("UNIMPLEMENTED: method `_post` has unannotated parameter `payload`")
+    pub fn _post(&mut self, path: String, payload: &Value) -> (i64, Value) {
+        let mut req = urllib.request.Request(format!("{}{}", self.base_url, path));
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_6: Option<(i64, Value)> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<(i64, Value)> {
+                    // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/gitpub.py:154:12)
+                    None
+                },
+            ));
+            match __try_res_5 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_6 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "urllib.error.HTTPError") {
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<(i64, Value)> {
+                                    let exc: String = __exc.msg.clone();
+                                    let mut raw = exc.read().decode("utf-8");
+                                    {
+                                        __xlate_install_exc_hook();
+                                        let mut __try_ret_10: Option<(i64, Value)> = None;
+                                        let mut __try_pend_11: Option<
+                                            Box<dyn std::any::Any + Send>,
+                                        > = None;
+                                        let __try_res_9 =
+                                            std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                                || -> Option<(i64, Value)> {
+                                                    return Some((
+                                                        exc.code,
+                                                        serde_json::from_str::<serde_json::Value>(
+                                                            &raw || !("{}").is_empty(),
+                                                        )
+                                                        .unwrap(),
+                                                    ));
+                                                    None
+                                                },
+                                            ));
+                                        match __try_res_9 {
+                                            Ok(__r) => {
+                                                if __r.is_some() {
+                                                    __try_ret_10 = __r;
+                                                } else {
+                                                }
+                                            }
+                                            Err(__payload) => {
+                                                if let Some(__exc) =
+                                                    __payload.downcast_ref::<__XlateExc>()
+                                                {
+                                                    let __exc = __exc.clone();
+                                                    if __xlate_exc_matches(
+                                                        &__exc,
+                                                        "json.JSONDecodeError",
+                                                    ) {
+                                                        let __h_res_12 = std::panic::catch_unwind(
+                                                            std::panic::AssertUnwindSafe(
+                                                                || -> Option<(i64, Value)> {
+                                                                    return Some((exc.code, serde_json::Value::Object(vec![(("error").to_string(), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null })].into_iter().collect())));
+                                                                    None
+                                                                },
+                                                            ),
+                                                        );
+                                                        match __h_res_12 {
+                                                            Ok(__hr) => {
+                                                                __try_ret_10 = __hr;
+                                                            }
+                                                            Err(__hp) => {
+                                                                __try_pend_11 = Some(__hp);
+                                                            }
+                                                        }
+                                                    } else {
+                                                        __try_pend_11 = Some(__payload);
+                                                    }
+                                                } else {
+                                                    __try_pend_11 = Some(__payload);
+                                                }
+                                            }
+                                        }
+                                        if let Some(__p) = __try_pend_11 {
+                                            std::panic::resume_unwind(__p);
+                                        }
+                                        if let Some(__v) = __try_ret_10 {
+                                            return Some(__v);
+                                        }
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_8 {
+                                Ok(__hr) => {
+                                    __try_ret_6 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_7 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_13 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some((
+                                        0,
+                                        serde_json::Value::Object(
+                                            vec![(
+                                                ("error").to_string(),
+                                                serde_json::to_value(
+                                                    &(format!(
+                                                        "git gateway unreachable: {}: {}",
+                                                        "str".to_string(),
+                                                        exc
+                                                    )),
+                                                )
+                                                .unwrap(),
+                                            )]
+                                            .into_iter()
+                                            .collect(),
+                                        ),
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_13 {
+                                Ok(__hr) => {
+                                    __try_ret_6 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_7 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_7 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_7 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_7 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_6 {
+                return __v;
+            }
+        }
+        unreachable!();
     }
     pub fn push(
         &mut self,
@@ -820,7 +973,7 @@ impl GatewayGitBackend {
     ) -> String {
         let (mut code, mut body) = self._post(
             "/internal/git/push".to_string(),
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("message").to_string(),
@@ -830,7 +983,7 @@ impl GatewayGitBackend {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         if code != 200 {
             return format!(
@@ -853,7 +1006,7 @@ impl GatewayGitBackend {
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
-                    serde_json::to_value(&(vec![])).unwrap()
+                    serde_json::Value::Array(vec![])
                 }
             }
             .join(", ")
@@ -868,7 +1021,7 @@ impl GatewayGitBackend {
     ) -> String {
         let (mut code, mut resp) = self._post(
             "/internal/git/pull-request".to_string(),
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("title").to_string(),
@@ -879,7 +1032,7 @@ impl GatewayGitBackend {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         if code != 200 {
             return format!(
@@ -900,7 +1053,7 @@ impl GatewayGitBackend {
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         };
         format!("{}{}", "OK: pull request created: ", {

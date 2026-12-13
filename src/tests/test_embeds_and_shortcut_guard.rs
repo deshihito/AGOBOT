@@ -6355,7 +6355,7 @@ impl ExecuteShortcutGuardTest {
             .into_iter()
             .collect(),
         );
-        let mut result = (cog.execute_shortcut(message, item, ())).await;
+        let mut result = (cog.execute_shortcut(message, &(item), ())).await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );

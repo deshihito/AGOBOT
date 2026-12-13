@@ -10065,7 +10065,7 @@ impl PlanPostsTest {
     pub fn test_prompt_alone_does_not_post_then_destination_posts_once(&mut self) {
         let (mut posts, mut state) = crate::core::support::earthquake::feed::plan_posts(
             self._events(vec![serde_json::Value::String(("ScalePrompt").to_string())]),
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            &(serde_json::Value::Object(vec![].into_iter().collect())),
             self.now,
             false,
             __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
@@ -10075,7 +10075,7 @@ impl PlanPostsTest {
             self._events(vec![serde_json::Value::String(
                 ("ScaleAndDestination").to_string(),
             )]),
-            state,
+            &(state),
             self.now,
             false,
             __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
@@ -10094,7 +10094,7 @@ impl PlanPostsTest {
         );
         let (mut posts, mut state) = crate::core::support::earthquake::feed::plan_posts(
             self._events(vec![serde_json::Value::String(("DetailScale").to_string())]),
-            state,
+            &(state),
             self.now,
             false,
             __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
@@ -10105,7 +10105,7 @@ impl PlanPostsTest {
         let mut events = self._events(vec![serde_json::Value::String(("DetailScale").to_string())]);
         let (mut posts, mut state) = crate::core::support::earthquake::feed::plan_posts(
             events,
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            &(serde_json::Value::Object(vec![].into_iter().collect())),
             self.now,
             true,
             __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
@@ -10151,7 +10151,7 @@ impl PlanPostsTest {
         )]);
         let (mut posts, mut _state) = crate::core::support::earthquake::feed::plan_posts(
             events,
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            &(serde_json::Value::Object(vec![].into_iter().collect())),
             self.now,
             false,
             __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
@@ -10173,7 +10173,7 @@ impl PlanPostsTest {
         )]);
         let (mut posts, mut _state) = crate::core::support::earthquake::feed::plan_posts(
             events,
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            &(serde_json::Value::Object(vec![].into_iter().collect())),
             self.now,
             false,
             __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
@@ -10229,7 +10229,7 @@ impl PlanPostsTest {
             .collect(),
         );
         let mut pruned = crate::core::support::earthquake::feed::prune_state(
-            state,
+            &(state),
             self.now,
             __XlateTimedelta::from_parts(0, 0, 0, 0, 0, 48, 0),
         );
@@ -10835,7 +10835,7 @@ impl FakeSettingsStore {
         }
     }
     pub async fn ensure_loaded(&self) {
-        ()
+        let _ = ();
     }
     // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_earthquake.py:309:4)
     // UNIMPLEMENTED: function `all_sections` has unannotated parameter(s): section (tests/test_earthquake.py:312:4)
@@ -10987,7 +10987,7 @@ impl CogPollTest {
         async fn _send(kwargs: HashMap<String, Value>) {
             self.sent
                 .push(serde_json::to_value(&(kwargs.clone())).unwrap());
-            ()
+            let _ = ();
         }
         // UNIMPLEMENTED: assignment to mock attribute .send with a value whose type cannot be proven is unsupported (tests/test_earthquake.py:342:8)
         // UNIMPLEMENTED: assignment to mock attribute .permissions_for with a value whose type cannot be proven is unsupported (tests/test_earthquake.py:343:8)

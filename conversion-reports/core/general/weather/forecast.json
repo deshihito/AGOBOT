@@ -2,39 +2,15 @@
  "source": "core/general/weather/forecast.py",
  "from": "python",
  "to": "rust",
- "total": 795,
- "full": 765,
- "partial": 19,
+ "total": 804,
+ "full": 779,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/general/weather/forecast.py:20:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `aiohttp` has no Rust mapping"
-  },
-  {
-   "src": "core/general/weather/forecast.py:269:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_at` has unannotated parameter(s): values"
-  },
-  {
-   "src": "core/general/weather/forecast.py:277:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_at` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/weather/forecast.py:278:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_at` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/weather/forecast.py:279:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_at` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/weather/forecast.py:290:10",
@@ -105,12 +81,6 @@
    "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "core/general/weather/forecast.py:107:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_series_with` inferred from same-module call sites/defaults: report: Value"
-  },
-  {
    "src": "core/general/weather/forecast.py:108:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -171,10 +141,10 @@
    "reason": "tuple() lowered to Vec"
   },
   {
-   "src": "core/general/weather/forecast.py:254:0",
+   "src": "core/general/weather/forecast.py:269:4",
    "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_parse_weekly` inferred from same-module call sites/defaults: report: Value"
+   "rule": "return-type-inference",
+   "reason": "return type of `_at` inferred as `Option<i64>`"
   },
   {
    "src": "core/general/weather/forecast.py:273:4",

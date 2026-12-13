@@ -2,9 +2,9 @@
  "source": "tests/test_wordle_flow.py",
  "from": "python",
  "to": "rust",
- "total": 754,
- "full": 680,
- "partial": 13,
+ "total": 776,
+ "full": 703,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_wordle_flow.py:4:0",
@@ -391,12 +391,6 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:38:24",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_wordle_flow.py:58:28",

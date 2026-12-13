@@ -148,7 +148,7 @@
    "src": "tests/test_transient_log_and_panel_autodelete.py:229:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.help.help.cog` has unresolved symbol(s): BackView, CommandView, HelpView"
+   "reason": "project import `core.help.help.cog` has unresolved symbol(s): BackView, HelpView"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:234:16",

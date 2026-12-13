@@ -6390,7 +6390,7 @@ impl GameHubTest {
             .unwrap()
             .iter()
         {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (key, heading, command) escape into enclosing scope (tests/test_game_hub.py:105:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (heading, command, key) escape into enclosing scope (tests/test_game_hub.py:105:12)
         }
     }
     pub async fn test_hub_lists_all_games(&mut self) {
@@ -6411,7 +6411,8 @@ impl GameHubTest {
         let mut view = message.view;
         let mut seen = vec![];
         for (i, _chunk) in crate::core::game::hub::cog::game_select_pages({ None })
-            .into_iter()
+            .iter()
+            .cloned()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
@@ -6452,7 +6453,7 @@ impl GameHubTest {
     }
     pub async fn test_detail_and_rules_for_every_game(&mut self) {
         for game_id in (GAME_ORDER).iter().cloned() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (rules, inter, message, labels, back, back_panel) escape into enclosing scope (tests/test_game_hub.py:142:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (back_panel, rules, back, inter, labels, message) escape into enclosing scope (tests/test_game_hub.py:142:12)
         }
     }
     pub async fn test_global_mode_only_on_jinrou(&mut self) {
@@ -6695,7 +6696,7 @@ impl GameHubTest {
                 crate::core::game::flash::cog::FlashModal,
             ),
         ) {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, message) escape into enclosing scope (tests/test_game_hub.py:233:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (message, inter) escape into enclosing scope (tests/test_game_hub.py:233:12)
         }
     }
     pub async fn test_recruit_jinrou_opens_local_setup(&mut self) {

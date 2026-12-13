@@ -6178,11 +6178,9 @@ impl RestoreWiringTest {
                     .unwrap()
                     .clone())
                 {
-                    Some(__xlate_dict) => __get_or(
-                        &__xlate_dict,
-                        game_id,
-                        serde_json::to_value(&(vec![])).unwrap(),
-                    ),
+                    Some(__xlate_dict) => {
+                        __get_or(&__xlate_dict, game_id, serde_json::Value::Array(vec![]))
+                    }
                     None => __xlate_raise(
                         "AttributeError",
                         "'NoneType' object has no attribute 'get'".to_string(),

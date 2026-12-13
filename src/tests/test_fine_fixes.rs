@@ -7490,20 +7490,18 @@ impl _FakeWallet {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeBot {
-    pub _cogs: Option<Value>,
+    pub _cogs: Value,
 }
 impl _FakeBot {
     pub fn __xlate_placeholder() -> Self {
-        Self { _cogs: None }
+        Self {
+            _cogs: serde_json::Value::Null,
+        }
     }
-    pub fn new(cogs: Value) -> Self {
-        let mut __this = Self { _cogs: None };
-        __this._cogs = Some(cogs);
-        __this
+    pub fn new(cogs: &Value) -> Self {
+        Self { _cogs: cogs }
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
-    }
+    // UNIMPLEMENTED: function `get_cog` has unannotated parameter(s): name (tests/test_fine_fixes.py:80:4)
 }
 
 pub fn _circulation(
@@ -7521,19 +7519,14 @@ pub fn _circulation(
         60.0,
     );
     let mut cog = CirculationCog::new(
-        _FakeBot::new(
-            serde_json::to_value(
-                &(serde_json::Value::Object(
-                    vec![(
-                        ("WalletCog").to_string(),
-                        serde_json::to_value(&(wallet)).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )),
-            )
-            .unwrap(),
-        ),
+        _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )),
         crate::core::game::mining::MiningStore::new(
             std::path::PathBuf::from(tmp).join("mining.json"),
             Some(__XlateRandom::new_seeded(42)),
@@ -7703,7 +7696,7 @@ impl PanelComponentsTest {
         );
         store.add("1".to_string(), "scrap".to_string(), 3, (), { None });
         let mut cog = WorkshopCog::new(
-            _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            _FakeBot::new(&(serde_json::Value::Object(vec![].into_iter().collect()))),
             (),
             store,
         );
@@ -8653,19 +8646,14 @@ impl PrisonBlockTest {
             60.0,
         );
         let mut cog = MarketCog::new(
-            _FakeBot::new(
-                serde_json::to_value(
-                    &(serde_json::Value::Object(
-                        vec![(
-                            ("WalletCog").to_string(),
-                            serde_json::to_value(&(wallet)).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )),
-                )
-                .unwrap(),
-            ),
+            _FakeBot::new(serde_json::Value::Object(
+                vec![(
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(wallet)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
             store,
             (),
         );
@@ -8709,19 +8697,14 @@ impl PrisonBlockTest {
         store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000)]));
         let mut cog = ItemsCog::new(
-            _FakeBot::new(
-                serde_json::to_value(
-                    &(serde_json::Value::Object(
-                        vec![(
-                            ("WalletCog").to_string(),
-                            serde_json::to_value(&(wallet)).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )),
-                )
-                .unwrap(),
-            ),
+            _FakeBot::new(serde_json::Value::Object(
+                vec![(
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(wallet)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
             store,
         );
         __xlate_assert_in(
@@ -8779,19 +8762,14 @@ impl PrisonBlockTest {
         let tmp = __td_56.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut cog = GamblingCog::new(
-            _FakeBot::new(
-                serde_json::to_value(
-                    &(serde_json::Value::Object(
-                        vec![(
-                            ("WalletCog").to_string(),
-                            serde_json::to_value(&(wallet)).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )),
-                )
-                .unwrap(),
-            ),
+            _FakeBot::new(serde_json::Value::Object(
+                vec![(
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(wallet)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
             crate::core::game::gambling::gambling::GamblingStore::new(
                 std::path::PathBuf::from(tmp).join("gambling.json"),
                 { None },
@@ -8853,7 +8831,7 @@ impl PrisonBlockTest {
             60.0,
         );
         let mut cog = WorkshopCog::new(
-            _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            _FakeBot::new(&(serde_json::Value::Object(vec![].into_iter().collect()))),
             (),
             store,
         );
@@ -9113,19 +9091,14 @@ impl SellUnificationTest {
         });
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 0)]));
         let mut cog = ItemsCog::new(
-            _FakeBot::new(
-                serde_json::to_value(
-                    &(serde_json::Value::Object(
-                        vec![(
-                            ("WalletCog").to_string(),
-                            serde_json::to_value(&(wallet)).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )),
-                )
-                .unwrap(),
-            ),
+            _FakeBot::new(serde_json::Value::Object(
+                vec![(
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(wallet)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
             store,
         );
         let mut message = __xlate_block_on(cog.execute_sell(1, "circuit_piece".to_string(), 2));
@@ -9177,19 +9150,14 @@ impl SellUnificationTest {
         store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 500)]));
         let mut cog = ItemsCog::new(
-            _FakeBot::new(
-                serde_json::to_value(
-                    &(serde_json::Value::Object(
-                        vec![(
-                            ("WalletCog").to_string(),
-                            serde_json::to_value(&(wallet)).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )),
-                )
-                .unwrap(),
-            ),
+            _FakeBot::new(serde_json::Value::Object(
+                vec![(
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(wallet)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
             store,
         );
         let mut message = __xlate_block_on(cog.execute_sell(1, "scrap".to_string(), 5));
@@ -9413,7 +9381,7 @@ impl MarketChartTest {
             60.0,
         );
         let mut cog = MarketCog::new(
-            _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            _FakeBot::new(&(serde_json::Value::Object(vec![].into_iter().collect()))),
             store,
             (),
         );
@@ -9506,7 +9474,7 @@ impl PanelV2Test {
         );
         store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
         let mut cog = WorkshopCog::new(
-            _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            _FakeBot::new(&(serde_json::Value::Object(vec![].into_iter().collect()))),
             (),
             store,
         );
@@ -9524,7 +9492,7 @@ impl PanelV2Test {
             60.0,
         );
         let mut cog = MarketCog::new(
-            _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            _FakeBot::new(&(serde_json::Value::Object(vec![].into_iter().collect()))),
             store,
             (),
         );
@@ -9535,7 +9503,7 @@ impl PanelV2Test {
         let __td_80 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_80.name();
         let mut cog = GamblingCog::new(
-            _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect())),
+            _FakeBot::new(&(serde_json::Value::Object(vec![].into_iter().collect()))),
             crate::core::game::gambling::gambling::GamblingStore::new(
                 std::path::PathBuf::from(tmp).join("gambling.json"),
                 { None },

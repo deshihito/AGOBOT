@@ -2928,7 +2928,7 @@ impl _SessionPanel {
         }
     }
     pub async fn _prepare_files(&self) {
-        ()
+        let _ = ();
     }
     pub fn _sync_buttons(&self) {
         __xlate_raise("NotImplementedError", String::new());

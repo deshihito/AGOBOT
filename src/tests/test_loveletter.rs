@@ -6,6 +6,16 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -6381,9 +6391,9 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import collections (mapped)
 
+pub use crate::core::game::loveletter::loveletter::build_deck;
 pub use crate::core::game::loveletter::loveletter::LoveLetterGame;
 pub use crate::core::game::loveletter::loveletter::TARGET_TOKENS;
-// UNIMPLEMENTED: project import `core.game.loveletter.loveletter` has unresolved symbol(s): build_deck (tests/test_loveletter.py:7:0)
 
 pub fn make_game(
     hands: HashMap<i64, i64>,
@@ -6427,7 +6437,13 @@ pub fn make_game(
         None
     };
     game.round_over = false;
-    game.round_winners = Some(serde_json::to_value(&(vec![])).unwrap());
+    game.round_winners = {
+        let __src: Vec<String> = (vec![]);
+        __src
+            .into_iter()
+            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+            .collect::<Vec<Value>>()
+    };
     game
 }
 
@@ -6863,8 +6879,16 @@ impl CardEffectTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Int((1) as i128),
+            __XlatePyVal::List(
+                (game.valid_targets(1))
+                    .iter()
+                    .map(|__pyv_16| __xlate_py_from_json((__pyv_16)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         game.turn_index = Some(serde_json::to_value(&(0)).unwrap());
         game.begin_turn();
@@ -6873,7 +6897,7 @@ impl CardEffectTest {
             __XlatePyVal::Set(
                 (game.protected)
                     .iter()
-                    .map(|__pyv_16| __xlate_py_from_json((__pyv_16)))
+                    .map(|__pyv_18| __xlate_py_from_json((__pyv_18)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6929,7 +6953,7 @@ impl CardEffectTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(game.hands) {
-                    Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
+                    Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((2) as i128),
@@ -6941,7 +6965,7 @@ impl CardEffectTest {
         __xlate_assert_in(
             __XlatePyVal::Int((2) as i128),
             match &(game.alive) {
-                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
+                Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -6960,7 +6984,7 @@ impl CardEffectTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(game.hands) {
-                    Some(__pyv_24) => __xlate_py_from_json((__pyv_24)),
+                    Some(__pyv_26) => __xlate_py_from_json((__pyv_26)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((1) as i128),
@@ -6972,7 +6996,7 @@ impl CardEffectTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(game.hands) {
-                    Some(__pyv_27) => __xlate_py_from_json((__pyv_27)),
+                    Some(__pyv_29) => __xlate_py_from_json((__pyv_29)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((2) as i128),
@@ -6994,18 +7018,18 @@ impl CardEffectTest {
             __XlatePyVal::List(
                 (game.legal_cards())
                     .iter()
-                    .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
+                    .map(|__pyv_31| __xlate_py_from_json((__pyv_31)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((7) as i128)]),
             self.__base.long_message,
             None,
         );
-        let __ut_res_30 = __xlate_catch(|| {
+        let __ut_res_32 = __xlate_catch(|| {
             game.play(5, 1, ());
         });
         let _ = __xlate_check_raises(
-            __ut_res_30,
+            __ut_res_32,
             "ValueError",
             "ValueError",
             None,
@@ -7028,11 +7052,11 @@ impl CardEffectTest {
                 .collect::<HashSet<Value>>()
         };
         game.begin_turn();
-        let __ut_res_31 = __xlate_catch(|| {
+        let __ut_res_33 = __xlate_catch(|| {
             game.play(1, 2, 5);
         });
         let _ = __xlate_check_raises(
-            __ut_res_31,
+            __ut_res_33,
             "ValueError",
             "ValueError",
             None,
@@ -7123,10 +7147,12 @@ impl RoundEndTest {
             None,
         );
         __xlate_assert_eq(
-            match &(game.round_winners) {
-                Some(__pyv_33) => __xlate_py_from_json((__pyv_33)),
-                None => __XlatePyVal::Null,
-            },
+            __XlatePyVal::List(
+                (game.round_winners)
+                    .iter()
+                    .map(|__pyv_35| __xlate_py_from_json((__pyv_35)))
+                    .collect(),
+            ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
             self.__base.long_message,
             None,
@@ -7134,7 +7160,7 @@ impl RoundEndTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(game.tokens) {
-                    Some(__pyv_36) => __xlate_py_from_json((__pyv_36)),
+                    Some(__pyv_38) => __xlate_py_from_json((__pyv_38)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Int((1) as i128),
@@ -7159,10 +7185,12 @@ impl RoundEndTest {
             None,
         );
         __xlate_assert_eq(
-            match &(game.round_winners) {
-                Some(__pyv_38) => __xlate_py_from_json((__pyv_38)),
-                None => __XlatePyVal::Null,
-            },
+            __XlatePyVal::List(
+                (game.round_winners)
+                    .iter()
+                    .map(|__pyv_40| __xlate_py_from_json((__pyv_40)))
+                    .collect(),
+            ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
             self.__base.long_message,
             None,
@@ -7183,10 +7211,12 @@ impl RoundEndTest {
             None,
         );
         __xlate_assert_eq(
-            match &(game.round_winners) {
-                Some(__pyv_40) => __xlate_py_from_json((__pyv_40)),
-                None => __XlatePyVal::Null,
-            },
+            __XlatePyVal::List(
+                (game.round_winners)
+                    .iter()
+                    .map(|__pyv_42| __xlate_py_from_json((__pyv_42)))
+                    .collect(),
+            ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
             self.__base.long_message,
             None,
@@ -7260,8 +7290,24 @@ impl FullGameTest {
                         let mut targets = game.valid_targets((rank).as_i64().unwrap());
                         game.play(
                             (rank).as_i64().unwrap(),
-                            if targets { targets[0 as usize] } else { () },
-                            if rank == 1 && targets {
+                            if !(targets).is_empty() {
+                                Some(__xlate_index(&targets, 0 as i64))
+                            } else {
+                                {
+                                    let _ = (());
+                                    None
+                                }
+                            },
+                            if __truthy(
+                                &({
+                                    let __v = (rank == 1).clone();
+                                    if __v {
+                                        serde_json::to_value(&(targets)).unwrap()
+                                    } else {
+                                        serde_json::to_value(&(__v)).unwrap()
+                                    }
+                                }),
+                            ) {
                                 Some(2)
                             } else {
                                 {
@@ -7278,7 +7324,7 @@ impl FullGameTest {
                 }
                 {
                     let __v = match &(game.game_winner) {
-                        Some(__pyv_42) => __xlate_py_from_json((__pyv_42)),
+                        Some(__pyv_44) => __xlate_py_from_json((__pyv_44)),
                         None => __XlatePyVal::Null,
                     };
                     if matches!(__v, __XlatePyVal::Null) {
@@ -7296,27 +7342,27 @@ impl FullGameTest {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", n)));
                 __xlate_assert_true(
                     {
-                        let __pyb_57 = __XlatePyVal::Bool({
-                            let __pyc_55 = __xlate_py_subscript(
+                        let __pyb_59 = __XlatePyVal::Bool({
+                            let __pyc_57 = __xlate_py_subscript(
                                 match &(game.tokens) {
-                                    Some(__pyv_52) => __xlate_py_from_json((__pyv_52)),
-                                    None => __XlatePyVal::Null,
-                                },
-                                match &(game.game_winner) {
                                     Some(__pyv_54) => __xlate_py_from_json((__pyv_54)),
                                     None => __XlatePyVal::Null,
                                 },
+                                match &(game.game_winner) {
+                                    Some(__pyv_56) => __xlate_py_from_json((__pyv_56)),
+                                    None => __XlatePyVal::Null,
+                                },
                             );
-                            let __pyc_56 = __XlatePyVal::Int((target) as i128);
-                            __xlate_py_compare(">=", &__pyc_55, &__pyc_56)
+                            let __pyc_58 = __XlatePyVal::Int((target) as i128);
+                            __xlate_py_compare(">=", &__pyc_57, &__pyc_58)
                         });
-                        if __xlate_py_truthy(&__pyb_57) {
-                            __pyb_57
+                        if __xlate_py_truthy(&__pyb_59) {
+                            __pyb_59
                         } else {
                             __XlatePyVal::Bool({
-                                let __pyc_45 = __XlatePyVal::Int((game.round_no) as i128);
-                                let __pyc_46 = __XlatePyVal::Int((6) as i128);
-                                __xlate_py_compare(">=", &__pyc_45, &__pyc_46)
+                                let __pyc_47 = __XlatePyVal::Int((game.round_no) as i128);
+                                let __pyc_48 = __XlatePyVal::Int((6) as i128);
+                                __xlate_py_compare(">=", &__pyc_47, &__pyc_48)
                             })
                         }
                     },

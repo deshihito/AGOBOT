@@ -3340,10 +3340,13 @@ pub fn _can_review(interaction: __XlateNamespace) -> bool {
 
 pub async fn handle_review(cog: &Value, interaction: __XlateNamespace, action: String) {
     if !(_can_review(interaction)) {
-        return (interaction
-            .get_attr("response")
-            .send_message("応募の判定には「サーバーの管理」権限が必要です。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("応募の判定には「サーバーの管理」権限が必要です。"))
+            .await;
+            return;
+        }
     }
     let mut message = interaction
         .attrs
@@ -3352,10 +3355,13 @@ pub async fn handle_review(cog: &Value, interaction: __XlateNamespace, action: S
         .map(|(_, v)| v.clone())
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if message.is_none() {
-        return (interaction
-            .get_attr("response")
-            .send_message("応募メッセージを取得できませんでした。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("応募メッセージを取得できませんでした。"))
+            .await;
+            return;
+        }
     }
     let mut status = __get(
         &serde_json::Value::Object(
@@ -3379,19 +3385,25 @@ pub async fn handle_review(cog: &Value, interaction: __XlateNamespace, action: S
         &action,
     );
     if status.is_none() {
-        return (interaction
-            .get_attr("response")
-            .send_message("不明な操作です。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("不明な操作です。"))
+            .await;
+            return;
+        }
     }
     (interaction.get_attr("response").defer()).await;
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/applications.py:276:4)
     (_notify_applicant(cog, interaction, message, entry)).await;
     if already && edited {
-        return (interaction
-            .get_attr("followup")
-            .send("この応募はすでに判定済みです。表示を更新しました。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("followup")
+                .send("この応募はすでに判定済みです。表示を更新しました。"))
+            .await;
+            return;
+        }
     }
 }
 

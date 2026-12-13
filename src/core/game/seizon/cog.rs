@@ -18,6 +18,12 @@
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1979,7 +1985,18 @@ pub fn __data_ALTITUDE_BANDS() -> &'static (
 
 // UNIMPLEMENTED: function `altitude_boost` has unannotated parameter(s): signal_type (core/game/seizon/cog.py:200:0)
 
-// UNIMPLEMENTED: function `_record_dt` has unannotated parameter(s): record (core/game/seizon/cog.py:209:0)
+pub fn _record_dt(record: &Value) -> Option<__XlateDatetime> {
+    let mut raw = __get(&record, "detected_at");
+    if (raw.is_string()) {
+        return Some(_parse_ts(raw.as_str().unwrap().to_string()));
+    }
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        return if raw.tzinfo { raw } else { raw.replace() };
+    }
+    {
+        None
+    }
+}
 
 // UNIMPLEMENTED: function `compute_altitude` has unannotated parameter(s): records (core/game/seizon/cog.py:218:0)
 

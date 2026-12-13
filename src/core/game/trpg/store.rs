@@ -11,6 +11,11 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -621,11 +626,29 @@ impl CharacterStore {
         };
         drop(__lock_9);
     }
-    pub fn put<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `put` has unannotated parameter `character`")
+    pub fn put(&mut self, user_id: i64, character: &Value) {
+        let __lock_10 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateRLockGuard { lock: __l }
+        };
+        self._data[{
+            let _ = &self;
+            CharacterStore::_key(
+                user_id,
+                __str_of(
+                    &((character)
+                        .get("pack_id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pack_id")))
+                        .clone()),
+                ),
+            )
+        }] = serde_json::to_value(&(character.clone())).unwrap();
+        self._save();
+        drop(__lock_10);
     }
     pub fn delete(&mut self, user_id: i64, pack_id: String) -> bool {
-        let __lock_10 = {
+        let __lock_11 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateRLockGuard { lock: __l }
@@ -640,7 +663,7 @@ impl CharacterStore {
         // UNIMPLEMENTED: statement Delete is not supported in v1 (core/game/trpg/store.py:73:12)
         self._save();
         return true;
-        drop(__lock_10);
+        drop(__lock_11);
     }
 }
 
@@ -656,7 +679,7 @@ pub fn __data__store_lock() -> &'static std::sync::Arc<__XlateLock> {
 }
 
 pub fn get_store() -> CharacterStore {
-    let __lock_11 = {
+    let __lock_12 = {
         let __l = (__data__store_lock()).clone();
         __l.acquire();
         __XlateLockGuard { lock: __l }
@@ -665,7 +688,7 @@ pub fn get_store() -> CharacterStore {
         *__global__store().lock().unwrap() = Some(CharacterStore::new(serde_json::Value::Null));
     }
     return (__global__store().lock().unwrap().clone()).unwrap();
-    drop(__lock_11);
+    drop(__lock_12);
 }
 
 // UNIMPLEMENTED: function `reset_store` has unannotated parameter(s): path (core/game/trpg/store.py:90:0)

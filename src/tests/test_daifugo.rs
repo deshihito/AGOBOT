@@ -6090,13 +6090,7 @@ impl DaifugoAutoEndTest {
                 __XlatePyVal::List(
                     (g.results())
                         .iter()
-                        .map(|__pyv_12| {
-                            let __pyt_13 = (__pyv_12);
-                            __XlatePyVal::Tuple(vec![
-                                __xlate_py_from_json((&__pyt_13.0)),
-                                __XlatePyVal::Str((&__pyt_13.1).to_string()),
-                            ])
-                        })
+                        .map(|__pyv_10| __xlate_py_from_json((__pyv_10)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -6220,7 +6214,7 @@ impl DaifugoAutoEndTest {
             __XlatePyVal::List(
                 (g.finished)
                     .iter()
-                    .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
+                    .map(|__pyv_12| __xlate_py_from_json((__pyv_12)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
@@ -6229,7 +6223,7 @@ impl DaifugoAutoEndTest {
         );
         __xlate_assert_eq(
             match &(g.turn) {
-                Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
+                Some(__pyv_14) => __xlate_py_from_json((__pyv_14)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((3) as i128),
@@ -6315,7 +6309,7 @@ impl DaifugoRuleOptionsTest {
         );
         __xlate_assert_eq(
             match &(g.table) {
-                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
+                Some(__pyv_16) => __xlate_py_from_json((__pyv_16)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("H8").to_string())]),
@@ -6336,7 +6330,7 @@ impl DaifugoRuleOptionsTest {
             __XlatePyVal::List(
                 (g.legal(2))
                     .iter()
-                    .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
+                    .map(|__pyv_18| __xlate_py_from_json((__pyv_18)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6348,7 +6342,7 @@ impl DaifugoRuleOptionsTest {
             __XlatePyVal::List(
                 (g.legal(2))
                     .iter()
-                    .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
+                    .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6375,7 +6369,7 @@ impl DaifugoRuleOptionsTest {
             __XlatePyVal::List(
                 (g.legal(2))
                     .iter()
-                    .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
+                    .map(|__pyv_22| __xlate_py_from_json((__pyv_22)))
                     .collect(),
             ),
             self.__base.long_message,

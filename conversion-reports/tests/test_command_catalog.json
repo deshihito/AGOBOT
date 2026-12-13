@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 1437,
- "full": 1241,
+ "full": 1244,
  "partial": 84,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "tests/test_command_catalog.py:31:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.help.help.command_catalog` has unresolved symbol(s): build_catalog, registered_commands, validate_catalog"
+   "reason": "project import `core.help.help.command_catalog` has unresolved symbol(s): registered_commands"
   },
   {
    "src": "tests/test_command_catalog.py:37:0",
@@ -259,34 +259,16 @@
    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
-   "src": "tests/test_command_catalog.py:262:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `validate_catalog` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_command_catalog.py:267:12",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_command_catalog.py:271:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `validate_catalog` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_command_catalog.py:277:8",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_command_catalog.py:279:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `validate_catalog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_command_catalog.py:287:12",

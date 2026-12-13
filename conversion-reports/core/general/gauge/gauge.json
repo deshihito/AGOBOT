@@ -2,17 +2,10 @@
  "source": "core/general/gauge/gauge.py",
  "from": "python",
  "to": "rust",
- "total": 360,
- "full": 354,
+ "total": 466,
+ "full": 461,
  "partial": 5,
- "unsupported": [
-  {
-   "src": "core/general/gauge/gauge.py:108:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `settle` return type annotation has no Rust equivalent"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "core/general/gauge/gauge.py:17:0",

@@ -3093,7 +3093,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
         }) {
             (__get(&raw, "fields")).clone()
         } else {
-            serde_json::to_value(&(vec![])).unwrap()
+            serde_json::Value::Array(vec![])
         });
         let mut __items: Vec<Value> = Vec::new();
         if let Some(__o) = __v.as_object() {
@@ -3622,7 +3622,7 @@ pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         });
         let mut __items: Vec<Value> = Vec::new();

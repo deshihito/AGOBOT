@@ -8,6 +8,11 @@
 
 use std::collections::HashSet;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -6394,7 +6399,7 @@ pub use crate::core::game::hub::board_image::CARD_JOKER;
 
 // project import `core.game.highlow` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.highlow.highlow` has unresolved symbol(s): new_deck (tests/test_playing_cards.py:27:0)
+pub use crate::core::game::highlow::highlow::new_deck;
 
 // import random (mapped)
 
@@ -6677,8 +6682,8 @@ impl ConverterTest {
     }
     pub fn test_daifugo_converter_covers_deck(&mut self) {
         let mut specs = crate::core::game::daifugo::cog::make_deck()
-            .into_iter()
-            .map(|c| crate::core::game::daifugo::cog::card_spec_of(c))
+            .iter()
+            .map(|c| crate::core::game::daifugo::cog::card_spec_of(__str_of(&(*c))))
             .collect::<std::collections::HashSet<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6692,8 +6697,8 @@ impl ConverterTest {
     }
     pub fn test_babanuki_converter_covers_deck(&mut self) {
         let mut specs = crate::core::game::babanuki::cog::make_deck()
-            .into_iter()
-            .map(|c| crate::core::game::babanuki::cog::card_spec_of(c))
+            .iter()
+            .map(|c| crate::core::game::babanuki::cog::card_spec_of(__str_of(&(*c))))
             .collect::<std::collections::HashSet<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6729,8 +6734,8 @@ impl ConverterTest {
     pub fn test_highlow_converter_covers_deck(&mut self) {
         let mut deck = new_deck(__XlateRandom::new_seeded(3));
         let mut specs = deck
-            .into_iter()
-            .map(|c| crate::core::game::highlow::cog::card_spec_of(c))
+            .iter()
+            .map(|c| crate::core::game::highlow::cog::card_spec_of((*c)))
             .collect::<std::collections::HashSet<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

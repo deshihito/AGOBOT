@@ -5826,7 +5826,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 pub use crate::core::general::action_registry::default_registry;
 
-// UNIMPLEMENTED: project import `tools.export_action_guides` has unresolved symbol(s): build_action_guides (tests/test_action_guides_export.py:20:0)
+pub use crate::tools::export_action_guides::build_action_guides;
 
 pub fn __data_COMMITTED() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();

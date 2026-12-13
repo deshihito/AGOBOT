@@ -378,7 +378,7 @@ pub async fn answer_with_web_search(
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
-                serde_json::to_value(&(vec![])).unwrap()
+                serde_json::Value::Array(vec![])
             }
         };
         if !(__truthy(&(tool_calls))) {

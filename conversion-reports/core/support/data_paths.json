@@ -2,51 +2,15 @@
  "source": "core/support/data_paths.py",
  "from": "python",
  "to": "rust",
- "total": 143,
- "full": 116,
- "partial": 20,
+ "total": 150,
+ "full": 127,
+ "partial": 22,
  "unsupported": [
-  {
-   "src": "core/support/data_paths.py:100:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `merged` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/data_paths.py:102:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/data_paths.py:103:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/data_paths.py:104:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
   {
    "src": "core/support/data_paths.py:105:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
-  },
-  {
-   "src": "core/support/data_paths.py:106:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/support/data_paths.py:108:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   }
  ],
  "partial_notes": [

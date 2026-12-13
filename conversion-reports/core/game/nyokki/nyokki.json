@@ -2,9 +2,9 @@
  "source": "core/game/nyokki/nyokki.py",
  "from": "python",
  "to": "rust",
- "total": 157,
- "full": 127,
- "partial": 16,
+ "total": 536,
+ "full": 502,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/game/nyokki/nyokki.py:42:0",
@@ -13,22 +13,16 @@
    "reason": "function `parse_declaration` has unannotated parameter(s): text"
   },
   {
-   "src": "core/game/nyokki/nyokki.py:85:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `remaining` return type annotation has no Rust equivalent"
-  },
-  {
    "src": "core/game/nyokki/nyokki.py:90:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `is_cpu` has unannotated parameter `user_id`"
   },
   {
-   "src": "core/game/nyokki/nyokki.py:93:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `result_rows` return type annotation has no Rust equivalent"
+   "src": "core/game/nyokki/nyokki.py:97:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `index` has no rule"
   },
   {
    "src": "core/game/nyokki/nyokki.py:119:4",
@@ -43,30 +37,6 @@
    "reason": "method `_wrong_number` has unannotated parameter `user_id`"
   },
   {
-   "src": "core/game/nyokki/nyokki.py:161:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_last_one_check` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/nyokki/nyokki.py:173:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_confirm_escape` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/nyokki/nyokki.py:194:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `tick` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/nyokki/nyokki.py:216:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_finish_round` return type annotation has no Rust equivalent"
-  },
-  {
    "src": "core/game/nyokki/nyokki.py:253:15",
    "node": "MethodCall",
    "rule": null,
@@ -77,12 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `uniform` has no rule"
-  },
-  {
-   "src": "core/game/nyokki/nyokki.py:257:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `due_cpu` return type annotation has no Rust equivalent"
   },
   {
    "src": "core/game/nyokki/nyokki.py:266:4",
@@ -165,6 +129,12 @@
    "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/game/nyokki/nyokki.py:87:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "core/game/nyokki/nyokki.py:106:22",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -183,10 +153,58 @@
    "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/game/nyokki/nyokki.py:220:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:222:8",
+   "node": "Call",
+   "rule": "py-set-method",
+   "reason": "set update lowered to HashSet extend"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:224:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:239:29",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "core/game/nyokki/nyokki.py:250:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:261:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:262:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:263:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:264:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

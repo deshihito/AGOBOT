@@ -4,6 +4,25 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -1222,13 +1241,91 @@ pub fn __data_LIMIT() -> &'static __XlateTimedelta {
     DATA.get_or_init(|| __XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))
 }
 
-// UNIMPLEMENTED: function _settings: return type annotation has no Rust equivalent in v1 (core/game/sokunuke_rta/cog.py:32:0)
+pub fn _settings(
+    store: crate::core::support::guild_settings::GuildSettings,
+    guild_id: i64,
+) -> Value {
+    let mut raw = store.get(guild_id, SECTION.to_string());
+    if (raw.is_object()) {
+        raw
+    } else {
+        serde_json::Value::Object(vec![].into_iter().collect())
+    }
+}
 
-// UNIMPLEMENTED: function `_enabled` has unannotated parameter(s): settings (core/game/sokunuke_rta/cog.py:37:0)
+pub fn _enabled(settings: &Value, key: String) -> bool {
+    let mut value = __get(&settings, &key);
+    (if (value.is_boolean()) {
+        value.as_bool().unwrap()
+    } else {
+        true
+    })
+    .as_bool()
+    .unwrap()
+}
 
-// UNIMPLEMENTED: function `_notify_channel_id` has unannotated parameter(s): settings (core/game/sokunuke_rta/cog.py:42:0)
+pub fn _notify_channel_id(settings: &Value) -> Option<i64> {
+    let mut raw = __get(&settings, "notify_channel_id");
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Option<i64>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
+                return Some(if raw.is_some() {
+                    Some((raw as i64))
+                } else {
+                    {
+                        let _ = (());
+                        None
+                    }
+                });
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<i64>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
-// UNIMPLEMENTED: function `_resolve_notify_channel` has unannotated parameter(s): guild, settings (core/game/sokunuke_rta/cog.py:50:0)
+// UNIMPLEMENTED: function `_resolve_notify_channel` has unannotated parameter(s): guild (core/game/sokunuke_rta/cog.py:50:0)
 
 pub fn _duration(seconds: f64) -> String {
     let mut total = std::cmp::max(0, (seconds as i64));
@@ -1240,13 +1337,220 @@ pub fn _duration(seconds: f64) -> String {
     )
 }
 
-// UNIMPLEMENTED: function `_global_best_records` has unannotated parameter(s): all_settings (core/game/sokunuke_rta/cog.py:81:0)
+pub fn _global_best_records(all_settings: &Value) -> Vec<Value> {
+    let mut best: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    for settings in {
+        let __v = (all_settings).clone();
+        if __truthy(&(__v)) {
+            (__v).clone()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    }
+    .as_object()
+    .unwrap()
+    .values()
+    {
+        if !(settings.is_object()) {
+            continue;
+        }
+        for row in {
+            let __v = ({
+                let __v = (__get(&settings, "records")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::Array(vec![])
+                }
+            });
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if !(row.is_object()) {
+                continue;
+            }
+            let mut user_id = __get(&row, "user_id");
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/sokunuke_rta/cog.py:95:12)
+            if user_id.is_none() {
+                continue;
+            }
+            let mut key = __str_of(&user_id);
+            let mut current = __get(&best, &key);
+            if current.is_none()
+                || elapsed
+                    < ((current)
+                        .get("elapsed")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed")))
+                        .clone() as f64)
+            {
+                best[key] = serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("user_id").to_string(),
+                                serde_json::to_value(&(key)).unwrap(),
+                            ),
+                            (
+                                ("elapsed").to_string(),
+                                serde_json::to_value(&(elapsed)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap();
+            }
+        }
+    }
+    {
+        let mut __v = best
+            .as_object()
+            .unwrap()
+            .values()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+            .clone();
+        let __kf = |row| (row["elapsed"] as f64);
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if false {
+            __v.reverse();
+        }
+        __v
+    }
+}
 
-// UNIMPLEMENTED: function `_global_worst_records` has unannotated parameter(s): all_settings (core/game/sokunuke_rta/cog.py:108:0)
+pub fn _global_worst_records(all_settings: &Value) -> Vec<Value> {
+    let mut worst: Value = serde_json::Value::Object(vec![].into_iter().collect());
+    for settings in {
+        let __v = (all_settings).clone();
+        if __truthy(&(__v)) {
+            (__v).clone()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    }
+    .as_object()
+    .unwrap()
+    .values()
+    {
+        if !(settings.is_object()) {
+            continue;
+        }
+        for row in {
+            let __v = ({
+                let __v = (__get(&settings, "records")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::Array(vec![])
+                }
+            });
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if !(row.is_object()) {
+                continue;
+            }
+            let mut user_id = __get(&row, "user_id");
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/sokunuke_rta/cog.py:122:12)
+            if user_id.is_none() {
+                continue;
+            }
+            let mut key = __str_of(&user_id);
+            let mut current = __get(&worst, &key);
+            if current.is_none()
+                || elapsed
+                    > ((current)
+                        .get("elapsed")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed")))
+                        .clone() as f64)
+            {
+                worst[key] = serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("user_id").to_string(),
+                                serde_json::to_value(&(key)).unwrap(),
+                            ),
+                            (
+                                ("elapsed").to_string(),
+                                serde_json::to_value(&(elapsed)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap();
+            }
+        }
+    }
+    {
+        let mut __v = worst
+            .as_object()
+            .unwrap()
+            .values()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+            .clone();
+        let __kf = |row| (row["elapsed"] as f64);
+        __v.sort_by(|__a, __b| {
+            __kf(__a)
+                .partial_cmp(&__kf(__b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if true {
+            __v.reverse();
+        }
+        __v
+    }
+}
 
 // UNIMPLEMENTED: function `_elapsed_or_none` has unannotated parameter(s): row (core/game/sokunuke_rta/cog.py:135:0)
 
-// UNIMPLEMENTED: function `_rank_of` has unannotated parameter(s): rows (core/game/sokunuke_rta/cog.py:144:0)
+pub fn _rank_of(elapsed: f64, rows: Vec<Value>, slowest: bool) -> i64 {
+    if slowest {
+        return 1 + rows
+            .iter()
+            .filter(|row| {
+                todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some()
+                    && value > elapsed
+            })
+            .count() as i64;
+    }
+    1 + rows
+        .iter()
+        .filter(|row| {
+            todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some()
+                && value < elapsed
+        })
+        .count() as i64
+}
 
 // UNIMPLEMENTED: function `_human_voice_states` has unannotated parameter(s): guild (core/game/sokunuke_rta/cog.py:157:0)
 
@@ -1302,13 +1606,17 @@ impl SokuNukeRta {
     pub fn _lock(&self, guild_id: i64) -> Lock {
         self._locks.entry(guild_id).or_insert(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")).clone()
     }
-    // UNIMPLEMENTED: function _get_settings: return type annotation has no Rust equivalent in v1 (core/game/sokunuke_rta/cog.py:186:4)
+    pub async fn _get_settings(&self, guild_id: i64) -> Value {
+        let mut store = crate::core::support::guild_settings::get_store();
+        (store.ensure_loaded()).await;
+        _settings(store, guild_id)
+    }
     pub async fn _save(&self, guild_id: i64, values: HashMap<String, Value>) -> Value {
         (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await
     }
     // UNIMPLEMENTED: function `on_member_join` has unannotated parameter(s): member (core/game/sokunuke_rta/cog.py:195:4)
     // UNIMPLEMENTED: function `on_member_remove` has unannotated parameter(s): member (core/game/sokunuke_rta/cog.py:207:4)
-    // UNIMPLEMENTED: function `_announce_record` has unannotated parameter(s): member, guild_records (core/game/sokunuke_rta/cog.py:244:4)
+    // UNIMPLEMENTED: function `_announce_record` has unannotated parameter(s): member (core/game/sokunuke_rta/cog.py:244:4)
     // UNIMPLEMENTED: function `on_voice_state_update` has unannotated parameter(s): member, before, after (core/game/sokunuke_rta/cog.py:282:4)
     // UNIMPLEMENTED: return type of `build_board` cannot be determined uniquely from its return statements (core/game/sokunuke_rta/cog.py:307:4)
     // UNIMPLEMENTED: return type of `leaderboard` cannot be determined uniquely from its return statements (core/game/sokunuke_rta/cog.py:361:4)

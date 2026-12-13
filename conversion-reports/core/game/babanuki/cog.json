@@ -2,9 +2,9 @@
  "source": "core/game/babanuki/cog.py",
  "from": "python",
  "to": "rust",
- "total": 340,
- "full": 292,
- "partial": 16,
+ "total": 351,
+ "full": 304,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/game/babanuki/cog.py:22:0",
@@ -19,10 +19,10 @@
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
   },
   {
-   "src": "core/game/babanuki/cog.py:46:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function make_deck: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/babanuki/cog.py:47:11",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
   },
   {
    "src": "core/game/babanuki/cog.py:60:0",
@@ -40,25 +40,19 @@
    "src": "core/game/babanuki/cog.py:72:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `discard_pairs` has unannotated parameter(s): hand"
+   "reason": "function discard_pairs: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/babanuki/cog.py:91:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `deal` has unannotated parameter(s): player_ids, rng"
+   "reason": "function `deal` has unannotated parameter(s): rng"
   },
   {
    "src": "core/game/babanuki/cog.py:112:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `name` has unannotated parameter `uid`"
-  },
-  {
-   "src": "core/game/babanuki/cog.py:116:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `active` return type annotation has no Rust equivalent"
   },
   {
    "src": "core/game/babanuki/cog.py:128:4",
@@ -169,18 +163,6 @@
    "reason": "function `finish` has unannotated parameter(s): channel"
   },
   {
-   "src": "core/game/babanuki/cog.py:405:59",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/game/babanuki/cog.py:405:59",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
    "src": "core/game/babanuki/cog.py:412:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -253,6 +235,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:117:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/game/babanuki/cog.py:120:4",

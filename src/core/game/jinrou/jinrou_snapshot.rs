@@ -170,6 +170,6 @@ pub const _INT_KEY_DICTS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
 
 // UNIMPLEMENTED: function `clear_safely` has unannotated parameter(s): game (core/game/jinrou/jinrou_snapshot.py:115:0)
 
-// UNIMPLEMENTED: function `apply_state` has unannotated parameter(s): game, state, resolve_member (core/game/jinrou/jinrou_snapshot.py:127:0)
+// UNIMPLEMENTED: function `apply_state` has unannotated parameter(s): game, resolve_member (core/game/jinrou/jinrou_snapshot.py:127:0)
 
 fn main() {}

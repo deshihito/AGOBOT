@@ -2,9 +2,9 @@
  "source": "core/game/koikoi/koikoi.py",
  "from": "python",
  "to": "rust",
- "total": 556,
- "full": 522,
- "partial": 17,
+ "total": 718,
+ "full": 686,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/game/koikoi/koikoi.py:55:0",
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `opponent` has unannotated parameter `player`"
-  },
-  {
-   "src": "core/game/koikoi/koikoi.py:159:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_field_matches` return type annotation has no Rust equivalent"
   },
   {
    "src": "core/game/koikoi/koikoi.py:164:4",
@@ -67,28 +61,10 @@
    "reason": "method `decide` has unannotated parameter `player`"
   },
   {
-   "src": "core/game/koikoi/koikoi.py:262:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_next_turn_or_finish` has unannotated parameter `event`"
-  },
-  {
-   "src": "core/game/koikoi/koikoi.py:277:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_advance` has unannotated parameter `event`"
-  },
-  {
    "src": "core/game/koikoi/koikoi.py:282:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `_finish_round` has unannotated parameter `winner`"
-  },
-  {
-   "src": "core/game/koikoi/koikoi.py:307:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_capture_gain` has unannotated parameter(s): take_id"
   },
   {
    "src": "core/game/koikoi/koikoi.py:328:4",
@@ -175,6 +151,18 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/koikoi/koikoi.py:161:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/koikoi/koikoi.py:307:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_capture_gain` inferred from same-module call sites/defaults: player: Option<Value>, take_id: Value"
   },
   {
    "src": "core/game/koikoi/koikoi.py:315:0",

@@ -3887,7 +3887,7 @@ impl Mendou {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/mendou/cog.py:151:4)
-    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/mendou/cog.py:188:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/mendou/cog.py:188:4)
     pub async fn _panel(
         &self,
         game: crate::core::game::mendou::mendou::MendouGame,

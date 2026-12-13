@@ -6,6 +6,10 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -3575,9 +3579,111 @@ pub const AUTH_DEFAULT_QUESTIONS: &[&[(&str, &str)]] = &[&[
 
 // UNIMPLEMENTED: function `normalize_auth_questions` has unannotated parameter(s): value (core/support/common.py:299:0)
 
-// UNIMPLEMENTED: function get_auth_settings: return type annotation has no Rust equivalent in v1 (core/support/common.py:336:0)
+pub fn get_auth_settings(
+    store: crate::core::support::guild_settings::GuildSettings,
+    guild_id: i64,
+) -> Value {
+    let mut raw = store.get(guild_id, AUTH_SECTION.to_string());
+    if !(raw.is_object()) {
+        raw = serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut enabled = if ({
+        let __v = &(__get(&raw, "enabled"));
+        (__v.is_boolean())
+    }) {
+        (__get(&raw, "enabled")).clone()
+    } else {
+        serde_json::to_value(&(true)).unwrap()
+    };
+    let mut mode = __get(&raw, "mode");
+    if !std::collections::HashSet::from([AUTH_MODE_SIMPLE.to_string(), AUTH_MODE_FORM.to_string()])
+        .contains(&mode)
+    {
+        mode = AUTH_MODE_FORM;
+    }
+    let mut role_id = _support_int(__get(&raw, "role_id"));
+    let mut intro_channel_id = _support_int(__get(&raw, "intro_channel_id"));
+    let mut panel_channel_id = _support_int(__get(&raw, "panel_channel_id"));
+    let mut raw_questions = __get(&raw, "questions");
+    let mut questions: Vec<Value> = Vec::new();
+    if raw_questions.is_none() {
+        questions = normalize_auth_questions(AUTH_DEFAULT_QUESTIONS);
+    } else {
+        questions = normalize_auth_questions(raw_questions);
+    }
+    serde_json::Value::Object(
+        vec![
+            (("enabled").to_string(), (enabled).clone()),
+            (("mode").to_string(), (mode).clone()),
+            (
+                ("role_id").to_string(),
+                serde_json::to_value(&(role_id)).unwrap(),
+            ),
+            (
+                ("intro_channel_id").to_string(),
+                serde_json::to_value(&(intro_channel_id)).unwrap(),
+            ),
+            (
+                ("panel_channel_id").to_string(),
+                serde_json::to_value(&(panel_channel_id)).unwrap(),
+            ),
+            (
+                ("questions").to_string(),
+                serde_json::to_value(&(questions)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
-// UNIMPLEMENTED: function get_role_panel_settings: return type annotation has no Rust equivalent in v1 (core/support/common.py:367:0)
+pub fn get_role_panel_settings(
+    store: crate::core::support::guild_settings::GuildSettings,
+    guild_id: i64,
+) -> Value {
+    let mut raw = store.get(guild_id, ROLE_PANEL_SECTION.to_string());
+    if !(raw.is_object()) {
+        raw = serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut enabled = if ({
+        let __v = &(__get(&raw, "enabled"));
+        (__v.is_boolean())
+    }) {
+        (__get(&raw, "enabled")).clone()
+    } else {
+        serde_json::to_value(&(true)).unwrap()
+    };
+    let mut panel_channel_id = _support_int(__get(&raw, "panel_channel_id"));
+    let mut raw_roles = __get(&raw, "roles");
+    let mut roles: Vec<i64> = Vec::<i64>::new();
+    if (raw_roles.is_array()) {
+        for value in raw_roles.as_array().unwrap().clone() {
+            let mut role_id = _support_int(value);
+            if role_id.is_none() || roles.contains(&(role_id.unwrap())) {
+                continue;
+            }
+            roles.push(role_id.unwrap());
+            if ((roles).len() as i64) >= ROLE_PANEL_MAX_ROLES {
+                break;
+            }
+        }
+    }
+    serde_json::Value::Object(
+        vec![
+            (("enabled").to_string(), (enabled).clone()),
+            (
+                ("panel_channel_id").to_string(),
+                serde_json::to_value(&(panel_channel_id)).unwrap(),
+            ),
+            (
+                ("roles").to_string(),
+                serde_json::to_value(&(roles)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 // UNIMPLEMENTED: function `assignable_role_error` has unannotated parameter(s): guild, role (core/support/common.py:394:0)
 
@@ -3601,7 +3707,26 @@ pub const AUTH_DEFAULT_QUESTIONS: &[&[(&str, &str)]] = &[&[
 
 // UNIMPLEMENTED: function `get_activity_log_settings` has unannotated parameter(s): store (core/support/common.py:507:0)
 
-// UNIMPLEMENTED: function get_voice_trigger_settings: return type annotation has no Rust equivalent in v1 (core/support/common.py:529:0)
+pub fn get_voice_trigger_settings(
+    store: crate::core::support::guild_settings::GuildSettings,
+    guild_id: i64,
+) -> Value {
+    let mut raw = store.get(guild_id, VOICE_TRIGGER_SETTINGS_SECTION.to_string());
+    if !(raw.is_object()) {
+        raw = serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut permission = __get(&raw, "permission");
+    if !std::collections::HashSet::from(["admin".to_string(), "everyone".to_string()])
+        .contains(&permission)
+    {
+        permission = "admin";
+    }
+    serde_json::Value::Object(
+        vec![(("permission").to_string(), (permission).clone())]
+            .into_iter()
+            .collect(),
+    )
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

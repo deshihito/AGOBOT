@@ -1280,7 +1280,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
-                    serde_json::to_value(&(vec![])).unwrap()
+                    serde_json::Value::Array(vec![])
                 }
             });
             let mut __items: Vec<Value> = Vec::new();
@@ -1367,7 +1367,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                 if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
-                    serde_json::to_value(&(vec![])).unwrap()
+                    serde_json::Value::Array(vec![])
                 }
             });
             let mut __items: Vec<Value> = Vec::new();

@@ -2,9 +2,9 @@
  "source": "tests/test_nyokki.py",
  "from": "python",
  "to": "rust",
- "total": 1387,
- "full": 1327,
- "partial": 21,
+ "total": 1389,
+ "full": 1332,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_nyokki.py:16:0",
@@ -151,12 +151,6 @@
    "reason": "method `_silent_round` has unannotated parameter `s`"
   },
   {
-   "src": "tests/test_nyokki.py:254:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_nyokki.py:285:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -280,18 +274,6 @@
   },
   {
    "src": "tests/test_nyokki.py:251:49",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_nyokki.py:253:24",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_nyokki.py:253:36",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 175,
- "full": 149,
+ "full": 152,
  "partial": 15,
  "unsupported": [
   {
@@ -19,28 +19,10 @@
    "reason": "project import `tests.test_all_commands` has unresolved symbol(s): fake_interaction"
   },
   {
-   "src": "tests/test_static_footers.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.help` has unresolved symbol(s): category_pages, overview_embed"
-  },
-  {
-   "src": "tests/test_static_footers.py:51:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `category_pages` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_static_footers.py:54:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_static_footers.py:59:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `overview_embed` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_static_footers.py:66:8",

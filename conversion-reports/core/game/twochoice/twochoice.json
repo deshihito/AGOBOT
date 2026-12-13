@@ -2,27 +2,15 @@
  "source": "core/game/twochoice/twochoice.py",
  "from": "python",
  "to": "rust",
- "total": 79,
- "full": 75,
- "partial": 1,
+ "total": 104,
+ "full": 101,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "core/game/twochoice/twochoice.py:54:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function pick_questions: return type annotation has no Rust equivalent in v1"
-  },
   {
    "src": "core/game/twochoice/twochoice.py:58:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `tally` has unannotated parameter(s): votes"
-  },
-  {
-   "src": "core/game/twochoice/twochoice.py:64:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `minority_side` has unannotated parameter(s): votes"
+   "reason": "function tally: return type annotation has no Rust equivalent in v1"
   }
  ],
  "partial_notes": [
@@ -31,6 +19,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/twochoice/twochoice.py:64:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `minority_side` inferred as `Option<String>`"
   }
  ],
  "llm_filled": 0,

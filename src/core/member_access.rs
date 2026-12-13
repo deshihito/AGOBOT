@@ -1087,7 +1087,118 @@ pub fn bot_client_kwargs() -> Value {
     )
 }
 
-// UNIMPLEMENTED: function list_all_members: return type annotation has no Rust equivalent in v1 (core/member_access.py:57:0)
+pub async fn list_all_members(guild: &Value) -> Vec<Value> {
+    let mut cached = {
+        let __v = (guild
+            .get("members")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()))
+        .clone();
+        if {
+            let _ = (__v);
+            false
+        } {
+            __v
+        } else {
+            vec![]
+        }
+    }
+    .iter()
+    .cloned()
+    .collect::<Vec<_>>();
+    let mut member_count = guild
+        .get("member_count")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if ({
+        let _ = &member_count;
+        false
+    }) && ((cached).len() as i64) >= member_count
+    {
+        return {
+            let __src: Vec<String> = (cached);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        };
+    }
+    let mut fetch = guild
+        .get("fetch_members")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if fetch.is_none() {
+        return {
+            let __src: Vec<String> = (cached);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        };
+    }
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Vec<Value>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                return Some(todo!(
+                    "UNIMPLEMENTED: async comprehensions are not supported"
+                ));
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<Value>> {
+                                __data_logger().debug(&format!(
+                                    "{}",
+                                    "メンバー全件取得に失敗したためキャッシュ分で続行します"
+                                ));
+                                return Some({
+                                    let __src: Vec<String> = (cached);
+                                    __src
+                                        .into_iter()
+                                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                                        .collect::<Vec<Value>>()
+                                });
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
 // UNIMPLEMENTED: return type of `get_or_fetch_member` cannot be determined uniquely from its return statements (core/member_access.py:79:0)
 

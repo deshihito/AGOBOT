@@ -124,15 +124,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
-    }
-    __chars[__i as usize].to_string()
-}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -6494,7 +6485,7 @@ impl EloStoreTest {
                     __XlatePyVal::List(
                         (rows)
                             .iter()
-                            .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                            .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -6511,7 +6502,7 @@ impl EloStoreTest {
                     __XlatePyVal::List(
                         (rows)
                             .iter()
-                            .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                            .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -6528,7 +6519,7 @@ impl EloStoreTest {
                     __XlatePyVal::List(
                         (rows)
                             .iter()
-                            .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                            .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((1) as i128),
@@ -6546,7 +6537,7 @@ impl EloStoreTest {
             __XlatePyVal::List(
                 (self.store.top(100, "shogi".to_string(), 10))
                     .iter()
-                    .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                    .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6557,7 +6548,7 @@ impl EloStoreTest {
             __XlatePyVal::List(
                 (self.store.top(200, "chess".to_string(), 10))
                     .iter()
-                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                    .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6572,17 +6563,25 @@ impl EloStoreTest {
             .top(100, "othello".to_string(), 10)
             .iter()
             .cloned()
-            .map(|r| (__xlate_str_index(&r, 0 as i64), r))
+            .map(|r| {
+                (
+                    (r).get((0) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                    r,
+                )
+            })
             .into_iter()
             .collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(
             __xlate_py_subscript(
-                __XlatePyVal::Str(
-                    (rows
+                __xlate_py_from_json(
+                    &(rows
                         .get(&1)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
-                        .clone())
-                    .to_string(),
+                        .clone()),
                 ),
                 __XlatePyVal::Int((4) as i128),
             ),
@@ -6592,12 +6591,11 @@ impl EloStoreTest {
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
-                __XlatePyVal::Str(
-                    (rows
+                __xlate_py_from_json(
+                    &(rows
                         .get(&2)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2)))
-                        .clone())
-                    .to_string(),
+                        .clone()),
                 ),
                 __XlatePyVal::Int((4) as i128),
             ),

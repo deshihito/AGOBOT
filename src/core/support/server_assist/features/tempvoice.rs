@@ -3588,54 +3588,72 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
 
 pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: String) {
     if interaction.get_attr("guild").is_none() || interaction.get_attr("channel_id").is_none() {
-        return (interaction
-            .get_attr("response")
-            .send_message("サーバー内で実行してください。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("サーバー内で実行してください。"))
+            .await;
+            return;
+        }
     }
     let mut key = __str_of(&interaction.get_attr("channel_id"));
     let mut entry = __get(&(_entries_cache()).await, &key);
     if entry.is_none() {
-        return (interaction
-            .get_attr("response")
-            .send_message("このVCは一時VCではありません。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("このVCは一時VCではありません。"))
+            .await;
+            return;
+        }
     }
     if !(_allowed(interaction, entry)) {
-        return (interaction.get_attr("response").send_message(
-            "この操作はVCの作成者か「チャンネルの管理」権限を持つ人だけが実行できます。",
-        ))
-        .await;
+        {
+            let _ = (interaction.get_attr("response").send_message(
+                "この操作はVCの作成者か「チャンネルの管理」権限を持つ人だけが実行できます。",
+            ))
+            .await;
+            return;
+        }
     }
     let mut channel = interaction
         .get_attr("guild")
         .get_channel(interaction.get_attr("channel_id"));
     if channel.is_none() {
         (_pop_entry((interaction.get_attr("channel_id")).as_i64().unwrap())).await;
-        return (interaction
-            .get_attr("response")
-            .send_message("VCが見つかりません。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("VCが見つかりません。"))
+            .await;
+            return;
+        }
     }
     if action.as_str() == "rename" {
-        return (interaction
-            .get_attr("response")
-            .send_modal(TempVoiceRenameModal::new(
-                cog,
-                (interaction.get_attr("guild_id")).as_i64().unwrap(),
-                channel,
-            )))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_modal(TempVoiceRenameModal::new(
+                    cog,
+                    (interaction.get_attr("guild_id")).as_i64().unwrap(),
+                    channel,
+                )))
+            .await;
+            return;
+        }
     }
     if action.as_str() == "limit" {
-        return (interaction
-            .get_attr("response")
-            .send_modal(TempVoiceLimitModal::new(
-                cog,
-                (interaction.get_attr("guild_id")).as_i64().unwrap(),
-                channel,
-            )))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_modal(TempVoiceLimitModal::new(
+                    cog,
+                    (interaction.get_attr("guild_id")).as_i64().unwrap(),
+                    channel,
+                )))
+            .await;
+            return;
+        }
     }
     if std::collections::HashSet::from(["lock".to_string(), "unlock".to_string()]).contains(&action)
     {
@@ -3645,10 +3663,13 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap());
         if default_role.is_none() {
-            return (interaction
-                .get_attr("response")
-                .send_message("サーバーのロールを取得できませんでした。"))
-            .await;
+            {
+                let _ = (interaction
+                    .get_attr("response")
+                    .send_message("サーバーのロールを取得できませんでした。"))
+                .await;
+                return;
+            }
         }
         {
             __xlate_install_exc_hook();
@@ -3686,12 +3707,13 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                             let __h_res_45 = __xlate_catch_future((async || -> Option<()> {
-                                return Some(
-                                    (interaction
+                                {
+                                    let _ = (interaction
                                         .get_attr("response")
                                         .send_message("権限を変更できませんでした。"))
-                                    .await,
-                                );
+                                    .await;
+                                    return Some(());
+                                }
                                 None
                             })())
                             .await;
@@ -3719,14 +3741,17 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
             }
         }
         (_update_panel(&(interaction.get_attr("guild")), channel, entry, cog)).await;
-        return (interaction
-            .get_attr("response")
-            .send_message(if action.as_str() == "lock" {
-                "VCをロックしました。"
-            } else {
-                "VCのロックを解除しました。"
-            }))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message(if action.as_str() == "lock" {
+                    "VCをロックしました。"
+                } else {
+                    "VCのロックを解除しました。"
+                }))
+            .await;
+            return;
+        }
     }
     if action.as_str() == "delete" {
         {
@@ -3750,12 +3775,13 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                             let __h_res_49 = __xlate_catch_future((async || -> Option<()> {
-                                return Some(
-                                    (interaction
+                                {
+                                    let _ = (interaction
                                         .get_attr("response")
                                         .send_message("VCを削除できませんでした。"))
-                                    .await,
-                                );
+                                    .await;
+                                    return Some(());
+                                }
                                 None
                             })())
                             .await;
@@ -3783,15 +3809,18 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
             }
         }
         (_pop_entry((interaction.get_attr("channel_id")).as_i64().unwrap())).await;
-        return (interaction
-            .get_attr("response")
-            .send_message("VCを削除しました。"))
-        .await;
+        {
+            let _ = (interaction
+                .get_attr("response")
+                .send_message("VCを削除しました。"))
+            .await;
+            return;
+        }
     }
-    (interaction
+    let _ = (interaction
         .get_attr("response")
         .send_message("不明な操作です。"))
-    .await
+    .await;
 }
 
 // UNIMPLEMENTED: class TempVoiceRenameModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/tempvoice.py:330:0)

@@ -1,5 +1,10 @@
 //! NGワードの制限時間・一文字モード（core/support/ngword/cog.py と /game の設定）のテスト。通信はしない。
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -8905,9 +8910,18 @@ impl CharLogicTest {
             __xlate_py_builtin(
                 "all",
                 vec![__XlatePyVal::List(
-                    ((g.words.values().into_iter().map(|w| {
-                        crate::core::support::ngword::cog::__data_NG_CHARS().contains(&(w))
-                    }))
+                    ((g.words
+                        .as_object()
+                        .unwrap()
+                        .values()
+                        .cloned()
+                        .collect::<Vec<serde_json::Value>>()
+                        .iter()
+                        .cloned()
+                        .map(|w| {
+                            crate::core::support::ngword::cog::__data_NG_CHARS()
+                                .contains(&(__str_of(&(w))))
+                        }))
                     .collect::<Vec<_>>())
                     .iter()
                     .map(|__pyv_20| __XlatePyVal::Bool(*(__pyv_20)))

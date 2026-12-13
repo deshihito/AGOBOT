@@ -2,6 +2,14 @@ use std::collections::HashSet;
 
 use std::path::PathBuf;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -5790,8 +5798,8 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import pathlib (mapped)
 
+pub use crate::core::game::hub::cog::game_select_pages;
 pub use crate::core::game::hub::cog::GAME_COGS;
-// UNIMPLEMENTED: project import `core.game.hub.cog` has unresolved symbol(s): game_select_pages (tests/test_game_hub_round5.py:5:0)
 
 pub use crate::core::game::hub::game_guides::GAME_ORDER;
 
@@ -5924,16 +5932,13 @@ impl Round5HubTest {
         }
     }
     pub fn test_all_genre_paginates(&mut self) {
-        let mut pages = game_select_pages(());
+        let mut pages = game_select_pages({ None });
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (pages
-                    .into_iter()
-                    .map(|p| ((p).len() as i64))
-                    .collect::<Vec<_>>())
-                .iter()
-                .map(|__pyv_7| __XlatePyVal::Int((*(__pyv_7)) as i128))
-                .collect(),
+                (pages.iter().map(|p| __len(&(*p))).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Int((*(__pyv_7)) as i128))
+                    .collect(),
             ),
             __XlatePyVal::List(vec![
                 __XlatePyVal::Int((25) as i128),
@@ -5958,31 +5963,25 @@ impl Round5HubTest {
         );
     }
     pub fn test_party_genre_paginates(&mut self) {
-        let mut party_pages = game_select_pages("party");
+        let mut party_pages = game_select_pages(Some("party".to_string()));
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (party_pages
-                    .into_iter()
-                    .map(|p| ((p).len() as i64))
-                    .collect::<Vec<_>>())
-                .iter()
-                .map(|__pyv_9| __XlatePyVal::Int((*(__pyv_9)) as i128))
-                .collect(),
+                (party_pages.iter().map(|p| __len(&(*p))).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_9| __XlatePyVal::Int((*(__pyv_9)) as i128))
+                    .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((15) as i128)]),
             self.__base.long_message,
             None,
         );
-        let mut word_pages = game_select_pages("word");
+        let mut word_pages = game_select_pages(Some("word".to_string()));
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (word_pages
-                    .into_iter()
-                    .map(|p| ((p).len() as i64))
-                    .collect::<Vec<_>>())
-                .iter()
-                .map(|__pyv_11| __XlatePyVal::Int((*(__pyv_11)) as i128))
-                .collect(),
+                (word_pages.iter().map(|p| __len(&(*p))).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_11| __XlatePyVal::Int((*(__pyv_11)) as i128))
+                    .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((16) as i128)]),
             self.__base.long_message,

@@ -2,9 +2,9 @@
  "source": "core/game/shogi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 675,
- "full": 580,
- "partial": 33,
+ "total": 830,
+ "full": 728,
+ "partial": 42,
  "unsupported": [
   {
    "src": "core/game/shogi/cog.py:8:0",
@@ -197,18 +197,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `_hand` has unannotated parameter `draw`"
-  },
-  {
-   "src": "core/game/shogi/cog.py:330:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function serialize_shogi_game: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/shogi/cog.py:346:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `deserialize_shogi_game` has unannotated parameter(s): data"
   },
   {
    "src": "core/game/shogi/cog.py:392:0",
@@ -529,6 +517,60 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/shogi/cog.py:332:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/shogi/cog.py:333:8",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/shogi/cog.py:340:20",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:339:12",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:353:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/shogi/cog.py:355:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/shogi/cog.py:363:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/shogi/cog.py:364:15",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:365:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/shogi/cog.py:372:0",

@@ -12,6 +12,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -26,6 +30,14 @@ fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
         .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -239,6 +251,28 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
+fn __xlate_slice_value(
+    __v: &serde_json::Value,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(
+            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
+                .into_iter()
+                .map(|__i| __a[__i].clone())
+                .collect(),
+        ),
+        serde_json::Value::String(__s) => {
+            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
+        }
+        _ => __xlate_raise(
+            "TypeError",
+            "value is not subscriptable with a slice".to_string(),
+        ),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -312,7 +346,27 @@ pub const TEAMS: &[(&str, &str)] = &[
     ("第三者陣営", "third"),
 ];
 
-// UNIMPLEMENTED: function load_help_roles: return type annotation has no Rust equivalent in v1 (scripts/export_jinrou_roles.py:31:0)
+pub fn load_help_roles(path: &PathBuf) -> Vec<Value> {
+    let mut tree = ast.parse(std::fs::read_to_string(path).unwrap());
+    for node in tree.body {
+        let mut target = ();
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && ((node.targets).len() as i64) == 1
+        {
+            target = node.targets[0 as usize];
+        } else if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            target = node.target;
+        }
+        if ({
+            let _ = &target;
+            false
+        }) && target.id == "HELP_ROLES"
+        {
+            return ast.literal_eval(node.value);
+        }
+    }
+    __xlate_raise("RuntimeError", format!("{}", "HELP_ROLES が見つかりません"));
+}
 
 pub fn load_use_slug(path: &PathBuf) -> bool {
     for node in ast.parse(std::fs::read_to_string(path).unwrap()).body {
@@ -328,14 +382,108 @@ pub fn load_use_slug(path: &PathBuf) -> bool {
     true
 }
 
-// UNIMPLEMENTED: function `normalize` has unannotated parameter(s): entry (scripts/export_jinrou_roles.py:55:0)
+pub fn normalize(entry: &Value, use_slug: bool) -> Value {
+    if (entry.is_object()) {
+        let (mut name, mut faction) = (
+            (entry)
+                .get("name")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                .clone(),
+            {
+                let __v = (__get(&entry, "faction")).clone();
+                if __truthy(&(__v)) {
+                    __v
+                } else {
+                    __get(&entry, "team")
+                }
+            },
+        );
+        let mut desc = {
+            let __v = (__get(&entry, "desc")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                {
+                    let __v = (__get(&entry, "description")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("").to_string())
+                    }
+                }
+            }
+        };
+        let (mut img, mut rid) = (
+            {
+                let __v = (__get(&entry, "image")).clone();
+                if __truthy(&(__v)) {
+                    __v
+                } else {
+                    __get(&entry, "img")
+                }
+            },
+            __get(&entry, "id"),
+        );
+    } else {
+        let (mut name, mut faction, mut desc, mut img) =
+            __xlate_slice_value(&entry, None, Some(4 as i64), None);
+        let mut rid = if __len(&entry) > 4 {
+            Some(
+                (entry)
+                    .get((4) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+            )
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        };
+    }
+    let mut team = TEAMS
+        .iter()
+        .find(|(__k, _)| *__k == faction)
+        .map(|(_, __v)| *__v)
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", faction)));
+    serde_json::Value::Object(
+        vec![
+            (
+                ("id").to_string(),
+                serde_json::to_value(&(if use_slug { rid } else { () } || name)).unwrap(),
+            ),
+            (("name").to_string(), serde_json::to_value(&(name)).unwrap()),
+            (("team").to_string(), serde_json::to_value(&(team)).unwrap()),
+            (
+                ("teamLabel").to_string(),
+                serde_json::to_value(&(faction)).unwrap(),
+            ),
+            (
+                ("ability").to_string(),
+                serde_json::to_value(&(desc)).unwrap(),
+            ),
+            (
+                ("win").to_string(),
+                serde_json::to_value(
+                    &(crate::core::game::jinrou::jinrou_guide::win_condition(name)),
+                )
+                .unwrap(),
+            ),
+            (("asset").to_string(), serde_json::to_value(&(img)).unwrap()),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub fn build_roles(path: &PathBuf) -> Vec<Value> {
     let mut help_roles = load_help_roles(path);
     crate::core::game::jinrou::jinrou_guide::register_roles(help_roles);
     let mut roles = vec![];
     for e in help_roles {
-        let mut r = normalize(e, USE_SLUG);
+        let mut r = normalize(&(e), USE_SLUG);
         let mut src = if __truthy(
             &((r)
                 .get("asset")

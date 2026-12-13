@@ -2,21 +2,15 @@
  "source": "core/help/help/command_meta.py",
  "from": "python",
  "to": "rust",
- "total": 268,
- "full": 264,
+ "total": 310,
+ "full": 307,
  "partial": 2,
  "unsupported": [
   {
-   "src": "core/help/help/command_meta.py:159:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function game_guides: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/help/help/command_meta.py:168:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `resolve_guide` has unannotated parameter(s): meta"
+   "src": "core/help/help/command_meta.py:165:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

@@ -5908,7 +5908,8 @@ pub use crate::core::support::sns::SnsError;
 pub use crate::core::support::sns::SnsFetcher;
 pub use crate::core::support::sns::SnsItem;
 pub use crate::core::support::sns::SnsMedia;
-// UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): SnsNotifyMessage, parse_fx_profile, parse_fx_statuses (tests/test_sns_fxtwitter.py:15:0)
+pub use crate::core::support::sns::SnsNotifyMessage;
+// UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): parse_fx_profile, parse_fx_statuses (tests/test_sns_fxtwitter.py:15:0)
 
 pub const OWNER: &[(&str, &str)] = &[("screen_name", "jack"), ("name", "jack"), ("id", "12")];
 
@@ -7048,7 +7049,7 @@ impl XNotifyMessageTest {
                 ),
             ),
         );
-        let mut view = SnsNotifyMessage(XNotifyMessageTest::__classvar_SUB(), item, ());
+        let mut view = SnsNotifyMessage::new(XNotifyMessageTest::__classvar_SUB(), item, { None });
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (self._gallery_urls(view))
@@ -7152,7 +7153,7 @@ impl XNotifyMessageTest {
                 ),
             ),),
         );
-        let mut view = SnsNotifyMessage(XNotifyMessageTest::__classvar_SUB(), item, ());
+        let mut view = SnsNotifyMessage::new(XNotifyMessageTest::__classvar_SUB(), item, { None });
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (self._gallery_urls(view))
@@ -7192,7 +7193,7 @@ impl XNotifyMessageTest {
             { None },
             (),
         );
-        let mut view = SnsNotifyMessage(XNotifyMessageTest::__classvar_SUB(), item, ());
+        let mut view = SnsNotifyMessage::new(XNotifyMessageTest::__classvar_SUB(), item, { None });
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (self._gallery_urls(view))

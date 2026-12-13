@@ -205,7 +205,7 @@ impl SessionMixin {
         }
         (target, resolved_max, { None })
     }
-    // UNIMPLEMENTED: function `_apply` has unannotated parameter(s): session, pitch, buffer_ms, max_ms (core/vc/voicechanger/session.py:71:4)
+    // UNIMPLEMENTED: function `_apply` has unannotated parameter(s): pitch, buffer_ms, max_ms (core/vc/voicechanger/session.py:71:4)
     // UNIMPLEMENTED: return type of `_send_status` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:92:4)
     // UNIMPLEMENTED: function `_start` has unannotated parameter(s): pitch, buffer_ms, max_ms (core/vc/voicechanger/session.py:103:4)
     // UNIMPLEMENTED: return type of `_cleanup` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:144:4)

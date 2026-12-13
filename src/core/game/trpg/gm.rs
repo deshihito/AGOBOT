@@ -7,11 +7,19 @@
 //! 秘密情報（NPC の secret、未開示の手がかり）は、開示条件を満たすまで
 //! GM への文脈にも含めない。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
 }
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
@@ -653,7 +661,7 @@ impl __XlatePattern {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: project import `core.game.trpg.packs` has unresolved symbol(s): get_pack (core/game/trpg/gm.py:17:0)
+pub use crate::core::game::trpg::packs::get_pack;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -892,9 +900,192 @@ pub fn parse_gm_json(text: Option<String>) -> Option<Value> {
     }
 }
 
-// UNIMPLEMENTED: function `_scenario_context` has unannotated parameter(s): pack (core/game/trpg/gm.py:74:0)
+pub fn _scenario_context(pack: &Value, include_secrets: bool) -> Value {
+    let mut scenario = (pack)
+        .get("scenario")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "scenario")))
+        .clone();
+    let mut data = serde_json::Value::Object(
+        vec![
+            (
+                ("title").to_string(),
+                ((scenario)
+                    .get("title")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "title")))
+                    .clone())
+                .clone(),
+            ),
+            (
+                ("premise").to_string(),
+                ((scenario)
+                    .get("premise")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "premise")))
+                    .clone())
+                .clone(),
+            ),
+            (
+                ("handout").to_string(),
+                ((scenario)
+                    .get("handout")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "handout")))
+                    .clone())
+                .clone(),
+            ),
+            (
+                ("locations").to_string(),
+                ((scenario)
+                    .get("locations")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "locations")))
+                    .clone())
+                .clone(),
+            ),
+            (
+                ("npcs").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = ((scenario)
+                            .get("npcs")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "npcs")))
+                            .clone());
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .map(|npc| {
+                        let mut __d = ({
+                            let __t = ((
+                                "name".to_string(),
+                                "personality".to_string(),
+                                "knows".to_string(),
+                            ));
+                            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+                        }
+                        .map(|k| (k, __get_str(&npc, &k, "")))
+                        .collect::<std::collections::HashMap<_, _>>());
+                        if let (Some(__o), Some(__r)) = (
+                            __d.as_object_mut(),
+                            (if include_secrets {
+                                serde_json::Value::Object(
+                                    vec![(
+                                        ("secret").to_string(),
+                                        serde_json::to_value(&(__get_str(&npc, "secret", "")))
+                                            .unwrap(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                )
+                            } else {
+                                serde_json::Value::Object(vec![].into_iter().collect())
+                            })
+                            .as_object(),
+                        ) {
+                            for (__k, __v) in __r {
+                                __o.insert(__k.clone(), __v.clone());
+                            }
+                        }
+                        __d
+                    })
+                    .collect::<Vec<_>>()),
+                )
+                .unwrap(),
+            ),
+            (
+                ("endings").to_string(),
+                ((scenario)
+                    .get("endings")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "endings")))
+                    .clone())
+                .clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    data
+}
 
-// UNIMPLEMENTED: function generate_scenario: return type annotation has no Rust equivalent in v1 (core/game/trpg/gm.py:91:0)
+pub async fn generate_scenario(pack: &Value) -> Value {
+    let mut prompt = format!("あなたは TRPG のシナリオ作者です。テーマ「{}」（{}）で、Discord で60〜90分で遊べる短編シナリオの台本を JSON だけで作ってください。キーは title, premise, handout, locations(3〜5件), npcs([{{name, personality, knows, secret}}]), clues([{{id, text, gate}}]), endings(2件) です。手がかりは2〜3件、秘密は npcs と clues の gate の裏に置き、プレイヤーが知る前提情報は handout にだけ書いてください。", __str_of(&(pack).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), __str_of(&(pack).get("tone").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tone"))).clone()));
+    let mut text = (_chat(
+        vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("role").to_string(),
+                    serde_json::to_value(&("user")).unwrap(),
+                ),
+                (
+                    ("content").to_string(),
+                    serde_json::to_value(&(prompt)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )],
+        2000,
+    ))
+    .await;
+    let mut data = parse_gm_json(text);
+    if ({
+        let __v = (data).clone();
+        if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
+            Some(
+                serde_json::to_value(
+                    &({
+                        let __t = ((
+                            "title".to_string(),
+                            "premise".to_string(),
+                            "locations".to_string(),
+                            "npcs".to_string(),
+                            "endings".to_string(),
+                        ));
+                        vec![
+                            __t.0.clone(),
+                            __t.1.clone(),
+                            __t.2.clone(),
+                            __t.3.clone(),
+                            __t.4.clone(),
+                        ]
+                        .into_iter()
+                    }
+                    .all(|key| data.get(&(*key)).is_some())),
+                )
+                .unwrap(),
+            )
+        } else {
+            __v
+        }
+    })
+    .as_ref()
+    .is_some_and(|__x| __truthy(__x))
+    {
+        (data.as_mut().unwrap())
+            .as_object_mut()
+            .unwrap()
+            .entry(("handout").to_string())
+            .or_insert(serde_json::to_value(&("")).unwrap())
+            .clone();
+        (data.as_mut().unwrap())
+            .as_object_mut()
+            .unwrap()
+            .entry(("clues").to_string())
+            .or_insert(serde_json::Value::Array(vec![]))
+            .clone();
+        return data.clone().unwrap();
+    }
+    (pack)
+        .get("scenario")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "scenario")))
+        .clone()
+}
 
 // UNIMPLEMENTED: function `build_resolve_messages` has unannotated parameter(s): session (core/game/trpg/gm.py:113:0)
 

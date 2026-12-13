@@ -2,9 +2,9 @@
  "source": "tests/test_support_split_dispatch.py",
  "from": "python",
  "to": "rust",
- "total": 718,
- "full": 612,
- "partial": 64,
+ "total": 734,
+ "full": 628,
+ "partial": 66,
  "unsupported": [
   {
    "src": "tests/test_support_split_dispatch.py:13:0",
@@ -245,18 +245,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.sns` has unresolved symbol(s): SnsNotifyPanel"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:240:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:243:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -511,6 +499,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:240:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:243:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_support_split_dispatch.py:10:20",
