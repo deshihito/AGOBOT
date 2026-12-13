@@ -146,6 +146,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -1108,6 +1122,22 @@ impl __XlateSelect {
     pub fn into_item(self) -> __XlateUiItem {
         __XlateUiItem::Select(self)
     }
+    // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
+    // UserSelect/MentionableSelect are sibling BaseSelect
+    // subclasses distinguished by component type value
+    // (3/8/6/5/7); none is a subclass of another.
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        let __t = self.0.borrow().type_value;
+        match __kind {
+            "Item" | "BaseSelect" => true,
+            "Select" => __t == 3,
+            "UserSelect" => __t == 5,
+            "RoleSelect" => __t == 6,
+            "MentionableSelect" => __t == 7,
+            "ChannelSelect" => __t == 8,
+            _ => false,
+        }
+    }
 }
 impl PartialEq for __XlateSelect {
     fn eq(&self, __other: &Self) -> bool {
@@ -1875,6 +1905,49 @@ impl __XlateUiItem {
     pub fn into_item(self) -> __XlateUiItem {
         self
     }
+    // isinstance against a discord.ui item class, following
+    // the discord.py 2.7.1 hierarchy (every variant is an
+    // Item; the select family splits by type value).
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        match self {
+            __XlateUiItem::Button(_) => matches!(__kind, "Button" | "Item"),
+            __XlateUiItem::Select(__s) => __s.is_ui_kind(__kind),
+            __XlateUiItem::TextInput(_) => matches!(__kind, "TextInput" | "Item"),
+            __XlateUiItem::TextDisplay(_) => {
+                matches!(__kind, "TextDisplay" | "Item")
+            }
+            __XlateUiItem::Separator(_) => matches!(__kind, "Separator" | "Item"),
+            __XlateUiItem::MediaGallery(_) => {
+                matches!(__kind, "MediaGallery" | "Item")
+            }
+            __XlateUiItem::ActionRow(_) => matches!(__kind, "ActionRow" | "Item"),
+            __XlateUiItem::Container(_) => matches!(__kind, "Container" | "Item"),
+        }
+    }
+    // Attribute presence per discord.py 2.7.1 (oracle-checked
+    // against constructed components): label only on
+    // Button/TextInput, custom_id only on
+    // Button/select-family/TextInput, placeholder only on
+    // select-family/TextInput, disabled only on
+    // Button/select-family, value/default only on TextInput,
+    // emoji only on Button; row/width/id on every item.
+    pub fn has_ui_attr(&self, __attr: &str) -> bool {
+        match __attr {
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "custom_id" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "value" | "default" => {
+                matches!(self, __XlateUiItem::TextInput(_))
+            }
+            "emoji" => matches!(self, __XlateUiItem::Button(_)),
+            "row" | "width" | "id" => true,
+            _ => false,
+        }
+    }
 }
 impl PartialEq for __XlateUiItem {
     fn eq(&self, __other: &Self) -> bool {
@@ -2573,7 +2646,63 @@ pub async fn _record_renames(guild_id: i64, renames: HashMap<i64, f64>, now: f64
             }
         })
         .collect::<std::collections::HashMap<_, _>>();
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/stats.py:100:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<()> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+            (update_settings(
+                guild_id,
+                KEY.to_string(),
+                HashMap::from([("last_rename_channels".to_string(), pruned)]),
+            ))
+            .await;
+            None
+        })())
+        .await;
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!(
+                                    "サーバースタッツの改名時刻を記録できませんでした: guild={}",
+                                    guild_id
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return;
+        }
+    }
 }
 
 pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
@@ -2651,7 +2780,89 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
             // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/stats.py:128:12)
             (_record_renames(guild_id, renames, now)).await;
         }
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/stats.py:130:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+                (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                None
+            })()).await;
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "discord.RateLimited") {
+                            let __h_res_7 = __xlate_catch_future((async || -> Option<()> {
+                                __data_logger().warning(&format!("サーバースタッツの改名がレートリミットに当たったため、このチャンネルの改名を1時間止めます: guild={} channel={}", guild_id, channel_id));
+                                if ({ let _ = &guild_id; false }) {
+                                    // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/stats.py:142:16)
+                                    (_record_renames(guild_id, renames, std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64())).await;
+                                }
+                                None
+                            })()).await;
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "TimeoutError") {
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().debug(&format!("サーバースタッツの更新がタイムアウトしました: guild={} channel={}", guild_id, channel_id));
+                                    None
+                                },
+                            ));
+                            match __h_res_8 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(
+                            &__exc,
+                            "discord.Forbidden|discord.HTTPException",
+                        ) {
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().debug(&format!("サーバースタッツを更新できませんでした: guild={} channel={}", guild_id, channel_id));
+                                    None
+                                },
+                            ));
+                            match __h_res_9 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
     }
 }
 
@@ -2712,10 +2923,12 @@ impl StatsRefreshButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_0 = Some("今すぐ更新".to_string());
-            let __ui_1 = 3i64;
-            let __ui_2 = Some(3);
-            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, __ui_2, None, None)
+            let __ui_10 = Some("今すぐ更新".to_string());
+            let __ui_11 = 3i64;
+            let __ui_12 = Some(3);
+            __XlateButton::new(
+                __ui_11, __ui_10, false, None, None, None, __ui_12, None, None,
+            )
         };
         __this
     }

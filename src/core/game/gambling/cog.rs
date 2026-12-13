@@ -148,6 +148,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
     let i = if idx < 0 { len + idx } else { idx };
@@ -2826,7 +2840,55 @@ pub fn _fit(text: String, limit: i64) -> String {
 }
 
 pub async fn _fetch_balance(cog: GamblingCog, user_id: i64) -> Option<i64> {
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/gambling/cog.py:134:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Option<i64>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = __xlate_catch_future((async || -> Option<Option<i64>> {
+            return Some(Some((cog._balance(format!("{}", user_id))).await));
+            None
+        })())
+        .await;
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<i64>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
     unreachable!();
 }
 
@@ -2884,7 +2946,65 @@ impl _SessionPanel {
         (self._prepare_files()).await;
         let mut files = self.panel_files();
         let mut container = _SessionPanel::__classvar__v2();
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/gambling/cog.py:186:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+                if container.is_some() {
+                    container._sync();
+                    (edit_message_v2(_SessionPanel::__classvar_message(), container, files)).await;
+                } else if (files).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                    (_SessionPanel::__classvar_message().edit()).await;
+                } else {
+                    (_SessionPanel::__classvar_message().edit()).await;
+                }
+                None
+            })())
+            .await;
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "gambling: パネルの更新に失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
     }
     // UNIMPLEMENTED: function `render_interaction` has unannotated parameter(s): interaction (core/game/gambling/cog.py:199:4)
     pub async fn _disable_on_timeout(&self) {
@@ -2895,7 +3015,57 @@ impl _SessionPanel {
         }
         if _SessionPanel::__classvar_message().is_some() {
             let mut container = _SessionPanel::__classvar__v2();
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/gambling/cog.py:223:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_9: Option<()> = None;
+                let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
+                    if container.is_some() {
+                        container._sync();
+                        (edit_message_v2(_SessionPanel::__classvar_message(), container, ())).await;
+                    } else {
+                        (_SessionPanel::__classvar_message().edit()).await;
+                    }
+                    None
+                })())
+                .await;
+                match __try_res_8 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_9 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_11 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
+                                );
+                                match __h_res_11 {
+                                    Ok(__hr) => {
+                                        __try_ret_9 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_10 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_10 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_10 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_9 {
+                    return;
+                }
+            }
         }
     }
 }

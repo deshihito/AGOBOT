@@ -124,6 +124,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -810,7 +824,58 @@ impl ServerAssistCog {
         "Loads feature modules and forwards Discord events to them.".to_string()
     }
     pub async fn cog_load(&self) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/cog.py:36:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+                (crate::core::support::guild_settings::get_store().ensure_loaded()).await;
+                None
+            })())
+            .await;
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "サーバーアシスト設定の読み込みに失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
         for module in self.modules.as_object().unwrap().values() {
             for name in {
                 let __t = (("register_views".to_string(), "start_tasks".to_string()));
@@ -823,18 +888,18 @@ impl ServerAssistCog {
                 } {
                     {
                         __xlate_install_exc_hook();
-                        let mut __try_ret_5: Option<()> = None;
-                        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-                        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let mut __try_ret_9: Option<()> = None;
+                        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                        let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 hook(self);
                                 None
                             },
                         ));
-                        match __try_res_4 {
+                        match __try_res_8 {
                             Ok(__r) => {
                                 if __r.is_some() {
-                                    __try_ret_5 = __r;
+                                    __try_ret_9 = __r;
                                 } else {
                                 }
                             }
@@ -842,7 +907,7 @@ impl ServerAssistCog {
                                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                     let __exc = __exc.clone();
                                     if __xlate_exc_matches(&__exc, "Exception") {
-                                        let __h_res_7 = std::panic::catch_unwind(
+                                        let __h_res_11 = std::panic::catch_unwind(
                                             std::panic::AssertUnwindSafe(|| -> Option<()> {
                                                 __data_logger().exception(&format!(
                                                     "サーバーアシストの {} に失敗しました",
@@ -851,26 +916,26 @@ impl ServerAssistCog {
                                                 None
                                             }),
                                         );
-                                        match __h_res_7 {
+                                        match __h_res_11 {
                                             Ok(__hr) => {
-                                                __try_ret_5 = __hr;
+                                                __try_ret_9 = __hr;
                                             }
                                             Err(__hp) => {
-                                                __try_pend_6 = Some(__hp);
+                                                __try_pend_10 = Some(__hp);
                                             }
                                         }
                                     } else {
-                                        __try_pend_6 = Some(__payload);
+                                        __try_pend_10 = Some(__payload);
                                     }
                                 } else {
-                                    __try_pend_6 = Some(__payload);
+                                    __try_pend_10 = Some(__payload);
                                 }
                             }
                         }
-                        if let Some(__p) = __try_pend_6 {
+                        if let Some(__p) = __try_pend_10 {
                             std::panic::resume_unwind(__p);
                         }
-                        if let Some(__v) = __try_ret_5 {
+                        if let Some(__v) = __try_ret_9 {
                             return;
                         }
                     }
@@ -893,7 +958,7 @@ impl ServerAssistCog {
             }) {
                 continue;
             }
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/cog.py:56:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (result) escape into enclosing scope (core/support/server_assist/cog.py:56:12)
         }
     }
     // UNIMPLEMENTED: return type of `show_panel_edit` cannot be determined uniquely from its return statements (core/support/server_assist/cog.py:63:4)
@@ -915,13 +980,119 @@ impl ServerAssistCog {
     // UNIMPLEMENTED: function `handle_event_close` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:194:4)
     // UNIMPLEMENTED: function `handle_event_refresh` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:197:4)
     pub async fn _dispatch(&self, hook: String, args: Vec<Value>) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/cog.py:206:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_13: Option<()> = None;
+            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_12 = __xlate_catch_future((async || -> Option<()> {
+                (crate::core::support::guild_settings::get_store().ensure_loaded()).await;
+                None
+            })())
+            .await;
+            match __try_res_12 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_13 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_15 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "サーバーアシスト設定の読み直しに失敗しました"
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_15 {
+                                Ok(__hr) => {
+                                    __try_ret_13 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_14 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_14 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_14 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_13 {
+                return;
+            }
+        }
         for (key, module) in self.modules.as_object().unwrap().iter() {
             let mut callback = getattr(module, hook, ());
             if callback.is_none() {
                 continue;
             }
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/cog.py:214:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_17: Option<()> = None;
+                let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
+                    (callback(
+                        self,
+                        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+                    ))
+                    .await;
+                    None
+                })())
+                .await;
+                match __try_res_16 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_17 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_19 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger().exception(&format!(
+                                            "サーバーアシストの {} 処理に失敗しました: {}",
+                                            hook, key
+                                        ));
+                                        None
+                                    }),
+                                );
+                                match __h_res_19 {
+                                    Ok(__hr) => {
+                                        __try_ret_17 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_18 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_18 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_18 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_18 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_17 {
+                    return;
+                }
+            }
         }
     }
     // UNIMPLEMENTED: function `on_member_join` has unannotated parameter(s): member (core/support/server_assist/cog.py:220:4)

@@ -2,39 +2,15 @@
  "source": "core/game/trpg/gm.py",
  "from": "python",
  "to": "rust",
- "total": 106,
- "full": 88,
- "partial": 8,
+ "total": 129,
+ "full": 113,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/trpg/gm.py:17:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.trpg.packs` has unresolved symbol(s): get_pack"
-  },
-  {
-   "src": "core/game/trpg/gm.py:27:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "core/game/trpg/gm.py:34:53",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/game/trpg/gm.py:34:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/game/trpg/gm.py:45:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/game/trpg/gm.py:74:0",
@@ -93,6 +69,12 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/game/trpg/gm.py:32:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/game/trpg/gm.py:34:10",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -103,6 +85,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/trpg/gm.py:50:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

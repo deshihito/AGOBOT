@@ -9,8 +9,8 @@
   {
    "src": "core/general/ai/ai_web_search.py:110:16",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (arguments, documents, max_results, query) escape into enclosing scope"
   }
  ],
  "partial_notes": [

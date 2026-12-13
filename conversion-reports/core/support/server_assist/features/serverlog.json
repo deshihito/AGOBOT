@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/serverlog.py",
  "from": "python",
  "to": "rust",
- "total": 498,
- "full": 468,
- "partial": 21,
+ "total": 510,
+ "full": 477,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/serverlog.py:7:0",
@@ -31,10 +31,16 @@
    "reason": "method `get_channel` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/serverlog.py:47:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/serverlog.py:48:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/serverlog.py:48:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   },
   {
    "src": "core/support/server_assist/features/serverlog.py:58:60",
@@ -79,6 +85,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `FEATURE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/serverlog.py:50:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/support/server_assist/features/serverlog.py:62:12",

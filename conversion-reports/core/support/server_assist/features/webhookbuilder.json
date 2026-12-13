@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/webhookbuilder.py",
  "from": "python",
  "to": "rust",
- "total": 230,
- "full": 195,
- "partial": 15,
+ "total": 255,
+ "full": 216,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:11:0",
@@ -103,10 +103,28 @@
    "reason": "method `create_webhook` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/webhookbuilder.py:88:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/webhookbuilder.py:90:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/webhookbuilder.py:90:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/webhookbuilder.py:99:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/webhookbuilder.py:99:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   },
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:111:4",

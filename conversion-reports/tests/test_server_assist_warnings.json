@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 719,
- "full": 622,
+ "full": 626,
  "partial": 69,
  "unsupported": [
   {
@@ -113,30 +113,6 @@
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:216:20",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:220:51",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:223:58",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:226:55",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_server_assist_warnings.py:235:14",

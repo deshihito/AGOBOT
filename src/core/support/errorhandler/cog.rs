@@ -148,6 +148,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1802,7 +1816,58 @@ impl ErrorHandler {
         if message.is_none() {
             return;
         }
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/errorhandler/cog.py:195:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                None
+            })())
+            .await;
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "discord.HTTPException") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().debug(&format!(
+                                        "{}",
+                                        "エラーメッセージを送れませんでした"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
     }
     // UNIMPLEMENTED: function `on_app_command_error` has unannotated parameter(s): interaction (core/support/errorhandler/cog.py:201:4)
 }

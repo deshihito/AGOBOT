@@ -2,9 +2,9 @@
  "source": "tests/test_judge_cog_collision.py",
  "from": "python",
  "to": "rust",
- "total": 195,
- "full": 150,
- "partial": 22,
+ "total": 213,
+ "full": 165,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_judge_cog_collision.py:13:0",
@@ -67,10 +67,22 @@
    "reason": "method `pop` has no rule"
   },
   {
-   "src": "tests/test_judge_cog_collision.py:71:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "tests/test_judge_cog_collision.py:73:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `importlib.import_module` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:74:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setup` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:77:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .close() is unsupported"
   },
   {
    "src": "tests/test_judge_cog_collision.py:84:8",
@@ -199,6 +211,12 @@
    "node": "Call",
    "rule": "py-discord-cog",
    "reason": "discord.Intents not modelled (transport); registration container only"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:72:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tests/test_judge_cog_collision.py:95:24",

@@ -2,9 +2,9 @@
  "source": "core/vc/music/panel.py",
  "from": "python",
  "to": "rust",
- "total": 451,
- "full": 380,
- "partial": 24,
+ "total": 474,
+ "full": 402,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/vc/music/panel.py:2:0",
@@ -103,10 +103,10 @@
    "reason": "project import `core.vc.music.ui` has unresolved symbol(s): build_music_panel_layout"
   },
   {
-   "src": "core/vc/music/panel.py:61:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/vc/music/panel.py:62:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `delete` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/music/panel.py:68:16",
@@ -187,10 +187,10 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/vc/music/panel.py:125:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/vc/music/panel.py:128:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/vc/music/panel.py:133:4",
@@ -397,6 +397,12 @@
    "node": "Function",
    "rule": "param-type-inference",
    "reason": "parameter type(s) of `_delete_superseded_panel` inferred from same-module call sites/defaults: message: Option<__XlateNamespace>"
+  },
+  {
+   "src": "core/vc/music/panel.py:64:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/vc/music/panel.py:196:18",

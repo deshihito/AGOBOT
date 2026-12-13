@@ -2,9 +2,9 @@
  "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total": 1180,
- "full": 1021,
- "partial": 36,
+ "total": 1202,
+ "full": 1043,
+ "partial": 38,
  "unsupported": [
   {
    "src": "core/support/sns.py:6:0",
@@ -691,22 +691,10 @@
    "reason": "decorator `@tasks.loop(seconds=SNS_POLL_SECONDS)` is unsupported by default"
   },
   {
-   "src": "core/support/sns.py:1288:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/support/sns.py:1295:8",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `cache` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/sns.py:1298:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/sns.py:1305:4",
@@ -897,10 +885,22 @@
    "reason": "parameter type(s) of `poll` inferred from same-module call sites/defaults: sub: Value"
   },
   {
+   "src": "core/support/sns.py:1293:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/support/sns.py:1297:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/sns.py:1301:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

@@ -143,6 +143,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -3847,7 +3861,65 @@ impl JudgeCogCollisionTest {
             .collect(),
         );
         let mut bot = __XlateBot::new(serde_json::Value::String("!".to_string()), true);
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_judge_cog_collision.py:71:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<__XlateBot> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = __xlate_catch_future((async || -> Option<__XlateBot> {
+                for ext in order {
+                    let mut module = importlib.import_module(
+                        (modules)
+                            .get(ext.as_str())
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", ext.as_str()))
+                            })
+                            .clone(),
+                    );
+                    (module.setup(bot)).await;
+                }
+                return Some(bot);
+                None
+            })())
+            .await;
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = __xlate_catch_future((async || -> Option<__XlateBot> {
+                                (todo!("UNIMPLEMENTED: discord transport method .close() is unsupported")).await;
+                                __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                None
+                            })()).await;
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
         unreachable!();
     }
     pub fn test_cog_names_are_distinct(&mut self) {
@@ -3872,9 +3944,9 @@ impl JudgeCogCollisionTest {
             .await;
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_1: Option<()> = None;
-                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_0 =
+                let mut __try_ret_5: Option<()> = None;
+                let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_4 =
                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                         // project import `core.general.judge_comment` resolved via crate::
                         // project import `core.general.judgement` resolved via crate::
@@ -3896,22 +3968,22 @@ impl JudgeCogCollisionTest {
                         self.assertIn("on_message", listener_names);
                         None
                     }));
-                match __try_res_0 {
+                match __try_res_4 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_1 = __r;
+                            __try_ret_5 = __r;
                         } else {
                         }
                     }
                     Err(__payload) => {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_6 = Some(__payload);
                     }
                 }
                 (todo!("UNIMPLEMENTED: discord transport method .close() is unsupported")).await;
-                if let Some(__p) = __try_pend_2 {
+                if let Some(__p) = __try_pend_6 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_1 {
+                if let Some(__v) = __try_ret_5 {
                     return;
                 }
             }
@@ -3927,9 +3999,9 @@ impl JudgeCogCollisionTest {
             .await;
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_4: Option<()> = None;
-                let mut __try_pend_5: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_3 =
+                let mut __try_ret_8: Option<()> = None;
+                let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_7 =
                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                         // project import `core.general.judge_comment` resolved via crate::
                         // project import `core.general.judgement` resolved via crate::
@@ -3940,22 +4012,22 @@ impl JudgeCogCollisionTest {
                         );
                         None
                     }));
-                match __try_res_3 {
+                match __try_res_7 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_4 = __r;
+                            __try_ret_8 = __r;
                         } else {
                         }
                     }
                     Err(__payload) => {
-                        __try_pend_5 = Some(__payload);
+                        __try_pend_9 = Some(__payload);
                     }
                 }
                 (todo!("UNIMPLEMENTED: discord transport method .close() is unsupported")).await;
-                if let Some(__p) = __try_pend_5 {
+                if let Some(__p) = __try_pend_9 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_4 {
+                if let Some(__v) = __try_ret_8 {
                     return;
                 }
             }

@@ -623,7 +623,7 @@ pub async fn refresh_partner_ads(force: bool) -> Vec<Creative> {
             .cloned()
             .collect::<Vec<_>>();
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/ads.py:155:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_partner_loaded_at, creatives) escape into enclosing scope (core/ads.py:155:4)
     *__global__partner_creatives().lock().unwrap() = creatives;
     *__global__partner_loaded_at().lock().unwrap() = Some(now_mono);
     creatives.into_iter().collect::<Vec<_>>()

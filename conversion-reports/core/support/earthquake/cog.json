@@ -2,9 +2,9 @@
  "source": "core/support/earthquake/cog.py",
  "from": "python",
  "to": "rust",
- "total": 280,
- "full": 240,
- "partial": 10,
+ "total": 317,
+ "full": 273,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/support/earthquake/cog.py:24:0",
@@ -79,12 +79,6 @@
    "reason": "decorator `@tasks.loop(seconds=POLL_SECONDS)` is unsupported by default"
   },
   {
-   "src": "core/support/earthquake/cog.py:217:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/support/earthquake/cog.py:226:4",
    "node": "Decorator",
    "rule": "py-decorator",
@@ -145,10 +139,10 @@
    "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/earthquake/cog.py:263:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/earthquake/cog.py:264:30",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/support/earthquake/cog.py:277:22",
@@ -175,10 +169,16 @@
    "reason": "module function `io.BytesIO` has no rule"
   },
   {
-   "src": "core/support/earthquake/cog.py:300:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/earthquake/cog.py:301:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:301:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   },
   {
    "src": "core/support/earthquake/cog.py:314:4",
@@ -225,6 +225,18 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/support/earthquake/cog.py:221:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:223:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/support/earthquake/cog.py:244:14",
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
@@ -237,6 +249,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/earthquake/cog.py:267:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/support/earthquake/cog.py:270:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -244,6 +262,12 @@
   },
   {
    "src": "core/support/earthquake/cog.py:285:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/earthquake/cog.py:307:16",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"

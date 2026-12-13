@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/reactionroles.py",
  "from": "python",
  "to": "rust",
- "total": 408,
- "full": 370,
- "partial": 21,
+ "total": 461,
+ "full": 418,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/reactionroles.py:14:0",
@@ -25,16 +25,16 @@
    "reason": "method `get_channel` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/reactionroles.py:85:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/reactionroles.py:86:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fetch_message` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/reactionroles.py:100:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/reactionroles.py:101:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_reaction` has no rule"
   },
   {
    "src": "core/support/server_assist/features/reactionroles.py:109:13",
@@ -43,10 +43,10 @@
    "reason": "method `get_member` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/reactionroles.py:112:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/reactionroles.py:113:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fetch_member` has no rule"
   },
   {
    "src": "core/support/server_assist/features/reactionroles.py:132:12",
@@ -61,10 +61,28 @@
    "reason": "method `get_role` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/reactionroles.py:149:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/reactionroles.py:151:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/reactionroles.py:151:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_roles` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/reactionroles.py:153:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/reactionroles.py:153:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `remove_roles` has no rule"
   },
   {
    "src": "core/support/server_assist/features/reactionroles.py:170:4",
@@ -181,6 +199,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/reactionroles.py:104:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/reactionroles.py:155:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

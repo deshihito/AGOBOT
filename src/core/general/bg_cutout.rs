@@ -157,6 +157,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
     let i = if idx < 0 { len + idx } else { idx };
@@ -1842,6 +1856,22 @@ impl __XlateSelect {
     pub fn into_item(self) -> __XlateUiItem {
         __XlateUiItem::Select(self)
     }
+    // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
+    // UserSelect/MentionableSelect are sibling BaseSelect
+    // subclasses distinguished by component type value
+    // (3/8/6/5/7); none is a subclass of another.
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        let __t = self.0.borrow().type_value;
+        match __kind {
+            "Item" | "BaseSelect" => true,
+            "Select" => __t == 3,
+            "UserSelect" => __t == 5,
+            "RoleSelect" => __t == 6,
+            "MentionableSelect" => __t == 7,
+            "ChannelSelect" => __t == 8,
+            _ => false,
+        }
+    }
 }
 impl PartialEq for __XlateSelect {
     fn eq(&self, __other: &Self) -> bool {
@@ -2608,6 +2638,49 @@ impl __XlateUiItem {
     }
     pub fn into_item(self) -> __XlateUiItem {
         self
+    }
+    // isinstance against a discord.ui item class, following
+    // the discord.py 2.7.1 hierarchy (every variant is an
+    // Item; the select family splits by type value).
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        match self {
+            __XlateUiItem::Button(_) => matches!(__kind, "Button" | "Item"),
+            __XlateUiItem::Select(__s) => __s.is_ui_kind(__kind),
+            __XlateUiItem::TextInput(_) => matches!(__kind, "TextInput" | "Item"),
+            __XlateUiItem::TextDisplay(_) => {
+                matches!(__kind, "TextDisplay" | "Item")
+            }
+            __XlateUiItem::Separator(_) => matches!(__kind, "Separator" | "Item"),
+            __XlateUiItem::MediaGallery(_) => {
+                matches!(__kind, "MediaGallery" | "Item")
+            }
+            __XlateUiItem::ActionRow(_) => matches!(__kind, "ActionRow" | "Item"),
+            __XlateUiItem::Container(_) => matches!(__kind, "Container" | "Item"),
+        }
+    }
+    // Attribute presence per discord.py 2.7.1 (oracle-checked
+    // against constructed components): label only on
+    // Button/TextInput, custom_id only on
+    // Button/select-family/TextInput, placeholder only on
+    // select-family/TextInput, disabled only on
+    // Button/select-family, value/default only on TextInput,
+    // emoji only on Button; row/width/id on every item.
+    pub fn has_ui_attr(&self, __attr: &str) -> bool {
+        match __attr {
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "custom_id" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "value" | "default" => {
+                matches!(self, __XlateUiItem::TextInput(_))
+            }
+            "emoji" => matches!(self, __XlateUiItem::Button(_)),
+            "row" | "width" | "id" => true,
+            _ => false,
+        }
     }
 }
 impl PartialEq for __XlateUiItem {
@@ -3660,7 +3733,57 @@ impl BgCutoutMixin {
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=BG_CUTOUT_POLL_SECONDS)` is unsupported by default (core/general/bg_cutout.py:337:4)
     pub async fn _bgcut_result_poll(&self) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/bg_cutout.py:338:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_16: Option<()> = None;
+            let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
+                (self._bgcut_post_pending_results(())).await;
+                None
+            })())
+            .await;
+            match __try_res_15 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_16 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_18 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    crate::core::general::common::__data_logger().exception(
+                                        &format!("{}", "背景透過: 結果ポーリングに失敗しました"),
+                                    );
+                                    None
+                                }),
+                            );
+                            match __h_res_18 {
+                                Ok(__hr) => {
+                                    __try_ret_16 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_17 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_17 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_17 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_17 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_16 {
+                return;
+            }
+        }
     }
     // UNIMPLEMENTED: decorator `@_bgcut_result_poll.before_loop` is unsupported by default (core/general/bg_cutout.py:344:4)
     pub async fn _bgcut_result_poll_before(&self) {
@@ -3686,7 +3809,57 @@ impl BgCutoutMixin {
             .unwrap(),
         );
         for key in discards {
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/bg_cutout.py:367:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_20: Option<()> = None;
+                let mut __try_pend_21: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_19 = __xlate_catch_future((async || -> Option<()> {
+                    (kv.delete(key)).await;
+                    None
+                })())
+                .await;
+                match __try_res_19 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_20 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_22 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        crate::core::general::common::__data_logger().debug(
+                                            &format!("背景透過: 結果レコード {} の破棄に失敗", key),
+                                        );
+                                        None
+                                    }),
+                                );
+                                match __h_res_22 {
+                                    Ok(__hr) => {
+                                        __try_ret_20 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_21 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_21 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_21 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_21 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_20 {
+                    return;
+                }
+            }
         }
         for (key, record) in posts {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/bg_cutout.py:373:12)

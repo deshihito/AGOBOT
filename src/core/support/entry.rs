@@ -124,6 +124,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -234,6 +248,79 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -756,7 +843,62 @@ pub const SNS_PLATFORM_ACTIONS: &[(&str, &str)] = &[
 ];
 
 pub async fn edit_auth_panel_message(interaction: __XlateNamespace, panel: __XlateObject) {
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/entry.py:128:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<()> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+            (interaction.get_attr("response").edit_message()).await;
+            None
+        })())
+        .await;
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "discord.HTTPException") {
+                        let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
+                            __data_logger().debug(&format!(
+                                "{}",
+                                "認証パネルの編集に失敗しました（再送信で代替します）"
+                            ));
+                            if interaction.get_attr("response").is_done() {
+                                (interaction.get_attr("followup").send()).await;
+                            } else {
+                                (interaction.get_attr("response").send_message()).await;
+                            }
+                            None
+                        })())
+                        .await;
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return;
+        }
+    }
 }
 
 // UNIMPLEMENTED: class SupportCog: inheritance from SnsSupportMixin, QuestSupportMixin, LevelUpSupportMixin, AuthSupportMixin, RoleSupportMixin, LogSupportMixin, StickySupportMixin, HoneypotSupportMixin, BinjouSupportMixin, VcAutoStartSupportMixin, GlobalChatSupportMixin, BotFixerSupportMixin, CommentGachaSupportMixin, WorldBoxLinkSupportMixin, commands.Cog is not supported in v1 (core/support/entry.py:143:0)

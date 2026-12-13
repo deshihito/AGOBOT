@@ -124,6 +124,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -1976,6 +1990,22 @@ impl __XlateSelect {
     pub fn into_item(self) -> __XlateUiItem {
         __XlateUiItem::Select(self)
     }
+    // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
+    // UserSelect/MentionableSelect are sibling BaseSelect
+    // subclasses distinguished by component type value
+    // (3/8/6/5/7); none is a subclass of another.
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        let __t = self.0.borrow().type_value;
+        match __kind {
+            "Item" | "BaseSelect" => true,
+            "Select" => __t == 3,
+            "UserSelect" => __t == 5,
+            "RoleSelect" => __t == 6,
+            "MentionableSelect" => __t == 7,
+            "ChannelSelect" => __t == 8,
+            _ => false,
+        }
+    }
 }
 impl PartialEq for __XlateSelect {
     fn eq(&self, __other: &Self) -> bool {
@@ -2742,6 +2772,49 @@ impl __XlateUiItem {
     }
     pub fn into_item(self) -> __XlateUiItem {
         self
+    }
+    // isinstance against a discord.ui item class, following
+    // the discord.py 2.7.1 hierarchy (every variant is an
+    // Item; the select family splits by type value).
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        match self {
+            __XlateUiItem::Button(_) => matches!(__kind, "Button" | "Item"),
+            __XlateUiItem::Select(__s) => __s.is_ui_kind(__kind),
+            __XlateUiItem::TextInput(_) => matches!(__kind, "TextInput" | "Item"),
+            __XlateUiItem::TextDisplay(_) => {
+                matches!(__kind, "TextDisplay" | "Item")
+            }
+            __XlateUiItem::Separator(_) => matches!(__kind, "Separator" | "Item"),
+            __XlateUiItem::MediaGallery(_) => {
+                matches!(__kind, "MediaGallery" | "Item")
+            }
+            __XlateUiItem::ActionRow(_) => matches!(__kind, "ActionRow" | "Item"),
+            __XlateUiItem::Container(_) => matches!(__kind, "Container" | "Item"),
+        }
+    }
+    // Attribute presence per discord.py 2.7.1 (oracle-checked
+    // against constructed components): label only on
+    // Button/TextInput, custom_id only on
+    // Button/select-family/TextInput, placeholder only on
+    // select-family/TextInput, disabled only on
+    // Button/select-family, value/default only on TextInput,
+    // emoji only on Button; row/width/id on every item.
+    pub fn has_ui_attr(&self, __attr: &str) -> bool {
+        match __attr {
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "custom_id" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "value" | "default" => {
+                matches!(self, __XlateUiItem::TextInput(_))
+            }
+            "emoji" => matches!(self, __XlateUiItem::Button(_)),
+            "row" | "width" | "id" => true,
+            _ => false,
+        }
     }
 }
 impl PartialEq for __XlateUiItem {
@@ -3891,24 +3964,151 @@ impl Guess {
             .await;
             return;
         }
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/guess/cog.py:81:8)
+        let mut balance: i64 = 0i64;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_7: Option<()> = None;
+            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_6 = __xlate_catch_future((async || -> Option<()> {
+                let mut profile = (self._get_profile(user_id)).await;
+                balance = (profile.get("balance") || (0 != 0) as i64);
+                None
+            })())
+            .await;
+            match __try_res_6 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_7 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_9 = __xlate_catch_future((async || -> Option<()> {
+                                (interaction.response.send_message(
+                                    "残高を読み込めませんでした。時間を置いて再度お試しください。",
+                                ))
+                                .await;
+                                return Some(());
+                                None
+                            })())
+                            .await;
+                            match __h_res_9 {
+                                Ok(__hr) => {
+                                    __try_ret_7 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_8 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_8 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_8 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_8 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_7 {
+                return;
+            }
+        }
         if balance <= 0 {
-            (interaction.response.send_message(format!("残高が {} ago のため、賭けられません。", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")))).await;
+            (interaction.response.send_message(format!(
+                "残高が {} ago のため、賭けられません。",
+                __xlate_pyformat_i64(balance, ",")
+            )))
+            .await;
             return;
         }
         if bet > balance || max_loss(bet) > balance {
-            (interaction.response.send_message(format!("残高が足りません。負けると賭け額の{}倍が引かれるため、現在の残高 {} ago で賭けられるのは {} ago までです。", __xlate_fmt_f64(LOSS_MULTIPLIER), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), __xlate_pyformat_i64(max_bet(balance), ",")))).await;
+            (interaction.response.send_message(format!("残高が足りません。負けると賭け額の{}倍が引かれるため、現在の残高 {} ago で賭けられるのは {} ago までです。", __xlate_fmt_f64(LOSS_MULTIPLIER), __xlate_pyformat_i64(balance, ","), __xlate_pyformat_i64(max_bet(balance), ",")))).await;
             return;
         }
         let mut answer = __xlate_rand_randint(1, 3);
         let (mut won, mut delta) = resolve_guess(bet, choice, answer);
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/guess/cog.py:104:8)
+        let mut applied: Option<(i64, i64)> = None;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_11: Option<()> = None;
+            let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_10 = __xlate_catch_future((async || -> Option<()> {
+                applied = (self._apply_delta(user_id, delta, won)).await;
+                None
+            })())
+            .await;
+            match __try_res_10 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_11 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_13 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    applied = {
+                                        let _ = (());
+                                        None
+                                    };
+                                    None
+                                }),
+                            );
+                            match __h_res_13 {
+                                Ok(__hr) => {
+                                    __try_ret_11 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_12 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_12 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_12 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_12 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_11 {
+                return;
+            }
+        }
         if applied.is_none() {
             (interaction.response.send_message("残高を更新できなかったため、このゲームは無効になりました。時間を置いて再度お試しください。")).await;
             return;
         }
-        let (mut actual_delta, mut new_balance) = applied;
-        let mut lines = vec![format!("選択した数字: **{}**", choice), format!("正解の数字: **{}**", answer), "".to_string(), format!("{}", if won { "正解です。" } else { "不正解です。" }), format!("結果: {} | 変動 **{} ago**", if won { "勝ち" } else { "負け" }, todo!("UNIMPLEMENTED: f-string format spec `+,` on a value whose type is not statically known is unsupported")), format!("残高: **{} ago**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))];
+        let (mut actual_delta, mut new_balance) = applied.clone().unwrap();
+        let mut lines = vec![
+            format!("選択した数字: **{}**", choice),
+            format!("正解の数字: **{}**", answer),
+            "".to_string(),
+            format!(
+                "{}",
+                if won {
+                    "正解です。"
+                } else {
+                    "不正解です。"
+                }
+            ),
+            format!(
+                "結果: {} | 変動 **{} ago**",
+                if won { "勝ち" } else { "負け" },
+                __xlate_pyformat_i64(actual_delta, "+,")
+            ),
+            format!("残高: **{} ago**", __xlate_pyformat_i64(new_balance, ",")),
+        ];
         let mut stats = crate::core::game::hub::game_records::record_guess_safely(
             user_id,
             bet,
@@ -3945,7 +4145,58 @@ impl Guess {
                 continue;
             }
             let mut actual_delta = new_balance - old_balance;
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/guess/cog.py:171:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_15: Option<Option<(i64, i64)>> = None;
+                let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_14 = __xlate_catch_future((async || -> Option<Option<(i64, i64)>> {
+                    (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                    None
+                })()).await;
+                match __try_res_14 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_15 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_17 =
+                                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                        || -> Option<Option<(i64, i64)>> {
+                                            __data_logger().warning(&format!(
+                                                "{}",
+                                                "guess: 取引履歴の記録に失敗しました"
+                                            ));
+                                            None
+                                        },
+                                    ));
+                                match __h_res_17 {
+                                    Ok(__hr) => {
+                                        __try_ret_15 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_16 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_16 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_16 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_16 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_15 {
+                    return __v;
+                }
+            }
             return Some((actual_delta, new_balance));
         }
         {

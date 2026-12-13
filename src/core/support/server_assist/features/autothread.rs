@@ -141,6 +141,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
     let i = if idx < 0 { len + idx } else { idx };
@@ -693,7 +707,58 @@ pub async fn _create_thread(
     guild_id: &Value,
     channel_id: &Value,
 ) {
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/autothread.py:94:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<()> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+            (message.create_thread()).await;
+            None
+        })())
+        .await;
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().exception(&format!(
+                                    "自動スレッドを作成できませんでした: guild={} channel={}",
+                                    guild_id, channel_id
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return;
+        }
+    }
 }
 
 pub async fn on_message(cog: &Value, message: &Value) {
@@ -752,19 +817,19 @@ pub async fn on_message(cog: &Value, message: &Value) {
     if me.is_some() {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<()> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     if !(getattr(channel.permissions_for(me), "create_public_threads", false)) {
                         return Some(());
                     }
                     None
                 }));
-            match __try_res_0 {
+            match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_5 = __r;
                     } else {
                     }
                 }
@@ -772,29 +837,29 @@ pub async fn on_message(cog: &Value, message: &Value) {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> { None },
                             ));
-                            match __h_res_3 {
+                            match __h_res_7 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_5 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_6 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_6 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_6 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_6 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_5 {
                 return;
             }
         }

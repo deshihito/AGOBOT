@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/customreplies.py",
  "from": "python",
  "to": "rust",
- "total": 945,
- "full": 889,
- "partial": 35,
+ "total": 991,
+ "full": 926,
+ "partial": 40,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/customreplies.py:12:0",
@@ -37,22 +37,46 @@
    "reason": "unknown function `get_role` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/customreplies.py:177:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/customreplies.py:178:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/features/customreplies.py:190:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/customreplies.py:178:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_roles` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/customreplies.py:224:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/customreplies.py:191:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `add_reaction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:225:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:225:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reply` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:232:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:232:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:255:4",
@@ -241,6 +265,24 @@
    "node": "Call",
    "rule": "py-getattr",
    "reason": "hasattr on Value modelled as object key presence"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:180:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:193:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:237:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:243:18",

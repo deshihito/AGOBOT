@@ -2,9 +2,9 @@
  "source": "core/support/bot_status/snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 412,
- "full": 374,
- "partial": 23,
+ "total": 434,
+ "full": 396,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/support/bot_status/snapshot.py:58:17",
@@ -89,12 +89,6 @@
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/support/bot_status/snapshot.py:207:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   }
  ],
  "partial_notes": [
@@ -205,6 +199,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:213:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

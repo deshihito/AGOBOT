@@ -146,6 +146,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1222,6 +1236,22 @@ impl __XlateSelect {
     pub fn into_item(self) -> __XlateUiItem {
         __XlateUiItem::Select(self)
     }
+    // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
+    // UserSelect/MentionableSelect are sibling BaseSelect
+    // subclasses distinguished by component type value
+    // (3/8/6/5/7); none is a subclass of another.
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        let __t = self.0.borrow().type_value;
+        match __kind {
+            "Item" | "BaseSelect" => true,
+            "Select" => __t == 3,
+            "UserSelect" => __t == 5,
+            "RoleSelect" => __t == 6,
+            "MentionableSelect" => __t == 7,
+            "ChannelSelect" => __t == 8,
+            _ => false,
+        }
+    }
 }
 impl PartialEq for __XlateSelect {
     fn eq(&self, __other: &Self) -> bool {
@@ -1988,6 +2018,49 @@ impl __XlateUiItem {
     }
     pub fn into_item(self) -> __XlateUiItem {
         self
+    }
+    // isinstance against a discord.ui item class, following
+    // the discord.py 2.7.1 hierarchy (every variant is an
+    // Item; the select family splits by type value).
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        match self {
+            __XlateUiItem::Button(_) => matches!(__kind, "Button" | "Item"),
+            __XlateUiItem::Select(__s) => __s.is_ui_kind(__kind),
+            __XlateUiItem::TextInput(_) => matches!(__kind, "TextInput" | "Item"),
+            __XlateUiItem::TextDisplay(_) => {
+                matches!(__kind, "TextDisplay" | "Item")
+            }
+            __XlateUiItem::Separator(_) => matches!(__kind, "Separator" | "Item"),
+            __XlateUiItem::MediaGallery(_) => {
+                matches!(__kind, "MediaGallery" | "Item")
+            }
+            __XlateUiItem::ActionRow(_) => matches!(__kind, "ActionRow" | "Item"),
+            __XlateUiItem::Container(_) => matches!(__kind, "Container" | "Item"),
+        }
+    }
+    // Attribute presence per discord.py 2.7.1 (oracle-checked
+    // against constructed components): label only on
+    // Button/TextInput, custom_id only on
+    // Button/select-family/TextInput, placeholder only on
+    // select-family/TextInput, disabled only on
+    // Button/select-family, value/default only on TextInput,
+    // emoji only on Button; row/width/id on every item.
+    pub fn has_ui_attr(&self, __attr: &str) -> bool {
+        match __attr {
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "custom_id" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "value" | "default" => {
+                matches!(self, __XlateUiItem::TextInput(_))
+            }
+            "emoji" => matches!(self, __XlateUiItem::Button(_)),
+            "row" | "width" | "id" => true,
+            _ => false,
+        }
     }
 }
 impl PartialEq for __XlateUiItem {
@@ -3092,7 +3165,66 @@ pub async fn _delete_board(guild: &Value, entry: &Value) {
     if channel.is_none() || !(__truthy(&(board_id))) {
         return;
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/starboard.py:262:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_12: Option<()> = None;
+        let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_11 = __xlate_catch_future((async || -> Option<()> {
+            let mut message = (channel.fetch_message((board_id as i64))).await;
+            (message.delete()).await;
+            None
+        })())
+        .await;
+        match __try_res_11 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_12 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(
+                        &__exc,
+                        "discord.NotFound|discord.Forbidden|discord.HTTPException",
+                    ) {
+                        let __h_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!(
+                                    "Starboardの転載を削除できませんでした: guild={} board={}",
+                                    guild
+                                        .get("id")
+                                        .cloned()
+                                        .unwrap_or(serde_json::to_value(&(())).unwrap()),
+                                    board_id
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_14 {
+                            Ok(__hr) => {
+                                __try_ret_12 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_13 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_13 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_13 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_13 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_12 {
+            return;
+        }
+    }
 }
 
 pub async fn _handle(cog: &Value, payload: &Value) {
@@ -3177,7 +3309,7 @@ pub async fn _handle_locked(
     current: &Value,
     source_channel: &Value,
 ) {
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/starboard.py:291:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (message) escape into enclosing scope (core/support/server_assist/features/starboard.py:291:4)
     if {
         let _ = &getattr(message, "author", ());
         false
@@ -3253,9 +3385,9 @@ pub async fn _handle_locked(
         ),
     );
     if entry.is_some() {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/starboard.py:314:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (board) escape into enclosing scope (core/support/server_assist/features/starboard.py:314:8)
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/starboard.py:325:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (board) escape into enclosing scope (core/support/server_assist/features/starboard.py:325:4)
     (_put_entry(
         key_guild,
         key_message,

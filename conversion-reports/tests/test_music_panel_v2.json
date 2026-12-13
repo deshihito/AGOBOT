@@ -2,8 +2,8 @@
  "source": "tests/test_music_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 495,
- "full": 418,
+ "total": 489,
+ "full": 414,
  "partial": 30,
  "unsupported": [
   {
@@ -233,18 +233,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `VoiceControlView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:234:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:237:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_music_panel_v2.py:244:20",

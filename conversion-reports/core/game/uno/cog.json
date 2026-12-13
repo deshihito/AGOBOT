@@ -2,9 +2,9 @@
  "source": "core/game/uno/cog.py",
  "from": "python",
  "to": "rust",
- "total": 326,
- "full": 275,
- "partial": 19,
+ "total": 345,
+ "full": 294,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/game/uno/cog.py:2:0",
@@ -145,12 +145,6 @@
    "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
   },
   {
-   "src": "core/game/uno/cog.py:841:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/game/uno/cog.py:850:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -175,10 +169,10 @@
    "reason": "method `stop` has no rule"
   },
   {
-   "src": "core/game/uno/cog.py:927:16",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/game/uno/cog.py:928:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
    "src": "core/game/uno/cog.py:931:12",
@@ -307,6 +301,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/uno/cog.py:844:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/game/uno/cog.py:916:12",

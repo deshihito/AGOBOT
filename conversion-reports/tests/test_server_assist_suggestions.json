@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_suggestions.py",
  "from": "python",
  "to": "rust",
- "total": 501,
- "full": 443,
+ "total": 500,
+ "full": 445,
  "partial": 47,
  "unsupported": [
   {
@@ -47,24 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_suggestions.py:160:64",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_suggestions.py:161:58",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_suggestions.py:165:62",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_server_assist_suggestions.py:173:14",

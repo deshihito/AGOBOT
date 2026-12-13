@@ -2,9 +2,9 @@
  "source": "core/general/market/worldbox_bridge.py",
  "from": "python",
  "to": "rust",
- "total": 519,
- "full": 458,
- "partial": 18,
+ "total": 527,
+ "full": 466,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/general/market/worldbox_bridge.py:26:0",
@@ -169,12 +169,6 @@
    "reason": "method `set` has no rule"
   },
   {
-   "src": "core/general/market/worldbox_bridge.py:173:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/general/market/worldbox_bridge.py:182:36",
    "node": "DictLit",
    "rule": "py-dict-unpack",
@@ -231,8 +225,8 @@
   {
    "src": "core/general/market/worldbox_bridge.py:201:8",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (result) escape into enclosing scope"
   },
   {
    "src": "core/general/market/worldbox_bridge.py:211:11",
@@ -361,6 +355,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/market/worldbox_bridge.py:176:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

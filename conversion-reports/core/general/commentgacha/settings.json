@@ -2,21 +2,15 @@
  "source": "core/general/commentgacha/settings.py",
  "from": "python",
  "to": "rust",
- "total": 130,
- "full": 124,
- "partial": 4,
+ "total": 148,
+ "full": 142,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/general/commentgacha/settings.py:79:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `get_settings` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/commentgacha/settings.py:86:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   }
  ],
  "partial_notes": [
@@ -43,6 +37,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/commentgacha/settings.py:93:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

@@ -147,6 +147,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
     let i = if idx < 0 { len + idx } else { idx };
@@ -2145,7 +2159,57 @@ pub fn to_unicode(src: String) -> Option<String> {
 }
 
 pub async fn process(answer: String) -> LatexResult {
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_latex.py:279:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_10: Option<LatexResult> = None;
+        let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_9 = __xlate_catch_future((async || -> Option<LatexResult> {
+            return Some((_process(answer)).await);
+            None
+        })())
+        .await;
+        match __try_res_9 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_10 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<LatexResult> {
+                                __data_logger()
+                                    .exception(&format!("{}", "LaTeX変換に失敗しました"));
+                                return Some(LatexResult::new(answer, Vec::new()));
+                                None
+                            },
+                        ));
+                        match __h_res_12 {
+                            Ok(__hr) => {
+                                __try_ret_10 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_11 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_11 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_11 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_11 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_10 {
+            return __v;
+        }
+    }
     unreachable!();
 }
 
@@ -2224,7 +2288,76 @@ pub async fn _resolve(formula: String, mut images: Vec<MathImage>) -> String {
         }
     }
     if ((images).len() as i64) < MAX_IMAGES {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_latex.py:327:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_14: Option<String> = None;
+            let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_13 = __xlate_catch_future((async || -> Option<String> {
+                let mut data = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                None
+            })()).await;
+            match __try_res_13 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_14 = __r;
+                    } else {
+                        let __else_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                let mut n = ((images).len() as i64) + 1;
+                                let mut marker = format!("【数式 {}】", n);
+                                images.push(MathImage::new(n, marker, format!("math-{}.png", n), data, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
+                                return Some(if formula.display {
+                                    format!("\n**{}**\n", marker)
+                                } else {
+                                    format!("**{}**", marker)
+                                });
+                                None
+                            },
+                        ));
+                        match __else_res_16 {
+                            Ok(__er) => {
+                                __try_ret_14 = __er;
+                            }
+                            Err(__ep) => {
+                                __try_pend_15 = Some(__ep);
+                            }
+                        }
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "LatexRenderError") {
+                            let __h_res_17 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    let exc: String = __exc.msg.clone();
+                                    __data_logger().info(&format!("数式を画像化できませんでした ({}): {}", exc, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
+                                    None
+                                }),
+                            );
+                            match __h_res_17 {
+                                Ok(__hr) => {
+                                    __try_ret_14 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_15 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_15 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_15 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_15 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_14 {
+                return __v;
+            }
+        }
     }
     if formula.display {
         return format!("\n```latex\n{}\n```\n", formula.src);
@@ -2294,7 +2427,56 @@ pub async fn compose(images: Vec<MathImage>) -> Option<(Vec<u8>, String)> {
     if !(!(images).is_empty()) {
         return { None };
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_latex.py:375:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_19: Option<Option<(Vec<u8>, String)>> = None;
+        let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_18 = __xlate_catch_future((async || -> Option<Option<(Vec<u8>, String)>> {
+            return Some((todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await);
+            None
+        })()).await;
+        match __try_res_18 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_19 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<(Vec<u8>, String)>> {
+                                __data_logger()
+                                    .exception(&format!("{}", "数式画像の結合に失敗しました"));
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_21 {
+                            Ok(__hr) => {
+                                __try_ret_19 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_20 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_20 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_20 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_20 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_19 {
+            return __v;
+        }
+    }
     unreachable!();
 }
 

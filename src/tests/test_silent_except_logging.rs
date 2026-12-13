@@ -7053,7 +7053,7 @@ impl SupportBulkRoleLoggingTests {
                 serde_json::to_value(&(vec![member])).unwrap(),
             ),
         ]);
-        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (skipped, affected, failed) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (failed, affected, skipped) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7445,7 +7445,7 @@ impl DoubtPanelDeleteLoggingTests {
         ]);
         doubt_module.game_panels._active[(99, "party".to_string())] =
             serde_json::to_value(&(old_msg)).unwrap();
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_silent_except_logging.py:200:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_silent_except_logging.py:200:8)
         __xlate_assert_true(
             __xlate_py_builtin(
                 "any",

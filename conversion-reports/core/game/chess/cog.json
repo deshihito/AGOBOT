@@ -2,9 +2,9 @@
  "source": "core/game/chess/cog.py",
  "from": "python",
  "to": "rust",
- "total": 358,
- "full": 300,
- "partial": 18,
+ "total": 371,
+ "full": 313,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/game/chess/cog.py:16:0",
@@ -223,12 +223,6 @@
    "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
   },
   {
-   "src": "core/game/chess/cog.py:664:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/game/chess/cog.py:673:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -343,6 +337,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/chess/cog.py:667:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/game/chess/cog.py:61:14",

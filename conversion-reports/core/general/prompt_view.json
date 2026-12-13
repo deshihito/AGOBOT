@@ -2,15 +2,21 @@
  "source": "core/general/prompt_view.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 46,
- "partial": 5,
+ "total": 62,
+ "full": 54,
+ "partial": 6,
  "unsupported": [
   {
-   "src": "core/general/prompt_view.py:40:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/general/prompt_view.py:41:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/prompt_view.py:41:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit` has no rule"
   }
  ],
  "partial_notes": [
@@ -43,6 +49,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/prompt_view.py:43:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

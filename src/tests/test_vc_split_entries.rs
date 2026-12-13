@@ -6818,7 +6818,7 @@ impl ImplLandingTest {
                 .unwrap()
                 .insert(__k, __v);
         }
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_vc_split_entries.py:247:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_vc_split_entries.py:247:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((responder.sent).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),

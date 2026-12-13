@@ -23,6 +23,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -142,6 +147,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
 }
 fn __xlate_slice_indices(
     __len: i64,
@@ -1350,6 +1369,22 @@ impl __XlateSelect {
     pub fn into_item(self) -> __XlateUiItem {
         __XlateUiItem::Select(self)
     }
+    // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
+    // UserSelect/MentionableSelect are sibling BaseSelect
+    // subclasses distinguished by component type value
+    // (3/8/6/5/7); none is a subclass of another.
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        let __t = self.0.borrow().type_value;
+        match __kind {
+            "Item" | "BaseSelect" => true,
+            "Select" => __t == 3,
+            "UserSelect" => __t == 5,
+            "RoleSelect" => __t == 6,
+            "MentionableSelect" => __t == 7,
+            "ChannelSelect" => __t == 8,
+            _ => false,
+        }
+    }
 }
 impl PartialEq for __XlateSelect {
     fn eq(&self, __other: &Self) -> bool {
@@ -2116,6 +2151,49 @@ impl __XlateUiItem {
     }
     pub fn into_item(self) -> __XlateUiItem {
         self
+    }
+    // isinstance against a discord.ui item class, following
+    // the discord.py 2.7.1 hierarchy (every variant is an
+    // Item; the select family splits by type value).
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        match self {
+            __XlateUiItem::Button(_) => matches!(__kind, "Button" | "Item"),
+            __XlateUiItem::Select(__s) => __s.is_ui_kind(__kind),
+            __XlateUiItem::TextInput(_) => matches!(__kind, "TextInput" | "Item"),
+            __XlateUiItem::TextDisplay(_) => {
+                matches!(__kind, "TextDisplay" | "Item")
+            }
+            __XlateUiItem::Separator(_) => matches!(__kind, "Separator" | "Item"),
+            __XlateUiItem::MediaGallery(_) => {
+                matches!(__kind, "MediaGallery" | "Item")
+            }
+            __XlateUiItem::ActionRow(_) => matches!(__kind, "ActionRow" | "Item"),
+            __XlateUiItem::Container(_) => matches!(__kind, "Container" | "Item"),
+        }
+    }
+    // Attribute presence per discord.py 2.7.1 (oracle-checked
+    // against constructed components): label only on
+    // Button/TextInput, custom_id only on
+    // Button/select-family/TextInput, placeholder only on
+    // select-family/TextInput, disabled only on
+    // Button/select-family, value/default only on TextInput,
+    // emoji only on Button; row/width/id on every item.
+    pub fn has_ui_attr(&self, __attr: &str) -> bool {
+        match __attr {
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "custom_id" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "value" | "default" => {
+                matches!(self, __XlateUiItem::TextInput(_))
+            }
+            "emoji" => matches!(self, __XlateUiItem::Button(_)),
+            "row" | "width" | "id" => true,
+            _ => false,
+        }
     }
 }
 impl PartialEq for __XlateUiItem {
@@ -2973,7 +3051,66 @@ pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
     {
         return { None };
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/reactionroles.py:85:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_9: Option<Option<Value>> = None;
+        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_8 = __xlate_catch_future((async || -> Option<Option<Value>> {
+            return Some(
+                (channel.fetch_message(
+                    ((current)
+                        .get("message_id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message_id")))
+                        .clone() as i64),
+                ))
+                .await,
+            );
+            None
+        })())
+        .await;
+        match __try_res_8 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_9 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(
+                        &__exc,
+                        "discord.NotFound|discord.Forbidden|discord.HTTPException|AttributeError",
+                    ) {
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_11 {
+                            Ok(__hr) => {
+                                __try_ret_9 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_10 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_10 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_10 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_9 {
+            return __v;
+        }
+    }
     unreachable!();
 }
 
@@ -3027,7 +3164,66 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
         if existing.contains(&emoji) {
             continue;
         }
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/reactionroles.py:100:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_13: Option<i64> = None;
+            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_12 = __xlate_catch_future((async || -> Option<i64> {
+                (message
+                    .clone()
+                    .unwrap()
+                    .add_reaction(_emoji(__str_of(&(emoji)))))
+                .await;
+                added += 1;
+                None
+            })())
+            .await;
+            match __try_res_12 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_13 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(
+                            &__exc,
+                            "discord.Forbidden|discord.HTTPException|AttributeError",
+                        ) {
+                            let __h_res_15 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                                    __data_logger().debug(&format!(
+                                        "リアクションを追加できませんでした: {}",
+                                        emoji
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_15 {
+                                Ok(__hr) => {
+                                    __try_ret_13 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_14 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_14 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_14 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_13 {
+                return __v;
+            }
+        }
     }
     added
 }
@@ -3037,7 +3233,58 @@ pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
     if member.is_some() {
         return member;
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/reactionroles.py:112:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_17: Option<Option<Value>> = None;
+        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_16 = __xlate_catch_future((async || -> Option<Option<Value>> {
+            return Some((guild.fetch_member(user_id)).await);
+            None
+        })())
+        .await;
+        match __try_res_16 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_17 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(
+                        &__exc,
+                        "discord.NotFound|discord.Forbidden|discord.HTTPException|AttributeError",
+                    ) {
+                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_19 {
+                            Ok(__hr) => {
+                                __try_ret_17 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_18 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_18 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_18 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_17 {
+            return __v;
+        }
+    }
     unreachable!();
 }
 
@@ -3060,19 +3307,19 @@ pub fn _role_allowed(guild: &Value, role: &Value) -> bool {
     if top_role.is_some() {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_9: Option<bool> = None;
-            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_8 =
+            let mut __try_ret_21: Option<bool> = None;
+            let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_20 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                     if role >= top_role {
                         return Some(false);
                     }
                     None
                 }));
-            match __try_res_8 {
+            match __try_res_20 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_9 = __r;
+                        __try_ret_21 = __r;
                     } else {
                     }
                 }
@@ -3080,29 +3327,29 @@ pub fn _role_allowed(guild: &Value, role: &Value) -> bool {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "TypeError") {
-                            let __h_res_11 = std::panic::catch_unwind(
+                            let __h_res_23 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<bool> { None }),
                             );
-                            match __h_res_11 {
+                            match __h_res_23 {
                                 Ok(__hr) => {
-                                    __try_ret_9 = __hr;
+                                    __try_ret_21 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_10 = Some(__hp);
+                                    __try_pend_22 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_10 = Some(__payload);
+                            __try_pend_22 = Some(__payload);
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_22 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_10 {
+            if let Some(__p) = __try_pend_22 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_9 {
+            if let Some(__v) = __try_ret_21 {
                 return __v;
             }
         }
@@ -3179,7 +3426,62 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
     if !(_role_allowed(guild, role)) {
         return;
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/reactionroles.py:149:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_25: Option<()> = None;
+        let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_24 = __xlate_catch_future((async || -> Option<()> {
+            if adding {
+                (member.clone().unwrap().add_roles(role)).await;
+            } else {
+                (member.clone().unwrap().remove_roles(role)).await;
+            }
+            None
+        })())
+        .await;
+        match __try_res_24 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_25 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
+                        let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!(
+                                    "リアクションロールを変更できませんでした: guild={} user={}",
+                                    guild.id, payload.user_id
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_27 {
+                            Ok(__hr) => {
+                                __try_ret_25 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_26 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_26 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_26 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_26 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_25 {
+            return;
+        }
+    }
 }
 
 pub async fn on_raw_reaction_add(cog: &Value, payload: &Value) {
@@ -3205,11 +3507,11 @@ impl ReactionRoleMessageButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_12 = Some("対象メッセージ".to_string());
-            let __ui_13 = 1i64;
-            let __ui_14 = Some(2);
+            let __ui_28 = Some("対象メッセージ".to_string());
+            let __ui_29 = 1i64;
+            let __ui_30 = Some(2);
             __XlateButton::new(
-                __ui_13, __ui_12, false, None, None, None, __ui_14, None, None,
+                __ui_29, __ui_28, false, None, None, None, __ui_30, None, None,
             )
         };
         __this
@@ -3295,11 +3597,11 @@ impl ReactionRoleMappingButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_15 = Some("絵文字とロール".to_string());
-            let __ui_16 = 1i64;
-            let __ui_17 = Some(2);
+            let __ui_31 = Some("絵文字とロール".to_string());
+            let __ui_32 = 1i64;
+            let __ui_33 = Some(2);
             __XlateButton::new(
-                __ui_16, __ui_15, false, None, None, None, __ui_17, None, None,
+                __ui_32, __ui_31, false, None, None, None, __ui_33, None, None,
             )
         };
         __this
@@ -3385,11 +3687,11 @@ impl ReactionRoleRefreshButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_18 = Some("リアクションを反映".to_string());
-            let __ui_19 = 3i64;
-            let __ui_20 = Some(2);
+            let __ui_34 = Some("リアクションを反映".to_string());
+            let __ui_35 = 3i64;
+            let __ui_36 = Some(2);
             __XlateButton::new(
-                __ui_19, __ui_18, false, None, None, None, __ui_20, None, None,
+                __ui_35, __ui_34, false, None, None, None, __ui_36, None, None,
             )
         };
         __this

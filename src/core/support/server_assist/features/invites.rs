@@ -143,6 +143,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1010,7 +1024,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         return;
     }
     let mut fetched = true;
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/invites.py:119:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (invites) escape into enclosing scope (core/support/server_assist/features/invites.py:119:4)
     let mut primed = __global__primed()
         .lock()
         .unwrap()
@@ -1064,7 +1078,61 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
     if channel.is_none() {
         return;
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/invites.py:142:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<()> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+            (channel.send()).await;
+            None
+        })())
+        .await;
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!(
+                                    "招待ログを送信できませんでした: guild={}",
+                                    {
+                                        let _ = &guild;
+                                        ()
+                                    }
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return;
+        }
+    }
 }
 
 // UNIMPLEMENTED: class InviteSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/invites.py:148:0)

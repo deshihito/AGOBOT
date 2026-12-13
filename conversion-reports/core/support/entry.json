@@ -2,9 +2,9 @@
  "source": "core/support/entry.py",
  "from": "python",
  "to": "rust",
- "total": 116,
- "full": 89,
- "partial": 21,
+ "total": 142,
+ "full": 104,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/support/entry.py:19:0",
@@ -25,10 +25,46 @@
    "reason": "project import `core.support.quest` has unresolved symbol(s): _quest_country, _quest_from_discord, _quest_http_url"
   },
   {
-   "src": "core/support/entry.py:128:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/entry.py:129:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/entry.py:129:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit_message` has no rule"
+  },
+  {
+   "src": "core/support/entry.py:137:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_done` has no rule"
+  },
+  {
+   "src": "core/support/entry.py:138:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/entry.py:138:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/support/entry.py:140:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/entry.py:140:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
   },
   {
    "src": "core/support/entry.py:143:0",
@@ -169,11 +205,18 @@
    "node": "Function",
    "rule": "param-type-inference",
    "reason": "parameter type(s) of `edit_auth_panel_message` inferred from same-module call sites/defaults: interaction: __XlateNamespace, panel: __XlateObject"
+  },
+  {
+   "src": "core/support/entry.py:136:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

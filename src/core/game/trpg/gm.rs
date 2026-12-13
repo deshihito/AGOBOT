@@ -9,6 +9,25 @@
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -128,6 +147,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
 }
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
@@ -632,62 +665,17 @@ pub const _PREFERRED_MODEL_HINT: &str = "claude-haiku";
 pub const _MAX_NARRATION: i64 = 1200;
 
 pub async fn _pick_model() -> Option<String> {
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/trpg/gm.py:27:4)
-    let mut ids = models
-        .into_iter()
-        .filter(|m| m.get("id"))
-        .map(|m| format!("{}", m.get("id") || !("").is_empty()))
-        .collect::<Vec<_>>();
-    for model_id in ids {
-        if model_id.contains(_PREFERRED_MODEL_HINT) {
-            return Some(model_id);
-        }
-    }
-    if !(ids).is_empty() {
-        Some(__xlate_index(&ids, 0 as i64))
-    } else {
-        {
-            let _ = (());
-            None
-        }
-    }
-}
-
-pub async fn _chat(messages: Vec<Value>, max_tokens: i64) -> Option<String> {
-    let mut model = (_pick_model()).await;
-    if !((model).as_ref().is_some_and(|__x| !__x.is_empty())) {
-        return { None };
-    }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/trpg/gm.py:45:4)
-    unreachable!();
-}
-
-pub fn parse_gm_json(text: Option<String>) -> Option<Value> {
-    if !((text).as_ref().is_some_and(|__x| !__x.is_empty())) {
-        return { None };
-    }
-    let mut stripped = __XlatePattern::new(&"```(?:json)?").sub(&"", &text.clone().unwrap());
-    let mut start = __xlate_str_find(&stripped, &"{");
-    let mut end = __xlate_str_rfind(&stripped, &"}");
-    if start < 0 || end <= start {
-        return { None };
-    }
-    let mut data: Value = serde_json::Value::Null;
+    let mut models: Vec<Value> = Vec::new();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<Option<Value>> = None;
+        let mut __try_ret_1: Option<Option<String>> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                data = serde_json::from_str::<serde_json::Value>(&__xlate_slice_str(
-                    &stripped,
-                    Some(start as i64),
-                    Some(end + 1 as i64),
-                    None,
-                ))
-                .unwrap();
-                None
-            }));
+        let __try_res_0 = __xlate_catch_future((async || -> Option<Option<String>> {
+            // project import `core.general.ai` resolved via crate::
+            models = (crate::core::general::ai::ai_deepai_code::fetch_models()).await;
+            None
+        })())
+        .await;
         match __try_res_0 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -698,9 +686,13 @@ pub fn parse_gm_json(text: Option<String>) -> Option<Value> {
             Err(__payload) => {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
-                    if __xlate_exc_matches(&__exc, "ValueError|TypeError") {
+                    if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Option<Value>> {
+                            || -> Option<Option<String>> {
+                                __data_logger().debug(&format!(
+                                    "{}",
+                                    "TRPG GM: モデル一覧の取得に失敗しました"
+                                ));
                                 return Some({ None });
                                 None
                             },
@@ -725,6 +717,168 @@ pub fn parse_gm_json(text: Option<String>) -> Option<Value> {
             std::panic::resume_unwind(__p);
         }
         if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    let mut ids = models
+        .iter()
+        .filter(|m| __truthy(&(__get(&(**m), "id"))))
+        .map(|m| {
+            __str_of(&{
+                let __v = (__get(&(*m), "id")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::String(("").to_string())
+                }
+            })
+        })
+        .collect::<Vec<_>>();
+    for model_id in ids {
+        if model_id.contains(_PREFERRED_MODEL_HINT) {
+            return Some(model_id);
+        }
+    }
+    if !(ids).is_empty() {
+        Some(__xlate_index(&ids, 0 as i64))
+    } else {
+        {
+            let _ = (());
+            None
+        }
+    }
+}
+
+pub async fn _chat(messages: Vec<Value>, max_tokens: i64) -> Option<String> {
+    let mut model = (_pick_model()).await;
+    if !((model).as_ref().is_some_and(|__x| !__x.is_empty())) {
+        return { None };
+    }
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<Option<String>> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 = __xlate_catch_future((async || -> Option<Option<String>> {
+            // project import `core.general.ai` resolved via crate::
+            return Some(Some(
+                (crate::core::general::ai::ai_deepai_code::chat(
+                    model.clone().unwrap(),
+                    messages,
+                    max_tokens,
+                    { None },
+                ))
+                .await,
+            ));
+            None
+        })())
+        .await;
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<String>> {
+                                __data_logger().info(&format!("{}", "TRPG GM: DeepAI Code の呼び出しに失敗したため定型解決に落とします"));
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
+
+pub fn parse_gm_json(text: Option<String>) -> Option<Value> {
+    if !((text).as_ref().is_some_and(|__x| !__x.is_empty())) {
+        return { None };
+    }
+    let mut stripped = __XlatePattern::new(&"```(?:json)?").sub(&"", &text.clone().unwrap());
+    let mut start = __xlate_str_find(&stripped, &"{");
+    let mut end = __xlate_str_rfind(&stripped, &"}");
+    if start < 0 || end <= start {
+        return { None };
+    }
+    let mut data: Value = serde_json::Value::Null;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_9: Option<Option<Value>> = None;
+        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_8 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                data = serde_json::from_str::<serde_json::Value>(&__xlate_slice_str(
+                    &stripped,
+                    Some(start as i64),
+                    Some(end + 1 as i64),
+                    None,
+                ))
+                .unwrap();
+                None
+            }));
+        match __try_res_8 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_9 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ValueError|TypeError") {
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_11 {
+                            Ok(__hr) => {
+                                __try_ret_9 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_10 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_10 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_10 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_9 {
             return __v;
         }
     }

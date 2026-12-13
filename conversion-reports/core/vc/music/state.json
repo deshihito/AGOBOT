@@ -292,7 +292,7 @@
    "src": "core/vc/music/state.py:165:8",
    "node": "Try",
    "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
   }
  ],
  "partial_notes": [

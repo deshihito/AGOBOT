@@ -2,8 +2,8 @@
  "source": "tests/test_panel_warps.py",
  "from": "python",
  "to": "rust",
- "total": 308,
- "full": 287,
+ "total": 305,
+ "full": 285,
  "partial": 13,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView"
-  },
-  {
-   "src": "tests/test_panel_warps.py:148:59",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

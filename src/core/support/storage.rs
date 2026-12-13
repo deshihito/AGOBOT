@@ -160,6 +160,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
     let i = if idx < 0 { len + idx } else { idx };
@@ -1447,7 +1461,58 @@ impl KVStore {
                 format!("{}", "remote_only の KVStore は自前APIが使えません"),
             );
         }
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/storage.py:212:8)
+        let mut result: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_13: Option<Value> = None;
+            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_12 = __xlate_catch_future((async || -> Option<Value> {
+                result = (self._fetch_remote(r#match)).await;
+                None
+            })())
+            .await;
+            match __try_res_12 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_13 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_15 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    let error: String = __exc.msg.clone();
+                                    self._remote_failed("読み込み".to_string(), error);
+                                    __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                    None
+                                }),
+                            );
+                            match __h_res_15 {
+                                Ok(__hr) => {
+                                    __try_ret_13 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_14 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_14 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_14 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_13 {
+                return __v;
+            }
+        }
         self._remote_recovered("読み込み".to_string());
         result
     }
@@ -1577,13 +1642,13 @@ impl KVStore {
     // UNIMPLEMENTED: function _read_file: return type annotation has no Rust equivalent in v1 (core/support/storage.py:318:4)
     // UNIMPLEMENTED: function `_write_file` has unannotated parameter(s): data (core/support/storage.py:329:4)
     pub fn load_local(&self) -> Value {
-        let __lock_12 = {
+        let __lock_16 = {
             let __l = (_lock_for(self.path)).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
         let mut section = self._read_file().get(self.namespace);
-        drop(__lock_12);
+        drop(__lock_16);
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             dict(section)
         } else {
@@ -1592,13 +1657,13 @@ impl KVStore {
     }
     // UNIMPLEMENTED: function `_update_local` has unannotated parameter(s): change (core/support/storage.py:344:4)
     pub fn _load_pending(&self) -> Value {
-        let __lock_13 = {
+        let __lock_17 = {
             let __l = (_lock_for(self.path)).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
         let mut data = self._read_file();
-        drop(__lock_13);
+        drop(__lock_17);
         let mut group = data.get(PENDING_SECTION);
         let mut raw = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             group.get(self.namespace)
@@ -1641,7 +1706,7 @@ impl KVStore {
         pending
     }
     pub fn _persist_pending(&self) {
-        let __lock_14 = {
+        let __lock_18 = {
             let __l = (_lock_for(self.path)).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -1662,7 +1727,7 @@ impl KVStore {
             data.pop(PENDING_SECTION, ());
         }
         self._write_file(data);
-        drop(__lock_14);
+        drop(__lock_18);
     }
     pub fn _record_pending(&self, key: String, item: &Value) -> bool {
         if self.client.is_none() && !(__truthy(&(self._pending))) {
@@ -1690,7 +1755,129 @@ impl KVStore {
             let mut snapshot =
                 serde_json::to_value(&(self._pending)).unwrap_or(serde_json::Value::Null);
             let mut versions = self._local_versions.clone();
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/storage.py:430:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_20: Option<Value> = None;
+                let mut __try_pend_21: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_19 = __xlate_catch_future((async || -> Option<Value> {
+                    let mut result: Value = serde_json::Value::Object(vec![].into_iter().collect());
+                    let mut start = 0;
+                    while true {
+                        let mut response = (self._run(|s| {
+                            self.client
+                                .table(TABLE)
+                                .select("key,value")
+                                .eq("namespace", self.namespace)
+                                .range(s, s + PAGE_SIZE - 1)
+                        }))
+                        .await;
+                        let mut rows = {
+                            let __v = (getattr(response, "data", ())).clone();
+                            if {
+                                let _ = (__v);
+                                false
+                            } {
+                                __v
+                            } else {
+                                vec![]
+                            }
+                        }
+                        .iter()
+                        .cloned()
+                        .collect::<Vec<_>>();
+                        for row in rows {
+                            result[format!("{}", __xlate_str_index(&row, "key" as i64))] =
+                                serde_json::to_value(&(row.get("value"))).unwrap();
+                        }
+                        if ((rows).len() as i64) < PAGE_SIZE {
+                            break;
+                        }
+                        start += PAGE_SIZE;
+                    }
+                    None
+                })())
+                .await;
+                match __try_res_19 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_20 = __r;
+                        } else {
+                            let __else_res_22 = __xlate_catch_future((async || -> Option<Value> {
+                                let mut merged = dict(result);
+                                for pending in { let __t = ((snapshot, self._pending)); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
+                                    for (key, item) in pending.as_object().unwrap().iter() {
+                                        if __truthy(&(__get(&item, "deleted"))) {
+                                            merged.pop(key, ());
+                                        } else {
+                                            // UNIMPLEMENTED: assignment target is unsupported (core/support/storage.py:454:28)
+                                        }
+                                    }
+                                }
+                                let mut local_now = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                                for (key, version) in self._local_versions.iter() {
+                                    if versions.get(&key).cloned().unwrap_or(0) == version {
+                                        continue;
+                                    }
+                                    if local_now.contains(&key) {
+                                        // UNIMPLEMENTED: assignment target is unsupported (core/support/storage.py:461:24)
+                                    } else {
+                                        merged.pop(key, ());
+                                    }
+                                }
+                                if merged != local_now {
+                                    (self._update_local_async(|section| (section.clear(), section.update(merged)))).await;
+                                }
+                                self._remote_recovered("読み込み".to_string());
+                                if __truthy(&(self._pending)) {
+                                    self._schedule_retry();
+                                }
+                                return Some(merged);
+                                None
+                            })()).await;
+                            match __else_res_22 {
+                                Ok(__er) => {
+                                    __try_ret_20 = __er;
+                                }
+                                Err(__ep) => {
+                                    __try_pend_21 = Some(__ep);
+                                }
+                            }
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_23 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        let error: String = __exc.msg.clone();
+                                        self._remote_failed("読み込み".to_string(), error);
+                                        None
+                                    }),
+                                );
+                                match __h_res_23 {
+                                    Ok(__hr) => {
+                                        __try_ret_20 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_21 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_21 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_21 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_21 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_20 {
+                    return __v;
+                }
+            }
         }
         if __truthy(&(self._pending)) {
             self._schedule_retry();
@@ -1730,7 +1917,7 @@ impl KVStore {
                     format!("{}", "remote_only の KVStore は自前APIが使えません"),
                 );
             }
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/storage.py:497:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (response) escape into enclosing scope (core/support/storage.py:497:12)
             self._remote_recovered("読み込み".to_string());
             let mut rows = {
                 let __v = (getattr(response, "data", ())).clone();
@@ -1755,7 +1942,111 @@ impl KVStore {
         if self.remote_enabled() {
             let mut snapshot = __get(&self._pending, &key);
             let mut version = self._local_versions.get(&key).cloned().unwrap_or(0);
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/storage.py:511:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_25: Option<Value> = None;
+                let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_24 = __xlate_catch_future((async || -> Option<Value> {
+                    let mut response = (self._run(|| {
+                        self.client
+                            .table(TABLE)
+                            .select("key,value")
+                            .eq("namespace", self.namespace)
+                            .eq("key", key)
+                            .range(0, 0)
+                    }))
+                    .await;
+                    let mut rows = {
+                        let __v = (getattr(response, "data", ())).clone();
+                        if {
+                            let _ = (__v);
+                            false
+                        } {
+                            __v
+                        } else {
+                            vec![]
+                        }
+                    }
+                    .iter()
+                    .cloned()
+                    .collect::<Vec<_>>();
+                    None
+                })())
+                .await;
+                match __try_res_24 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_25 = __r;
+                        } else {
+                            let __else_res_27 = __xlate_catch_future((async || -> Option<Value> {
+                                self._remote_recovered("読み込み".to_string());
+                                let mut found = rows;
+                                let mut value = if found { todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type").get("value") } else { () };
+                                for item in { let __t = ((snapshot, __get(&self._pending, &key))); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
+                                    if item.is_none() {
+                                        continue;
+                                    }
+                                    if __truthy(&(__get(&item, "deleted"))) {
+                                        let (mut found, mut value) = (false, ());
+                                    } else {
+                                        let (mut found, mut value) = (true, __get(&item, "value"));
+                                    }
+                                }
+                                if self._local_versions.get(&key).cloned().unwrap_or(0) != version {
+                                    let mut local_now = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                                    if local_now.contains(&key) {
+                                        let (mut found, mut value) = (true, todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"));
+                                    } else {
+                                        let (mut found, mut value) = (false, ());
+                                    }
+                                }
+                                return Some(if found { value } else { () });
+                                None
+                            })()).await;
+                            match __else_res_27 {
+                                Ok(__er) => {
+                                    __try_ret_25 = __er;
+                                }
+                                Err(__ep) => {
+                                    __try_pend_26 = Some(__ep);
+                                }
+                            }
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_28 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        let error: String = __exc.msg.clone();
+                                        self._remote_failed("読み込み".to_string(), error);
+                                        None
+                                    }),
+                                );
+                                match __h_res_28 {
+                                    Ok(__hr) => {
+                                        __try_ret_25 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_26 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_26 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_26 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_26 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_25 {
+                    return __v;
+                }
+            }
         }
         if __truthy(&(self._pending)) {
             self._schedule_retry();
@@ -1772,7 +2063,57 @@ impl KVStore {
                     format!("{}", "remote_only の KVStore は自前APIが使えません"),
                 );
             }
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/storage.py:550:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_30: Option<()> = None;
+                let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
+                    (self._upsert_remote(key, value)).await;
+                    None
+                })())
+                .await;
+                match __try_res_29 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_30 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_32 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        let error: String = __exc.msg.clone();
+                                        self._remote_failed("保存".to_string(), error);
+                                        __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                        None
+                                    }),
+                                );
+                                match __h_res_32 {
+                                    Ok(__hr) => {
+                                        __try_ret_30 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_31 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_31 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_31 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_31 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_30 {
+                    return;
+                }
+            }
             self._remote_recovered("保存".to_string());
             return;
         }
@@ -1806,7 +2147,57 @@ impl KVStore {
                     format!("{}", "remote_only の KVStore は自前APIが使えません"),
                 );
             }
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/storage.py:577:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_34: Option<()> = None;
+                let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_33 = __xlate_catch_future((async || -> Option<()> {
+                    (self._delete_remote(key)).await;
+                    None
+                })())
+                .await;
+                match __try_res_33 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_34 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_36 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        let error: String = __exc.msg.clone();
+                                        self._remote_failed("削除".to_string(), error);
+                                        __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                        None
+                                    }),
+                                );
+                                match __h_res_36 {
+                                    Ok(__hr) => {
+                                        __try_ret_34 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_35 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_35 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_35 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_35 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_34 {
+                    return;
+                }
+            }
             self._remote_recovered("削除".to_string());
             return;
         }

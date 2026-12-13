@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/rooms.py",
  "from": "python",
  "to": "rust",
- "total": 483,
- "full": 418,
- "partial": 42,
+ "total": 492,
+ "full": 425,
+ "partial": 43,
  "unsupported": [
   {
    "src": "core/vc/globalvc/rooms.py:2:0",
@@ -97,10 +97,16 @@
    "reason": "method `stop_listening` has no rule"
   },
   {
-   "src": "core/vc/globalvc/rooms.py:284:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/vc/globalvc/rooms.py:285:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:285:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `disconnect` has no rule"
   },
   {
    "src": "core/vc/globalvc/rooms.py:297:11",
@@ -364,6 +370,12 @@
   },
   {
    "src": "core/vc/globalvc/rooms.py:283:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:287:8",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"

@@ -2,8 +2,8 @@
  "source": "core/support/worldbox/cog.py",
  "from": "python",
  "to": "rust",
- "total": 176,
- "full": 162,
+ "total": 183,
+ "full": 169,
  "partial": 6,
  "unsupported": [
   {
@@ -31,10 +31,10 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "core/support/worldbox/cog.py:55:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/worldbox/cog.py:56:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `reader` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/worldbox/cog.py:62:4",

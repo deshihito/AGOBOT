@@ -2,9 +2,9 @@
  "source": "core/general/bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total": 463,
- "full": 409,
- "partial": 18,
+ "total": 482,
+ "full": 427,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/general/bg_cutout.py:49:0",
@@ -151,12 +151,6 @@
    "reason": "decorator `@tasks.loop(seconds=BG_CUTOUT_POLL_SECONDS)` is unsupported by default"
   },
   {
-   "src": "core/general/bg_cutout.py:338:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/general/bg_cutout.py:344:4",
    "node": "Decorator",
    "rule": "py-decorator",
@@ -181,10 +175,10 @@
    "reason": "method `load_all` has no rule"
   },
   {
-   "src": "core/general/bg_cutout.py:367:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/general/bg_cutout.py:368:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
    "src": "core/general/bg_cutout.py:373:12",
@@ -297,10 +291,22 @@
    "reason": "parameter type(s) of `_bgcut_choose` inferred from same-module call sites/defaults: interaction: _FakeInteraction"
   },
   {
+   "src": "core/general/bg_cutout.py:341:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/general/bg_cutout.py:366:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/bg_cutout.py:370:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/general/bg_cutout.py:372:8",

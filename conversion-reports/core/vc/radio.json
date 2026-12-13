@@ -2,9 +2,9 @@
  "source": "core/vc/radio.py",
  "from": "python",
  "to": "rust",
- "total": 578,
- "full": 527,
- "partial": 11,
+ "total": 598,
+ "full": 547,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/vc/radio.py:21:0",
@@ -106,7 +106,7 @@
    "src": "core/vc/radio.py:193:8",
    "node": "Try",
    "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
   },
   {
    "src": "core/vc/radio.py:200:16",
@@ -173,18 +173,6 @@
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@tasks.loop(seconds=60)` is unsupported by default"
-  },
-  {
-   "src": "core/vc/radio.py:248:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "core/vc/radio.py:254:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/vc/radio.py:268:16",
@@ -303,10 +291,22 @@
    "reason": "logging % args modelled with format!"
   },
   {
+   "src": "core/vc/radio.py:251:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/vc/radio.py:253:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/radio.py:257:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/vc/radio.py:66:36",

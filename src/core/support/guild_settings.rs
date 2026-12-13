@@ -513,7 +513,7 @@ impl GuildSettings {
         )
     }
     pub async fn _read_latest(&mut self, key: String) -> Value {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/guild_settings.py:94:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (core/support/guild_settings.py:94:8)
         let mut latest = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
         {
             copy.deepcopy(value)

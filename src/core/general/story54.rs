@@ -4813,7 +4813,7 @@ impl Story54Mixin {
         Self {}
     }
     pub async fn _story54_text_done(&self, interaction: __XlateMock, text: String) -> __XlateMock {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/story54.py:156:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (core/general/story54.py:156:8)
         let mut file = __XlateDiscordFile::from_bytesio(
             io.BytesIO(data),
             Some("story54.png".to_string()),

@@ -2,8 +2,8 @@
  "source": "tests/test_rta_board.py",
  "from": "python",
  "to": "rust",
- "total": 198,
- "full": 153,
+ "total": 200,
+ "full": 157,
  "partial": 31,
  "unsupported": [
   {
@@ -19,22 +19,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_rta_board.py:54:22",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
    "src": "tests/test_rta_board.py:56:25",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_rta_board.py:63:22",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_rta_board.py:66:8",

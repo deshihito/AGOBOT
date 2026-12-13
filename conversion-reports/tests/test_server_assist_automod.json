@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_automod.py",
  "from": "python",
  "to": "rust",
- "total": 476,
- "full": 443,
+ "total": 478,
+ "full": 447,
  "partial": 28,
  "unsupported": [
   {
@@ -23,18 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_automod.py:166:53",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_automod.py:167:53",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [

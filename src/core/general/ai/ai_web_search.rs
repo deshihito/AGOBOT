@@ -426,7 +426,7 @@ pub async fn answer_with_web_search(
                     .collect(),
                 );
             } else {
-                // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_web_search.py:110:16)
+                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (arguments, documents, max_results, query) escape into enclosing scope (core/general/ai/ai_web_search.py:110:16)
             }
             working_messages.push(serde_json::Value::Object(
                 vec![

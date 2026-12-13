@@ -4127,7 +4127,7 @@ impl BumpRtaCogTest {
         cog._record_rta_event = __XlateMock::new("AsyncMock");
         cog._persist_reminder = __XlateMock::new("AsyncMock");
         cog._start_rta_timer = __XlateMock::new("AsyncMock");
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_disboard_rta.py:138:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_disboard_rta.py:138:8)
     }
     pub fn make_event_message<__T0, __T1, __T2>(
         &mut self,

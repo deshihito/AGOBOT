@@ -124,6 +124,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -715,12 +729,120 @@ impl PublicRankingCog {
         }
     }
     pub async fn _publish_initial(&self) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/public_ranking/cog.py:39:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/support/public_ranking/cog.py:39:8)
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(hours=1)` is unsupported by default (core/support/public_ranking/cog.py:55:4)
     pub async fn publish_loop(&self) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/public_ranking/cog.py:56:8)
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/public_ranking/cog.py:68:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                (crate::core::support::public_ranking::snapshot::write_snapshot(self.bot, {
+                    None
+                }))
+                .await;
+                None
+            })())
+            .await;
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let exc: String = __exc.msg.clone();
+                                    if is_connection_error(exc) {
+                                        __data_logger().warning(&format!("{}", "公開ランキングのスナップショット書き出しをスキップしました（DB APIに接続できません。次回周期で再試行します）"));
+                                    } else {
+                                        __data_logger().exception(&format!("{}", "公開ランキングのスナップショット書き出しに失敗しました"));
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+                use crate::core::support::guild_registry::get_registry;
+                (get_registry().sync_all(self.bot.guilds.into_iter().collect::<Vec<_>>())).await;
+                None
+            })())
+            .await;
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "サーバー構造スナップショットの定期同期に失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
     }
     // UNIMPLEMENTED: decorator `@publish_loop.before_loop` is unsupported by default (core/support/public_ranking/cog.py:76:4)
     pub async fn _before_publish_loop(&self) {

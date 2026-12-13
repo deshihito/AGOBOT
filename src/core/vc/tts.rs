@@ -172,6 +172,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
     let i = if idx < 0 { len + idx } else { idx };
@@ -2598,7 +2612,65 @@ impl TTSCog {
     pub async fn _synthesize_all(&self, text: String, cfg: TTSSettings) -> Vec<String> {
         if cfg.engine.as_str() == TTS_ENGINE_SARASHINA {
             let mut paths: Vec<String> = Vec::<String>::new();
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/tts.py:352:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_14: Option<Vec<String>> = None;
+                let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_13 = __xlate_catch_future((async || -> Option<Vec<String>> {
+                    for chunk in
+                        split_tts_text(text, crate::core::general::ai::sarashina::TTS_MAX_CHARS)
+                    {
+                        paths.push((self._synthesize_sarashina(chunk, cfg.sarashina_voice)).await);
+                    }
+                    None
+                })())
+                .await;
+                match __try_res_13 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_14 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_16 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+                                        for path in paths {
+                                            {
+                                                let _ = &self;
+                                                TTSCog::_remove(path)
+                                            };
+                                        }
+                                        __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                        None
+                                    }),
+                                );
+                                match __h_res_16 {
+                                    Ok(__hr) => {
+                                        __try_ret_14 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_15 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_15 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_15 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_15 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_14 {
+                    return __v;
+                }
+            }
             return paths;
         }
         let mut chunks = split_tts_text(text, 100);
@@ -2624,17 +2696,17 @@ impl TTSCog {
     pub fn _remove(path: String) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_14: Option<()> = None;
-            let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_13 =
+            let mut __try_ret_18: Option<()> = None;
+            let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_17 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     std::fs::remove_file(&path).unwrap();
                     None
                 }));
-            match __try_res_13 {
+            match __try_res_17 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_14 = __r;
+                        __try_ret_18 = __r;
                     } else {
                     }
                 }
@@ -2642,7 +2714,7 @@ impl TTSCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "OSError") {
-                            let __h_res_16 = std::panic::catch_unwind(
+                            let __h_res_20 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().debug(&format!(
                                         "読み上げ: 一時ファイルの削除に失敗しました: {}",
@@ -2651,26 +2723,26 @@ impl TTSCog {
                                     None
                                 }),
                             );
-                            match __h_res_16 {
+                            match __h_res_20 {
                                 Ok(__hr) => {
-                                    __try_ret_14 = __hr;
+                                    __try_ret_18 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_15 = Some(__hp);
+                                    __try_pend_19 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_15 = Some(__payload);
+                            __try_pend_19 = Some(__payload);
                         }
                     } else {
-                        __try_pend_15 = Some(__payload);
+                        __try_pend_19 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_15 {
+            if let Some(__p) = __try_pend_19 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_14 {
+            if let Some(__v) = __try_ret_18 {
                 return;
             }
         }

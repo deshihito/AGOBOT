@@ -901,7 +901,7 @@ pub async fn _run_harness(task: String, profile: String, timeout: f64) -> String
         "--no-branch".to_string(),
     ];
     let mut process = (todo!("UNIMPLEMENTED: `asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/coder_service.py:108:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (stderr_bytes, stdout_bytes) escape into enclosing scope (core/general/ai/coder_service.py:108:4)
     let mut stdout = stdout_bytes.decode("utf-8");
     let (mut status, mut final_text) = _extract_result(stdout);
     if process.returncode != 0 || status.as_str() != "completed" {

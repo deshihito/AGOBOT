@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_autothread.py",
  "from": "python",
  "to": "rust",
- "total": 641,
- "full": 588,
+ "total": 645,
+ "full": 596,
  "partial": 39,
  "unsupported": [
   {
@@ -53,30 +53,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_autothread.py:198:20",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_autothread.py:202:51",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_autothread.py:205:58",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_autothread.py:211:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_server_assist_autothread.py:213:8",

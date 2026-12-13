@@ -2,9 +2,9 @@
  "source": "core/support/storage.py",
  "from": "python",
  "to": "rust",
- "total": 965,
- "full": 859,
- "partial": 32,
+ "total": 1259,
+ "full": 1128,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/support/storage.py:27:0",
@@ -119,12 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/storage.py:212:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/storage.py:222:20",
@@ -349,10 +343,94 @@
    "reason": "function `_write_local_state` has unannotated parameter(s): change"
   },
   {
-   "src": "core/support/storage.py:430:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/storage.py:435:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:435:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:435:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:435:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `range` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:438:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/storage.py:440:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:447:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/storage.py:452:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:454:28",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:456:34",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:461:38",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+  },
+  {
+   "src": "core/support/storage.py:461:24",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:463:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:467:68",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:467:85",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
   },
   {
    "src": "core/support/storage.py:474:21",
@@ -363,8 +441,8 @@
   {
    "src": "core/support/storage.py:497:12",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (response) escape into enclosing scope"
   },
   {
    "src": "core/support/storage.py:506:24",
@@ -379,10 +457,64 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/storage.py:511:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/storage.py:513:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:513:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:513:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:513:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:513:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `range` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:516:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/storage.py:522:24",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+  },
+  {
+   "src": "core/support/storage.py:522:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:532:38",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:534:45",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
    "src": "core/support/storage.py:540:22",
@@ -397,12 +529,6 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/storage.py:550:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/support/storage.py:561:28",
    "node": "MethodCall",
    "rule": null,
@@ -413,12 +539,6 @@
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/support/storage.py:577:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/storage.py:588:28",
@@ -591,10 +711,40 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/storage.py:439:20",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/storage.py:449:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/storage.py:450:20",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/storage.py:457:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/support/storage.py:485:15",
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "core/support/storage.py:524:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/support/storage.py:602:13",

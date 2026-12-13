@@ -2,8 +2,8 @@
  "source": "tests/test_game_v2.py",
  "from": "python",
  "to": "rust",
- "total": 259,
- "full": 239,
+ "total": 260,
+ "full": 241,
  "partial": 11,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_v2.py:16:28",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_game_v2.py:18:25",

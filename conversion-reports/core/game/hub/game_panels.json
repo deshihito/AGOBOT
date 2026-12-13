@@ -2,15 +2,15 @@
  "source": "core/game/hub/game_panels.py",
  "from": "python",
  "to": "rust",
- "total": 19,
- "full": 10,
- "partial": 3,
+ "total": 27,
+ "full": 17,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "core/game/hub/game_panels.py:13:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/game/hub/game_panels.py:14:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
    "src": "core/game/hub/game_panels.py:20:0",
@@ -61,6 +61,12 @@
    "node": "Function",
    "rule": "param-type-inference",
    "reason": "parameter type(s) of `_delete` inferred from same-module call sites/defaults: message: Value"
+  },
+  {
+   "src": "core/game/hub/game_panels.py:17:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

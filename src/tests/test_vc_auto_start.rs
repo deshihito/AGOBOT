@@ -6441,8 +6441,8 @@ impl FakeMember {
             id: user_id,
             bot,
             voice: (),
-            display_name: String::new(),
             name: String::new(),
+            display_name: String::new(),
         }
     }
 }

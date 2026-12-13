@@ -2,8 +2,8 @@
  "source": "core/support/person_analysis/cog.py",
  "from": "python",
  "to": "rust",
- "total": 519,
- "full": 475,
+ "total": 524,
+ "full": 480,
  "partial": 11,
  "unsupported": [
   {
@@ -115,10 +115,10 @@
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/person_analysis/cog.py:214:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/person_analysis/cog.py:215:33",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .fetch_user() is unsupported"
   },
   {
    "src": "core/support/person_analysis/cog.py:224:19",

@@ -2,9 +2,9 @@
  "source": "core/vc/trigger.py",
  "from": "python",
  "to": "rust",
- "total": 292,
- "full": 220,
- "partial": 36,
+ "total": 304,
+ "full": 231,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/vc/trigger.py:7:0",
@@ -151,10 +151,10 @@
    "reason": "unknown function `get_manager` (no rule; not defined in this module)"
   },
   {
-   "src": "core/vc/trigger.py:117:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/vc/trigger.py:118:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/vc/trigger.py:142:12",
@@ -331,6 +331,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_get_encodec_model` inferred as `()`"
+  },
+  {
+   "src": "core/vc/trigger.py:121:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/vc/trigger.py:125:8",

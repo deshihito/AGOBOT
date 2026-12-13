@@ -161,6 +161,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -2775,6 +2789,22 @@ impl __XlateSelect {
     pub fn into_item(self) -> __XlateUiItem {
         __XlateUiItem::Select(self)
     }
+    // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
+    // UserSelect/MentionableSelect are sibling BaseSelect
+    // subclasses distinguished by component type value
+    // (3/8/6/5/7); none is a subclass of another.
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        let __t = self.0.borrow().type_value;
+        match __kind {
+            "Item" | "BaseSelect" => true,
+            "Select" => __t == 3,
+            "UserSelect" => __t == 5,
+            "RoleSelect" => __t == 6,
+            "MentionableSelect" => __t == 7,
+            "ChannelSelect" => __t == 8,
+            _ => false,
+        }
+    }
 }
 impl PartialEq for __XlateSelect {
     fn eq(&self, __other: &Self) -> bool {
@@ -3541,6 +3571,49 @@ impl __XlateUiItem {
     }
     pub fn into_item(self) -> __XlateUiItem {
         self
+    }
+    // isinstance against a discord.ui item class, following
+    // the discord.py 2.7.1 hierarchy (every variant is an
+    // Item; the select family splits by type value).
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        match self {
+            __XlateUiItem::Button(_) => matches!(__kind, "Button" | "Item"),
+            __XlateUiItem::Select(__s) => __s.is_ui_kind(__kind),
+            __XlateUiItem::TextInput(_) => matches!(__kind, "TextInput" | "Item"),
+            __XlateUiItem::TextDisplay(_) => {
+                matches!(__kind, "TextDisplay" | "Item")
+            }
+            __XlateUiItem::Separator(_) => matches!(__kind, "Separator" | "Item"),
+            __XlateUiItem::MediaGallery(_) => {
+                matches!(__kind, "MediaGallery" | "Item")
+            }
+            __XlateUiItem::ActionRow(_) => matches!(__kind, "ActionRow" | "Item"),
+            __XlateUiItem::Container(_) => matches!(__kind, "Container" | "Item"),
+        }
+    }
+    // Attribute presence per discord.py 2.7.1 (oracle-checked
+    // against constructed components): label only on
+    // Button/TextInput, custom_id only on
+    // Button/select-family/TextInput, placeholder only on
+    // select-family/TextInput, disabled only on
+    // Button/select-family, value/default only on TextInput,
+    // emoji only on Button; row/width/id on every item.
+    pub fn has_ui_attr(&self, __attr: &str) -> bool {
+        match __attr {
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "custom_id" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "value" | "default" => {
+                matches!(self, __XlateUiItem::TextInput(_))
+            }
+            "emoji" => matches!(self, __XlateUiItem::Button(_)),
+            "row" | "width" | "id" => true,
+            _ => false,
+        }
     }
 }
 impl PartialEq for __XlateUiItem {
@@ -5105,7 +5178,61 @@ impl WorkshopView {
     pub async fn prepare_png(&self) {
         if !(self._png_ready) {
             self._png_ready = true;
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/workshop/cog.py:280:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_15: Option<()> = None;
+                let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_14 = __xlate_catch_future((async || -> Option<()> {
+                    self._png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                    None
+                })()).await;
+                match __try_res_14 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_15 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_17 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger().exception(&format!(
+                                            "{}",
+                                            "workshop: パネル画像の生成に失敗しました"
+                                        ));
+                                        self._png = {
+                                            let _ = (());
+                                            None
+                                        };
+                                        None
+                                    }),
+                                );
+                                match __h_res_17 {
+                                    Ok(__hr) => {
+                                        __try_ret_15 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_16 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_16 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_16 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_16 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_15 {
+                    return;
+                }
+            }
         }
     }
     pub fn panel_files(&self) -> Option<Vec<__XlateDiscordFile>> {
@@ -5160,19 +5287,19 @@ impl CraftView {
     }
     pub fn new(cog: WorkshopCog, user_id: i64, commission: bool) -> Self {
         let __item_craft_now: __XlateButton = {
-            let __ui_14 = Some("合成する".to_string());
-            let __ui_15 = 3i64;
-            let __ui_16 = Some(2);
+            let __ui_18 = Some("合成する".to_string());
+            let __ui_19 = 3i64;
+            let __ui_20 = Some(2);
             __XlateButton::new(
-                __ui_15, __ui_14, false, None, None, None, __ui_16, None, None,
+                __ui_19, __ui_18, false, None, None, None, __ui_20, None, None,
             )
         };
         let __item_craft_commission: __XlateButton = {
-            let __ui_17 = Some("委託する".to_string());
-            let __ui_18 = 1i64;
-            let __ui_19 = Some(2);
+            let __ui_21 = Some("委託する".to_string());
+            let __ui_22 = 1i64;
+            let __ui_23 = Some(2);
             __XlateButton::new(
-                __ui_18, __ui_17, false, None, None, None, __ui_19, None, None,
+                __ui_22, __ui_21, false, None, None, None, __ui_23, None, None,
             )
         };
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
@@ -5189,8 +5316,8 @@ impl CraftView {
             second: None,
         };
         __this.__base = {
-            let __ui_20 = Some(180 as f64);
-            __XlateView::new(__ui_20)
+            let __ui_24 = Some(180 as f64);
+            __XlateView::new(__ui_24)
         };
         __this.__base.init_children(vec![
             __item_craft_now.clone().into_item(),
@@ -5260,40 +5387,40 @@ impl CraftView {
             )];
         }
         let mut first_select = {
-            let __ui_21 = Some("素材1を選ぶ".to_string());
-            let __ui_22 = options.clone();
-            let __ui_23 = Some(0);
+            let __ui_25 = Some("素材1を選ぶ".to_string());
+            let __ui_26 = options.clone();
+            let __ui_27 = Some(0);
             __XlateSelect::new(
                 3i64,
                 None,
-                __ui_21,
+                __ui_25,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_22,
+                __ui_26,
                 Vec::new(),
                 Vec::new(),
-                __ui_23,
+                __ui_27,
                 None,
             )
         };
         let mut second_select = {
-            let __ui_24 = Some("素材2を選ぶ".to_string());
-            let __ui_25 = options.iter().cloned().collect::<Vec<_>>();
-            let __ui_26 = Some(1);
+            let __ui_28 = Some("素材2を選ぶ".to_string());
+            let __ui_29 = options.iter().cloned().collect::<Vec<_>>();
+            let __ui_30 = Some(1);
             __XlateSelect::new(
                 3i64,
                 None,
-                __ui_24,
+                __ui_28,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_25,
+                __ui_29,
                 Vec::new(),
                 Vec::new(),
-                __ui_26,
+                __ui_30,
                 None,
             )
         };
@@ -5345,18 +5472,18 @@ impl CraftView {
             self._png_ready = true;
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_28: Option<Option<Vec<u8>>> = None;
-                let mut __try_pend_29: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                let mut __try_ret_32: Option<Option<Vec<u8>>> = None;
+                let mut __try_pend_33: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_31 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                     || -> Option<Option<Vec<u8>>> {
                         self._png = Some(craft_panel_png(self.cog, self.user_id));
                         None
                     },
                 ));
-                match __try_res_27 {
+                match __try_res_31 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_28 = __r;
+                            __try_ret_32 = __r;
                         } else {
                         }
                     }
@@ -5364,7 +5491,7 @@ impl CraftView {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_30 = std::panic::catch_unwind(
+                                let __h_res_34 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<Option<Vec<u8>>> {
                                         __data_logger().exception(&format!(
                                             "{}",
@@ -5377,26 +5504,26 @@ impl CraftView {
                                         None
                                     }),
                                 );
-                                match __h_res_30 {
+                                match __h_res_34 {
                                     Ok(__hr) => {
-                                        __try_ret_28 = __hr;
+                                        __try_ret_32 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_29 = Some(__hp);
+                                        __try_pend_33 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_29 = Some(__payload);
+                                __try_pend_33 = Some(__payload);
                             }
                         } else {
-                            __try_pend_29 = Some(__payload);
+                            __try_pend_33 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_29 {
+                if let Some(__p) = __try_pend_33 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_28 {
+                if let Some(__v) = __try_ret_32 {
                     return __v;
                 }
             }
@@ -5406,7 +5533,61 @@ impl CraftView {
     pub async fn prepare_png(&self) {
         if !(self._png_ready) {
             self._png_ready = true;
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/workshop/cog.py:371:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_36: Option<()> = None;
+                let mut __try_pend_37: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_35 = __xlate_catch_future((async || -> Option<()> {
+                    self._png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                    None
+                })()).await;
+                match __try_res_35 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_36 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_38 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger().exception(&format!(
+                                            "{}",
+                                            "workshop: 合成パネル画像の生成に失敗しました"
+                                        ));
+                                        self._png = {
+                                            let _ = (());
+                                            None
+                                        };
+                                        None
+                                    }),
+                                );
+                                match __h_res_38 {
+                                    Ok(__hr) => {
+                                        __try_ret_36 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_37 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_37 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_37 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_37 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_36 {
+                    return;
+                }
+            }
         }
     }
     pub fn panel_files(&self) -> Option<Vec<__XlateDiscordFile>> {
@@ -5520,17 +5701,17 @@ impl WorkshopCog {
     pub async fn flush_loop(&self) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_32: Option<()> = None;
-            let mut __try_pend_33: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_31 =
+            let mut __try_ret_40: Option<()> = None;
+            let mut __try_pend_41: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_39 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     self.workshop_store.maybe_flush();
                     None
                 }));
-            match __try_res_31 {
+            match __try_res_39 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_32 = __r;
+                        __try_ret_40 = __r;
                     } else {
                     }
                 }
@@ -5538,7 +5719,7 @@ impl WorkshopCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_34 = std::panic::catch_unwind(
+                            let __h_res_42 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
@@ -5547,26 +5728,26 @@ impl WorkshopCog {
                                     None
                                 }),
                             );
-                            match __h_res_34 {
+                            match __h_res_42 {
                                 Ok(__hr) => {
-                                    __try_ret_32 = __hr;
+                                    __try_ret_40 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_33 = Some(__hp);
+                                    __try_pend_41 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_33 = Some(__payload);
+                            __try_pend_41 = Some(__payload);
                         }
                     } else {
-                        __try_pend_33 = Some(__payload);
+                        __try_pend_41 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_33 {
+            if let Some(__p) = __try_pend_41 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_32 {
+            if let Some(__v) = __try_ret_40 {
                 return;
             }
         }

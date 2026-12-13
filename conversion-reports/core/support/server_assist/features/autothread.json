@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/autothread.py",
  "from": "python",
  "to": "rust",
- "total": 308,
- "full": 270,
- "partial": 20,
+ "total": 319,
+ "full": 279,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/autothread.py:13:0",
@@ -67,10 +67,16 @@
    "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/autothread.py:94:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/autothread.py:95:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:95:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create_thread` has no rule"
   },
   {
    "src": "core/support/server_assist/features/autothread.py:119:27",
@@ -181,6 +187,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:97:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/support/server_assist/features/autothread.py:133:8",

@@ -6145,7 +6145,7 @@ impl EchoSinkTest {
     pub async fn test_play_failure_self_heals_on_due_packet(&mut self) {
         let mut vc = FakeVC::new(true);
         let mut sink = self.make_sink(vc);
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_vc_effects_stability.py:76:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_vc_effects_stability.py:76:8)
     }
     pub async fn test_cleanup_cancels_loop(&mut self) {
         let mut sink = self.make_sink(FakeVC::new(false));

@@ -134,6 +134,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1355,7 +1369,58 @@ impl Muted {
     // UNIMPLEMENTED: function `get_or_create_muted_role` has unannotated parameter(s): guild (core/support/muted/cog.py:115:4)
     // UNIMPLEMENTED: decorator `@tasks.loop(minutes=1)` is unsupported by default (core/support/muted/cog.py:122:4)
     pub async fn check_mute_expiry(&self) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/muted/cog.py:123:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+                (self.unmute_expired({ None })).await;
+                None
+            })())
+            .await;
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "ミュート解除の確認に失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
     }
     // UNIMPLEMENTED: decorator `@check_mute_expiry.before_loop` is unsupported by default (core/support/muted/cog.py:130:4)
     pub async fn before_check_mute_expiry(&self) {
@@ -1363,7 +1428,55 @@ impl Muted {
         if wait.is_some() {
             (wait()).await;
         }
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/muted/cog.py:134:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_9: Option<()> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
+                (self.load_remote()).await;
+                None
+            })())
+            .await;
+            match __try_res_8 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_9 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_11 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().exception(&format!("{}", "ミュートの保存データを読み直せませんでした（ローカルの控えで続けます）"));
+                                    None
+                                }),
+                            );
+                            match __h_res_11 {
+                                Ok(__hr) => {
+                                    __try_ret_9 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_10 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_10 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_9 {
+                return;
+            }
+        }
     }
     pub async fn unmute_expired(&self, mut now: Option<__XlateDatetime>) -> Vec<(i64, i64)> {
         now = Some({
@@ -1428,14 +1541,143 @@ impl Muted {
                 let _ = &fetch_member;
                 false
             } {
-                // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/muted/cog.py:174:16)
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_13: Option<bool> = None;
+                    let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_12 = __xlate_catch_future((async || -> Option<bool> {
+                        member = (fetch_member(user_id)).await;
+                        None
+                    })())
+                    .await;
+                    match __try_res_12 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_13 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "discord.NotFound") {
+                                    let __h_res_15 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                            member = ();
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_15 {
+                                        Ok(__hr) => {
+                                            __try_ret_13 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_14 = Some(__hp);
+                                        }
+                                    }
+                                } else if __xlate_exc_matches(&__exc, "discord.HTTPException") {
+                                    let __h_res_16 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                            __data_logger().warning(&format!("ミュート解除: メンバー取得に失敗しました（次の確認でやり直します）: guild={} user={}", guild_id, user_id));
+                                            return Some(false);
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_16 {
+                                        Ok(__hr) => {
+                                            __try_ret_13 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_14 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_14 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_14 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_14 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_13 {
+                        return __v;
+                    }
+                }
             }
         }
         let mut role = discord.utils.get(guild.roles);
         if member.is_none() || role.is_none() {
             return true;
         }
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/muted/cog.py:185:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_18: Option<bool> = None;
+            let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_17 = __xlate_catch_future((async || -> Option<bool> {
+                (member.remove_roles(role)).await;
+                None
+            })())
+            .await;
+            match __try_res_17 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_18 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "discord.Forbidden") {
+                            let __h_res_20 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                    __data_logger().warning(&format!("権限がないためミュートを解除できませんでした: guild={} user={}", guild_id, user_id));
+                                    return Some(true);
+                                    None
+                                }),
+                            );
+                            match __h_res_20 {
+                                Ok(__hr) => {
+                                    __try_ret_18 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_19 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "discord.HTTPException") {
+                            let __h_res_21 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                    __data_logger().warning(&format!("ミュート解除に失敗しました（次の確認でやり直します）: guild={} user={}", guild_id, user_id));
+                                    return Some(false);
+                                    None
+                                }),
+                            );
+                            match __h_res_21 {
+                                Ok(__hr) => {
+                                    __try_ret_18 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_19 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_19 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_19 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_19 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_18 {
+                return __v;
+            }
+        }
         true
     }
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/muted/cog.py:197:4)

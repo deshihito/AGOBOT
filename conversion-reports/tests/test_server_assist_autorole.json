@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_autorole.py",
  "from": "python",
  "to": "rust",
- "total": 489,
- "full": 431,
+ "total": 493,
+ "full": 439,
  "partial": 44,
  "unsupported": [
   {
@@ -25,28 +25,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_server_assist_autorole.py:138:56",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
    "src": "tests/test_server_assist_autorole.py:139:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_autorole.py:140:58",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_autorole.py:149:56",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_server_assist_autorole.py:150:8",
@@ -65,12 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_autorole.py:165:56",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_server_assist_autorole.py:166:8",

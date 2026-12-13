@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/starboard.py",
  "from": "python",
  "to": "rust",
- "total": 679,
- "full": 609,
- "partial": 44,
+ "total": 697,
+ "full": 624,
+ "partial": 46,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/starboard.py:10:0",
@@ -85,10 +85,16 @@
    "reason": "method `get_channel` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:262:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/starboard.py:263:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fetch_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:264:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:270:12",
@@ -117,8 +123,8 @@
   {
    "src": "core/support/server_assist/features/starboard.py:291:4",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (message) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:296:15",
@@ -141,14 +147,14 @@
   {
    "src": "core/support/server_assist/features/starboard.py:314:8",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (board) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:325:4",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (board) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:331:24",
@@ -247,6 +253,12 @@
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:266:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

@@ -159,6 +159,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1144,7 +1158,61 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
             let __t = (((false, "fast".to_string()), (true, "slow".to_string())));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/public_ranking/snapshot.py:323:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_5: Option<Value> = None;
+                let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_4 = __xlate_catch_future((async || -> Option<Value> {
+                    boards.insert(key, (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await);
+                    None
+                })()).await;
+                match __try_res_4 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_5 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_7 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        __data_logger().warning(&format!("公開ランキング: {} RTA ({}) の取得に失敗しました（空で続行します）", event_type, key));
+                                        boards.insert(key, {
+                                            let __src: Vec<String> = (vec![]);
+                                            __src
+                                                .into_iter()
+                                                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                                                .collect::<Vec<Value>>()
+                                        });
+                                        None
+                                    }),
+                                );
+                                match __h_res_7 {
+                                    Ok(__hr) => {
+                                        __try_ret_5 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_6 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_6 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_6 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_5 {
+                    return __v;
+                }
+            }
         }
         rta_boards.insert(event_type.to_string(), boards);
     }

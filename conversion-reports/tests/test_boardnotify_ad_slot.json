@@ -2,8 +2,8 @@
  "source": "tests/test_boardnotify_ad_slot.py",
  "from": "python",
  "to": "rust",
- "total": 428,
- "full": 364,
+ "total": 425,
+ "full": 362,
  "partial": 39,
  "unsupported": [
   {
@@ -137,12 +137,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `BumpRtaSettingsView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:190:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:194:15",

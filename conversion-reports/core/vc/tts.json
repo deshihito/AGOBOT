@@ -2,9 +2,9 @@
  "source": "core/vc/tts.py",
  "from": "python",
  "to": "rust",
- "total": 994,
- "full": 905,
- "partial": 44,
+ "total": 1014,
+ "full": 924,
+ "partial": 46,
  "unsupported": [
   {
    "src": "core/vc/tts.py:7:0",
@@ -149,12 +149,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "core/vc/tts.py:352:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/vc/tts.py:361:39",
@@ -463,6 +457,18 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/vc/tts.py:353:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/tts.py:356:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/vc/tts.py:362:17",

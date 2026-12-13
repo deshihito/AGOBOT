@@ -13772,7 +13772,7 @@ impl TestPendingFastPath {
     pub async fn test_full_scan_prunes_terminal_ops(&mut self) {
         let mut keep = crate::core::general::circulation::worldbox_economy::PRUNE_KEEP_TERMINAL;
         wb.PRUNE_KEEP_TERMINAL = 2;
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_worldbox_economy.py:1131:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_worldbox_economy.py:1131:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

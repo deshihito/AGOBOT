@@ -6416,7 +6416,7 @@ impl KVStoreLoopBlockingTest {
             (if (false) { 1.0 } else { 0.0 }),
         );
         KVStore._write_file = spy;
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_db_health_regressions.py:44:12)
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_db_health_regressions.py:44:12)
         __td_0.exit();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
@@ -6986,7 +6986,7 @@ impl WelcomeDispatchRefreshTest {
         // UNIMPLEMENTED: function `fake_send` has unannotated parameter(s): guild, member, kind, settings_value (tests/test_db_health_regressions.py:127:12)
         let mut original_send = crate::core::support::server_assist::features::welcome::_send;
         welcome_mod._send = fake_send;
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_db_health_regressions.py:133:12)
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_db_health_regressions.py:133:12)
         __td_20.exit();
         __xlate_assert_eq(
             __XlatePyVal::Int(((sent).len() as i64) as i128),
@@ -7358,7 +7358,7 @@ impl SokunukeConcurrentJoinTest {
         );
         let mut store = GuildSettings::new(Some(kv));
         crate::core::support::guild_settings::set_store(Some(store));
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_db_health_regressions.py:240:12)
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_db_health_regressions.py:240:12)
         __td_24.exit();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

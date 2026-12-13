@@ -1427,7 +1427,7 @@ impl StateMixin {
         // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:161:8)
     }
     pub async fn _progress_loop(&self, guild_id: i64) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/music/state.py:165:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/vc/music/state.py:165:8)
     }
 }
 

@@ -27,8 +27,8 @@
   {
    "src": "core/ads.py:155:4",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (_partner_loaded_at, creatives) escape into enclosing scope"
   },
   {
    "src": "core/ads.py:180:49",

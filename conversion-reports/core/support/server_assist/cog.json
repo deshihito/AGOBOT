@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/cog.py",
  "from": "python",
  "to": "rust",
- "total": 189,
- "full": 132,
- "partial": 14,
+ "total": 216,
+ "full": 157,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/support/server_assist/cog.py:4:0",
@@ -31,12 +31,6 @@
    "reason": "module function `importlib.import_module` has no rule"
   },
   {
-   "src": "core/support/server_assist/cog.py:36:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/support/server_assist/cog.py:42:23",
    "node": "Call",
    "rule": null,
@@ -57,8 +51,8 @@
   {
    "src": "core/support/server_assist/cog.py:56:12",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (result) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/cog.py:63:4",
@@ -169,22 +163,22 @@
    "reason": "function `handle_event_refresh` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/cog.py:206:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/support/server_assist/cog.py:211:23",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/cog.py:214:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/cog.py:215:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `callback` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/cog.py:215:37",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   },
   {
    "src": "core/support/server_assist/cog.py:220:4",
@@ -309,6 +303,12 @@
    "reason": "logging % args modelled with format!"
   },
   {
+   "src": "core/support/server_assist/cog.py:39:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/support/server_assist/cog.py:40:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -339,10 +339,22 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/server_assist/cog.py:209:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/support/server_assist/cog.py:210:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/cog.py:217:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

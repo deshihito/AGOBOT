@@ -137,6 +137,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -2102,7 +2116,60 @@ impl Gomoku {
         let mut entries =
             crate::core::game::hub::game_restore::session_entries(GAME_ID.to_string());
         for (channel_id, entry) in entries.iter() {
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/gomoku/cog.py:357:12)
+            let mut restored: bool = false;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_1: Option<()> = None;
+                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                    restored = (self._restore_session(channel_id, entry)).await;
+                    None
+                })())
+                .await;
+                match __try_res_0 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_1 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_3 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger().exception(&format!(
+                                            "channel {}: 五目並べの復旧に失敗しました",
+                                            channel_id
+                                        ));
+                                        restored = false;
+                                        None
+                                    }),
+                                );
+                                match __h_res_3 {
+                                    Ok(__hr) => {
+                                        __try_ret_1 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_2 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_2 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_2 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_1 {
+                    return;
+                }
+            }
             if !(restored) {
                 crate::core::game::hub::game_restore::clear_session(
                     GAME_ID.to_string(),

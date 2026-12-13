@@ -144,6 +144,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
     let i = if idx < 0 { len + idx } else { idx };
@@ -1811,10 +1825,117 @@ impl SnsSupportMixin {
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=SNS_POLL_SECONDS)` is unsupported by default (core/support/sns.py:1286:4)
     pub async fn sns_poll(&self) {
         let mut store = crate::core::support::guild_settings::get_store();
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/sns.py:1288:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+                (store.ensure_loaded()).await;
+                None
+            })())
+            .await;
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    crate::core::support::common::__data_logger().exception(
+                                        &format!(
+                                            "{}",
+                                            "SNS通知の巡回に失敗しました（設定の読み込み）"
+                                        ),
+                                    );
+                                    return Some(());
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
         // UNIMPLEMENTED: annotated assignment `cache` has an unsupported type annotation (core/support/sns.py:1295:8)
         for guild in self.bot.guilds.into_iter().collect::<Vec<_>>() {
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/sns.py:1298:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_9: Option<()> = None;
+                let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
+                    (self._sns_poll_guild(guild, store, cache)).await;
+                    None
+                })())
+                .await;
+                match __try_res_8 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_9 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_11 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        crate::core::support::common::__data_logger().exception(
+                                            &format!(
+                                                "SNS通知の巡回に失敗しました (guild={})",
+                                                guild.id
+                                            ),
+                                        );
+                                        None
+                                    }),
+                                );
+                                match __h_res_11 {
+                                    Ok(__hr) => {
+                                        __try_ret_9 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_10 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_10 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_10 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_9 {
+                    return;
+                }
+            }
         }
     }
     // UNIMPLEMENTED: decorator `@sns_poll.before_loop` is unsupported by default (core/support/sns.py:1305:4)

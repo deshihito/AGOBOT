@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_customreplies.py",
  "from": "python",
  "to": "rust",
- "total": 745,
- "full": 657,
+ "total": 744,
+ "full": 659,
  "partial": 68,
  "unsupported": [
   {
@@ -79,18 +79,6 @@
    "reason": "method `assert_awaited_once` has no rule"
   },
   {
-   "src": "tests/test_server_assist_customreplies.py:176:64",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:177:58",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
    "src": "tests/test_server_assist_customreplies.py:192:8",
    "node": "Assign",
    "rule": "py-discord-ui",
@@ -101,12 +89,6 @@
    "node": "Assign",
    "rule": "py-discord-ui",
    "reason": "assignment to discord UI ._value attribute is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:221:62",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_server_assist_customreplies.py:230:14",

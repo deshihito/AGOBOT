@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_stats.py",
  "from": "python",
  "to": "rust",
- "total": 575,
- "full": 523,
+ "total": 577,
+ "full": 527,
  "partial": 41,
  "unsupported": [
   {
@@ -59,18 +59,6 @@
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_stats.py:207:64",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_stats.py:208:58",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [

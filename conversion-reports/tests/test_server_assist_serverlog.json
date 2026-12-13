@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_serverlog.py",
  "from": "python",
  "to": "rust",
- "total": 382,
- "full": 346,
+ "total": 384,
+ "full": 350,
  "partial": 32,
  "unsupported": [
   {
@@ -17,18 +17,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
-  },
-  {
-   "src": "tests/test_server_assist_serverlog.py:146:64",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_serverlog.py:147:58",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [

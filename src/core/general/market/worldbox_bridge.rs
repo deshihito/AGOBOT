@@ -153,6 +153,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1712,7 +1726,58 @@ impl WorldBoxMarketBridge {
             }
         }
         if (handled != 0) {
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/market/worldbox_bridge.py:173:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_1: Option<i64> = None;
+                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_0 = __xlate_catch_future((async || -> Option<i64> {
+                    (self.publish_snapshot()).await;
+                    None
+                })())
+                .await;
+                match __try_res_0 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_1 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_3 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                                        __data_logger().exception(&format!(
+                                            "{}",
+                                            "worldbox market: スナップショットの公開に失敗しました"
+                                        ));
+                                        None
+                                    }),
+                                );
+                                match __h_res_3 {
+                                    Ok(__hr) => {
+                                        __try_ret_1 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_2 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_2 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_2 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_1 {
+                    return __v;
+                }
+            }
         }
         handled
     }
@@ -1752,7 +1817,7 @@ impl WorldBoxMarketBridge {
             .get("userId")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "userId")))
             .clone() as i64);
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/market/worldbox_bridge.py:201:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (result) escape into enclosing scope (core/general/market/worldbox_bridge.py:201:8)
         let mut record: Value = serde_json::Value::Null;
         if result.get("ok") {
             record = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");

@@ -2,9 +2,9 @@
  "source": "core/vc/voicechanger/restore.py",
  "from": "python",
  "to": "rust",
- "total": 42,
- "full": 23,
- "partial": 8,
+ "total": 55,
+ "full": 36,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/vc/voicechanger/restore.py:5:0",
@@ -61,12 +61,6 @@
    "reason": "function `_save_resume_snapshot` has unannotated parameter(s): voice_channel, text_channel, user, sink"
   },
   {
-   "src": "core/vc/voicechanger/restore.py:48:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/vc/voicechanger/restore.py:58:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -121,6 +115,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:51:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

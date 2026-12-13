@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_invites.py",
  "from": "python",
  "to": "rust",
- "total": 467,
- "full": 423,
+ "total": 469,
+ "full": 427,
  "partial": 38,
  "unsupported": [
   {
@@ -29,18 +29,6 @@
    "node": "Assign",
    "rule": "py-stdlib-unittest",
    "reason": "assignment to mock attribute .side_effect with a value whose type cannot be proven is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_invites.py:159:64",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_invites.py:160:58",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [

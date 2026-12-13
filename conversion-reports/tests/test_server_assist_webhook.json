@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_webhook.py",
  "from": "python",
  "to": "rust",
- "total": 352,
- "full": 304,
+ "total": 353,
+ "full": 306,
  "partial": 33,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_webhook.py:153:58",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [

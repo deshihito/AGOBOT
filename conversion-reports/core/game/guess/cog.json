@@ -2,9 +2,9 @@
  "source": "core/game/guess/cog.py",
  "from": "python",
  "to": "rust",
- "total": 350,
- "full": 307,
- "partial": 9,
+ "total": 410,
+ "full": 366,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/guess/cog.py:55:4",
@@ -43,16 +43,22 @@
    "reason": "method `send_message` has no rule"
   },
   {
-   "src": "core/game/guess/cog.py:81:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/game/guess/cog.py:83:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/game/guess/cog.py:91:16",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+   "src": "core/game/guess/cog.py:85:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/guess/cog.py:85:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
   },
   {
    "src": "core/game/guess/cog.py:90:18",
@@ -67,12 +73,6 @@
    "reason": "method `send_message` has no rule"
   },
   {
-   "src": "core/game/guess/cog.py:95:16",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
    "src": "core/game/guess/cog.py:94:18",
    "node": "Call",
    "rule": null,
@@ -85,12 +85,6 @@
    "reason": "method `send_message` has no rule"
   },
   {
-   "src": "core/game/guess/cog.py:104:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/game/guess/cog.py:110:18",
    "node": "Call",
    "rule": null,
@@ -101,18 +95,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `send_message` has no rule"
-  },
-  {
-   "src": "core/game/guess/cog.py:122:12",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `+,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/guess/cog.py:123:12",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/guess/cog.py:130:14",
@@ -205,10 +187,28 @@
    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/game/guess/cog.py:171:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/game/guess/cog.py:173:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:173:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:173:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:172:22",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   }
  ],
  "partial_notes": [
@@ -259,6 +259,12 @@
    "node": "Function",
    "rule": "param-type-inference",
    "reason": "parameter type(s) of `play` inferred from same-module call sites/defaults: interaction: FakeInteraction"
+  },
+  {
+   "src": "core/game/guess/cog.py:182:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

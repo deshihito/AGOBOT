@@ -1771,7 +1771,7 @@ impl AutoplayMixin {
     }
     // UNIMPLEMENTED: function `_candidate_to_queue_track` has unannotated parameter(s): candidate (core/vc/music/autoplay.py:263:4)
     pub async fn _autoplay_prefetch(&self, guild_id: i64) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/music/autoplay.py:282:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/vc/music/autoplay.py:282:8)
     }
     // UNIMPLEMENTED: function `_fetch_related_tracks` has unannotated parameter(s): state (core/vc/music/autoplay.py:299:4)
     // UNIMPLEMENTED: function _extract_flat_entries: return type annotation has no Rust equivalent in v1 (core/vc/music/autoplay.py:363:4)

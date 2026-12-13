@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3423,
- "full": 3179,
- "partial": 116,
+ "total": 3496,
+ "full": 3252,
+ "partial": 118,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/luna_ai.py:45:0",
@@ -47,18 +47,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:453:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:458:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:481:8",
@@ -511,22 +499,16 @@
    "reason": "method `execute` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:996:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/luna_ai.py:997:27",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1096:61",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isascii` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:1224:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1249:51",
@@ -637,28 +619,22 @@
    "reason": "function `_seed_if_needed` has unannotated parameter(s): runtime"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1615:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:1630:4",
    "node": "Try",
    "rule": "py-try-unmodeled-exc",
    "reason": "except handler for unmodeled exception `ai_input.AttachmentInputError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1656:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/luna_ai.py:1657:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1665:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/luna_ai.py:1666:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1671:0",
@@ -673,10 +649,16 @@
    "reason": "variable(s) assigned inside `try`/`except` (_icon_bytes_cache) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1805:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/luna_ai.py:1806:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1806:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit` has no rule"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1815:29",
@@ -709,10 +691,16 @@
    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1909:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/luna_ai.py:1910:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1915:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1927:26",
@@ -1095,6 +1083,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/server_assist/features/luna_ai.py:1227:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
    "src": "core/support/server_assist/features/luna_ai.py:1236:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -1201,6 +1195,12 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1808:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1811:0",

@@ -211,6 +211,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -3907,6 +3921,22 @@ impl __XlateSelect {
     pub fn into_item(self) -> __XlateUiItem {
         __XlateUiItem::Select(self)
     }
+    // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
+    // UserSelect/MentionableSelect are sibling BaseSelect
+    // subclasses distinguished by component type value
+    // (3/8/6/5/7); none is a subclass of another.
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        let __t = self.0.borrow().type_value;
+        match __kind {
+            "Item" | "BaseSelect" => true,
+            "Select" => __t == 3,
+            "UserSelect" => __t == 5,
+            "RoleSelect" => __t == 6,
+            "MentionableSelect" => __t == 7,
+            "ChannelSelect" => __t == 8,
+            _ => false,
+        }
+    }
 }
 impl PartialEq for __XlateSelect {
     fn eq(&self, __other: &Self) -> bool {
@@ -4673,6 +4703,49 @@ impl __XlateUiItem {
     }
     pub fn into_item(self) -> __XlateUiItem {
         self
+    }
+    // isinstance against a discord.ui item class, following
+    // the discord.py 2.7.1 hierarchy (every variant is an
+    // Item; the select family splits by type value).
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        match self {
+            __XlateUiItem::Button(_) => matches!(__kind, "Button" | "Item"),
+            __XlateUiItem::Select(__s) => __s.is_ui_kind(__kind),
+            __XlateUiItem::TextInput(_) => matches!(__kind, "TextInput" | "Item"),
+            __XlateUiItem::TextDisplay(_) => {
+                matches!(__kind, "TextDisplay" | "Item")
+            }
+            __XlateUiItem::Separator(_) => matches!(__kind, "Separator" | "Item"),
+            __XlateUiItem::MediaGallery(_) => {
+                matches!(__kind, "MediaGallery" | "Item")
+            }
+            __XlateUiItem::ActionRow(_) => matches!(__kind, "ActionRow" | "Item"),
+            __XlateUiItem::Container(_) => matches!(__kind, "Container" | "Item"),
+        }
+    }
+    // Attribute presence per discord.py 2.7.1 (oracle-checked
+    // against constructed components): label only on
+    // Button/TextInput, custom_id only on
+    // Button/select-family/TextInput, placeholder only on
+    // select-family/TextInput, disabled only on
+    // Button/select-family, value/default only on TextInput,
+    // emoji only on Button; row/width/id on every item.
+    pub fn has_ui_attr(&self, __attr: &str) -> bool {
+        match __attr {
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "custom_id" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "value" | "default" => {
+                matches!(self, __XlateUiItem::TextInput(_))
+            }
+            "emoji" => matches!(self, __XlateUiItem::Button(_)),
+            "row" | "width" | "id" => true,
+            _ => false,
+        }
     }
 }
 impl PartialEq for __XlateUiItem {
@@ -5785,7 +5858,56 @@ pub fn _deepai_budget_from_catalog(
 
 pub async fn _deepai_output_budget(messages: Vec<Value>, max_tokens: i64, model: String) -> i64 {
     let mut entry = ();
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/luna_ai.py:453:4)
+    let mut models: Vec<Value> = Vec::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<i64> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 = __xlate_catch_future((async || -> Option<i64> {
+            models = (crate::core::general::ai::ai_deepai_code::fetch_models()).await;
+            None
+        })())
+        .await;
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<i64> {
+                                models = vec![];
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
     let mut bare = {
         let __s = &{
             let __v = (model).clone();
@@ -5800,13 +5922,22 @@ pub async fn _deepai_output_budget(messages: Vec<Value>, max_tokens: i64, model:
             .to_string()
     };
     entry = models
-        .into_iter()
-        .filter(|m| m.get("id") == bare)
+        .iter()
+        .cloned()
+        .filter(|m| __get(&m, "id").as_str() == Some(bare.as_str()))
         .map(|m| m)
-        .into_iter()
+        .iter()
+        .cloned()
         .next()
         .unwrap_or(());
-    _deepai_budget_from_catalog(entry, messages, max_tokens)
+    _deepai_budget_from_catalog(
+        {
+            let _ = (entry);
+            None
+        },
+        messages,
+        max_tokens,
+    )
 }
 
 pub async fn _deepai_chat_stream(messages: Vec<Value>, max_tokens: i64, model: Option<String>) {
@@ -6039,17 +6170,17 @@ pub fn _normalize_probability(raw: &Value) -> i64 {
     let mut value: i64 = 0i64;
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<i64> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 =
+        let mut __try_ret_9: Option<i64> = None;
+        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_8 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                 value = (raw as i64);
                 None
             }));
-        match __try_res_4 {
+        match __try_res_8 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_5 = __r;
+                    __try_ret_9 = __r;
                 } else {
                 }
             }
@@ -6057,32 +6188,32 @@ pub fn _normalize_probability(raw: &Value) -> i64 {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<i64> {
                                 return Some(100);
                                 None
                             },
                         ));
-                        match __h_res_7 {
+                        match __h_res_11 {
                             Ok(__hr) => {
-                                __try_ret_5 = __hr;
+                                __try_ret_9 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
+                                __try_pend_10 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_10 = Some(__payload);
                     }
                 } else {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_10 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_6 {
+        if let Some(__p) = __try_pend_10 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_5 {
+        if let Some(__v) = __try_ret_9 {
             return __v;
         }
     }
@@ -6143,9 +6274,9 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_9: Option<Value> = None;
-        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_8 =
+        let mut __try_ret_13: Option<Value> = None;
+        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_12 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                 let mut parsed = (raw_channel as i64);
                 if parsed > 0 {
@@ -6153,10 +6284,10 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
                 }
                 None
             }));
-        match __try_res_8 {
+        match __try_res_12 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_9 = __r;
+                    __try_ret_13 = __r;
                 } else {
                 }
             }
@@ -6164,7 +6295,7 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Value> {
                                 channel_id = {
                                     let _ = (());
@@ -6173,26 +6304,26 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
                                 None
                             },
                         ));
-                        match __h_res_11 {
+                        match __h_res_15 {
                             Ok(__hr) => {
-                                __try_ret_9 = __hr;
+                                __try_ret_13 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_10 = Some(__hp);
+                                __try_pend_14 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_14 = Some(__payload);
                     }
                 } else {
-                    __try_pend_10 = Some(__payload);
+                    __try_pend_14 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_10 {
+        if let Some(__p) = __try_pend_14 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_9 {
+        if let Some(__v) = __try_ret_13 {
             return __v;
         }
     }
@@ -6486,9 +6617,9 @@ pub fn _reply_prefix(message: &Value) -> String {
     let mut snippet = "";
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_13: Option<String> = None;
-        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_12 =
+        let mut __try_ret_17: Option<String> = None;
+        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_16 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
                 snippet = __xlate_slice_str(
                     &crate::core::general::ai::ai_context::_message_text(resolved),
@@ -6498,63 +6629,6 @@ pub fn _reply_prefix(message: &Value) -> String {
                 )
                 .trim()
                 .to_string();
-                None
-            }));
-        match __try_res_12 {
-            Ok(__r) => {
-                if __r.is_some() {
-                    __try_ret_13 = __r;
-                } else {
-                }
-            }
-            Err(__payload) => {
-                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                    let __exc = __exc.clone();
-                    if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<String> {
-                                snippet = "";
-                                None
-                            },
-                        ));
-                        match __h_res_15 {
-                            Ok(__hr) => {
-                                __try_ret_13 = __hr;
-                            }
-                            Err(__hp) => {
-                                __try_pend_14 = Some(__hp);
-                            }
-                        }
-                    } else {
-                        __try_pend_14 = Some(__payload);
-                    }
-                } else {
-                    __try_pend_14 = Some(__payload);
-                }
-            }
-        }
-        if let Some(__p) = __try_pend_14 {
-            std::panic::resume_unwind(__p);
-        }
-        if let Some(__v) = __try_ret_13 {
-            return __v;
-        }
-    }
-    if !(snippet).is_empty() {
-        return format!("（{}「{}」への返信）", name, snippet);
-    }
-    format!("（{}への返信）", name)
-}
-
-pub fn message_to_turn(message: &Value) -> Option<Value> {
-    let mut text: String = String::new();
-    {
-        __xlate_install_exc_hook();
-        let mut __try_ret_17: Option<Option<Value>> = None;
-        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_16 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                text = crate::core::general::ai::ai_context::_message_text(message);
                 None
             }));
         match __try_res_16 {
@@ -6569,8 +6643,8 @@ pub fn message_to_turn(message: &Value) -> Option<Value> {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<Option<Value>> {
-                                return Some({ None });
+                            || -> Option<String> {
+                                snippet = "";
                                 None
                             },
                         ));
@@ -6594,6 +6668,63 @@ pub fn message_to_turn(message: &Value) -> Option<Value> {
             std::panic::resume_unwind(__p);
         }
         if let Some(__v) = __try_ret_17 {
+            return __v;
+        }
+    }
+    if !(snippet).is_empty() {
+        return format!("（{}「{}」への返信）", name, snippet);
+    }
+    format!("（{}への返信）", name)
+}
+
+pub fn message_to_turn(message: &Value) -> Option<Value> {
+    let mut text: String = String::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_21: Option<Option<Value>> = None;
+        let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_20 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                text = crate::core::general::ai::ai_context::_message_text(message);
+                None
+            }));
+        match __try_res_20 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_21 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_23 {
+                            Ok(__hr) => {
+                                __try_ret_21 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_22 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_22 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_22 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_22 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_21 {
             return __v;
         }
     }
@@ -7329,7 +7460,59 @@ pub fn _clear_turns_sync(client: &Value, channel_id: i64) {
 }
 
 pub async fn _db_call(action: String, r#fn: &Value) -> (bool, Value) {
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/luna_ai.py:996:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_25: Option<(bool, Value)> = None;
+        let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_24 = __xlate_catch_future((async || -> Option<(bool, Value)> {
+            return Some((true, (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await));
+            None
+        })()).await;
+        match __try_res_24 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_25 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<(bool, Value)> {
+                                let exc: String = __exc.msg.clone();
+                                _log_db_error(action, exc);
+                                return Some((false, {
+                                    let _ = (());
+                                    serde_json::Value::Null
+                                }));
+                                None
+                            },
+                        ));
+                        match __h_res_27 {
+                            Ok(__hr) => {
+                                __try_ret_25 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_26 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_26 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_26 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_26 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_25 {
+            return __v;
+        }
+    }
     unreachable!();
 }
 
@@ -7494,9 +7677,9 @@ pub fn build_rag_corpus() -> Vec<Value> {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_21: Option<Vec<Value>> = None;
-        let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_20 =
+        let mut __try_ret_29: Option<Vec<Value>> = None;
+        let mut __try_pend_30: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_28 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                 use crate::core::general::action_registry::default_action_specs;
                 for spec in default_action_specs() {
@@ -7541,10 +7724,10 @@ pub fn build_rag_corpus() -> Vec<Value> {
                 }
                 None
             }));
-        match __try_res_20 {
+        match __try_res_28 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_21 = __r;
+                    __try_ret_29 = __r;
                 } else {
                 }
             }
@@ -7552,7 +7735,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_31 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<Value>> {
                                 __data_logger().warning(&format!(
                                     "{}",
@@ -7561,26 +7744,26 @@ pub fn build_rag_corpus() -> Vec<Value> {
                                 None
                             },
                         ));
-                        match __h_res_23 {
+                        match __h_res_31 {
                             Ok(__hr) => {
-                                __try_ret_21 = __hr;
+                                __try_ret_29 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_22 = Some(__hp);
+                                __try_pend_30 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_22 = Some(__payload);
+                        __try_pend_30 = Some(__payload);
                     }
                 } else {
-                    __try_pend_22 = Some(__payload);
+                    __try_pend_30 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_22 {
+        if let Some(__p) = __try_pend_30 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_21 {
+        if let Some(__v) = __try_ret_29 {
             return __v;
         }
     }
@@ -7622,7 +7805,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
 }
 
 pub fn _is_content_term(term: String) -> bool {
-    term.chars().map(|__c| __c.to_string()).any(|char| { let __cmp_24 = (*char); ("一" <= __cmp_24.as_str()) && (__cmp_24.as_str() <= "龥") } || { let __cmp_25 = (*char); ("ァ" <= __cmp_25.as_str()) && (__cmp_25.as_str() <= "ヶ") } || ((*char).isascii() && (!(*char).is_empty() && (*char).chars().all(|__c| __c.is_alphanumeric()))))
+    term.chars().map(|__c| __c.to_string()).any(|char| { let __cmp_32 = (*char); ("一" <= __cmp_32.as_str()) && (__cmp_32.as_str() <= "龥") } || { let __cmp_33 = (*char); ("ァ" <= __cmp_33.as_str()) && (__cmp_33.as_str() <= "ヶ") } || ((*char).isascii() && (!(*char).is_empty() && (*char).chars().all(|__c| __c.is_alphanumeric()))))
 }
 
 pub fn _query_terms(query: String) -> HashSet<String> {
@@ -7972,8 +8155,67 @@ pub async fn _fetch_web_search_text(prompt_text: String) -> String {
     if query.is_none() {
         return "".to_string();
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/luna_ai.py:1224:4)
-    _search_blocks(results, 1500)
+    let mut results: Vec<HashMap<String, String>> = Vec::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_35: Option<String> = None;
+        let mut __try_pend_36: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_34 = __xlate_catch_future((async || -> Option<String> {
+            results = (crate::core::general::web_search::search(
+                query.clone().unwrap(),
+                SEARCH_MAX_RESULTS,
+            ))
+            .await;
+            None
+        })())
+        .await;
+        match __try_res_34 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_35 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_37 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                let exc: String = __exc.msg.clone();
+                                __data_logger().warning(&format!(
+                                    "Luna AI の Web 検索に失敗しました: error={}: {}",
+                                    "str".to_string(),
+                                    exc
+                                ));
+                                return Some("".to_string());
+                                None
+                            },
+                        ));
+                        match __h_res_37 {
+                            Ok(__hr) => {
+                                __try_ret_35 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_36 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_36 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_36 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_36 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_35 {
+            return __v;
+        }
+    }
+    _search_blocks(&(serde_json::to_value(&(results)).unwrap()), 1500)
 }
 
 pub const _ZWSP: &str = "​";
@@ -8413,7 +8655,55 @@ pub async fn _images_supported() -> bool {
         return false;
     }
     if provider_name().as_str() == "deepai" {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/luna_ai.py:1615:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_39: Option<bool> = None;
+            let mut __try_pend_40: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_38 = __xlate_catch_future((async || -> Option<bool> {
+                (crate::core::general::ai::ai_deepai_code::fetch_models()).await;
+                None
+            })())
+            .await;
+            match __try_res_38 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_39 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_41 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                                    return Some(false);
+                                    None
+                                }),
+                            );
+                            match __h_res_41 {
+                                Ok(__hr) => {
+                                    __try_ret_39 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_40 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_40 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_40 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_40 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_39 {
+                return __v;
+            }
+        }
         return crate::core::general::ai::ai_deepai_code::supports_images(model_name());
     }
     false
@@ -8471,7 +8761,55 @@ pub fn _link_blocks(links: Vec<Value>) -> String {
 pub const LOADING_TEXT: &str = "返信を生成中です...";
 
 pub async fn _send_loading(channel: &Value) -> Option<Value> {
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/luna_ai.py:1656:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_43: Option<Option<Value>> = None;
+        let mut __try_pend_44: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_42 = __xlate_catch_future((async || -> Option<Option<Value>> {
+            return Some((channel.send(LOADING_TEXT)).await);
+            None
+        })())
+        .await;
+        match __try_res_42 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_43 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "discord.HTTPException|asyncio.TimeoutError") {
+                        let __h_res_45 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_45 {
+                            Ok(__hr) => {
+                                __try_ret_43 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_44 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_44 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_44 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_44 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_43 {
+            return __v;
+        }
+    }
     unreachable!();
 }
 
@@ -8479,7 +8817,52 @@ pub async fn _delete_loading(message: Option<Value>) {
     if message.is_none() {
         return;
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/luna_ai.py:1665:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_47: Option<()> = None;
+        let mut __try_pend_48: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_46 = __xlate_catch_future((async || -> Option<()> {
+            (message.clone().unwrap().delete()).await;
+            None
+        })())
+        .await;
+        match __try_res_46 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_47 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "discord.HTTPException|asyncio.TimeoutError") {
+                        let __h_res_49 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> { None },
+                        ));
+                        match __h_res_49 {
+                            Ok(__hr) => {
+                                __try_ret_47 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_48 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_48 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_48 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_48 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_47 {
+            return;
+        }
+    }
 }
 
 // UNIMPLEMENTED: function `_generate_and_send` has unannotated parameter(s): runtime (core/support/server_assist/features/luna_ai.py:1671:0)
@@ -8530,7 +8913,59 @@ pub async fn _ensure_webhook_avatar(webhook: &Value, avatar: Option<Vec<u8>>) {
     {
         return;
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/luna_ai.py:1805:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_51: Option<()> = None;
+        let mut __try_pend_52: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_50 = __xlate_catch_future((async || -> Option<()> {
+            (webhook.edit()).await;
+            None
+        })())
+        .await;
+        match __try_res_50 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_51 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "discord.HTTPException") {
+                        let __h_res_53 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                let exc: String = __exc.msg.clone();
+                                __data_logger().warning(&format!(
+                                    "Luna AI: webhook アバターを設定できませんでした: {}",
+                                    exc
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_53 {
+                            Ok(__hr) => {
+                                __try_ret_51 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_52 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_52 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_52 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_52 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_51 {
+            return;
+        }
+    }
 }
 
 pub fn __global__webhook_cache() -> &'static std::sync::Mutex<HashMap<i64, Value>> {
@@ -8592,9 +9027,9 @@ pub async fn _fetch_icon_bytes(url: String) -> Option<Vec<u8>> {
     let mut data: Option<Vec<u8>> = { None };
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_27: Option<Option<Vec<u8>>> = None;
-        let mut __try_pend_28: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_26 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+        let mut __try_ret_55: Option<Option<Vec<u8>>> = None;
+        let mut __try_pend_56: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_54 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<Option<Vec<u8>>> {
                 let mut timeout =
                     __XlateClientTimeout::new(Some(10 as f64), None, None, None, 5.0f64);
@@ -8602,10 +9037,10 @@ pub async fn _fetch_icon_bytes(url: String) -> Option<Vec<u8>> {
                 None
             },
         ));
-        match __try_res_26 {
+        match __try_res_54 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_27 = __r;
+                    __try_ret_55 = __r;
                 } else {
                 }
             }
@@ -8613,7 +9048,7 @@ pub async fn _fetch_icon_bytes(url: String) -> Option<Vec<u8>> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "aiohttp.ClientError|asyncio.TimeoutError") {
-                        let __h_res_29 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_57 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Vec<u8>>> {
                                 data = {
                                     let _ = (());
@@ -8622,26 +9057,26 @@ pub async fn _fetch_icon_bytes(url: String) -> Option<Vec<u8>> {
                                 None
                             },
                         ));
-                        match __h_res_29 {
+                        match __h_res_57 {
                             Ok(__hr) => {
-                                __try_ret_27 = __hr;
+                                __try_ret_55 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_28 = Some(__hp);
+                                __try_pend_56 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_28 = Some(__payload);
+                        __try_pend_56 = Some(__payload);
                     }
                 } else {
-                    __try_pend_28 = Some(__payload);
+                    __try_pend_56 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_28 {
+        if let Some(__p) = __try_pend_56 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_27 {
+        if let Some(__v) = __try_ret_55 {
             return __v;
         }
     }
@@ -8728,7 +9163,56 @@ pub async fn _send_reply(
         if (index != 0) {
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         }
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/luna_ai.py:1909:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_59: Option<()> = None;
+            let mut __try_pend_60: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_58 = __xlate_catch_future((async || -> Option<()> {
+                (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+                None
+            })())
+            .await;
+            match __try_res_58 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_59 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "discord.NotFound") {
+                            let __h_res_61 = __xlate_catch_future((async || -> Option<()> {
+                                _evict_webhook(channel);
+                                webhook = (_get_or_create_webhook(channel, avatar)).await;
+                                (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+                                None
+                            })())
+                            .await;
+                            match __h_res_61 {
+                                Ok(__hr) => {
+                                    __try_ret_59 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_60 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_60 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_60 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_60 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_59 {
+                return;
+            }
+        }
     }
 }
 
@@ -8780,7 +9264,7 @@ impl LunaCustomModal {
             }
         };
         __this.__base = {
-            let __ui_30 = Some(
+            let __ui_62 = Some(
                 if __truthy(&(custom)) {
                     "カスタム人格を編集"
                 } else {
@@ -8788,7 +9272,7 @@ impl LunaCustomModal {
                 }
                 .to_string(),
             );
-            __XlateModal::new(__ui_30, None, None)
+            __XlateModal::new(__ui_62, None, None)
         };
         __this.view_ref = view.clone();
         __this.name_input =
@@ -8874,12 +9358,12 @@ impl LunaCustomButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_42 = Some("カスタム人格".to_string());
-            let __ui_43 = Some(__XlatePartialEmoji::from_str("🎭".to_string()));
-            let __ui_44 = 2i64;
-            let __ui_45 = Some(2);
+            let __ui_74 = Some("カスタム人格".to_string());
+            let __ui_75 = Some(__XlatePartialEmoji::from_str("🎭".to_string()));
+            let __ui_76 = 2i64;
+            let __ui_77 = Some(2);
             __XlateButton::new(
-                __ui_44, __ui_42, false, None, None, __ui_43, __ui_45, None, None,
+                __ui_76, __ui_74, false, None, None, __ui_75, __ui_77, None, None,
             )
         };
         __this
@@ -8965,13 +9449,13 @@ impl LunaCustomDeleteButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_46 = Some("カスタム削除".to_string());
-            let __ui_47 = Some(__XlatePartialEmoji::from_str("🗑️".to_string()));
-            let __ui_48 = 4i64;
-            let __ui_49 = Some(2);
-            let __ui_50 = disabled;
+            let __ui_78 = Some("カスタム削除".to_string());
+            let __ui_79 = Some(__XlatePartialEmoji::from_str("🗑️".to_string()));
+            let __ui_80 = 4i64;
+            let __ui_81 = Some(2);
+            let __ui_82 = disabled;
             __XlateButton::new(
-                __ui_48, __ui_46, __ui_50, None, None, __ui_47, __ui_49, None, None,
+                __ui_80, __ui_78, __ui_82, None, None, __ui_79, __ui_81, None, None,
             )
         };
         __this
@@ -9057,12 +9541,12 @@ impl LunaResetButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_51 = Some("会話リセット".to_string());
-            let __ui_52 = Some(__XlatePartialEmoji::from_str("🧹".to_string()));
-            let __ui_53 = 2i64;
-            let __ui_54 = Some(1);
+            let __ui_83 = Some("会話リセット".to_string());
+            let __ui_84 = Some(__XlatePartialEmoji::from_str("🧹".to_string()));
+            let __ui_85 = 2i64;
+            let __ui_86 = Some(1);
             __XlateButton::new(
-                __ui_53, __ui_51, false, None, None, __ui_52, __ui_54, None, None,
+                __ui_85, __ui_83, false, None, None, __ui_84, __ui_86, None, None,
             )
         };
         __this
@@ -9198,21 +9682,21 @@ impl LunaProbabilitySelect {
         })
         .collect::<Vec<_>>();
         __this.__base = {
-            let __ui_55 = Some(format!("返信確率を選ぶ（現在 {}%）", current));
-            let __ui_56 = options.clone();
-            let __ui_57 = Some(3);
+            let __ui_87 = Some(format!("返信確率を選ぶ（現在 {}%）", current));
+            let __ui_88 = options.clone();
+            let __ui_89 = Some(3);
             __XlateSelect::new(
                 3i64,
                 None,
-                __ui_55,
+                __ui_87,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_56,
+                __ui_88,
                 Vec::new(),
                 Vec::new(),
-                __ui_57,
+                __ui_89,
                 None,
             )
         };

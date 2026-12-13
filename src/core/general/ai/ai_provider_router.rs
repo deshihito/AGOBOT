@@ -140,6 +140,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_parse_float(s: &str) -> f64 {
     match s.trim().parse::<f64>() {
         Ok(v) => v,
@@ -1734,10 +1748,65 @@ pub async fn fetch_numes_models() -> Vec<Value> {
 }
 
 pub async fn _ensure_numes_free_model(model: String) {
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_provider_router.py:201:4)
+    let mut catalog: Vec<Value> = Vec::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<()> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+            catalog = (fetch_numes_models()).await;
+            None
+        })())
+        .await;
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                let exc: String = __exc.msg.clone();
+                                __xlate_raise("ModelNotAllowedError|RuntimeError|Exception", format!("{}", "Numesのモデル一覧を確認できないため、実行できませんでした。しばらくしてから再試行してください。"));
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return;
+        }
+    }
     if !catalog
-        .into_iter()
-        .map(|item| item["id"])
+        .iter()
+        .map(|item| {
+            (*item)
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                .clone()
+        })
         .collect::<std::collections::HashSet<_>>()
         .contains(&model)
     {
@@ -1970,9 +2039,9 @@ pub fn _retry_after(value: Option<String>) -> f64 {
     let mut seconds: f64 = 0.0f64;
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<f64> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
+        let mut __try_ret_5: Option<f64> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<f64> {
                 seconds = if value.is_some() {
                     __xlate_parse_float(&value.clone().unwrap())
@@ -1981,10 +2050,10 @@ pub fn _retry_after(value: Option<String>) -> f64 {
                 };
                 None
             }));
-        match __try_res_0 {
+        match __try_res_4 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_5 = __r;
                 } else {
                 }
             }
@@ -1992,32 +2061,32 @@ pub fn _retry_after(value: Option<String>) -> f64 {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<f64> {
                                 seconds = ((COOLDOWN_SECONDS) as f64);
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_7 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_5 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_6 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_6 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_6 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_6 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_5 {
             return __v;
         }
     }
@@ -2130,7 +2199,7 @@ pub async fn chat(messages: Vec<Value>, max_tokens: i64) -> Answer {
         if remaining <= 0.0 {
             break;
         }
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_provider_router.py:335:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (text) escape into enclosing scope (core/general/ai/ai_provider_router.py:335:8)
     }
     __xlate_raise(
         "RuntimeError",

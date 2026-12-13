@@ -138,6 +138,28 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -2549,28 +2571,35 @@ pub async fn _read_link(session: ClientSession, url: String) -> LinkResult {
         { None },
         false,
     );
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_context.py:264:4)
-    result
-}
-
-pub fn _pdf_text(data: Vec<u8>) -> String {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_9: Option<String> = None;
+        let mut __try_ret_9: Option<LinkResult> = None;
         let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_8 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                // UNIMPLEMENTED: import `pypdf` has no Rust mapping (core/general/ai/ai_context.py:296:8)
-                return Some(_normalize(
-                    (PdfReader(__XlateBytesIO::new(data))
-                        .pages
-                        .into_iter()
-                        .map(|page| page.extract_text() || !("").is_empty()))
-                    .collect::<Vec<_>>()
-                    .join("\n"),
-                ));
-                None
-            }));
+        let __try_res_8 = __xlate_catch_future((async || -> Option<LinkResult> {
+            let (mut final_url, mut ctype, mut body, mut charset, mut truncated) = (_download(session, url)).await;
+            result.final_url = final_url.clone();
+            if ctype.as_str() == "application/pdf" || __xlate_index(&{ let __m = 1; if __m < 0 { final_url.to_lowercase().split(&"?").map(|__s| __s.to_string()).collect::<Vec<String>>() } else { final_url.to_lowercase().splitn((__m + 1) as usize, &"?").map(|__s| __s.to_string()).collect::<Vec<String>>() } }, 0 as i64).ends_with(&".pdf") {
+                if truncated {
+                    __xlate_raise("LinkFetchError|Exception|Exception", format!("{}", "PDFが大きすぎます（2MBまで）。"));
+                }
+                result.text = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            } else if ctype.starts_with(&"text/html") || ctype.as_str() == "application/xhtml+xml" || !(!(ctype).is_empty()) {
+                let __unpack_11 = _html_to_text(_decode(body, charset));
+                result.title = __unpack_11.0;
+                result.text = __unpack_11.1;
+            } else if ctype.starts_with(&"text/") || __data_TEXT_TYPES().contains(&ctype) {
+                result.text = _normalize(_decode(body, charset));
+            } else if ctype.starts_with(&"image/") {
+                __xlate_raise("LinkFetchError|Exception|Exception", format!("{}", "画像リンクは読み込めません（画像は添付してください）。"));
+            } else {
+                __xlate_raise("LinkFetchError|Exception|Exception", format!("{}", format!("未対応の形式です（{}）。", { let __v = (ctype).clone(); if !(__v).is_empty() { __v } else { "不明".to_string() } })));
+            }
+            if !(!(result.text).is_empty()) {
+                __xlate_raise("LinkFetchError|Exception|Exception", format!("{}", "本文を取得できませんでした（JavaScript描画のページ等）。"));
+            }
+            result.truncated = truncated;
+            None
+        })()).await;
         match __try_res_8 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -2581,18 +2610,67 @@ pub fn _pdf_text(data: Vec<u8>) -> String {
             Err(__payload) => {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
-                    if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<String> {
+                    if __xlate_exc_matches(&__exc, "LinkFetchError") {
+                        let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<LinkResult> {
                                 let exc: String = __exc.msg.clone();
-                                __xlate_raise(
-                                    "LinkFetchError|Exception|Exception",
-                                    format!("{}", "PDFからテキストを読み取れませんでした。"),
-                                );
+                                result.error = Some(format!("{}", exc));
                                 None
                             },
                         ));
-                        match __h_res_11 {
+                        match __h_res_12 {
+                            Ok(__hr) => {
+                                __try_ret_9 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_10 = Some(__hp);
+                            }
+                        }
+                    } else if __xlate_exc_matches(&__exc, "asyncio.TimeoutError") {
+                        let __h_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<LinkResult> {
+                                result.error = Some(format!(
+                                    "{}秒以内に応答がありませんでした。",
+                                    FETCH_TIMEOUT_SECONDS
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_13 {
+                            Ok(__hr) => {
+                                __try_ret_9 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_10 = Some(__hp);
+                            }
+                        }
+                    } else if __xlate_exc_matches(&__exc, "aiohttp.ClientError") {
+                        let __h_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<LinkResult> {
+                                let exc: String = __exc.msg.clone();
+                                result.error =
+                                    Some(format!("接続に失敗しました（{}）。", "str".to_string()));
+                                None
+                            },
+                        ));
+                        match __h_res_14 {
+                            Ok(__hr) => {
+                                __try_ret_9 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_10 = Some(__hp);
+                            }
+                        }
+                    } else if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<LinkResult> {
+                                __data_logger().exception(&format!("link read failed: {}", url));
+                                result.error =
+                                    Some("読み込み中にエラーが発生しました。".to_string());
+                                None
+                            },
+                        ));
+                        match __h_res_15 {
                             Ok(__hr) => {
                                 __try_ret_9 = __hr;
                             }
@@ -2612,6 +2690,71 @@ pub fn _pdf_text(data: Vec<u8>) -> String {
             std::panic::resume_unwind(__p);
         }
         if let Some(__v) = __try_ret_9 {
+            return __v;
+        }
+    }
+    result
+}
+
+pub fn _pdf_text(data: Vec<u8>) -> String {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_17: Option<String> = None;
+        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_16 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                // UNIMPLEMENTED: import `pypdf` has no Rust mapping (core/general/ai/ai_context.py:296:8)
+                return Some(_normalize(
+                    (PdfReader(__XlateBytesIO::new(data))
+                        .pages
+                        .into_iter()
+                        .map(|page| page.extract_text() || !("").is_empty()))
+                    .collect::<Vec<_>>()
+                    .join("\n"),
+                ));
+                None
+            }));
+        match __try_res_16 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_17 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                let exc: String = __exc.msg.clone();
+                                __xlate_raise(
+                                    "LinkFetchError|Exception|Exception",
+                                    format!("{}", "PDFからテキストを読み取れませんでした。"),
+                                );
+                                None
+                            },
+                        ));
+                        match __h_res_19 {
+                            Ok(__hr) => {
+                                __try_ret_17 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_18 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_18 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_18 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_17 {
             return __v;
         }
     }
@@ -2735,7 +2878,55 @@ pub async fn _referenced_message(ctx: &Value) -> Option<Value> {
         return resolved;
     }
     if r#ref.message_id {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_context.py:374:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_21: Option<Option<Value>> = None;
+            let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_20 = __xlate_catch_future((async || -> Option<Option<Value>> {
+                return Some((ctx.channel.fetch_message(r#ref.message_id)).await);
+                None
+            })())
+            .await;
+            match __try_res_20 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_21 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_23 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                                    return Some({ None });
+                                    None
+                                }),
+                            );
+                            match __h_res_23 {
+                                Ok(__hr) => {
+                                    __try_ret_21 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_22 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_22 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_22 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_22 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_21 {
+                return __v;
+            }
+        }
     }
     {
         None

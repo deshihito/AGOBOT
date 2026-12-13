@@ -167,6 +167,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1613,7 +1627,65 @@ pub async fn write_snapshot(
         }
     };
     (store.set(SNAPSHOT_KEY.to_string(), &(snapshot), true)).await;
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/bot_status/snapshot.py:207:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_25: Option<Value> = None;
+        let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_24 = __xlate_catch_future((async || -> Option<Value> {
+            let mut previous = (store.load_one(HISTORY_KEY.to_string())).await;
+            let mut history = build_history(
+                &(previous),
+                &(snapshot),
+                &(serde_json::to_value(&(collect_cmd_hours())).unwrap()),
+                { None },
+            );
+            (store.set(HISTORY_KEY.to_string(), &(history), true)).await;
+            None
+        })())
+        .await;
+        match __try_res_24 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_25 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                __data_logger().exception(&format!(
+                                    "{}",
+                                    "サービスステータスの履歴書き出しに失敗しました"
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_27 {
+                            Ok(__hr) => {
+                                __try_ret_25 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_26 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_26 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_26 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_26 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_25 {
+            return __v;
+        }
+    }
     snapshot
 }
 

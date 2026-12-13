@@ -2,9 +2,9 @@
  "source": "core/support/errorhandler/cog.py",
  "from": "python",
  "to": "rust",
- "total": 419,
- "full": 370,
- "partial": 7,
+ "total": 426,
+ "full": 376,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/support/errorhandler/cog.py:17:0",
@@ -247,10 +247,10 @@
    "reason": "method `error` has no rule"
   },
   {
-   "src": "core/support/errorhandler/cog.py:195:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/errorhandler/cog.py:196:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
   },
   {
    "src": "core/support/errorhandler/cog.py:201:4",
@@ -301,6 +301,12 @@
    "node": "Function",
    "rule": "param-type-inference",
    "reason": "parameter type(s) of `prefix_has_local_handler` inferred from same-module call sites/defaults: ctx: __XlateContext"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:198:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

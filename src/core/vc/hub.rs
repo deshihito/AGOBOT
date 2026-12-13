@@ -120,6 +120,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1255,7 +1269,107 @@ impl VoiceHub {
             return { None };
         }
         let mut extension = format!("cogs.{}", module_name);
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/hub.py:79:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<Option<Value>> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = __xlate_catch_future((async || -> Option<Option<Value>> {
+                (todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported"))
+                    .await;
+                None
+            })())
+            .await;
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                        let __else_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                __data_logger()
+                                    .info(&format!("拡張 {} を遅延ロードしました", extension));
+                                None
+                            },
+                        ));
+                        match __else_res_3 {
+                            Ok(__er) => {
+                                __try_ret_1 = __er;
+                            }
+                            Err(__ep) => {
+                                __try_pend_2 = Some(__ep);
+                            }
+                        }
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "commands.ExtensionAlreadyLoaded") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<Value>> {
+                                    __data_logger().warning(&format!(
+                                        "{} は読み込み済みですが Cog {} が見つかりません",
+                                        extension,
+                                        COGS.iter()
+                                            .find(|(__k, _)| *__k == key)
+                                            .map(|(_, __v)| *__v)
+                                            .unwrap_or_else(|| __xlate_raise(
+                                                "KeyError",
+                                                format!("{:?}", key)
+                                            ))
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<Value>> {
+                                    __data_logger().exception(&format!(
+                                        "拡張 {} の読み込みに失敗しました（Cog: {}）",
+                                        extension,
+                                        COGS.iter()
+                                            .find(|(__k, _)| *__k == key)
+                                            .map(|(_, __v)| *__v)
+                                            .unwrap_or_else(|| __xlate_raise(
+                                                "KeyError",
+                                                format!("{:?}", key)
+                                            ))
+                                    ));
+                                    return Some({ None });
+                                    None
+                                },
+                            ));
+                            match __h_res_5 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
         self.bot.get_cog_meta(
             COGS.iter()
                 .find(|(__k, _)| *__k == key)
@@ -1273,7 +1387,62 @@ impl VoiceHub {
     // UNIMPLEMENTED: function `voice_global_rooms` has unannotated parameter(s): interaction (core/vc/hub.py:220:4)
     pub async fn vc(&self, interaction: __XlateInteraction) {
         let mut deferred = true;
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/hub.py:264:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_7: Option<()> = None;
+            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_6 = __xlate_catch_future((async || -> Option<()> {
+                (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported")
+                    .defer())
+                .await;
+                None
+            })())
+            .await;
+            match __try_res_6 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_7 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "discord.NotFound") {
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let exc: String = __exc.msg.clone();
+                                    if exc.code != 10062 {
+                                        __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                    }
+                                    deferred = false;
+                                    __data_logger().warning(&format!("/vc の応答が期限切れでした。パネルを通常メッセージで出します（ユーザー {}）", todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id));
+                                    None
+                                },
+                            ));
+                            match __h_res_9 {
+                                Ok(__hr) => {
+                                    __try_ret_7 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_8 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_8 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_8 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_8 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_7 {
+                return;
+            }
+        }
         let mut history_specs = vec![];
         if todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported").is_some() {
             // project import `core.support` resolved via crate::

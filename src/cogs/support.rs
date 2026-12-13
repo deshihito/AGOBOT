@@ -1013,7 +1013,7 @@ pub async fn setup(bot: __XlateBot) {
         ]
         .into_iter()
     } {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (cogs/support.py:358:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_module) escape into enclosing scope (cogs/support.py:358:8)
     }
 }
 

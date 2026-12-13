@@ -124,6 +124,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -1388,7 +1402,58 @@ impl VoiceTriggerCog {
         if !(VOICE_TRIGGER_AVAILABLE) {
             return;
         }
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/trigger.py:117:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                __data_logger().info(&format!("{}", "EnCodec モデルをウォームアップしました"));
+                None
+            })()).await;
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "EnCodec モデルのウォームアップに失敗"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
     }
     pub fn _guild_dir(&self, guild_id: i64) -> PathBuf {
         let mut path = __data_VOICE_TRIGGER_DIR().join(&format!("{}", guild_id));
@@ -1416,9 +1481,9 @@ impl VoiceTriggerCog {
         let mut entries: Vec<PathBuf> = Vec::new();
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<()> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     entries = std::fs::read_dir(&__data_VOICE_TRIGGER_DIR())
                         .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
@@ -1429,10 +1494,10 @@ impl VoiceTriggerCog {
                         .collect::<Vec<_>>();
                     None
                 }));
-            match __try_res_0 {
+            match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_5 = __r;
                     } else {
                     }
                 }
@@ -1440,7 +1505,7 @@ impl VoiceTriggerCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "OSError") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
@@ -1450,26 +1515,26 @@ impl VoiceTriggerCog {
                                     None
                                 },
                             ));
-                            match __h_res_3 {
+                            match __h_res_7 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_5 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_6 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_6 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_6 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_6 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_5 {
                 return;
             }
         }
@@ -1482,9 +1547,9 @@ impl VoiceTriggerCog {
             if meta_path.exists() {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_5: Option<()> = None;
-                    let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_4 =
+                    let mut __try_ret_9: Option<()> = None;
+                    let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_8 =
                         std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                             self.triggers.insert(
                                 guild_id,
@@ -1495,10 +1560,10 @@ impl VoiceTriggerCog {
                             );
                             None
                         }));
-                    match __try_res_4 {
+                    match __try_res_8 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_5 = __r;
+                                __try_ret_9 = __r;
                             } else {
                             }
                         }
@@ -1506,7 +1571,7 @@ impl VoiceTriggerCog {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_7 = std::panic::catch_unwind(
+                                    let __h_res_11 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<()> {
                                             __data_logger().exception(&format!(
                                                 "トリガー設定の読み込みに失敗 (guild={})",
@@ -1515,26 +1580,26 @@ impl VoiceTriggerCog {
                                             None
                                         }),
                                     );
-                                    match __h_res_7 {
+                                    match __h_res_11 {
                                         Ok(__hr) => {
-                                            __try_ret_5 = __hr;
+                                            __try_ret_9 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_6 = Some(__hp);
+                                            __try_pend_10 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_6 = Some(__payload);
+                                    __try_pend_10 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_6 = Some(__payload);
+                                __try_pend_10 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_6 {
+                    if let Some(__p) = __try_pend_10 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_5 {
+                    if let Some(__v) = __try_ret_9 {
                         return;
                     }
                 }

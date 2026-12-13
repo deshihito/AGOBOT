@@ -2,16 +2,10 @@
  "source": "tests/test_garden.py",
  "from": "python",
  "to": "rust",
- "total": 1003,
- "full": 976,
+ "total": 1000,
+ "full": 974,
  "partial": 23,
  "unsupported": [
-  {
-   "src": "tests/test_garden.py:214:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
   {
    "src": "tests/test_garden.py:259:8",
    "node": "Assign",

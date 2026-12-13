@@ -22,7 +22,7 @@
    "src": "tests/test_db_health_regressions.py:44:12",
    "node": "Try",
    "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
   },
   {
    "src": "tests/test_db_health_regressions.py:48:8",
@@ -82,7 +82,7 @@
    "src": "tests/test_db_health_regressions.py:133:12",
    "node": "Try",
    "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
   },
   {
    "src": "tests/test_db_health_regressions.py:142:8",
@@ -190,7 +190,7 @@
    "src": "tests/test_db_health_regressions.py:240:12",
    "node": "Try",
    "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
   },
   {
    "src": "tests/test_db_health_regressions.py:257:8",

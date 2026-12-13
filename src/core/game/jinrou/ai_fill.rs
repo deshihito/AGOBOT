@@ -18,6 +18,25 @@
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __pypow_i64(__a: i64, __b: u32) -> i64 {
     match __a.checked_pow(__b) {
         Some(__v) => __v,
@@ -143,6 +162,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
 }
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
@@ -1140,43 +1173,17 @@ pub fn _global_semaphore() -> Semaphore {
 }
 
 pub async fn _pick_model() -> Option<String> {
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/jinrou/ai_fill.py:270:4)
-    let mut ids = models
-        .into_iter()
-        .filter(|m| m.get("id"))
-        .map(|m| format!("{}", m.get("id") || !("").is_empty()))
-        .collect::<Vec<_>>();
-    for model_id in ids {
-        if model_id.contains(_PREFERRED_MODEL_HINT) {
-            return Some(model_id);
-        }
-    }
-    if !(ids).is_empty() {
-        Some(__xlate_index(&ids, 0 as i64))
-    } else {
-        {
-            let _ = (());
-            None
-        }
-    }
-}
-
-pub async fn _chat(messages: Vec<Value>) -> Option<String> {
-    let mut model = (_pick_model()).await;
-    if !((model).as_ref().is_some_and(|__x| !__x.is_empty())) {
-        return { None };
-    }
+    let mut models: Vec<Value> = Vec::new();
     {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<Option<String>> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-            || -> Option<Option<String>> {
-                // project import `core.general.ai` resolved via crate::
-                // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/game/jinrou/ai_fill.py:291:8)
-                None
-            },
-        ));
+        let __try_res_0 = __xlate_catch_future((async || -> Option<Option<String>> {
+            // project import `core.general.ai` resolved via crate::
+            models = (crate::core::general::ai::ai_deepai_code::fetch_models()).await;
+            None
+        })())
+        .await;
         match __try_res_0 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -1190,9 +1197,9 @@ pub async fn _chat(messages: Vec<Value>) -> Option<String> {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<String>> {
-                                __data_logger().info(&format!(
+                                __data_logger().debug(&format!(
                                     "{}",
-                                    "人狼AI: 生成の呼び出しに失敗したため定型処理に落とします"
+                                    "人狼AI: モデル一覧の取得に失敗しました"
                                 ));
                                 return Some({ None });
                                 None
@@ -1218,6 +1225,95 @@ pub async fn _chat(messages: Vec<Value>) -> Option<String> {
             std::panic::resume_unwind(__p);
         }
         if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    let mut ids = models
+        .iter()
+        .filter(|m| __truthy(&(__get(&(**m), "id"))))
+        .map(|m| {
+            __str_of(&{
+                let __v = (__get(&(*m), "id")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::String(("").to_string())
+                }
+            })
+        })
+        .collect::<Vec<_>>();
+    for model_id in ids {
+        if model_id.contains(_PREFERRED_MODEL_HINT) {
+            return Some(model_id);
+        }
+    }
+    if !(ids).is_empty() {
+        Some(__xlate_index(&ids, 0 as i64))
+    } else {
+        {
+            let _ = (());
+            None
+        }
+    }
+}
+
+pub async fn _chat(messages: Vec<Value>) -> Option<String> {
+    let mut model = (_pick_model()).await;
+    if !((model).as_ref().is_some_and(|__x| !__x.is_empty())) {
+        return { None };
+    }
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<Option<String>> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<Option<String>> {
+                // project import `core.general.ai` resolved via crate::
+                // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/game/jinrou/ai_fill.py:291:8)
+                None
+            },
+        ));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<String>> {
+                                __data_logger().info(&format!(
+                                    "{}",
+                                    "人狼AI: 生成の呼び出しに失敗したため定型処理に落とします"
+                                ));
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
             return __v;
         }
     }

@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/leveling.py",
  "from": "python",
  "to": "rust",
- "total": 272,
- "full": 247,
- "partial": 15,
+ "total": 289,
+ "full": 260,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/leveling.py:13:0",
@@ -37,10 +37,16 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/leveling.py:77:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/leveling.py:78:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/leveling.py:78:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_roles` has no rule"
   },
   {
    "src": "core/support/server_assist/features/leveling.py:124:4",
@@ -121,6 +127,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/leveling.py:80:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/support/server_assist/features/leveling.py:98:30",

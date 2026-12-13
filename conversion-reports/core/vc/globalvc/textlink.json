@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/textlink.py",
  "from": "python",
  "to": "rust",
- "total": 114,
- "full": 79,
- "partial": 22,
+ "total": 124,
+ "full": 87,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/vc/globalvc/textlink.py:2:0",
@@ -73,10 +73,16 @@
    "reason": "method `remove` has no rule"
   },
   {
-   "src": "core/vc/globalvc/textlink.py:144:16",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/vc/globalvc/textlink.py:145:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:145:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
    "src": "core/vc/globalvc/textlink.py:24:4",
@@ -205,6 +211,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:147:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

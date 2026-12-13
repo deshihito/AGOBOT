@@ -93,14 +93,14 @@
   {
    "src": "core/vc/rec/deliver.py:148:8",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope"
   },
   {
    "src": "core/vc/rec/deliver.py:163:8",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (stderr, stdout) escape into enclosing scope"
   },
   {
    "src": "core/vc/rec/deliver.py:173:16",

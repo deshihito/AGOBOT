@@ -177,6 +177,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -2492,6 +2506,22 @@ impl __XlateSelect {
     pub fn into_item(self) -> __XlateUiItem {
         __XlateUiItem::Select(self)
     }
+    // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
+    // UserSelect/MentionableSelect are sibling BaseSelect
+    // subclasses distinguished by component type value
+    // (3/8/6/5/7); none is a subclass of another.
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        let __t = self.0.borrow().type_value;
+        match __kind {
+            "Item" | "BaseSelect" => true,
+            "Select" => __t == 3,
+            "UserSelect" => __t == 5,
+            "RoleSelect" => __t == 6,
+            "MentionableSelect" => __t == 7,
+            "ChannelSelect" => __t == 8,
+            _ => false,
+        }
+    }
 }
 impl PartialEq for __XlateSelect {
     fn eq(&self, __other: &Self) -> bool {
@@ -3258,6 +3288,49 @@ impl __XlateUiItem {
     }
     pub fn into_item(self) -> __XlateUiItem {
         self
+    }
+    // isinstance against a discord.ui item class, following
+    // the discord.py 2.7.1 hierarchy (every variant is an
+    // Item; the select family splits by type value).
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        match self {
+            __XlateUiItem::Button(_) => matches!(__kind, "Button" | "Item"),
+            __XlateUiItem::Select(__s) => __s.is_ui_kind(__kind),
+            __XlateUiItem::TextInput(_) => matches!(__kind, "TextInput" | "Item"),
+            __XlateUiItem::TextDisplay(_) => {
+                matches!(__kind, "TextDisplay" | "Item")
+            }
+            __XlateUiItem::Separator(_) => matches!(__kind, "Separator" | "Item"),
+            __XlateUiItem::MediaGallery(_) => {
+                matches!(__kind, "MediaGallery" | "Item")
+            }
+            __XlateUiItem::ActionRow(_) => matches!(__kind, "ActionRow" | "Item"),
+            __XlateUiItem::Container(_) => matches!(__kind, "Container" | "Item"),
+        }
+    }
+    // Attribute presence per discord.py 2.7.1 (oracle-checked
+    // against constructed components): label only on
+    // Button/TextInput, custom_id only on
+    // Button/select-family/TextInput, placeholder only on
+    // select-family/TextInput, disabled only on
+    // Button/select-family, value/default only on TextInput,
+    // emoji only on Button; row/width/id on every item.
+    pub fn has_ui_attr(&self, __attr: &str) -> bool {
+        match __attr {
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "custom_id" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "value" | "default" => {
+                matches!(self, __XlateUiItem::TextInput(_))
+            }
+            "emoji" => matches!(self, __XlateUiItem::Button(_)),
+            "row" | "width" | "id" => true,
+            _ => false,
+        }
     }
 }
 impl PartialEq for __XlateUiItem {
@@ -4232,7 +4305,64 @@ pub async fn _grant_role(guild: &Value, author: &Value, role_id: &Value) {
             }
         }
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/customreplies.py:177:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<()> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+            (author.add_roles(role)).await;
+            None
+        })())
+        .await;
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(
+                        &__exc,
+                        "discord.Forbidden|discord.HTTPException|AttributeError",
+                    ) {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!(
+                                    "カスタム返信のロール付与に失敗しました: guild={}",
+                                    guild
+                                        .get("id")
+                                        .cloned()
+                                        .unwrap_or(serde_json::to_value(&(())).unwrap())
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return;
+        }
+    }
 }
 
 pub async fn _add_reaction(message: &Value, reaction: &Value) {
@@ -4249,7 +4379,67 @@ pub async fn _add_reaction(message: &Value, reaction: &Value) {
     }) {
         return;
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/customreplies.py:190:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_9: Option<()> = None;
+        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
+            (add_reaction(reaction)).await;
+            None
+        })())
+        .await;
+        match __try_res_8 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_9 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(
+                        &__exc,
+                        "discord.Forbidden|discord.HTTPException|AttributeError",
+                    ) {
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!(
+                                    "カスタム返信のリアクション付与に失敗しました: guild={}",
+                                    {
+                                        let _ = &message
+                                            .get("guild")
+                                            .cloned()
+                                            .unwrap_or(serde_json::to_value(&(())).unwrap());
+                                        ()
+                                    }
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_11 {
+                            Ok(__hr) => {
+                                __try_ret_9 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_10 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_10 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_10 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_9 {
+            return;
+        }
+    }
 }
 
 pub async fn on_message(cog: &Value, message: &Value) {
@@ -4354,7 +4544,97 @@ pub async fn on_message(cog: &Value, message: &Value) {
     );
     (_grant_role(guild, author, __get(&reply.clone().unwrap(), "role_id"))).await;
     (_add_reaction(message, __get(&reply.clone().unwrap(), "reaction"))).await;
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/customreplies.py:224:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_13: Option<()> = None;
+        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_12 = __xlate_catch_future((async || -> Option<()> {
+            (message.reply(response)).await;
+            None
+        })())
+        .await;
+        match __try_res_12 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_13 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(
+                        &__exc,
+                        "discord.Forbidden|discord.HTTPException|AttributeError",
+                    ) {
+                        let __h_res_15 = __xlate_catch_future((async || -> Option<()> {
+                            {
+                                __xlate_install_exc_hook();
+                                let mut __try_ret_17: Option<()> = None;
+                                let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+                                let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
+                                    (message.channel.send(response)).await;
+                                    None
+                                })()).await;
+                                match __try_res_16 {
+                                    Ok(__r) => {
+                                        if __r.is_some() {
+                                            __try_ret_17 = __r;
+                                        } else {
+                                        }
+                                    }
+                                    Err(__payload) => {
+                                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                            let __exc = __exc.clone();
+                                            if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
+                                                let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                                    __data_logger().debug(&format!("カスタム返信を送信できませんでした: guild={}", guild.id));
+                                                    None
+                                                }));
+                                                match __h_res_19 {
+                                                    Ok(__hr) => { __try_ret_17 = __hr; }
+                                                    Err(__hp) => { __try_pend_18 = Some(__hp); }
+                                                }
+                                            } else {
+                                                __try_pend_18 = Some(__payload);
+                                            }
+                                        } else {
+                                            __try_pend_18 = Some(__payload);
+                                        }
+                                    }
+                                }
+                                if let Some(__p) = __try_pend_18 {
+                                    std::panic::resume_unwind(__p);
+                                }
+                                if let Some(__v) = __try_ret_17 {
+                                    return Some(__v);
+                                }
+                            }
+                            None
+                        })()).await;
+                        match __h_res_15 {
+                            Ok(__hr) => {
+                                __try_ret_13 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_14 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_14 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_14 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_13 {
+            return;
+        }
+    }
 }
 
 #[derive(Clone)]
@@ -4457,21 +4737,21 @@ impl CustomReplySelect {
             )];
         }
         __this.__base = {
-            let __ui_4 = Some("編集・削除する返信を選択".to_string());
-            let __ui_5 = __xlate_slice_vec(&options, None, Some(25 as i64), None);
-            let __ui_6 = Some(0);
+            let __ui_20 = Some("編集・削除する返信を選択".to_string());
+            let __ui_21 = __xlate_slice_vec(&options, None, Some(25 as i64), None);
+            let __ui_22 = Some(0);
             __XlateSelect::new(
                 3i64,
                 None,
-                __ui_4,
+                __ui_20,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_5,
+                __ui_21,
                 Vec::new(),
                 Vec::new(),
-                __ui_6,
+                __ui_22,
                 None,
             )
         };
@@ -4857,11 +5137,11 @@ impl CustomReplyAddButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_13 = Some("返信を追加".to_string());
-            let __ui_14 = 3i64;
-            let __ui_15 = Some(2);
+            let __ui_29 = Some("返信を追加".to_string());
+            let __ui_30 = 3i64;
+            let __ui_31 = Some(2);
             __XlateButton::new(
-                __ui_14, __ui_13, false, None, None, None, __ui_15, None, None,
+                __ui_30, __ui_29, false, None, None, None, __ui_31, None, None,
             )
         };
         __this
@@ -4947,11 +5227,11 @@ impl CustomReplyEditButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_16 = Some("編集".to_string());
-            let __ui_17 = 1i64;
-            let __ui_18 = Some(2);
+            let __ui_32 = Some("編集".to_string());
+            let __ui_33 = 1i64;
+            let __ui_34 = Some(2);
             __XlateButton::new(
-                __ui_17, __ui_16, false, None, None, None, __ui_18, None, None,
+                __ui_33, __ui_32, false, None, None, None, __ui_34, None, None,
             )
         };
         __this
@@ -5037,11 +5317,11 @@ impl CustomReplyDeleteButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_19 = Some("削除".to_string());
-            let __ui_20 = 4i64;
-            let __ui_21 = Some(2);
+            let __ui_35 = Some("削除".to_string());
+            let __ui_36 = 4i64;
+            let __ui_37 = Some(2);
             __XlateButton::new(
-                __ui_20, __ui_19, false, None, None, None, __ui_21, None, None,
+                __ui_36, __ui_35, false, None, None, None, __ui_37, None, None,
             )
         };
         __this
@@ -5127,11 +5407,11 @@ impl CustomReplyMatchButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_22 = Some("マッチ切替".to_string());
-            let __ui_23 = 2i64;
-            let __ui_24 = Some(4);
+            let __ui_38 = Some("マッチ切替".to_string());
+            let __ui_39 = 2i64;
+            let __ui_40 = Some(4);
             __XlateButton::new(
-                __ui_23, __ui_22, false, None, None, None, __ui_24, None, None,
+                __ui_39, __ui_38, false, None, None, None, __ui_40, None, None,
             )
         };
         __this
@@ -5217,11 +5497,11 @@ impl CustomReplyReactionButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_25 = Some("リアクション".to_string());
-            let __ui_26 = 2i64;
-            let __ui_27 = Some(4);
+            let __ui_41 = Some("リアクション".to_string());
+            let __ui_42 = 2i64;
+            let __ui_43 = Some(4);
             __XlateButton::new(
-                __ui_26, __ui_25, false, None, None, None, __ui_27, None, None,
+                __ui_42, __ui_41, false, None, None, None, __ui_43, None, None,
             )
         };
         __this
@@ -5321,14 +5601,14 @@ impl CustomReplyReactionModal {
             ),
         };
         __this.__base = {
-            let __ui_28 = Some("リアクションを設定".to_string());
-            __XlateModal::new(__ui_28, None, None)
+            let __ui_44 = Some("リアクションを設定".to_string());
+            __XlateModal::new(__ui_44, None, None)
         };
         __this.parent_view = parent.clone();
         __this.reply = reply.clone();
         __this.reaction_input = {
-            let __ui_29 = Some("付けるリアクション（絵文字・空欄で解除）".to_string());
-            let __ui_30 = Some(__str_of(&{
+            let __ui_45 = Some("付けるリアクション（絵文字・空欄で解除）".to_string());
+            let __ui_46 = Some(__str_of(&{
                 let __v = (__get(&reply, "reaction")).clone();
                 if __truthy(&(__v)) {
                     (__v).clone()
@@ -5336,10 +5616,10 @@ impl CustomReplyReactionModal {
                     serde_json::Value::String(("").to_string())
                 }
             }));
-            let __ui_31 = Some(32);
-            let __ui_32 = false;
+            let __ui_47 = Some(32);
+            let __ui_48 = false;
             __XlateTextInput::new(
-                __ui_29, 1i64, None, None, __ui_30, __ui_32, None, __ui_31, None, None,
+                __ui_45, 1i64, None, None, __ui_46, __ui_48, None, __ui_47, None, None,
             )
         };
         __this.clone().add_item(__this.reaction_input.into_item());
@@ -5435,7 +5715,7 @@ impl CustomReplyModal {
             ),
         };
         __this.__base = {
-            let __ui_33 = Some(
+            let __ui_49 = Some(
                 if (reply).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     "カスタム返信を編集"
                 } else {
@@ -5443,13 +5723,13 @@ impl CustomReplyModal {
                 }
                 .to_string(),
             );
-            __XlateModal::new(__ui_33, None, None)
+            __XlateModal::new(__ui_49, None, None)
         };
         __this.parent_view = parent.clone();
         __this.reply = reply.clone();
         __this.trigger_input = {
-            let __ui_34 = Some("反応する言葉".to_string());
-            let __ui_35 = Some(__xlate_slice_str(
+            let __ui_50 = Some("反応する言葉".to_string());
+            let __ui_51 = Some(__xlate_slice_str(
                 &__str_of(&{
                     let __v = (__get(
                         &{
@@ -5473,16 +5753,16 @@ impl CustomReplyModal {
                 Some(100 as i64),
                 None,
             ));
-            let __ui_36 = Some(100);
-            let __ui_37 = true;
+            let __ui_52 = Some(100);
+            let __ui_53 = true;
             __XlateTextInput::new(
-                __ui_34, 1i64, None, None, __ui_35, __ui_37, None, __ui_36, None, None,
+                __ui_50, 1i64, None, None, __ui_51, __ui_53, None, __ui_52, None, None,
             )
         };
         __this.response_input = {
-            let __ui_38 = Some("返信内容（候補は各行の先頭に :）".to_string());
-            let __ui_39 = 2i64;
-            let __ui_40 = Some(__xlate_slice_str(
+            let __ui_54 = Some("返信内容（候補は各行の先頭に :）".to_string());
+            let __ui_55 = 2i64;
+            let __ui_56 = Some(__xlate_slice_str(
                 &__str_of(&{
                     let __v = (__get(
                         &{
@@ -5506,10 +5786,10 @@ impl CustomReplyModal {
                 Some(1500 as i64),
                 None,
             ));
-            let __ui_41 = Some(1500);
-            let __ui_42 = true;
+            let __ui_57 = Some(1500);
+            let __ui_58 = true;
             __XlateTextInput::new(
-                __ui_38, __ui_39, None, None, __ui_40, __ui_42, None, __ui_41, None, None,
+                __ui_54, __ui_55, None, None, __ui_56, __ui_58, None, __ui_57, None, None,
             )
         };
         __this.clone().add_item(__this.trigger_input.into_item());

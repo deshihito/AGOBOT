@@ -2,9 +2,9 @@
  "source": "core/game/daifugo/cog.py",
  "from": "python",
  "to": "rust",
- "total": 482,
- "full": 420,
- "partial": 20,
+ "total": 495,
+ "full": 433,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/game/daifugo/cog.py:23:0",
@@ -241,12 +241,6 @@
    "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
   },
   {
-   "src": "core/game/daifugo/cog.py:577:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/game/daifugo/cog.py:586:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -367,6 +361,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/daifugo/cog.py:580:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

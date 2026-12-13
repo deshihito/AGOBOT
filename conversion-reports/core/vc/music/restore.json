@@ -2,9 +2,9 @@
  "source": "core/vc/music/restore.py",
  "from": "python",
  "to": "rust",
- "total": 388,
- "full": 318,
- "partial": 26,
+ "total": 401,
+ "full": 331,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/vc/music/restore.py:2:0",
@@ -253,12 +253,6 @@
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "core/vc/music/restore.py:169:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/vc/music/restore.py:182:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -421,6 +415,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/music/restore.py:172:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/vc/music/restore.py:179:12",

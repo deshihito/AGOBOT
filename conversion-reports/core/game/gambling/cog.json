@@ -2,9 +2,9 @@
  "source": "core/game/gambling/cog.py",
  "from": "python",
  "to": "rust",
- "total": 804,
- "full": 755,
- "partial": 14,
+ "total": 865,
+ "full": 810,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/game/gambling/cog.py:43:0",
@@ -37,16 +37,34 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, edit_panel_v2, wrap_panel_view"
   },
   {
-   "src": "core/game/gambling/cog.py:134:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/game/gambling/cog.py:188:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_sync` has no rule"
   },
   {
-   "src": "core/game/gambling/cog.py:186:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/game/gambling/cog.py:191:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/cog.py:191:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit` has no rule"
+  },
+  {
+   "src": "core/game/gambling/cog.py:195:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/cog.py:195:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit` has no rule"
   },
   {
    "src": "core/game/gambling/cog.py:199:4",
@@ -61,10 +79,22 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/game/gambling/cog.py:223:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/game/gambling/cog.py:225:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_sync` has no rule"
+  },
+  {
+   "src": "core/game/gambling/cog.py:228:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/gambling/cog.py:228:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit` has no rule"
   },
   {
    "src": "core/game/gambling/cog.py:237:12",
@@ -283,6 +313,12 @@
    "node": "Assign",
    "rule": "py-class-var",
    "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/game/gambling/cog.py:197:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/game/gambling/cog.py:218:8",

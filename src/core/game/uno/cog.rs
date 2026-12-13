@@ -131,6 +131,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -1751,6 +1765,22 @@ impl __XlateSelect {
     pub fn into_item(self) -> __XlateUiItem {
         __XlateUiItem::Select(self)
     }
+    // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
+    // UserSelect/MentionableSelect are sibling BaseSelect
+    // subclasses distinguished by component type value
+    // (3/8/6/5/7); none is a subclass of another.
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        let __t = self.0.borrow().type_value;
+        match __kind {
+            "Item" | "BaseSelect" => true,
+            "Select" => __t == 3,
+            "UserSelect" => __t == 5,
+            "RoleSelect" => __t == 6,
+            "MentionableSelect" => __t == 7,
+            "ChannelSelect" => __t == 8,
+            _ => false,
+        }
+    }
 }
 impl PartialEq for __XlateSelect {
     fn eq(&self, __other: &Self) -> bool {
@@ -2517,6 +2547,49 @@ impl __XlateUiItem {
     }
     pub fn into_item(self) -> __XlateUiItem {
         self
+    }
+    // isinstance against a discord.ui item class, following
+    // the discord.py 2.7.1 hierarchy (every variant is an
+    // Item; the select family splits by type value).
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        match self {
+            __XlateUiItem::Button(_) => matches!(__kind, "Button" | "Item"),
+            __XlateUiItem::Select(__s) => __s.is_ui_kind(__kind),
+            __XlateUiItem::TextInput(_) => matches!(__kind, "TextInput" | "Item"),
+            __XlateUiItem::TextDisplay(_) => {
+                matches!(__kind, "TextDisplay" | "Item")
+            }
+            __XlateUiItem::Separator(_) => matches!(__kind, "Separator" | "Item"),
+            __XlateUiItem::MediaGallery(_) => {
+                matches!(__kind, "MediaGallery" | "Item")
+            }
+            __XlateUiItem::ActionRow(_) => matches!(__kind, "ActionRow" | "Item"),
+            __XlateUiItem::Container(_) => matches!(__kind, "Container" | "Item"),
+        }
+    }
+    // Attribute presence per discord.py 2.7.1 (oracle-checked
+    // against constructed components): label only on
+    // Button/TextInput, custom_id only on
+    // Button/select-family/TextInput, placeholder only on
+    // select-family/TextInput, disabled only on
+    // Button/select-family, value/default only on TextInput,
+    // emoji only on Button; row/width/id on every item.
+    pub fn has_ui_attr(&self, __attr: &str) -> bool {
+        match __attr {
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "custom_id" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "value" | "default" => {
+                matches!(self, __XlateUiItem::TextInput(_))
+            }
+            "emoji" => matches!(self, __XlateUiItem::Button(_)),
+            "row" | "width" | "id" => true,
+            _ => false,
+        }
     }
 }
 impl PartialEq for __XlateUiItem {
@@ -3757,7 +3830,60 @@ impl Uno {
     pub async fn restore_after_restart(&self) {
         let mut entries = crate::core::game::hub::game_restore::session_entries("uno".to_string());
         for (channel_id, entry) in entries.iter() {
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/uno/cog.py:841:12)
+            let mut restored: bool = false;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_3: Option<()> = None;
+                let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_2 = __xlate_catch_future((async || -> Option<()> {
+                    restored = (self._restore_session(channel_id, entry)).await;
+                    None
+                })())
+                .await;
+                match __try_res_2 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_3 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_5 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger().exception(&format!(
+                                            "channel {}: UNO の復旧に失敗しました",
+                                            channel_id
+                                        ));
+                                        restored = false;
+                                        None
+                                    }),
+                                );
+                                match __h_res_5 {
+                                    Ok(__hr) => {
+                                        __try_ret_3 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_4 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_4 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_4 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_4 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_3 {
+                    return;
+                }
+            }
             if !(restored) {
                 crate::core::game::hub::game_restore::clear_session("uno".to_string(), channel_id);
             }
@@ -3812,7 +3938,52 @@ impl Uno {
                 game.active_view = ();
             }
             if game.active_panel_message {
-                // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/uno/cog.py:927:16)
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_7: Option<()> = None;
+                    let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_6 = __xlate_catch_future((async || -> Option<()> {
+                        (game.active_panel_message.delete()).await;
+                        None
+                    })())
+                    .await;
+                    match __try_res_6 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_7 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "discord.NotFound") {
+                                    let __h_res_9 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
+                                    );
+                                    match __h_res_9 {
+                                        Ok(__hr) => {
+                                            __try_ret_7 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_8 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_8 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_8 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_8 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_7 {
+                        return;
+                    }
+                }
             }
             // UNIMPLEMENTED: statement Delete is not supported in v1 (core/game/uno/cog.py:931:12)
             self._clear_snapshot(channel_id);

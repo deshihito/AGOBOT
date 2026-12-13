@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/automod.py",
  "from": "python",
  "to": "rust",
- "total": 865,
- "full": 792,
- "partial": 42,
+ "total": 932,
+ "full": 850,
+ "partial": 46,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/automod.py:15:0",
@@ -97,10 +97,16 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/automod.py:241:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/automod.py:242:48",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `permissions_for` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:244:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
    "src": "core/support/server_assist/features/automod.py:249:27",
@@ -109,10 +115,22 @@
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/automod.py:250:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/automod.py:253:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:253:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `timeout` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:257:84",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/automod.py:258:18",
@@ -121,10 +139,22 @@
    "reason": "method `get_channel` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/automod.py:260:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/automod.py:261:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:261:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:263:81",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/automod.py:266:0",
@@ -361,6 +391,24 @@
    "node": "Call",
    "rule": "py-str-method",
    "reason": "unicode character classes may differ in rare codepoints"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:246:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:257:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:263:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

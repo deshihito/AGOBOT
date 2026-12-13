@@ -21,8 +21,8 @@
   {
    "src": "cogs/general.py:122:8",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (_module) escape into enclosing scope"
   },
   {
    "src": "cogs/general.py:277:18",

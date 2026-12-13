@@ -2,9 +2,9 @@
  "source": "core/game/shiritori/cog.py",
  "from": "python",
  "to": "rust",
- "total": 477,
- "full": 425,
- "partial": 22,
+ "total": 490,
+ "full": 438,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/game/shiritori/cog.py:26:0",
@@ -151,12 +151,6 @@
    "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
   },
   {
-   "src": "core/game/shiritori/cog.py:369:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/game/shiritori/cog.py:378:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -301,6 +295,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:372:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/game/shiritori/cog.py:57:0",

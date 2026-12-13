@@ -2,9 +2,9 @@
  "source": "core/support/muted/cog.py",
  "from": "python",
  "to": "rust",
- "total": 276,
- "full": 230,
- "partial": 15,
+ "total": 329,
+ "full": 279,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/support/muted/cog.py:3:0",
@@ -79,12 +79,6 @@
    "reason": "decorator `@tasks.loop(minutes=1)` is unsupported by default"
   },
   {
-   "src": "core/support/muted/cog.py:123:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/support/muted/cog.py:130:4",
    "node": "Decorator",
    "rule": "py-decorator",
@@ -101,12 +95,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `wait` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/muted/cog.py:134:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/muted/cog.py:147:12",
@@ -151,10 +139,10 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/muted/cog.py:174:16",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/muted/cog.py:175:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `fetch_member` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/muted/cog.py:182:15",
@@ -169,10 +157,16 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/muted/cog.py:185:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/muted/cog.py:186:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/muted/cog.py:186:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `remove_roles` has no rule"
   },
   {
    "src": "core/support/muted/cog.py:197:4",
@@ -255,6 +249,18 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/muted/cog.py:127:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/support/muted/cog.py:137:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/support/muted/cog.py:141:21",
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
@@ -283,6 +289,24 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/muted/cog.py:179:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/muted/cog.py:188:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/muted/cog.py:191:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

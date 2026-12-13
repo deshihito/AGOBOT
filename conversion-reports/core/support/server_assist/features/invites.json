@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/invites.py",
  "from": "python",
  "to": "rust",
- "total": 357,
- "full": 314,
- "partial": 30,
+ "total": 369,
+ "full": 324,
+ "partial": 31,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/invites.py:8:0",
@@ -51,8 +51,8 @@
   {
    "src": "core/support/server_assist/features/invites.py:119:4",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (invites) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/features/invites.py:129:19",
@@ -73,10 +73,16 @@
    "reason": "method `get_channel` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/invites.py:142:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/invites.py:143:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:143:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   },
   {
    "src": "core/support/server_assist/features/invites.py:148:0",
@@ -151,6 +157,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:145:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

@@ -157,6 +157,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -679,6 +693,512 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateTimedelta {
+    total_us: i128,
+}
+impl __XlateTimedelta {
+    fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
+        Self {
+            total_us: (days as i128) * 86_400_000_000
+                + (seconds as i128) * 1_000_000
+                + (microseconds as i128),
+        }
+    }
+    fn from_parts(
+        days: i64,
+        seconds: i64,
+        microseconds: i64,
+        milliseconds: i64,
+        minutes: i64,
+        hours: i64,
+        weeks: i64,
+    ) -> Self {
+        Self {
+            total_us: (weeks as i128) * 604_800_000_000
+                + (days as i128) * 86_400_000_000
+                + (hours as i128) * 3_600_000_000
+                + (minutes as i128) * 60_000_000
+                + (seconds as i128) * 1_000_000
+                + (milliseconds as i128) * 1_000
+                + (microseconds as i128),
+        }
+    }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
+    fn total_seconds(&self) -> f64 {
+        (self.total_us as f64) / 1_000_000.0
+    }
+    fn days(&self) -> i64 {
+        self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
+    }
+}
+impl std::ops::Add for __XlateTimedelta {
+    type Output = Self;
+    fn add(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us + rhs.total_us,
+        }
+    }
+}
+impl std::ops::Sub for __XlateTimedelta {
+    type Output = Self;
+    fn sub(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us - rhs.total_us,
+        }
+    }
+}
+impl std::ops::Neg for __XlateTimedelta {
+    type Output = Self;
+    fn neg(self) -> Self {
+        Self {
+            total_us: -self.total_us,
+        }
+    }
+}
+impl std::fmt::Display for __XlateTimedelta {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let d = self.total_us.div_euclid(86_400_000_000);
+        let rem = self.total_us.rem_euclid(86_400_000_000);
+        let secs = rem / 1_000_000;
+        let us = rem % 1_000_000;
+        let hh = secs / 3600;
+        let mm = (secs % 3600) / 60;
+        let ss = secs % 60;
+        if d != 0 {
+            let unit = if d == 1 || d == -1 { "day" } else { "days" };
+            if us != 0 {
+                write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us)
+            } else {
+                write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss)
+            }
+        } else if us != 0 {
+            write!(f, "{}:{:02}:{:02}.{:06}", hh, mm, ss, us)
+        } else {
+            write!(f, "{}:{:02}:{:02}", hh, mm, ss)
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateDate {
+    year: i64,
+    month: i64,
+    day: i64,
+}
+impl __XlateDate {
+    fn new(year: i64, month: i64, day: i64) -> Self {
+        if year < 1 || year > 9999 || month < 1 || month > 12 {
+            __xlate_raise("ValueError", "date out of range".to_string());
+        }
+        let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        let dim = match month {
+            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+            4 | 6 | 9 | 11 => 30,
+            2 => {
+                if leap {
+                    29
+                } else {
+                    28
+                }
+            }
+            _ => 0,
+        };
+        if day < 1 || day > dim {
+            __xlate_raise("ValueError", "day is out of range for month".to_string());
+        }
+        Self { year, month, day }
+    }
+    fn isoformat(&self) -> String {
+        format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn to_ordinal(&self) -> i64 {
+        let y = self.year - if self.month <= 2 { 1 } else { 0 };
+        let era = y.div_euclid(400);
+        let yoe = y - era * 400;
+        let doy = (153 * (self.month + if self.month > 2 { -3 } else { 9 }) + 2) / 5 + self.day - 1;
+        let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        era * 146097 + doe - 305
+    }
+    fn from_ordinal(ord: i64) -> Self {
+        if ord < 1 || ord > 3652059 {
+            __xlate_raise("OverflowError", "date value out of range".to_string());
+        }
+        let z = ord + 305;
+        let era = z.div_euclid(146097);
+        let doe = z - era * 146097;
+        let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+        let y = yoe + era * 400;
+        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        let mp = (5 * doy + 2) / 153;
+        let d = doy - (153 * mp + 2) / 5 + 1;
+        let m = mp + if mp < 10 { 3 } else { -9 };
+        let y = y + if m <= 2 { 1 } else { 0 };
+        Self {
+            year: y,
+            month: m,
+            day: d,
+        }
+    }
+}
+impl std::ops::Sub<__XlateDate> for __XlateDate {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta {
+        __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0)
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for __XlateDate {
+    type Output = __XlateDate;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() + rhs.days())
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
+    type Output = __XlateDate;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() - rhs.days())
+    }
+}
+impl std::fmt::Display for __XlateDate {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateTimezone {
+    offset_min: i64,
+}
+impl __XlateTimezone {
+    fn utc() -> Self {
+        Self { offset_min: 0 }
+    }
+    fn from_timedelta(td: __XlateTimedelta) -> Self {
+        let mins = (td.total_us / 60_000_000) as i64;
+        if mins <= -1440 || mins >= 1440 {
+            __xlate_raise("ValueError", "offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24)".to_string());
+        }
+        Self { offset_min: mins }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateDatetime {
+    date: __XlateDate,
+    hour: i64,
+    minute: i64,
+    second: i64,
+    microsecond: i64,
+    offset_min: Option<i64>,
+}
+impl __XlateDatetime {
+    fn new(
+        year: i64,
+        month: i64,
+        day: i64,
+        hour: i64,
+        minute: i64,
+        second: i64,
+        microsecond: i64,
+        tz: Option<__XlateTimezone>,
+    ) -> Self {
+        if !(0..24).contains(&hour)
+            || !(0..60).contains(&minute)
+            || !(0..60).contains(&second)
+            || !(0..1_000_000).contains(&microsecond)
+        {
+            __xlate_raise("ValueError", "datetime component out of range".to_string());
+        }
+        Self {
+            date: __XlateDate::new(year, month, day),
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min: tz.map(|t| t.offset_min),
+        }
+    }
+    fn isoformat(&self) -> String {
+        let base = format!(
+            "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
+            self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
+        );
+        let base = if self.microsecond != 0 {
+            format!("{}.{:06}", base, self.microsecond)
+        } else {
+            base
+        };
+        match self.offset_min {
+            Some(off) => {
+                let sign = if off < 0 { '-' } else { '+' };
+                let a = off.abs();
+                format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
+            }
+            None => base,
+        }
+    }
+    fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
+        let time = match timespec {
+            "hours" => format!("{:02}", self.hour),
+
+            "minutes" => format!("{:02}:{:02}", self.hour, self.minute),
+
+            "seconds" => format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second),
+
+            "milliseconds" => format!(
+                "{:02}:{:02}:{:02}.{:03}",
+                self.hour,
+                self.minute,
+                self.second,
+                self.microsecond / 1000
+            ),
+
+            "microseconds" => format!(
+                "{:02}:{:02}:{:02}.{:06}",
+                self.hour, self.minute, self.second, self.microsecond
+            ),
+
+            "auto" => {
+                if self.microsecond != 0 {
+                    format!(
+                        "{:02}:{:02}:{:02}.{:06}",
+                        self.hour, self.minute, self.second, self.microsecond
+                    )
+                } else {
+                    format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second)
+                }
+            }
+
+            _ => __xlate_raise(
+                "ValueError",
+                format!("Unknown timespec value: {}", timespec),
+            ),
+        };
+
+        let base = format!(
+            "{:04}-{:02}-{:02}{}{}",
+            self.date.year, self.date.month, self.date.day, sep, time
+        );
+
+        match self.offset_min {
+            Some(off) => {
+                let sign = if off < 0 { '-' } else { '+' };
+
+                let a = off.abs();
+
+                format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
+            }
+
+            None => base,
+        }
+    }
+
+    fn date(&self) -> __XlateDate {
+        self.date
+    }
+    fn timestamp(&self) -> f64 {
+        let days = self.date.to_ordinal() - 719163;
+        let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
+        let off = self.offset_min.unwrap_or(0) * 60;
+        (secs - off) as f64 + (self.microsecond as f64) / 1_000_000.0
+    }
+    fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
+        let off = tz.map(|t| t.offset_min).unwrap_or(0);
+        let total = ts + (off * 60) as f64;
+        let days = total.div_euclid(86400.0) as i64;
+        let rem = total.rem_euclid(86400.0);
+        let date = __XlateDate::from_ordinal(days + 719163);
+        let hour = (rem / 3600.0) as i64;
+        let minute = ((rem % 3600.0) / 60.0) as i64;
+        let second = (rem % 60.0) as i64;
+        let microsecond = ((rem.fract()) * 1_000_000.0).round() as i64 % 1_000_000;
+        Self {
+            date,
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min: tz.map(|t| t.offset_min),
+        }
+    }
+    fn now(tz: Option<__XlateTimezone>) -> Self {
+        let ts = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs_f64())
+            .unwrap_or(0.0);
+        Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
+    }
+    fn fromisoformat(s: &str) -> Self {
+        let bad =
+            || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
+        let t = s.trim();
+        let (date_part, rest) = match t.split_once(|c| c == 'T' || c == ' ') {
+            Some((d, r)) => (d, Some(r)),
+            None => (t, None),
+        };
+        let dp: Vec<&str> = date_part.split('-').collect();
+        if dp.len() != 3 {
+            bad();
+        }
+        let year: i64 = dp[0].parse().unwrap_or_else(|_| bad());
+        let month: i64 = dp[1].parse().unwrap_or_else(|_| bad());
+        let day: i64 = dp[2].parse().unwrap_or_else(|_| bad());
+        let (mut hour, mut minute, mut second, mut microsecond) = (0i64, 0i64, 0i64, 0i64);
+        let mut offset_min: Option<i64> = None;
+        if let Some(rest) = rest {
+            let mut time_part = rest;
+            if let Some(stripped) = time_part.strip_suffix('Z') {
+                offset_min = Some(0);
+                time_part = stripped;
+            } else if let Some(pos) = time_part.rfind(|c| c == '+' || c == '-') {
+                if pos > 0 {
+                    let (tp, off) = time_part.split_at(pos);
+                    let sign = if off.starts_with('-') { -1 } else { 1 };
+                    let off = &off[1..];
+                    let parts: Vec<&str> = off.split(':').collect();
+                    let oh: i64 = parts[0].parse().unwrap_or_else(|_| bad());
+                    let om: i64 = if parts.len() > 1 {
+                        parts[1].parse().unwrap_or_else(|_| bad())
+                    } else {
+                        0
+                    };
+                    offset_min = Some(sign * (oh * 60 + om));
+                    time_part = tp;
+                }
+            }
+            let tp: Vec<&str> = time_part.split(':').collect();
+            if tp.len() < 2 || tp.len() > 3 {
+                bad();
+            }
+            hour = tp[0].parse().unwrap_or_else(|_| bad());
+            minute = tp[1].parse().unwrap_or_else(|_| bad());
+            if tp.len() == 3 {
+                let (sec, frac) = match tp[2].split_once('.') {
+                    Some((a, b)) => (a, Some(b)),
+                    None => (tp[2], None),
+                };
+                second = sec.parse().unwrap_or_else(|_| bad());
+                if let Some(frac) = frac {
+                    let mut f = frac.to_string();
+                    while f.len() < 6 {
+                        f.push('0');
+                    }
+                    microsecond = f[..6].parse().unwrap_or_else(|_| bad());
+                }
+            }
+        }
+        Self {
+            date: __XlateDate::new(year, month, day),
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min,
+        }
+    }
+    fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
+        let mut out = *self;
+        out.offset_min = tz.map(|t| t.offset_min);
+        out
+    }
+    fn astimezone(&self, tz: __XlateTimezone) -> Self {
+        let ts = self.timestamp();
+        Self::from_timestamp(ts, Some(tz))
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        let mut out = String::new();
+        let mut chars = fmt.chars();
+        while let Some(c) = chars.next() {
+            if c != '%' {
+                out.push(c);
+                continue;
+            }
+            match chars.next() {
+                Some('Y') => out.push_str(&format!("{:04}", self.date.year)),
+                Some('m') => out.push_str(&format!("{:02}", self.date.month)),
+                Some('d') => out.push_str(&format!("{:02}", self.date.day)),
+                Some('H') => out.push_str(&format!("{:02}", self.hour)),
+                Some('M') => out.push_str(&format!("{:02}", self.minute)),
+                Some('S') => out.push_str(&format!("{:02}", self.second)),
+                Some('f') => out.push_str(&format!("{:06}", self.microsecond)),
+                Some('z') => {
+                    if let Some(off) = self.offset_min {
+                        let sign = if off < 0 { '-' } else { '+' };
+                        let a = off.abs();
+                        out.push_str(&format!("{}{:02}{:02}", sign, a / 60, a % 60));
+                    }
+                }
+                Some('%') => out.push('%'),
+                Some(other) => {
+                    out.push('%');
+                    out.push(other);
+                }
+                None => out.push('%'),
+            }
+        }
+        out
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for __XlateDatetime {
+    type Output = Self;
+    fn add(self, rhs: __XlateTimedelta) -> Self {
+        let ts = self.timestamp() + rhs.total_seconds();
+        Self::from_timestamp(
+            ts,
+            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
+        )
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for __XlateDatetime {
+    type Output = Self;
+    fn sub(self, rhs: __XlateTimedelta) -> Self {
+        let ts = self.timestamp() - rhs.total_seconds();
+        Self::from_timestamp(
+            ts,
+            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
+        )
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
+        __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::fmt::Display for __XlateDatetime {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.isoformat().replace('T', " "))
     }
 }
 
@@ -1210,6 +1730,22 @@ impl __XlateSelect {
     }
     pub fn into_item(self) -> __XlateUiItem {
         __XlateUiItem::Select(self)
+    }
+    // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
+    // UserSelect/MentionableSelect are sibling BaseSelect
+    // subclasses distinguished by component type value
+    // (3/8/6/5/7); none is a subclass of another.
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        let __t = self.0.borrow().type_value;
+        match __kind {
+            "Item" | "BaseSelect" => true,
+            "Select" => __t == 3,
+            "UserSelect" => __t == 5,
+            "RoleSelect" => __t == 6,
+            "MentionableSelect" => __t == 7,
+            "ChannelSelect" => __t == 8,
+            _ => false,
+        }
     }
 }
 impl PartialEq for __XlateSelect {
@@ -1977,6 +2513,49 @@ impl __XlateUiItem {
     }
     pub fn into_item(self) -> __XlateUiItem {
         self
+    }
+    // isinstance against a discord.ui item class, following
+    // the discord.py 2.7.1 hierarchy (every variant is an
+    // Item; the select family splits by type value).
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        match self {
+            __XlateUiItem::Button(_) => matches!(__kind, "Button" | "Item"),
+            __XlateUiItem::Select(__s) => __s.is_ui_kind(__kind),
+            __XlateUiItem::TextInput(_) => matches!(__kind, "TextInput" | "Item"),
+            __XlateUiItem::TextDisplay(_) => {
+                matches!(__kind, "TextDisplay" | "Item")
+            }
+            __XlateUiItem::Separator(_) => matches!(__kind, "Separator" | "Item"),
+            __XlateUiItem::MediaGallery(_) => {
+                matches!(__kind, "MediaGallery" | "Item")
+            }
+            __XlateUiItem::ActionRow(_) => matches!(__kind, "ActionRow" | "Item"),
+            __XlateUiItem::Container(_) => matches!(__kind, "Container" | "Item"),
+        }
+    }
+    // Attribute presence per discord.py 2.7.1 (oracle-checked
+    // against constructed components): label only on
+    // Button/TextInput, custom_id only on
+    // Button/select-family/TextInput, placeholder only on
+    // select-family/TextInput, disabled only on
+    // Button/select-family, value/default only on TextInput,
+    // emoji only on Button; row/width/id on every item.
+    pub fn has_ui_attr(&self, __attr: &str) -> bool {
+        match __attr {
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "custom_id" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "value" | "default" => {
+                matches!(self, __XlateUiItem::TextInput(_))
+            }
+            "emoji" => matches!(self, __XlateUiItem::Button(_)),
+            "row" | "width" | "id" => true,
+            _ => false,
+        }
     }
 }
 impl PartialEq for __XlateUiItem {
@@ -2768,7 +3347,87 @@ pub async fn apply_escalation(
         let _ = &me;
         ()
     };
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/warnings.py:124:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_2: Option<Option<String>> = None;
+        let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_1 = __xlate_catch_future((async || -> Option<Option<String>> {
+            if action.clone().unwrap().as_str() == "kick" {
+                if !({
+                    let _ = &permissions;
+                    false
+                }) {
+                    return Some({ None });
+                }
+                (member.kick()).await;
+            } else {
+                if !({
+                    let _ = &permissions;
+                    false
+                }) {
+                    return Some({ None });
+                }
+                let mut minutes = ({
+                    let __v = (__get(&current, "escalation_timeout_minutes")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(60)).unwrap()
+                    }
+                } as i64);
+                (member.timeout(__XlateTimedelta::from_parts(0, 0, 0, 0, minutes, 0, 0))).await;
+            }
+            None
+        })())
+        .await;
+        match __try_res_1 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_2 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<String>> {
+                                __data_logger().warning(&format!(
+                                    "警告エスカレーションを適用できませんでした: guild={} user={}",
+                                    guild
+                                        .get("id")
+                                        .cloned()
+                                        .unwrap_or(serde_json::to_value(&(())).unwrap()),
+                                    user_id
+                                ));
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_4 {
+                            Ok(__hr) => {
+                                __try_ret_2 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_3 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_3 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_3 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_3 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_2 {
+            return __v;
+        }
+    }
     Some(escalation_label(current))
 }
 
@@ -2871,23 +3530,23 @@ impl WarningMemberSelect {
         };
         __this.cog = cog.clone();
         __this.__base = {
-            let __ui_1 = Some("警告するメンバーを選ぶ".to_string());
-            let __ui_2 = 1;
-            let __ui_3 = 1;
-            let __ui_4 = Some("assist:warn:member".to_string());
-            let __ui_5 = Some(0);
+            let __ui_5 = Some("警告するメンバーを選ぶ".to_string());
+            let __ui_6 = 1;
+            let __ui_7 = 1;
+            let __ui_8 = Some("assist:warn:member".to_string());
+            let __ui_9 = Some(0);
             __XlateSelect::new(
                 5i64,
-                __ui_4,
-                __ui_1,
-                __ui_2,
-                __ui_3,
-                false,
-                false,
-                Vec::new(),
-                Vec::new(),
-                Vec::new(),
+                __ui_8,
                 __ui_5,
+                __ui_6,
+                __ui_7,
+                false,
+                false,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                __ui_9,
                 None,
             )
         };
@@ -2997,8 +3656,8 @@ impl WarningPanelView {
         };
         __this.cog = cog.clone();
         __this.__base = {
-            let __ui_6 = None;
-            __XlateView::new(__ui_6)
+            let __ui_10 = None;
+            __XlateView::new(__ui_10)
         };
         __this
             .clone()
@@ -3075,8 +3734,8 @@ impl WarningReasonModal {
     }
     pub fn new(cog: &Value, guild_id: Option<i64>, user_id: i64, user_name: String) -> Self {
         let __base: __XlateModal = {
-            let __ui_7 = Some("警告".to_string());
-            __XlateModal::new(__ui_7, None, None)
+            let __ui_11 = Some("警告".to_string());
+            __XlateModal::new(__ui_11, None, None)
         };
         let mut __this = Self {
             __base,
@@ -3089,20 +3748,20 @@ impl WarningReasonModal {
             ),
         };
         __this.__base = {
-            let __ui_8 = Some("警告".to_string());
-            __XlateModal::new(__ui_8, None, None)
+            let __ui_12 = Some("警告".to_string());
+            __XlateModal::new(__ui_12, None, None)
         };
         __this.cog = cog.clone();
         __this.guild_id = guild_id.clone();
         __this.user_id = user_id;
         __this.user_name = user_name.clone();
         __this.reason_input = {
-            let __ui_9 = Some("理由".to_string());
-            let __ui_10 = 2i64;
-            let __ui_11 = Some(500);
-            let __ui_12 = true;
+            let __ui_13 = Some("理由".to_string());
+            let __ui_14 = 2i64;
+            let __ui_15 = Some(500);
+            let __ui_16 = true;
             __XlateTextInput::new(
-                __ui_9, __ui_10, None, None, None, __ui_12, None, __ui_11, None, None,
+                __ui_13, __ui_14, None, None, None, __ui_16, None, __ui_15, None, None,
             )
         };
         __this.clone().add_item(__this.reason_input.into_item());
@@ -3179,11 +3838,11 @@ impl WarningPanelButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_13 = Some("パネルを送信".to_string());
-            let __ui_14 = 1i64;
-            let __ui_15 = Some(3);
+            let __ui_17 = Some("パネルを送信".to_string());
+            let __ui_18 = 1i64;
+            let __ui_19 = Some(3);
             __XlateButton::new(
-                __ui_14, __ui_13, false, None, None, None, __ui_15, None, None,
+                __ui_18, __ui_17, false, None, None, None, __ui_19, None, None,
             )
         };
         __this
@@ -3269,11 +3928,11 @@ impl WarningEscalationThresholdButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_16 = Some("エスカレーション閾値".to_string());
-            let __ui_17 = 2i64;
-            let __ui_18 = Some(3);
+            let __ui_20 = Some("エスカレーション閾値".to_string());
+            let __ui_21 = 2i64;
+            let __ui_22 = Some(3);
             __XlateButton::new(
-                __ui_17, __ui_16, false, None, None, None, __ui_18, None, None,
+                __ui_21, __ui_20, false, None, None, None, __ui_22, None, None,
             )
         };
         __this
@@ -3359,11 +4018,11 @@ impl WarningEscalationActionButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_19 = Some("エスカレーション処罰".to_string());
-            let __ui_20 = 2i64;
-            let __ui_21 = Some(3);
+            let __ui_23 = Some("エスカレーション処罰".to_string());
+            let __ui_24 = 2i64;
+            let __ui_25 = Some(3);
             __XlateButton::new(
-                __ui_20, __ui_19, false, None, None, None, __ui_21, None, None,
+                __ui_24, __ui_23, false, None, None, None, __ui_25, None, None,
             )
         };
         __this

@@ -2,15 +2,15 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "cc7793418d2956a44e5724622bf2b4461f847cb8",
+ "engine_commit": "c4a57f0a41ae92e430fefbc19c311bd93981261b",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 312992,
- "full": 281145,
- "partial": 16833,
- "converted_nodes": 297978,
+ "total_nodes": 315659,
+ "full": 283648,
+ "partial": 16997,
+ "converted_nodes": 300645,
  "unsupported": 15014,
- "node_coverage_percent": 95.2,
+ "node_coverage_percent": 95.24,
  "dependencies": [
   "regex = \"1\"",
   "serde = { version = \"1.0\", features = [\"derive\"] }",
@@ -24,7 +24,7 @@
  "unsupported_by_node": [
   [
    "Call",
-   5607
+   5612
   ],
   [
    "Function",
@@ -32,31 +32,31 @@
   ],
   [
    "MethodCall",
-   2376
+   2509
   ],
   [
    "Import",
-   1692
+   1693
   ],
   [
    "Class",
    585
   ],
   [
+   "Assign",
+   379
+  ],
+  [
    "With",
    376
   ],
   [
-   "Assign",
-   376
-  ],
-  [
    "Try",
-   335
+   184
   ],
   [
    "Slice",
-   108
+   110
   ],
   [
    "Decorator",
@@ -64,15 +64,15 @@
   ],
   [
    "JoinedStr",
-   68
+   64
   ],
   [
    "AsyncWith",
-   53
+   54
   ],
   [
    "Starred",
-   47
+   50
   ],
   [
    "AnnAssign",
@@ -84,7 +84,7 @@
   ],
   [
    "Attribute",
-   33
+   35
   ],
   [
    "ListComp",
@@ -99,6 +99,10 @@
    20
   ],
   [
+   "Subscript",
+   13
+  ],
+  [
    "GeneratorExp",
    10
   ],
@@ -109,10 +113,6 @@
   [
    "SetComp",
    9
-  ],
-  [
-   "Subscript",
-   8
   ],
   [
    "AsyncFor",
@@ -166,43 +166,39 @@
   ],
   [
    "keyword arguments are not supported",
-   439
-  ],
-  [
-   "isinstance target/class is not statically known",
-   240
+   491
   ],
   [
    "method `get` has no rule",
    221
   ],
   [
-   "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)",
-   192
-  ],
-  [
-   "unknown function `getattr` (no rule; not defined in this module)",
-   165
+   "isinstance target/class is not statically known",
+   184
   ],
   [
    "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)",
    161
   ],
   [
+   "unknown function `getattr` (no rule; not defined in this module)",
+   142
+  ],
+  [
    "method `assert_awaited_once` has no rule",
    114
+  ],
+  [
+   "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
+   108
   ],
   [
    "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)",
    108
   ],
   [
-   "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
-   106
-  ],
-  [
    "assignment target is unsupported",
-   102
+   105
   ],
   [
    "function `callback` has unannotated parameter(s): interaction",
@@ -270,7 +266,7 @@
   ],
   [
    "statement AsyncWith is not supported in v1",
-   53
+   54
   ],
   [
    "import `discord.opus` has no Rust mapping",
@@ -281,15 +277,15 @@
    51
   ],
   [
-   "f-string format spec `,` on a value whose type is not statically known is unsupported",
-   49
-  ],
-  [
    "starred unpacking expression is unsupported",
-   47
+   50
   ],
   [
    "comprehensions with multiple generators are not supported",
+   47
+  ],
+  [
+   "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported",
    47
   ],
   [
@@ -297,11 +293,11 @@
    46
   ],
   [
-   "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)",
+   "f-string format spec `,` on a value whose type is not statically known is unsupported",
    46
   ],
   [
-   "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported",
+   "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)",
    46
   ],
   [
@@ -318,6 +314,10 @@
   ],
   [
    "method `strip` has no rule",
+   42
+  ],
+  [
+   "inheritance from GamePanelView is not supported in v1",
    42
   ]
  ],
@@ -345,17 +345,10 @@
   },
   {
    "file": "core/support/server_assist/features/luna_ai.py",
-   "total": 3423,
-   "full": 3179,
-   "partial": 116,
-   "unsupported": 128
-  },
-  {
-   "file": "core/support/sns.py",
-   "total": 1180,
-   "full": 1021,
-   "partial": 36,
-   "unsupported": 123
+   "total": 3496,
+   "full": 3252,
+   "partial": 118,
+   "unsupported": 126
   },
   {
    "file": "tests/test_luna_ai.py",
@@ -370,6 +363,13 @@
    "full": 2889,
    "partial": 101,
    "unsupported": 123
+  },
+  {
+   "file": "core/support/sns.py",
+   "total": 1202,
+   "full": 1043,
+   "partial": 38,
+   "unsupported": 121
   },
   {
    "file": "tests/test_command_catalog.py",
@@ -407,6 +407,13 @@
    "unsupported": 98
   },
   {
+   "file": "core/support/storage.py",
+   "total": 1259,
+   "full": 1128,
+   "partial": 37,
+   "unsupported": 94
+  },
+  {
    "file": "tests/test_nurupo_rta.py",
    "total": 1368,
    "full": 1193,
@@ -415,10 +422,10 @@
   },
   {
    "file": "tests/test_sokunuke_rta_improvements.py",
-   "total": 1329,
-   "full": 1136,
+   "total": 1326,
+   "full": 1134,
    "partial": 107,
-   "unsupported": 86
+   "unsupported": 85
   },
   {
    "file": "tests/test_bump_rta_slowest.py",
@@ -456,18 +463,11 @@
    "unsupported": 78
   },
   {
-   "file": "core/support/storage.py",
-   "total": 965,
-   "full": 859,
-   "partial": 32,
-   "unsupported": 74
-  },
-  {
    "file": "core/game/clan/cog.py",
-   "total": 857,
-   "full": 771,
-   "partial": 14,
-   "unsupported": 72
+   "total": 882,
+   "full": 792,
+   "partial": 15,
+   "unsupported": 75
   },
   {
    "file": "core/game/hub/board_image.py",
@@ -499,9 +499,9 @@
   },
   {
    "file": "core/support/quest.py",
-   "total": 959,
-   "full": 865,
-   "partial": 26,
+   "total": 1007,
+   "full": 910,
+   "partial": 29,
    "unsupported": 68
   },
   {
@@ -513,23 +513,23 @@
   },
   {
    "file": "core/game/shogi/cog.py",
-   "total": 662,
-   "full": 567,
-   "partial": 32,
-   "unsupported": 63
+   "total": 675,
+   "full": 580,
+   "partial": 33,
+   "unsupported": 62
+  },
+  {
+   "file": "core/general/exp/levelup.py",
+   "total": 903,
+   "full": 823,
+   "partial": 18,
+   "unsupported": 62
   },
   {
    "file": "keep_alive.py",
    "total": 700,
    "full": 577,
    "partial": 61,
-   "unsupported": 62
-  },
-  {
-   "file": "tests/test_nav_opt_game.py",
-   "total": 508,
-   "full": 417,
-   "partial": 29,
    "unsupported": 62
   }
  ]

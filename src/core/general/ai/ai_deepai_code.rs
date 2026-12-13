@@ -166,6 +166,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
     let i = if idx < 0 { len + idx } else { idx };
@@ -2271,20 +2285,102 @@ pub async fn model_choices() -> Vec<HashMap<String, String>> {
     if !(!(api_key()).is_empty()) {
         return Vec::<HashMap<String, String>>::new();
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_deepai_code.py:296:4)
+    let mut models: Vec<Value> = Vec::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_14: Option<Vec<HashMap<String, String>>> = None;
+        let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_13 =
+            __xlate_catch_future((async || -> Option<Vec<HashMap<String, String>>> {
+                models = (fetch_models()).await;
+                None
+            })())
+            .await;
+        match __try_res_13 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_14 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "DeepAICodeError") {
+                        let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<HashMap<String, String>>> {
+                                __data_logger().warning(&format!(
+                                    "{}",
+                                    "DeepAI Code: モデル一覧の取得に失敗しました（認証）"
+                                ));
+                                return Some(Vec::<HashMap<String, String>>::new());
+                                None
+                            },
+                        ));
+                        match __h_res_16 {
+                            Ok(__hr) => {
+                                __try_ret_14 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_15 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_15 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_15 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_15 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_14 {
+            return __v;
+        }
+    }
     models
-        .into_iter()
+        .iter()
         .map(|model| {
             serde_json::Value::Object(
                 vec![
                     (
                         ("id").to_string(),
-                        serde_json::to_value(&(format!("{}{}", PREFIX, model["id"]))).unwrap(),
+                        serde_json::to_value(
+                            &(format!(
+                                "{}{}",
+                                PREFIX,
+                                __str_of(
+                                    &(*model)
+                                        .get("id")
+                                        .unwrap_or_else(|| __xlate_raise(
+                                            "KeyError",
+                                            format!("'{}'", "id")
+                                        ))
+                                        .clone()
+                                )
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("name").to_string(),
-                        serde_json::to_value(&(format!("DeepAI Code · {}", model["name"])))
-                            .unwrap(),
+                        serde_json::to_value(
+                            &(format!(
+                                "DeepAI Code · {}",
+                                __str_of(
+                                    &(*model)
+                                        .get("name")
+                                        .unwrap_or_else(|| __xlate_raise(
+                                            "KeyError",
+                                            format!("'{}'", "name")
+                                        ))
+                                        .clone()
+                                )
+                            )),
+                        )
+                        .unwrap(),
                     ),
                 ]
                 .into_iter()

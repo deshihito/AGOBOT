@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/welcome.py",
  "from": "python",
  "to": "rust",
- "total": 1035,
- "full": 958,
- "partial": 31,
+ "total": 1057,
+ "full": 975,
+ "partial": 34,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/welcome.py:11:0",
@@ -241,16 +241,28 @@
    "reason": "inheritance from AssistFeatureView is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:433:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/welcome.py:434:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/welcome.py:434:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/welcome.py:434:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:437:4",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (png) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:449:24",
@@ -271,10 +283,10 @@
    "reason": "method `permissions_for` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:493:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/welcome.py:494:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:95:0",
@@ -369,6 +381,12 @@
    "reason": "logging exc_info traceback is not reproduced"
   },
   {
+   "src": "core/support/server_assist/features/welcome.py:436:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/support/server_assist/features/welcome.py:465:8",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
@@ -376,6 +394,12 @@
   },
   {
    "src": "core/support/server_assist/features/welcome.py:474:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/welcome.py:498:8",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"

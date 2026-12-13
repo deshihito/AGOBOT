@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_starboard.py",
  "from": "python",
  "to": "rust",
- "total": 734,
- "full": 664,
+ "total": 736,
+ "full": 668,
  "partial": 46,
  "unsupported": [
   {
@@ -137,18 +137,6 @@
    "node": "Assign",
    "rule": "py-stdlib-unittest",
    "reason": "assignment to mock attribute .return_value with a value whose type cannot be proven is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_starboard.py:242:53",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_starboard.py:243:53",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [

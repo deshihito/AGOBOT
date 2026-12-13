@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_embed.py",
  "from": "python",
  "to": "rust",
- "total": 658,
- "full": 549,
+ "total": 655,
+ "full": 551,
  "partial": 73,
  "unsupported": [
   {
@@ -73,30 +73,6 @@
    "reason": "method `assert_awaited_once` has no rule"
   },
   {
-   "src": "tests/test_server_assist_embed.py:133:20",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_embed.py:137:51",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_embed.py:140:58",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_embed.py:144:56",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_server_assist_embed.py:150:14",
    "node": "MethodCall",
    "rule": "py-discord-ui",
@@ -107,12 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_embed.py:157:56",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_server_assist_embed.py:163:14",

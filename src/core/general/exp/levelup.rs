@@ -141,6 +141,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1811,7 +1825,61 @@ impl LevelUpMixin {
     // UNIMPLEMENTED: function `_levelup_user` has unannotated parameter(s): guild (core/general/exp/levelup.py:496:4)
     // UNIMPLEMENTED: function `_levelup_can_post` has unannotated parameter(s): channel, me (core/general/exp/levelup.py:512:4)
     pub async fn _fetch_bot_avatar(&self) -> Option<Vec<u8>> {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/exp/levelup.py:523:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_6: Option<Option<Vec<u8>>> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 = __xlate_catch_future((async || -> Option<Option<Vec<u8>>> {
+                let mut bot_user = self.bot.user;
+                if bot_user.is_none() {
+                    return Some({ None });
+                }
+                return Some((bot_user.display_avatar.replace().read()).await);
+                None
+            })())
+            .await;
+            match __try_res_5 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_6 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<Vec<u8>>> {
+                                    crate::core::general::common::__data_logger()
+                                        .debug(&format!("{}", "BOTアイコンの取得に失敗しました"));
+                                    return Some({ None });
+                                    None
+                                },
+                            ));
+                            match __h_res_8 {
+                                Ok(__hr) => {
+                                    __try_ret_6 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_7 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_7 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_7 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_7 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_6 {
+                return __v;
+            }
+        }
         unreachable!();
     }
     // UNIMPLEMENTED: function `render_levelup_image` has unannotated parameter(s): user (core/general/exp/levelup.py:533:4)

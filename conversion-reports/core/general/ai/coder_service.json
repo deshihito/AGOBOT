@@ -33,8 +33,8 @@
   {
    "src": "core/general/ai/coder_service.py:108:4",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (stderr_bytes, stdout_bytes) escape into enclosing scope"
   },
   {
    "src": "core/general/ai/coder_service.py:116:13",

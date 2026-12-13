@@ -146,6 +146,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1311,6 +1325,22 @@ impl __XlateSelect {
     pub fn into_item(self) -> __XlateUiItem {
         __XlateUiItem::Select(self)
     }
+    // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
+    // UserSelect/MentionableSelect are sibling BaseSelect
+    // subclasses distinguished by component type value
+    // (3/8/6/5/7); none is a subclass of another.
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        let __t = self.0.borrow().type_value;
+        match __kind {
+            "Item" | "BaseSelect" => true,
+            "Select" => __t == 3,
+            "UserSelect" => __t == 5,
+            "RoleSelect" => __t == 6,
+            "MentionableSelect" => __t == 7,
+            "ChannelSelect" => __t == 8,
+            _ => false,
+        }
+    }
 }
 impl PartialEq for __XlateSelect {
     fn eq(&self, __other: &Self) -> bool {
@@ -2077,6 +2107,49 @@ impl __XlateUiItem {
     }
     pub fn into_item(self) -> __XlateUiItem {
         self
+    }
+    // isinstance against a discord.ui item class, following
+    // the discord.py 2.7.1 hierarchy (every variant is an
+    // Item; the select family splits by type value).
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        match self {
+            __XlateUiItem::Button(_) => matches!(__kind, "Button" | "Item"),
+            __XlateUiItem::Select(__s) => __s.is_ui_kind(__kind),
+            __XlateUiItem::TextInput(_) => matches!(__kind, "TextInput" | "Item"),
+            __XlateUiItem::TextDisplay(_) => {
+                matches!(__kind, "TextDisplay" | "Item")
+            }
+            __XlateUiItem::Separator(_) => matches!(__kind, "Separator" | "Item"),
+            __XlateUiItem::MediaGallery(_) => {
+                matches!(__kind, "MediaGallery" | "Item")
+            }
+            __XlateUiItem::ActionRow(_) => matches!(__kind, "ActionRow" | "Item"),
+            __XlateUiItem::Container(_) => matches!(__kind, "Container" | "Item"),
+        }
+    }
+    // Attribute presence per discord.py 2.7.1 (oracle-checked
+    // against constructed components): label only on
+    // Button/TextInput, custom_id only on
+    // Button/select-family/TextInput, placeholder only on
+    // select-family/TextInput, disabled only on
+    // Button/select-family, value/default only on TextInput,
+    // emoji only on Button; row/width/id on every item.
+    pub fn has_ui_attr(&self, __attr: &str) -> bool {
+        match __attr {
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "custom_id" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "value" | "default" => {
+                matches!(self, __XlateUiItem::TextInput(_))
+            }
+            "emoji" => matches!(self, __XlateUiItem::Button(_)),
+            "row" | "width" | "id" => true,
+            _ => false,
+        }
     }
 }
 impl PartialEq for __XlateUiItem {
@@ -3129,7 +3202,65 @@ pub async fn _update_panel(guild: &Value, channel: &Value, entry: &Value, cog: &
     if !(__truthy(&(panel_id))) {
         return;
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:187:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_26: Option<()> = None;
+        let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_25 = __xlate_catch_future((async || -> Option<()> {
+            let mut panel = (channel.fetch_message((panel_id as i64))).await;
+            (panel.edit()).await;
+            None
+        })())
+        .await;
+        match __try_res_25 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_26 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(
+                        &__exc,
+                        "discord.NotFound|discord.Forbidden|discord.HTTPException|AttributeError",
+                    ) {
+                        let __h_res_28 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!(
+                                    "一時VCの操作パネルを更新できませんでした: channel={}",
+                                    channel
+                                        .get("id")
+                                        .cloned()
+                                        .unwrap_or(serde_json::to_value(&(())).unwrap())
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_28 {
+                            Ok(__hr) => {
+                                __try_ret_26 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_27 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_27 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_27 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_27 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_26 {
+            return;
+        }
+    }
 }
 
 pub async fn _delete_temp(guild: &Value, channel: &Value) {
@@ -3137,7 +3268,75 @@ pub async fn _delete_temp(guild: &Value, channel: &Value) {
     if entry.is_none() {
         return;
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:201:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_30: Option<()> = None;
+        let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
+            (channel.delete()).await;
+            None
+        })())
+        .await;
+        match __try_res_29 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_30 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "discord.NotFound") {
+                        let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> { None },
+                        ));
+                        match __h_res_32 {
+                            Ok(__hr) => {
+                                __try_ret_30 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_31 = Some(__hp);
+                            }
+                        }
+                    } else if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException")
+                    {
+                        let __h_res_33 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().warning(&format!(
+                                    "一時VCを削除できませんでした: channel={}",
+                                    channel
+                                        .get("id")
+                                        .cloned()
+                                        .unwrap_or(serde_json::to_value(&(())).unwrap())
+                                ));
+                                return Some(());
+                                None
+                            },
+                        ));
+                        match __h_res_33 {
+                            Ok(__hr) => {
+                                __try_ret_30 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_31 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_31 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_31 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_31 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_30 {
+            return;
+        }
+    }
     (_pop_entry(channel.id)).await;
 }
 
@@ -3152,7 +3351,64 @@ pub async fn _create_temp(
     if existing.is_some() {
         let mut channel = guild.get_channel(__get(&existing.clone().unwrap(), "channel_id"));
         if channel.is_some() {
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:216:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_35: Option<()> = None;
+                let mut __try_pend_36: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_34 = __xlate_catch_future((async || -> Option<()> {
+                    (member.move_to(channel)).await;
+                    None
+                })())
+                .await;
+                match __try_res_34 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_35 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(
+                                &__exc,
+                                "discord.Forbidden|discord.HTTPException",
+                            ) {
+                                let __h_res_37 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger().debug(&format!(
+                                            "既存の一時VCへ移動できませんでした: member={}",
+                                            member
+                                                .get("id")
+                                                .cloned()
+                                                .unwrap_or(serde_json::to_value(&(())).unwrap())
+                                        ));
+                                        None
+                                    }),
+                                );
+                                match __h_res_37 {
+                                    Ok(__hr) => {
+                                        __try_ret_35 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_36 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_36 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_36 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_36 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_35 {
+                    return;
+                }
+            }
             return;
         }
     }
@@ -3180,9 +3436,63 @@ pub async fn _create_temp(
         )
         .unwrap();
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:227:4)
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:232:4)
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:236:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (channel) escape into enclosing scope (core/support/server_assist/features/tempvoice.py:227:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_39: Option<()> = None;
+        let mut __try_pend_40: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_38 = __xlate_catch_future((async || -> Option<()> {
+            (member.move_to(channel)).await;
+            None
+        })())
+        .await;
+        match __try_res_38 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_39 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
+                        let __h_res_41 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!(
+                                    "一時VCへ移動できませんでした: member={}",
+                                    member
+                                        .get("id")
+                                        .cloned()
+                                        .unwrap_or(serde_json::to_value(&(())).unwrap())
+                                ));
+                                None
+                            },
+                        ));
+                        match __h_res_41 {
+                            Ok(__hr) => {
+                                __try_ret_39 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_40 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_40 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_40 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_40 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_39 {
+            return;
+        }
+    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (panel) escape into enclosing scope (core/support/server_assist/features/tempvoice.py:236:4)
     (_put_entry(
         channel.id,
         &(serde_json::Value::Object(
@@ -3340,7 +3650,74 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
                 .send_message("サーバーのロールを取得できませんでした。"))
             .await;
         }
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:298:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_43: Option<()> = None;
+            let mut __try_pend_44: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_42 = __xlate_catch_future((async || -> Option<()> {
+                let mut overwrite = channel.overwrites_for(default_role);
+                if action.as_str() == "lock" {
+                    entry.setdefault("lock_connect", overwrite.connect);
+                    overwrite.connect = false;
+                } else {
+                    overwrite.connect = __get(&entry, "lock_connect");
+                }
+                (channel.set_permissions(default_role)).await;
+                if action.as_str() == "unlock" {
+                    entry.pop("lock_connect", ());
+                }
+                (_put_entry(
+                    (interaction.get_attr("channel_id")).as_i64().unwrap(),
+                    entry,
+                ))
+                .await;
+                None
+            })())
+            .await;
+            match __try_res_42 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_43 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
+                            let __h_res_45 = __xlate_catch_future((async || -> Option<()> {
+                                return Some(
+                                    (interaction
+                                        .get_attr("response")
+                                        .send_message("権限を変更できませんでした。"))
+                                    .await,
+                                );
+                                None
+                            })())
+                            .await;
+                            match __h_res_45 {
+                                Ok(__hr) => {
+                                    __try_ret_43 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_44 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_44 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_44 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_44 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_43 {
+                return;
+            }
+        }
         (_update_panel(&(interaction.get_attr("guild")), channel, entry, cog)).await;
         return (interaction
             .get_attr("response")
@@ -3352,7 +3729,59 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
         .await;
     }
     if action.as_str() == "delete" {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/tempvoice.py:321:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_47: Option<()> = None;
+            let mut __try_pend_48: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_46 = __xlate_catch_future((async || -> Option<()> {
+                (channel.delete()).await;
+                None
+            })())
+            .await;
+            match __try_res_46 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_47 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
+                            let __h_res_49 = __xlate_catch_future((async || -> Option<()> {
+                                return Some(
+                                    (interaction
+                                        .get_attr("response")
+                                        .send_message("VCを削除できませんでした。"))
+                                    .await,
+                                );
+                                None
+                            })())
+                            .await;
+                            match __h_res_49 {
+                                Ok(__hr) => {
+                                    __try_ret_47 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_48 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_48 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_48 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_48 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_47 {
+                return;
+            }
+        }
         (_pop_entry((interaction.get_attr("channel_id")).as_i64().unwrap())).await;
         return (interaction
             .get_attr("response")
@@ -3384,11 +3813,11 @@ impl TempVoiceTemplateButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_25 = Some("名前テンプレート".to_string());
-            let __ui_26 = 1i64;
-            let __ui_27 = Some(2);
+            let __ui_50 = Some("名前テンプレート".to_string());
+            let __ui_51 = 1i64;
+            let __ui_52 = Some(2);
             __XlateButton::new(
-                __ui_26, __ui_25, false, None, None, None, __ui_27, None, None,
+                __ui_51, __ui_50, false, None, None, None, __ui_52, None, None,
             )
         };
         __this
@@ -3474,11 +3903,11 @@ impl TempVoiceLimitButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_28 = Some("既定の人数上限".to_string());
-            let __ui_29 = 1i64;
-            let __ui_30 = Some(2);
+            let __ui_53 = Some("既定の人数上限".to_string());
+            let __ui_54 = 1i64;
+            let __ui_55 = Some(2);
             __XlateButton::new(
-                __ui_29, __ui_28, false, None, None, None, __ui_30, None, None,
+                __ui_54, __ui_53, false, None, None, None, __ui_55, None, None,
             )
         };
         __this

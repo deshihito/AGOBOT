@@ -2,8 +2,8 @@
  "source": "tests/test_cog_loading.py",
  "from": "python",
  "to": "rust",
- "total": 156,
- "full": 118,
+ "total": 160,
+ "full": 122,
  "partial": 22,
  "unsupported": [
   {
@@ -61,10 +61,10 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_cog_loading.py:65:16",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "tests/test_cog_loading.py:66:26",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .unload_extension() is unsupported"
   },
   {
    "src": "tests/test_cog_loading.py:69:18",

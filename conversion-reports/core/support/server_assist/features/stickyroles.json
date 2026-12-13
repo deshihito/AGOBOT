@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/stickyroles.py",
  "from": "python",
  "to": "rust",
- "total": 315,
- "full": 286,
- "partial": 24,
+ "total": 333,
+ "full": 301,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/stickyroles.py:11:0",
@@ -31,10 +31,22 @@
    "reason": "method `get_role` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/stickyroles.py:108:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/stickyroles.py:110:35",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:110:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:110:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_roles` has no rule"
   }
  ],
  "partial_notes": [
@@ -91,6 +103,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:112:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/support/server_assist/features/stickyroles.py:119:4",

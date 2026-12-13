@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/restore.py",
  "from": "python",
  "to": "rust",
- "total": 67,
- "full": 39,
- "partial": 16,
+ "total": 89,
+ "full": 60,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/vc/globalvc/restore.py:2:0",
@@ -49,22 +49,16 @@
    "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): _restore_text_links"
   },
   {
-   "src": "core/vc/globalvc/restore.py:46:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/vc/globalvc/restore.py:47:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_restore_text_links` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/globalvc/restore.py:56:12",
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/vc/globalvc/restore.py:60:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/vc/globalvc/restore.py:73:4",
@@ -159,6 +153,12 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/vc/globalvc/restore.py:49:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/vc/globalvc/restore.py:53:12",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
@@ -169,6 +169,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/restore.py:63:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/vc/globalvc/restore.py:70:12",

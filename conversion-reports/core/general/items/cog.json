@@ -2,9 +2,9 @@
  "source": "core/general/items/cog.py",
  "from": "python",
  "to": "rust",
- "total": 713,
- "full": 648,
- "partial": 21,
+ "total": 730,
+ "full": 664,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/general/items/cog.py:26:0",
@@ -127,10 +127,10 @@
    "reason": "function `interaction_check` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/items/cog.py:331:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/general/items/cog.py:332:34",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/general/items/cog.py:352:4",
@@ -388,6 +388,12 @@
   },
   {
    "src": "core/general/items/cog.py:319:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/items/cog.py:335:16",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"

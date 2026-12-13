@@ -2,8 +2,8 @@
  "source": "tests/test_commentgacha_settings.py",
  "from": "python",
  "to": "rust",
- "total": 679,
- "full": 594,
+ "total": 681,
+ "full": 598,
  "partial": 51,
  "unsupported": [
   {
@@ -157,19 +157,7 @@
    "reason": "project import `core.support.commentgacha` has unresolved symbol(s): _CooldownSelect"
   },
   {
-   "src": "tests/test_commentgacha_settings.py:318:47",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
    "src": "tests/test_commentgacha_settings.py:319:53",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:320:47",
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"

@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/events.py",
  "from": "python",
  "to": "rust",
- "total": 726,
- "full": 622,
- "partial": 70,
+ "total": 743,
+ "full": 635,
+ "partial": 72,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/events.py:16:0",
@@ -39,8 +39,8 @@
   {
    "src": "core/support/server_assist/features/events.py:131:4",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (scheduled) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/features/events.py:144:11",
@@ -51,14 +51,26 @@
   {
    "src": "core/support/server_assist/features/events.py:152:4",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (scheduled) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/events.py:156:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/events.py:157:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:160:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:160:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit` has no rule"
   },
   {
    "src": "core/support/server_assist/features/events.py:218:4",
@@ -391,6 +403,12 @@
    "node": "Call",
    "rule": "py-getattr",
    "reason": "hasattr on Value modelled as object key presence"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:162:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/support/server_assist/features/events.py:169:11",

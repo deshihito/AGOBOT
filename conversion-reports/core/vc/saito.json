@@ -2,8 +2,8 @@
  "source": "core/vc/saito.py",
  "from": "python",
  "to": "rust",
- "total": 349,
- "full": 297,
+ "total": 360,
+ "full": 305,
  "partial": 17,
  "unsupported": [
   {
@@ -199,10 +199,28 @@
    "reason": "return type of `_match_impl` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/vc/saito.py:323:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/vc/saito.py:324:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/saito.py:324:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/vc/saito.py:326:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/saito.py:326:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `logging.debug` has no rule"
   },
   {
    "src": "core/vc/saito.py:328:4",

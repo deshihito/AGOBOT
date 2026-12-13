@@ -2,9 +2,9 @@
  "source": "core/game/jinrou/ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 268,
- "full": 219,
- "partial": 19,
+ "total": 277,
+ "full": 230,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/game/jinrou/ai_fill.py:93:0",
@@ -71,24 +71,6 @@
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:270:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:277:53",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:277:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/game/jinrou/ai_fill.py:291:8",
@@ -265,6 +247,12 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:275:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/game/jinrou/ai_fill.py:277:10",

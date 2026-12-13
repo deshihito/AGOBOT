@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/stats.py",
  "from": "python",
  "to": "rust",
- "total": 315,
- "full": 283,
- "partial": 18,
+ "total": 367,
+ "full": 328,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/stats.py:13:0",
@@ -17,12 +17,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/stats.py:100:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/server_assist/features/stats.py:116:18",
@@ -49,10 +43,28 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/stats.py:130:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/stats.py:132:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/stats.py:132:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/stats.py:131:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/server_assist/features/stats.py:142:16",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "core/support/server_assist/features/stats.py:154:10",
@@ -159,10 +171,40 @@
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/stats.py:103:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
    "src": "core/support/server_assist/features/stats.py:114:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/stats.py:137:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/stats.py:148:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/stats.py:150:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/support/server_assist/features/stats.py:156:8",

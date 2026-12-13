@@ -2,9 +2,9 @@
  "source": "core/game/othello/cog.py",
  "from": "python",
  "to": "rust",
- "total": 225,
- "full": 183,
- "partial": 15,
+ "total": 238,
+ "full": 196,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/game/othello/cog.py:13:0",
@@ -145,12 +145,6 @@
    "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
   },
   {
-   "src": "core/game/othello/cog.py:416:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/game/othello/cog.py:425:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -253,6 +247,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/othello/cog.py:419:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/game/othello/cog.py:28:14",

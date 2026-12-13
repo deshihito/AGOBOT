@@ -118,6 +118,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
     START
@@ -809,7 +823,65 @@ impl WorkerMixin {
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=RECONCILE_SECONDS)` is unsupported by default (core/game/rta/worker.py:29:4)
     pub async fn reminder_worker(&self) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/rta/worker.py:30:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                (self._sync_ntp_if_due()).await;
+                (self._reconcile()).await;
+                self._log_clock_if_due();
+                None
+            })())
+            .await;
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let exc: String = __exc.msg.clone();
+                                    if is_connection_error(exc) {
+                                        __data_logger().warning(&format!("{}", "bump/up reminder reconcile skipped: DB API に接続できませんでした（次周期で再試行します）"));
+                                    } else {
+                                        __data_logger().exception(&format!(
+                                            "{}",
+                                            "bump/up reminder reconcile failed"
+                                        ));
+                                    }
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
     }
     // UNIMPLEMENTED: decorator `@reminder_worker.before_loop` is unsupported by default (core/game/rta/worker.py:46:4)
     pub async fn before_reminder_worker(&self) {
@@ -913,7 +985,81 @@ impl WorkerMixin {
     }
     pub async fn _refresh_ntp(&self) {
         let mut r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/rta/worker.py:113:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+                let (mut offset, mut delay) = (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                None
+            })()).await;
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                        let __else_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                self._ntp_failed_logged = false;
+                                self.clock.set_ntp(offset);
+                                __data_logger().info(
+                                    "NTP offset (true - local): %+.3fs, round trip %.3fs",
+                                    offset,
+                                    delay,
+                                );
+                                None
+                            },
+                        ));
+                        match __else_res_7 {
+                            Ok(__er) => {
+                                __try_ret_5 = __er;
+                            }
+                            Err(__ep) => {
+                                __try_pend_6 = Some(__ep);
+                            }
+                        }
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let exc: String = __exc.msg.clone();
+                                    let mut level = if self._ntp_failed_logged {
+                                        10i64
+                                    } else {
+                                        30i64
+                                    };
+                                    self._ntp_failed_logged = true;
+                                    __data_logger().log(level, "NTP unavailable (Discord gateway timestamps are used instead): %r", exc);
+                                    None
+                                },
+                            ));
+                            match __h_res_8 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
     }
     pub fn _log_clock_if_due(&self) {
         let mut m = __xlate_monotonic();

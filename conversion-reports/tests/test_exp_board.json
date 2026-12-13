@@ -2,8 +2,8 @@
  "source": "tests/test_exp_board.py",
  "from": "python",
  "to": "rust",
- "total": 716,
- "full": 679,
+ "total": 713,
+ "full": 677,
  "partial": 21,
  "unsupported": [
   {
@@ -83,12 +83,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.exp.exp_ui` has unresolved symbol(s): ExpRankingView"
-  },
-  {
-   "src": "tests/test_exp_board.py:208:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_exp_board.py:214:8",

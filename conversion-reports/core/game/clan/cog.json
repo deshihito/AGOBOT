@@ -2,9 +2,9 @@
  "source": "core/game/clan/cog.py",
  "from": "python",
  "to": "rust",
- "total": 857,
- "full": 771,
- "partial": 14,
+ "total": 882,
+ "full": 792,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/game/clan/cog.py:25:0",
@@ -301,10 +301,28 @@
    "reason": "discord transport method .wait_until_ready() is unsupported"
   },
   {
-   "src": "core/game/clan/cog.py:397:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/game/clan/cog.py:398:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/game/clan/cog.py:398:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "core/game/clan/cog.py:398:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/game/clan/cog.py:398:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/game/clan/cog.py:416:11",
@@ -511,6 +529,12 @@
    "node": "MethodCall",
    "rule": "py-discord-cog",
    "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": "core/game/clan/cog.py:406:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/game/clan/cog.py:531:20",

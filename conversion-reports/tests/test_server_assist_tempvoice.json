@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_tempvoice.py",
  "from": "python",
  "to": "rust",
- "total": 947,
- "full": 866,
+ "total": 949,
+ "full": 870,
  "partial": 71,
  "unsupported": [
   {
@@ -53,18 +53,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_tempvoice.py:313:73",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_tempvoice.py:314:67",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [

@@ -134,6 +134,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1283,7 +1297,62 @@ impl RoleShopCog {
         self.store.flush();
     }
     pub async fn _startup_sweep(&self) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/role_shop/cog.py:373:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                (todo!(
+                    "UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported"
+                ))
+                .await;
+                (self.sweep_expired({ None })).await;
+                None
+            })())
+            .await;
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "role_shop: 起動時スイープに失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
     }
     pub fn _settings_store(&self) -> crate::core::support::guild_settings::GuildSettings {
         {
@@ -1324,7 +1393,59 @@ impl RoleShopCog {
     // UNIMPLEMENTED: function `buy` has unannotated parameter(s): guild, member (core/general/role_shop/cog.py:505:4)
     // UNIMPLEMENTED: decorator `@tasks.loop(minutes=10)` is unsupported by default (core/general/role_shop/cog.py:549:4)
     pub async fn sweep_loop(&self) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/role_shop/cog.py:550:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+                (self.sweep_expired({ None })).await;
+                self.store.maybe_flush();
+                None
+            })())
+            .await;
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "role_shop: 定期スイープに失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
     }
     // UNIMPLEMENTED: decorator `@sweep_loop.before_loop` is unsupported by default (core/general/role_shop/cog.py:557:4)
     pub async fn _before_sweep_loop(&self) {
@@ -1351,7 +1472,55 @@ impl RoleShopCog {
             let mut role = guild.get_role(role_id);
             let mut member = guild.get_member(user_id);
             if member.is_none() {
-                // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/role_shop/cog.py:573:16)
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_9: Option<i64> = None;
+                    let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_8 = __xlate_catch_future((async || -> Option<i64> {
+                        member = (guild.fetch_member(user_id)).await;
+                        None
+                    })())
+                    .await;
+                    match __try_res_8 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_9 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "Exception") {
+                                    let __h_res_11 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                                            member = ();
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_11 {
+                                        Ok(__hr) => {
+                                            __try_ret_9 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_10 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_10 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_10 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_10 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_9 {
+                        return __v;
+                    }
+                }
             }
             if member.is_some() && role.is_some() && member.roles.contains(&role) {
                 // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/role_shop/cog.py:578:16)

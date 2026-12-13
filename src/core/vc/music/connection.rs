@@ -118,6 +118,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -1781,7 +1795,74 @@ impl ConnectionMixin {
     }
     // UNIMPLEMENTED: decorator `@commands.command()` is unsupported by default (core/vc/music/connection.py:104:4)
     pub async fn ffversion(&self, ctx: __XlateContext) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/music/connection.py:106:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                let mut proc = (todo!("UNIMPLEMENTED: `asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                let (mut stdout, _) = (proc.communicate()).await;
+                if stdout {
+                    let mut first_line = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type");
+                    (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                } else {
+                    (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                }
+                None
+            })()).await;
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "FileNotFoundError") {
+                            let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
+                                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                                None
+                            })()).await;
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_4 = __xlate_catch_future((async || -> Option<()> {
+                                let e: String = __exc.msg.clone();
+                                __data_logger().exception(&format!("{}", "ffversion command failed"));
+                                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                                None
+                            })()).await;
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
     }
     pub async fn _ensure_music_connection(
         &self,

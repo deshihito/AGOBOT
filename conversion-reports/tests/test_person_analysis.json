@@ -2,8 +2,8 @@
  "source": "tests/test_person_analysis.py",
  "from": "python",
  "to": "rust",
- "total": 931,
- "full": 827,
+ "total": 922,
+ "full": 821,
  "partial": 61,
  "unsupported": [
   {
@@ -235,28 +235,10 @@
    "reason": "method `_make_view` has unannotated parameter `enabled`"
   },
   {
-   "src": "tests/test_person_analysis.py:328:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_person_analysis.py:336:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_person_analysis.py:342:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_person_analysis.py:345:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_person_analysis.py:349:8",

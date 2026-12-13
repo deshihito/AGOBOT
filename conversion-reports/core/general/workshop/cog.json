@@ -2,9 +2,9 @@
  "source": "core/general/workshop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 918,
- "full": 838,
- "partial": 26,
+ "total": 950,
+ "full": 868,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/general/workshop/cog.py:28:0",
@@ -139,10 +139,10 @@
    "reason": "function `interaction_check` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/workshop/cog.py:280:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/general/workshop/cog.py:281:34",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/general/workshop/cog.py:301:4",
@@ -187,10 +187,10 @@
    "reason": "function `interaction_check` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/workshop/cog.py:371:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/general/workshop/cog.py:372:34",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/general/workshop/cog.py:393:4",
@@ -459,6 +459,12 @@
    "reason": "logging exc_info traceback is not reproduced"
   },
   {
+   "src": "core/general/workshop/cog.py:284:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
    "src": "core/general/workshop/cog.py:332:18",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -472,6 +478,12 @@
   },
   {
    "src": "core/general/workshop/cog.py:359:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/general/workshop/cog.py:375:16",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"

@@ -2,9 +2,9 @@
  "source": "core/game/gomoku/cog.py",
  "from": "python",
  "to": "rust",
- "total": 218,
- "full": 176,
- "partial": 18,
+ "total": 231,
+ "full": 189,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/game/gomoku/cog.py:21:0",
@@ -133,12 +133,6 @@
    "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
   },
   {
-   "src": "core/game/gomoku/cog.py:357:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/game/gomoku/cog.py:366:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -241,6 +235,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gomoku/cog.py:360:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

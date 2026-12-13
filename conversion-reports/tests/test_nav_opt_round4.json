@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_round4.py",
  "from": "python",
  "to": "rust",
- "total": 218,
- "full": 176,
+ "total": 212,
+ "full": 172,
  "partial": 19,
  "unsupported": [
   {
@@ -67,12 +67,6 @@
    "reason": "unknown function `MiningView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_nav_opt_round4.py:50:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nav_opt_round4.py:57:8",
    "node": "Import",
    "rule": "project-import",
@@ -95,12 +89,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `StealView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nav_opt_round4.py:76:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nav_opt_round4.py:80:8",

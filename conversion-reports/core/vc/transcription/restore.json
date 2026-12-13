@@ -2,9 +2,9 @@
  "source": "core/vc/transcription/restore.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 29,
- "partial": 13,
+ "total": 69,
+ "full": 42,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/vc/transcription/restore.py:3:0",
@@ -71,12 +71,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_save_resume_snapshot` has unannotated parameter(s): voice_channel, text_channel, user, target_channel"
-  },
-  {
-   "src": "core/vc/transcription/restore.py:59:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/vc/transcription/restore.py:69:4",
@@ -169,6 +163,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/transcription/restore.py:62:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

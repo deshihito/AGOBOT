@@ -2,9 +2,9 @@
  "source": "core/support/log_viewer/cog.py",
  "from": "python",
  "to": "rust",
- "total": 205,
- "full": 175,
- "partial": 11,
+ "total": 226,
+ "full": 193,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/support/log_viewer/cog.py:5:0",
@@ -97,10 +97,10 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/log_viewer/cog.py:134:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/log_viewer/cog.py:135:22",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
   },
   {
    "src": "core/support/log_viewer/cog.py:141:11",
@@ -109,16 +109,16 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/log_viewer/cog.py:142:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/log_viewer/cog.py:143:22",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
   },
   {
-   "src": "core/support/log_viewer/cog.py:149:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/log_viewer/cog.py:150:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
   }
  ],
  "partial_notes": [
@@ -181,6 +181,24 @@
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
    "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:137:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:145:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:152:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/support/log_viewer/cog.py:153:8",

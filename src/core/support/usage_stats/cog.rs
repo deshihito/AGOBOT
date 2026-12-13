@@ -155,6 +155,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -1697,7 +1711,62 @@ impl UsageStatsCog {
         crate::core::support::usage_stats::usage_stats::flush_safely();
     }
     pub async fn _guild_growth_field(&self) -> Option<String> {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/usage_stats/cog.py:58:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<Option<String>> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = __xlate_catch_future((async || -> Option<Option<String>> {
+                // import datetime (mapped)
+                use crate::core::support::guild_registry::count_recent_joins;
+                use crate::core::support::guild_registry::get_registry;
+                let mut events = (get_registry().load_history()).await;
+                let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc()));
+                let mut joins_7d = count_recent_joins(&(serde_json::to_value(&(events)).unwrap()), now, 7);
+                let mut joins_30d = count_recent_joins(&(serde_json::to_value(&(events)).unwrap()), now, 30);
+                let mut total = ((self.bot.guilds).len() as i64);
+                return Some(Some(format!("**現在の総サーバー数:** {} 件\n**新規導入:** 直近7日 {} 件 / 直近30日 {} 件（導入履歴の記録開始以降）", total, joins_7d, joins_30d)));
+                None
+            })()).await;
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<String>> {
+                                    return Some({ None });
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return __v;
+            }
+        }
         unreachable!();
     }
     pub async fn on_command_completion(&self, ctx: __XlateContext) {

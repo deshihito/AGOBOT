@@ -1772,8 +1772,8 @@ impl DeliverMixin {
             "mp3".to_string(),
             "pipe:1".to_string(),
         ];
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/rec/deliver.py:148:8)
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/rec/deliver.py:163:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope (core/vc/rec/deliver.py:148:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (stderr, stdout) escape into enclosing scope (core/vc/rec/deliver.py:163:8)
         if proc.returncode != 0 || !(stdout) {
             __data_logger().warning(&format!("[REC] ffmpeg 変換失敗 (rc={}): {}", proc.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
             return { None };

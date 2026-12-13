@@ -143,6 +143,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
@@ -2063,7 +2077,75 @@ impl EarthquakeCog {
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=POLL_SECONDS)` is unsupported by default (core/support/earthquake/cog.py:216:4)
     pub async fn poll_loop(&self) {
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/earthquake/cog.py:217:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                (self._poll_once()).await;
+                None
+            })())
+            .await;
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "aiohttp.ClientError|asyncio.TimeoutError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let exc: String = __exc.msg.clone();
+                                    __data_logger().warning(&format!(
+                                        "地震情報の取得に失敗しました（接続エラー）: {}",
+                                        exc
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger()
+                                        .exception(&format!("{}", "地震情報の巡回に失敗しました"));
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
     }
     // UNIMPLEMENTED: decorator `@poll_loop.before_loop` is unsupported by default (core/support/earthquake/cog.py:226:4)
     pub async fn _poll_before(&self) {
@@ -2110,7 +2192,55 @@ impl EarthquakeCog {
         (settings_store.ensure_loaded()).await;
         let mut badge_png = ();
         let mut map_png = crate::core::support::earthquake::map_render::render_map_png(event);
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/earthquake/cog.py:263:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_6: Option<()> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
+                badge_png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                None
+            })()).await;
+            match __try_res_5 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_6 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger()
+                                        .warning(&format!("{}", "震度バッジの描画に失敗しました"));
+                                    None
+                                },
+                            ));
+                            match __h_res_8 {
+                                Ok(__hr) => {
+                                    __try_ret_6 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_7 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_7 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_7 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_7 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_6 {
+                return;
+            }
+        }
         let mut view = crate::core::support::earthquake::render::build_post_view(
             event,
             {
@@ -2190,7 +2320,62 @@ impl EarthquakeCog {
                         None
                     });
             }
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/earthquake/cog.py:300:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_10: Option<()> = None;
+                let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_9 = __xlate_catch_future((async || -> Option<()> {
+                    (channel.send()).await;
+                    None
+                })())
+                .await;
+                match __try_res_9 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_10 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(
+                                &__exc,
+                                "discord.Forbidden|discord.HTTPException",
+                            ) {
+                                let __h_res_12 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        let exc: String = __exc.msg.clone();
+                                        __data_logger().warning(&format!(
+                                            "地震情報の送信に失敗 (guild={} channel={}): {}",
+                                            guild.id, channel.id, exc
+                                        ));
+                                        None
+                                    }),
+                                );
+                                match __h_res_12 {
+                                    Ok(__hr) => {
+                                        __try_ret_10 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_11 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_11 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_11 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_11 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_10 {
+                    return;
+                }
+            }
         }
     }
     // UNIMPLEMENTED: function `show_earthquake_settings` has unannotated parameter(s): interaction (core/support/earthquake/cog.py:314:4)

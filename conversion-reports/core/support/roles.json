@@ -2,9 +2,9 @@
  "source": "core/support/roles.py",
  "from": "python",
  "to": "rust",
- "total": 153,
- "full": 120,
- "partial": 8,
+ "total": 184,
+ "full": 146,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/support/roles.py:19:4",
@@ -145,10 +145,28 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/roles.py:777:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/roles.py:779:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/roles.py:779:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_roles` has no rule"
+  },
+  {
+   "src": "core/support/roles.py:781:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/roles.py:781:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `remove_roles` has no rule"
   },
   {
    "src": "core/support/roles.py:793:4",
@@ -187,6 +205,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/roles.py:784:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/support/roles.py:787:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   }
  ],
  "llm_filled": 0,

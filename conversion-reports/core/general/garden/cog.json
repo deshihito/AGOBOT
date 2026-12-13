@@ -2,8 +2,8 @@
  "source": "core/general/garden/cog.py",
  "from": "python",
  "to": "rust",
- "total": 486,
- "full": 456,
+ "total": 498,
+ "full": 468,
  "partial": 9,
  "unsupported": [
   {
@@ -121,10 +121,10 @@
    "reason": "return type of `_make_remove_confirm` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/general/garden/cog.py:234:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/general/garden/cog.py:235:12",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
   },
   {
    "src": "core/general/garden/cog.py:249:4",

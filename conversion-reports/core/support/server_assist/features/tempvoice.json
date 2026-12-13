@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/tempvoice.py",
  "from": "python",
  "to": "rust",
- "total": 721,
- "full": 617,
- "partial": 59,
+ "total": 841,
+ "full": 712,
+ "partial": 70,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/tempvoice.py:12:0",
@@ -55,16 +55,34 @@
    "reason": "function `_allowed` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:187:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/tempvoice.py:188:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fetch_message` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:201:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/tempvoice.py:189:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:189:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:202:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:202:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:214:18",
@@ -73,28 +91,40 @@
    "reason": "method `get_channel` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:216:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/tempvoice.py:217:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:217:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `move_to` has no rule"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:227:4",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (channel) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:232:4",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/tempvoice.py:233:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:233:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `move_to` has no rule"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:236:4",
    "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (panel) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:248:20",
@@ -187,10 +217,46 @@
    "reason": "method `send_message` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:298:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/tempvoice.py:299:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `overwrites_for` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:301:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:305:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:305:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_permissions` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:311:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:314:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:314:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:316:21",
@@ -205,10 +271,28 @@
    "reason": "method `send_message` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:321:8",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+   "src": "core/support/server_assist/features/tempvoice.py:322:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:322:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:324:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:324:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:326:21",
@@ -355,6 +439,30 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:194:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:206:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:219:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:235:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:275:0",

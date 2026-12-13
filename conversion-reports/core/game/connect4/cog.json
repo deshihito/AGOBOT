@@ -2,9 +2,9 @@
  "source": "core/game/connect4/cog.py",
  "from": "python",
  "to": "rust",
- "total": 133,
- "full": 104,
- "partial": 12,
+ "total": 146,
+ "full": 117,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/connect4/cog.py:20:0",
@@ -91,12 +91,6 @@
    "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
   },
   {
-   "src": "core/game/connect4/cog.py:288:12",
-   "node": "Try",
-   "rule": "py-try-await",
-   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
    "src": "core/game/connect4/cog.py:297:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -181,6 +175,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/connect4/cog.py:291:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

@@ -120,6 +120,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 
 #[allow(dead_code)]
 #[derive(Clone)]
@@ -2078,7 +2092,65 @@ impl WalletCog {
             "{}",
             todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id
         );
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/wallet/cog.py:121:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                let mut current = config.db_api.table("users").select("balance").eq("user_id", user_id).execute();
+                let mut old_balance = if current.data { (todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type").get("balance") || (0 != 0) as i64) } else { 0 };
+                if current.data {
+                    let mut updated = config.db_api.table("users").update(serde_json::Value::Object(vec![(("balance").to_string(), serde_json::to_value(&(amount)).unwrap())].into_iter().collect())).eq("user_id", user_id).eq("balance", old_balance).execute();
+                } else {
+                    let mut updated = config.db_api.table("users").insert(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("balance").to_string(), serde_json::to_value(&(amount)).unwrap()), (("debt").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).execute();
+                }
+                if !(updated.data) {
+                    __xlate_raise("RuntimeError", format!("{}", "残高を更新できませんでした。"));
+                }
+                let mut delta = amount - old_balance;
+                config.db_api.table("transaction_history").insert(serde_json::Value::Object(vec![(("sender_id").to_string(), serde_json::to_value(&("SYSTEM_ADMIN")).unwrap()), (("receiver_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("amount").to_string(), serde_json::to_value(&((delta).abs())).unwrap()), (("reason").to_string(), serde_json::to_value(&(format!("admin_coin_set_to_{}", amount))).unwrap())].into_iter().collect())).execute();
+                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                None
+            })()).await;
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
+                                __data_logger().exception(&format!("{}", "admin_coin_set failed"));
+                                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                                None
+                            })()).await;
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
     }
     // UNIMPLEMENTED: function `user_status` has unannotated parameter(s): interaction, target (core/general/wallet/cog.py:143:4)
     // UNIMPLEMENTED: function `pay` has unannotated parameter(s): interaction, receiver (core/general/wallet/cog.py:184:4)

@@ -2,7 +2,7 @@
  "source": "tests/test_server_assist_leveling.py",
  "from": "python",
  "to": "rust",
- "total": 614,
+ "total": 610,
  "full": 543,
  "partial": 51,
  "unsupported": [
@@ -19,24 +19,6 @@
    "reason": "method `get_role` has unannotated parameter `role_id`"
   },
   {
-   "src": "tests/test_server_assist_leveling.py:133:60",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_leveling.py:134:58",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_leveling.py:144:56",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_server_assist_leveling.py:152:14",
    "node": "MethodCall",
    "rule": "py-discord-ui",
@@ -47,12 +29,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_leveling.py:161:56",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_server_assist_leveling.py:169:14",

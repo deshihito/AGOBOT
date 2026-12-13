@@ -120,6 +120,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -298,18 +312,15 @@ impl RestoreMixin {
     }
     pub async fn restore_after_restart(&self) {
         _load_rooms();
-        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/globalvc/restore.py:46:8)
-        let mut joins: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    joins = crate::core::vc::voice_restore::get_store()
-                        .section("gvc_joins".to_string());
-                    None
-                }));
+            let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                (_restore_text_links(self.bot)).await;
+                None
+            })())
+            .await;
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -325,9 +336,8 @@ impl RestoreMixin {
                                 || -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
-                                        "グローバルVC: 参加状態の読み込みに失敗しました"
+                                        "グローバルVC: グロチャ連携の復旧に失敗しました"
                                     ));
-                                    return Some(());
                                     None
                                 },
                             ));
@@ -354,20 +364,15 @@ impl RestoreMixin {
                 return;
             }
         }
-        for (guild_key, info) in joins.as_object().unwrap().iter() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/globalvc/restore.py:56:12)
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/globalvc/restore.py:60:12)
-            if !(restored) {
-                _clear_join(guild_id);
-            }
-        }
+        let mut joins: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
             let mut __try_ret_5: Option<()> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_4 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    crate::core::vc::voice_restore::get_store().flush();
+                    joins = crate::core::vc::voice_restore::get_store()
+                        .section("gvc_joins".to_string());
                     None
                 }));
             match __try_res_4 {
@@ -383,10 +388,11 @@ impl RestoreMixin {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
-                                    __data_logger().debug(&format!(
+                                    __data_logger().exception(&format!(
                                         "{}",
-                                        "グローバルVC: 復旧後の保存に失敗しました"
+                                        "グローバルVC: 参加状態の読み込みに失敗しました"
                                     ));
+                                    return Some(());
                                     None
                                 },
                             ));
@@ -413,6 +419,118 @@ impl RestoreMixin {
                 return;
             }
         }
+        for (guild_key, info) in joins.as_object().unwrap().iter() {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/globalvc/restore.py:56:12)
+            let mut restored: bool = false;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_9: Option<()> = None;
+                let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
+                    restored = (self._restore_join(guild_id, info)).await;
+                    None
+                })())
+                .await;
+                match __try_res_8 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_9 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_11 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger().exception(&format!(
+                                            "グローバルVC: guild {} の復旧に失敗しました",
+                                            guild_key
+                                        ));
+                                        restored = false;
+                                        None
+                                    }),
+                                );
+                                match __h_res_11 {
+                                    Ok(__hr) => {
+                                        __try_ret_9 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_10 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_10 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_10 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_9 {
+                    return;
+                }
+            }
+            if !(restored) {
+                _clear_join(guild_id);
+            }
+        }
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_13: Option<()> = None;
+            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_12 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    crate::core::vc::voice_restore::get_store().flush();
+                    None
+                }));
+            match __try_res_12 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_13 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_15 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().debug(&format!(
+                                        "{}",
+                                        "グローバルVC: 復旧後の保存に失敗しました"
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_15 {
+                                Ok(__hr) => {
+                                    __try_ret_13 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_14 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_14 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_14 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_13 {
+                return;
+            }
+        }
     }
     // UNIMPLEMENTED: function `_restore_join` has unannotated parameter(s): info (core/vc/globalvc/restore.py:73:4)
 }
@@ -422,17 +540,17 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_9: Option<()> = None;
-            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_8 =
+            let mut __try_ret_17: Option<()> = None;
+            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_16 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/globalvc/restore.py:24:4)
                     None
                 }));
-            match __try_res_8 {
+            match __try_res_16 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_9 = __r;
+                        __try_ret_17 = __r;
                     } else {
                     }
                 }
@@ -440,32 +558,32 @@ pub fn main() {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_11 = std::panic::catch_unwind(
+                            let __h_res_19 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     let mut np = ();
                                     None
                                 }),
                             );
-                            match __h_res_11 {
+                            match __h_res_19 {
                                 Ok(__hr) => {
-                                    __try_ret_9 = __hr;
+                                    __try_ret_17 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_10 = Some(__hp);
+                                    __try_pend_18 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_10 = Some(__payload);
+                            __try_pend_18 = Some(__payload);
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_18 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_10 {
+            if let Some(__p) = __try_pend_18 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_9 {
+            if let Some(__v) = __try_ret_17 {
                 return;
             }
         }

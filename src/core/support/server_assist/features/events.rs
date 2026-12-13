@@ -146,6 +146,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1948,6 +1962,22 @@ impl __XlateSelect {
     pub fn into_item(self) -> __XlateUiItem {
         __XlateUiItem::Select(self)
     }
+    // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
+    // UserSelect/MentionableSelect are sibling BaseSelect
+    // subclasses distinguished by component type value
+    // (3/8/6/5/7); none is a subclass of another.
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        let __t = self.0.borrow().type_value;
+        match __kind {
+            "Item" | "BaseSelect" => true,
+            "Select" => __t == 3,
+            "UserSelect" => __t == 5,
+            "RoleSelect" => __t == 6,
+            "MentionableSelect" => __t == 7,
+            "ChannelSelect" => __t == 8,
+            _ => false,
+        }
+    }
 }
 impl PartialEq for __XlateSelect {
     fn eq(&self, __other: &Self) -> bool {
@@ -2714,6 +2744,49 @@ impl __XlateUiItem {
     }
     pub fn into_item(self) -> __XlateUiItem {
         self
+    }
+    // isinstance against a discord.ui item class, following
+    // the discord.py 2.7.1 hierarchy (every variant is an
+    // Item; the select family splits by type value).
+    pub fn is_ui_kind(&self, __kind: &str) -> bool {
+        match self {
+            __XlateUiItem::Button(_) => matches!(__kind, "Button" | "Item"),
+            __XlateUiItem::Select(__s) => __s.is_ui_kind(__kind),
+            __XlateUiItem::TextInput(_) => matches!(__kind, "TextInput" | "Item"),
+            __XlateUiItem::TextDisplay(_) => {
+                matches!(__kind, "TextDisplay" | "Item")
+            }
+            __XlateUiItem::Separator(_) => matches!(__kind, "Separator" | "Item"),
+            __XlateUiItem::MediaGallery(_) => {
+                matches!(__kind, "MediaGallery" | "Item")
+            }
+            __XlateUiItem::ActionRow(_) => matches!(__kind, "ActionRow" | "Item"),
+            __XlateUiItem::Container(_) => matches!(__kind, "Container" | "Item"),
+        }
+    }
+    // Attribute presence per discord.py 2.7.1 (oracle-checked
+    // against constructed components): label only on
+    // Button/TextInput, custom_id only on
+    // Button/select-family/TextInput, placeholder only on
+    // select-family/TextInput, disabled only on
+    // Button/select-family, value/default only on TextInput,
+    // emoji only on Button; row/width/id on every item.
+    pub fn has_ui_attr(&self, __attr: &str) -> bool {
+        match __attr {
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
+            "custom_id" => matches!(
+                self,
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
+            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
+            "value" | "default" => {
+                matches!(self, __XlateUiItem::TextInput(_))
+            }
+            "emoji" => matches!(self, __XlateUiItem::Button(_)),
+            "row" | "width" | "id" => true,
+            _ => false,
+        }
     }
 }
 impl PartialEq for __XlateUiItem {
@@ -3523,7 +3596,7 @@ pub async fn _sync_create(guild: &Value, entry: &Value) -> Option<i64> {
     if start.is_none() {
         return { None };
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/events.py:131:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (scheduled) escape into enclosing scope (core/support/server_assist/features/events.py:131:4)
     {
         let _ = (getattr(scheduled, "id", ()));
         None
@@ -3538,8 +3611,95 @@ pub async fn _sync_delete(guild: &Value, entry: &Value) {
     {
         return;
     }
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/events.py:152:4)
-    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/events.py:156:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (scheduled) escape into enclosing scope (core/support/server_assist/features/events.py:152:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<()> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+            (scheduled.delete()).await;
+            None
+        })())
+        .await;
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
+                        let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
+                            {
+                                __xlate_install_exc_hook();
+                                let mut __try_ret_5: Option<()> = None;
+                                let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+                                let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+                                    (scheduled.edit()).await;
+                                    None
+                                })()).await;
+                                match __try_res_4 {
+                                    Ok(__r) => {
+                                        if __r.is_some() {
+                                            __try_ret_5 = __r;
+                                        } else {
+                                        }
+                                    }
+                                    Err(__payload) => {
+                                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                            let __exc = __exc.clone();
+                                            if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException|AttributeError") {
+                                                let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                                    __data_logger().debug(&format!("Scheduled Event を終了できませんでした: guild={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                                                    None
+                                                }));
+                                                match __h_res_7 {
+                                                    Ok(__hr) => { __try_ret_5 = __hr; }
+                                                    Err(__hp) => { __try_pend_6 = Some(__hp); }
+                                                }
+                                            } else {
+                                                __try_pend_6 = Some(__payload);
+                                            }
+                                        } else {
+                                            __try_pend_6 = Some(__payload);
+                                        }
+                                    }
+                                }
+                                if let Some(__p) = __try_pend_6 {
+                                    std::panic::resume_unwind(__p);
+                                }
+                                if let Some(__v) = __try_ret_5 {
+                                    return Some(__v);
+                                }
+                            }
+                            None
+                        })()).await;
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return;
+        }
+    }
 }
 
 pub fn _users(entry: &Value, field: String) -> Vec<i64> {
@@ -3689,12 +3849,12 @@ impl EventPanelView {
     }
     pub fn new(cog: &Value) -> Self {
         let __item_create: __XlateButton = {
-            let __ui_0 = Some("イベントを作成".to_string());
-            let __ui_1 = 1i64;
-            let __ui_2 = Some("assist:event:create".to_string());
-            let __ui_3 = Some(0);
+            let __ui_8 = Some("イベントを作成".to_string());
+            let __ui_9 = 1i64;
+            let __ui_10 = Some("assist:event:create".to_string());
+            let __ui_11 = Some(0);
             __XlateButton::new(
-                __ui_1, __ui_0, false, __ui_2, None, None, __ui_3, None, None,
+                __ui_9, __ui_8, false, __ui_10, None, None, __ui_11, None, None,
             )
         };
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
@@ -3705,8 +3865,8 @@ impl EventPanelView {
         };
         __this.cog = cog.clone();
         __this.__base = {
-            let __ui_4 = None;
-            __XlateView::new(__ui_4)
+            let __ui_12 = None;
+            __XlateView::new(__ui_12)
         };
         __this
             .__base
@@ -3784,13 +3944,13 @@ impl EventRsvpButton {
         __this.cog = cog.clone();
         __this.action = action.clone();
         __this.__base = {
-            let __ui_5 = Some(label.clone());
-            let __ui_6 = style;
-            let __ui_7 = Some(row);
-            let __ui_8 = disabled;
-            let __ui_9 = Some(format!("assist:event:{}", action));
+            let __ui_13 = Some(label.clone());
+            let __ui_14 = style;
+            let __ui_15 = Some(row);
+            let __ui_16 = disabled;
+            let __ui_17 = Some(format!("assist:event:{}", action));
             __XlateButton::new(
-                __ui_6, __ui_5, __ui_8, __ui_9, None, None, __ui_7, None, None,
+                __ui_14, __ui_13, __ui_16, __ui_17, None, None, __ui_15, None, None,
             )
         };
         __this
@@ -3881,8 +4041,8 @@ impl EventRsvpView {
         };
         __this.cog = cog.clone();
         __this.__base = {
-            let __ui_10 = None;
-            __XlateView::new(__ui_10)
+            let __ui_18 = None;
+            __XlateView::new(__ui_18)
         };
         __this.clone().add_item(
             EventRsvpButton::new(
@@ -4019,8 +4179,8 @@ impl EventCreateModal {
     }
     pub fn new(cog: &Value, guild_id: i64) -> Self {
         let __base: __XlateModal = {
-            let __ui_11 = Some("イベントを作成".to_string());
-            __XlateModal::new(__ui_11, None, None)
+            let __ui_19 = Some("イベントを作成".to_string());
+            __XlateModal::new(__ui_19, None, None)
         };
         let mut __this = Self {
             __base,
@@ -4040,44 +4200,44 @@ impl EventCreateModal {
             ),
         };
         __this.__base = {
-            let __ui_12 = Some("イベントを作成".to_string());
-            __XlateModal::new(__ui_12, None, None)
+            let __ui_20 = Some("イベントを作成".to_string());
+            __XlateModal::new(__ui_20, None, None)
         };
         __this.cog = cog.clone();
         __this.guild_id = guild_id;
         __this.title_input = {
-            let __ui_13 = Some("タイトル".to_string());
-            let __ui_14 = Some(100);
-            let __ui_15 = true;
+            let __ui_21 = Some("タイトル".to_string());
+            let __ui_22 = Some(100);
+            let __ui_23 = true;
             __XlateTextInput::new(
-                __ui_13, 1i64, None, None, None, __ui_15, None, __ui_14, None, None,
+                __ui_21, 1i64, None, None, None, __ui_23, None, __ui_22, None, None,
             )
         };
         __this.description_input = {
-            let __ui_16 = Some("説明".to_string());
-            let __ui_17 = 2i64;
-            let __ui_18 = Some(1000);
-            let __ui_19 = true;
+            let __ui_24 = Some("説明".to_string());
+            let __ui_25 = 2i64;
+            let __ui_26 = Some(1000);
+            let __ui_27 = true;
             __XlateTextInput::new(
-                __ui_16, __ui_17, None, None, None, __ui_19, None, __ui_18, None, None,
+                __ui_24, __ui_25, None, None, None, __ui_27, None, __ui_26, None, None,
             )
         };
         __this.when_input = {
-            let __ui_20 = Some("日時".to_string());
-            let __ui_21 = Some(100);
-            let __ui_22 = true;
-            let __ui_23 = Some("例: 10月30日 20:00〜".to_string());
+            let __ui_28 = Some("日時".to_string());
+            let __ui_29 = Some(100);
+            let __ui_30 = true;
+            let __ui_31 = Some("例: 10月30日 20:00〜".to_string());
             __XlateTextInput::new(
-                __ui_20, 1i64, None, __ui_23, None, __ui_22, None, __ui_21, None, None,
+                __ui_28, 1i64, None, __ui_31, None, __ui_30, None, __ui_29, None, None,
             )
         };
         __this.location_input = {
-            let __ui_24 = Some("場所".to_string());
-            let __ui_25 = Some(100);
-            let __ui_26 = false;
-            let __ui_27 = Some("例: ボイスチャンネル「雑談」".to_string());
+            let __ui_32 = Some("場所".to_string());
+            let __ui_33 = Some(100);
+            let __ui_34 = false;
+            let __ui_35 = Some("例: ボイスチャンネル「雑談」".to_string());
             __XlateTextInput::new(
-                __ui_24, 1i64, None, __ui_27, None, __ui_26, None, __ui_25, None, None,
+                __ui_32, 1i64, None, __ui_35, None, __ui_34, None, __ui_33, None, None,
             )
         };
         __this.clone().add_item(__this.title_input.into_item());
@@ -4284,11 +4444,11 @@ impl EventPanelButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_28 = Some("パネルを送信".to_string());
-            let __ui_29 = 1i64;
-            let __ui_30 = Some(2);
+            let __ui_36 = Some("パネルを送信".to_string());
+            let __ui_37 = 1i64;
+            let __ui_38 = Some(2);
             __XlateButton::new(
-                __ui_29, __ui_28, false, None, None, None, __ui_30, None, None,
+                __ui_37, __ui_36, false, None, None, None, __ui_38, None, None,
             )
         };
         __this

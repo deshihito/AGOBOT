@@ -2,7 +2,7 @@
  "source": "tests/test_server_assist_applications.py",
  "from": "python",
  "to": "rust",
- "total": 1056,
+ "total": 1054,
  "full": 922,
  "partial": 96,
  "unsupported": [
@@ -179,18 +179,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_applications.py:338:58",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_server_assist_applications.py:341:62",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_server_assist_applications.py:348:14",
