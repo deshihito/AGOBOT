@@ -2,16 +2,10 @@
  "source": "tests/test_storage.py",
  "from": "python",
  "to": "rust",
- "total": 933,
- "full": 816,
+ "total": 935,
+ "full": 819,
  "partial": 20,
  "unsupported": [
-  {
-   "src": "tests/test_storage.py:22:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
   {
    "src": "tests/test_storage.py:25:4",
    "node": "Function",

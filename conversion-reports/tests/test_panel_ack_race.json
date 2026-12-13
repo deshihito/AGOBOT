@@ -2,39 +2,15 @@
  "source": "tests/test_panel_ack_race.py",
  "from": "python",
  "to": "rust",
- "total": 381,
- "full": 300,
+ "total": 382,
+ "full": 307,
  "partial": 34,
  "unsupported": [
-  {
-   "src": "tests/test_panel_ack_race.py:21:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_panel_ack_race.py:23:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_panel_ack_race.py:45:25",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_panel_ack_race.py:46:18",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_panel_ack_race.py:48:44",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_panel_ack_race.py:56:29",
@@ -52,7 +28,7 @@
    "src": "tests/test_panel_ack_race.py:69:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope"
   },
   {
    "src": "tests/test_panel_ack_race.py:78:46",
@@ -190,25 +166,13 @@
    "src": "tests/test_panel_ack_race.py:220:22",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_panel_ack_race.py:221:29",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_panel_ack_race.py:223:48",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_panel_ack_race.py:225:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_panel_ack_race.py:227:8",
@@ -274,7 +238,7 @@
    "src": "tests/test_panel_ack_race.py:298:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_panel_ack_race.py:308:8",

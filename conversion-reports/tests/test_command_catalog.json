@@ -2,8 +2,8 @@
  "source": "tests/test_command_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 1435,
- "full": 1240,
+ "total": 1437,
+ "full": 1241,
  "partial": 82,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `contextlib` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_command_catalog.py:19:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_command_catalog.py:27:0",
@@ -268,13 +262,13 @@
    "src": "tests/test_command_catalog.py:243:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_command_catalog.py:247:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_command_catalog.py:262:25",
@@ -625,22 +619,34 @@
    "reason": "method `copy` has no rule"
   },
   {
-   "src": "tests/test_command_catalog.py:424:18",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_command_catalog.py:426:8",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `send` has unannotated parameter(s): content"
   },
   {
+   "src": "tests/test_command_catalog.py:428:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .send with a value whose type cannot be proven is unsupported"
+  },
+  {
    "src": "tests/test_command_catalog.py:429:14",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
+  },
+  {
+   "src": "tests/test_command_catalog.py:430:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .bot with a value whose type cannot be proven is unsupported"
+  },
+  {
+   "src": "tests/test_command_catalog.py:430:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .send with a value whose type cannot be proven is unsupported"
   },
   {
    "src": "tests/test_command_catalog.py:432:23",

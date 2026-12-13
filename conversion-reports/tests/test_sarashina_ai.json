@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 627,
- "full": 563,
+ "full": 564,
  "partial": 40,
  "unsupported": [
-  {
-   "src": "tests/test_sarashina_ai.py:9:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_sarashina_ai.py:19:0",
    "node": "Class",
@@ -40,7 +34,7 @@
    "src": "tests/test_sarashina_ai.py:168:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sarashina_ai.py:170:8",
@@ -52,7 +46,7 @@
    "src": "tests/test_sarashina_ai.py:183:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sarashina_ai.py:185:8",
@@ -64,13 +58,13 @@
    "src": "tests/test_sarashina_ai.py:191:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sarashina_ai.py:202:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sarashina_ai.py:204:8",
@@ -82,7 +76,7 @@
    "src": "tests/test_sarashina_ai.py:212:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sarashina_ai.py:215:8",
@@ -94,7 +88,7 @@
    "src": "tests/test_sarashina_ai.py:221:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sarashina_ai.py:224:8",
@@ -106,13 +100,13 @@
    "src": "tests/test_sarashina_ai.py:229:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sarashina_ai.py:239:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sarashina_ai.py:241:8",
@@ -124,25 +118,25 @@
    "src": "tests/test_sarashina_ai.py:256:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sarashina_ai.py:263:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sarashina_ai.py:271:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sarashina_ai.py:279:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sarashina_ai.py:281:8",

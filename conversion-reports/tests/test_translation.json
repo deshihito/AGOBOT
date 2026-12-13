@@ -2,21 +2,15 @@
  "source": "tests/test_translation.py",
  "from": "python",
  "to": "rust",
- "total": 145,
- "full": 122,
+ "total": 146,
+ "full": 127,
  "partial": 12,
  "unsupported": [
-  {
-   "src": "tests/test_translation.py:3:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_translation.py:13:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_translation.py:15:8",
@@ -25,28 +19,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_translation.py:40:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_translation.py:42:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_translation.py:44:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_translation.py:47:49",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_translation.py:50:8",
@@ -59,12 +41,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_translation.py:53:49",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_translation.py:56:8",

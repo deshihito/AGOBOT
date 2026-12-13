@@ -2,33 +2,15 @@
  "source": "tests/test_loop_silent_death.py",
  "from": "python",
  "to": "rust",
- "total": 206,
- "full": 166,
- "partial": 17,
+ "total": 216,
+ "full": 182,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "tests/test_loop_silent_death.py:15:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "from unittest import mock is unsupported"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:16:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_loop_silent_death.py:31:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `tests.test_radio` has unresolved symbol(s): use_temp_settings"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:35:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `failing_store` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_loop_silent_death.py:42:0",
@@ -37,34 +19,16 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_loop_silent_death.py:74:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
    "src": "tests/test_loop_silent_death.py:75:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `coro` has no rule"
   },
   {
-   "src": "tests/test_loop_silent_death.py:82:21",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:89:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
    "src": "tests/test_loop_silent_death.py:90:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_loop_silent_death.py:96:8",
@@ -82,13 +46,7 @@
    "src": "tests/test_loop_silent_death.py:106:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:115:26",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_loop_silent_death.py:117:8",
@@ -100,7 +58,7 @@
    "src": "tests/test_loop_silent_death.py:122:32",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.Mock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_loop_silent_death.py:123:14",
@@ -163,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:35:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `failing_store` inferred as `__XlateMock`"
   },
   {
    "src": "tests/test_loop_silent_death.py:65:4",

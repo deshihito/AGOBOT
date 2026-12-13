@@ -2,33 +2,15 @@
  "source": "tests/test_server_assist_warnings.py",
  "from": "python",
  "to": "rust",
- "total": 698,
- "full": 573,
+ "total": 712,
+ "full": 611,
  "partial": 67,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_warnings.py:10:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_server_assist_warnings.py:16:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:45:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:58:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_warnings.py:60:4",
@@ -49,52 +31,16 @@
    "reason": "method `get_member` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_server_assist_warnings.py:86:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:92:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
    "src": "tests/test_server_assist_warnings.py:130:8",
    "node": "Assign",
    "rule": "py-discord-ui",
    "reason": "assignment to discord UI ._values attribute is unsupported"
   },
   {
-   "src": "tests/test_server_assist_warnings.py:134:54",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:134:80",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_assist_warnings.py:137:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:142:54",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:142:80",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_warnings.py:145:8",
@@ -118,25 +64,7 @@
    "src": "tests/test_server_assist_warnings.py:157:52",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:158:56",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:158:75",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:159:48",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock return_value= value type cannot be proven"
   },
   {
    "src": "tests/test_server_assist_warnings.py:165:8",
@@ -157,12 +85,6 @@
    "reason": "method `assert_awaited_once` has no rule"
   },
   {
-   "src": "tests/test_server_assist_warnings.py:174:28",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_assist_warnings.py:176:8",
    "node": "Assign",
    "rule": "py-discord-ui",
@@ -172,25 +94,7 @@
    "src": "tests/test_server_assist_warnings.py:179:52",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:180:56",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:180:75",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:181:48",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock return_value= value type cannot be proven"
   },
   {
    "src": "tests/test_server_assist_warnings.py:185:8",
@@ -265,24 +169,6 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_server_assist_warnings.py:232:56",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:232:75",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:233:48",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_assist_warnings.py:235:14",
    "node": "MethodCall",
    "rule": "py-discord-ui",
@@ -316,43 +202,13 @@
    "src": "tests/test_server_assist_warnings.py:250:52",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:251:56",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:251:75",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:252:48",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock return_value= value type cannot be proven"
   },
   {
    "src": "tests/test_server_assist_warnings.py:256:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:260:19",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:263:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

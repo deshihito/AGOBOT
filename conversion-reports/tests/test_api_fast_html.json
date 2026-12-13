@@ -2,8 +2,8 @@
  "source": "tests/test_api_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 203,
- "full": 162,
+ "total": 199,
+ "full": 164,
  "partial": 9,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `contextlib` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_api_fast_html.py:13:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_api_fast_html.py:15:0",
@@ -67,28 +61,10 @@
    "reason": "expression Yield is not supported in v1"
   },
   {
-   "src": "tests/test_api_fast_html.py:72:19",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_api_fast_html.py:76:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
    "src": "tests/test_api_fast_html.py:77:26",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_api_fast_html.py:78:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
+   "reason": "unittest.mock.patch is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_api_fast_html.py:79:22",
@@ -107,18 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `__exit__` has no rule"
-  },
-  {
-   "src": "tests/test_api_fast_html.py:84:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stop` has no rule"
-  },
-  {
-   "src": "tests/test_api_fast_html.py:85:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stop` has no rule"
   },
   {
    "src": "tests/test_api_fast_html.py:88:17",

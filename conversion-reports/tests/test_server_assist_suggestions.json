@@ -2,16 +2,10 @@
  "source": "tests/test_server_assist_suggestions.py",
  "from": "python",
  "to": "rust",
- "total": 476,
- "full": 402,
+ "total": 483,
+ "full": 420,
  "partial": 46,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_suggestions.py:9:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_server_assist_suggestions.py:15:0",
    "node": "Import",
@@ -19,16 +13,10 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "tests/test_server_assist_suggestions.py:35:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_assist_suggestions.py:44:20",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock return_value= value type cannot be proven"
   },
   {
    "src": "tests/test_server_assist_suggestions.py:46:4",
@@ -41,18 +29,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
-  },
-  {
-   "src": "tests/test_server_assist_suggestions.py:65:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_suggestions.py:71:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
   },
   {
    "src": "tests/test_server_assist_suggestions.py:97:8",
@@ -85,12 +61,6 @@
    "reason": "assignment to discord UI ._value attribute is unsupported"
   },
   {
-   "src": "tests/test_server_assist_suggestions.py:110:56",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_assist_suggestions.py:113:8",
    "node": "MethodCall",
    "rule": null,
@@ -101,24 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_suggestions.py:128:56",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_suggestions.py:148:29",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_suggestions.py:148:55",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_suggestions.py:152:8",
@@ -145,12 +97,6 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_server_assist_suggestions.py:171:56",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_assist_suggestions.py:173:14",
    "node": "MethodCall",
    "rule": "py-discord-ui",
@@ -161,18 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_suggestions.py:177:19",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_suggestions.py:180:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

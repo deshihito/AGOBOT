@@ -2,16 +2,10 @@
  "source": "tests/test_omikuji.py",
  "from": "python",
  "to": "rust",
- "total": 1741,
- "full": 1618,
+ "total": 1743,
+ "full": 1623,
  "partial": 68,
  "unsupported": [
-  {
-   "src": "tests/test_omikuji.py:18:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "from unittest import mock is unsupported"
-  },
   {
    "src": "tests/test_omikuji.py:37:4",
    "node": "Function",
@@ -88,7 +82,7 @@
    "src": "tests/test_omikuji.py:282:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_omikuji.py:285:8",
@@ -127,12 +121,6 @@
    "reason": "project import `core.general.omikuji.cog` has unresolved symbol(s): OmikujiCog"
   },
   {
-   "src": "tests/test_omikuji.py:338:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
    "src": "tests/test_omikuji.py:355:21",
    "node": "Call",
    "rule": null,
@@ -161,12 +149,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.omikuji.cog` has unresolved symbol(s): OmikujiCog"
-  },
-  {
-   "src": "tests/test_omikuji.py:369:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
   },
   {
    "src": "tests/test_omikuji.py:387:21",

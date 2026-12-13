@@ -2,16 +2,10 @@
  "source": "tests/test_visibility_public.py",
  "from": "python",
  "to": "rust",
- "total": 407,
- "full": 333,
+ "total": 409,
+ "full": 338,
  "partial": 26,
  "unsupported": [
-  {
-   "src": "tests/test_visibility_public.py:17:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_visibility_public.py:19:0",
    "node": "Import",
@@ -28,19 +22,7 @@
    "src": "tests/test_visibility_public.py:36:25",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_visibility_public.py:37:18",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_visibility_public.py:39:44",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_visibility_public.py:44:0",
@@ -64,13 +46,13 @@
    "src": "tests/test_visibility_public.py:65:36",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_visibility_public.py:66:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_visibility_public.py:70:8",
@@ -118,7 +100,7 @@
    "src": "tests/test_visibility_public.py:115:12",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_visibility_public.py:127:4",

@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 91,
- "full": 75,
+ "full": 76,
  "partial": 13,
  "unsupported": [
-  {
-   "src": "tests/test_globalvc_watchdog.py:13:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_globalvc_watchdog.py:43:12",
    "node": "Assign",

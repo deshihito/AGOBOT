@@ -2,16 +2,10 @@
  "source": "tests/test_vc_split_entries.py",
  "from": "python",
  "to": "rust",
- "total": 563,
- "full": 458,
+ "total": 565,
+ "full": 470,
  "partial": 47,
  "unsupported": [
-  {
-   "src": "tests/test_vc_split_entries.py:18:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_vc_split_entries.py:24:0",
    "node": "Import",
@@ -64,7 +58,7 @@
    "src": "tests/test_vc_split_entries.py:89:26",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_vc_split_entries.py:94:4",
@@ -77,54 +71,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `send_message` has unannotated parameter `content`"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:112:51",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:123:31",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:124:22",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:125:29",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:126:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:127:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:128:21",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:129:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_vc_split_entries.py:134:4",
@@ -167,12 +113,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:179:66",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_vc_split_entries.py:182:8",

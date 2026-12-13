@@ -2,16 +2,10 @@
  "source": "tests/test_server_assist_customreplies.py",
  "from": "python",
  "to": "rust",
- "total": 729,
- "full": 623,
- "partial": 65,
+ "total": 745,
+ "full": 657,
+ "partial": 67,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_customreplies.py:9:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_server_assist_customreplies.py:15:0",
    "node": "Import",
@@ -19,34 +13,10 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "tests/test_server_assist_customreplies.py:26:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:29:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `reply` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:41:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:47:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
    "src": "tests/test_server_assist_customreplies.py:71:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_server_assist_customreplies.py:73:8",
@@ -61,22 +31,10 @@
    "reason": "method `assert_called_once_with` has no rule"
   },
   {
-   "src": "tests/test_server_assist_customreplies.py:91:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_customreplies.py:99:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:102:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_server_assist_customreplies.py:104:8",
@@ -97,24 +55,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_server_assist_customreplies.py:119:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:130:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:131:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_customreplies.py:137:8",
    "node": "Assign",
    "rule": "py-discord-ui",
@@ -127,18 +67,6 @@
    "reason": "assignment to discord UI ._value attribute is unsupported"
   },
   {
-   "src": "tests/test_server_assist_customreplies.py:144:52",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:144:78",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_assist_customreplies.py:160:8",
    "node": "Assign",
    "rule": "py-discord-ui",
@@ -149,18 +77,6 @@
    "node": "Assign",
    "rule": "py-discord-ui",
    "reason": "assignment to discord UI ._value attribute is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:167:52",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:167:78",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_customreplies.py:171:8",
@@ -193,34 +109,10 @@
    "reason": "assignment to discord UI ._value attribute is unsupported"
   },
   {
-   "src": "tests/test_server_assist_customreplies.py:199:52",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:199:78",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_assist_customreplies.py:221:62",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:227:52",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:227:78",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_customreplies.py:230:14",
@@ -233,18 +125,6 @@
    "node": "Assign",
    "rule": "py-discord-ui",
    "reason": "assignment to discord UI ._value attribute is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:249:52",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies.py:249:78",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_customreplies.py:253:8",
@@ -283,6 +163,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies.py:32:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies.py:33:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist_customreplies.py:40:19",

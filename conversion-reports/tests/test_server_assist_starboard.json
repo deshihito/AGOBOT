@@ -2,16 +2,10 @@
  "source": "tests/test_server_assist_starboard.py",
  "from": "python",
  "to": "rust",
- "total": 715,
- "full": 646,
+ "total": 734,
+ "full": 670,
  "partial": 45,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_starboard.py:11:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_server_assist_starboard.py:17:0",
    "node": "Import",
@@ -31,10 +25,22 @@
    "reason": "field `reactions` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_server_assist_starboard.py:60:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_starboard.py:66:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock return_value= value type cannot be proven"
+  },
+  {
+   "src": "tests/test_server_assist_starboard.py:67:29",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock return_value= value type cannot be proven"
+  },
+  {
+   "src": "tests/test_server_assist_starboard.py:69:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `permissions_for` has unannotated parameter(s): member"
   },
   {
    "src": "tests/test_server_assist_starboard.py:82:4",
@@ -55,18 +61,6 @@
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
-   "src": "tests/test_server_assist_starboard.py:100:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_starboard.py:106:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
    "src": "tests/test_server_assist_starboard.py:148:8",
    "node": "MethodCall",
    "rule": null,
@@ -85,12 +79,6 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_server_assist_starboard.py:175:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_starboard.py:186:14",
    "node": "Call",
    "rule": "py-asyncio-runtime",
@@ -98,18 +86,6 @@
   },
   {
    "src": "tests/test_server_assist_starboard.py:190:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_starboard.py:191:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_starboard.py:204:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
@@ -131,12 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_starboard.py:236:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
   },
   {
    "src": "tests/test_server_assist_starboard.py:242:53",

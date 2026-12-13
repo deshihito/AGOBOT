@@ -2,16 +2,10 @@
  "source": "tests/test_coordinate_order.py",
  "from": "python",
  "to": "rust",
- "total": 318,
- "full": 275,
- "partial": 7,
+ "total": 326,
+ "full": 294,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_coordinate_order.py:12:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_coordinate_order.py:14:0",
    "node": "Import",
@@ -31,40 +25,10 @@
    "reason": "function `select_options` has unannotated parameter(s): panel"
   },
   {
-   "src": "tests/test_coordinate_order.py:36:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `owner` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:47:31",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:67:30",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:80:32",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_coordinate_order.py:88:8",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.gomoku.cog` has unresolved symbol(s): MoveView"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:90:24",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_coordinate_order.py:93:30",
@@ -113,12 +77,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.connect4.cog` has unresolved symbol(s): MoveView"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:105:24",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_coordinate_order.py:106:30",
@@ -175,46 +133,10 @@
    "reason": "function `legal_destinations` has unannotated parameter(s): r, c"
   },
   {
-   "src": "tests/test_coordinate_order.py:126:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:127:32",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_coordinate_order.py:129:54",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `StubGame` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:130:22",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:131:37",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:132:36",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:133:30",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_coordinate_order.py:134:14",
@@ -235,6 +157,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_coordinate_order.py:36:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `owner` inferred from same-module call sites/defaults: uid: i64"
+  },
+  {
+   "src": "tests/test_coordinate_order.py:36:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `owner` inferred as `__XlateMock`"
   },
   {
    "src": "tests/test_coordinate_order.py:93:18",

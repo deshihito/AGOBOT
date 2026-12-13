@@ -2,16 +2,10 @@
  "source": "tests/test_jinrou_rating.py",
  "from": "python",
  "to": "rust",
- "total": 449,
- "full": 365,
- "partial": 36,
+ "total": 453,
+ "full": 369,
+ "partial": 37,
  "unsupported": [
-  {
-   "src": "tests/test_jinrou_rating.py:6:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_jinrou_rating.py:24:4",
    "node": "Function",
@@ -268,7 +262,7 @@
    "src": "tests/test_jinrou_rating.py:137:51",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_jinrou_rating.py:138:22",
@@ -466,6 +460,12 @@
   },
   {
    "src": "tests/test_jinrou_rating.py:137:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_jinrou_rating.py:137:83",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"

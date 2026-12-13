@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 137,
- "full": 103,
+ "full": 104,
  "partial": 17,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "import `types` has runtime use (types) and is not erased"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:12:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:22:0",

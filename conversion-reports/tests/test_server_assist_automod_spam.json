@@ -2,22 +2,10 @@
  "source": "tests/test_server_assist_automod_spam.py",
  "from": "python",
  "to": "rust",
- "total": 258,
- "full": 242,
+ "total": 260,
+ "full": 246,
  "partial": 13,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_automod_spam.py:22:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_automod_spam.py:27:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
   {
    "src": "tests/test_server_assist_automod_spam.py:42:8",
    "node": "Call",

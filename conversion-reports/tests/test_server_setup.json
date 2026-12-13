@@ -2,16 +2,10 @@
  "source": "tests/test_server_setup.py",
  "from": "python",
  "to": "rust",
- "total": 1064,
- "full": 937,
+ "total": 1073,
+ "full": 959,
  "partial": 53,
  "unsupported": [
-  {
-   "src": "tests/test_server_setup.py:9:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_server_setup.py:15:0",
    "node": "Import",
@@ -31,12 +25,6 @@
    "reason": "method `__lt__` has unannotated parameter `other`"
   },
   {
-   "src": "tests/test_server_setup.py:44:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_setup.py:48:4",
    "node": "Function",
    "rule": "py-class-data",
@@ -47,12 +35,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `create_webhook` has unannotated parameter `name`"
-  },
-  {
-   "src": "tests/test_server_setup.py:64:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_setup.py:81:4",
@@ -73,46 +55,10 @@
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
-   "src": "tests/test_server_setup.py:93:28",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_setup.py:94:28",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_setup.py:95:26",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_setup.py:96:21",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_setup.py:99:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `fake_interaction` has unannotated parameter(s): guild, roles"
-  },
-  {
-   "src": "tests/test_server_setup.py:111:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_setup.py:115:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
   },
   {
    "src": "tests/test_server_setup.py:124:4",
@@ -194,18 +140,6 @@
   },
   {
    "src": "tests/test_server_setup.py:168:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_setup.py:174:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_setup.py:176:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -361,12 +295,6 @@
    "reason": "method `assert_awaited_once` has no rule"
   },
   {
-   "src": "tests/test_server_setup.py:306:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
    "src": "tests/test_server_setup.py:308:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -407,12 +335,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `discord.Forbidden` has no rule"
-  },
-  {
-   "src": "tests/test_server_setup.py:327:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
   },
   {
    "src": "tests/test_server_setup.py:329:8",

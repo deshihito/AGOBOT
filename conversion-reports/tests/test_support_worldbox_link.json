@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 821,
- "full": 742,
+ "full": 746,
  "partial": 53,
  "unsupported": [
-  {
-   "src": "tests/test_support_worldbox_link.py:14:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_support_worldbox_link.py:22:0",
    "node": "Import",
@@ -85,18 +79,6 @@
    "reason": "function `_guild` has unannotated parameter(s): channel_ids"
   },
   {
-   "src": "tests/test_support_worldbox_link.py:193:48",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:193:74",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_support_worldbox_link.py:199:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -145,16 +127,10 @@
    "reason": "method `__new__` has no rule"
   },
   {
-   "src": "tests/test_support_worldbox_link.py:269:42",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_support_worldbox_link.py:271:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_support_worldbox_link.py:275:8",

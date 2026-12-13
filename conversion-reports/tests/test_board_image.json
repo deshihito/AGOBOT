@@ -2,16 +2,10 @@
  "source": "tests/test_board_image.py",
  "from": "python",
  "to": "rust",
- "total": 733,
- "full": 663,
- "partial": 15,
+ "total": 740,
+ "full": 678,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "tests/test_board_image.py:10:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_board_image.py:15:0",
    "node": "Import",
@@ -211,34 +205,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_image.py:204:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `owner` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_board_image.py:211:8",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits"
   },
   {
-   "src": "tests/test_board_image.py:214:35",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_board_image.py:216:12",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `assert_within_limits` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_image.py:218:35",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_board_image.py:219:8",
@@ -253,12 +229,6 @@
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits"
   },
   {
-   "src": "tests/test_board_image.py:227:30",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_board_image.py:228:8",
    "node": "Call",
    "rule": null,
@@ -271,22 +241,10 @@
    "reason": "unknown function `assert_within_limits` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_board_image.py:229:42",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_board_image.py:233:8",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits"
-  },
-  {
-   "src": "tests/test_board_image.py:236:32",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_board_image.py:237:8",
@@ -299,12 +257,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `assert_within_limits` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_image.py:238:42",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_board_image.py:241:8",
@@ -323,12 +275,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Board2048View` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_image.py:243:29",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_board_image.py:244:8",
@@ -415,6 +361,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_board_image.py:204:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `owner` inferred as `__XlateMock`"
   },
   {
    "src": "tests/test_board_image.py:213:8",

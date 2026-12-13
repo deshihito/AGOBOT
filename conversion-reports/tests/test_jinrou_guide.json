@@ -2,16 +2,10 @@
  "source": "tests/test_jinrou_guide.py",
  "from": "python",
  "to": "rust",
- "total": 631,
- "full": 541,
+ "total": 637,
+ "full": 557,
  "partial": 46,
  "unsupported": [
-  {
-   "src": "tests/test_jinrou_guide.py:7:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_jinrou_guide.py:15:0",
    "node": "Import",
@@ -23,12 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `view_text` has unannotated parameter(s): view"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:32:77",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_jinrou_guide.py:43:12",
@@ -43,16 +31,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_guide.py:47:8",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_jinrou_guide.py:49:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_jinrou_guide.py:58:8",
@@ -97,12 +79,6 @@
    "reason": "method `game` has unannotated parameter `roles`"
   },
   {
-   "src": "tests/test_jinrou_guide.py:106:14",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_jinrou_guide.py:110:14",
    "node": "MethodCall",
    "rule": "py-discord-ui",
@@ -121,12 +97,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_guide.py:121:14",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_jinrou_guide.py:124:14",
    "node": "MethodCall",
    "rule": "py-discord-ui",
@@ -142,19 +112,13 @@
    "src": "tests/test_jinrou_guide.py:152:55",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_jinrou_guide.py:154:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `__new__` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:157:31",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_jinrou_guide.py:158:8",
@@ -205,34 +169,10 @@
    "reason": "method `assert_victory_embed` has unannotated parameter `game`"
   },
   {
-   "src": "tests/test_jinrou_guide.py:186:8",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_jinrou_guide.py:187:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:187:43",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:188:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:189:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
+   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_jinrou_guide.py:191:4",

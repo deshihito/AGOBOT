@@ -2,16 +2,10 @@
  "source": "tests/test_commentgacha.py",
  "from": "python",
  "to": "rust",
- "total": 832,
- "full": 762,
+ "total": 842,
+ "full": 784,
  "partial": 14,
  "unsupported": [
-  {
-   "src": "tests/test_commentgacha.py:8:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_commentgacha.py:14:0",
    "node": "Import",
@@ -29,12 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_author` has unannotated parameter(s): bot"
-  },
-  {
-   "src": "tests/test_commentgacha.py:31:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_commentgacha.py:34:0",
@@ -85,18 +73,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_commentgacha.py:127:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_commentgacha.py:127:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
    "src": "tests/test_commentgacha.py:128:8",
    "node": "MethodCall",
    "rule": null,
@@ -142,7 +118,7 @@
    "src": "tests/test_commentgacha.py:147:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_commentgacha.py:150:8",
@@ -152,42 +128,6 @@
   },
   {
    "src": "tests/test_commentgacha.py:151:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha.py:152:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha.py:158:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha.py:165:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha.py:174:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha.py:183:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha.py:186:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -235,18 +175,6 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_commentgacha.py:249:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha.py:255:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
    "src": "tests/test_commentgacha.py:256:8",
    "node": "MethodCall",
    "rule": null,
@@ -256,7 +184,7 @@
    "src": "tests/test_commentgacha.py:264:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_commentgacha.py:267:8",
@@ -274,7 +202,7 @@
    "src": "tests/test_commentgacha.py:276:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_commentgacha.py:279:8",
@@ -292,7 +220,7 @@
    "src": "tests/test_commentgacha.py:295:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_commentgacha.py:298:8",
@@ -316,7 +244,7 @@
    "src": "tests/test_commentgacha.py:311:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_commentgacha.py:314:8",
@@ -334,7 +262,7 @@
    "src": "tests/test_commentgacha.py:322:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_commentgacha.py:324:8",

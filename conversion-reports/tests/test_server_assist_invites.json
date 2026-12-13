@@ -2,27 +2,15 @@
  "source": "tests/test_server_assist_invites.py",
  "from": "python",
  "to": "rust",
- "total": 444,
- "full": 388,
+ "total": 449,
+ "full": 399,
  "partial": 37,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_invites.py:10:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_server_assist_invites.py:16:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_server_assist_invites.py:44:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_invites.py:46:4",
@@ -31,40 +19,10 @@
    "reason": "method `permissions_for` has unannotated parameter `member`"
   },
   {
-   "src": "tests/test_server_assist_invites.py:57:23",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_assist_invites.py:59:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
-  },
-  {
-   "src": "tests/test_server_assist_invites.py:74:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_invites.py:80:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_invites.py:93:71",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_invites.py:102:71",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_invites.py:107:8",
@@ -101,6 +59,12 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `discord.Forbidden` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_invites.py:135:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .side_effect with a value whose type cannot be proven is unsupported"
   },
   {
    "src": "tests/test_server_assist_invites.py:145:8",

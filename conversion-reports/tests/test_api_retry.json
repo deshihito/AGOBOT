@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 61,
- "full": 51,
+ "full": 52,
  "partial": 1,
  "unsupported": [
-  {
-   "src": "tests/test_api_retry.py:2:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_api_retry.py:5:0",
    "node": "Import",
@@ -28,7 +22,7 @@
    "src": "tests/test_api_retry.py:19:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_api_retry.py:22:8",
@@ -40,7 +34,7 @@
    "src": "tests/test_api_retry.py:26:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_api_retry.py:29:8",
@@ -52,7 +46,7 @@
    "src": "tests/test_api_retry.py:33:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_api_retry.py:36:8",

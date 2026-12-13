@@ -2,22 +2,10 @@
  "source": "tests/test_nurupo_rta.py",
  "from": "python",
  "to": "rust",
- "total": 1353,
- "full": 1166,
+ "total": 1362,
+ "full": 1187,
  "partial": 83,
  "unsupported": [
-  {
-   "src": "tests/test_nurupo_rta.py:16:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "from unittest import mock is unsupported"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:17:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_nurupo_rta.py:26:0",
    "node": "Import",
@@ -145,12 +133,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nurupo_rta.py:202:53",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:205:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -160,19 +142,7 @@
    "src": "tests/test_nurupo_rta.py:220:18",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:221:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:222:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
+   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_nurupo_rta.py:225:4",
@@ -322,7 +292,7 @@
    "src": "tests/test_nurupo_rta.py:320:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_nurupo_rta.py:323:8",
@@ -463,12 +433,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nurupo_rta.py:408:24",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:409:15",
    "node": "Call",
    "rule": null,
@@ -493,12 +457,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nurupo_rta.py:427:35",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:430:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -515,12 +473,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:440:35",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_nurupo_rta.py:443:8",
@@ -559,40 +511,16 @@
    "reason": "project import `core.general.entry` has unresolved symbol(s): GeneralCog"
   },
   {
-   "src": "tests/test_nurupo_rta.py:476:24",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:477:14",
    "node": "Call",
    "rule": null,
    "reason": "attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)"
   },
   {
-   "src": "tests/test_nurupo_rta.py:485:29",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:486:22",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:487:48",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:488:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_nurupo_rta.py:494:8",

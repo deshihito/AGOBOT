@@ -2,39 +2,15 @@
  "source": "tests/test_server_assist_timed_reminders.py",
  "from": "python",
  "to": "rust",
- "total": 411,
- "full": 373,
+ "total": 413,
+ "full": 381,
  "partial": 24,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_timed_reminders.py:10:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_timed_reminders.py:27:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_server_assist_timed_reminders.py:35:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
-  },
-  {
-   "src": "tests/test_server_assist_timed_reminders.py:42:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_timed_reminders.py:48:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
   },
   {
    "src": "tests/test_server_assist_timed_reminders.py:65:4",
@@ -77,18 +53,6 @@
    "node": "Assign",
    "rule": "py-discord-ui",
    "reason": "assignment to discord UI ._value attribute is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_timed_reminders.py:107:52",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_timed_reminders.py:107:78",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   }
  ],
  "partial_notes": [

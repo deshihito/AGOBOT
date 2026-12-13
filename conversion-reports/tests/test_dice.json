@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 408,
- "full": 364,
+ "full": 365,
  "partial": 11,
  "unsupported": [
-  {
-   "src": "tests/test_dice.py:4:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_dice.py:6:0",
    "node": "Import",

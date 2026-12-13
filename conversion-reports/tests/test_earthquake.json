@@ -2,16 +2,10 @@
  "source": "tests/test_earthquake.py",
  "from": "python",
  "to": "rust",
- "total": 1075,
- "full": 993,
+ "total": 1079,
+ "full": 998,
  "partial": 35,
  "unsupported": [
-  {
-   "src": "tests/test_earthquake.py:15:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "from unittest import mock is unsupported"
-  },
   {
    "src": "tests/test_earthquake.py:21:0",
    "node": "Import",
@@ -223,22 +217,22 @@
    "reason": "function `update` has unannotated parameter(s): guild_id, section"
   },
   {
-   "src": "tests/test_earthquake.py:332:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
    "src": "tests/test_earthquake.py:335:18",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
   },
   {
-   "src": "tests/test_earthquake.py:351:8",
-   "node": "Call",
+   "src": "tests/test_earthquake.py:342:8",
+   "node": "Assign",
    "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
+   "reason": "assignment to mock attribute .send with a value whose type cannot be proven is unsupported"
+  },
+  {
+   "src": "tests/test_earthquake.py:343:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .permissions_for with a value whose type cannot be proven is unsupported"
   },
   {
    "src": "tests/test_earthquake.py:363:18",

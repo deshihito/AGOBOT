@@ -2,16 +2,10 @@
  "source": "tests/test_mendou.py",
  "from": "python",
  "to": "rust",
- "total": 694,
- "full": 643,
+ "total": 695,
+ "full": 655,
  "partial": 25,
  "unsupported": [
-  {
-   "src": "tests/test_mendou.py:4:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_mendou.py:18:12",
    "node": "MethodCall",
@@ -91,70 +85,10 @@
    "reason": "unknown function `_Counter` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_mendou.py:134:21",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_mendou.py:137:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_mendou.py:138:25",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_mendou.py:141:18",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_mendou.py:143:23",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_mendou.py:146:34",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:150:22",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_mendou.py:153:44",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_mendou.py:154:44",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_mendou.py:157:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_called` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:158:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited` has no rule"
   },
   {
    "src": "tests/test_mendou.py:161:8",

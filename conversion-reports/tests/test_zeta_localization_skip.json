@@ -2,16 +2,10 @@
  "source": "tests/test_zeta_localization_skip.py",
  "from": "python",
  "to": "rust",
- "total": 127,
- "full": 98,
- "partial": 17,
+ "total": 129,
+ "full": 101,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "tests/test_zeta_localization_skip.py:19:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_zeta_localization_skip.py:27:0",
    "node": "Import",
@@ -25,16 +19,10 @@
    "reason": "unknown function `ZetaModoki` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_zeta_localization_skip.py:44:45",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_zeta_localization_skip.py:46:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_zeta_localization_skip.py:55:8",
@@ -58,7 +46,7 @@
    "src": "tests/test_zeta_localization_skip.py:68:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_zeta_localization_skip.py:70:8",
@@ -70,7 +58,7 @@
    "src": "tests/test_zeta_localization_skip.py:84:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_zeta_localization_skip.py:90:8",
@@ -106,6 +94,12 @@
   },
   {
    "src": "tests/test_zeta_localization_skip.py:44:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_zeta_localization_skip.py:44:68",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"

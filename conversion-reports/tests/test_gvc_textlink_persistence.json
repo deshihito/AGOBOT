@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 255,
- "full": 213,
+ "full": 214,
  "partial": 36,
  "unsupported": [
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:14:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "from unittest import mock is unsupported"
-  },
   {
    "src": "tests/test_gvc_textlink_persistence.py:23:0",
    "node": "Import",

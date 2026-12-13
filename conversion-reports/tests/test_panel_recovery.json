@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 819,
- "full": 659,
+ "full": 660,
  "partial": 85,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `importlib` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:15:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_panel_recovery.py:17:0",
@@ -358,7 +352,7 @@
    "src": "tests/test_panel_recovery.py:381:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_panel_recovery.py:385:8",
@@ -376,7 +370,7 @@
    "src": "tests/test_panel_recovery.py:392:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_panel_recovery.py:404:18",
@@ -394,7 +388,7 @@
    "src": "tests/test_panel_recovery.py:409:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_panel_recovery.py:413:8",
@@ -406,7 +400,7 @@
    "src": "tests/test_panel_recovery.py:422:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_panel_recovery.py:431:16",
@@ -418,7 +412,7 @@
    "src": "tests/test_panel_recovery.py:437:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_panel_recovery.py:444:16",
@@ -430,7 +424,7 @@
    "src": "tests/test_panel_recovery.py:450:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_panel_recovery.py:454:8",
@@ -448,7 +442,7 @@
    "src": "tests/test_panel_recovery.py:465:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_panel_recovery.py:469:8",

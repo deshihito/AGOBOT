@@ -2,16 +2,10 @@
  "source": "tests/test_server_assist_customreplies_match.py",
  "from": "python",
  "to": "rust",
- "total": 439,
- "full": 401,
- "partial": 23,
+ "total": 448,
+ "full": 422,
+ "partial": 24,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:9:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_server_assist_customreplies_match.py:97:4",
    "node": "Function",
@@ -19,82 +13,10 @@
    "reason": "function `get_role` has unannotated parameter(s): role_id"
   },
   {
-   "src": "tests/test_server_assist_customreplies_match.py:106:50",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:107:21",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:108:28",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:114:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:119:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:129:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:130:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:138:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:139:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:147:31",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_assist_customreplies_match.py:150:8",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:151:31",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_match.py:154:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
   }
  ],
  "partial_notes": [
@@ -193,6 +115,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies_match.py:152:12",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": ":0:0",

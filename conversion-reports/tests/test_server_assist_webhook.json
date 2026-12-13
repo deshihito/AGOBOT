@@ -2,27 +2,15 @@
  "source": "tests/test_server_assist_webhook.py",
  "from": "python",
  "to": "rust",
- "total": 347,
- "full": 290,
+ "total": 349,
+ "full": 300,
  "partial": 32,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_webhook.py:9:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_server_assist_webhook.py:15:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_server_assist_webhook.py:29:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_webhook.py:39:4",
@@ -47,18 +35,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
-  },
-  {
-   "src": "tests/test_server_assist_webhook.py:66:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_webhook.py:72:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
   },
   {
    "src": "tests/test_server_assist_webhook.py:100:8",
@@ -107,30 +83,6 @@
    "node": "Assign",
    "rule": "py-discord-ui",
    "reason": "assignment to discord UI ._value attribute is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_webhook.py:134:29",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_webhook.py:135:22",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_webhook.py:136:29",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_webhook.py:138:48",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_webhook.py:145:8",

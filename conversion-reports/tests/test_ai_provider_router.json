@@ -2,16 +2,10 @@
  "source": "tests/test_ai_provider_router.py",
  "from": "python",
  "to": "rust",
- "total": 741,
- "full": 693,
+ "total": 738,
+ "full": 694,
  "partial": 16,
  "unsupported": [
-  {
-   "src": "tests/test_ai_provider_router.py:7:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_ai_provider_router.py:9:0",
    "node": "Import",
@@ -133,24 +127,6 @@
    "reason": "method `getsockname` has no rule"
   },
   {
-   "src": "tests/test_ai_provider_router.py:70:19",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:78:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:82:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stop` has no rule"
-  },
-  {
    "src": "tests/test_ai_provider_router.py:84:14",
    "node": "MethodCall",
    "rule": null,
@@ -166,7 +142,7 @@
    "src": "tests/test_ai_provider_router.py:123:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_provider_router.py:126:8",

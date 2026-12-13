@@ -2,39 +2,15 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3947,
- "full": 3654,
- "partial": 159,
+ "total": 3989,
+ "full": 3702,
+ "partial": 163,
  "unsupported": [
-  {
-   "src": "tests/test_luna_ai.py:11:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_luna_ai.py:103:15",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:310:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:315:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:316:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
   },
   {
    "src": "tests/test_luna_ai.py:345:8",
@@ -70,7 +46,7 @@
    "src": "tests/test_luna_ai.py:379:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:384:8",
@@ -82,19 +58,13 @@
    "src": "tests/test_luna_ai.py:390:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:399:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:415:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:428:4",
@@ -112,31 +82,19 @@
    "src": "tests/test_luna_ai.py:449:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:458:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:460:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_luna_ai.py:461:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:461:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once_with` has no rule"
   },
   {
    "src": "tests/test_luna_ai.py:472:8",
@@ -148,7 +106,7 @@
    "src": "tests/test_luna_ai.py:478:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:481:8",
@@ -166,25 +124,19 @@
    "src": "tests/test_luna_ai.py:489:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_luna_ai.py:491:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_called` has no rule"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:497:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:505:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:515:8",
@@ -322,7 +274,7 @@
    "src": "tests/test_luna_ai.py:772:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:774:8",
@@ -340,7 +292,7 @@
    "src": "tests/test_luna_ai.py:780:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:784:8",
@@ -352,13 +304,13 @@
    "src": "tests/test_luna_ai.py:787:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:867:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:910:4",
@@ -400,7 +352,7 @@
    "src": "tests/test_luna_ai.py:947:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:951:8",
@@ -418,7 +370,7 @@
    "src": "tests/test_luna_ai.py:963:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:967:8",
@@ -484,7 +436,7 @@
    "src": "tests/test_luna_ai.py:1031:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.dict `with` is unsupported except for os.environ (the patched mapping cannot be proven)"
   },
   {
    "src": "tests/test_luna_ai.py:1035:8",
@@ -514,7 +466,7 @@
    "src": "tests/test_luna_ai.py:1055:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.dict `with` is unsupported except for os.environ (the patched mapping cannot be proven)"
   },
   {
    "src": "tests/test_luna_ai.py:1059:8",
@@ -544,7 +496,7 @@
    "src": "tests/test_luna_ai.py:1068:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.dict `with` is unsupported except for os.environ (the patched mapping cannot be proven)"
   },
   {
    "src": "tests/test_luna_ai.py:1078:4",
@@ -557,12 +509,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `post` has unannotated parameter `url`"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1137:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_env` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_luna_ai.py:1208:8",
@@ -586,7 +532,7 @@
    "src": "tests/test_luna_ai.py:1252:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1256:8",
@@ -604,7 +550,7 @@
    "src": "tests/test_luna_ai.py:1279:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1283:8",
@@ -616,7 +562,7 @@
    "src": "tests/test_luna_ai.py:1291:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1297:8",
@@ -628,7 +574,7 @@
    "src": "tests/test_luna_ai.py:1302:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1308:8",
@@ -646,7 +592,7 @@
    "src": "tests/test_luna_ai.py:1319:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1324:8",
@@ -664,7 +610,7 @@
    "src": "tests/test_luna_ai.py:1345:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1349:8",
@@ -682,7 +628,7 @@
    "src": "tests/test_luna_ai.py:1361:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1368:8",
@@ -697,12 +643,6 @@
    "reason": "method `assert_not_called` has no rule"
   },
   {
-   "src": "tests/test_luna_ai.py:1373:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_env` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_luna_ai.py:1409:8",
    "node": "Function",
    "rule": "py-fn-def",
@@ -712,7 +652,7 @@
    "src": "tests/test_luna_ai.py:1416:12",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1419:8",
@@ -730,7 +670,7 @@
    "src": "tests/test_luna_ai.py:1433:12",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1437:8",
@@ -748,7 +688,7 @@
    "src": "tests/test_luna_ai.py:1447:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1451:8",
@@ -760,19 +700,19 @@
    "src": "tests/test_luna_ai.py:1460:12",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1464:12",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1474:12",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1513:8",
@@ -784,7 +724,7 @@
    "src": "tests/test_luna_ai.py:1519:12",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1523:8",
@@ -802,7 +742,7 @@
    "src": "tests/test_luna_ai.py:1534:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_luna_ai.py:1538:8",
@@ -1407,6 +1347,18 @@
    "reason": "return type of `__aexit__` inferred as `bool`"
   },
   {
+   "src": "tests/test_luna_ai.py:1137:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_env` inferred as `__XlateMockPatcher`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1139:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
    "src": "tests/test_luna_ai.py:1143:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -1579,6 +1531,18 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1373:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_env` inferred as `__XlateMockPatcher`"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1375:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_luna_ai.py:1379:8",

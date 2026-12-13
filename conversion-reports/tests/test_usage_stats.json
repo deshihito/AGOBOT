@@ -2,16 +2,10 @@
  "source": "tests/test_usage_stats.py",
  "from": "python",
  "to": "rust",
- "total": 592,
- "full": 530,
+ "total": 588,
+ "full": 532,
  "partial": 47,
  "unsupported": [
-  {
-   "src": "tests/test_usage_stats.py:14:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "from unittest import mock is unsupported"
-  },
   {
    "src": "tests/test_usage_stats.py:20:0",
    "node": "Function",
@@ -19,40 +13,10 @@
    "reason": "function `make_store` has unannotated parameter(s): tmpdir"
   },
   {
-   "src": "tests/test_usage_stats.py:146:17",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_usage_stats.py:147:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_usage_stats.py:148:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_usage_stats.py:149:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_usage_stats.py:150:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_usage_stats.py:151:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_usage_stats.py:168:8",

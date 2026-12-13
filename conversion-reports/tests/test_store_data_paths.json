@@ -2,16 +2,10 @@
  "source": "tests/test_store_data_paths.py",
  "from": "python",
  "to": "rust",
- "total": 1669,
- "full": 1577,
+ "total": 1682,
+ "full": 1597,
  "partial": 60,
  "unsupported": [
-  {
-   "src": "tests/test_store_data_paths.py:28:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "from unittest import mock is unsupported"
-  },
   {
    "src": "tests/test_store_data_paths.py:63:0",
    "node": "Function",
@@ -22,7 +16,7 @@
    "src": "tests/test_store_data_paths.py:71:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.dict `with` is unsupported except for os.environ (the patched mapping cannot be proven)"
   },
   {
    "src": "tests/test_store_data_paths.py:86:8",
@@ -31,40 +25,22 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_store_data_paths.py:99:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
    "src": "tests/test_store_data_paths.py:104:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_store_data_paths.py:105:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_store_data_paths.py:106:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:109:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:110:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
+   "reason": "unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)"
   },
   {
    "src": "tests/test_store_data_paths.py:112:4",
@@ -151,40 +127,22 @@
    "reason": "class variable `module` has no determinable type"
   },
   {
-   "src": "tests/test_store_data_paths.py:472:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
    "src": "tests/test_store_data_paths.py:477:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_store_data_paths.py:478:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_store_data_paths.py:479:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:482:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:483:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
+   "reason": "unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)"
   },
   {
    "src": "tests/test_store_data_paths.py:485:4",

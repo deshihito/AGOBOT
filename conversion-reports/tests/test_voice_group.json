@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 61,
- "full": 37,
+ "full": 38,
  "partial": 11,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `inspect` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_voice_group.py:26:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_voice_group.py:35:0",

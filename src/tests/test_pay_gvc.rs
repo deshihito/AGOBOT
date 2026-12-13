@@ -344,6 +344,79 @@ impl Drop for __XlateRLockGuard {
         self.lock.release();
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 // ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
 #[derive(Clone, Debug)]
@@ -767,7 +840,7 @@ enum __XlatePyVal {
 #[allow(dead_code)]
 enum __XlateCleanup {
     Named(String),
-    Closure(Box<dyn FnMut()>),
+    Closure(Box<dyn FnOnce()>),
 }
 #[allow(dead_code)]
 struct __XlateTestCase {
@@ -1073,6 +1146,12 @@ fn __xlate_py_path_norm(__p: &str) -> String {
 }
 fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
     use __XlatePyVal::*;
+    // unittest.mock.ANY compares equal to everything.
+    if matches!(__a, Repr(__r, _) if __r == "<ANY>")
+        || matches!(__b, Repr(__r, _) if __r == "<ANY>")
+    {
+        return true;
+    }
     match (__a, __b) {
         (Null, Null) => true,
         (Bool(__x), Bool(__y)) => __x == __y,
@@ -2763,6 +2842,832 @@ fn __xlate_assert_count_eq(
             format!("Element counts were not equal:\n{}", __lines.join("\n")),
             __msg,
         );
+    }
+}
+// ---- unittest.mock runtime (batch25) ----
+// A mock is a shared handle (Rc<RefCell<..>>): clones alias the
+// same object, as Python references do.  Child attributes are
+// created once and cached (mock.foo is mock.foo), calls and
+// awaits are recorded separately (AsyncMock records the call at
+// call time and the await when the returned coroutine is
+// awaited), and assertion messages mirror CPython 3.12
+// unittest.mock wording.
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateCall {
+    args: Vec<__XlatePyVal>,
+    kwargs: Vec<(String, __XlatePyVal)>,
+    is_none: bool,
+}
+impl __XlateCall {
+    fn new(args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) -> Self {
+        Self {
+            args,
+            kwargs,
+            is_none: false,
+        }
+    }
+    fn none() -> Self {
+        Self {
+            args: Vec::new(),
+            kwargs: Vec::new(),
+            is_none: true,
+        }
+    }
+    fn repr_named(&self, __name: &str) -> String {
+        let mut __parts: Vec<String> = self.args.iter().map(__xlate_py_repr).collect();
+        for (__k, __v) in &self.kwargs {
+            __parts.push(format!("{}={}", __k, __xlate_py_repr(__v)));
+        }
+        format!("{}({})", __name, __parts.join(", "))
+    }
+    fn repr(&self) -> String {
+        self.repr_named("call")
+    }
+    fn matches(&self, __other: &__XlateCall) -> bool {
+        !self.is_none
+            && !__other.is_none
+            && self.args.len() == __other.args.len()
+            && self
+                .args
+                .iter()
+                .zip(__other.args.iter())
+                .all(|(__a, __b)| __xlate_py_eq(__a, __b))
+            && self.kwargs.len() == __other.kwargs.len()
+            && self.kwargs.iter().all(|(__k, __v)| {
+                __other
+                    .kwargs
+                    .iter()
+                    .any(|(__k2, __v2)| __k == __k2 && __xlate_py_eq(__v, __v2))
+            })
+    }
+    fn args_pyval(&self) -> __XlatePyVal {
+        if self.is_none {
+            __xlate_raise(
+                "AttributeError",
+                "'NoneType' object has no attribute 'args'".to_string(),
+            );
+        }
+        __XlatePyVal::Tuple(self.args.clone())
+    }
+    fn kwargs_pyval(&self) -> __XlatePyVal {
+        if self.is_none {
+            __xlate_raise(
+                "AttributeError",
+                "'NoneType' object has no attribute 'kwargs'".to_string(),
+            );
+        }
+        __XlatePyVal::Dict(
+            self.kwargs
+                .iter()
+                .map(|(__k, __v)| (__XlatePyVal::Str(__k.clone()), __v.clone()))
+                .collect(),
+        )
+    }
+    fn pyval(&self) -> __XlatePyVal {
+        if self.is_none {
+            __XlatePyVal::Null
+        } else {
+            __XlatePyVal::Repr(self.repr(), "_Call".to_string())
+        }
+    }
+}
+impl std::fmt::Display for __XlateCall {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        if self.is_none {
+            write!(__f, "None")
+        } else {
+            write!(__f, "{}", self.repr())
+        }
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+enum __XlateMockRet {
+    Py(__XlatePyVal),
+    Mock(__XlateMock),
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+enum __XlateMockSideItem {
+    Py(__XlatePyVal),
+    Mock(__XlateMock),
+    Exc(String, String),
+    Default,
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+enum __XlateMockSide {
+    Exc(String, String),
+    List(Vec<__XlateMockSideItem>),
+}
+#[allow(dead_code)]
+struct __XlateMockInner {
+    kind: String,
+    name: String,
+    mock_name: String,
+    parent: Option<__XlateMock>,
+    attrs: std::collections::HashMap<String, __XlateMock>,
+    values: std::collections::HashMap<String, __XlatePyVal>,
+    return_val: Option<__XlateMockRet>,
+    side: Option<__XlateMockSide>,
+    calls: Vec<__XlateCall>,
+    awaits: Vec<__XlateCall>,
+    mock_calls: Vec<String>,
+    payload: Option<__XlatePyVal>,
+    pending: Option<(__XlateMock, __XlateCall)>,
+    awaited_done: bool,
+}
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateMock {
+    inner: std::rc::Rc<std::cell::RefCell<__XlateMockInner>>,
+}
+impl std::fmt::Debug for __XlateMock {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.py_repr())
+    }
+}
+impl std::fmt::Display for __XlateMock {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __payload = self.inner.borrow().payload.clone();
+        match __payload {
+            Some(__v) => write!(__f, "{}", __xlate_py_str(&__v)),
+            None => write!(__f, "{}", self.py_repr()),
+        }
+    }
+}
+impl __XlateMock {
+    fn new_named(kind: &str, name: &str) -> Self {
+        Self {
+            inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateMockInner {
+                kind: kind.to_string(),
+                name: name.to_string(),
+                mock_name: name.rsplit('.').next().unwrap_or(name).to_string(),
+                parent: None,
+                attrs: std::collections::HashMap::new(),
+                values: std::collections::HashMap::new(),
+                return_val: None,
+                side: None,
+                calls: Vec::new(),
+                awaits: Vec::new(),
+                mock_calls: Vec::new(),
+                payload: None,
+                pending: None,
+                awaited_done: false,
+            })),
+        }
+    }
+    fn new(kind: &str) -> Self {
+        Self::new_named(kind, "mock")
+    }
+    fn from_pyval(__v: __XlatePyVal) -> Self {
+        let __m = Self::new_named("MagicMock", "mock");
+        __m.inner.borrow_mut().payload = Some(__v);
+        __m
+    }
+    fn pyval(&self) -> __XlatePyVal {
+        let __inner = self.inner.borrow();
+        match &__inner.payload {
+            Some(__v) => __v.clone(),
+            None => __XlatePyVal::Repr(self.py_repr_inner(&__inner), __inner.kind.clone()),
+        }
+    }
+    fn py_repr_inner(&self, __inner: &__XlateMockInner) -> String {
+        if let Some(__v) = &__inner.payload {
+            return __xlate_py_repr(__v);
+        }
+        let __id = std::rc::Rc::as_ptr(&self.inner) as usize;
+        if __inner.name == "mock" {
+            format!("<{} id='{}'>", __inner.kind, __id)
+        } else {
+            format!("<{} name='{}' id='{}'>", __inner.kind, __inner.name, __id)
+        }
+    }
+    fn py_repr(&self) -> String {
+        let __inner = self.inner.borrow();
+        self.py_repr_inner(&__inner)
+    }
+    fn truthy(&self) -> bool {
+        let __inner = self.inner.borrow();
+        match &__inner.payload {
+            Some(__v) => __xlate_py_truthy(__v),
+            None => true,
+        }
+    }
+    fn is_payload_null(&self) -> bool {
+        matches!(self.inner.borrow().payload, Some(__XlatePyVal::Null))
+    }
+    fn child_kind(kind: &str) -> &str {
+        match kind {
+            "AsyncMock" => "AsyncMock",
+            "MagicMock" => "MagicMock",
+            _ => "Mock",
+        }
+    }
+    fn attr(&self, __attr: &str) -> __XlateMock {
+        {
+            let __inner = self.inner.borrow();
+            if let Some(__v) = __inner.values.get(__attr) {
+                return Self::from_pyval(__v.clone());
+            }
+            if let Some(__m) = __inner.attrs.get(__attr) {
+                return __m.clone();
+            }
+        }
+        let (kind, name) = {
+            let __inner = self.inner.borrow();
+            (
+                Self::child_kind(&__inner.kind).to_string(),
+                format!("{}.{}", __inner.name, __attr),
+            )
+        };
+        let __child = Self::new_named(&kind, &name);
+        __child.inner.borrow_mut().mock_name = __attr.to_string();
+        __child.inner.borrow_mut().parent = Some(self.clone());
+        self.inner
+            .borrow_mut()
+            .attrs
+            .insert(__attr.to_string(), __child.clone());
+        __child
+    }
+    fn set_attr_mock(&self, __attr: &str, __v: __XlateMock) {
+        let mut __inner = self.inner.borrow_mut();
+        __inner.values.remove(__attr);
+        __inner.attrs.insert(__attr.to_string(), __v);
+    }
+    fn set_attr_py(&self, __attr: &str, __v: __XlatePyVal) {
+        let mut __inner = self.inner.borrow_mut();
+        __inner.attrs.remove(__attr);
+        __inner.values.insert(__attr.to_string(), __v);
+    }
+    fn return_value(&self) -> __XlateMock {
+        let __ret = self.inner.borrow().return_val.clone();
+        match __ret {
+            Some(__XlateMockRet::Py(__v)) => Self::from_pyval(__v),
+            Some(__XlateMockRet::Mock(__m)) => __m,
+            None => {
+                if let Some(__m) = self.inner.borrow().attrs.get("return_value") {
+                    return __m.clone();
+                }
+                let (kind, name) = {
+                    let __inner = self.inner.borrow();
+                    (
+                        Self::child_kind(&__inner.kind).to_string(),
+                        format!("{}()", __inner.name),
+                    )
+                };
+                let __child = Self::new_named(&kind, &name);
+                __child.inner.borrow_mut().parent = Some(self.clone());
+                self.inner
+                    .borrow_mut()
+                    .attrs
+                    .insert("return_value".to_string(), __child.clone());
+                __child
+            }
+        }
+    }
+    fn set_return_py(&self, __v: __XlatePyVal) {
+        self.inner.borrow_mut().return_val = Some(__XlateMockRet::Py(__v));
+    }
+    fn set_return_mock(&self, __m: __XlateMock) {
+        self.inner.borrow_mut().return_val = Some(__XlateMockRet::Mock(__m));
+    }
+    fn set_side_exc(&self, kind: &str, msg: String) {
+        self.inner.borrow_mut().side = Some(__XlateMockSide::Exc(kind.to_string(), msg));
+    }
+    fn set_side_list(&self, items: Vec<__XlateMockSideItem>) {
+        self.inner.borrow_mut().side = Some(__XlateMockSide::List(items));
+    }
+    fn clear_side(&self) {
+        self.inner.borrow_mut().side = None;
+    }
+    fn side_is_none(&self) -> bool {
+        self.inner.borrow().side.is_none()
+    }
+    fn record_mock_call(&self, __call: &__XlateCall) {
+        // Ancestors see this call in mock_calls as call.<path>(...)
+        let mut __cur = self.clone();
+        loop {
+            let __parent = __cur.inner.borrow().parent.clone();
+            match __parent {
+                Some(__p) => {
+                    let __path = {
+                        let __self_name = self.inner.borrow().name.clone();
+                        let __parent_name = __p.inner.borrow().name.clone();
+                        __self_name
+                            .strip_prefix(&__parent_name)
+                            .map(|__s| __s.trim_start_matches('.').to_string())
+                            .unwrap_or_default()
+                    };
+                    let __entry = if __path.is_empty() {
+                        __call.repr()
+                    } else {
+                        __call.repr_named(&format!("call.{}", __path))
+                    };
+                    __p.inner.borrow_mut().mock_calls.push(__entry);
+                    __cur = __p;
+                }
+                None => break,
+            }
+        }
+    }
+    fn apply(&self) -> __XlateMock {
+        let __side = self.inner.borrow().side.clone();
+        match __side {
+            Some(__XlateMockSide::Exc(kind, msg)) => __xlate_raise(&kind, msg),
+            Some(__XlateMockSide::List(items)) => {
+                if items.is_empty() {
+                    let kind = self.inner.borrow().kind.clone();
+                    if kind == "AsyncMock" {
+                        __xlate_raise("StopAsyncIteration", String::new());
+                    } else {
+                        __xlate_raise("StopIteration", String::new());
+                    }
+                }
+                let mut __items = items;
+                let __first = __items.remove(0);
+                self.inner.borrow_mut().side = Some(__XlateMockSide::List(__items));
+                match __first {
+                    __XlateMockSideItem::Py(__v) => Self::from_pyval(__v),
+                    __XlateMockSideItem::Mock(__m) => __m,
+                    __XlateMockSideItem::Exc(kind, msg) => __xlate_raise(&kind, msg),
+                    __XlateMockSideItem::Default => self.return_value(),
+                }
+            }
+            None => self.return_value(),
+        }
+    }
+    fn call(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) -> __XlateMock {
+        let __call = __XlateCall::new(args, kwargs);
+        self.inner.borrow_mut().calls.push(__call.clone());
+        self.record_mock_call(&__call);
+        let kind = self.inner.borrow().kind.clone();
+        if kind == "AsyncMock" {
+            let __pending =
+                Self::new_named("AsyncMock", &format!("{}()", self.inner.borrow().name));
+            __pending.inner.borrow_mut().pending = Some((self.clone(), __call));
+            __pending
+        } else {
+            self.apply()
+        }
+    }
+    fn call_count(&self) -> i64 {
+        self.inner.borrow().calls.len() as i64
+    }
+    fn await_count(&self) -> i64 {
+        self.inner.borrow().awaits.len() as i64
+    }
+    fn called(&self) -> bool {
+        !self.inner.borrow().calls.is_empty()
+    }
+    fn call_args(&self) -> __XlateCall {
+        self.inner
+            .borrow()
+            .calls
+            .last()
+            .cloned()
+            .unwrap_or_else(__XlateCall::none)
+    }
+    fn await_args(&self) -> __XlateCall {
+        self.inner
+            .borrow()
+            .awaits
+            .last()
+            .cloned()
+            .unwrap_or_else(__XlateCall::none)
+    }
+    fn call_args_list(&self) -> Vec<__XlateCall> {
+        self.inner.borrow().calls.clone()
+    }
+    fn await_args_list(&self) -> Vec<__XlateCall> {
+        self.inner.borrow().awaits.clone()
+    }
+    fn reset_mock(&self) {
+        {
+            let mut __inner = self.inner.borrow_mut();
+            __inner.calls.clear();
+            __inner.awaits.clear();
+            __inner.mock_calls.clear();
+        }
+        let __children: Vec<__XlateMock> = self.inner.borrow().attrs.values().cloned().collect();
+        for __c in __children {
+            __c.reset_mock();
+        }
+    }
+    fn mock_name(&self) -> String {
+        self.inner.borrow().mock_name.clone()
+    }
+    fn fail(&self, msg: String) -> ! {
+        __xlate_raise("AssertionError", msg)
+    }
+    fn assert_called(&self) {
+        if self.inner.borrow().calls.is_empty() {
+            self.fail(format!(
+                "Expected '{}' to have been called.",
+                self.mock_name()
+            ));
+        }
+    }
+    fn assert_called_once(&self) {
+        let __n = self.call_count();
+        if __n != 1 {
+            let mut __msg = format!(
+                "Expected '{}' to have been called once. Called {} times.",
+                self.mock_name(),
+                __n
+            );
+            let __mc = self.inner.borrow().mock_calls.clone();
+            if !__mc.is_empty() {
+                __msg.push_str(&format!("\nCalls: [{}].", __mc.join(", ")));
+            }
+            self.fail(__msg);
+        }
+    }
+    fn assert_not_called(&self) {
+        let __calls = self.inner.borrow().calls.clone();
+        if !__calls.is_empty() {
+            self.fail(format!(
+                "Expected '{}' to not have been called. Called {} times.\nCalls: [{}].",
+                self.mock_name(),
+                __calls.len(),
+                __calls
+                    .iter()
+                    .map(|__c| __c.repr())
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ));
+        }
+    }
+    fn assert_called_with(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) {
+        let __expected = __XlateCall::new(args, kwargs);
+        let __actual = self.call_args();
+        if __actual.is_none || !__expected.matches(&__actual) {
+            self.fail(format!(
+                "expected call not found.\nExpected: {}\n  Actual: {}",
+                __expected.repr_named(&self.mock_name()),
+                if __actual.is_none {
+                    "not called.".to_string()
+                } else {
+                    __actual.repr_named(&self.mock_name())
+                }
+            ));
+        }
+    }
+    fn assert_called_once_with(
+        &self,
+        args: Vec<__XlatePyVal>,
+        kwargs: Vec<(String, __XlatePyVal)>,
+    ) {
+        let __n = self.call_count();
+        if __n != 1 {
+            self.fail(format!(
+                "Expected '{}' to be called once. Called {} times.",
+                self.mock_name(),
+                __n
+            ));
+        }
+        self.assert_called_with(args, kwargs);
+    }
+    fn assert_any_call(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) {
+        let __expected = __XlateCall::new(args, kwargs);
+        if !self
+            .inner
+            .borrow()
+            .calls
+            .iter()
+            .any(|__c| __expected.matches(__c))
+        {
+            self.fail(format!(
+                "{} call not found",
+                __expected.repr_named(&self.mock_name())
+            ));
+        }
+    }
+    fn assert_awaited(&self) {
+        if self.inner.borrow().awaits.is_empty() {
+            self.fail(format!(
+                "Expected {} to have been awaited.",
+                self.mock_name()
+            ));
+        }
+    }
+    fn assert_awaited_once(&self) {
+        let __n = self.await_count();
+        if __n != 1 {
+            self.fail(format!(
+                "Expected {} to have been awaited once. Awaited {} times.",
+                self.mock_name(),
+                __n
+            ));
+        }
+    }
+    fn assert_not_awaited(&self) {
+        let __n = self.await_count();
+        if __n != 0 {
+            self.fail(format!(
+                "Expected {} to not have been awaited. Awaited {} times.",
+                self.mock_name(),
+                __n
+            ));
+        }
+    }
+    fn assert_awaited_with(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) {
+        let __expected = __XlateCall::new(args, kwargs);
+        let __actual = self.await_args();
+        if __actual.is_none {
+            self.fail(format!(
+                "Expected await: {}\nNot awaited",
+                __expected.repr_named(&self.mock_name())
+            ));
+        }
+        if !__expected.matches(&__actual) {
+            self.fail(format!(
+                "expected await not found.\nExpected: {}\n  Actual: {}",
+                __expected.repr_named(&self.mock_name()),
+                __actual.repr_named(&self.mock_name())
+            ));
+        }
+    }
+    fn assert_awaited_once_with(
+        &self,
+        args: Vec<__XlatePyVal>,
+        kwargs: Vec<(String, __XlatePyVal)>,
+    ) {
+        self.assert_awaited_once();
+        self.assert_awaited_with(args, kwargs);
+    }
+    fn assert_any_await(&self, args: Vec<__XlatePyVal>, kwargs: Vec<(String, __XlatePyVal)>) {
+        let __expected = __XlateCall::new(args, kwargs);
+        if !self
+            .inner
+            .borrow()
+            .awaits
+            .iter()
+            .any(|__c| __expected.matches(__c))
+        {
+            self.fail(format!(
+                "{} await not found",
+                __expected.repr_named(&self.mock_name())
+            ));
+        }
+    }
+    fn assert_has_calls(&self, __expected: Vec<__XlateCall>, __any_order: bool) {
+        let __actual = self.inner.borrow().calls.clone();
+        let __ok = if __any_order {
+            __expected.len() == __actual.len()
+                && __expected
+                    .iter()
+                    .all(|__e| __actual.iter().any(|__a| __e.matches(__a)))
+        } else {
+            __expected.len() <= __actual.len()
+                && __actual.windows(__expected.len().max(1)).any(|__w| {
+                    __expected
+                        .iter()
+                        .zip(__w.iter())
+                        .all(|(__e, __a)| __e.matches(__a))
+                })
+                && (__expected.is_empty() || __actual.len() >= __expected.len())
+        };
+        if !__ok {
+            self.fail(format!(
+                "Calls not found.\nExpected: [{}]",
+                __expected
+                    .iter()
+                    .map(|__c| __c.repr())
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ));
+        }
+    }
+    fn assert_has_awaits(&self, __expected: Vec<__XlateCall>, __any_order: bool) {
+        let __actual = self.inner.borrow().awaits.clone();
+        let __ok = if __any_order {
+            __expected.len() == __actual.len()
+                && __expected
+                    .iter()
+                    .all(|__e| __actual.iter().any(|__a| __e.matches(__a)))
+        } else {
+            !__expected.is_empty()
+                && __actual.windows(__expected.len()).any(|__w| {
+                    __expected
+                        .iter()
+                        .zip(__w.iter())
+                        .all(|(__e, __a)| __e.matches(__a))
+                })
+        };
+        if !__ok {
+            self.fail(format!(
+                "Awaits not found.\nExpected: [{}]",
+                __expected
+                    .iter()
+                    .map(|__c| __c.repr())
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ));
+        }
+    }
+}
+impl std::future::Future for __XlateMock {
+    type Output = __XlateMock;
+    fn poll(
+        self: std::pin::Pin<&mut Self>,
+        __cx: &mut std::task::Context<'_>,
+    ) -> std::task::Poll<Self::Output> {
+        let _ = __cx;
+        let __pending = self.inner.borrow_mut().pending.take();
+        match __pending {
+            Some((__source, __call)) => {
+                self.inner.borrow_mut().awaited_done = true;
+                __source.inner.borrow_mut().awaits.push(__call);
+                std::task::Poll::Ready(__source.apply())
+            }
+            None => {
+                if self.inner.borrow().awaited_done {
+                    __xlate_raise(
+                        "RuntimeError",
+                        "cannot reuse already awaited coroutine".to_string(),
+                    );
+                }
+                let kind = self.inner.borrow().kind.clone();
+                __xlate_raise(
+                    "TypeError",
+                    format!("object {} can't be used in 'await' expression", kind),
+                );
+            }
+        }
+    }
+}
+// patch.object / patch.dict patchers over modelled targets: a
+// mock attribute, or os.environ.  start() installs and returns
+// the replacement (the environ mapping for patch.dict is
+// represented by its snapshot value), stop() restores exactly
+// what was there before, in LIFO order via addCleanup.
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateMockPatcher {
+    inner: std::rc::Rc<std::cell::RefCell<__XlateMockPatcherInner>>,
+}
+#[allow(dead_code)]
+struct __XlateMockPatcherInner {
+    target: Option<__XlateMock>,
+    attr: String,
+    replacement: Option<__XlateMock>,
+    replacement_py: Option<__XlatePyVal>,
+    env_values: Option<Vec<(String, String)>>,
+    env_clear: bool,
+    saved_env: Option<Vec<(String, String)>>,
+    saved_mock: Option<Option<__XlateMock>>,
+    saved_py: Option<Option<__XlatePyVal>>,
+    active: bool,
+}
+impl std::fmt::Debug for __XlateMockPatcher {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<unittest.mock._patch object>")
+    }
+}
+impl __XlateMockPatcher {
+    fn for_mock_attr(target: __XlateMock, attr: &str, replacement: __XlateMock) -> Self {
+        Self {
+            inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateMockPatcherInner {
+                target: Some(target),
+                attr: attr.to_string(),
+                replacement: Some(replacement),
+                replacement_py: None,
+                env_values: None,
+                env_clear: false,
+                saved_env: None,
+                saved_mock: None,
+                saved_py: None,
+                active: false,
+            })),
+        }
+    }
+    fn for_mock_attr_py(target: __XlateMock, attr: &str, replacement: __XlatePyVal) -> Self {
+        Self {
+            inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateMockPatcherInner {
+                target: Some(target),
+                attr: attr.to_string(),
+                replacement: None,
+                replacement_py: Some(replacement),
+                env_values: None,
+                env_clear: false,
+                saved_env: None,
+                saved_mock: None,
+                saved_py: None,
+                active: false,
+            })),
+        }
+    }
+    fn for_env(values: Vec<(String, String)>, clear: bool) -> Self {
+        Self {
+            inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateMockPatcherInner {
+                target: None,
+                attr: String::new(),
+                replacement: None,
+                replacement_py: None,
+                env_values: Some(values),
+                env_clear: clear,
+                saved_env: None,
+                saved_mock: None,
+                saved_py: None,
+                active: false,
+            })),
+        }
+    }
+    fn start(&self) -> __XlateMock {
+        let mut __inner = self.inner.borrow_mut();
+        if __inner.active {
+            __xlate_raise("RuntimeError", "Patch is already started".to_string());
+        }
+        __inner.active = true;
+        if let Some(__values) = __inner.env_values.clone() {
+            let __saved: Vec<(String, String)> = std::env::vars().collect();
+            if __inner.env_clear {
+                for (__k, _) in &__saved {
+                    std::env::remove_var(__k);
+                }
+            }
+            for (__k, __v) in &__values {
+                std::env::set_var(__k, __v);
+            }
+            __inner.saved_env = Some(__saved);
+            let __now: Vec<(String, String)> = std::env::vars().collect();
+            return __XlateMock::from_pyval(__XlatePyVal::Dict(
+                __now
+                    .into_iter()
+                    .map(|(__k, __v)| (__XlatePyVal::Str(__k), __XlatePyVal::Str(__v)))
+                    .collect(),
+            ));
+        }
+        let __target = __inner.target.clone().unwrap();
+        {
+            let __t = __target.inner.borrow();
+            __inner.saved_mock = Some(__t.attrs.get(&__inner.attr).cloned());
+            __inner.saved_py = Some(__t.values.get(&__inner.attr).cloned());
+        }
+        let __attr = __inner.attr.clone();
+        if let Some(__repl) = __inner.replacement.clone() {
+            drop(__inner);
+            __target.set_attr_mock(&__attr, __repl.clone());
+            return __repl;
+        }
+        let __repl_py = __inner.replacement_py.clone().unwrap_or(__XlatePyVal::Null);
+        drop(__inner);
+        __target.set_attr_py(&__attr, __repl_py.clone());
+        __XlateMock::from_pyval(__repl_py)
+    }
+    fn stop(&self) {
+        let mut __inner = self.inner.borrow_mut();
+        if !__inner.active {
+            return;
+        }
+        __inner.active = false;
+        if __inner.env_values.is_some() {
+            if let Some(__saved) = __inner.saved_env.take() {
+                let __current: Vec<String> = std::env::vars().map(|(__k, _)| __k).collect();
+                for __k in &__current {
+                    std::env::remove_var(__k);
+                }
+                for (__k, __v) in &__saved {
+                    std::env::set_var(__k, __v);
+                }
+            }
+            return;
+        }
+        let __target = __inner.target.clone().unwrap();
+        let __attr = __inner.attr.clone();
+        let __saved_mock = __inner.saved_mock.take().unwrap_or(None);
+        let __saved_py = __inner.saved_py.take().unwrap_or(None);
+        drop(__inner);
+        {
+            let mut __t = __target.inner.borrow_mut();
+            match __saved_mock {
+                Some(__m) => {
+                    __t.attrs.insert(__attr.clone(), __m);
+                }
+                None => {
+                    __t.attrs.remove(&__attr);
+                }
+            }
+            match __saved_py {
+                Some(__v) => {
+                    __t.values.insert(__attr.clone(), __v);
+                }
+                None => {
+                    __t.values.remove(&__attr);
+                }
+            }
+        }
+    }
+}
+#[allow(dead_code)]
+struct __XlatePatchGuard {
+    patcher: __XlateMockPatcher,
+}
+impl Drop for __XlatePatchGuard {
+    fn drop(&mut self) {
+        self.patcher.stop();
     }
 }
 
@@ -5125,7 +6030,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_pay_gvc.py:13:0)
+// from unittest.mock import AsyncMock, MagicMock, patch (mapped)
 
 pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
@@ -5194,7 +6099,7 @@ impl ThreadSafeFakeDBAPI {
 pub struct PayTest {
     pub __base: __XlateTestCase,
     pub db: ThreadSafeFakeDBAPI,
-    pub patch: Option<Value>,
+    pub patch: __XlateMockPatcher,
     pub bot: __XlateBot,
     pub cog: crate::core::general::wallet::cog::WalletCog,
 }
@@ -5203,7 +6108,7 @@ impl PayTest {
         Self {
             __base: __XlateTestCase::new(),
             db: ThreadSafeFakeDBAPI::__xlate_placeholder(),
-            patch: None,
+            patch: __XlateMockPatcher::for_env(Vec::new(), false),
             bot: __XlateBot::placeholder(),
             cog: crate::core::general::wallet::cog::WalletCog::__xlate_placeholder(),
         }
@@ -5212,7 +6117,7 @@ impl PayTest {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             db: ThreadSafeFakeDBAPI::__xlate_placeholder(),
-            patch: None,
+            patch: __XlateMockPatcher::for_env(Vec::new(), false),
             bot: __XlateBot::placeholder(),
             cog: crate::core::general::wallet::cog::WalletCog::__xlate_placeholder(),
         };
@@ -5303,8 +6208,8 @@ impl PayTest {
                         __errs.push(__e);
                     }
                 }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
+                __XlateCleanup::Closure(__f) => {
+                    if let Err(__e) = __xlate_catch(move || __f()) {
                         __errs.push(__e);
                     }
                 }
@@ -5398,8 +6303,8 @@ impl PayTest {
                         __errs.push(__e);
                     }
                 }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
+                __XlateCleanup::Closure(__f) => {
+                    if let Err(__e) = __xlate_catch(move || __f()) {
                         __errs.push(__e);
                     }
                 }
@@ -5409,12 +6314,16 @@ impl PayTest {
     }
     pub fn setUp(&mut self) {
         self.db = ThreadSafeFakeDBAPI::new();
-        self.patch = Some({
-            let _ = (todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"));
-            serde_json::Value::Null
-        });
-        self.patch.start();
-        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.patch = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
+        (self.patch).start();
+        {
+            let __cleanup_recv = (self.patch).clone();
+            self.__base
+                .cleanups
+                .push(__XlateCleanup::Closure(Box::new(move || {
+                    __cleanup_recv.stop();
+                })));
+        };
         fn rpc_unavailable(_args: Vec<Value>, _kwargs: HashMap<String, Value>) {
             __xlate_raise("APIError", format!("{}", "function is not available"));
         }
@@ -5428,8 +6337,10 @@ impl PayTest {
     pub fn balance<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `balance` has unannotated parameter `user_id`")
     }
-    pub async fn pay<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `pay` has unannotated parameter `receiver`")
+    pub async fn pay(&mut self, receiver: __XlateMock, amount: i64, sender: i64) -> Value {
+        let mut interaction = make_interaction(self.bot, sender);
+        (self.cog.pay(interaction, receiver, amount)).await;
+        interaction.get_attr("_sent").clone()
     }
     pub fn test_successful_pay_moves_coins_and_records_history(&mut self) {
         self.set_balance(SENDER, 100);
@@ -5463,21 +6374,67 @@ impl PayTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        {
+            let __v = __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(sent)),
+                    __xlate_py_unary("-", __XlatePyVal::Int((1) as i128)),
+                ),
+                __XlatePyVal::Str(("embed").to_string()),
+            );
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_false(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(sent)),
+                    __xlate_py_unary("-", __XlatePyVal::Int((1) as i128)),
+                ),
+                __XlatePyVal::Str(("ephemeral").to_string()),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_pay_replies_are_coin_embeds(&mut self) {
         self.set_balance(SENDER, 100);
         let mut sent = __xlate_block_on(self.pay(user(RECEIVER, false), 30));
-        let (mut private, mut public) = (sent[-2 as usize], sent[-1 as usize]);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        let (mut private, mut public) = (
+            (sent)
+                .get((-2) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone(),
+            (sent)
+                .get((-1) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone(),
+        );
+        __xlate_assert_true(
+            __xlate_py_subscript(
+                __xlate_py_from_json(&(private)),
+                __XlatePyVal::Str(("ephemeral").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        for message in (private, public) {
+        for message in {
+            let __t = ((private, public));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
@@ -5486,7 +6443,10 @@ impl PayTest {
         self.set_balance(SENDER, 1234);
         let mut interaction = make_interaction(self.bot, SENDER);
         __xlate_block_on(self.cog.user_status(interaction, ()));
-        let mut message = interaction._sent[-1 as usize];
+        let mut message = (interaction.get_attr("_sent"))
+            .get((-1) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5503,7 +6463,7 @@ impl PayTest {
             self.__base.long_message,
             None,
         );
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_pay_gvc.py:142:8)
+        // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_pay_gvc.py:142:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5560,7 +6520,18 @@ impl PayTest {
     pub fn test_insufficient_balance_is_rejected(&mut self) {
         self.set_balance(SENDER, 10);
         let mut sent = __xlate_block_on(self.pay(user(RECEIVER, false), 11));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("残高が不足").to_string()),
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(sent)),
+                    __xlate_py_unary("-", __XlatePyVal::Int((1) as i128)),
+                ),
+                __XlatePyVal::Str(("content").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5579,7 +6550,18 @@ impl PayTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("二重送金を防ぐ").to_string()),
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(sent)),
+                    __xlate_py_unary("-", __XlatePyVal::Int((1) as i128)),
+                ),
+                __XlatePyVal::Str(("content").to_string()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_not_in(
             __XlatePyVal::Str(("transaction_history").to_string()),
             __XlatePyVal::Dict(

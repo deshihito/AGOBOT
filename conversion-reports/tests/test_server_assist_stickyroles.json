@@ -2,16 +2,10 @@
  "source": "tests/test_server_assist_stickyroles.py",
  "from": "python",
  "to": "rust",
- "total": 358,
- "full": 318,
+ "total": 359,
+ "full": 324,
  "partial": 25,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_stickyroles.py:9:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_server_assist_stickyroles.py:15:0",
    "node": "Import",
@@ -37,24 +31,6 @@
    "reason": "method `get_role` has unannotated parameter `role_id`"
   },
   {
-   "src": "tests/test_server_assist_stickyroles.py:63:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_stickyroles.py:69:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_stickyroles.py:92:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_stickyroles.py:93:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -65,12 +41,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_stickyroles.py:122:39",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.Forbidden` has no rule"
   },
   {
    "src": "tests/test_server_assist_stickyroles.py:132:58",

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 163,
- "full": 118,
+ "full": 120,
  "partial": 14,
  "unsupported": [
   {
@@ -13,22 +13,10 @@
    "reason": "import `importlib.util` has no Rust mapping"
   },
   {
-   "src": "tests/test_ai_auto_selection.py:8:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_ai_auto_selection.py:14:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `load_cog` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_ai_auto_selection.py:35:58",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_ai_auto_selection.py:42:17",
@@ -40,7 +28,7 @@
    "src": "tests/test_ai_auto_selection.py:43:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_auto_selection.py:49:8",
@@ -76,7 +64,7 @@
    "src": "tests/test_ai_auto_selection.py:59:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_auto_selection.py:67:8",
@@ -112,7 +100,7 @@
    "src": "tests/test_ai_auto_selection.py:78:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_auto_selection.py:85:8",
@@ -124,7 +112,7 @@
    "src": "tests/test_ai_auto_selection.py:89:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_auto_selection.py:104:8",
@@ -136,7 +124,7 @@
    "src": "tests/test_ai_auto_selection.py:111:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_auto_selection.py:117:8",
@@ -184,7 +172,7 @@
    "src": "tests/test_ai_auto_selection.py:129:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_auto_selection.py:142:8",

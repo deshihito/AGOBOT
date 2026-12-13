@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 12,
- "full": 7,
+ "full": 8,
  "partial": 0,
  "unsupported": [
-  {
-   "src": "tests/test_jinrou_review.py:4:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_jinrou_review.py:6:0",
    "node": "Import",

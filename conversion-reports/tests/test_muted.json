@@ -2,16 +2,10 @@
  "source": "tests/test_muted.py",
  "from": "python",
  "to": "rust",
- "total": 576,
- "full": 482,
- "partial": 25,
+ "total": 583,
+ "full": 493,
+ "partial": 26,
  "unsupported": [
-  {
-   "src": "tests/test_muted.py:11:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_muted.py:17:0",
    "node": "Import",
@@ -59,12 +53,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `wait` has no rule"
-  },
-  {
-   "src": "tests/test_muted.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
   },
   {
    "src": "tests/test_muted.py:87:12",
@@ -115,12 +103,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_muted.py:118:25",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_muted.py:119:8",
    "node": "Assign",
    "rule": "py-assign-target",
@@ -151,12 +133,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_muted.py:129:25",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_muted.py:130:8",
    "node": "Assign",
    "rule": "py-assign-target",
@@ -178,7 +154,7 @@
    "src": "tests/test_muted.py:137:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_muted.py:143:8",
@@ -403,16 +379,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_muted.py:236:35",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_muted.py:237:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_muted.py:239:8",
@@ -529,6 +499,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `store` inferred as `KVStore`"
+  },
+  {
+   "src": "tests/test_muted.py:129:69",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_muted.py:14:20",

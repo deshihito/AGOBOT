@@ -2,8 +2,8 @@
  "source": "tests/test_ai_deepai_code.py",
  "from": "python",
  "to": "rust",
- "total": 807,
- "full": 705,
+ "total": 825,
+ "full": 746,
  "partial": 44,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `importlib.util` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:15:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:36:0",
@@ -31,40 +25,10 @@
    "reason": "method `request` has unannotated parameter `method`"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:90:14",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:91:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:92:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
    "src": "tests/test_ai_deepai_code.py:94:14",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:95:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:96:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
+   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:130:8",
@@ -85,64 +49,28 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:182:14",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:183:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:184:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
    "src": "tests/test_ai_deepai_code.py:186:14",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:187:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:188:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
+   "reason": "unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:213:18",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_ai_deepai_code.py:214:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:223:18",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:224:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:230:8",
@@ -166,7 +94,7 @@
    "src": "tests/test_ai_deepai_code.py:245:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:252:8",
@@ -178,19 +106,13 @@
    "src": "tests/test_ai_deepai_code.py:263:18",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:264:18",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_ai_deepai_code.py:265:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:272:8",
@@ -199,46 +121,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:273:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:274:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:277:18",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_ai_deepai_code.py:278:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:285:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_called` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:292:18",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:293:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:298:8",
@@ -247,46 +139,22 @@
    "reason": "method `assert_not_called` has no rule"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:299:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_called` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:302:18",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_ai_deepai_code.py:303:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:309:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:315:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_called` has no rule"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:321:61",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:322:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:329:8",
@@ -319,16 +187,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:340:61",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_ai_deepai_code.py:345:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:353:8",
@@ -346,7 +208,7 @@
    "src": "tests/test_ai_deepai_code.py:358:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_ai_deepai_code.py:372:8",

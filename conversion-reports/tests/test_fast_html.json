@@ -2,16 +2,10 @@
  "source": "tests/test_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 840,
- "full": 757,
- "partial": 27,
+ "total": 848,
+ "full": 785,
+ "partial": 28,
  "unsupported": [
-  {
-   "src": "tests/test_fast_html.py:17:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_fast_html.py:22:0",
    "node": "Import",
@@ -47,12 +41,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_fast_html_attachment` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_fast_html.py:117:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_fast_html.py:118:8",
@@ -95,36 +83,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_fast_html.py:185:22",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_fast_html.py:187:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `reply` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_fast_html.py:196:24",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_fast_html.py:197:37",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_fast_html.py:198:38",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_fast_html.py:201:0",
@@ -184,13 +142,7 @@
    "src": "tests/test_fast_html.py:286:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_fast_html.py:288:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited` has no rule"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_fast_html.py:290:8",
@@ -199,22 +151,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_fast_html.py:293:27",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_fast_html.py:294:44",
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_fast_html.py:296:44",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_fast_html.py:299:8",
@@ -229,24 +169,6 @@
    "reason": "function `_find_button` has unannotated parameter(s): view"
   },
   {
-   "src": "tests/test_fast_html.py:318:24",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_fast_html.py:319:37",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_fast_html.py:320:37",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_fast_html.py:324:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -259,28 +181,10 @@
    "reason": "method `callback` has no rule"
   },
   {
-   "src": "tests/test_fast_html.py:333:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
    "src": "tests/test_fast_html.py:335:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_fast_html.py:336:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_fast_html.py:340:24",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_fast_html.py:343:14",
@@ -289,46 +193,16 @@
    "reason": "method `callback` has no rule"
   },
   {
-   "src": "tests/test_fast_html.py:344:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_fast_html.py:345:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
    "src": "tests/test_fast_html.py:351:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
   },
   {
-   "src": "tests/test_fast_html.py:352:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
    "src": "tests/test_fast_html.py:353:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_fast_html.py:354:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_fast_html.py:355:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
   },
   {
    "src": "tests/test_fast_html.py:376:8",
@@ -451,6 +325,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_fast_html.py:187:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `reply` inferred as `__XlateMock`"
   },
   {
    "src": "tests/test_fast_html.py:192:0",

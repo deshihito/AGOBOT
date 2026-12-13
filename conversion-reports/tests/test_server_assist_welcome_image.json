@@ -2,16 +2,10 @@
  "source": "tests/test_server_assist_welcome_image.py",
  "from": "python",
  "to": "rust",
- "total": 774,
- "full": 699,
+ "total": 787,
+ "full": 725,
  "partial": 38,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_welcome_image.py:11:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_server_assist_welcome_image.py:21:0",
    "node": "Import",
@@ -19,34 +13,10 @@
    "reason": "project import `tests.test_server_assist` has unresolved symbol(s): FakeMember"
   },
   {
-   "src": "tests/test_server_assist_welcome_image.py:27:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:33:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:59:61",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_server_assist_welcome_image.py:62:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_server_assist_welcome_image.py:65:8",
@@ -65,12 +35,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:75:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_server_assist_welcome_image.py:107:8",
@@ -127,18 +91,6 @@
    "reason": "return type of `_app_command_channel` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_server_assist_welcome_image.py:195:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:201:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
    "src": "tests/test_server_assist_welcome_image.py:203:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -163,18 +115,6 @@
    "reason": "method `callback` has no rule"
   },
   {
-   "src": "tests/test_server_assist_welcome_image.py:234:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:235:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_welcome_image.py:242:14",
    "node": "MethodCall",
    "rule": null,
@@ -187,12 +127,6 @@
    "reason": "method `callback` has no rule"
   },
   {
-   "src": "tests/test_server_assist_welcome_image.py:256:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_welcome_image.py:257:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -203,18 +137,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:274:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:280:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
   },
   {
    "src": "tests/test_server_assist_welcome_image.py:290:8",

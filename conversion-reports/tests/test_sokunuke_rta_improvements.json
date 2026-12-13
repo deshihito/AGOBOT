@@ -2,16 +2,10 @@
  "source": "tests/test_sokunuke_rta_improvements.py",
  "from": "python",
  "to": "rust",
- "total": 1313,
- "full": 1100,
+ "total": 1319,
+ "full": 1125,
  "partial": 104,
  "unsupported": [
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:16:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:25:0",
    "node": "Import",
@@ -77,12 +71,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_global_worst_records` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:127:50",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:136:18",
@@ -175,12 +163,6 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:176:56",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:181:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -259,12 +241,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:235:24",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:236:15",
    "node": "Call",
    "rule": null,
@@ -289,12 +265,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:254:35",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:257:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -313,22 +283,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:267:35",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:270:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:277:8",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "from unittest import mock is unsupported"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:279:8",
@@ -337,40 +295,16 @@
    "reason": "project import `cogs.general` has unresolved symbol(s): GeneralCog"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:286:24",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:287:14",
    "node": "Call",
    "rule": null,
    "reason": "attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:295:29",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:296:22",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:297:48",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:298:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:304:8",
@@ -457,18 +391,6 @@
    "reason": "unknown function `_resolve_notify_channel` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:365:49",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:367:25",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:376:8",
    "node": "Assign",
    "rule": "py-assign-target",
@@ -503,24 +425,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:398:40",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:398:66",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:399:31",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:403:4",
@@ -613,12 +517,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:480:56",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:484:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -631,12 +529,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:492:56",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:495:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -647,12 +539,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:515:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:527:8",

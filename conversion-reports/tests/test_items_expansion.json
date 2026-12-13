@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 1738,
- "full": 1615,
+ "full": 1616,
  "partial": 93,
  "unsupported": [
-  {
-   "src": "tests/test_items_expansion.py:19:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "from unittest import mock is unsupported"
-  },
   {
    "src": "tests/test_items_expansion.py:30:0",
    "node": "Import",
@@ -142,7 +136,7 @@
    "src": "tests/test_items_expansion.py:363:12",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_items_expansion.py:398:4",
@@ -166,7 +160,7 @@
    "src": "tests/test_items_expansion.py:638:12",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_items_expansion.py:642:12",

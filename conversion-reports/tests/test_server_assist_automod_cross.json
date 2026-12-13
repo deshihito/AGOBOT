@@ -2,22 +2,10 @@
  "source": "tests/test_server_assist_automod_cross.py",
  "from": "python",
  "to": "rust",
- "total": 454,
- "full": 432,
+ "total": 456,
+ "full": 436,
  "partial": 17,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_automod_cross.py:24:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_automod_cross.py:29:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
   {
    "src": "tests/test_server_assist_automod_cross.py:50:8",
    "node": "Call",

@@ -2,22 +2,10 @@
  "source": "tests/test_sokunuke_global_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 344,
+ "total": 340,
  "full": 296,
  "partial": 27,
  "unsupported": [
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:14:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "from unittest import mock is unsupported"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:15:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_sokunuke_global_ranking.py:25:0",
    "node": "Import",
@@ -70,13 +58,7 @@
    "src": "tests/test_sokunuke_global_ranking.py:105:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:108:46",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "addCleanup setattr on a non-mock target is unsupported"
   },
   {
    "src": "tests/test_sokunuke_global_ranking.py:114:8",
@@ -101,12 +83,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:122:46",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_sokunuke_global_ranking.py:127:8",

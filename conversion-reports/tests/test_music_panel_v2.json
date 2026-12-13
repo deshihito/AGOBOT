@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 483,
- "full": 400,
+ "full": 404,
  "partial": 29,
  "unsupported": [
-  {
-   "src": "tests/test_music_panel_v2.py:8:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_music_panel_v2.py:10:0",
    "node": "Import",
@@ -175,22 +169,10 @@
    "reason": "inheritance from PanelMixin is not supported in v1"
   },
   {
-   "src": "tests/test_music_panel_v2.py:163:15",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_music_panel_v2.py:164:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:167:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_music_panel_v2.py:168:8",
@@ -229,16 +211,10 @@
    "reason": "inheritance from PanelMixin is not supported in v1"
   },
   {
-   "src": "tests/test_music_panel_v2.py:205:15",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_music_panel_v2.py:206:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_music_panel_v2.py:212:8",

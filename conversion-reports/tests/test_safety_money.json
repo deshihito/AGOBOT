@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 1128,
- "full": 1011,
+ "full": 1012,
  "partial": 66,
  "unsupported": [
-  {
-   "src": "tests/test_safety_money.py:21:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "from unittest import mock is unsupported"
-  },
   {
    "src": "tests/test_safety_money.py:25:0",
    "node": "Import",
@@ -112,7 +106,7 @@
    "src": "tests/test_safety_money.py:269:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_safety_money.py:276:8",
@@ -130,7 +124,7 @@
    "src": "tests/test_safety_money.py:288:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_safety_money.py:294:8",
@@ -244,7 +238,7 @@
    "src": "tests/test_safety_money.py:452:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (interaction, kwargs, modal, args, cog) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (args, modal, interaction, cog, kwargs) escape into enclosing scope"
   },
   {
    "src": "tests/test_safety_money.py:468:8",
@@ -268,7 +262,7 @@
    "src": "tests/test_safety_money.py:492:12",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_safety_money.py:497:12",
@@ -298,7 +292,7 @@
    "src": "tests/test_safety_money.py:513:12",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_safety_money.py:517:12",

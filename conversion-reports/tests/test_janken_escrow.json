@@ -2,8 +2,8 @@
  "source": "tests/test_janken_escrow.py",
  "from": "python",
  "to": "rust",
- "total": 427,
- "full": 409,
+ "total": 429,
+ "full": 412,
  "partial": 13,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `_change_balance` has unannotated parameter `user_id`"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:45:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
   },
   {
    "src": "tests/test_janken_escrow.py:56:4",

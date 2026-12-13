@@ -2,16 +2,10 @@
  "source": "tests/test_silent_except_logging.py",
  "from": "python",
  "to": "rust",
- "total": 654,
- "full": 530,
- "partial": 59,
+ "total": 681,
+ "full": 577,
+ "partial": 60,
  "unsupported": [
-  {
-   "src": "tests/test_silent_except_logging.py:9:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_silent_except_logging.py:11:0",
    "node": "Import",
@@ -25,16 +19,10 @@
    "reason": "return type of `_http_exception` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_silent_except_logging.py:37:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_broken_db` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_silent_except_logging.py:43:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_silent_except_logging.py:46:8",
@@ -46,25 +34,19 @@
    "src": "tests/test_silent_except_logging.py:50:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_silent_except_logging.py:56:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_silent_except_logging.py:59:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:68:23",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_silent_except_logging.py:74:8",
@@ -77,12 +59,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:85:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_silent_except_logging.py:87:8",
@@ -106,13 +82,13 @@
    "src": "tests/test_silent_except_logging.py:99:23",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_silent_except_logging.py:103:25",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_silent_except_logging.py:105:8",
@@ -133,28 +109,10 @@
    "reason": "method `__new__` has no rule"
   },
   {
-   "src": "tests/test_silent_except_logging.py:117:15",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:128:22",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:129:25",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_silent_except_logging.py:132:8",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.assertLogs` (failed, affected, skipped) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.assertLogs` (skipped, failed, affected) escape into enclosing scope"
   },
   {
    "src": "tests/test_silent_except_logging.py:136:8",
@@ -166,25 +124,13 @@
    "src": "tests/test_silent_except_logging.py:146:29",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:148:29",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:150:48",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_silent_except_logging.py:152:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_silent_except_logging.py:155:8",
@@ -202,25 +148,13 @@
    "src": "tests/test_silent_except_logging.py:164:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_silent_except_logging.py:170:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:187:19",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:198:52",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_silent_except_logging.py:200:8",
@@ -235,34 +169,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_silent_except_logging.py:216:37",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_silent_except_logging.py:218:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `MuteSettingView` has no rule"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:221:28",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:224:49",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:226:35",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_silent_except_logging.py:230:18",
@@ -280,7 +190,7 @@
    "src": "tests/test_silent_except_logging.py:273:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_silent_except_logging.py:276:8",
@@ -292,7 +202,7 @@
    "src": "tests/test_silent_except_logging.py:291:12",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_silent_except_logging.py:294:8",
@@ -304,13 +214,7 @@
    "src": "tests/test_silent_except_logging.py:305:43",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:320:17",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_silent_except_logging.py:322:16",
@@ -325,24 +229,6 @@
    "reason": "method `__new__` has no rule"
   },
   {
-   "src": "tests/test_silent_except_logging.py:335:21",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:337:25",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:338:18",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_silent_except_logging.py:341:18",
    "node": "MethodCall",
    "rule": null,
@@ -352,13 +238,13 @@
    "src": "tests/test_silent_except_logging.py:350:8",
    "node": "With",
    "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_silent_except_logging.py:364:21",
    "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+   "reason": "unittest.mock.AsyncMock side_effect= value type cannot be proven"
   },
   {
    "src": "tests/test_silent_except_logging.py:368:45",
@@ -371,18 +257,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `__new__` has no rule"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:378:27",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:379:17",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_silent_except_logging.py:384:18",
@@ -403,6 +277,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:37:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_broken_db` inferred as `__XlateMock`"
   },
   {
    "src": "tests/test_silent_except_logging.py:67:15",

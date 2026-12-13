@@ -2,16 +2,10 @@
  "source": "tests/test_disboard_rta.py",
  "from": "python",
  "to": "rust",
- "total": 173,
- "full": 116,
+ "total": 174,
+ "full": 122,
  "partial": 12,
  "unsupported": [
-  {
-   "src": "tests/test_disboard_rta.py:5:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_disboard_rta.py:7:0",
    "node": "Import",
@@ -215,30 +209,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `BumpRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_disboard_rta.py:134:26",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_disboard_rta.py:135:32",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_disboard_rta.py:136:32",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_disboard_rta.py:137:31",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_disboard_rta.py:138:8",

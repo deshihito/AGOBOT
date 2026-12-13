@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 723,
- "full": 602,
+ "full": 607,
  "partial": 32,
  "unsupported": [
-  {
-   "src": "tests/test_errorhandler.py:9:0",
-   "node": "Import",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
   {
    "src": "tests/test_errorhandler.py:15:0",
    "node": "Import",
@@ -181,12 +175,6 @@
    "reason": "method `CommandInvokeError` has no rule"
   },
   {
-   "src": "tests/test_errorhandler.py:101:69",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_errorhandler.py:101:82",
    "node": "Call",
    "rule": null,
@@ -209,12 +197,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `not_found` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_errorhandler.py:112:50",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_errorhandler.py:112:63",
@@ -415,12 +397,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_errorhandler.py:207:97",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
    "src": "tests/test_errorhandler.py:207:110",
    "node": "Call",
    "rule": null,
@@ -455,12 +431,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_Resp` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_errorhandler.py:217:48",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_errorhandler.py:217:16",
