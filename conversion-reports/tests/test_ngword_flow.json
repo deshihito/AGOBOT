@@ -2,8 +2,8 @@
  "source": "tests/test_ngword_flow.py",
  "from": "python",
  "to": "rust",
- "total": 121,
- "full": 105,
+ "total": 133,
+ "full": 118,
  "partial": 5,
  "unsupported": [
   {
@@ -62,12 +62,6 @@
   },
   {
    "src": "tests/test_ngword_flow.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ngword_flow.py:80:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

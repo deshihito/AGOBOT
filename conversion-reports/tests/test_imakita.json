@@ -2,8 +2,8 @@
  "source": "tests/test_imakita.py",
  "from": "python",
  "to": "rust",
- "total": 337,
- "full": 305,
+ "total": 369,
+ "full": 345,
  "partial": 12,
  "unsupported": [
   {
@@ -43,64 +43,16 @@
    "reason": "method `completion` has unannotated parameter `text`"
   },
   {
-   "src": "tests/test_imakita.py:56:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_imakita.py:57:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_imakita.py:58:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_imakita.py:60:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_imakita.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_imakita.py:62:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_imakita.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_imakita.py:69:43",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_imakita.py:76:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_imakita.py:80:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (client, _, cog, trigger, response, error) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (cog, error, _, trigger, response, client) escape into enclosing scope"
   },
   {
    "src": "tests/test_imakita.py:125:8",

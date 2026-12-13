@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_v2.py",
  "from": "python",
  "to": "rust",
- "total": 248,
- "full": 210,
+ "total": 259,
+ "full": 225,
  "partial": 15,
  "unsupported": [
   {
@@ -85,24 +85,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_v2.py:115:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:116:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:117:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_jinrou_v2.py:118:19",
    "node": "MethodCall",
    "rule": null,
@@ -137,12 +119,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:134:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

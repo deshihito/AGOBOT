@@ -917,6 +917,12 @@ enum __XlatePyVal {
     Dict(Vec<(__XlatePyVal, __XlatePyVal)>),
     Path(String),
     Repr(String, String),
+    // Modelled object value (batch27): repr, Python type name,
+    // attribute fields, and base type names for isinstance.
+    // Attribute reads on a value recovered from a mock call
+    // (kwargs["embed"].description) resolve against the fields
+    // captured when the argument was recorded.
+    Object(String, String, Vec<(String, __XlatePyVal)>, Vec<String>),
 }
 #[allow(dead_code)]
 enum __XlateCleanup {
@@ -1167,6 +1173,7 @@ fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
         ),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
+        __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
     }
 }
 fn __xlate_py_str(__v: &__XlatePyVal) -> String {
@@ -1190,6 +1197,7 @@ fn __xlate_py_type_name(__v: &__XlatePyVal) -> String {
         __XlatePyVal::Dict(_) => "dict".to_string(),
         __XlatePyVal::Path(_) => "PosixPath".to_string(),
         __XlatePyVal::Repr(_, __t) => __t.clone(),
+        __XlatePyVal::Object(_, __t, _, _) => __t.clone(),
     }
 }
 fn __xlate_py_num(__v: &__XlatePyVal) -> Option<f64> {
@@ -1261,6 +1269,9 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
         (Repr(__x, _), Repr(__y, _)) => __x == __y,
+        (Object(__x, _, _, _), Object(__y, _, _, _)) => __x == __y,
+        (Object(__x, _, _, _), Repr(__y, _)) => __x == __y,
+        (Repr(__x, _), Object(__y, _, _, _)) => __x == __y,
         _ => __xlate_py_num_cmp(__a, __b) == Some(std::cmp::Ordering::Equal),
     }
 }
@@ -1277,6 +1288,42 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         }
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
+        __XlatePyVal::Object(_, __t, __fields, _) => {
+            // discord.py flag objects are bool(value); an Embed
+            // is truthy exactly when it carries any content
+            // (oracle-measured, discord.py 2.7.1).
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            match __t.as_str() {
+                "Permissions" | "Intents" | "MessageFlags" => {
+                    matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
+                }
+                "Embed" => {
+                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __proxy_set = |__n: &str| match __field(__n) {
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
+                            .iter()
+                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        _ => false,
+                    };
+                    __set("title")
+                        || __set("description")
+                        || __set("url")
+                        || __set("color")
+                        || __set("timestamp")
+                        || __proxy_set("footer")
+                        || __proxy_set("image")
+                        || __proxy_set("thumbnail")
+                        || __proxy_set("author")
+                        || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
+                }
+                _ => true,
+            }
+        }
     }
 }
 fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
@@ -2034,11 +2081,18 @@ fn __xlate_assert_is_instance(
     __msg: Option<String>,
 ) {
     let __actual = __xlate_py_type_name(&__v);
+    let __bases: Vec<String> = match &__v {
+        __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
+        _ => Vec::new(),
+    };
     let __matches = |__expected: &str| -> bool {
         if __expected == "object" {
             return true;
         }
         if __expected == __actual {
+            return true;
+        }
+        if __bases.iter().any(|__b| __b == __expected) {
             return true;
         }
         match (__actual.as_str(), __expected) {
@@ -3931,7 +3985,13 @@ impl AdsStateMixin {
         self.addCleanup(self._restore);
     }
     pub fn _restore(&self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_ads_partner_serving.py:77:8)
+        let __unpack_0 = self._old;
+        ads._slot_counter = __unpack_0.0;
+        ads._house_counter = __unpack_0.1;
+        ads._partner_counter = __unpack_0.2;
+        ads._partner_creatives = __unpack_0.3;
+        ads._partner_loaded_at = __unpack_0.4;
+        ads._kv_factory = __unpack_0.5;
     }
 }
 
@@ -4054,8 +4114,27 @@ impl RecordFilterTest {
                         .collect(),
                     )))
                     .iter()
-                    .map(|__pyv_1| {
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_1)), "Creative".to_string())
+                    .map(|__pyv_3| {
+                        let __pyo_4 = (__pyv_3);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_4),
+                            "Creative".to_string(),
+                            vec![
+                                (
+                                    "name".to_string(),
+                                    __XlatePyVal::Str((&__pyo_4.name).to_string()),
+                                ),
+                                (
+                                    "text".to_string(),
+                                    __XlatePyVal::Str((&__pyo_4.text).to_string()),
+                                ),
+                                (
+                                    "url".to_string(),
+                                    __XlatePyVal::Str((&__pyo_4.url).to_string()),
+                                ),
+                            ],
+                            vec!["Creative".to_string()],
+                        )
                     })
                     .collect(),
                 ),
@@ -4158,8 +4237,27 @@ impl RecordFilterTest {
                     .collect(),
                 )))
                 .iter()
-                .map(|__pyv_3| {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_3)), "Creative".to_string())
+                .map(|__pyv_7| {
+                    let __pyo_8 = (__pyv_7);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_8),
+                        "Creative".to_string(),
+                        vec![
+                            (
+                                "name".to_string(),
+                                __XlatePyVal::Str((&__pyo_8.name).to_string()),
+                            ),
+                            (
+                                "text".to_string(),
+                                __XlatePyVal::Str((&__pyo_8.text).to_string()),
+                            ),
+                            (
+                                "url".to_string(),
+                                __XlatePyVal::Str((&__pyo_8.url).to_string()),
+                            ),
+                        ],
+                        vec!["Creative".to_string()],
+                    )
                 })
                 .collect(),
             ),
@@ -4178,8 +4276,27 @@ impl RecordFilterTest {
                     serde_json::Value::Object(vec![].into_iter().collect()),
                 ))
                 .iter()
-                .map(|__pyv_5| {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_5)), "Creative".to_string())
+                .map(|__pyv_11| {
+                    let __pyo_12 = (__pyv_11);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_12),
+                        "Creative".to_string(),
+                        vec![
+                            (
+                                "name".to_string(),
+                                __XlatePyVal::Str((&__pyo_12.name).to_string()),
+                            ),
+                            (
+                                "text".to_string(),
+                                __XlatePyVal::Str((&__pyo_12.text).to_string()),
+                            ),
+                            (
+                                "url".to_string(),
+                                __XlatePyVal::Str((&__pyo_12.url).to_string()),
+                            ),
+                        ],
+                        vec!["Creative".to_string()],
+                    )
                 })
                 .collect(),
             ),
@@ -4279,7 +4396,7 @@ impl RecordFilterTest {
                     .map(|c| ((*c).text).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                .map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -4397,9 +4514,28 @@ impl DistributionTest {
             __XlatePyVal::List(
                 (picks)
                     .iter()
-                    .map(|__pyv_10| match (__pyv_10) {
-                        Some(__pyv_11) => {
-                            __XlatePyVal::Repr(format!("{:?}", (__pyv_11)), "Creative".to_string())
+                    .map(|__pyv_18| match (__pyv_18) {
+                        Some(__pyv_19) => {
+                            let __pyo_20 = (__pyv_19);
+                            __XlatePyVal::Object(
+                                format!("{:?}", __pyo_20),
+                                "Creative".to_string(),
+                                vec![
+                                    (
+                                        "name".to_string(),
+                                        __XlatePyVal::Str((&__pyo_20.name).to_string()),
+                                    ),
+                                    (
+                                        "text".to_string(),
+                                        __XlatePyVal::Str((&__pyo_20.text).to_string()),
+                                    ),
+                                    (
+                                        "url".to_string(),
+                                        __XlatePyVal::Str((&__pyo_20.url).to_string()),
+                                    ),
+                                ],
+                                vec!["Creative".to_string()],
+                            )
                         }
                         None => __XlatePyVal::Null,
                     })
@@ -4408,8 +4544,27 @@ impl DistributionTest {
             __xlate_py_list_of(__XlatePyVal::List(
                 (ads.CREATIVES)
                     .iter()
-                    .map(|__pyv_14| {
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_14)), "Creative".to_string())
+                    .map(|__pyv_25| {
+                        let __pyo_26 = (__pyv_25);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_26),
+                            "Creative".to_string(),
+                            vec![
+                                (
+                                    "name".to_string(),
+                                    __XlatePyVal::Str((&__pyo_26.name).to_string()),
+                                ),
+                                (
+                                    "text".to_string(),
+                                    __XlatePyVal::Str((&__pyo_26.text).to_string()),
+                                ),
+                                (
+                                    "url".to_string(),
+                                    __XlatePyVal::Str((&__pyo_26.url).to_string()),
+                                ),
+                            ],
+                            vec!["Creative".to_string()],
+                        )
                     })
                     .collect(),
             )),
@@ -4513,13 +4668,13 @@ impl DistributionTest {
             .push(__XlateCleanup::Named("_restore".to_string()));
     }
     pub fn _restore(&mut self) {
-        let __unpack_15 = self._old;
-        ads._slot_counter = __unpack_15.0;
-        ads._house_counter = __unpack_15.1;
-        ads._partner_counter = __unpack_15.2;
-        ads._partner_creatives = __unpack_15.3;
-        ads._partner_loaded_at = __unpack_15.4;
-        ads._kv_factory = __unpack_15.5;
+        let __unpack_27 = self._old;
+        ads._slot_counter = __unpack_27.0;
+        ads._house_counter = __unpack_27.1;
+        ads._partner_counter = __unpack_27.2;
+        ads._partner_creatives = __unpack_27.3;
+        ads._partner_loaded_at = __unpack_27.4;
+        ads._kv_factory = __unpack_27.5;
     }
 }
 
@@ -4846,7 +5001,7 @@ impl RefreshTest {
                     .map(|c| ((*c).text).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
+                .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("keep").to_string())]),
@@ -4867,8 +5022,27 @@ impl RefreshTest {
             __XlatePyVal::List(
                 (loaded)
                     .iter()
-                    .map(|__pyv_19| {
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_19)), "Creative".to_string())
+                    .map(|__pyv_32| {
+                        let __pyo_33 = (__pyv_32);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_33),
+                            "Creative".to_string(),
+                            vec![
+                                (
+                                    "name".to_string(),
+                                    __XlatePyVal::Str((&__pyo_33.name).to_string()),
+                                ),
+                                (
+                                    "text".to_string(),
+                                    __XlatePyVal::Str((&__pyo_33.text).to_string()),
+                                ),
+                                (
+                                    "url".to_string(),
+                                    __XlatePyVal::Str((&__pyo_33.url).to_string()),
+                                ),
+                            ],
+                            vec!["Creative".to_string()],
+                        )
                     })
                     .collect(),
             ),
@@ -4878,16 +5052,54 @@ impl RefreshTest {
         );
         __xlate_assert_in(
             match &(crate::core::ads::pick_creative()) {
-                Some(__pyv_21) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_21)), "Creative".to_string())
+                Some(__pyv_36) => {
+                    let __pyo_37 = (__pyv_36);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_37),
+                        "Creative".to_string(),
+                        vec![
+                            (
+                                "name".to_string(),
+                                __XlatePyVal::Str((&__pyo_37.name).to_string()),
+                            ),
+                            (
+                                "text".to_string(),
+                                __XlatePyVal::Str((&__pyo_37.text).to_string()),
+                            ),
+                            (
+                                "url".to_string(),
+                                __XlatePyVal::Str((&__pyo_37.url).to_string()),
+                            ),
+                        ],
+                        vec!["Creative".to_string()],
+                    )
                 }
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::List(
                 (ads.CREATIVES)
                     .iter()
-                    .map(|__pyv_23| {
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_23)), "Creative".to_string())
+                    .map(|__pyv_40| {
+                        let __pyo_41 = (__pyv_40);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_41),
+                            "Creative".to_string(),
+                            vec![
+                                (
+                                    "name".to_string(),
+                                    __XlatePyVal::Str((&__pyo_41.name).to_string()),
+                                ),
+                                (
+                                    "text".to_string(),
+                                    __XlatePyVal::Str((&__pyo_41.text).to_string()),
+                                ),
+                                (
+                                    "url".to_string(),
+                                    __XlatePyVal::Str((&__pyo_41.url).to_string()),
+                                ),
+                            ],
+                            vec!["Creative".to_string()],
+                        )
                     })
                     .collect(),
             ),
@@ -4980,13 +5192,13 @@ impl RefreshTest {
             .push(__XlateCleanup::Named("_restore".to_string()));
     }
     pub fn _restore(&mut self) {
-        let __unpack_24 = self._old;
-        ads._slot_counter = __unpack_24.0;
-        ads._house_counter = __unpack_24.1;
-        ads._partner_counter = __unpack_24.2;
-        ads._partner_creatives = __unpack_24.3;
-        ads._partner_loaded_at = __unpack_24.4;
-        ads._kv_factory = __unpack_24.5;
+        let __unpack_42 = self._old;
+        ads._slot_counter = __unpack_42.0;
+        ads._house_counter = __unpack_42.1;
+        ads._partner_counter = __unpack_42.2;
+        ads._partner_creatives = __unpack_42.3;
+        ads._partner_loaded_at = __unpack_42.4;
+        ads._kv_factory = __unpack_42.5;
     }
 }
 

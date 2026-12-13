@@ -3729,7 +3729,7 @@ impl Majority {
                 break;
             }
             let mut number = session.index + 1;
-            let mut view = AnswerPanel::new(self, session, format!("第{}ラウンド / {}", number, ROUNDS), format!("お題: **{}**\n「答えを出す」ボタンから、みんなが書きそうな答えを1つ出してください（{}秒）。", topic, ANSWER_SECONDS));
+            let mut view = AnswerPanel::new(self, session, format!("第{}ラウンド / {}", number, ROUNDS), format!("お題: **{}**\n「答えを出す」ボタンから、みんなが書きそうな答えを1つ出してください（{}秒）。", __str_of(&topic.clone().unwrap()), ANSWER_SECONDS));
             (crate::core::game::hub::game_panels::replace(
                 channel,
                 "party".to_string(),

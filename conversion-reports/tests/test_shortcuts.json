@@ -2,8 +2,8 @@
  "source": "tests/test_shortcuts.py",
  "from": "python",
  "to": "rust",
- "total": 503,
- "full": 440,
+ "total": 509,
+ "full": 447,
  "partial": 32,
  "unsupported": [
   {
@@ -68,12 +68,6 @@
   },
   {
    "src": "tests/test_shortcuts.py:63:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shortcuts.py:73:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

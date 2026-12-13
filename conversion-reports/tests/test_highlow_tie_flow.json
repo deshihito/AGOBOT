@@ -2,8 +2,8 @@
  "source": "tests/test_highlow_tie_flow.py",
  "from": "python",
  "to": "rust",
- "total": 233,
- "full": 216,
+ "total": 245,
+ "full": 232,
  "partial": 7,
  "unsupported": [
   {
@@ -15,26 +15,14 @@
   {
    "src": "tests/test_highlow_tie_flow.py:36:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:39:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_highlow_tie_flow.py:53:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:54:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_highlow_tie_flow.py:57:14",
@@ -49,22 +37,10 @@
    "reason": "method `callback` has no rule"
   },
   {
-   "src": "tests/test_highlow_tie_flow.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_highlow_tie_flow.py:70:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `on_timeout` has no rule"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:72:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

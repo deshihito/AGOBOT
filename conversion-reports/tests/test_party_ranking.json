@@ -2,8 +2,8 @@
  "source": "tests/test_party_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 288,
- "full": 268,
+ "total": 336,
+ "full": 321,
  "partial": 6,
  "unsupported": [
   {
@@ -17,30 +17,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `table` has unannotated parameter `name`"
-  },
-  {
-   "src": "tests/test_party_ranking.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_party_ranking.py:88:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_party_ranking.py:101:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_party_ranking.py:102:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_party_ranking.py:119:8",
@@ -62,12 +38,6 @@
   },
   {
    "src": "tests/test_party_ranking.py:123:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_party_ranking.py:126:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -2,16 +2,10 @@
  "source": "tests/test_embeds_and_shortcut_guard.py",
  "from": "python",
  "to": "rust",
- "total": 192,
- "full": 157,
+ "total": 210,
+ "full": 178,
  "partial": 12,
  "unsupported": [
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:15:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_embeds_and_shortcut_guard.py:19:8",
    "node": "Import",
@@ -37,19 +31,7 @@
    "reason": "project import `core.vc.voicechanger.entry` has unresolved symbol(s): we"
   },
   {
-   "src": "tests/test_embeds_and_shortcut_guard.py:25:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_embeds_and_shortcut_guard.py:26:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:27:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

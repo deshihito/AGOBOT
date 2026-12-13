@@ -2,16 +2,10 @@
  "source": "core/game/quiz/quiz_game.py",
  "from": "python",
  "to": "rust",
- "total": 116,
- "full": 108,
- "partial": 3,
+ "total": 136,
+ "full": 128,
+ "partial": 4,
  "unsupported": [
-  {
-   "src": "core/game/quiz/quiz_game.py:45:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `next_question` cannot be determined uniquely from its return statements"
-  },
   {
    "src": "core/game/quiz/quiz_game.py:53:4",
    "node": "Function",
@@ -55,6 +49,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:45:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `next_question` inferred as `Option<Value>`"
   }
  ],
  "llm_filled": 0,

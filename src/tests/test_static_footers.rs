@@ -159,6 +159,326 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateColor {
+    value: i64,
+}
+impl __XlateColor {
+    fn new(value: i64) -> Self {
+        Self { value }
+    }
+    fn from_rgb(r: i64, g: i64, b: i64) -> Self {
+        Self {
+            value: (r << 16) + (g << 8) + b,
+        }
+    }
+    fn teal() -> Self {
+        Self::new(0x1abc9c)
+    }
+    fn dark_teal() -> Self {
+        Self::new(0x11806a)
+    }
+    fn green() -> Self {
+        Self::new(0x2ecc71)
+    }
+    fn dark_green() -> Self {
+        Self::new(0x1f8b4c)
+    }
+    fn blue() -> Self {
+        Self::new(0x3498db)
+    }
+    fn dark_blue() -> Self {
+        Self::new(0x206694)
+    }
+    fn purple() -> Self {
+        Self::new(0x9b59b6)
+    }
+    fn dark_purple() -> Self {
+        Self::new(0x71368a)
+    }
+    fn magenta() -> Self {
+        Self::new(0xe91e63)
+    }
+    fn dark_magenta() -> Self {
+        Self::new(0xad1457)
+    }
+    fn gold() -> Self {
+        Self::new(0xf1c40f)
+    }
+    fn dark_gold() -> Self {
+        Self::new(0xc27c0e)
+    }
+    fn orange() -> Self {
+        Self::new(0xe67e22)
+    }
+    fn dark_orange() -> Self {
+        Self::new(0xa84300)
+    }
+    fn red() -> Self {
+        Self::new(0xe74c3c)
+    }
+    fn dark_red() -> Self {
+        Self::new(0x992d22)
+    }
+    fn lighter_grey() -> Self {
+        Self::new(0x95a5a6)
+    }
+    fn dark_grey() -> Self {
+        Self::new(0x607d8b)
+    }
+    fn light_grey() -> Self {
+        Self::new(0x979c9f)
+    }
+    fn darker_grey() -> Self {
+        Self::new(0x546e7a)
+    }
+    fn og_blurple() -> Self {
+        Self::new(0x7289da)
+    }
+    fn blurple() -> Self {
+        Self::new(0x5865f2)
+    }
+    fn greyple() -> Self {
+        Self::new(0x99aab5)
+    }
+    fn dark_theme() -> Self {
+        Self::new(0x1a1a1e)
+    }
+    fn fuchsia() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn yellow() -> Self {
+        Self::new(0xfee75c)
+    }
+    fn brand_green() -> Self {
+        Self::new(0x57f287)
+    }
+    fn brand_red() -> Self {
+        Self::new(0xed4245)
+    }
+    fn pink() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn default() -> Self {
+        Self::new(0)
+    }
+    fn random() -> Self {
+        Self::new(0)
+    }
+}
+impl std::fmt::Display for __XlateColor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "#{:06x}", self.value)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateEmbed {
+    title: Option<String>,
+    description: Option<String>,
+    url: Option<String>,
+    color: Option<i64>,
+    timestamp: Option<String>,
+    footer: Option<serde_json::Value>,
+    image: Option<serde_json::Value>,
+    thumbnail: Option<serde_json::Value>,
+    author: Option<serde_json::Value>,
+    fields: Vec<serde_json::Value>,
+}
+impl __XlateEmbed {
+    fn new(
+        title: Option<String>,
+        description: Option<String>,
+        url: Option<String>,
+        color: Option<i64>,
+        timestamp: Option<String>,
+    ) -> Self {
+        Self {
+            title,
+            description,
+            url,
+            color,
+            timestamp,
+            footer: None,
+            image: None,
+            thumbnail: None,
+            author: None,
+            fields: Vec::new(),
+        }
+    }
+    fn add_field(&mut self, name: String, value: String, inline: bool) -> Self {
+        self.fields
+            .push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
+        self.clone()
+    }
+    fn insert_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index).max(0) as usize
+        } else {
+            (index as usize).min(self.fields.len())
+        };
+        self.fields.insert(
+            i,
+            serde_json::json!({ "inline": inline, "name": name, "value": value }),
+        );
+        self.clone()
+    }
+    fn set_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        self.fields[i] = serde_json::json!({ "inline": inline, "name": name, "value": value });
+        self.clone()
+    }
+    fn remove_field(&mut self, index: i64) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        if i < self.fields.len() {
+            self.fields.remove(i);
+        }
+        self.clone()
+    }
+    fn clear_fields(&mut self) -> Self {
+        self.fields.clear();
+        self.clone()
+    }
+    fn set_footer(&mut self, text: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        if let Some(t) = text {
+            m.insert("text".to_string(), serde_json::Value::String(t));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.footer = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn set_image(&mut self, url: String) -> Self {
+        self.image = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_thumbnail(&mut self, url: String) -> Self {
+        self.thumbnail = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_author(&mut self, name: String, url: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        m.insert("name".to_string(), serde_json::Value::String(name));
+        if let Some(u) = url {
+            m.insert("url".to_string(), serde_json::Value::String(u));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.author = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        if let Some(v) = &self.footer {
+            m.insert("footer".to_string(), v.clone());
+        }
+        if let Some(v) = &self.image {
+            m.insert("image".to_string(), v.clone());
+        }
+        if let Some(v) = &self.thumbnail {
+            m.insert("thumbnail".to_string(), v.clone());
+        }
+        if let Some(v) = &self.author {
+            m.insert("author".to_string(), v.clone());
+        }
+        if !self.fields.is_empty() {
+            m.insert(
+                "fields".to_string(),
+                serde_json::Value::Array(self.fields.clone()),
+            );
+        }
+        m.insert("flags".to_string(), serde_json::json!(0));
+        if let Some(c) = self.color {
+            m.insert("color".to_string(), serde_json::json!(c));
+        }
+        if let Some(t) = &self.timestamp {
+            m.insert(
+                "timestamp".to_string(),
+                serde_json::Value::String(t.clone()),
+            );
+        }
+        m.insert(
+            "type".to_string(),
+            serde_json::Value::String("rich".to_string()),
+        );
+        if let Some(d) = &self.description {
+            if !d.is_empty() {
+                m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String(d.clone()),
+                );
+            }
+        }
+        if let Some(u) = &self.url {
+            if !u.is_empty() {
+                m.insert("url".to_string(), serde_json::Value::String(u.clone()));
+            }
+        }
+        if let Some(t) = &self.title {
+            if !t.is_empty() {
+                m.insert("title".to_string(), serde_json::Value::String(t.clone()));
+            }
+        }
+        serde_json::Value::Object(m)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateSelectOption {
+    label: String,
+    value: String,
+    description: Option<String>,
+    emoji: Option<serde_json::Value>,
+    default: bool,
+}
+impl __XlateSelectOption {
+    fn new(
+        label: String,
+        value: String,
+        description: Option<String>,
+        emoji: Option<serde_json::Value>,
+        default: bool,
+    ) -> Self {
+        Self {
+            label,
+            value,
+            description,
+            emoji,
+            default,
+        }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        m.insert(
+            "label".to_string(),
+            serde_json::Value::String(self.label.clone()),
+        );
+        m.insert(
+            "value".to_string(),
+            serde_json::Value::String(self.value.clone()),
+        );
+        m.insert("default".to_string(), serde_json::json!(self.default));
+        if let Some(d) = &self.description {
+            m.insert(
+                "description".to_string(),
+                serde_json::Value::String(d.clone()),
+            );
+        }
+        if let Some(e) = &self.emoji {
+            m.insert("emoji".to_string(), e.clone());
+        }
+        serde_json::Value::Object(m)
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -287,6 +607,12 @@ enum __XlatePyVal {
     Dict(Vec<(__XlatePyVal, __XlatePyVal)>),
     Path(String),
     Repr(String, String),
+    // Modelled object value (batch27): repr, Python type name,
+    // attribute fields, and base type names for isinstance.
+    // Attribute reads on a value recovered from a mock call
+    // (kwargs["embed"].description) resolve against the fields
+    // captured when the argument was recorded.
+    Object(String, String, Vec<(String, __XlatePyVal)>, Vec<String>),
 }
 #[allow(dead_code)]
 enum __XlateCleanup {
@@ -537,6 +863,7 @@ fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
         ),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
+        __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
     }
 }
 fn __xlate_py_str(__v: &__XlatePyVal) -> String {
@@ -560,6 +887,7 @@ fn __xlate_py_type_name(__v: &__XlatePyVal) -> String {
         __XlatePyVal::Dict(_) => "dict".to_string(),
         __XlatePyVal::Path(_) => "PosixPath".to_string(),
         __XlatePyVal::Repr(_, __t) => __t.clone(),
+        __XlatePyVal::Object(_, __t, _, _) => __t.clone(),
     }
 }
 fn __xlate_py_num(__v: &__XlatePyVal) -> Option<f64> {
@@ -631,6 +959,9 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
         (Repr(__x, _), Repr(__y, _)) => __x == __y,
+        (Object(__x, _, _, _), Object(__y, _, _, _)) => __x == __y,
+        (Object(__x, _, _, _), Repr(__y, _)) => __x == __y,
+        (Repr(__x, _), Object(__y, _, _, _)) => __x == __y,
         _ => __xlate_py_num_cmp(__a, __b) == Some(std::cmp::Ordering::Equal),
     }
 }
@@ -647,6 +978,42 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         }
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
+        __XlatePyVal::Object(_, __t, __fields, _) => {
+            // discord.py flag objects are bool(value); an Embed
+            // is truthy exactly when it carries any content
+            // (oracle-measured, discord.py 2.7.1).
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            match __t.as_str() {
+                "Permissions" | "Intents" | "MessageFlags" => {
+                    matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
+                }
+                "Embed" => {
+                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __proxy_set = |__n: &str| match __field(__n) {
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
+                            .iter()
+                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        _ => false,
+                    };
+                    __set("title")
+                        || __set("description")
+                        || __set("url")
+                        || __set("color")
+                        || __set("timestamp")
+                        || __proxy_set("footer")
+                        || __proxy_set("image")
+                        || __proxy_set("thumbnail")
+                        || __proxy_set("author")
+                        || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
+                }
+                _ => true,
+            }
+        }
     }
 }
 fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
@@ -1404,11 +1771,18 @@ fn __xlate_assert_is_instance(
     __msg: Option<String>,
 ) {
     let __actual = __xlate_py_type_name(&__v);
+    let __bases: Vec<String> = match &__v {
+        __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
+        _ => Vec::new(),
+    };
     let __matches = |__expected: &str| -> bool {
         if __expected == "object" {
             return true;
         }
         if __expected == __actual {
+            return true;
+        }
+        if __bases.iter().any(|__b| __b == __expected) {
             return true;
         }
         match (__actual.as_str(), __expected) {
@@ -3908,6 +4282,155 @@ fn __xlate_py_subscript(__container: __XlatePyVal, __index: __XlatePyVal) -> __X
         ),
     }
 }
+
+fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
+    // Attribute read on a modelled value (batch27).  Object
+    // fields were captured at recording/conversion time; a
+    // missing field is an AttributeError, as in CPython, except
+    // that a modelled pure method name yields a bound-method
+    // placeholder (truthy, never equal to a data value).
+    use __XlatePyVal::*;
+    let __no_attr = |__recv: &__XlatePyVal| -> ! {
+        __xlate_raise(
+            "AttributeError",
+            format!(
+                "'{}' object has no attribute '{}'",
+                __xlate_py_type_name(__recv),
+                __name
+            ),
+        )
+    };
+    match &__recv {
+        Object(_, __t, __fields, _) => {
+            if let Some((_, __v)) = __fields.iter().find(|(__k, _)| __k == __name) {
+                return __v.clone();
+            }
+            if __name == "__class__" {
+                return Repr(format!("<class '{}'>", __t), "type".to_string());
+            }
+            if __name == "__dict__" {
+                return Dict(
+                    __fields
+                        .iter()
+                        .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                        .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                        .collect(),
+                );
+            }
+            match __name {
+                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset" | "is_strict_subset"
+                | "is_strict_superset" | "is_empty" | "keys" | "values" | "items" | "get" => Repr(
+                    format!("<bound method {}.{}>", __t, __name),
+                    "method".to_string(),
+                ),
+                _ => __no_attr(&__recv),
+            }
+        }
+        Dict(_) => match __name {
+            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => Repr(
+                format!("<built-in method {} of dict object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        List(_) => match __name {
+            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove"
+            | "clear" | "sort" | "reverse" => Repr(
+                format!("<built-in method {} of list object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Tuple(_) => match __name {
+            "count" | "index" => Repr(
+                format!("<built-in method {} of tuple object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Set(_) => match __name {
+            "union"
+            | "intersection"
+            | "difference"
+            | "symmetric_difference"
+            | "issubset"
+            | "issuperset"
+            | "isdisjoint"
+            | "copy"
+            | "add"
+            | "discard"
+            | "remove"
+            | "clear"
+            | "pop" => Repr(
+                format!("<built-in method {} of set object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Str(_) => match __name {
+            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip"
+            | "rstrip" | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith"
+            | "endswith" | "find" | "rfind" | "index" | "rindex" | "count" | "format"
+            | "encode" | "zfill" | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal"
+            | "isalpha" | "isalnum" | "isspace" | "isupper" | "islower" | "istitle"
+            | "isidentifier" | "casefold" => Repr(
+                format!("<built-in method {} of str object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bytes(_) => Repr(
+            format!("<built-in method {} of bytes object>", __name),
+            "builtin_function_or_method".to_string(),
+        ),
+        Int(__n) => match __name {
+            "real" | "numerator" => Int(*__n),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            "bit_length" | "to_bytes" => Repr(
+                format!("<built-in method {} of int object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bool(__b) => match __name {
+            "real" | "numerator" => Int(if *__b { 1 } else { 0 }),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            _ => __no_attr(&__recv),
+        },
+        Float(__f) => match __name {
+            "real" => Float(*__f),
+            "imag" => Float(0.0),
+            "is_integer" | "hex" => Repr(
+                format!("<built-in method {} of float object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Path(__p) => {
+            let __base = __p.rsplit('/').next().unwrap_or(__p.as_str());
+            match __name {
+                "name" => Str(__base.to_string()),
+                "stem" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[..__i].to_string(),
+                    _ => __base.to_string(),
+                }),
+                "suffix" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[__i..].to_string(),
+                    _ => String::new(),
+                }),
+                "parent" => Path(match __p.rfind('/') {
+                    Some(0) => "/".to_string(),
+                    Some(__i) => __p[..__i].to_string(),
+                    None => ".".to_string(),
+                }),
+                _ => __no_attr(&__recv),
+            }
+        }
+        _ => __no_attr(&__recv),
+    }
+}
 fn __xlate_py_slice_indices(
     __len: i128,
     __start: Option<i128>,
@@ -4023,6 +4546,47 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
         Bytes(__b) => __b.len() as i128,
         List(__xs) | Tuple(__xs) | Set(__xs) => __xs.len() as i128,
         Dict(__pairs) => __pairs.len() as i128,
+        Object(_, __t, __fields, _) if __t == "Embed" => {
+            // discord.py Embed.__len__: total characters of
+            // title, description, footer text, author name and
+            // every field name/value.
+            let __chars = |__v: Option<&__XlatePyVal>| match __v {
+                Some(Str(__s)) => __s.chars().count() as i128,
+                _ => 0,
+            };
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            let __proxy = |__n: &str, __sub: &str| match __field(__n) {
+                Some(Object(_, _, __pf, _)) => __chars(
+                    __pf.iter()
+                        .find(|(__k, _)| __k == __sub)
+                        .map(|(_, __v)| __v),
+                ),
+                _ => 0,
+            };
+            let mut __total = __chars(__field("title"))
+                + __chars(__field("description"))
+                + __proxy("footer", "text")
+                + __proxy("author", "name");
+            if let Some(List(__xs)) = __field("fields") {
+                for __f in __xs {
+                    if let Object(_, _, __pf, _) = __f {
+                        for __sub in ["name", "value"] {
+                            __total += __chars(
+                                __pf.iter()
+                                    .find(|(__k, _)| __k == __sub)
+                                    .map(|(_, __v)| __v),
+                            );
+                        }
+                    }
+                }
+            }
+            __total
+        }
         _ => __xlate_raise(
             "TypeError",
             format!(
@@ -4662,6 +5226,88 @@ fn __xlate_py_method(
             128 - __n.unsigned_abs().leading_zeros() as i128
         }),
         (Float(__f), "is_integer") => Bool(__f.fract() == 0.0 && __f.is_finite()),
+        (Object(_, __t, __fields, _), __m) => {
+            // Modelled object methods (batch27): the payload
+            // dict captured at conversion time backs to_dict();
+            // flag objects answer subset questions from their
+            // value field; PermissionOverwrite.pair() rebuilds
+            // the two Permissions objects from the captured
+            // allow/deny bitfields.
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v.clone())
+            };
+            match __m {
+                "to_dict" => match __field("__xlate_dict") {
+                    Some(__d) => __d,
+                    None => __no_attr(&__recv),
+                },
+                "copy" => __recv.clone(),
+                "pair" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    let __perm = |__v: i128| {
+                        Object(
+                            format!("<Permissions value={}>", __v),
+                            "Permissions".to_string(),
+                            vec![("value".to_string(), Int(__v))],
+                            vec!["Permissions".to_string()],
+                        )
+                    };
+                    Tuple(vec![
+                        __perm(__bits("__xlate_allow")),
+                        __perm(__bits("__xlate_deny")),
+                    ])
+                }
+                "is_subset" | "is_superset" | "is_strict_subset" | "is_strict_superset" => {
+                    let __mine = match __field("value") {
+                        Some(Int(__v)) => __v,
+                        _ => __no_attr(&__recv),
+                    };
+                    let __other = match __args.first() {
+                        Some(Object(_, _, __of, _)) => {
+                            match __of.iter().find(|(__k, _)| __k == "value") {
+                                Some((_, Int(__v))) => *__v,
+                                _ => {
+                                    __xlate_raise("TypeError", "expected a flag object".to_string())
+                                }
+                            }
+                        }
+                        _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
+                    };
+                    Bool(match __m {
+                        "is_subset" => __mine & __other == __mine,
+                        "is_superset" => __mine & __other == __other,
+                        "is_strict_subset" => __mine & __other == __mine && __mine != __other,
+                        _ => __mine & __other == __other && __mine != __other,
+                    })
+                }
+                "is_empty" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    Bool(__bits("__xlate_allow") == 0 && __bits("__xlate_deny") == 0)
+                }
+                "get" | "keys" | "values" | "items" => {
+                    // SimpleNamespace-style objects: delegate to
+                    // the captured __dict__.
+                    let __d = Dict(
+                        __fields
+                            .iter()
+                            .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                            .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                            .collect(),
+                    );
+                    __xlate_py_method(__d, __m, __args)
+                }
+                _ => __no_attr(&__recv),
+            }
+        }
         _ => __no_attr(&__recv),
     }
 }
@@ -5654,8 +6300,226 @@ impl HelpFooterTest {
             __XlatePyVal::List(
                 (pages)
                     .iter()
-                    .map(|__pyv_1| {
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_1)), "Embed".to_string())
+                    .map(|__pyv_6| {
+                        let __pyo_7 = (__pyv_6);
+                        __XlatePyVal::Object(
+                            format!("{:?}", __pyo_7),
+                            "Embed".to_string(),
+                            vec![
+                                (
+                                    "title".to_string(),
+                                    match (&__pyo_7.title) {
+                                        Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "description".to_string(),
+                                    match (&__pyo_7.description) {
+                                        Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "url".to_string(),
+                                    match (&__pyo_7.url) {
+                                        Some(__pyv_10) => __XlatePyVal::Str((__pyv_10).to_string()),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "timestamp".to_string(),
+                                    match (&__pyo_7.timestamp) {
+                                        Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "color".to_string(),
+                                    match __pyo_7.color {
+                                        Some(__c) => __XlatePyVal::Object(
+                                            format!("#{:06x}", __c),
+                                            "Colour".to_string(),
+                                            vec![(
+                                                "value".to_string(),
+                                                __XlatePyVal::Int(__c as i128),
+                                            )],
+                                            vec!["Colour".to_string(), "Color".to_string()],
+                                        ),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                (
+                                    "colour".to_string(),
+                                    match __pyo_7.color {
+                                        Some(__c) => __XlatePyVal::Object(
+                                            format!("#{:06x}", __c),
+                                            "Colour".to_string(),
+                                            vec![(
+                                                "value".to_string(),
+                                                __XlatePyVal::Int(__c as i128),
+                                            )],
+                                            vec!["Colour".to_string(), "Color".to_string()],
+                                        ),
+                                        None => __XlatePyVal::Null,
+                                    },
+                                ),
+                                ("type".to_string(), __XlatePyVal::Str("rich".to_string())),
+                                (
+                                    "footer".to_string(),
+                                    __XlatePyVal::Object(
+                                        "EmbedProxy()".to_string(),
+                                        "EmbedProxy".to_string(),
+                                        vec![
+                                            (
+                                                "text".to_string(),
+                                                match &__pyo_7.footer {
+                                                    Some(__m) => __xlate_py_from_json(
+                                                        __m.get("text")
+                                                            .unwrap_or(&serde_json::Value::Null),
+                                                    ),
+                                                    None => __XlatePyVal::Null,
+                                                },
+                                            ),
+                                            (
+                                                "icon_url".to_string(),
+                                                match &__pyo_7.footer {
+                                                    Some(__m) => __xlate_py_from_json(
+                                                        __m.get("icon_url")
+                                                            .unwrap_or(&serde_json::Value::Null),
+                                                    ),
+                                                    None => __XlatePyVal::Null,
+                                                },
+                                            ),
+                                        ],
+                                        vec!["EmbedProxy".to_string()],
+                                    ),
+                                ),
+                                (
+                                    "author".to_string(),
+                                    __XlatePyVal::Object(
+                                        "EmbedProxy()".to_string(),
+                                        "EmbedProxy".to_string(),
+                                        vec![
+                                            (
+                                                "name".to_string(),
+                                                match &__pyo_7.author {
+                                                    Some(__m) => __xlate_py_from_json(
+                                                        __m.get("name")
+                                                            .unwrap_or(&serde_json::Value::Null),
+                                                    ),
+                                                    None => __XlatePyVal::Null,
+                                                },
+                                            ),
+                                            (
+                                                "url".to_string(),
+                                                match &__pyo_7.author {
+                                                    Some(__m) => __xlate_py_from_json(
+                                                        __m.get("url")
+                                                            .unwrap_or(&serde_json::Value::Null),
+                                                    ),
+                                                    None => __XlatePyVal::Null,
+                                                },
+                                            ),
+                                            (
+                                                "icon_url".to_string(),
+                                                match &__pyo_7.author {
+                                                    Some(__m) => __xlate_py_from_json(
+                                                        __m.get("icon_url")
+                                                            .unwrap_or(&serde_json::Value::Null),
+                                                    ),
+                                                    None => __XlatePyVal::Null,
+                                                },
+                                            ),
+                                        ],
+                                        vec!["EmbedProxy".to_string()],
+                                    ),
+                                ),
+                                (
+                                    "image".to_string(),
+                                    __XlatePyVal::Object(
+                                        "EmbedProxy()".to_string(),
+                                        "EmbedProxy".to_string(),
+                                        vec![(
+                                            "url".to_string(),
+                                            match &__pyo_7.image {
+                                                Some(__m) => __xlate_py_from_json(
+                                                    __m.get("url")
+                                                        .unwrap_or(&serde_json::Value::Null),
+                                                ),
+                                                None => __XlatePyVal::Null,
+                                            },
+                                        )],
+                                        vec!["EmbedProxy".to_string()],
+                                    ),
+                                ),
+                                (
+                                    "thumbnail".to_string(),
+                                    __XlatePyVal::Object(
+                                        "EmbedProxy()".to_string(),
+                                        "EmbedProxy".to_string(),
+                                        vec![(
+                                            "url".to_string(),
+                                            match &__pyo_7.thumbnail {
+                                                Some(__m) => __xlate_py_from_json(
+                                                    __m.get("url")
+                                                        .unwrap_or(&serde_json::Value::Null),
+                                                ),
+                                                None => __XlatePyVal::Null,
+                                            },
+                                        )],
+                                        vec!["EmbedProxy".to_string()],
+                                    ),
+                                ),
+                                (
+                                    "fields".to_string(),
+                                    __XlatePyVal::List(
+                                        __pyo_7
+                                            .fields
+                                            .iter()
+                                            .map(|__f| {
+                                                __XlatePyVal::Object(
+                                                    "EmbedProxy()".to_string(),
+                                                    "EmbedProxy".to_string(),
+                                                    vec![
+                                                        (
+                                                            "name".to_string(),
+                                                            __xlate_py_from_json(
+                                                                __f.get("name").unwrap_or(
+                                                                    &serde_json::Value::Null,
+                                                                ),
+                                                            ),
+                                                        ),
+                                                        (
+                                                            "value".to_string(),
+                                                            __xlate_py_from_json(
+                                                                __f.get("value").unwrap_or(
+                                                                    &serde_json::Value::Null,
+                                                                ),
+                                                            ),
+                                                        ),
+                                                        (
+                                                            "inline".to_string(),
+                                                            __xlate_py_from_json(
+                                                                __f.get("inline").unwrap_or(
+                                                                    &serde_json::Value::Bool(true),
+                                                                ),
+                                                            ),
+                                                        ),
+                                                    ],
+                                                    vec!["EmbedProxy".to_string()],
+                                                )
+                                            })
+                                            .collect(),
+                                    ),
+                                ),
+                                (
+                                    "__xlate_dict".to_string(),
+                                    __xlate_py_from_json(&__pyo_7.to_dict()),
+                                ),
+                            ],
+                            vec!["Embed".to_string()],
+                        )
                     })
                     .collect(),
             ),
@@ -5667,7 +6531,7 @@ impl HelpFooterTest {
             __xlate_assert_in(
                 __XlatePyVal::Str(("<:book:").to_string()),
                 match &(embed.description) {
-                    Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                    Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -5680,7 +6544,7 @@ impl HelpFooterTest {
         __xlate_assert_in(
             __XlatePyVal::Str((BOOK_LEGEND).to_string()),
             match &(embed.description) {
-                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -5757,7 +6621,7 @@ impl GameFooterTest {
         __xlate_assert_true(
             __xlate_py_method(
                 match &(embed.title) {
-                    Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()),
+                    Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
                     None => __XlatePyVal::Null,
                 },
                 "endswith",

@@ -2,9 +2,9 @@
  "source": "core/vc/hub.py",
  "from": "python",
  "to": "rust",
- "total": 127,
- "full": 69,
- "partial": 16,
+ "total": 148,
+ "full": 88,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/vc/hub.py:7:0",
@@ -67,10 +67,10 @@
    "reason": "function `_cog` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/vc/hub.py:73:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_try_load_cog` cannot be determined uniquely from its return statements"
+   "src": "core/vc/hub.py:79:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/vc/hub.py:91:4",
@@ -355,6 +355,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/hub.py:73:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_try_load_cog` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/vc/hub.py:88:15",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
   }
  ],
  "llm_filled": 0,

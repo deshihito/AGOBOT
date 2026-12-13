@@ -2,9 +2,9 @@
  "source": "tests/test_admin_prefix.py",
  "from": "python",
  "to": "rust",
- "total": 65,
- "full": 48,
- "partial": 11,
+ "total": 92,
+ "full": 75,
+ "partial": 15,
  "unsupported": [
   {
    "src": "tests/test_admin_prefix.py:21:0",
@@ -17,30 +17,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `run_cmd` has unannotated parameter `command`"
-  },
-  {
-   "src": "tests/test_admin_prefix.py:33:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_admin_prefix.py:34:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_admin_prefix.py:39:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_admin_prefix.py:41:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -103,6 +79,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
+  "serde = { version = \"1.0\", features = [\"derive\"] }",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

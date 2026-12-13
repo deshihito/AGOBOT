@@ -2,16 +2,10 @@
  "source": "core/game/ruins/cog.py",
  "from": "python",
  "to": "rust",
- "total": 147,
- "full": 134,
- "partial": 8,
+ "total": 224,
+ "full": 210,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "core/game/ruins/cog.py:49:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `event_text` has unannotated parameter(s): event"
-  },
   {
    "src": "core/game/ruins/cog.py:72:4",
    "node": "Function",
@@ -85,6 +79,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/ruins/cog.py:49:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `event_text` inferred from same-module call sites/defaults: event: Option<Value>"
   }
  ],
  "llm_filled": 0,

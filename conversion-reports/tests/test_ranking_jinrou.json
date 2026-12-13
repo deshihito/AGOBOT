@@ -2,9 +2,9 @@
  "source": "tests/test_ranking_jinrou.py",
  "from": "python",
  "to": "rust",
- "total": 124,
- "full": 103,
- "partial": 11,
+ "total": 160,
+ "full": 142,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_ranking_jinrou.py:22:19",
@@ -13,12 +13,6 @@
    "reason": "method `__new__` has no rule"
   },
   {
-   "src": "tests/test_ranking_jinrou.py:27:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `top` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_ranking_jinrou.py:31:14",
    "node": "Call",
    "rule": null,
@@ -31,12 +25,6 @@
    "reason": "method `_record_team_win` has no rule"
   },
   {
-   "src": "tests/test_ranking_jinrou.py:33:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_ranking_jinrou.py:37:14",
    "node": "Call",
    "rule": null,
@@ -47,24 +35,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `_record_team_win` has no rule"
-  },
-  {
-   "src": "tests/test_ranking_jinrou.py:38:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_ranking_jinrou.py:41:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `_record_wins` has no rule"
-  },
-  {
-   "src": "tests/test_ranking_jinrou.py:42:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -115,6 +91,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ranking_jinrou.py:27:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `top` inferred as `HashMap<Value, Value>`"
   }
  ],
  "llm_filled": 0,

@@ -2,8 +2,8 @@
  "source": "tests/test_ranking_uno.py",
  "from": "python",
  "to": "rust",
- "total": 97,
- "full": 91,
+ "total": 107,
+ "full": 102,
  "partial": 4,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot"
-  },
-  {
-   "src": "tests/test_ranking_uno.py:27:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

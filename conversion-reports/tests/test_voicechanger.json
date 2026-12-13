@@ -2,8 +2,8 @@
  "source": "tests/test_voicechanger.py",
  "from": "python",
  "to": "rust",
- "total": 582,
- "full": 523,
+ "total": 624,
+ "full": 571,
  "partial": 18,
  "unsupported": [
   {
@@ -211,43 +211,7 @@
    "reason": "function `_cog` has unannotated parameter(s): sessions"
   },
   {
-   "src": "tests/test_voicechanger.py:189:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voicechanger.py:196:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voicechanger.py:202:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voicechanger.py:208:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voicechanger.py:216:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_voicechanger.py:225:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voicechanger.py:227:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

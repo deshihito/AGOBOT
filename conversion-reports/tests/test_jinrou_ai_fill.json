@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 823,
- "full": 769,
+ "total": 851,
+ "full": 803,
  "partial": 31,
  "unsupported": [
   {
@@ -43,24 +43,6 @@
    "reason": "method `_all_keys` has unannotated parameter `obj`"
   },
   {
-   "src": "tests/test_jinrou_ai_fill.py:117:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:123:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:125:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_jinrou_ai_fill.py:165:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -79,25 +61,7 @@
    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
-   "src": "tests/test_jinrou_ai_fill.py:186:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:191:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_jinrou_ai_fill.py:196:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:197:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

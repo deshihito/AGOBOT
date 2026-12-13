@@ -2,8 +2,8 @@
  "source": "tests/test_commentgacha_settings.py",
  "from": "python",
  "to": "rust",
- "total": 675,
- "full": 589,
+ "total": 679,
+ "full": 594,
  "partial": 51,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `run_with` has unannotated parameter `settings`"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:248:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_commentgacha_settings.py:254:8",

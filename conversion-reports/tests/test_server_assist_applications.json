@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_applications.py",
  "from": "python",
  "to": "rust",
- "total": 1051,
- "full": 913,
- "partial": 95,
+ "total": 1056,
+ "full": 922,
+ "partial": 96,
  "unsupported": [
   {
    "src": "tests/test_server_assist_applications.py:48:20",
@@ -49,28 +49,10 @@
    "reason": "assignment to discord UI ._value attribute is unsupported"
   },
   {
-   "src": "tests/test_server_assist_applications.py:117:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_applications.py:133:52",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock return_value= value type cannot be proven"
-  },
-  {
-   "src": "tests/test_server_assist_applications.py:142:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_applications.py:143:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_server_assist_applications.py:157:8",
@@ -199,12 +181,6 @@
    "reason": "method `assert_awaited_once` has no rule"
   },
   {
-   "src": "tests/test_server_assist_applications.py:329:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_applications.py:338:58",
    "node": "Call",
    "rule": "py-isinstance",
@@ -221,12 +197,6 @@
    "node": "MethodCall",
    "rule": "py-discord-ui",
    "reason": "discord UI method callback has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_applications.py:349:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
   },
   {
    "src": "tests/test_server_assist_applications.py:350:8",

@@ -2,9 +2,9 @@
  "source": "tests/test_voice_session.py",
  "from": "python",
  "to": "rust",
- "total": 1167,
- "full": 994,
- "partial": 39,
+ "total": 1178,
+ "full": 1007,
+ "partial": 40,
  "unsupported": [
   {
    "src": "tests/test_voice_session.py:47:0",
@@ -284,12 +284,6 @@
   },
   {
    "src": "tests/test_voice_session.py:267:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:268:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -583,12 +577,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_voice_session.py:346:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_voice_session.py:351:14",
    "node": "Call",
    "rule": null,
@@ -650,12 +638,6 @@
   },
   {
    "src": "tests/test_voice_session.py:373:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_voice_session.py:374:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

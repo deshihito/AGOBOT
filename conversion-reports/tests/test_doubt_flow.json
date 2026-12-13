@@ -2,8 +2,8 @@
  "source": "tests/test_doubt_flow.py",
  "from": "python",
  "to": "rust",
- "total": 367,
- "full": 333,
+ "total": 374,
+ "full": 341,
  "partial": 4,
  "unsupported": [
   {
@@ -44,12 +44,6 @@
   },
   {
    "src": "tests/test_doubt_flow.py:67:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_doubt_flow.py:68:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

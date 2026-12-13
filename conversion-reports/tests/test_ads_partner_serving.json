@@ -2,8 +2,8 @@
  "source": "tests/test_ads_partner_serving.py",
  "from": "python",
  "to": "rust",
- "total": 587,
- "full": 514,
+ "total": 593,
+ "full": 521,
  "partial": 58,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `addCleanup` has no rule"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:77:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_ads_partner_serving.py:82:4",

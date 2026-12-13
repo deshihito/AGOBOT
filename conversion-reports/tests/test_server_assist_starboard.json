@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 734,
- "full": 670,
+ "full": 664,
  "partial": 46,
  "unsupported": [
   {
@@ -55,16 +55,16 @@
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
-   "src": "tests/test_server_assist_starboard.py:148:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
+   "src": "tests/test_server_assist_starboard.py:146:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .return_value with a value whose type cannot be proven is unsupported"
   },
   {
-   "src": "tests/test_server_assist_starboard.py:158:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
+   "src": "tests/test_server_assist_starboard.py:156:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .return_value with a value whose type cannot be proven is unsupported"
   },
   {
    "src": "tests/test_server_assist_starboard.py:166:16",
@@ -73,22 +73,58 @@
    "reason": "keyword arguments are not supported"
   },
   {
+   "src": "tests/test_server_assist_starboard.py:168:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .return_value with a value whose type cannot be proven is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_starboard.py:173:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .return_value with a value whose type cannot be proven is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_starboard.py:183:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .return_value with a value whose type cannot be proven is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_starboard.py:185:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .return_value with a value whose type cannot be proven is unsupported"
+  },
+  {
    "src": "tests/test_server_assist_starboard.py:186:14",
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "tests/test_server_assist_starboard.py:190:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
+   "src": "tests/test_server_assist_starboard.py:197:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .return_value with a value whose type cannot be proven is unsupported"
   },
   {
-   "src": "tests/test_server_assist_starboard.py:215:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
+   "src": "tests/test_server_assist_starboard.py:202:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .return_value with a value whose type cannot be proven is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_starboard.py:213:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .return_value with a value whose type cannot be proven is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_starboard.py:223:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .return_value with a value whose type cannot be proven is unsupported"
   },
   {
    "src": "tests/test_server_assist_starboard.py:223:50",
@@ -97,10 +133,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_server_assist_starboard.py:227:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
+   "src": "tests/test_server_assist_starboard.py:232:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .return_value with a value whose type cannot be proven is unsupported"
   },
   {
    "src": "tests/test_server_assist_starboard.py:242:53",

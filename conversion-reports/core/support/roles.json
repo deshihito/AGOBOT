@@ -2,9 +2,9 @@
  "source": "core/support/roles.py",
  "from": "python",
  "to": "rust",
- "total": 33,
- "full": 13,
- "partial": 1,
+ "total": 153,
+ "full": 120,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/support/roles.py:19:4",
@@ -109,10 +109,46 @@
    "reason": "function `_remove_role` has unannotated parameter(s): interaction, role"
   },
   {
-   "src": "core/support/roles.py:733:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `bulk_role_update` cannot be determined uniquely from its return statements"
+   "src": "core/support/roles.py:747:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/roles.py:760:8",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment (`a = b = ...`) is unsupported"
+  },
+  {
+   "src": "core/support/roles.py:764:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.member_access` has unresolved symbol(s): list_all_members"
+  },
+  {
+   "src": "core/support/roles.py:765:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `list_all_members` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/roles.py:766:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/roles.py:772:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/roles.py:777:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/support/roles.py:793:4",
@@ -127,6 +163,30 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/support/roles.py:733:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `bulk_role_update` inferred from same-module call sites/defaults: guild: __XlateNamespace, role: FakeRole"
+  },
+  {
+   "src": "core/support/roles.py:733:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `bulk_role_update` inferred as `(i64, i64, Option<i64>)`"
+  },
+  {
+   "src": "core/support/roles.py:757:30",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/roles.py:765:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

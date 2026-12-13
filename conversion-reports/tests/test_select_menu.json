@@ -2,8 +2,8 @@
  "source": "tests/test_select_menu.py",
  "from": "python",
  "to": "rust",
- "total": 129,
- "full": 109,
+ "total": 136,
+ "full": 117,
  "partial": 8,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `endswith` has no rule"
-  },
-  {
-   "src": "tests/test_select_menu.py:21:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_select_menu.py:28:8",

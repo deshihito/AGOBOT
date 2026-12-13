@@ -1556,6 +1556,12 @@ enum __XlatePyVal {
     Dict(Vec<(__XlatePyVal, __XlatePyVal)>),
     Path(String),
     Repr(String, String),
+    // Modelled object value (batch27): repr, Python type name,
+    // attribute fields, and base type names for isinstance.
+    // Attribute reads on a value recovered from a mock call
+    // (kwargs["embed"].description) resolve against the fields
+    // captured when the argument was recorded.
+    Object(String, String, Vec<(String, __XlatePyVal)>, Vec<String>),
 }
 #[allow(dead_code)]
 enum __XlateCleanup {
@@ -1806,6 +1812,7 @@ fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
         ),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
+        __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
     }
 }
 fn __xlate_py_str(__v: &__XlatePyVal) -> String {
@@ -1829,6 +1836,7 @@ fn __xlate_py_type_name(__v: &__XlatePyVal) -> String {
         __XlatePyVal::Dict(_) => "dict".to_string(),
         __XlatePyVal::Path(_) => "PosixPath".to_string(),
         __XlatePyVal::Repr(_, __t) => __t.clone(),
+        __XlatePyVal::Object(_, __t, _, _) => __t.clone(),
     }
 }
 fn __xlate_py_num(__v: &__XlatePyVal) -> Option<f64> {
@@ -1900,6 +1908,9 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
         (Repr(__x, _), Repr(__y, _)) => __x == __y,
+        (Object(__x, _, _, _), Object(__y, _, _, _)) => __x == __y,
+        (Object(__x, _, _, _), Repr(__y, _)) => __x == __y,
+        (Repr(__x, _), Object(__y, _, _, _)) => __x == __y,
         _ => __xlate_py_num_cmp(__a, __b) == Some(std::cmp::Ordering::Equal),
     }
 }
@@ -1916,6 +1927,42 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         }
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
+        __XlatePyVal::Object(_, __t, __fields, _) => {
+            // discord.py flag objects are bool(value); an Embed
+            // is truthy exactly when it carries any content
+            // (oracle-measured, discord.py 2.7.1).
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            match __t.as_str() {
+                "Permissions" | "Intents" | "MessageFlags" => {
+                    matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
+                }
+                "Embed" => {
+                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __proxy_set = |__n: &str| match __field(__n) {
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
+                            .iter()
+                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        _ => false,
+                    };
+                    __set("title")
+                        || __set("description")
+                        || __set("url")
+                        || __set("color")
+                        || __set("timestamp")
+                        || __proxy_set("footer")
+                        || __proxy_set("image")
+                        || __proxy_set("thumbnail")
+                        || __proxy_set("author")
+                        || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
+                }
+                _ => true,
+            }
+        }
     }
 }
 fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
@@ -2673,11 +2720,18 @@ fn __xlate_assert_is_instance(
     __msg: Option<String>,
 ) {
     let __actual = __xlate_py_type_name(&__v);
+    let __bases: Vec<String> = match &__v {
+        __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
+        _ => Vec::new(),
+    };
     let __matches = |__expected: &str| -> bool {
         if __expected == "object" {
             return true;
         }
         if __expected == __actual {
+            return true;
+        }
+        if __bases.iter().any(|__b| __b == __expected) {
             return true;
         }
         match (__actual.as_str(), __expected) {
@@ -5177,6 +5231,155 @@ fn __xlate_py_subscript(__container: __XlatePyVal, __index: __XlatePyVal) -> __X
         ),
     }
 }
+
+fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
+    // Attribute read on a modelled value (batch27).  Object
+    // fields were captured at recording/conversion time; a
+    // missing field is an AttributeError, as in CPython, except
+    // that a modelled pure method name yields a bound-method
+    // placeholder (truthy, never equal to a data value).
+    use __XlatePyVal::*;
+    let __no_attr = |__recv: &__XlatePyVal| -> ! {
+        __xlate_raise(
+            "AttributeError",
+            format!(
+                "'{}' object has no attribute '{}'",
+                __xlate_py_type_name(__recv),
+                __name
+            ),
+        )
+    };
+    match &__recv {
+        Object(_, __t, __fields, _) => {
+            if let Some((_, __v)) = __fields.iter().find(|(__k, _)| __k == __name) {
+                return __v.clone();
+            }
+            if __name == "__class__" {
+                return Repr(format!("<class '{}'>", __t), "type".to_string());
+            }
+            if __name == "__dict__" {
+                return Dict(
+                    __fields
+                        .iter()
+                        .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                        .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                        .collect(),
+                );
+            }
+            match __name {
+                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset" | "is_strict_subset"
+                | "is_strict_superset" | "is_empty" | "keys" | "values" | "items" | "get" => Repr(
+                    format!("<bound method {}.{}>", __t, __name),
+                    "method".to_string(),
+                ),
+                _ => __no_attr(&__recv),
+            }
+        }
+        Dict(_) => match __name {
+            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => Repr(
+                format!("<built-in method {} of dict object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        List(_) => match __name {
+            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove"
+            | "clear" | "sort" | "reverse" => Repr(
+                format!("<built-in method {} of list object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Tuple(_) => match __name {
+            "count" | "index" => Repr(
+                format!("<built-in method {} of tuple object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Set(_) => match __name {
+            "union"
+            | "intersection"
+            | "difference"
+            | "symmetric_difference"
+            | "issubset"
+            | "issuperset"
+            | "isdisjoint"
+            | "copy"
+            | "add"
+            | "discard"
+            | "remove"
+            | "clear"
+            | "pop" => Repr(
+                format!("<built-in method {} of set object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Str(_) => match __name {
+            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip"
+            | "rstrip" | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith"
+            | "endswith" | "find" | "rfind" | "index" | "rindex" | "count" | "format"
+            | "encode" | "zfill" | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal"
+            | "isalpha" | "isalnum" | "isspace" | "isupper" | "islower" | "istitle"
+            | "isidentifier" | "casefold" => Repr(
+                format!("<built-in method {} of str object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bytes(_) => Repr(
+            format!("<built-in method {} of bytes object>", __name),
+            "builtin_function_or_method".to_string(),
+        ),
+        Int(__n) => match __name {
+            "real" | "numerator" => Int(*__n),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            "bit_length" | "to_bytes" => Repr(
+                format!("<built-in method {} of int object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bool(__b) => match __name {
+            "real" | "numerator" => Int(if *__b { 1 } else { 0 }),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            _ => __no_attr(&__recv),
+        },
+        Float(__f) => match __name {
+            "real" => Float(*__f),
+            "imag" => Float(0.0),
+            "is_integer" | "hex" => Repr(
+                format!("<built-in method {} of float object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Path(__p) => {
+            let __base = __p.rsplit('/').next().unwrap_or(__p.as_str());
+            match __name {
+                "name" => Str(__base.to_string()),
+                "stem" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[..__i].to_string(),
+                    _ => __base.to_string(),
+                }),
+                "suffix" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[__i..].to_string(),
+                    _ => String::new(),
+                }),
+                "parent" => Path(match __p.rfind('/') {
+                    Some(0) => "/".to_string(),
+                    Some(__i) => __p[..__i].to_string(),
+                    None => ".".to_string(),
+                }),
+                _ => __no_attr(&__recv),
+            }
+        }
+        _ => __no_attr(&__recv),
+    }
+}
 fn __xlate_py_slice_indices(
     __len: i128,
     __start: Option<i128>,
@@ -5292,6 +5495,47 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
         Bytes(__b) => __b.len() as i128,
         List(__xs) | Tuple(__xs) | Set(__xs) => __xs.len() as i128,
         Dict(__pairs) => __pairs.len() as i128,
+        Object(_, __t, __fields, _) if __t == "Embed" => {
+            // discord.py Embed.__len__: total characters of
+            // title, description, footer text, author name and
+            // every field name/value.
+            let __chars = |__v: Option<&__XlatePyVal>| match __v {
+                Some(Str(__s)) => __s.chars().count() as i128,
+                _ => 0,
+            };
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            let __proxy = |__n: &str, __sub: &str| match __field(__n) {
+                Some(Object(_, _, __pf, _)) => __chars(
+                    __pf.iter()
+                        .find(|(__k, _)| __k == __sub)
+                        .map(|(_, __v)| __v),
+                ),
+                _ => 0,
+            };
+            let mut __total = __chars(__field("title"))
+                + __chars(__field("description"))
+                + __proxy("footer", "text")
+                + __proxy("author", "name");
+            if let Some(List(__xs)) = __field("fields") {
+                for __f in __xs {
+                    if let Object(_, _, __pf, _) = __f {
+                        for __sub in ["name", "value"] {
+                            __total += __chars(
+                                __pf.iter()
+                                    .find(|(__k, _)| __k == __sub)
+                                    .map(|(_, __v)| __v),
+                            );
+                        }
+                    }
+                }
+            }
+            __total
+        }
         _ => __xlate_raise(
             "TypeError",
             format!(
@@ -5931,6 +6175,88 @@ fn __xlate_py_method(
             128 - __n.unsigned_abs().leading_zeros() as i128
         }),
         (Float(__f), "is_integer") => Bool(__f.fract() == 0.0 && __f.is_finite()),
+        (Object(_, __t, __fields, _), __m) => {
+            // Modelled object methods (batch27): the payload
+            // dict captured at conversion time backs to_dict();
+            // flag objects answer subset questions from their
+            // value field; PermissionOverwrite.pair() rebuilds
+            // the two Permissions objects from the captured
+            // allow/deny bitfields.
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v.clone())
+            };
+            match __m {
+                "to_dict" => match __field("__xlate_dict") {
+                    Some(__d) => __d,
+                    None => __no_attr(&__recv),
+                },
+                "copy" => __recv.clone(),
+                "pair" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    let __perm = |__v: i128| {
+                        Object(
+                            format!("<Permissions value={}>", __v),
+                            "Permissions".to_string(),
+                            vec![("value".to_string(), Int(__v))],
+                            vec!["Permissions".to_string()],
+                        )
+                    };
+                    Tuple(vec![
+                        __perm(__bits("__xlate_allow")),
+                        __perm(__bits("__xlate_deny")),
+                    ])
+                }
+                "is_subset" | "is_superset" | "is_strict_subset" | "is_strict_superset" => {
+                    let __mine = match __field("value") {
+                        Some(Int(__v)) => __v,
+                        _ => __no_attr(&__recv),
+                    };
+                    let __other = match __args.first() {
+                        Some(Object(_, _, __of, _)) => {
+                            match __of.iter().find(|(__k, _)| __k == "value") {
+                                Some((_, Int(__v))) => *__v,
+                                _ => {
+                                    __xlate_raise("TypeError", "expected a flag object".to_string())
+                                }
+                            }
+                        }
+                        _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
+                    };
+                    Bool(match __m {
+                        "is_subset" => __mine & __other == __mine,
+                        "is_superset" => __mine & __other == __other,
+                        "is_strict_subset" => __mine & __other == __mine && __mine != __other,
+                        _ => __mine & __other == __other && __mine != __other,
+                    })
+                }
+                "is_empty" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    Bool(__bits("__xlate_allow") == 0 && __bits("__xlate_deny") == 0)
+                }
+                "get" | "keys" | "values" | "items" => {
+                    // SimpleNamespace-style objects: delegate to
+                    // the captured __dict__.
+                    let __d = Dict(
+                        __fields
+                            .iter()
+                            .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                            .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                            .collect(),
+                    );
+                    __xlate_py_method(__d, __m, __args)
+                }
+                _ => __no_attr(&__recv),
+            }
+        }
         _ => __no_attr(&__recv),
     }
 }
@@ -7246,7 +7572,11 @@ impl AtomicSaveTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((cog._load_failed)),
+            self.__base.long_message,
+            None,
+        );
         cog.save_channels();
         __xlate_assert_eq(
             __XlatePyVal::Str((std::fs::read_to_string(&target).unwrap()).to_string()),
@@ -8587,19 +8917,19 @@ impl SystemRandomTest {
     }
     pub fn test_lottery_default_rng_is_system_random_but_injection_kept(&mut self) {
         // UNIMPLEMENTED: project import `core.game.lottery` has unresolved symbol(s): LotteryStore (tests/test_safety_misc.py:516:8)
-        let __td_14 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_14.name();
+        let __td_15 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_15.name();
         let mut path = std::path::PathBuf::from(tmp).join("lottery.json");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut injected = __XlateRandom::new_seeded(42);
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        __td_14.exit();
+        __td_15.exit();
     }
     pub fn test_gacha_default_rng_is_system_random_but_injection_kept(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GachaCog (tests/test_safety_misc.py:526:8)
         // project import `core.game.gacha` resolved via crate::
-        let __td_15 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_15.name();
+        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_16.name();
         let mut store = crate::core::game::gacha::gacha::GachaStore::new(
             std::path::PathBuf::from(tmp).join("gacha.json"),
             20,
@@ -8611,7 +8941,7 @@ impl SystemRandomTest {
         let mut injected = __XlateRandom::new_seeded(7);
         cog = GachaCog::new(bot, store, injected);
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        __td_15.exit();
+        __td_16.exit();
     }
 }
 
@@ -8696,8 +9026,8 @@ impl RefundFailureTest {
         // project import `core.general.workshop` resolved via crate::
         // project import `core.general.items` resolved via crate::
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): WorkshopCog (tests/test_safety_misc.py:573:8)
-        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_16.name();
+        let __td_17 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_17.name();
         let mut price = ((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
             .get("small")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
@@ -8734,13 +9064,13 @@ impl RefundFailureTest {
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (message) escape into enclosing scope (tests/test_safety_misc.py:591:12)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_16.exit();
+        __td_17.exit();
     }
     pub fn test_clan_create_refund_failure_is_reported(&mut self) {
         // project import `core.game.clan` resolved via crate::
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): ClanCog (tests/test_safety_misc.py:598:8)
-        let __td_17 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_17.name();
+        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_18.name();
         let mut wallet = _CreditFailWallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(20000)).unwrap())]
                 .into_iter()
@@ -8760,7 +9090,7 @@ impl RefundFailureTest {
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (message) escape into enclosing scope (tests/test_safety_misc.py:611:12)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_17.exit();
+        __td_18.exit();
     }
 }
 
@@ -8821,8 +9151,8 @@ impl GachaCreditFailureTest {
     pub fn test_duplicate_credit_failure_is_not_shown_as_success(&mut self) {
         use crate::tests::test_gacha::_Wallet;
         // UNIMPLEMENTED: project import `tests.test_gacha` has unresolved symbol(s): _FixedRandom (tests/test_safety_misc.py:629:8)
-        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_18.name();
+        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_19.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())]
                 .into_iter()
@@ -8837,13 +9167,13 @@ impl GachaCreditFailureTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_18.exit();
+        __td_19.exit();
     }
     pub fn test_exception_after_debit_refunds(&mut self) {
         use crate::tests::test_gacha::_Wallet;
         // UNIMPLEMENTED: class ExplodingRandom: inheritance from random.Random is not supported in v1 (tests/test_safety_misc.py:653:8)
-        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_19.name();
+        let __td_20 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_20.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())]
                 .into_iter()
@@ -8855,7 +9185,7 @@ impl GachaCreditFailureTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(wallet.balances) {
-                    Some(__pyv_22) => __xlate_py_from_json((__pyv_22)),
+                    Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("1").to_string()),
@@ -8864,7 +9194,7 @@ impl GachaCreditFailureTest {
             self.__base.long_message,
             None,
         );
-        __td_19.exit();
+        __td_20.exit();
     }
 }
 

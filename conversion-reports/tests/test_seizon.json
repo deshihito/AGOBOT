@@ -2,8 +2,8 @@
  "source": "tests/test_seizon.py",
  "from": "python",
  "to": "rust",
- "total": 1397,
- "full": 1239,
+ "total": 1410,
+ "full": 1255,
  "partial": 47,
  "unsupported": [
   {
@@ -367,12 +367,6 @@
    "reason": "method `_run_hindo` has unannotated parameter `records`"
   },
   {
-   "src": "tests/test_seizon.py:316:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_seizon.py:318:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -404,12 +398,6 @@
   },
   {
    "src": "tests/test_seizon.py:324:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_seizon.py:328:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -647,12 +635,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `fake_reply_view` has unannotated parameter(s): interaction, view, file"
-  },
-  {
-   "src": "tests/test_seizon.py:501:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_seizon.py:507:8",

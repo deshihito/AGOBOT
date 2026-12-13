@@ -665,11 +665,12 @@ pub use crate::core::game::zeta::chat_ui::ModeButton;
 // UNIMPLEMENTED: project import `core.game.zeta.chat_ui` has unresolved symbol(s): ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeBackButton, CharacterSelect, CharacterSelectView (core/game/zeta/entry.py:14:0)
 
 pub use crate::core::game::zeta::common::_clip;
+pub use crate::core::game::zeta::common::validate_custom_fields;
 pub use crate::core::game::zeta::common::BotPersona;
 pub use crate::core::game::zeta::common::_FORBIDDEN_NAME_WORDS;
 pub use crate::core::game::zeta::common::DEFAULT_ICON_URL;
 pub use crate::core::game::zeta::common::MAX_CUSTOM_PER_USER;
-// UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): CUSTOM_FILE, validate_custom_fields (core/game/zeta/entry.py:15:0)
+// UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): CUSTOM_FILE (core/game/zeta/entry.py:15:0)
 
 pub use crate::core::game::zeta::custom_ui::ZetaInfoView;
 // UNIMPLEMENTED: project import `core.game.zeta.custom_ui` has unresolved symbol(s): CustomPersonaModal, CustomEntrySelect, CustomManageView, CustomDeleteConfirmView (core/game/zeta/entry.py:16:0)

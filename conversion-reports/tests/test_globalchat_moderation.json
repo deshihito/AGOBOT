@@ -2,9 +2,9 @@
  "source": "tests/test_globalchat_moderation.py",
  "from": "python",
  "to": "rust",
- "total": 541,
- "full": 487,
- "partial": 29,
+ "total": 548,
+ "full": 494,
+ "partial": 30,
  "unsupported": [
   {
    "src": "tests/test_globalchat_moderation.py:76:4",
@@ -107,12 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_with` has no rule"
-  },
-  {
-   "src": "tests/test_globalchat_moderation.py:138:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_globalchat_moderation.py:143:14",

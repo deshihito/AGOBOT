@@ -3,28 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 595,
- "full": 574,
+ "full": 577,
  "partial": 18,
- "unsupported": [
-  {
-   "src": "tests/test_server_assist_shiritori_resident.py:137:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_shiritori_resident.py:141:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_shiritori_resident.py:149:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "tests/test_server_assist_shiritori_resident.py:4:0",

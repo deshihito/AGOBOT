@@ -2,9 +2,9 @@
  "source": "tests/test_muted.py",
  "from": "python",
  "to": "rust",
- "total": 583,
- "full": 493,
- "partial": 27,
+ "total": 741,
+ "full": 691,
+ "partial": 28,
  "unsupported": [
   {
    "src": "tests/test_muted.py:32:4",
@@ -61,54 +61,6 @@
    "reason": "method `cog` has unannotated parameter `bot`"
   },
   {
-   "src": "tests/test_muted.py:102:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_muted.py:103:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_muted.py:106:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_muted.py:109:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `unmute_expired` has no rule"
-  },
-  {
-   "src": "tests/test_muted.py:110:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:111:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:119:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_muted.py:120:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_muted.py:121:8",
    "node": "With",
    "rule": "py-stdlib-unittest",
@@ -121,76 +73,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_muted.py:124:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:130:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_muted.py:132:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:133:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_muted.py:137:8",
    "node": "With",
    "rule": "py-with",
    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_muted.py:143:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_muted.py:144:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_muted.py:145:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:146:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:151:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_muted.py:152:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:154:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_muted.py:158:4",
@@ -205,18 +91,6 @@
    "reason": "method `mute_via_command` has unannotated parameter `cog`"
   },
   {
-   "src": "tests/test_muted.py:174:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_muted.py:174:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `muted_setting` has no rule"
-  },
-  {
    "src": "tests/test_muted.py:176:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -229,37 +103,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_muted.py:181:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:182:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_remote` has no rule"
-  },
-  {
-   "src": "tests/test_muted.py:183:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:185:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_muted.py:186:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:189:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -271,103 +115,13 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_muted.py:197:33",
-   "node": "BinOp",
-   "rule": "py-stdlib-datetime",
-   "reason": "binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
-  },
-  {
-   "src": "tests/test_muted.py:197:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `unmute_expired` has no rule"
-  },
-  {
    "src": "tests/test_muted.py:198:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_muted.py:202:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
-  },
-  {
-   "src": "tests/test_muted.py:205:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_remote` has no rule"
-  },
-  {
-   "src": "tests/test_muted.py:206:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:214:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_remote` has no rule"
-  },
-  {
-   "src": "tests/test_muted.py:215:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:217:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:220:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
-  },
-  {
-   "src": "tests/test_muted.py:222:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_remote` has no rule"
-  },
-  {
-   "src": "tests/test_muted.py:223:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_muted.py:224:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:227:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
-  },
-  {
-   "src": "tests/test_muted.py:230:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_remote` has no rule"
-  },
-  {
-   "src": "tests/test_muted.py:231:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_muted.py:232:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -502,6 +256,12 @@
   },
   {
    "src": "tests/test_muted.py:129:69",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_muted.py:174:63",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"

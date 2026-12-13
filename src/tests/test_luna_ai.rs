@@ -3660,6 +3660,12 @@ enum __XlatePyVal {
     Dict(Vec<(__XlatePyVal, __XlatePyVal)>),
     Path(String),
     Repr(String, String),
+    // Modelled object value (batch27): repr, Python type name,
+    // attribute fields, and base type names for isinstance.
+    // Attribute reads on a value recovered from a mock call
+    // (kwargs["embed"].description) resolve against the fields
+    // captured when the argument was recorded.
+    Object(String, String, Vec<(String, __XlatePyVal)>, Vec<String>),
 }
 #[allow(dead_code)]
 enum __XlateCleanup {
@@ -3910,6 +3916,7 @@ fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
         ),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
+        __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
     }
 }
 fn __xlate_py_str(__v: &__XlatePyVal) -> String {
@@ -3933,6 +3940,7 @@ fn __xlate_py_type_name(__v: &__XlatePyVal) -> String {
         __XlatePyVal::Dict(_) => "dict".to_string(),
         __XlatePyVal::Path(_) => "PosixPath".to_string(),
         __XlatePyVal::Repr(_, __t) => __t.clone(),
+        __XlatePyVal::Object(_, __t, _, _) => __t.clone(),
     }
 }
 fn __xlate_py_num(__v: &__XlatePyVal) -> Option<f64> {
@@ -4004,6 +4012,9 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
         (Repr(__x, _), Repr(__y, _)) => __x == __y,
+        (Object(__x, _, _, _), Object(__y, _, _, _)) => __x == __y,
+        (Object(__x, _, _, _), Repr(__y, _)) => __x == __y,
+        (Repr(__x, _), Object(__y, _, _, _)) => __x == __y,
         _ => __xlate_py_num_cmp(__a, __b) == Some(std::cmp::Ordering::Equal),
     }
 }
@@ -4020,6 +4031,42 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         }
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
+        __XlatePyVal::Object(_, __t, __fields, _) => {
+            // discord.py flag objects are bool(value); an Embed
+            // is truthy exactly when it carries any content
+            // (oracle-measured, discord.py 2.7.1).
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            match __t.as_str() {
+                "Permissions" | "Intents" | "MessageFlags" => {
+                    matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
+                }
+                "Embed" => {
+                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __proxy_set = |__n: &str| match __field(__n) {
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
+                            .iter()
+                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        _ => false,
+                    };
+                    __set("title")
+                        || __set("description")
+                        || __set("url")
+                        || __set("color")
+                        || __set("timestamp")
+                        || __proxy_set("footer")
+                        || __proxy_set("image")
+                        || __proxy_set("thumbnail")
+                        || __proxy_set("author")
+                        || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
+                }
+                _ => true,
+            }
+        }
     }
 }
 fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
@@ -4777,11 +4824,18 @@ fn __xlate_assert_is_instance(
     __msg: Option<String>,
 ) {
     let __actual = __xlate_py_type_name(&__v);
+    let __bases: Vec<String> = match &__v {
+        __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
+        _ => Vec::new(),
+    };
     let __matches = |__expected: &str| -> bool {
         if __expected == "object" {
             return true;
         }
         if __expected == __actual {
+            return true;
+        }
+        if __bases.iter().any(|__b| __b == __expected) {
             return true;
         }
         match (__actual.as_str(), __expected) {
@@ -7281,6 +7335,155 @@ fn __xlate_py_subscript(__container: __XlatePyVal, __index: __XlatePyVal) -> __X
         ),
     }
 }
+
+fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
+    // Attribute read on a modelled value (batch27).  Object
+    // fields were captured at recording/conversion time; a
+    // missing field is an AttributeError, as in CPython, except
+    // that a modelled pure method name yields a bound-method
+    // placeholder (truthy, never equal to a data value).
+    use __XlatePyVal::*;
+    let __no_attr = |__recv: &__XlatePyVal| -> ! {
+        __xlate_raise(
+            "AttributeError",
+            format!(
+                "'{}' object has no attribute '{}'",
+                __xlate_py_type_name(__recv),
+                __name
+            ),
+        )
+    };
+    match &__recv {
+        Object(_, __t, __fields, _) => {
+            if let Some((_, __v)) = __fields.iter().find(|(__k, _)| __k == __name) {
+                return __v.clone();
+            }
+            if __name == "__class__" {
+                return Repr(format!("<class '{}'>", __t), "type".to_string());
+            }
+            if __name == "__dict__" {
+                return Dict(
+                    __fields
+                        .iter()
+                        .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                        .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                        .collect(),
+                );
+            }
+            match __name {
+                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset" | "is_strict_subset"
+                | "is_strict_superset" | "is_empty" | "keys" | "values" | "items" | "get" => Repr(
+                    format!("<bound method {}.{}>", __t, __name),
+                    "method".to_string(),
+                ),
+                _ => __no_attr(&__recv),
+            }
+        }
+        Dict(_) => match __name {
+            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => Repr(
+                format!("<built-in method {} of dict object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        List(_) => match __name {
+            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove"
+            | "clear" | "sort" | "reverse" => Repr(
+                format!("<built-in method {} of list object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Tuple(_) => match __name {
+            "count" | "index" => Repr(
+                format!("<built-in method {} of tuple object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Set(_) => match __name {
+            "union"
+            | "intersection"
+            | "difference"
+            | "symmetric_difference"
+            | "issubset"
+            | "issuperset"
+            | "isdisjoint"
+            | "copy"
+            | "add"
+            | "discard"
+            | "remove"
+            | "clear"
+            | "pop" => Repr(
+                format!("<built-in method {} of set object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Str(_) => match __name {
+            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip"
+            | "rstrip" | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith"
+            | "endswith" | "find" | "rfind" | "index" | "rindex" | "count" | "format"
+            | "encode" | "zfill" | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal"
+            | "isalpha" | "isalnum" | "isspace" | "isupper" | "islower" | "istitle"
+            | "isidentifier" | "casefold" => Repr(
+                format!("<built-in method {} of str object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bytes(_) => Repr(
+            format!("<built-in method {} of bytes object>", __name),
+            "builtin_function_or_method".to_string(),
+        ),
+        Int(__n) => match __name {
+            "real" | "numerator" => Int(*__n),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            "bit_length" | "to_bytes" => Repr(
+                format!("<built-in method {} of int object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bool(__b) => match __name {
+            "real" | "numerator" => Int(if *__b { 1 } else { 0 }),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            _ => __no_attr(&__recv),
+        },
+        Float(__f) => match __name {
+            "real" => Float(*__f),
+            "imag" => Float(0.0),
+            "is_integer" | "hex" => Repr(
+                format!("<built-in method {} of float object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Path(__p) => {
+            let __base = __p.rsplit('/').next().unwrap_or(__p.as_str());
+            match __name {
+                "name" => Str(__base.to_string()),
+                "stem" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[..__i].to_string(),
+                    _ => __base.to_string(),
+                }),
+                "suffix" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[__i..].to_string(),
+                    _ => String::new(),
+                }),
+                "parent" => Path(match __p.rfind('/') {
+                    Some(0) => "/".to_string(),
+                    Some(__i) => __p[..__i].to_string(),
+                    None => ".".to_string(),
+                }),
+                _ => __no_attr(&__recv),
+            }
+        }
+        _ => __no_attr(&__recv),
+    }
+}
 fn __xlate_py_slice_indices(
     __len: i128,
     __start: Option<i128>,
@@ -7396,6 +7599,47 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
         Bytes(__b) => __b.len() as i128,
         List(__xs) | Tuple(__xs) | Set(__xs) => __xs.len() as i128,
         Dict(__pairs) => __pairs.len() as i128,
+        Object(_, __t, __fields, _) if __t == "Embed" => {
+            // discord.py Embed.__len__: total characters of
+            // title, description, footer text, author name and
+            // every field name/value.
+            let __chars = |__v: Option<&__XlatePyVal>| match __v {
+                Some(Str(__s)) => __s.chars().count() as i128,
+                _ => 0,
+            };
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            let __proxy = |__n: &str, __sub: &str| match __field(__n) {
+                Some(Object(_, _, __pf, _)) => __chars(
+                    __pf.iter()
+                        .find(|(__k, _)| __k == __sub)
+                        .map(|(_, __v)| __v),
+                ),
+                _ => 0,
+            };
+            let mut __total = __chars(__field("title"))
+                + __chars(__field("description"))
+                + __proxy("footer", "text")
+                + __proxy("author", "name");
+            if let Some(List(__xs)) = __field("fields") {
+                for __f in __xs {
+                    if let Object(_, _, __pf, _) = __f {
+                        for __sub in ["name", "value"] {
+                            __total += __chars(
+                                __pf.iter()
+                                    .find(|(__k, _)| __k == __sub)
+                                    .map(|(_, __v)| __v),
+                            );
+                        }
+                    }
+                }
+            }
+            __total
+        }
         _ => __xlate_raise(
             "TypeError",
             format!(
@@ -8035,6 +8279,88 @@ fn __xlate_py_method(
             128 - __n.unsigned_abs().leading_zeros() as i128
         }),
         (Float(__f), "is_integer") => Bool(__f.fract() == 0.0 && __f.is_finite()),
+        (Object(_, __t, __fields, _), __m) => {
+            // Modelled object methods (batch27): the payload
+            // dict captured at conversion time backs to_dict();
+            // flag objects answer subset questions from their
+            // value field; PermissionOverwrite.pair() rebuilds
+            // the two Permissions objects from the captured
+            // allow/deny bitfields.
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v.clone())
+            };
+            match __m {
+                "to_dict" => match __field("__xlate_dict") {
+                    Some(__d) => __d,
+                    None => __no_attr(&__recv),
+                },
+                "copy" => __recv.clone(),
+                "pair" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    let __perm = |__v: i128| {
+                        Object(
+                            format!("<Permissions value={}>", __v),
+                            "Permissions".to_string(),
+                            vec![("value".to_string(), Int(__v))],
+                            vec!["Permissions".to_string()],
+                        )
+                    };
+                    Tuple(vec![
+                        __perm(__bits("__xlate_allow")),
+                        __perm(__bits("__xlate_deny")),
+                    ])
+                }
+                "is_subset" | "is_superset" | "is_strict_subset" | "is_strict_superset" => {
+                    let __mine = match __field("value") {
+                        Some(Int(__v)) => __v,
+                        _ => __no_attr(&__recv),
+                    };
+                    let __other = match __args.first() {
+                        Some(Object(_, _, __of, _)) => {
+                            match __of.iter().find(|(__k, _)| __k == "value") {
+                                Some((_, Int(__v))) => *__v,
+                                _ => {
+                                    __xlate_raise("TypeError", "expected a flag object".to_string())
+                                }
+                            }
+                        }
+                        _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
+                    };
+                    Bool(match __m {
+                        "is_subset" => __mine & __other == __mine,
+                        "is_superset" => __mine & __other == __other,
+                        "is_strict_subset" => __mine & __other == __mine && __mine != __other,
+                        _ => __mine & __other == __other && __mine != __other,
+                    })
+                }
+                "is_empty" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    Bool(__bits("__xlate_allow") == 0 && __bits("__xlate_deny") == 0)
+                }
+                "get" | "keys" | "values" | "items" => {
+                    // SimpleNamespace-style objects: delegate to
+                    // the captured __dict__.
+                    let __d = Dict(
+                        __fields
+                            .iter()
+                            .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                            .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                            .collect(),
+                    );
+                    __xlate_py_method(__d, __m, __args)
+                }
+                _ => __no_attr(&__recv),
+            }
+        }
         _ => __no_attr(&__recv),
     }
 }
@@ -11605,11 +11931,37 @@ impl LunaSettingsStoreTest {
             __XlatePyVal::Dict(
                 (features)
                     .iter()
-                    .map(|(__pyk_131, __pyv_132)| {
-                        (
-                            __XlatePyVal::Str((__pyk_131).to_string()),
-                            __XlatePyVal::Repr(format!("{:?}", (__pyv_132)), "Feature".to_string()),
-                        )
+                    .map(|(__pyk_132, __pyv_133)| {
+                        (__XlatePyVal::Str((__pyk_132).to_string()), {
+                            let __pyo_134 = (__pyv_133);
+                            __XlatePyVal::Object(
+                                format!("{:?}", __pyo_134),
+                                "Feature".to_string(),
+                                vec![
+                                    (
+                                        "key".to_string(),
+                                        __XlatePyVal::Str((&__pyo_134.key).to_string()),
+                                    ),
+                                    (
+                                        "label".to_string(),
+                                        __XlatePyVal::Str((&__pyo_134.label).to_string()),
+                                    ),
+                                    (
+                                        "description".to_string(),
+                                        __XlatePyVal::Str((&__pyo_134.description).to_string()),
+                                    ),
+                                    (
+                                        "order".to_string(),
+                                        __XlatePyVal::Int((*(&__pyo_134.order)) as i128),
+                                    ),
+                                    (
+                                        "module_name".to_string(),
+                                        __XlatePyVal::Str((&__pyo_134.module_name).to_string()),
+                                    ),
+                                ],
+                                vec!["Feature".to_string()],
+                            )
+                        })
                     })
                     .collect(),
             ),
@@ -11791,10 +12143,10 @@ impl LunaSettingsStoreTest {
                 __XlatePyVal::Dict(
                     (names)
                         .iter()
-                        .map(|(__pyk_137, __pyv_138)| {
+                        .map(|(__pyk_139, __pyv_140)| {
                             (
-                                __xlate_py_from_json((__pyk_137)),
-                                __XlatePyVal::Str((__pyv_138).to_string()),
+                                __xlate_py_from_json((__pyk_139)),
+                                __XlatePyVal::Str((__pyv_140).to_string()),
                             )
                         })
                         .collect(),
@@ -11854,7 +12206,7 @@ impl LunaSettingsStoreTest {
             __XlatePyVal::List(
                 (kinds)
                     .iter()
-                    .map(|__pyv_140| __XlatePyVal::Str((__pyv_140).to_string()))
+                    .map(|__pyv_142| __XlatePyVal::Str((__pyv_142).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -11865,7 +12217,7 @@ impl LunaSettingsStoreTest {
             __XlatePyVal::List(
                 (kinds)
                     .iter()
-                    .map(|__pyv_142| __XlatePyVal::Str((__pyv_142).to_string()))
+                    .map(|__pyv_144| __XlatePyVal::Str((__pyv_144).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -11876,7 +12228,7 @@ impl LunaSettingsStoreTest {
             __XlatePyVal::List(
                 (kinds)
                     .iter()
-                    .map(|__pyv_144| __XlatePyVal::Str((__pyv_144).to_string()))
+                    .map(|__pyv_146| __XlatePyVal::Str((__pyv_146).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -11887,7 +12239,7 @@ impl LunaSettingsStoreTest {
             __XlatePyVal::List(
                 (kinds)
                     .iter()
-                    .map(|__pyv_146| __XlatePyVal::Str((__pyv_146).to_string()))
+                    .map(|__pyv_148| __XlatePyVal::Str((__pyv_148).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -11898,7 +12250,7 @@ impl LunaSettingsStoreTest {
             __XlatePyVal::List(
                 (kinds)
                     .iter()
-                    .map(|__pyv_148| __XlatePyVal::Str((__pyv_148).to_string()))
+                    .map(|__pyv_150| __XlatePyVal::Str((__pyv_150).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -11909,7 +12261,7 @@ impl LunaSettingsStoreTest {
             __XlatePyVal::List(
                 (kinds)
                     .iter()
-                    .map(|__pyv_150| __XlatePyVal::Str((__pyv_150).to_string()))
+                    .map(|__pyv_152| __XlatePyVal::Str((__pyv_152).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -11917,7 +12269,7 @@ impl LunaSettingsStoreTest {
         );
         __xlate_assert_eq(
             match &(view.embed().title) {
-                Some(__pyv_152) => __XlatePyVal::Str((__pyv_152).to_string()),
+                Some(__pyv_154) => __XlatePyVal::Str((__pyv_154).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("Luna AI").to_string()),
@@ -12199,7 +12551,7 @@ impl IconTest {
         let mut data = crate::core::support::server_assist::features::luna_ai::icon_bytes();
         {
             let __v = match &(data) {
-                Some(__pyv_154) => __XlatePyVal::Bytes((__pyv_154).clone()),
+                Some(__pyv_156) => __XlatePyVal::Bytes((__pyv_156).clone()),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -12213,7 +12565,7 @@ impl IconTest {
         __xlate_assert_true(
             __xlate_py_method(
                 match &(data) {
-                    Some(__pyv_157) => __XlatePyVal::Bytes((__pyv_157).clone()),
+                    Some(__pyv_159) => __XlatePyVal::Bytes((__pyv_159).clone()),
                     None => __XlatePyVal::Null,
                 },
                 "startswith",
@@ -12226,7 +12578,7 @@ impl IconTest {
             __xlate_py_builtin(
                 "len",
                 vec![match &(data) {
-                    Some(__pyv_160) => __XlatePyVal::Bytes((__pyv_160).clone()),
+                    Some(__pyv_162) => __XlatePyVal::Bytes((__pyv_162).clone()),
                     None => __XlatePyVal::Null,
                 }],
             ),
@@ -12245,7 +12597,7 @@ impl IconTest {
                 vec![__XlatePyVal::List(
                     (channel.created)
                         .iter()
-                        .map(|__pyv_163| __xlate_py_from_json((__pyv_163)))
+                        .map(|__pyv_165| __xlate_py_from_json((__pyv_165)))
                         .collect(),
                 )],
             ),
@@ -12259,7 +12611,7 @@ impl IconTest {
                     __XlatePyVal::List(
                         (channel.created)
                             .iter()
-                            .map(|__pyv_167| __xlate_py_from_json((__pyv_167)))
+                            .map(|__pyv_169| __xlate_py_from_json((__pyv_169)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -12278,7 +12630,7 @@ impl IconTest {
                     __XlatePyVal::List(
                         (channel.created)
                             .iter()
-                            .map(|__pyv_171| __xlate_py_from_json((__pyv_171)))
+                            .map(|__pyv_173| __xlate_py_from_json((__pyv_173)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -12286,7 +12638,7 @@ impl IconTest {
                 __XlatePyVal::Str(("avatar").to_string()),
             ),
             match &(crate::core::support::server_assist::features::luna_ai::icon_bytes()) {
-                Some(__pyv_173) => __XlatePyVal::Bytes((__pyv_173).clone()),
+                Some(__pyv_175) => __XlatePyVal::Bytes((__pyv_175).clone()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -12309,7 +12661,7 @@ impl IconTest {
             vec![(
                 "avatar".to_string(),
                 match &(crate::core::support::server_assist::features::luna_ai::icon_bytes()) {
-                    Some(__pyv_176) => __XlatePyVal::Bytes((__pyv_176).clone()),
+                    Some(__pyv_178) => __XlatePyVal::Bytes((__pyv_178).clone()),
                     None => __XlatePyVal::Null,
                 },
             )],
@@ -12318,7 +12670,7 @@ impl IconTest {
             __XlatePyVal::List(
                 (channel.created)
                     .iter()
-                    .map(|__pyv_178| __xlate_py_from_json((__pyv_178)))
+                    .map(|__pyv_180| __xlate_py_from_json((__pyv_180)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -12407,7 +12759,7 @@ impl IconTest {
                     __XlatePyVal::List(
                         (webhook.sent)
                             .iter()
-                            .map(|__pyv_182| __xlate_py_from_json((__pyv_182)))
+                            .map(|__pyv_184| __xlate_py_from_json((__pyv_184)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -12424,7 +12776,7 @@ impl IconTest {
                 __XlatePyVal::List(
                     (webhook.sent)
                         .iter()
-                        .map(|__pyv_185| __xlate_py_from_json((__pyv_185)))
+                        .map(|__pyv_187| __xlate_py_from_json((__pyv_187)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -12440,7 +12792,7 @@ impl IconTest {
                     __XlatePyVal::List(
                         (webhook.sent)
                             .iter()
-                            .map(|__pyv_189| __xlate_py_from_json((__pyv_189)))
+                            .map(|__pyv_191| __xlate_py_from_json((__pyv_191)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -13914,7 +14266,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "○○の新作について調べて",
                 )) {
-                    Some(__pyv_191) => __XlatePyVal::Str((__pyv_191).to_string()),
+                    Some(__pyv_193) => __XlatePyVal::Str((__pyv_193).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if matches!(__v, __XlatePyVal::Null) {
@@ -13930,7 +14282,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "これ検索して",
                 )) {
-                    Some(__pyv_193) => __XlatePyVal::Str((__pyv_193).to_string()),
+                    Some(__pyv_195) => __XlatePyVal::Str((__pyv_195).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if matches!(__v, __XlatePyVal::Null) {
@@ -13946,7 +14298,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "ググってくれる",
                 )) {
-                    Some(__pyv_195) => __XlatePyVal::Str((__pyv_195).to_string()),
+                    Some(__pyv_197) => __XlatePyVal::Str((__pyv_197).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if matches!(__v, __XlatePyVal::Null) {
@@ -13964,7 +14316,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "最新のニュース教えて",
                 )) {
-                    Some(__pyv_197) => __XlatePyVal::Str((__pyv_197).to_string()),
+                    Some(__pyv_199) => __XlatePyVal::Str((__pyv_199).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if matches!(__v, __XlatePyVal::Null) {
@@ -13980,7 +14332,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "明日の天気はどう？",
                 )) {
-                    Some(__pyv_199) => __XlatePyVal::Str((__pyv_199).to_string()),
+                    Some(__pyv_201) => __XlatePyVal::Str((__pyv_201).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if matches!(__v, __XlatePyVal::Null) {
@@ -13996,7 +14348,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "最新刊やっと買えた",
                 )) {
-                    Some(__pyv_201) => __XlatePyVal::Str((__pyv_201).to_string()),
+                    Some(__pyv_203) => __XlatePyVal::Str((__pyv_203).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -14012,7 +14364,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "ニュース見たわ",
                 )) {
-                    Some(__pyv_203) => __XlatePyVal::Str((__pyv_203).to_string()),
+                    Some(__pyv_205) => __XlatePyVal::Str((__pyv_205).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -14030,7 +14382,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "おはよう",
                 )) {
-                    Some(__pyv_205) => __XlatePyVal::Str((__pyv_205).to_string()),
+                    Some(__pyv_207) => __XlatePyVal::Str((__pyv_207).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -14046,7 +14398,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "それな、ほんと笑う",
                 )) {
-                    Some(__pyv_207) => __XlatePyVal::Str((__pyv_207).to_string()),
+                    Some(__pyv_209) => __XlatePyVal::Str((__pyv_209).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -14062,7 +14414,7 @@ impl WebSearchCueTest {
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(
                     "",
                 )) {
-                    Some(__pyv_209) => __XlatePyVal::Str((__pyv_209).to_string()),
+                    Some(__pyv_211) => __XlatePyVal::Str((__pyv_211).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -14077,7 +14429,7 @@ impl WebSearchCueTest {
             let __v =
                 match &(crate::core::support::server_assist::features::luna_ai::search_query_for(()))
                 {
-                    Some(__pyv_211) => __XlatePyVal::Str((__pyv_211).to_string()),
+                    Some(__pyv_213) => __XlatePyVal::Str((__pyv_213).to_string()),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -14953,13 +15305,13 @@ impl SlimContextTest {
         );
     }
     pub fn test_integration_model_is_nano_on_sarashina(&mut self) {
-        let __patcher_212 = __XlateMockPatcher::for_env(
+        let __patcher_214 = __XlateMockPatcher::for_env(
             vec![("LUNA_AI_PROVIDER".to_string(), "sarashina".to_string())],
             false,
         );
-        let _ = __patcher_212.start();
-        let __patchguard_213 = __XlatePatchGuard {
-            patcher: __patcher_212,
+        let _ = __patcher_214.start();
+        let __patchguard_215 = __XlatePatchGuard {
+            patcher: __patcher_214,
         };
         {
             let __k = "LUNA_AI_INTEGRATION_MODEL".to_string();
@@ -14972,16 +15324,16 @@ impl SlimContextTest {
             }
         };
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::integration_model_name()).to_string()), __XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::SARASHINA_INTEGRATION_MODEL).to_string()), self.__base.long_message, None);
-        drop(__patchguard_213);
+        drop(__patchguard_215);
     }
     pub fn test_integration_model_falls_back_to_reply_model_on_kiosapi(&mut self) {
-        let __patcher_214 = __XlateMockPatcher::for_env(
+        let __patcher_216 = __XlateMockPatcher::for_env(
             vec![("LUNA_AI_PROVIDER".to_string(), "kiosapi".to_string())],
             false,
         );
-        let _ = __patcher_214.start();
-        let __patchguard_215 = __XlatePatchGuard {
-            patcher: __patcher_214,
+        let _ = __patcher_216.start();
+        let __patchguard_217 = __XlatePatchGuard {
+            patcher: __patcher_216,
         };
         {
             let __k = "LUNA_AI_INTEGRATION_MODEL".to_string();
@@ -15004,19 +15356,19 @@ impl SlimContextTest {
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_215);
+        drop(__patchguard_217);
     }
     pub fn test_integration_model_env_override_wins(&mut self) {
-        let __patcher_216 = __XlateMockPatcher::for_env(
+        let __patcher_218 = __XlateMockPatcher::for_env(
             vec![(
                 "LUNA_AI_INTEGRATION_MODEL".to_string(),
                 "custom-1".to_string(),
             )],
             false,
         );
-        let _ = __patcher_216.start();
-        let __patchguard_217 = __XlatePatchGuard {
-            patcher: __patcher_216,
+        let _ = __patcher_218.start();
+        let __patchguard_219 = __XlatePatchGuard {
+            patcher: __patcher_218,
         };
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -15027,7 +15379,7 @@ impl SlimContextTest {
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_217);
+        drop(__patchguard_219);
     }
 }
 
@@ -15191,7 +15543,7 @@ impl LoadingPlaceholderTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_219| __XlatePyVal::Str((__pyv_219).to_string()))
+                    .map(|__pyv_221| __XlatePyVal::Str((__pyv_221).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -15201,7 +15553,17 @@ impl LoadingPlaceholderTest {
             None,
         );
         (crate::core::support::server_assist::features::luna_ai::_delete_loading(message)).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_attr(
+                match &(message) {
+                    Some(__pyv_224) => __xlate_py_from_json((__pyv_224)),
+                    None => __XlatePyVal::Null,
+                },
+                "deleted",
+            ),
+            self.__base.long_message,
+            None,
+        );
         (crate::core::support::server_assist::features::luna_ai::_delete_loading({ None })).await;
     }
     pub async fn test_send_loading_failure_is_soft(&mut self) {
@@ -15221,7 +15583,7 @@ impl LoadingPlaceholderTest {
                 ))
                 .await)
                 {
-                    Some(__pyv_221) => __xlate_py_from_json((__pyv_221)),
+                    Some(__pyv_226) => __xlate_py_from_json((__pyv_226)),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -15256,7 +15618,7 @@ impl LoadingPlaceholderTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_223| __XlatePyVal::Str((__pyv_223).to_string()))
+                    .map(|__pyv_228| __XlatePyVal::Str((__pyv_228).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -15291,7 +15653,7 @@ impl LoadingPlaceholderTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_225| __XlatePyVal::Str((__pyv_225).to_string()))
+                    .map(|__pyv_230| __XlatePyVal::Str((__pyv_230).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -15435,10 +15797,10 @@ impl ModelSelectionTest {
         );
     }
     pub fn test_provider_name_defaults_to_deepai_and_env_selects_kiosapi(&mut self) {
-        let __patcher_226 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_226.start();
-        let __patchguard_227 = __XlatePatchGuard {
-            patcher: __patcher_226,
+        let __patcher_231 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_231.start();
+        let __patchguard_232 = __XlatePatchGuard {
+            patcher: __patcher_231,
         };
         {
             let __k = "LUNA_AI_PROVIDER".to_string();
@@ -15459,14 +15821,14 @@ impl ModelSelectionTest {
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_227);
-        let __patcher_228 = __XlateMockPatcher::for_env(
+        drop(__patchguard_232);
+        let __patcher_233 = __XlateMockPatcher::for_env(
             vec![("LUNA_AI_PROVIDER".to_string(), "kiosapi".to_string())],
             false,
         );
-        let _ = __patcher_228.start();
-        let __patchguard_229 = __XlatePatchGuard {
-            patcher: __patcher_228,
+        let _ = __patcher_233.start();
+        let __patchguard_234 = __XlatePatchGuard {
+            patcher: __patcher_233,
         };
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -15477,14 +15839,14 @@ impl ModelSelectionTest {
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_229);
-        let __patcher_230 = __XlateMockPatcher::for_env(
+        drop(__patchguard_234);
+        let __patcher_235 = __XlateMockPatcher::for_env(
             vec![("LUNA_AI_PROVIDER".to_string(), "KIOSAPI".to_string())],
             false,
         );
-        let _ = __patcher_230.start();
-        let __patchguard_231 = __XlatePatchGuard {
-            patcher: __patcher_230,
+        let _ = __patcher_235.start();
+        let __patchguard_236 = __XlatePatchGuard {
+            patcher: __patcher_235,
         };
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -15495,7 +15857,7 @@ impl ModelSelectionTest {
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_231);
+        drop(__patchguard_236);
     }
 }
 
@@ -15620,10 +15982,10 @@ impl KiosapiTest {
             .into_iter()
             .collect(),
         );
-        let __patcher_232 = __XlateMockPatcher::for_env(__xlate_env_values(&env), false);
-        let _ = __patcher_232.start();
-        let __patchguard_233 = __XlatePatchGuard {
-            patcher: __patcher_232,
+        let __patcher_237 = __XlateMockPatcher::for_env(__xlate_env_values(&env), false);
+        let _ = __patcher_237.start();
+        let __patchguard_238 = __XlatePatchGuard {
+            patcher: __patcher_237,
         };
         {
             let __k = "AI_KIOSAPI_BASE_URL".to_string();
@@ -15637,7 +15999,7 @@ impl KiosapiTest {
         };
         let (mut key, mut base_url) =
             crate::core::support::server_assist::features::luna_ai::_kiosapi_config();
-        drop(__patchguard_233);
+        drop(__patchguard_238);
         __xlate_assert_eq(
             __XlatePyVal::Str((key).to_string()),
             __XlatePyVal::Str(("key-a").to_string()),
@@ -15652,13 +16014,13 @@ impl KiosapiTest {
         );
     }
     pub fn test_config_falls_back_to_plain_key(&mut self) {
-        let __patcher_234 = __XlateMockPatcher::for_env(
+        let __patcher_239 = __XlateMockPatcher::for_env(
             vec![("KIOSAPI_API_KEY".to_string(), "key-b".to_string())],
             false,
         );
-        let _ = __patcher_234.start();
-        let __patchguard_235 = __XlatePatchGuard {
-            patcher: __patcher_234,
+        let _ = __patcher_239.start();
+        let __patchguard_240 = __XlatePatchGuard {
+            patcher: __patcher_239,
         };
         {
             let __k = "AI_KIOSAPI_API_KEY".to_string();
@@ -15672,7 +16034,7 @@ impl KiosapiTest {
         };
         let (mut key, mut _base_url) =
             crate::core::support::server_assist::features::luna_ai::_kiosapi_config();
-        drop(__patchguard_235);
+        drop(__patchguard_240);
         __xlate_assert_eq(
             __XlatePyVal::Str((key).to_string()),
             __XlatePyVal::Str(("key-b").to_string()),
@@ -15702,10 +16064,10 @@ impl KiosapiTest {
         todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_kiosapi_stream_requires_key(&mut self) {
-        let __patcher_236 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_236.start();
-        let __patchguard_237 = __XlatePatchGuard {
-            patcher: __patcher_236,
+        let __patcher_241 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_241.start();
+        let __patchguard_242 = __XlatePatchGuard {
+            patcher: __patcher_241,
         };
         {
             let __k = "AI_KIOSAPI_API_KEY".to_string();
@@ -15727,18 +16089,18 @@ impl KiosapiTest {
                 Err(_) => None,
             }
         };
-        let __ut_res_238 = __xlate_catch(|| {
+        let __ut_res_243 = __xlate_catch(|| {
             // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (tests/test_luna_ai.py:1043:16)
         });
         let _ = __xlate_check_raises(
-            __ut_res_238,
+            __ut_res_243,
             "RuntimeError",
             "RuntimeError",
             None,
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_237);
+        drop(__patchguard_242);
     }
 }
 
@@ -16242,7 +16604,7 @@ impl SarashinaTest {
                 }
             }
         };
-        let __envpatch_239 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_244 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::support::server_assist::features::luna_ai::provider_name())
@@ -16252,14 +16614,14 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_239);
-        let __patcher_240 = __XlateMockPatcher::for_env(
+        drop(__envpatch_244);
+        let __patcher_245 = __XlateMockPatcher::for_env(
             vec![("LUNA_AI_PROVIDER".to_string(), "SARASHINA".to_string())],
             false,
         );
-        let _ = __patcher_240.start();
-        let __patchguard_241 = __XlatePatchGuard {
-            patcher: __patcher_240,
+        let _ = __patcher_245.start();
+        let __patchguard_246 = __XlatePatchGuard {
+            patcher: __patcher_245,
         };
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -16270,7 +16632,7 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_241);
+        drop(__patchguard_246);
     }
     pub fn test_default_models_on_sarashina(&mut self) {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
@@ -16293,7 +16655,7 @@ impl SarashinaTest {
                 }
             }
         };
-        let __envpatch_242 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_247 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_sarashina_env();
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -16312,7 +16674,7 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_242);
+        drop(__envpatch_247);
     }
     pub fn test_model_env_overrides_win_on_sarashina(&mut self) {
         let mut extra = serde_json::Value::Object(
@@ -16348,7 +16710,7 @@ impl SarashinaTest {
                 }
             }
         };
-        let __envpatch_243 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_248 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::support::server_assist::features::luna_ai::model_name()).to_string(),
@@ -16366,13 +16728,13 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_243);
+        drop(__envpatch_248);
     }
     pub fn test_api_keys_single(&mut self) {
-        let __patcher_244 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_244.start();
-        let __patchguard_245 = __XlatePatchGuard {
-            patcher: __patcher_244,
+        let __patcher_249 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_249.start();
+        let __patchguard_250 = __XlatePatchGuard {
+            patcher: __patcher_249,
         };
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
@@ -16380,20 +16742,20 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys())
                     .iter()
-                    .map(|__pyv_247| __XlatePyVal::Str((__pyv_247).to_string()))
+                    .map(|__pyv_252| __XlatePyVal::Str((__pyv_252).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string())]),
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_245);
+        drop(__patchguard_250);
     }
     pub fn test_api_keys_numbered_and_comma_list_deduped(&mut self) {
-        let __patcher_248 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_248.start();
-        let __patchguard_249 = __XlatePatchGuard {
-            patcher: __patcher_248,
+        let __patcher_253 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_253.start();
+        let __patchguard_254 = __XlatePatchGuard {
+            patcher: __patcher_253,
         };
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &" key-1 ");
@@ -16404,7 +16766,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys())
                     .iter()
-                    .map(|__pyv_251| __XlatePyVal::Str((__pyv_251).to_string()))
+                    .map(|__pyv_256| __XlatePyVal::Str((__pyv_256).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -16416,13 +16778,13 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_249);
+        drop(__patchguard_254);
     }
     pub fn test_api_keys_numbered_up_to_10(&mut self) {
-        let __patcher_252 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_252.start();
-        let __patchguard_253 = __XlatePatchGuard {
-            patcher: __patcher_252,
+        let __patcher_257 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_257.start();
+        let __patchguard_258 = __XlatePatchGuard {
+            patcher: __patcher_257,
         };
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
@@ -16432,7 +16794,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys())
                     .iter()
-                    .map(|__pyv_255| __XlatePyVal::Str((__pyv_255).to_string()))
+                    .map(|__pyv_260| __XlatePyVal::Str((__pyv_260).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -16443,33 +16805,33 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_253);
+        drop(__patchguard_258);
     }
     pub fn test_api_keys_empty_when_unset(&mut self) {
-        let __patcher_256 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_256.start();
-        let __patchguard_257 = __XlatePatchGuard {
-            patcher: __patcher_256,
+        let __patcher_261 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_261.start();
+        let __patchguard_262 = __XlatePatchGuard {
+            patcher: __patcher_261,
         };
         self._pop_sarashina_env();
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (crate::core::support::server_assist::features::luna_ai::_sarashina_api_keys())
                     .iter()
-                    .map(|__pyv_259| __XlatePyVal::Str((__pyv_259).to_string()))
+                    .map(|__pyv_264| __XlatePyVal::Str((__pyv_264).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_257);
+        drop(__patchguard_262);
     }
     pub fn test_key_order_rotates_per_call(&mut self) {
-        let __patcher_260 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_260.start();
-        let __patchguard_261 = __XlatePatchGuard {
-            patcher: __patcher_260,
+        let __patcher_265 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_265.start();
+        let __patchguard_266 = __XlatePatchGuard {
+            patcher: __patcher_265,
         };
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
@@ -16498,7 +16860,7 @@ impl SarashinaTest {
                     Some(key)
                 })
                 .collect::<Vec<_>>();
-        drop(__patchguard_261);
+        drop(__patchguard_266);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -16510,10 +16872,10 @@ impl SarashinaTest {
         );
     }
     pub fn test_config_default_and_custom_base_url(&mut self) {
-        let __patcher_262 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_262.start();
-        let __patchguard_263 = __XlatePatchGuard {
-            patcher: __patcher_262,
+        let __patcher_267 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_267.start();
+        let __patchguard_268 = __XlatePatchGuard {
+            patcher: __patcher_267,
         };
         self._pop_sarashina_env();
         std::env::set_var(&"SARASHINA_API_KEY", &"key-1");
@@ -16523,7 +16885,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (keys)
                     .iter()
-                    .map(|__pyv_265| __XlatePyVal::Str((__pyv_265).to_string()))
+                    .map(|__pyv_270| __XlatePyVal::Str((__pyv_270).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string())]),
@@ -16545,7 +16907,7 @@ impl SarashinaTest {
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_263);
+        drop(__patchguard_268);
     }
     pub fn test_payload_thinking_model_widens_budget_and_sets_effort(&mut self) {
         let mut payload =
@@ -16726,24 +17088,24 @@ impl SarashinaTest {
         );
     }
     pub async fn test_stream_requires_key(&mut self) {
-        let __patcher_267 = __XlateMockPatcher::for_env(vec![], false);
-        let _ = __patcher_267.start();
-        let __patchguard_268 = __XlatePatchGuard {
-            patcher: __patcher_267,
+        let __patcher_272 = __XlateMockPatcher::for_env(vec![], false);
+        let _ = __patcher_272.start();
+        let __patchguard_273 = __XlatePatchGuard {
+            patcher: __patcher_272,
         };
         self._pop_sarashina_env();
-        let __ut_res_269 = __xlate_catch(|| {
+        let __ut_res_274 = __xlate_catch(|| {
             // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (tests/test_luna_ai.py:1268:16)
         });
         let _ = __xlate_check_raises(
-            __ut_res_269,
+            __ut_res_274,
             "RuntimeError",
             "RuntimeError",
             None,
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_268);
+        drop(__patchguard_273);
     }
     pub async fn test_stream_failover_to_next_key_on_429(&mut self) {
         let mut lines = vec![
@@ -16790,7 +17152,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (auths)
                     .iter()
-                    .map(|__pyv_272| __XlatePyVal::Str((__pyv_272).to_string()))
+                    .map(|__pyv_277| __XlatePyVal::Str((__pyv_277).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -16824,7 +17186,7 @@ impl SarashinaTest {
                 vec![__XlatePyVal::List(
                     (FakeSarashinaSession::__classvar_captured())
                         .iter()
-                        .map(|__pyv_276| __XlatePyVal::Str((__pyv_276).to_string()))
+                        .map(|__pyv_281| __XlatePyVal::Str((__pyv_281).to_string()))
                         .collect(),
                 )],
             ),
@@ -16849,7 +17211,7 @@ impl SarashinaTest {
                 vec![__XlatePyVal::List(
                     (FakeSarashinaSession::__classvar_captured())
                         .iter()
-                        .map(|__pyv_280| __XlatePyVal::Str((__pyv_280).to_string()))
+                        .map(|__pyv_285| __XlatePyVal::Str((__pyv_285).to_string()))
                         .collect(),
                 )],
             ),
@@ -16896,7 +17258,7 @@ impl SarashinaTest {
                 }
             }
         };
-        let __envpatch_282 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_287 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 ((crate::core::support::server_assist::features::luna_ai::_images_supported())
@@ -16921,7 +17283,7 @@ impl SarashinaTest {
                 vec![attachment],
             ))
             .await;
-        drop(__envpatch_282);
+        drop(__envpatch_287);
         __xlate_assert_in(
             __XlatePyVal::Str(("見ることはできない").to_string()),
             __xlate_py_from_json(&(content)),
@@ -16960,7 +17322,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_284| __XlatePyVal::Str((__pyv_284).to_string()))
+                    .map(|__pyv_289| __XlatePyVal::Str((__pyv_289).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -17263,11 +17625,11 @@ impl DeepaiTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            let __patcher_285 =
+            let __patcher_290 =
                 __XlateMockPatcher::for_env(vec![("LUNA_AI_PROVIDER".to_string(), raw)], false);
-            let _ = __patcher_285.start();
-            let __patchguard_286 = __XlatePatchGuard {
-                patcher: __patcher_285,
+            let _ = __patcher_290.start();
+            let __patchguard_291 = __XlatePatchGuard {
+                patcher: __patcher_290,
             };
             __xlate_assert_eq(
                 __XlatePyVal::Str(
@@ -17278,15 +17640,15 @@ impl DeepaiTest {
                 self.__base.long_message,
                 None,
             );
-            drop(__patchguard_286);
+            drop(__patchguard_291);
         }
-        let __patcher_287 = __XlateMockPatcher::for_env(
+        let __patcher_292 = __XlateMockPatcher::for_env(
             vec![("LUNA_AI_PROVIDER".to_string(), "unknown-x".to_string())],
             false,
         );
-        let _ = __patcher_287.start();
-        let __patchguard_288 = __XlatePatchGuard {
-            patcher: __patcher_287,
+        let _ = __patcher_292.start();
+        let __patchguard_293 = __XlatePatchGuard {
+            patcher: __patcher_292,
         };
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -17297,14 +17659,14 @@ impl DeepaiTest {
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_288);
-        let __patcher_289 = __XlateMockPatcher::for_env(
+        drop(__patchguard_293);
+        let __patcher_294 = __XlateMockPatcher::for_env(
             vec![("LUNA_AI_PROVIDER".to_string(), "sarashina".to_string())],
             false,
         );
-        let _ = __patcher_289.start();
-        let __patchguard_290 = __XlatePatchGuard {
-            patcher: __patcher_289,
+        let _ = __patcher_294.start();
+        let __patchguard_295 = __XlatePatchGuard {
+            patcher: __patcher_294,
         };
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -17315,14 +17677,14 @@ impl DeepaiTest {
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_290);
-        let __patcher_291 = __XlateMockPatcher::for_env(
+        drop(__patchguard_295);
+        let __patcher_296 = __XlateMockPatcher::for_env(
             vec![("LUNA_AI_PROVIDER".to_string(), "logfare".to_string())],
             false,
         );
-        let _ = __patcher_291.start();
-        let __patchguard_292 = __XlatePatchGuard {
-            patcher: __patcher_291,
+        let _ = __patcher_296.start();
+        let __patchguard_297 = __XlatePatchGuard {
+            patcher: __patcher_296,
         };
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -17333,7 +17695,7 @@ impl DeepaiTest {
             self.__base.long_message,
             None,
         );
-        drop(__patchguard_292);
+        drop(__patchguard_297);
     }
     pub fn test_default_models_on_deepai(&mut self) {
         let mut extra = serde_json::Value::Object(vec![].into_iter().collect());
@@ -17356,7 +17718,7 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_293 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_298 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_model_env();
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -17375,7 +17737,7 @@ impl DeepaiTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_293);
+        drop(__envpatch_298);
     }
     pub fn test_model_env_override_wins_on_deepai(&mut self) {
         let mut extra = serde_json::Value::Object(
@@ -17405,7 +17767,7 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_294 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_299 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::support::server_assist::features::luna_ai::model_name()).to_string(),
@@ -17414,7 +17776,7 @@ impl DeepaiTest {
             self.__base.long_message,
             None,
         );
-        drop(__envpatch_294);
+        drop(__envpatch_299);
     }
     pub async fn test_deepai_stream_widens_token_floor_and_timeout(&mut self) {
         let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
@@ -17439,10 +17801,10 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_295 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_300 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_model_env();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1416:12)
-        drop(__envpatch_295);
+        drop(__envpatch_300);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -17491,9 +17853,9 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_296 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_301 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1433:12)
-        drop(__envpatch_296);
+        drop(__envpatch_301);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -17559,11 +17921,11 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_298 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_303 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_model_env();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1460:12)
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1464:12)
-        drop(__envpatch_298);
+        drop(__envpatch_303);
     }
     pub async fn test_images_unsupported_when_catalog_fetch_fails(&mut self) {
         async fn failing_fetch() {
@@ -17597,9 +17959,9 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_299 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_304 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1474:12)
-        drop(__envpatch_299);
+        drop(__envpatch_304);
     }
     pub fn test_deepai_budget_uses_catalog_cap(&mut self) {
         let mut entry = serde_json::Value::Object(
@@ -17738,10 +18100,10 @@ impl DeepaiTest {
                 }
             }
         };
-        let __envpatch_300 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
+        let __envpatch_305 = __XlateEnvPatch::new(__xlate_env_values(&env), false);
         self._pop_model_env();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1519:12)
-        drop(__envpatch_300);
+        drop(__envpatch_305);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -17786,7 +18148,7 @@ impl DeepaiTest {
             __XlatePyVal::List(
                 (channel.sent_texts)
                     .iter()
-                    .map(|__pyv_302| __XlatePyVal::Str((__pyv_302).to_string()))
+                    .map(|__pyv_307| __XlatePyVal::Str((__pyv_307).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(

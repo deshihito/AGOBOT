@@ -2,9 +2,9 @@
  "source": "core/support/bot_fixer.py",
  "from": "python",
  "to": "rust",
- "total": 53,
- "full": 27,
- "partial": 6,
+ "total": 96,
+ "full": 70,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/bot_fixer.py:39:8",
@@ -53,12 +53,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
-  },
-  {
-   "src": "core/support/bot_fixer.py:157:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_parse_rate_values` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/bot_fixer.py:171:0",
@@ -151,6 +145,12 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/bot_fixer.py:157:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_parse_rate_values` inferred as `(Option<(i64, i64, i64)>, Option<String>)`"
   }
  ],
  "llm_filled": 0,

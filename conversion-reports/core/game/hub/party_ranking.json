@@ -2,15 +2,15 @@
  "source": "core/game/hub/party_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 140,
- "full": 118,
- "partial": 16,
+ "total": 157,
+ "full": 134,
+ "partial": 17,
  "unsupported": [
   {
-   "src": "core/game/hub/party_ranking.py:35:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_default_client` cannot be determined uniquely from its return statements"
+   "src": "core/game/hub/party_ranking.py:45:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/hub/party_ranking.py:78:4",
@@ -97,6 +97,12 @@
    "node": "Call",
    "rule": "py-builtin-object",
    "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "core/game/hub/party_ranking.py:35:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_default_client` inferred as `Option<APIClient>`"
   },
   {
    "src": "core/game/hub/party_ranking.py:50:0",

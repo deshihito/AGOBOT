@@ -2,9 +2,9 @@
  "source": "tests/test_giveaway.py",
  "from": "python",
  "to": "rust",
- "total": 736,
- "full": 623,
- "partial": 54,
+ "total": 833,
+ "full": 734,
+ "partial": 58,
  "unsupported": [
   {
    "src": "tests/test_giveaway.py:28:4",
@@ -31,19 +31,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_giveaway.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_giveaway.py:74:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_giveaway.py:75:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -80,12 +68,6 @@
   },
   {
    "src": "tests/test_giveaway.py:94:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_giveaway.py:95:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -187,18 +169,6 @@
    "reason": "method `finish` has no rule"
   },
   {
-   "src": "tests/test_giveaway.py:135:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_giveaway.py:136:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_giveaway.py:145:8",
    "node": "MethodCall",
    "rule": null,
@@ -229,24 +199,6 @@
    "reason": "method `cog_unload` has no rule"
   },
   {
-   "src": "tests/test_giveaway.py:156:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_giveaway.py:156:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resume` has no rule"
-  },
-  {
-   "src": "tests/test_giveaway.py:157:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_giveaway.py:158:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -271,28 +223,10 @@
    "reason": "method `cog_unload` has no rule"
   },
   {
-   "src": "tests/test_giveaway.py:167:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_giveaway.py:167:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resume` has no rule"
-  },
-  {
    "src": "tests/test_giveaway.py:168:14",
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_giveaway.py:169:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_giveaway.py:173:14",
@@ -301,40 +235,10 @@
    "reason": "method `finish` has no rule"
   },
   {
-   "src": "tests/test_giveaway.py:176:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_giveaway.py:176:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resume` has no rule"
-  },
-  {
-   "src": "tests/test_giveaway.py:177:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_giveaway.py:185:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_giveaway.py:197:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `on_interaction` has no rule"
-  },
-  {
-   "src": "tests/test_giveaway.py:198:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_giveaway.py:201:14",
@@ -343,22 +247,10 @@
    "reason": "method `on_interaction` has no rule"
   },
   {
-   "src": "tests/test_giveaway.py:202:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_giveaway.py:204:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `on_interaction` has no rule"
-  },
-  {
-   "src": "tests/test_giveaway.py:205:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

@@ -2,8 +2,8 @@
  "source": "tests/test_karaoke.py",
  "from": "python",
  "to": "rust",
- "total": 350,
- "full": 299,
+ "total": 385,
+ "full": 339,
  "partial": 14,
  "unsupported": [
   {
@@ -131,36 +131,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_fake_sink` has unannotated parameter(s): user_buffers"
-  },
-  {
-   "src": "tests/test_karaoke.py:102:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_karaoke.py:109:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_karaoke.py:115:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_karaoke.py:118:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_karaoke.py:124:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_karaoke.py:128:4",

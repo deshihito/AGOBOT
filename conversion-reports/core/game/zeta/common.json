@@ -2,21 +2,15 @@
  "source": "core/game/zeta/common.py",
  "from": "python",
  "to": "rust",
- "total": 138,
- "full": 121,
- "partial": 15,
+ "total": 234,
+ "full": 217,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/game/zeta/common.py:14:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/game/zeta/common.py:128:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `validate_custom_fields` cannot be determined uniquely from its return statements"
   }
  ],
  "partial_notes": [
@@ -97,6 +91,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/zeta/common.py:128:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `validate_custom_fields` inferred as `(Option<Value>, Option<String>)`"
   }
  ],
  "llm_filled": 0,

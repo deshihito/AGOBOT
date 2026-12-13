@@ -7,6 +7,23 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -831,7 +848,69 @@ pub fn path_png(game: crate::core::game::ruins::ruins::RuinsGame) -> Vec<u8> {
     )
 }
 
-// UNIMPLEMENTED: function `event_text` has unannotated parameter(s): event (core/game/ruins/cog.py:49:0)
+pub fn event_text(
+    game: crate::core::game::ruins::ruins::RuinsGame,
+    event: Option<Value>,
+) -> String {
+    let mut kind = event["type"];
+    if kind.as_str() == Some("treasure") {
+        return format!(
+            "💎 宝石 {}！ 中の全員で山分け（1人 +{}、道に {} 残り）",
+            __str_of(&event["value"]),
+            __str_of(&event["share"]),
+            __str_of(&event["path_gems"])
+        );
+    }
+    if kind.as_str() == Some("artifact") {
+        return format!(
+            "🏺 秘宝（{}点）が道に現れました。1人だけで帰ると全部もらえます。",
+            __str_of(&event["value"])
+        );
+    }
+    if kind.as_str() == Some("hazard") {
+        return format!(
+            "⚠️ 危険「{}」が現れました。もう1枚出るとバーストです。",
+            __str_of(&event["value"])
+        );
+    }
+    if kind.as_str() == Some("round_end") {
+        let mut base = format!(
+            "🏁 ラウンド{}終了: {}",
+            __str_of(&event["round"]),
+            __str_of(&event["reason"])
+        );
+        if event.contains(&"lost") {
+            let mut lost = (event["lost"]
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
+                .cloned()
+                .filter_map(|__comp_item| {
+                    let (uid, v) = __comp_item.clone();
+                    if __truthy(&(v)) {
+                        Some(format!("<@{}>:-{}", uid, __str_of(&v)))
+                    } else {
+                        None
+                    }
+                }))
+            .collect::<Vec<_>>()
+            .join("、");
+            if !(lost).is_empty() {
+                base.push_str(&format!("\n没収: {}", lost));
+            }
+        }
+        return base;
+    }
+    {
+        match &(event) {
+            Some(__v) => __str_of(__v),
+            None => "None".to_string(),
+        }
+    }
+}
 
 #[derive(Clone)]
 pub struct Ruins {

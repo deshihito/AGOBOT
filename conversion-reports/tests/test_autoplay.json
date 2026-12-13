@@ -2,8 +2,8 @@
  "source": "tests/test_autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 333,
- "full": 286,
+ "total": 355,
+ "full": 311,
  "partial": 7,
  "unsupported": [
   {
@@ -185,24 +185,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_autoplay.py:129:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_autoplay.py:130:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_autoplay.py:131:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_autoplay.py:132:95",

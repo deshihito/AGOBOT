@@ -2,8 +2,8 @@
  "source": "tests/test_shiritori_flow.py",
  "from": "python",
  "to": "rust",
- "total": 342,
- "full": 318,
+ "total": 354,
+ "full": 331,
  "partial": 11,
  "unsupported": [
   {
@@ -68,12 +68,6 @@
   },
   {
    "src": "tests/test_shiritori_flow.py:143:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:144:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

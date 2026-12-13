@@ -19,12 +19,6 @@
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
-   "src": "tests/test_server_assist_timed.py:101:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_timed.py:110:8",
    "node": "Assign",
    "rule": "py-discord-ui",
@@ -41,6 +35,12 @@
    "node": "Assign",
    "rule": "py-discord-ui",
    "reason": "assignment to discord UI ._value attribute is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_timed.py:169:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to mock attribute .side_effect with a value whose type cannot be proven is unsupported"
   },
   {
    "src": "tests/test_server_assist_timed.py:179:64",

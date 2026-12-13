@@ -168,7 +168,43 @@ impl SessionMixin {
         Self {}
     }
     // UNIMPLEMENTED: return type of `_changer_impl` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:26:4)
-    // UNIMPLEMENTED: return type of `_resolve_buffer` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:60:4)
+    pub fn _resolve_buffer(
+        current_target: f64,
+        buffer_ms: Option<f64>,
+        max_ms: Option<f64>,
+    ) -> (Option<f64>, Option<f64>, Option<String>) {
+        let mut target = if buffer_ms.is_none() {
+            current_target
+        } else {
+            buffer_ms.unwrap()
+        };
+        if target < 20 {
+            return (
+                { None },
+                { None },
+                Some(format!(
+                    "{} 目標バッファは20ms以上を指定してください。",
+                    FAILED
+                )),
+            );
+        }
+        let mut resolved_max = if max_ms.is_some() {
+            Some(max_ms.unwrap())
+        } else {
+            target * 2
+        };
+        if resolved_max < target {
+            return (
+                { None },
+                { None },
+                Some(format!(
+                    "{} 上限バッファは目標バッファ以上にしてください。",
+                    FAILED
+                )),
+            );
+        }
+        (target, resolved_max, { None })
+    }
     // UNIMPLEMENTED: function `_apply` has unannotated parameter(s): session, pitch, buffer_ms, max_ms (core/vc/voicechanger/session.py:71:4)
     // UNIMPLEMENTED: return type of `_send_status` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:92:4)
     // UNIMPLEMENTED: function `_start` has unannotated parameter(s): pitch, buffer_ms, max_ms (core/vc/voicechanger/session.py:103:4)

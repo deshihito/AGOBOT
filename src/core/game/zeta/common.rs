@@ -2,6 +2,18 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -429,7 +441,106 @@ pub fn _clip(mut text: String, limit: i64) -> String {
     }
 }
 
-// UNIMPLEMENTED: return type of `validate_custom_fields` cannot be determined uniquely from its return statements (core/game/zeta/common.py:128:0)
+pub fn validate_custom_fields(
+    mut name: String,
+    mut persona: String,
+    mut situation: String,
+    mut first_message: String,
+    mut icon_url: String,
+) -> (Option<Value>, Option<String>) {
+    let (mut name, mut persona) = (name.trim().to_string(), persona.trim().to_string());
+    let (mut situation, mut first_message) = (
+        situation.trim().to_string(),
+        first_message.trim().to_string(),
+    );
+    icon_url = icon_url.trim().to_string();
+    if !(!(name).is_empty()) {
+        return (
+            { None },
+            Some("キャラクター名を入力してください。".to_string()),
+        );
+    }
+    if ((name).chars().count() as i64) > 32 {
+        return (
+            { None },
+            Some("キャラクター名は32文字以内にしてください。".to_string()),
+        );
+    }
+    let mut lowered = name.to_lowercase();
+    if {
+        let __t = (_FORBIDDEN_NAME_WORDS);
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    }
+    .any(|word| lowered.contains((*word)))
+    {
+        return (
+            { None },
+            Some(
+                "キャラクター名に「discord」「clyde」は使用できません（Discordの制限）。"
+                    .to_string(),
+            ),
+        );
+    }
+    if !(!(persona).is_empty()) {
+        return (
+            { None },
+            Some("ペルソナ（性格・背景）を入力してください。".to_string()),
+        );
+    }
+    if !(!(situation).is_empty()) {
+        return (
+            { None },
+            Some("シチュエーションを入力してください。".to_string()),
+        );
+    }
+    if !(!(first_message).is_empty()) {
+        return (
+            { None },
+            Some("最初のセリフを入力してください。".to_string()),
+        );
+    }
+    if __truthy(
+        &({
+            let __v = (icon_url).clone();
+            if !(__v).is_empty() {
+                serde_json::to_value(
+                    &(!(icon_url.starts_with(&"https://") || icon_url.starts_with(&"http://"))),
+                )
+                .unwrap()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
+        return ({ None }, Some(("アイコンURLは http(s):// から始まるURLにしてください（空欄ならデフォルト画像）。").to_string()));
+    }
+    (
+        Some(serde_json::Value::Object(
+            vec![
+                (("name").to_string(), serde_json::to_value(&(name)).unwrap()),
+                (
+                    ("persona").to_string(),
+                    serde_json::to_value(&(persona)).unwrap(),
+                ),
+                (
+                    ("situation").to_string(),
+                    serde_json::to_value(&(situation)).unwrap(),
+                ),
+                (
+                    ("first_message").to_string(),
+                    serde_json::to_value(&(first_message)).unwrap(),
+                ),
+                (
+                    ("icon_url").to_string(),
+                    serde_json::to_value(&(icon_url)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )),
+        { None },
+    )
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

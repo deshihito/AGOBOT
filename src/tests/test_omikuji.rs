@@ -952,6 +952,12 @@ enum __XlatePyVal {
     Dict(Vec<(__XlatePyVal, __XlatePyVal)>),
     Path(String),
     Repr(String, String),
+    // Modelled object value (batch27): repr, Python type name,
+    // attribute fields, and base type names for isinstance.
+    // Attribute reads on a value recovered from a mock call
+    // (kwargs["embed"].description) resolve against the fields
+    // captured when the argument was recorded.
+    Object(String, String, Vec<(String, __XlatePyVal)>, Vec<String>),
 }
 #[allow(dead_code)]
 enum __XlateCleanup {
@@ -1202,6 +1208,7 @@ fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
         ),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
+        __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
     }
 }
 fn __xlate_py_str(__v: &__XlatePyVal) -> String {
@@ -1225,6 +1232,7 @@ fn __xlate_py_type_name(__v: &__XlatePyVal) -> String {
         __XlatePyVal::Dict(_) => "dict".to_string(),
         __XlatePyVal::Path(_) => "PosixPath".to_string(),
         __XlatePyVal::Repr(_, __t) => __t.clone(),
+        __XlatePyVal::Object(_, __t, _, _) => __t.clone(),
     }
 }
 fn __xlate_py_num(__v: &__XlatePyVal) -> Option<f64> {
@@ -1296,6 +1304,9 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
         (Repr(__x, _), Repr(__y, _)) => __x == __y,
+        (Object(__x, _, _, _), Object(__y, _, _, _)) => __x == __y,
+        (Object(__x, _, _, _), Repr(__y, _)) => __x == __y,
+        (Repr(__x, _), Object(__y, _, _, _)) => __x == __y,
         _ => __xlate_py_num_cmp(__a, __b) == Some(std::cmp::Ordering::Equal),
     }
 }
@@ -1312,6 +1323,42 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         }
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
+        __XlatePyVal::Object(_, __t, __fields, _) => {
+            // discord.py flag objects are bool(value); an Embed
+            // is truthy exactly when it carries any content
+            // (oracle-measured, discord.py 2.7.1).
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            match __t.as_str() {
+                "Permissions" | "Intents" | "MessageFlags" => {
+                    matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
+                }
+                "Embed" => {
+                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __proxy_set = |__n: &str| match __field(__n) {
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
+                            .iter()
+                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        _ => false,
+                    };
+                    __set("title")
+                        || __set("description")
+                        || __set("url")
+                        || __set("color")
+                        || __set("timestamp")
+                        || __proxy_set("footer")
+                        || __proxy_set("image")
+                        || __proxy_set("thumbnail")
+                        || __proxy_set("author")
+                        || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
+                }
+                _ => true,
+            }
+        }
     }
 }
 fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
@@ -2069,11 +2116,18 @@ fn __xlate_assert_is_instance(
     __msg: Option<String>,
 ) {
     let __actual = __xlate_py_type_name(&__v);
+    let __bases: Vec<String> = match &__v {
+        __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
+        _ => Vec::new(),
+    };
     let __matches = |__expected: &str| -> bool {
         if __expected == "object" {
             return true;
         }
         if __expected == __actual {
+            return true;
+        }
+        if __bases.iter().any(|__b| __b == __expected) {
             return true;
         }
         match (__actual.as_str(), __expected) {
@@ -4573,6 +4627,155 @@ fn __xlate_py_subscript(__container: __XlatePyVal, __index: __XlatePyVal) -> __X
         ),
     }
 }
+
+fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
+    // Attribute read on a modelled value (batch27).  Object
+    // fields were captured at recording/conversion time; a
+    // missing field is an AttributeError, as in CPython, except
+    // that a modelled pure method name yields a bound-method
+    // placeholder (truthy, never equal to a data value).
+    use __XlatePyVal::*;
+    let __no_attr = |__recv: &__XlatePyVal| -> ! {
+        __xlate_raise(
+            "AttributeError",
+            format!(
+                "'{}' object has no attribute '{}'",
+                __xlate_py_type_name(__recv),
+                __name
+            ),
+        )
+    };
+    match &__recv {
+        Object(_, __t, __fields, _) => {
+            if let Some((_, __v)) = __fields.iter().find(|(__k, _)| __k == __name) {
+                return __v.clone();
+            }
+            if __name == "__class__" {
+                return Repr(format!("<class '{}'>", __t), "type".to_string());
+            }
+            if __name == "__dict__" {
+                return Dict(
+                    __fields
+                        .iter()
+                        .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                        .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                        .collect(),
+                );
+            }
+            match __name {
+                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset" | "is_strict_subset"
+                | "is_strict_superset" | "is_empty" | "keys" | "values" | "items" | "get" => Repr(
+                    format!("<bound method {}.{}>", __t, __name),
+                    "method".to_string(),
+                ),
+                _ => __no_attr(&__recv),
+            }
+        }
+        Dict(_) => match __name {
+            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => Repr(
+                format!("<built-in method {} of dict object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        List(_) => match __name {
+            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove"
+            | "clear" | "sort" | "reverse" => Repr(
+                format!("<built-in method {} of list object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Tuple(_) => match __name {
+            "count" | "index" => Repr(
+                format!("<built-in method {} of tuple object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Set(_) => match __name {
+            "union"
+            | "intersection"
+            | "difference"
+            | "symmetric_difference"
+            | "issubset"
+            | "issuperset"
+            | "isdisjoint"
+            | "copy"
+            | "add"
+            | "discard"
+            | "remove"
+            | "clear"
+            | "pop" => Repr(
+                format!("<built-in method {} of set object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Str(_) => match __name {
+            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip"
+            | "rstrip" | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith"
+            | "endswith" | "find" | "rfind" | "index" | "rindex" | "count" | "format"
+            | "encode" | "zfill" | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal"
+            | "isalpha" | "isalnum" | "isspace" | "isupper" | "islower" | "istitle"
+            | "isidentifier" | "casefold" => Repr(
+                format!("<built-in method {} of str object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bytes(_) => Repr(
+            format!("<built-in method {} of bytes object>", __name),
+            "builtin_function_or_method".to_string(),
+        ),
+        Int(__n) => match __name {
+            "real" | "numerator" => Int(*__n),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            "bit_length" | "to_bytes" => Repr(
+                format!("<built-in method {} of int object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bool(__b) => match __name {
+            "real" | "numerator" => Int(if *__b { 1 } else { 0 }),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            _ => __no_attr(&__recv),
+        },
+        Float(__f) => match __name {
+            "real" => Float(*__f),
+            "imag" => Float(0.0),
+            "is_integer" | "hex" => Repr(
+                format!("<built-in method {} of float object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Path(__p) => {
+            let __base = __p.rsplit('/').next().unwrap_or(__p.as_str());
+            match __name {
+                "name" => Str(__base.to_string()),
+                "stem" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[..__i].to_string(),
+                    _ => __base.to_string(),
+                }),
+                "suffix" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[__i..].to_string(),
+                    _ => String::new(),
+                }),
+                "parent" => Path(match __p.rfind('/') {
+                    Some(0) => "/".to_string(),
+                    Some(__i) => __p[..__i].to_string(),
+                    None => ".".to_string(),
+                }),
+                _ => __no_attr(&__recv),
+            }
+        }
+        _ => __no_attr(&__recv),
+    }
+}
 fn __xlate_py_slice_indices(
     __len: i128,
     __start: Option<i128>,
@@ -4688,6 +4891,47 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
         Bytes(__b) => __b.len() as i128,
         List(__xs) | Tuple(__xs) | Set(__xs) => __xs.len() as i128,
         Dict(__pairs) => __pairs.len() as i128,
+        Object(_, __t, __fields, _) if __t == "Embed" => {
+            // discord.py Embed.__len__: total characters of
+            // title, description, footer text, author name and
+            // every field name/value.
+            let __chars = |__v: Option<&__XlatePyVal>| match __v {
+                Some(Str(__s)) => __s.chars().count() as i128,
+                _ => 0,
+            };
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            let __proxy = |__n: &str, __sub: &str| match __field(__n) {
+                Some(Object(_, _, __pf, _)) => __chars(
+                    __pf.iter()
+                        .find(|(__k, _)| __k == __sub)
+                        .map(|(_, __v)| __v),
+                ),
+                _ => 0,
+            };
+            let mut __total = __chars(__field("title"))
+                + __chars(__field("description"))
+                + __proxy("footer", "text")
+                + __proxy("author", "name");
+            if let Some(List(__xs)) = __field("fields") {
+                for __f in __xs {
+                    if let Object(_, _, __pf, _) = __f {
+                        for __sub in ["name", "value"] {
+                            __total += __chars(
+                                __pf.iter()
+                                    .find(|(__k, _)| __k == __sub)
+                                    .map(|(_, __v)| __v),
+                            );
+                        }
+                    }
+                }
+            }
+            __total
+        }
         _ => __xlate_raise(
             "TypeError",
             format!(
@@ -5327,6 +5571,88 @@ fn __xlate_py_method(
             128 - __n.unsigned_abs().leading_zeros() as i128
         }),
         (Float(__f), "is_integer") => Bool(__f.fract() == 0.0 && __f.is_finite()),
+        (Object(_, __t, __fields, _), __m) => {
+            // Modelled object methods (batch27): the payload
+            // dict captured at conversion time backs to_dict();
+            // flag objects answer subset questions from their
+            // value field; PermissionOverwrite.pair() rebuilds
+            // the two Permissions objects from the captured
+            // allow/deny bitfields.
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v.clone())
+            };
+            match __m {
+                "to_dict" => match __field("__xlate_dict") {
+                    Some(__d) => __d,
+                    None => __no_attr(&__recv),
+                },
+                "copy" => __recv.clone(),
+                "pair" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    let __perm = |__v: i128| {
+                        Object(
+                            format!("<Permissions value={}>", __v),
+                            "Permissions".to_string(),
+                            vec![("value".to_string(), Int(__v))],
+                            vec!["Permissions".to_string()],
+                        )
+                    };
+                    Tuple(vec![
+                        __perm(__bits("__xlate_allow")),
+                        __perm(__bits("__xlate_deny")),
+                    ])
+                }
+                "is_subset" | "is_superset" | "is_strict_subset" | "is_strict_superset" => {
+                    let __mine = match __field("value") {
+                        Some(Int(__v)) => __v,
+                        _ => __no_attr(&__recv),
+                    };
+                    let __other = match __args.first() {
+                        Some(Object(_, _, __of, _)) => {
+                            match __of.iter().find(|(__k, _)| __k == "value") {
+                                Some((_, Int(__v))) => *__v,
+                                _ => {
+                                    __xlate_raise("TypeError", "expected a flag object".to_string())
+                                }
+                            }
+                        }
+                        _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
+                    };
+                    Bool(match __m {
+                        "is_subset" => __mine & __other == __mine,
+                        "is_superset" => __mine & __other == __other,
+                        "is_strict_subset" => __mine & __other == __mine && __mine != __other,
+                        _ => __mine & __other == __other && __mine != __other,
+                    })
+                }
+                "is_empty" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    Bool(__bits("__xlate_allow") == 0 && __bits("__xlate_deny") == 0)
+                }
+                "get" | "keys" | "values" | "items" => {
+                    // SimpleNamespace-style objects: delegate to
+                    // the captured __dict__.
+                    let __d = Dict(
+                        __fields
+                            .iter()
+                            .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                            .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                            .collect(),
+                    );
+                    __xlate_py_method(__d, __m, __args)
+                }
+                _ => __no_attr(&__recv),
+            }
+        }
         _ => __no_attr(&__recv),
     }
 }
@@ -6605,8 +6931,102 @@ impl DailyFixTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Repr(format!("{:?}", (first)), "Fortune".to_string()),
-            __XlatePyVal::Repr(format!("{:?}", (second)), "Fortune".to_string()),
+            {
+                let __pyo_41 = &(first);
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_41),
+                    "Fortune".to_string(),
+                    vec![
+                        (
+                            "number".to_string(),
+                            __XlatePyVal::Int((*(&__pyo_41.number)) as i128),
+                        ),
+                        (
+                            "rank".to_string(),
+                            __XlatePyVal::Str((&__pyo_41.rank).to_string()),
+                        ),
+                        ("waka".to_string(), {
+                            let __pyt_42 = (&__pyo_41.waka);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_42.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_42.1).to_string()),
+                            ])
+                        }),
+                        (
+                            "summary".to_string(),
+                            __XlatePyVal::Str((&__pyo_41.summary).to_string()),
+                        ),
+                        (
+                            "items".to_string(),
+                            __XlatePyVal::List(
+                                (&__pyo_41.items)
+                                    .iter()
+                                    .map(|__pyv_43| {
+                                        let __pyt_44 = (__pyv_43);
+                                        __XlatePyVal::Tuple(vec![
+                                            __XlatePyVal::Str((&__pyt_44.0).to_string()),
+                                            __XlatePyVal::Str((&__pyt_44.1).to_string()),
+                                        ])
+                                    })
+                                    .collect(),
+                            ),
+                        ),
+                        (
+                            "format".to_string(),
+                            __XlatePyVal::Str((&__pyo_41.format).to_string()),
+                        ),
+                    ],
+                    vec!["Fortune".to_string()],
+                )
+            },
+            {
+                let __pyo_49 = &(second);
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_49),
+                    "Fortune".to_string(),
+                    vec![
+                        (
+                            "number".to_string(),
+                            __XlatePyVal::Int((*(&__pyo_49.number)) as i128),
+                        ),
+                        (
+                            "rank".to_string(),
+                            __XlatePyVal::Str((&__pyo_49.rank).to_string()),
+                        ),
+                        ("waka".to_string(), {
+                            let __pyt_50 = (&__pyo_49.waka);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_50.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_50.1).to_string()),
+                            ])
+                        }),
+                        (
+                            "summary".to_string(),
+                            __XlatePyVal::Str((&__pyo_49.summary).to_string()),
+                        ),
+                        (
+                            "items".to_string(),
+                            __XlatePyVal::List(
+                                (&__pyo_49.items)
+                                    .iter()
+                                    .map(|__pyv_51| {
+                                        let __pyt_52 = (__pyv_51);
+                                        __XlatePyVal::Tuple(vec![
+                                            __XlatePyVal::Str((&__pyt_52.0).to_string()),
+                                            __XlatePyVal::Str((&__pyt_52.1).to_string()),
+                                        ])
+                                    })
+                                    .collect(),
+                            ),
+                        ),
+                        (
+                            "format".to_string(),
+                            __XlatePyVal::Str((&__pyo_49.format).to_string()),
+                        ),
+                    ],
+                    vec!["Fortune".to_string()],
+                )
+            },
             self.__base.long_message,
             None,
         );
@@ -6636,18 +7056,18 @@ impl DailyFixTest {
                 .get_or_draw(999, 222, Some("2026-11-09".to_string()));
         __xlate_assert_true(
             {
-                let __pyb_38 = __XlatePyVal::Bool((created_a));
-                if __xlate_py_truthy(&__pyb_38) {
+                let __pyb_54 = __XlatePyVal::Bool((created_a));
+                if __xlate_py_truthy(&__pyb_54) {
                     {
-                        let __pyb_37 = __XlatePyVal::Bool((created_b));
-                        if __xlate_py_truthy(&__pyb_37) {
+                        let __pyb_53 = __XlatePyVal::Bool((created_b));
+                        if __xlate_py_truthy(&__pyb_53) {
                             __XlatePyVal::Bool((created_c))
                         } else {
-                            __pyb_37
+                            __pyb_53
                         }
                     }
                 } else {
-                    __pyb_38
+                    __pyb_54
                 }
             },
             self.__base.long_message,
@@ -6662,8 +7082,102 @@ impl DailyFixTest {
             crate::core::general::omikuji::fortunes::seeded_rng(1, 2, "2026-11-09".to_string()),
         );
         __xlate_assert_eq(
-            __XlatePyVal::Repr(format!("{:?}", (a)), "Fortune".to_string()),
-            __XlatePyVal::Repr(format!("{:?}", (b)), "Fortune".to_string()),
+            {
+                let __pyo_59 = &(a);
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_59),
+                    "Fortune".to_string(),
+                    vec![
+                        (
+                            "number".to_string(),
+                            __XlatePyVal::Int((*(&__pyo_59.number)) as i128),
+                        ),
+                        (
+                            "rank".to_string(),
+                            __XlatePyVal::Str((&__pyo_59.rank).to_string()),
+                        ),
+                        ("waka".to_string(), {
+                            let __pyt_60 = (&__pyo_59.waka);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_60.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_60.1).to_string()),
+                            ])
+                        }),
+                        (
+                            "summary".to_string(),
+                            __XlatePyVal::Str((&__pyo_59.summary).to_string()),
+                        ),
+                        (
+                            "items".to_string(),
+                            __XlatePyVal::List(
+                                (&__pyo_59.items)
+                                    .iter()
+                                    .map(|__pyv_61| {
+                                        let __pyt_62 = (__pyv_61);
+                                        __XlatePyVal::Tuple(vec![
+                                            __XlatePyVal::Str((&__pyt_62.0).to_string()),
+                                            __XlatePyVal::Str((&__pyt_62.1).to_string()),
+                                        ])
+                                    })
+                                    .collect(),
+                            ),
+                        ),
+                        (
+                            "format".to_string(),
+                            __XlatePyVal::Str((&__pyo_59.format).to_string()),
+                        ),
+                    ],
+                    vec!["Fortune".to_string()],
+                )
+            },
+            {
+                let __pyo_67 = &(b);
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_67),
+                    "Fortune".to_string(),
+                    vec![
+                        (
+                            "number".to_string(),
+                            __XlatePyVal::Int((*(&__pyo_67.number)) as i128),
+                        ),
+                        (
+                            "rank".to_string(),
+                            __XlatePyVal::Str((&__pyo_67.rank).to_string()),
+                        ),
+                        ("waka".to_string(), {
+                            let __pyt_68 = (&__pyo_67.waka);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_68.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_68.1).to_string()),
+                            ])
+                        }),
+                        (
+                            "summary".to_string(),
+                            __XlatePyVal::Str((&__pyo_67.summary).to_string()),
+                        ),
+                        (
+                            "items".to_string(),
+                            __XlatePyVal::List(
+                                (&__pyo_67.items)
+                                    .iter()
+                                    .map(|__pyv_69| {
+                                        let __pyt_70 = (__pyv_69);
+                                        __XlatePyVal::Tuple(vec![
+                                            __XlatePyVal::Str((&__pyt_70.0).to_string()),
+                                            __XlatePyVal::Str((&__pyt_70.1).to_string()),
+                                        ])
+                                    })
+                                    .collect(),
+                            ),
+                        ),
+                        (
+                            "format".to_string(),
+                            __XlatePyVal::Str((&__pyo_67.format).to_string()),
+                        ),
+                    ],
+                    vec!["Fortune".to_string()],
+                )
+            },
             self.__base.long_message,
             None,
         );
@@ -6672,7 +7186,7 @@ impl DailyFixTest {
             __XlatePyVal::List(
                 (crate::core::general::omikuji::fortunes::__data_RANKS())
                     .iter()
-                    .map(|__pyv_40| __XlatePyVal::Str((__pyv_40).to_string()))
+                    .map(|__pyv_72| __XlatePyVal::Str((__pyv_72).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6680,11 +7194,11 @@ impl DailyFixTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool({
-                let __pyc_41 = __XlatePyVal::Int((1) as i128);
-                let __pyc_42 = __XlatePyVal::Int((a.number) as i128);
-                __xlate_py_compare("<=", &__pyc_41, &__pyc_42) && {
-                    let __pyc_43 = __XlatePyVal::Int((100) as i128);
-                    __xlate_py_compare("<=", &__pyc_42, &__pyc_43)
+                let __pyc_73 = __XlatePyVal::Int((1) as i128);
+                let __pyc_74 = __XlatePyVal::Int((a.number) as i128);
+                __xlate_py_compare("<=", &__pyc_73, &__pyc_74) && {
+                    let __pyc_75 = __XlatePyVal::Int((100) as i128);
+                    __xlate_py_compare("<=", &__pyc_74, &__pyc_75)
                 }
             }),
             self.__base.long_message,
@@ -6715,8 +7229,102 @@ impl DailyFixTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Repr(format!("{:?}", (first)), "Fortune".to_string()),
-            __XlatePyVal::Repr(format!("{:?}", (second)), "Fortune".to_string()),
+            {
+                let __pyo_80 = &(first);
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_80),
+                    "Fortune".to_string(),
+                    vec![
+                        (
+                            "number".to_string(),
+                            __XlatePyVal::Int((*(&__pyo_80.number)) as i128),
+                        ),
+                        (
+                            "rank".to_string(),
+                            __XlatePyVal::Str((&__pyo_80.rank).to_string()),
+                        ),
+                        ("waka".to_string(), {
+                            let __pyt_81 = (&__pyo_80.waka);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_81.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_81.1).to_string()),
+                            ])
+                        }),
+                        (
+                            "summary".to_string(),
+                            __XlatePyVal::Str((&__pyo_80.summary).to_string()),
+                        ),
+                        (
+                            "items".to_string(),
+                            __XlatePyVal::List(
+                                (&__pyo_80.items)
+                                    .iter()
+                                    .map(|__pyv_82| {
+                                        let __pyt_83 = (__pyv_82);
+                                        __XlatePyVal::Tuple(vec![
+                                            __XlatePyVal::Str((&__pyt_83.0).to_string()),
+                                            __XlatePyVal::Str((&__pyt_83.1).to_string()),
+                                        ])
+                                    })
+                                    .collect(),
+                            ),
+                        ),
+                        (
+                            "format".to_string(),
+                            __XlatePyVal::Str((&__pyo_80.format).to_string()),
+                        ),
+                    ],
+                    vec!["Fortune".to_string()],
+                )
+            },
+            {
+                let __pyo_88 = &(second);
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_88),
+                    "Fortune".to_string(),
+                    vec![
+                        (
+                            "number".to_string(),
+                            __XlatePyVal::Int((*(&__pyo_88.number)) as i128),
+                        ),
+                        (
+                            "rank".to_string(),
+                            __XlatePyVal::Str((&__pyo_88.rank).to_string()),
+                        ),
+                        ("waka".to_string(), {
+                            let __pyt_89 = (&__pyo_88.waka);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_89.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_89.1).to_string()),
+                            ])
+                        }),
+                        (
+                            "summary".to_string(),
+                            __XlatePyVal::Str((&__pyo_88.summary).to_string()),
+                        ),
+                        (
+                            "items".to_string(),
+                            __XlatePyVal::List(
+                                (&__pyo_88.items)
+                                    .iter()
+                                    .map(|__pyv_90| {
+                                        let __pyt_91 = (__pyv_90);
+                                        __XlatePyVal::Tuple(vec![
+                                            __XlatePyVal::Str((&__pyt_91.0).to_string()),
+                                            __XlatePyVal::Str((&__pyt_91.1).to_string()),
+                                        ])
+                                    })
+                                    .collect(),
+                            ),
+                        ),
+                        (
+                            "format".to_string(),
+                            __XlatePyVal::Str((&__pyo_88.format).to_string()),
+                        ),
+                    ],
+                    vec!["Fortune".to_string()],
+                )
+            },
             self.__base.long_message,
             None,
         );
@@ -6804,7 +7412,7 @@ impl UnlimitedUserTest {
             __XlatePyVal::Set(
                 (crate::core::general::omikuji::store::__data_UNLIMITED_USER_IDS())
                     .iter()
-                    .map(|__pyv_45| __XlatePyVal::Int((*(__pyv_45)) as i128))
+                    .map(|__pyv_93| __XlatePyVal::Int((*(__pyv_93)) as i128))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6864,7 +7472,7 @@ impl UnlimitedUserTest {
                 vec![__XlatePyVal::Set(
                     (results)
                         .iter()
-                        .map(|__pyv_48| __xlate_py_from_json((__pyv_48)))
+                        .map(|__pyv_96| __xlate_py_from_json((__pyv_96)))
                         .collect(),
                 )],
             ),
@@ -6892,8 +7500,102 @@ impl UnlimitedUserTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Repr(format!("{:?}", (first)), "Fortune".to_string()),
-            __XlatePyVal::Repr(format!("{:?}", (second)), "Fortune".to_string()),
+            {
+                let __pyo_101 = &(first);
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_101),
+                    "Fortune".to_string(),
+                    vec![
+                        (
+                            "number".to_string(),
+                            __XlatePyVal::Int((*(&__pyo_101.number)) as i128),
+                        ),
+                        (
+                            "rank".to_string(),
+                            __XlatePyVal::Str((&__pyo_101.rank).to_string()),
+                        ),
+                        ("waka".to_string(), {
+                            let __pyt_102 = (&__pyo_101.waka);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_102.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_102.1).to_string()),
+                            ])
+                        }),
+                        (
+                            "summary".to_string(),
+                            __XlatePyVal::Str((&__pyo_101.summary).to_string()),
+                        ),
+                        (
+                            "items".to_string(),
+                            __XlatePyVal::List(
+                                (&__pyo_101.items)
+                                    .iter()
+                                    .map(|__pyv_103| {
+                                        let __pyt_104 = (__pyv_103);
+                                        __XlatePyVal::Tuple(vec![
+                                            __XlatePyVal::Str((&__pyt_104.0).to_string()),
+                                            __XlatePyVal::Str((&__pyt_104.1).to_string()),
+                                        ])
+                                    })
+                                    .collect(),
+                            ),
+                        ),
+                        (
+                            "format".to_string(),
+                            __XlatePyVal::Str((&__pyo_101.format).to_string()),
+                        ),
+                    ],
+                    vec!["Fortune".to_string()],
+                )
+            },
+            {
+                let __pyo_109 = &(second);
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_109),
+                    "Fortune".to_string(),
+                    vec![
+                        (
+                            "number".to_string(),
+                            __XlatePyVal::Int((*(&__pyo_109.number)) as i128),
+                        ),
+                        (
+                            "rank".to_string(),
+                            __XlatePyVal::Str((&__pyo_109.rank).to_string()),
+                        ),
+                        ("waka".to_string(), {
+                            let __pyt_110 = (&__pyo_109.waka);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_110.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_110.1).to_string()),
+                            ])
+                        }),
+                        (
+                            "summary".to_string(),
+                            __XlatePyVal::Str((&__pyo_109.summary).to_string()),
+                        ),
+                        (
+                            "items".to_string(),
+                            __XlatePyVal::List(
+                                (&__pyo_109.items)
+                                    .iter()
+                                    .map(|__pyv_111| {
+                                        let __pyt_112 = (__pyv_111);
+                                        __XlatePyVal::Tuple(vec![
+                                            __XlatePyVal::Str((&__pyt_112.0).to_string()),
+                                            __XlatePyVal::Str((&__pyt_112.1).to_string()),
+                                        ])
+                                    })
+                                    .collect(),
+                            ),
+                        ),
+                        (
+                            "format".to_string(),
+                            __XlatePyVal::Str((&__pyo_109.format).to_string()),
+                        ),
+                    ],
+                    vec!["Fortune".to_string()],
+                )
+            },
             self.__base.long_message,
             None,
         );
@@ -6958,12 +7660,12 @@ impl RenderTest {
             (100, ("百").to_string()),
         ]);
         for (number, expected) in cases.iter() {
-            let __ut_label_50 = vec![format!(
+            let __ut_label_114 = vec![format!(
                 "number={}",
                 __xlate_py_repr(&__XlatePyVal::Int((number) as i128))
             )]
             .join(", ");
-            let __ut_res_49 = __xlate_catch(|| {
+            let __ut_res_113 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::render::kanji_number(number)).to_string(),
@@ -6973,11 +7675,11 @@ impl RenderTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_49 {
+            if let Err((__kind, __msg)) = __ut_res_113 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_50, __kind, __msg));
+                        .push((__ut_label_114, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -7371,7 +8073,7 @@ impl TriggerTest {
                 vec![__XlatePyVal::List(
                     (replies)
                         .iter()
-                        .map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string()))
+                        .map(|__pyv_117| __XlatePyVal::Str((__pyv_117).to_string()))
                         .collect(),
                 )],
             ),
@@ -7385,7 +8087,7 @@ impl TriggerTest {
                 __XlatePyVal::List(
                     (replies)
                         .iter()
-                        .map(|__pyv_56| __XlatePyVal::Str((__pyv_56).to_string()))
+                        .map(|__pyv_120| __XlatePyVal::Str((__pyv_120).to_string()))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -7412,7 +8114,7 @@ impl TriggerTest {
             __XlatePyVal::List(
                 (replies)
                     .iter()
-                    .map(|__pyv_58| __XlatePyVal::Str((__pyv_58).to_string()))
+                    .map(|__pyv_122| __XlatePyVal::Str((__pyv_122).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7434,7 +8136,7 @@ impl TriggerTest {
             __XlatePyVal::List(
                 (replies)
                     .iter()
-                    .map(|__pyv_60| __XlatePyVal::Str((__pyv_60).to_string()))
+                    .map(|__pyv_124| __XlatePyVal::Str((__pyv_124).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7456,7 +8158,7 @@ impl TriggerTest {
             __XlatePyVal::List(
                 (replies)
                     .iter()
-                    .map(|__pyv_62| __XlatePyVal::Str((__pyv_62).to_string()))
+                    .map(|__pyv_126| __XlatePyVal::Str((__pyv_126).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7478,7 +8180,7 @@ impl TriggerTest {
             __XlatePyVal::List(
                 (replies)
                     .iter()
-                    .map(|__pyv_64| __XlatePyVal::Str((__pyv_64).to_string()))
+                    .map(|__pyv_128| __XlatePyVal::Str((__pyv_128).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7500,7 +8202,7 @@ impl TriggerTest {
             __XlatePyVal::List(
                 (replies)
                     .iter()
-                    .map(|__pyv_66| __XlatePyVal::Str((__pyv_66).to_string()))
+                    .map(|__pyv_130| __XlatePyVal::Str((__pyv_130).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7516,7 +8218,7 @@ impl TriggerTest {
             __XlatePyVal::List(
                 (replies)
                     .iter()
-                    .map(|__pyv_68| __XlatePyVal::Str((__pyv_68).to_string()))
+                    .map(|__pyv_132| __XlatePyVal::Str((__pyv_132).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7541,7 +8243,7 @@ impl TriggerTest {
                 vec![__XlatePyVal::List(
                     (replies)
                         .iter()
-                        .map(|__pyv_71| __XlatePyVal::Str((__pyv_71).to_string()))
+                        .map(|__pyv_135| __XlatePyVal::Str((__pyv_135).to_string()))
                         .collect(),
                 )],
             ),
@@ -7567,7 +8269,7 @@ impl TriggerTest {
                 vec![__XlatePyVal::List(
                     (replies)
                         .iter()
-                        .map(|__pyv_74| __XlatePyVal::Str((__pyv_74).to_string()))
+                        .map(|__pyv_138| __XlatePyVal::Str((__pyv_138).to_string()))
                         .collect(),
                 )],
             ),
@@ -7583,7 +8285,7 @@ impl TriggerTest {
                 vec![__XlatePyVal::List(
                     (replies)
                         .iter()
-                        .map(|__pyv_77| __XlatePyVal::Str((__pyv_77).to_string()))
+                        .map(|__pyv_141| __XlatePyVal::Str((__pyv_141).to_string()))
                         .collect(),
                 )],
             ),
@@ -7911,7 +8613,7 @@ impl FormatWeightsTest {
             __XlatePyVal::List(
                 (crate::core::general::omikuji::fortunes::__data_FORMATS())
                     .iter()
-                    .map(|__pyv_79| __XlatePyVal::Str((__pyv_79).to_string()))
+                    .map(|__pyv_144| __XlatePyVal::Str((__pyv_144).to_string()))
                     .collect(),
             ),
             __XlatePyVal::Tuple(vec![
@@ -7929,7 +8631,7 @@ impl FormatWeightsTest {
                 vec![__XlatePyVal::List(
                     (crate::core::general::omikuji::fortunes::__data_FORMAT_WEIGHTS())
                         .iter()
-                        .map(|__pyv_82| __XlatePyVal::Int((*(__pyv_82)) as i128))
+                        .map(|__pyv_147| __XlatePyVal::Int((*(__pyv_147)) as i128))
                         .collect(),
                 )],
             ),
@@ -7938,7 +8640,7 @@ impl FormatWeightsTest {
                 vec![__XlatePyVal::List(
                     (crate::core::general::omikuji::fortunes::__data_FORMATS())
                         .iter()
-                        .map(|__pyv_85| __XlatePyVal::Str((__pyv_85).to_string()))
+                        .map(|__pyv_150| __XlatePyVal::Str((__pyv_150).to_string()))
                         .collect(),
                 )],
             ),
@@ -7951,7 +8653,7 @@ impl FormatWeightsTest {
                 vec![__XlatePyVal::List(
                     (crate::core::general::omikuji::fortunes::__data_FORMAT_WEIGHTS())
                         .iter()
-                        .map(|__pyv_88| __XlatePyVal::Int((*(__pyv_88)) as i128))
+                        .map(|__pyv_153| __XlatePyVal::Int((*(__pyv_153)) as i128))
                         .collect(),
                 )],
             ),
@@ -7972,12 +8674,12 @@ impl FormatWeightsTest {
             (100, "gaming".to_string()),
         ];
         for (roll, expected) in boundaries {
-            let __ut_label_90 = vec![format!(
+            let __ut_label_155 = vec![format!(
                 "roll={}",
                 __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
             )]
             .join(", ");
-            let __ut_res_89 = __xlate_catch(|| {
+            let __ut_res_154 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::fortunes::pick_format(_FixedRoll::new(
@@ -7990,11 +8692,11 @@ impl FormatWeightsTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_89 {
+            if let Err((__kind, __msg)) = __ut_res_154 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_90, __kind, __msg));
+                        .push((__ut_label_155, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -8006,13 +8708,13 @@ impl FormatWeightsTest {
             __xlate_py_set_of(__XlatePyVal::Dict(
                 (F.FORMAT_RANK_WEIGHTS)
                     .iter()
-                    .map(|(__pyk_97, __pyv_98)| {
+                    .map(|(__pyk_162, __pyv_163)| {
                         (
-                            __XlatePyVal::Str((__pyk_97).to_string()),
+                            __XlatePyVal::Str((__pyk_162).to_string()),
                             __XlatePyVal::List(
-                                (__pyv_98)
+                                (__pyv_163)
                                     .iter()
-                                    .map(|__pyv_99| __XlatePyVal::Int((*(__pyv_99)) as i128))
+                                    .map(|__pyv_164| __XlatePyVal::Int((*(__pyv_164)) as i128))
                                     .collect(),
                             ),
                         )
@@ -8022,7 +8724,7 @@ impl FormatWeightsTest {
             __xlate_py_set_of(__XlatePyVal::List(
                 (crate::core::general::omikuji::fortunes::__data_FORMATS())
                     .iter()
-                    .map(|__pyv_102| __XlatePyVal::Str((__pyv_102).to_string()))
+                    .map(|__pyv_167| __XlatePyVal::Str((__pyv_167).to_string()))
                     .collect(),
             )),
             self.__base.long_message,
@@ -8040,7 +8742,7 @@ impl FormatWeightsTest {
                     vec![__XlatePyVal::List(
                         (weights)
                             .iter()
-                            .map(|__pyv_105| __XlatePyVal::Int((*(__pyv_105)) as i128))
+                            .map(|__pyv_170| __XlatePyVal::Int((*(__pyv_170)) as i128))
                             .collect(),
                     )],
                 ),
@@ -8049,7 +8751,7 @@ impl FormatWeightsTest {
                     vec![__XlatePyVal::List(
                         (crate::core::general::omikuji::fortunes::__data_RANKS())
                             .iter()
-                            .map(|__pyv_108| __XlatePyVal::Str((__pyv_108).to_string()))
+                            .map(|__pyv_173| __XlatePyVal::Str((__pyv_173).to_string()))
                             .collect(),
                     )],
                 ),
@@ -8062,7 +8764,7 @@ impl FormatWeightsTest {
                     vec![__XlatePyVal::List(
                         (weights)
                             .iter()
-                            .map(|__pyv_111| __XlatePyVal::Int((*(__pyv_111)) as i128))
+                            .map(|__pyv_176| __XlatePyVal::Int((*(__pyv_176)) as i128))
                             .collect(),
                     )],
                 ),
@@ -8078,13 +8780,13 @@ impl FormatWeightsTest {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "normal")))
                     .clone())
                 .iter()
-                .map(|__pyv_112| __XlatePyVal::Int((*(__pyv_112)) as i128))
+                .map(|__pyv_177| __XlatePyVal::Int((*(__pyv_177)) as i128))
                 .collect(),
             ),
             __XlatePyVal::List(
                 (crate::core::general::omikuji::fortunes::__data_RANK_WEIGHTS())
                     .iter()
-                    .map(|__pyv_114| __XlatePyVal::Int((*(__pyv_114)) as i128))
+                    .map(|__pyv_179| __XlatePyVal::Int((*(__pyv_179)) as i128))
                     .collect(),
             ),
             self.__base.long_message,
@@ -8112,12 +8814,12 @@ impl FormatWeightsTest {
             (100, "小凶".to_string()),
         ];
         for (roll, expected) in boundaries {
-            let __ut_label_116 = vec![format!(
+            let __ut_label_181 = vec![format!(
                 "roll={}",
                 __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
             )]
             .join(", ");
-            let __ut_res_115 = __xlate_catch(|| {
+            let __ut_res_180 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::fortunes::pick_rank(
@@ -8131,11 +8833,11 @@ impl FormatWeightsTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_115 {
+            if let Err((__kind, __msg)) = __ut_res_180 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_116, __kind, __msg));
+                        .push((__ut_label_181, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -8185,12 +8887,12 @@ impl FormatWeightsTest {
             (100, "大凶".to_string()),
         ];
         for (roll, expected) in boundaries {
-            let __ut_label_118 = vec![format!(
+            let __ut_label_183 = vec![format!(
                 "roll={}",
                 __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
             )]
             .join(", ");
-            let __ut_res_117 = __xlate_catch(|| {
+            let __ut_res_182 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::fortunes::pick_rank(
@@ -8204,11 +8906,11 @@ impl FormatWeightsTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_117 {
+            if let Err((__kind, __msg)) = __ut_res_182 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_118, __kind, __msg));
+                        .push((__ut_label_183, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -8259,12 +8961,12 @@ impl FormatWeightsTest {
             (100, "大凶".to_string()),
         ];
         for (roll, expected) in boundaries {
-            let __ut_label_120 = vec![format!(
+            let __ut_label_185 = vec![format!(
                 "roll={}",
                 __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
             )]
             .join(", ");
-            let __ut_res_119 = __xlate_catch(|| {
+            let __ut_res_184 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::fortunes::pick_rank(
@@ -8278,11 +8980,11 @@ impl FormatWeightsTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_119 {
+            if let Err((__kind, __msg)) = __ut_res_184 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_120, __kind, __msg));
+                        .push((__ut_label_185, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -8357,7 +9059,7 @@ impl FormatStorageTest {
             __XlatePyVal::List(
                 (crate::core::general::omikuji::fortunes::__data_FORMATS())
                     .iter()
-                    .map(|__pyv_122| __XlatePyVal::Str((__pyv_122).to_string()))
+                    .map(|__pyv_187| __XlatePyVal::Str((__pyv_187).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -8384,13 +9086,13 @@ impl FormatStorageTest {
             __XlatePyVal::Set(
                 (seen)
                     .iter()
-                    .map(|__pyv_124| __XlatePyVal::Str((__pyv_124).to_string()))
+                    .map(|__pyv_189| __XlatePyVal::Str((__pyv_189).to_string()))
                     .collect(),
             ),
             __xlate_py_set_of(__XlatePyVal::List(
                 (crate::core::general::omikuji::fortunes::__data_FORMATS())
                     .iter()
-                    .map(|__pyv_127| __XlatePyVal::Str((__pyv_127).to_string()))
+                    .map(|__pyv_192| __XlatePyVal::Str((__pyv_192).to_string()))
                     .collect(),
             )),
             self.__base.long_message,
@@ -8401,16 +9103,104 @@ impl FormatStorageTest {
         for fmt in crate::core::general::omikuji::fortunes::__data_FORMATS() {
             let mut fortune = self._fortune(fmt);
             __xlate_assert_eq(
-                __XlatePyVal::Repr(
-                    format!(
-                        "{:?}",
-                        (crate::core::general::omikuji::fortunes::Fortune::from_dict(
-                            fortune.to_dict()
-                        ))
-                    ),
-                    "Fortune".to_string(),
-                ),
-                __XlatePyVal::Repr(format!("{:?}", (fortune)), "Fortune".to_string()),
+                {
+                    let __pyo_197 = &(crate::core::general::omikuji::fortunes::Fortune::from_dict(
+                        fortune.to_dict(),
+                    ));
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_197),
+                        "Fortune".to_string(),
+                        vec![
+                            (
+                                "number".to_string(),
+                                __XlatePyVal::Int((*(&__pyo_197.number)) as i128),
+                            ),
+                            (
+                                "rank".to_string(),
+                                __XlatePyVal::Str((&__pyo_197.rank).to_string()),
+                            ),
+                            ("waka".to_string(), {
+                                let __pyt_198 = (&__pyo_197.waka);
+                                __XlatePyVal::Tuple(vec![
+                                    __XlatePyVal::Str((&__pyt_198.0).to_string()),
+                                    __XlatePyVal::Str((&__pyt_198.1).to_string()),
+                                ])
+                            }),
+                            (
+                                "summary".to_string(),
+                                __XlatePyVal::Str((&__pyo_197.summary).to_string()),
+                            ),
+                            (
+                                "items".to_string(),
+                                __XlatePyVal::List(
+                                    (&__pyo_197.items)
+                                        .iter()
+                                        .map(|__pyv_199| {
+                                            let __pyt_200 = (__pyv_199);
+                                            __XlatePyVal::Tuple(vec![
+                                                __XlatePyVal::Str((&__pyt_200.0).to_string()),
+                                                __XlatePyVal::Str((&__pyt_200.1).to_string()),
+                                            ])
+                                        })
+                                        .collect(),
+                                ),
+                            ),
+                            (
+                                "format".to_string(),
+                                __XlatePyVal::Str((&__pyo_197.format).to_string()),
+                            ),
+                        ],
+                        vec!["Fortune".to_string()],
+                    )
+                },
+                {
+                    let __pyo_205 = &(fortune);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_205),
+                        "Fortune".to_string(),
+                        vec![
+                            (
+                                "number".to_string(),
+                                __XlatePyVal::Int((*(&__pyo_205.number)) as i128),
+                            ),
+                            (
+                                "rank".to_string(),
+                                __XlatePyVal::Str((&__pyo_205.rank).to_string()),
+                            ),
+                            ("waka".to_string(), {
+                                let __pyt_206 = (&__pyo_205.waka);
+                                __XlatePyVal::Tuple(vec![
+                                    __XlatePyVal::Str((&__pyt_206.0).to_string()),
+                                    __XlatePyVal::Str((&__pyt_206.1).to_string()),
+                                ])
+                            }),
+                            (
+                                "summary".to_string(),
+                                __XlatePyVal::Str((&__pyo_205.summary).to_string()),
+                            ),
+                            (
+                                "items".to_string(),
+                                __XlatePyVal::List(
+                                    (&__pyo_205.items)
+                                        .iter()
+                                        .map(|__pyv_207| {
+                                            let __pyt_208 = (__pyv_207);
+                                            __XlatePyVal::Tuple(vec![
+                                                __XlatePyVal::Str((&__pyt_208.0).to_string()),
+                                                __XlatePyVal::Str((&__pyt_208.1).to_string()),
+                                            ])
+                                        })
+                                        .collect(),
+                                ),
+                            ),
+                            (
+                                "format".to_string(),
+                                __XlatePyVal::Str((&__pyo_205.format).to_string()),
+                            ),
+                        ],
+                        vec!["Fortune".to_string()],
+                    )
+                },
                 self.__base.long_message,
                 None,
             );
@@ -8539,8 +9329,102 @@ impl FormatDailyFixTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Repr(format!("{:?}", (third)), "Fortune".to_string()),
-            __XlatePyVal::Repr(format!("{:?}", (first)), "Fortune".to_string()),
+            {
+                let __pyo_213 = &(third);
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_213),
+                    "Fortune".to_string(),
+                    vec![
+                        (
+                            "number".to_string(),
+                            __XlatePyVal::Int((*(&__pyo_213.number)) as i128),
+                        ),
+                        (
+                            "rank".to_string(),
+                            __XlatePyVal::Str((&__pyo_213.rank).to_string()),
+                        ),
+                        ("waka".to_string(), {
+                            let __pyt_214 = (&__pyo_213.waka);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_214.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_214.1).to_string()),
+                            ])
+                        }),
+                        (
+                            "summary".to_string(),
+                            __XlatePyVal::Str((&__pyo_213.summary).to_string()),
+                        ),
+                        (
+                            "items".to_string(),
+                            __XlatePyVal::List(
+                                (&__pyo_213.items)
+                                    .iter()
+                                    .map(|__pyv_215| {
+                                        let __pyt_216 = (__pyv_215);
+                                        __XlatePyVal::Tuple(vec![
+                                            __XlatePyVal::Str((&__pyt_216.0).to_string()),
+                                            __XlatePyVal::Str((&__pyt_216.1).to_string()),
+                                        ])
+                                    })
+                                    .collect(),
+                            ),
+                        ),
+                        (
+                            "format".to_string(),
+                            __XlatePyVal::Str((&__pyo_213.format).to_string()),
+                        ),
+                    ],
+                    vec!["Fortune".to_string()],
+                )
+            },
+            {
+                let __pyo_221 = &(first);
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_221),
+                    "Fortune".to_string(),
+                    vec![
+                        (
+                            "number".to_string(),
+                            __XlatePyVal::Int((*(&__pyo_221.number)) as i128),
+                        ),
+                        (
+                            "rank".to_string(),
+                            __XlatePyVal::Str((&__pyo_221.rank).to_string()),
+                        ),
+                        ("waka".to_string(), {
+                            let __pyt_222 = (&__pyo_221.waka);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_222.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_222.1).to_string()),
+                            ])
+                        }),
+                        (
+                            "summary".to_string(),
+                            __XlatePyVal::Str((&__pyo_221.summary).to_string()),
+                        ),
+                        (
+                            "items".to_string(),
+                            __XlatePyVal::List(
+                                (&__pyo_221.items)
+                                    .iter()
+                                    .map(|__pyv_223| {
+                                        let __pyt_224 = (__pyv_223);
+                                        __XlatePyVal::Tuple(vec![
+                                            __XlatePyVal::Str((&__pyt_224.0).to_string()),
+                                            __XlatePyVal::Str((&__pyt_224.1).to_string()),
+                                        ])
+                                    })
+                                    .collect(),
+                            ),
+                        ),
+                        (
+                            "format".to_string(),
+                            __XlatePyVal::Str((&__pyo_221.format).to_string()),
+                        ),
+                    ],
+                    vec!["Fortune".to_string()],
+                )
+            },
             self.__base.long_message,
             None,
         );
@@ -8561,7 +9445,7 @@ impl FormatDailyFixTest {
                 vec![__XlatePyVal::Set(
                     (formats)
                         .iter()
-                        .map(|__pyv_130| __xlate_py_from_json((__pyv_130)))
+                        .map(|__pyv_227| __xlate_py_from_json((__pyv_227)))
                         .collect(),
                 )],
             ),
@@ -8852,12 +9736,12 @@ impl RenderGamingTest {
                 crate::core::general::omikuji::render::render_omikuji_image(
                     self._fortune(fmt, "大吉".to_string()),
                 );
-            let __ut_label_132 = vec![format!(
+            let __ut_label_229 = vec![format!(
                 "format={}",
                 __xlate_py_repr(&__XlatePyVal::Str((fmt).to_string()))
             )]
             .join(", ");
-            let __ut_res_131 = __xlate_catch(|| {
+            let __ut_res_228 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str((filename).to_string()),
                     __XlatePyVal::Str(("omikuji.png").to_string()),
@@ -8874,11 +9758,11 @@ impl RenderGamingTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_131 {
+            if let Err((__kind, __msg)) = __ut_res_228 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_132, __kind, __msg));
+                        .push((__ut_label_229, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -8938,12 +9822,12 @@ impl RegistryTest {
                     __XlatePyVal::Dict(
                         GENERAL_GENRES
                             .iter()
-                            .map(|__pyv_135| {
-                                (__XlatePyVal::Str((&__pyv_135.0).to_string()), {
-                                    let __pyt_136 = (&__pyv_135.1);
+                            .map(|__pyv_232| {
+                                (__XlatePyVal::Str((&__pyv_232.0).to_string()), {
+                                    let __pyt_233 = (&__pyv_232.1);
                                     __XlatePyVal::Tuple(vec![
-                                        __XlatePyVal::Str((&__pyt_136.0).to_string()),
-                                        __XlatePyVal::Str((&__pyt_136.1).to_string()),
+                                        __XlatePyVal::Str((&__pyt_233.0).to_string()),
+                                        __XlatePyVal::Str((&__pyt_233.1).to_string()),
                                     ])
                                 })
                             })
@@ -8961,8 +9845,58 @@ impl RegistryTest {
             .get("general:omikuji".to_string(), { None });
         {
             let __v = match &(spec) {
-                Some(__pyv_138) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_138)), "ActionSpec".to_string())
+                Some(__pyv_237) => {
+                    let __pyo_238 = (__pyv_237);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_238),
+                        "ActionSpec".to_string(),
+                        vec![
+                            (
+                                "id".to_string(),
+                                __XlatePyVal::Str((&__pyo_238.id).to_string()),
+                            ),
+                            (
+                                "root".to_string(),
+                                __XlatePyVal::Str((&__pyo_238.root).to_string()),
+                            ),
+                            (
+                                "value".to_string(),
+                                __XlatePyVal::Str((&__pyo_238.value).to_string()),
+                            ),
+                            (
+                                "label".to_string(),
+                                __XlatePyVal::Str((&__pyo_238.label).to_string()),
+                            ),
+                            (
+                                "genre".to_string(),
+                                __XlatePyVal::Str((&__pyo_238.genre).to_string()),
+                            ),
+                            (
+                                "genre_label".to_string(),
+                                __XlatePyVal::Str((&__pyo_238.genre_label).to_string()),
+                            ),
+                            (
+                                "description".to_string(),
+                                __XlatePyVal::Str((&__pyo_238.description).to_string()),
+                            ),
+                            (
+                                "permission".to_string(),
+                                match (&__pyo_238.permission) {
+                                    Some(__pyv_239) => __XlatePyVal::Str((__pyv_239).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "risk".to_string(),
+                                __XlatePyVal::Str((&__pyo_238.risk).to_string()),
+                            ),
+                            (
+                                "executor".to_string(),
+                                __XlatePyVal::Str((&__pyo_238.executor).to_string()),
+                            ),
+                        ],
+                        vec!["ActionSpec".to_string()],
+                    )
                 }
                 None => __XlatePyVal::Null,
             };

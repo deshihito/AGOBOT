@@ -2,8 +2,8 @@
  "source": "tests/test_voice_recv_patch.py",
  "from": "python",
  "to": "rust",
- "total": 291,
- "full": 244,
+ "total": 296,
+ "full": 249,
  "partial": 17,
  "unsupported": [
   {
@@ -43,10 +43,10 @@
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_voice_recv_patch.py:68:12",
+   "src": "tests/test_voice_recv_patch.py:68:29",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_voice_recv_patch.py:76:8",

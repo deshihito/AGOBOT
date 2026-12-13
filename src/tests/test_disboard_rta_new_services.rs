@@ -847,6 +847,12 @@ enum __XlatePyVal {
     Dict(Vec<(__XlatePyVal, __XlatePyVal)>),
     Path(String),
     Repr(String, String),
+    // Modelled object value (batch27): repr, Python type name,
+    // attribute fields, and base type names for isinstance.
+    // Attribute reads on a value recovered from a mock call
+    // (kwargs["embed"].description) resolve against the fields
+    // captured when the argument was recorded.
+    Object(String, String, Vec<(String, __XlatePyVal)>, Vec<String>),
 }
 #[allow(dead_code)]
 enum __XlateCleanup {
@@ -1097,6 +1103,7 @@ fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
         ),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
+        __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
     }
 }
 fn __xlate_py_str(__v: &__XlatePyVal) -> String {
@@ -1120,6 +1127,7 @@ fn __xlate_py_type_name(__v: &__XlatePyVal) -> String {
         __XlatePyVal::Dict(_) => "dict".to_string(),
         __XlatePyVal::Path(_) => "PosixPath".to_string(),
         __XlatePyVal::Repr(_, __t) => __t.clone(),
+        __XlatePyVal::Object(_, __t, _, _) => __t.clone(),
     }
 }
 fn __xlate_py_num(__v: &__XlatePyVal) -> Option<f64> {
@@ -1191,6 +1199,9 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
         (Repr(__x, _), Repr(__y, _)) => __x == __y,
+        (Object(__x, _, _, _), Object(__y, _, _, _)) => __x == __y,
+        (Object(__x, _, _, _), Repr(__y, _)) => __x == __y,
+        (Repr(__x, _), Object(__y, _, _, _)) => __x == __y,
         _ => __xlate_py_num_cmp(__a, __b) == Some(std::cmp::Ordering::Equal),
     }
 }
@@ -1207,6 +1218,42 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         }
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
+        __XlatePyVal::Object(_, __t, __fields, _) => {
+            // discord.py flag objects are bool(value); an Embed
+            // is truthy exactly when it carries any content
+            // (oracle-measured, discord.py 2.7.1).
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            match __t.as_str() {
+                "Permissions" | "Intents" | "MessageFlags" => {
+                    matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
+                }
+                "Embed" => {
+                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __proxy_set = |__n: &str| match __field(__n) {
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
+                            .iter()
+                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        _ => false,
+                    };
+                    __set("title")
+                        || __set("description")
+                        || __set("url")
+                        || __set("color")
+                        || __set("timestamp")
+                        || __proxy_set("footer")
+                        || __proxy_set("image")
+                        || __proxy_set("thumbnail")
+                        || __proxy_set("author")
+                        || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
+                }
+                _ => true,
+            }
+        }
     }
 }
 fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
@@ -1964,11 +2011,18 @@ fn __xlate_assert_is_instance(
     __msg: Option<String>,
 ) {
     let __actual = __xlate_py_type_name(&__v);
+    let __bases: Vec<String> = match &__v {
+        __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
+        _ => Vec::new(),
+    };
     let __matches = |__expected: &str| -> bool {
         if __expected == "object" {
             return true;
         }
         if __expected == __actual {
+            return true;
+        }
+        if __bases.iter().any(|__b| __b == __expected) {
             return true;
         }
         match (__actual.as_str(), __expected) {
@@ -3851,20 +3905,53 @@ impl DicoallDetectionTest {
     }
     pub fn test_dicoall_cooldown_one_hour(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Repr(
-                format!(
-                    "{:?}",
-                    (COOLDOWN
-                        .get("dicoall")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "dicoall")))
-                        .clone())
-                ),
-                "timedelta".to_string(),
-            ),
-            __XlatePyVal::Repr(
-                format!("{:?}", (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0))),
-                "timedelta".to_string(),
-            ),
+            {
+                let __pyo_0 = &(COOLDOWN
+                    .get("dicoall")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "dicoall")))
+                    .clone());
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_0),
+                    "timedelta".to_string(),
+                    vec![
+                        (
+                            "days".to_string(),
+                            __XlatePyVal::Int(__pyo_0.days() as i128),
+                        ),
+                        (
+                            "seconds".to_string(),
+                            __XlatePyVal::Int(__pyo_0.seconds() as i128),
+                        ),
+                        (
+                            "microseconds".to_string(),
+                            __XlatePyVal::Int(__pyo_0.microseconds() as i128),
+                        ),
+                    ],
+                    vec!["timedelta".to_string()],
+                )
+            },
+            {
+                let __pyo_2 = &(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0));
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_2),
+                    "timedelta".to_string(),
+                    vec![
+                        (
+                            "days".to_string(),
+                            __XlatePyVal::Int(__pyo_2.days() as i128),
+                        ),
+                        (
+                            "seconds".to_string(),
+                            __XlatePyVal::Int(__pyo_2.seconds() as i128),
+                        ),
+                        (
+                            "microseconds".to_string(),
+                            __XlatePyVal::Int(__pyo_2.microseconds() as i128),
+                        ),
+                    ],
+                    vec!["timedelta".to_string()],
+                )
+            },
             self.__base.long_message,
             None,
         );
@@ -3957,20 +4044,53 @@ impl DCafeDetectionTest {
     }
     pub fn test_dcafe_cooldown_two_hours(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Repr(
-                format!(
-                    "{:?}",
-                    (COOLDOWN
-                        .get("dcafe")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "dcafe")))
-                        .clone())
-                ),
-                "timedelta".to_string(),
-            ),
-            __XlatePyVal::Repr(
-                format!("{:?}", (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0))),
-                "timedelta".to_string(),
-            ),
+            {
+                let __pyo_3 = &(COOLDOWN
+                    .get("dcafe")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "dcafe")))
+                    .clone());
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_3),
+                    "timedelta".to_string(),
+                    vec![
+                        (
+                            "days".to_string(),
+                            __XlatePyVal::Int(__pyo_3.days() as i128),
+                        ),
+                        (
+                            "seconds".to_string(),
+                            __XlatePyVal::Int(__pyo_3.seconds() as i128),
+                        ),
+                        (
+                            "microseconds".to_string(),
+                            __XlatePyVal::Int(__pyo_3.microseconds() as i128),
+                        ),
+                    ],
+                    vec!["timedelta".to_string()],
+                )
+            },
+            {
+                let __pyo_5 = &(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0));
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_5),
+                    "timedelta".to_string(),
+                    vec![
+                        (
+                            "days".to_string(),
+                            __XlatePyVal::Int(__pyo_5.days() as i128),
+                        ),
+                        (
+                            "seconds".to_string(),
+                            __XlatePyVal::Int(__pyo_5.seconds() as i128),
+                        ),
+                        (
+                            "microseconds".to_string(),
+                            __XlatePyVal::Int(__pyo_5.microseconds() as i128),
+                        ),
+                    ],
+                    vec!["timedelta".to_string()],
+                )
+            },
             self.__base.long_message,
             None,
         );
@@ -4061,20 +4181,53 @@ impl SharkBotDetectionTest {
     }
     pub fn test_sharkbot_cooldown_two_hours(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Repr(
-                format!(
-                    "{:?}",
-                    (COOLDOWN
-                        .get("sharkbot")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "sharkbot")))
-                        .clone())
-                ),
-                "timedelta".to_string(),
-            ),
-            __XlatePyVal::Repr(
-                format!("{:?}", (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0))),
-                "timedelta".to_string(),
-            ),
+            {
+                let __pyo_6 = &(COOLDOWN
+                    .get("sharkbot")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "sharkbot")))
+                    .clone());
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_6),
+                    "timedelta".to_string(),
+                    vec![
+                        (
+                            "days".to_string(),
+                            __XlatePyVal::Int(__pyo_6.days() as i128),
+                        ),
+                        (
+                            "seconds".to_string(),
+                            __XlatePyVal::Int(__pyo_6.seconds() as i128),
+                        ),
+                        (
+                            "microseconds".to_string(),
+                            __XlatePyVal::Int(__pyo_6.microseconds() as i128),
+                        ),
+                    ],
+                    vec!["timedelta".to_string()],
+                )
+            },
+            {
+                let __pyo_8 = &(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0));
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_8),
+                    "timedelta".to_string(),
+                    vec![
+                        (
+                            "days".to_string(),
+                            __XlatePyVal::Int(__pyo_8.days() as i128),
+                        ),
+                        (
+                            "seconds".to_string(),
+                            __XlatePyVal::Int(__pyo_8.seconds() as i128),
+                        ),
+                        (
+                            "microseconds".to_string(),
+                            __XlatePyVal::Int(__pyo_8.microseconds() as i128),
+                        ),
+                    ],
+                    vec!["timedelta".to_string()],
+                )
+            },
             self.__base.long_message,
             None,
         );
@@ -4186,20 +4339,53 @@ impl DsioDetectionTest {
     }
     pub fn test_dsio_cooldown_two_hours(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Repr(
-                format!(
-                    "{:?}",
-                    (COOLDOWN
-                        .get("dsio")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "dsio")))
-                        .clone())
-                ),
-                "timedelta".to_string(),
-            ),
-            __XlatePyVal::Repr(
-                format!("{:?}", (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0))),
-                "timedelta".to_string(),
-            ),
+            {
+                let __pyo_9 = &(COOLDOWN
+                    .get("dsio")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "dsio")))
+                    .clone());
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_9),
+                    "timedelta".to_string(),
+                    vec![
+                        (
+                            "days".to_string(),
+                            __XlatePyVal::Int(__pyo_9.days() as i128),
+                        ),
+                        (
+                            "seconds".to_string(),
+                            __XlatePyVal::Int(__pyo_9.seconds() as i128),
+                        ),
+                        (
+                            "microseconds".to_string(),
+                            __XlatePyVal::Int(__pyo_9.microseconds() as i128),
+                        ),
+                    ],
+                    vec!["timedelta".to_string()],
+                )
+            },
+            {
+                let __pyo_11 = &(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0));
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_11),
+                    "timedelta".to_string(),
+                    vec![
+                        (
+                            "days".to_string(),
+                            __XlatePyVal::Int(__pyo_11.days() as i128),
+                        ),
+                        (
+                            "seconds".to_string(),
+                            __XlatePyVal::Int(__pyo_11.seconds() as i128),
+                        ),
+                        (
+                            "microseconds".to_string(),
+                            __XlatePyVal::Int(__pyo_11.microseconds() as i128),
+                        ),
+                    ],
+                    vec!["timedelta".to_string()],
+                )
+            },
             self.__base.long_message,
             None,
         );
@@ -4312,20 +4498,53 @@ impl DiscomDetectionTest {
     }
     pub fn test_discom_cooldown_fortyfive_minutes(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Repr(
-                format!(
-                    "{:?}",
-                    (COOLDOWN
-                        .get("discom")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "discom")))
-                        .clone())
-                ),
-                "timedelta".to_string(),
-            ),
-            __XlatePyVal::Repr(
-                format!("{:?}", (__XlateTimedelta::from_parts(0, 0, 0, 0, 45, 0, 0))),
-                "timedelta".to_string(),
-            ),
+            {
+                let __pyo_12 = &(COOLDOWN
+                    .get("discom")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "discom")))
+                    .clone());
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_12),
+                    "timedelta".to_string(),
+                    vec![
+                        (
+                            "days".to_string(),
+                            __XlatePyVal::Int(__pyo_12.days() as i128),
+                        ),
+                        (
+                            "seconds".to_string(),
+                            __XlatePyVal::Int(__pyo_12.seconds() as i128),
+                        ),
+                        (
+                            "microseconds".to_string(),
+                            __XlatePyVal::Int(__pyo_12.microseconds() as i128),
+                        ),
+                    ],
+                    vec!["timedelta".to_string()],
+                )
+            },
+            {
+                let __pyo_14 = &(__XlateTimedelta::from_parts(0, 0, 0, 0, 45, 0, 0));
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_14),
+                    "timedelta".to_string(),
+                    vec![
+                        (
+                            "days".to_string(),
+                            __XlatePyVal::Int(__pyo_14.days() as i128),
+                        ),
+                        (
+                            "seconds".to_string(),
+                            __XlatePyVal::Int(__pyo_14.seconds() as i128),
+                        ),
+                        (
+                            "microseconds".to_string(),
+                            __XlatePyVal::Int(__pyo_14.microseconds() as i128),
+                        ),
+                    ],
+                    vec!["timedelta".to_string()],
+                )
+            },
             self.__base.long_message,
             None,
         );

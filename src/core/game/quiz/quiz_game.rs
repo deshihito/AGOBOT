@@ -123,7 +123,15 @@ impl QuizSession {
             None
         }
     }
-    // UNIMPLEMENTED: return type of `next_question` cannot be determined uniquely from its return statements (core/game/quiz/quiz_game.py:45:4)
+    pub fn next_question(&mut self) -> Option<Value> {
+        self.index += 1;
+        self.answers = serde_json::Value::Object(vec![].into_iter().collect());
+        if self.index >= ((self.questions).len() as i64) {
+            self.finished = true;
+            return { None };
+        }
+        self.current().clone()
+    }
     pub fn submit<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> bool {
         todo!("UNIMPLEMENTED: method `submit` has unannotated parameter `user_id`")
     }

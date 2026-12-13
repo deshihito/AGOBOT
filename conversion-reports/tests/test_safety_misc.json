@@ -2,8 +2,8 @@
  "source": "tests/test_safety_misc.py",
  "from": "python",
  "to": "rust",
- "total": 1232,
- "full": 1012,
+ "total": 1234,
+ "full": 1015,
  "partial": 121,
  "unsupported": [
   {
@@ -44,12 +44,6 @@
   },
   {
    "src": "tests/test_safety_misc.py:133:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:134:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

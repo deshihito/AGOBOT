@@ -1853,6 +1853,12 @@ enum __XlatePyVal {
     Dict(Vec<(__XlatePyVal, __XlatePyVal)>),
     Path(String),
     Repr(String, String),
+    // Modelled object value (batch27): repr, Python type name,
+    // attribute fields, and base type names for isinstance.
+    // Attribute reads on a value recovered from a mock call
+    // (kwargs["embed"].description) resolve against the fields
+    // captured when the argument was recorded.
+    Object(String, String, Vec<(String, __XlatePyVal)>, Vec<String>),
 }
 #[allow(dead_code)]
 enum __XlateCleanup {
@@ -2103,6 +2109,7 @@ fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
         ),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
+        __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
     }
 }
 fn __xlate_py_str(__v: &__XlatePyVal) -> String {
@@ -2126,6 +2133,7 @@ fn __xlate_py_type_name(__v: &__XlatePyVal) -> String {
         __XlatePyVal::Dict(_) => "dict".to_string(),
         __XlatePyVal::Path(_) => "PosixPath".to_string(),
         __XlatePyVal::Repr(_, __t) => __t.clone(),
+        __XlatePyVal::Object(_, __t, _, _) => __t.clone(),
     }
 }
 fn __xlate_py_num(__v: &__XlatePyVal) -> Option<f64> {
@@ -2197,6 +2205,9 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
         (Repr(__x, _), Repr(__y, _)) => __x == __y,
+        (Object(__x, _, _, _), Object(__y, _, _, _)) => __x == __y,
+        (Object(__x, _, _, _), Repr(__y, _)) => __x == __y,
+        (Repr(__x, _), Object(__y, _, _, _)) => __x == __y,
         _ => __xlate_py_num_cmp(__a, __b) == Some(std::cmp::Ordering::Equal),
     }
 }
@@ -2213,6 +2224,42 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         }
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
+        __XlatePyVal::Object(_, __t, __fields, _) => {
+            // discord.py flag objects are bool(value); an Embed
+            // is truthy exactly when it carries any content
+            // (oracle-measured, discord.py 2.7.1).
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            match __t.as_str() {
+                "Permissions" | "Intents" | "MessageFlags" => {
+                    matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
+                }
+                "Embed" => {
+                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __proxy_set = |__n: &str| match __field(__n) {
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
+                            .iter()
+                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        _ => false,
+                    };
+                    __set("title")
+                        || __set("description")
+                        || __set("url")
+                        || __set("color")
+                        || __set("timestamp")
+                        || __proxy_set("footer")
+                        || __proxy_set("image")
+                        || __proxy_set("thumbnail")
+                        || __proxy_set("author")
+                        || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
+                }
+                _ => true,
+            }
+        }
     }
 }
 fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
@@ -2970,11 +3017,18 @@ fn __xlate_assert_is_instance(
     __msg: Option<String>,
 ) {
     let __actual = __xlate_py_type_name(&__v);
+    let __bases: Vec<String> = match &__v {
+        __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
+        _ => Vec::new(),
+    };
     let __matches = |__expected: &str| -> bool {
         if __expected == "object" {
             return true;
         }
         if __expected == __actual {
+            return true;
+        }
+        if __bases.iter().any(|__b| __b == __expected) {
             return true;
         }
         match (__actual.as_str(), __expected) {
@@ -5474,6 +5528,155 @@ fn __xlate_py_subscript(__container: __XlatePyVal, __index: __XlatePyVal) -> __X
         ),
     }
 }
+
+fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
+    // Attribute read on a modelled value (batch27).  Object
+    // fields were captured at recording/conversion time; a
+    // missing field is an AttributeError, as in CPython, except
+    // that a modelled pure method name yields a bound-method
+    // placeholder (truthy, never equal to a data value).
+    use __XlatePyVal::*;
+    let __no_attr = |__recv: &__XlatePyVal| -> ! {
+        __xlate_raise(
+            "AttributeError",
+            format!(
+                "'{}' object has no attribute '{}'",
+                __xlate_py_type_name(__recv),
+                __name
+            ),
+        )
+    };
+    match &__recv {
+        Object(_, __t, __fields, _) => {
+            if let Some((_, __v)) = __fields.iter().find(|(__k, _)| __k == __name) {
+                return __v.clone();
+            }
+            if __name == "__class__" {
+                return Repr(format!("<class '{}'>", __t), "type".to_string());
+            }
+            if __name == "__dict__" {
+                return Dict(
+                    __fields
+                        .iter()
+                        .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                        .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                        .collect(),
+                );
+            }
+            match __name {
+                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset" | "is_strict_subset"
+                | "is_strict_superset" | "is_empty" | "keys" | "values" | "items" | "get" => Repr(
+                    format!("<bound method {}.{}>", __t, __name),
+                    "method".to_string(),
+                ),
+                _ => __no_attr(&__recv),
+            }
+        }
+        Dict(_) => match __name {
+            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => Repr(
+                format!("<built-in method {} of dict object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        List(_) => match __name {
+            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove"
+            | "clear" | "sort" | "reverse" => Repr(
+                format!("<built-in method {} of list object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Tuple(_) => match __name {
+            "count" | "index" => Repr(
+                format!("<built-in method {} of tuple object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Set(_) => match __name {
+            "union"
+            | "intersection"
+            | "difference"
+            | "symmetric_difference"
+            | "issubset"
+            | "issuperset"
+            | "isdisjoint"
+            | "copy"
+            | "add"
+            | "discard"
+            | "remove"
+            | "clear"
+            | "pop" => Repr(
+                format!("<built-in method {} of set object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Str(_) => match __name {
+            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip"
+            | "rstrip" | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith"
+            | "endswith" | "find" | "rfind" | "index" | "rindex" | "count" | "format"
+            | "encode" | "zfill" | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal"
+            | "isalpha" | "isalnum" | "isspace" | "isupper" | "islower" | "istitle"
+            | "isidentifier" | "casefold" => Repr(
+                format!("<built-in method {} of str object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bytes(_) => Repr(
+            format!("<built-in method {} of bytes object>", __name),
+            "builtin_function_or_method".to_string(),
+        ),
+        Int(__n) => match __name {
+            "real" | "numerator" => Int(*__n),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            "bit_length" | "to_bytes" => Repr(
+                format!("<built-in method {} of int object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bool(__b) => match __name {
+            "real" | "numerator" => Int(if *__b { 1 } else { 0 }),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            _ => __no_attr(&__recv),
+        },
+        Float(__f) => match __name {
+            "real" => Float(*__f),
+            "imag" => Float(0.0),
+            "is_integer" | "hex" => Repr(
+                format!("<built-in method {} of float object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Path(__p) => {
+            let __base = __p.rsplit('/').next().unwrap_or(__p.as_str());
+            match __name {
+                "name" => Str(__base.to_string()),
+                "stem" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[..__i].to_string(),
+                    _ => __base.to_string(),
+                }),
+                "suffix" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[__i..].to_string(),
+                    _ => String::new(),
+                }),
+                "parent" => Path(match __p.rfind('/') {
+                    Some(0) => "/".to_string(),
+                    Some(__i) => __p[..__i].to_string(),
+                    None => ".".to_string(),
+                }),
+                _ => __no_attr(&__recv),
+            }
+        }
+        _ => __no_attr(&__recv),
+    }
+}
 fn __xlate_py_slice_indices(
     __len: i128,
     __start: Option<i128>,
@@ -5589,6 +5792,47 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
         Bytes(__b) => __b.len() as i128,
         List(__xs) | Tuple(__xs) | Set(__xs) => __xs.len() as i128,
         Dict(__pairs) => __pairs.len() as i128,
+        Object(_, __t, __fields, _) if __t == "Embed" => {
+            // discord.py Embed.__len__: total characters of
+            // title, description, footer text, author name and
+            // every field name/value.
+            let __chars = |__v: Option<&__XlatePyVal>| match __v {
+                Some(Str(__s)) => __s.chars().count() as i128,
+                _ => 0,
+            };
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            let __proxy = |__n: &str, __sub: &str| match __field(__n) {
+                Some(Object(_, _, __pf, _)) => __chars(
+                    __pf.iter()
+                        .find(|(__k, _)| __k == __sub)
+                        .map(|(_, __v)| __v),
+                ),
+                _ => 0,
+            };
+            let mut __total = __chars(__field("title"))
+                + __chars(__field("description"))
+                + __proxy("footer", "text")
+                + __proxy("author", "name");
+            if let Some(List(__xs)) = __field("fields") {
+                for __f in __xs {
+                    if let Object(_, _, __pf, _) = __f {
+                        for __sub in ["name", "value"] {
+                            __total += __chars(
+                                __pf.iter()
+                                    .find(|(__k, _)| __k == __sub)
+                                    .map(|(_, __v)| __v),
+                            );
+                        }
+                    }
+                }
+            }
+            __total
+        }
         _ => __xlate_raise(
             "TypeError",
             format!(
@@ -6228,6 +6472,88 @@ fn __xlate_py_method(
             128 - __n.unsigned_abs().leading_zeros() as i128
         }),
         (Float(__f), "is_integer") => Bool(__f.fract() == 0.0 && __f.is_finite()),
+        (Object(_, __t, __fields, _), __m) => {
+            // Modelled object methods (batch27): the payload
+            // dict captured at conversion time backs to_dict();
+            // flag objects answer subset questions from their
+            // value field; PermissionOverwrite.pair() rebuilds
+            // the two Permissions objects from the captured
+            // allow/deny bitfields.
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v.clone())
+            };
+            match __m {
+                "to_dict" => match __field("__xlate_dict") {
+                    Some(__d) => __d,
+                    None => __no_attr(&__recv),
+                },
+                "copy" => __recv.clone(),
+                "pair" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    let __perm = |__v: i128| {
+                        Object(
+                            format!("<Permissions value={}>", __v),
+                            "Permissions".to_string(),
+                            vec![("value".to_string(), Int(__v))],
+                            vec!["Permissions".to_string()],
+                        )
+                    };
+                    Tuple(vec![
+                        __perm(__bits("__xlate_allow")),
+                        __perm(__bits("__xlate_deny")),
+                    ])
+                }
+                "is_subset" | "is_superset" | "is_strict_subset" | "is_strict_superset" => {
+                    let __mine = match __field("value") {
+                        Some(Int(__v)) => __v,
+                        _ => __no_attr(&__recv),
+                    };
+                    let __other = match __args.first() {
+                        Some(Object(_, _, __of, _)) => {
+                            match __of.iter().find(|(__k, _)| __k == "value") {
+                                Some((_, Int(__v))) => *__v,
+                                _ => {
+                                    __xlate_raise("TypeError", "expected a flag object".to_string())
+                                }
+                            }
+                        }
+                        _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
+                    };
+                    Bool(match __m {
+                        "is_subset" => __mine & __other == __mine,
+                        "is_superset" => __mine & __other == __other,
+                        "is_strict_subset" => __mine & __other == __mine && __mine != __other,
+                        _ => __mine & __other == __other && __mine != __other,
+                    })
+                }
+                "is_empty" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    Bool(__bits("__xlate_allow") == 0 && __bits("__xlate_deny") == 0)
+                }
+                "get" | "keys" | "values" | "items" => {
+                    // SimpleNamespace-style objects: delegate to
+                    // the captured __dict__.
+                    let __d = Dict(
+                        __fields
+                            .iter()
+                            .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                            .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                            .collect(),
+                    );
+                    __xlate_py_method(__d, __m, __args)
+                }
+                _ => __no_attr(&__recv),
+            }
+        }
         _ => __no_attr(&__recv),
     }
 }
@@ -8889,8 +9215,8 @@ impl LotteryStoreTest {
         );
     }
     pub fn test_history_is_trimmed(&mut self) {
-        let __td_113 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_113.name();
+        let __td_114 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_114.name();
         let mut store = self._store(tmp, ());
         store.current_round(Some(__data_T0()));
         for day in 0..crate::core::game::lottery::HISTORY_LIMIT + 5 {
@@ -8905,7 +9231,7 @@ impl LotteryStoreTest {
                 vec![__XlatePyVal::List(
                     (history)
                         .iter()
-                        .map(|__pyv_116| __xlate_py_from_json((__pyv_116)))
+                        .map(|__pyv_117| __xlate_py_from_json((__pyv_117)))
                         .collect(),
                 )],
             ),
@@ -8916,7 +9242,7 @@ impl LotteryStoreTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(store.last_result()) {
-                    Some(__pyv_119) => __xlate_py_from_json((__pyv_119)),
+                    Some(__pyv_120) => __xlate_py_from_json((__pyv_120)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("round_id").to_string()),
@@ -8929,11 +9255,11 @@ impl LotteryStoreTest {
             self.__base.long_message,
             None,
         );
-        __td_113.exit();
+        __td_114.exit();
     }
     pub fn test_persistence_roundtrip(&mut self) {
-        let __td_120 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_120.name();
+        let __td_121 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_121.name();
         let mut path = std::path::PathBuf::from(tmp).join("lottery.json");
         let mut store = crate::core::game::lottery::LotteryStore::new(
             path,
@@ -8963,7 +9289,7 @@ impl LotteryStoreTest {
             self.__base.long_message,
             None,
         );
-        __td_120.exit();
+        __td_121.exit();
     }
 }
 
@@ -9094,8 +9420,8 @@ impl StealDefinitionTest {
         );
     }
     pub fn test_success_rate_boundary(&mut self) {
-        let __td_121 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_121.name();
+        let __td_122 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_122.name();
         let mut store = crate::core::general::circulation::steal::StealStore::new(
             std::path::PathBuf::from(tmp).join("steal.json"),
             _ScriptedRandom::new(vec![0.39, 0.4]),
@@ -9112,7 +9438,7 @@ impl StealDefinitionTest {
             self.__base.long_message,
             None,
         );
-        __td_121.exit();
+        __td_122.exit();
     }
 }
 
@@ -9162,8 +9488,8 @@ impl StealStoreTest {
         __errs
     }
     pub fn test_actor_and_target_cooldowns(&mut self) {
-        let __td_122 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_122.name();
+        let __td_123 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_123.name();
         let mut store = crate::core::general::circulation::steal::StealStore::new(
             std::path::PathBuf::from(tmp).join("steal.json"),
             { None },
@@ -9171,25 +9497,10 @@ impl StealStoreTest {
             60.0,
         );
         store.record_attempt("1".to_string(), "2".to_string(), Some(__data_T0()));
-        let __ut_res_123 = __xlate_catch(|| {
+        let __ut_res_124 = __xlate_catch(|| {
             store.check(
                 "1".to_string(),
                 "3".to_string(),
-                Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 30, 0, 0)))),
-            );
-        });
-        let _ = __xlate_check_raises(
-            __ut_res_123,
-            "ItemError",
-            "ItemError",
-            None,
-            self.__base.long_message,
-            None,
-        );
-        let __ut_res_124 = __xlate_catch(|| {
-            store.check(
-                "9".to_string(),
-                "2".to_string(),
                 Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 30, 0, 0)))),
             );
         });
@@ -9201,16 +9512,11 @@ impl StealStoreTest {
             self.__base.long_message,
             None,
         );
-        store.check(
-            "1".to_string(),
-            "3".to_string(),
-            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0)))),
-        );
         let __ut_res_125 = __xlate_catch(|| {
             store.check(
                 "9".to_string(),
                 "2".to_string(),
-                Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 5, 0)))),
+                Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 30, 0, 0)))),
             );
         });
         let _ = __xlate_check_raises(
@@ -9222,15 +9528,35 @@ impl StealStoreTest {
             None,
         );
         store.check(
+            "1".to_string(),
+            "3".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0)))),
+        );
+        let __ut_res_126 = __xlate_catch(|| {
+            store.check(
+                "9".to_string(),
+                "2".to_string(),
+                Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 5, 0)))),
+            );
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_126,
+            "ItemError",
+            "ItemError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        store.check(
             "9".to_string(),
             "2".to_string(),
             Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 6, 0)))),
         );
-        __td_122.exit();
+        __td_123.exit();
     }
     pub fn test_daily_actor_limit(&mut self) {
-        let __td_126 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_126.name();
+        let __td_127 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_127.name();
         let mut store = crate::core::general::circulation::steal::StealStore::new(
             std::path::PathBuf::from(tmp).join("steal.json"),
             { None },
@@ -9244,7 +9570,7 @@ impl StealStoreTest {
                 Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, index, 0)))),
             );
         }
-        let __ut_res_127 = __xlate_catch(|| {
+        let __ut_res_128 = __xlate_catch(|| {
             store.check(
                 "1".to_string(),
                 "other".to_string(),
@@ -9252,7 +9578,7 @@ impl StealStoreTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_127,
+            __ut_res_128,
             "ItemError",
             "ItemError",
             None,
@@ -9264,11 +9590,11 @@ impl StealStoreTest {
             "other".to_string(),
             Some(((__data_T0()) + (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))),
         );
-        __td_126.exit();
+        __td_127.exit();
     }
     pub fn test_persistence_roundtrip(&mut self) {
-        let __td_128 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_128.name();
+        let __td_129 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_129.name();
         let mut path = std::path::PathBuf::from(tmp).join("steal.json");
         let mut store =
             crate::core::general::circulation::steal::StealStore::new(path, { None }, 20, 60.0);
@@ -9305,7 +9631,7 @@ impl StealStoreTest {
             self.__base.long_message,
             None,
         );
-        __td_128.exit();
+        __td_129.exit();
     }
 }
 
@@ -9461,8 +9787,8 @@ impl CogFlowTest {
         todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `wallet`")
     }
     pub fn test_mining_flow_pays_from_pool(&mut self) {
-        let __td_129 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_129.name();
+        let __td_130 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_130.name();
         let mut wallet = _FakeWallet::new(HashMap::new(), false);
         let (mut cog, mut _store) = self._cog(
             tmp,
@@ -9517,11 +9843,11 @@ impl CogFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_129.exit();
+        __td_130.exit();
     }
     pub fn test_mining_flow_empty_pool_digs_nothing(&mut self) {
-        let __td_130 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_130.name();
+        let __td_131 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_131.name();
         let mut wallet = _FakeWallet::new(HashMap::new(), false);
         let (mut cog, mut _store) = self._cog(
             tmp,
@@ -9546,10 +9872,10 @@ impl CogFlowTest {
             __XlatePyVal::Dict(
                 (wallet.balances)
                     .iter()
-                    .map(|(__pyk_133, __pyv_134)| {
+                    .map(|(__pyk_134, __pyv_135)| {
                         (
-                            __XlatePyVal::Str((__pyk_133).to_string()),
-                            __XlatePyVal::Int((*(__pyv_134)) as i128),
+                            __XlatePyVal::Str((__pyk_134).to_string()),
+                            __XlatePyVal::Int((*(__pyv_135)) as i128),
                         )
                     })
                     .collect(),
@@ -9560,11 +9886,11 @@ impl CogFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_130.exit();
+        __td_131.exit();
     }
     pub fn test_mining_flow_rolls_back_when_coin_credit_fails(&mut self) {
-        let __td_135 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_135.name();
+        let __td_136 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_136.name();
         let mut wallet = _FakeWallet::new(HashMap::new(), true);
         let (mut cog, mut _store) = self._cog(
             tmp,
@@ -9603,11 +9929,11 @@ impl CogFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_135.exit();
+        __td_136.exit();
     }
     pub fn test_mining_flow_cooldown_message(&mut self) {
-        let __td_136 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_136.name();
+        let __td_137 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_137.name();
         let mut wallet = _FakeWallet::new(HashMap::new(), false);
         let (mut cog, mut _store) = self._cog(
             tmp,
@@ -9641,11 +9967,11 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        __td_136.exit();
+        __td_137.exit();
     }
     pub fn test_lottery_buy_flow(&mut self) {
-        let __td_137 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_137.name();
+        let __td_138 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_138.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000)]), false);
         let (mut cog, mut _store) = self._cog(tmp, wallet, (), (), ());
         let mut message = __xlate_block_on(cog.execute_lottery_buy(1, 3, Some(__data_T0())));
@@ -9681,11 +10007,11 @@ impl CogFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_137.exit();
+        __td_138.exit();
     }
     pub fn test_lottery_buy_insufficient_changes_nothing(&mut self) {
-        let __td_138 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_138.name();
+        let __td_139 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_139.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 50)]), false);
         let (mut cog, mut _store) = self._cog(tmp, wallet, (), (), ());
         let mut message = __xlate_block_on(cog.execute_lottery_buy(1, 1, Some(__data_T0())));
@@ -9713,11 +10039,11 @@ impl CogFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_138.exit();
+        __td_139.exit();
     }
     pub fn test_lottery_buy_over_limit_changes_nothing(&mut self) {
-        let __td_139 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_139.name();
+        let __td_140 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_140.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]), false);
         let (mut cog, mut _store) = self._cog(tmp, wallet, (), (), ());
         __xlate_block_on(cog.execute_lottery_buy(
@@ -9752,11 +10078,11 @@ impl CogFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_139.exit();
+        __td_140.exit();
     }
     pub fn test_lottery_settle_pays_winners_via_wallet(&mut self) {
-        let __td_140 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_140.name();
+        let __td_141 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_141.name();
         let mut wallet = _FakeWallet::new(
             HashMap::from([("1".to_string(), 1000), ("2".to_string(), 1000)]),
             false,
@@ -9770,7 +10096,7 @@ impl CogFlowTest {
         )));
         {
             let __v = match &(result) {
-                Some(__pyv_142) => __xlate_py_from_json((__pyv_142)),
+                Some(__pyv_143) => __xlate_py_from_json((__pyv_143)),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -9849,7 +10175,7 @@ impl CogFlowTest {
             __XlatePyVal::Int((paid) as i128),
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_145) => __xlate_py_from_json((__pyv_145)),
+                    Some(__pyv_146) => __xlate_py_from_json((__pyv_146)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("payout").to_string()),
@@ -9864,14 +10190,14 @@ impl CogFlowTest {
                     "+",
                     __xlate_py_subscript(
                         match &(result) {
-                            Some(__pyv_153) => __xlate_py_from_json((__pyv_153)),
+                            Some(__pyv_154) => __xlate_py_from_json((__pyv_154)),
                             None => __XlatePyVal::Null,
                         },
                         __XlatePyVal::Str(("payout").to_string()),
                     ),
                     __xlate_py_subscript(
                         match &(result) {
-                            Some(__pyv_156) => __xlate_py_from_json((__pyv_156)),
+                            Some(__pyv_157) => __xlate_py_from_json((__pyv_157)),
                             None => __XlatePyVal::Null,
                         },
                         __XlatePyVal::Str(("carryover").to_string()),
@@ -9879,7 +10205,7 @@ impl CogFlowTest {
                 ),
                 __xlate_py_subscript(
                     match &(result) {
-                        Some(__pyv_159) => __xlate_py_from_json((__pyv_159)),
+                        Some(__pyv_160) => __xlate_py_from_json((__pyv_160)),
                         None => __XlatePyVal::Null,
                     },
                     __XlatePyVal::Str(("burned").to_string()),
@@ -9892,7 +10218,7 @@ impl CogFlowTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_162) => __xlate_py_from_json((__pyv_162)),
+                    Some(__pyv_163) => __xlate_py_from_json((__pyv_163)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("burned").to_string()),
@@ -9912,11 +10238,11 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        __td_140.exit();
+        __td_141.exit();
     }
     pub fn test_steal_requires_same_guild(&mut self) {
-        let __td_163 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_163.name();
+        let __td_164 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_164.name();
         let mut wallet = _FakeWallet::new(
             HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]),
             false,
@@ -9933,10 +10259,10 @@ impl CogFlowTest {
             __XlatePyVal::Dict(
                 (wallet.balances)
                     .iter()
-                    .map(|(__pyk_166, __pyv_167)| {
+                    .map(|(__pyk_167, __pyv_168)| {
                         (
-                            __XlatePyVal::Str((__pyk_166).to_string()),
-                            __XlatePyVal::Int((*(__pyv_167)) as i128),
+                            __XlatePyVal::Str((__pyk_167).to_string()),
+                            __XlatePyVal::Int((*(__pyv_168)) as i128),
                         )
                     })
                     .collect(),
@@ -9957,11 +10283,11 @@ impl CogFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_163.exit();
+        __td_164.exit();
     }
     pub fn test_steal_rejects_self_and_bot(&mut self) {
-        let __td_168 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_168.name();
+        let __td_169 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_169.name();
         let mut wallet = _FakeWallet::new(
             HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]),
             false,
@@ -9987,10 +10313,10 @@ impl CogFlowTest {
             __XlatePyVal::Dict(
                 (wallet.balances)
                     .iter()
-                    .map(|(__pyk_171, __pyv_172)| {
+                    .map(|(__pyk_172, __pyv_173)| {
                         (
-                            __XlatePyVal::Str((__pyk_171).to_string()),
-                            __XlatePyVal::Int((*(__pyv_172)) as i128),
+                            __XlatePyVal::Str((__pyk_172).to_string()),
+                            __XlatePyVal::Int((*(__pyv_173)) as i128),
                         )
                     })
                     .collect(),
@@ -10008,11 +10334,11 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        __td_168.exit();
+        __td_169.exit();
     }
     pub fn test_steal_protects_poor_target_without_recording(&mut self) {
-        let __td_173 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_173.name();
+        let __td_174 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_174.name();
         let mut wallet = _FakeWallet::new(
             HashMap::from([
                 ("1".to_string(), 1000),
@@ -10035,10 +10361,10 @@ impl CogFlowTest {
             __XlatePyVal::Dict(
                 (wallet.balances)
                     .iter()
-                    .map(|(__pyk_176, __pyv_177)| {
+                    .map(|(__pyk_177, __pyv_178)| {
                         (
-                            __XlatePyVal::Str((__pyk_176).to_string()),
-                            __XlatePyVal::Int((*(__pyv_177)) as i128),
+                            __XlatePyVal::Str((__pyk_177).to_string()),
+                            __XlatePyVal::Int((*(__pyv_178)) as i128),
                         )
                     })
                     .collect(),
@@ -10068,11 +10394,11 @@ impl CogFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_173.exit();
+        __td_174.exit();
     }
     pub fn test_steal_success_is_zero_sum_and_capped(&mut self) {
-        let __td_178 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_178.name();
+        let __td_179 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_179.name();
         let mut wallet = _FakeWallet::new(
             HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]),
             false,
@@ -10089,10 +10415,10 @@ impl CogFlowTest {
             __XlatePyVal::Dict(
                 (wallet.balances)
                     .iter()
-                    .map(|(__pyk_181, __pyv_182)| {
+                    .map(|(__pyk_182, __pyv_183)| {
                         (
-                            __XlatePyVal::Str((__pyk_181).to_string()),
-                            __XlatePyVal::Int((*(__pyv_182)) as i128),
+                            __XlatePyVal::Str((__pyk_182).to_string()),
+                            __XlatePyVal::Int((*(__pyv_183)) as i128),
                         )
                     })
                     .collect(),
@@ -10117,10 +10443,10 @@ impl CogFlowTest {
                     __XlatePyVal::Dict(
                         (wallet.balances)
                             .iter()
-                            .map(|(__pyk_189, __pyv_190)| {
+                            .map(|(__pyk_190, __pyv_191)| {
                                 (
-                                    __XlatePyVal::Str((__pyk_189).to_string()),
-                                    __XlatePyVal::Int((*(__pyv_190)) as i128),
+                                    __XlatePyVal::Str((__pyk_190).to_string()),
+                                    __XlatePyVal::Int((*(__pyv_191)) as i128),
                                 )
                             })
                             .collect(),
@@ -10147,10 +10473,10 @@ impl CogFlowTest {
             __XlatePyVal::Dict(
                 (wallet.balances)
                     .iter()
-                    .map(|(__pyk_193, __pyv_194)| {
+                    .map(|(__pyk_194, __pyv_195)| {
                         (
-                            __XlatePyVal::Str((__pyk_193).to_string()),
-                            __XlatePyVal::Int((*(__pyv_194)) as i128),
+                            __XlatePyVal::Str((__pyk_194).to_string()),
+                            __XlatePyVal::Int((*(__pyv_195)) as i128),
                         )
                     })
                     .collect(),
@@ -10168,11 +10494,11 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        __td_178.exit();
+        __td_179.exit();
     }
     pub fn test_steal_failure_pays_fine_zero_sum(&mut self) {
-        let __td_195 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_195.name();
+        let __td_196 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_196.name();
         let mut wallet = _FakeWallet::new(
             HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]),
             false,
@@ -10190,10 +10516,10 @@ impl CogFlowTest {
             __XlatePyVal::Dict(
                 (wallet.balances)
                     .iter()
-                    .map(|(__pyk_198, __pyv_199)| {
+                    .map(|(__pyk_199, __pyv_200)| {
                         (
-                            __XlatePyVal::Str((__pyk_198).to_string()),
-                            __XlatePyVal::Int((*(__pyv_199)) as i128),
+                            __XlatePyVal::Str((__pyk_199).to_string()),
+                            __XlatePyVal::Int((*(__pyv_200)) as i128),
                         )
                     })
                     .collect(),
@@ -10230,10 +10556,10 @@ impl CogFlowTest {
                     __XlatePyVal::Dict(
                         (wallet.balances)
                             .iter()
-                            .map(|(__pyk_206, __pyv_207)| {
+                            .map(|(__pyk_207, __pyv_208)| {
                                 (
-                                    __XlatePyVal::Str((__pyk_206).to_string()),
-                                    __XlatePyVal::Int((*(__pyv_207)) as i128),
+                                    __XlatePyVal::Str((__pyk_207).to_string()),
+                                    __XlatePyVal::Int((*(__pyv_208)) as i128),
                                 )
                             })
                             .collect(),
@@ -10246,11 +10572,11 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        __td_195.exit();
+        __td_196.exit();
     }
     pub fn test_steal_failure_fine_limited_by_actor_balance(&mut self) {
-        let __td_208 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_208.name();
+        let __td_209 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_209.name();
         let mut wallet = _FakeWallet::new(
             HashMap::from([("1".to_string(), 30), ("2".to_string(), 10000)]),
             false,
@@ -10262,10 +10588,10 @@ impl CogFlowTest {
             __XlatePyVal::Dict(
                 (wallet.balances)
                     .iter()
-                    .map(|(__pyk_211, __pyv_212)| {
+                    .map(|(__pyk_212, __pyv_213)| {
                         (
-                            __XlatePyVal::Str((__pyk_211).to_string()),
-                            __XlatePyVal::Int((*(__pyv_212)) as i128),
+                            __XlatePyVal::Str((__pyk_212).to_string()),
+                            __XlatePyVal::Int((*(__pyv_213)) as i128),
                         )
                     })
                     .collect(),
@@ -10283,7 +10609,7 @@ impl CogFlowTest {
             self.__base.long_message,
             None,
         );
-        __td_208.exit();
+        __td_209.exit();
     }
 }
 

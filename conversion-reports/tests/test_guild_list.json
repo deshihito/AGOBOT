@@ -2,8 +2,8 @@
  "source": "tests/test_guild_list.py",
  "from": "python",
  "to": "rust",
- "total": 130,
- "full": 111,
+ "total": 135,
+ "full": 117,
  "partial": 14,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_guild_list.py:48:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_guild_list.py:52:8",

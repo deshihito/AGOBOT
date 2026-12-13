@@ -482,6 +482,641 @@ impl __XlateSelectOption {
         serde_json::Value::Object(m)
     }
 }
+
+macro_rules! __xlate_flag_type {
+    ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        struct $name { value: i64 }
+        impl $name {
+            fn new(value: i64) -> Self { Self { value } }
+            fn from_flags(__flags: Vec<(&str, bool)>) -> Self {
+                let mut __v: i64 = 0;
+                for (__n, __on) in __flags {
+                    let __bit: i64 = match __n {
+                        $($flag => $bit,)+
+                        _ => __xlate_raise("TypeError", format!("'{}' is not a valid {} name.", __n, $kind)),
+                    };
+                    if __on { __v |= __bit; } else { __v &= !__bit; }
+                }
+                Self { value: __v }
+            }
+            fn with_flags(mut self, __flags: Vec<(&str, bool)>) -> Self {
+                for (__n, __on) in __flags {
+                    let __bit: i64 = match __n {
+                        $($flag => $bit,)+
+                        _ => __xlate_raise("TypeError", format!("'{}' is not a valid {} name.", __n, $kind)),
+                    };
+                    if __on { self.value |= __bit; } else { self.value &= !__bit; }
+                }
+                self
+            }
+            fn get_value(&self) -> i64 { self.value }
+            fn get_flag(&self, __n: &str) -> bool {
+                let __bit: i64 = match __n {
+                    $($flag => $bit,)+
+                    _ => __xlate_raise("AttributeError", format!("'{}' object has no attribute '{}'", stringify!($name), __n)),
+                };
+                self.value & __bit == __bit
+            }
+            fn set_flag(&mut self, __n: &str, __on: bool) {
+                let __bit: i64 = match __n {
+                    $($flag => $bit,)+
+                    _ => __xlate_raise("AttributeError", format!("'{}' object has no attribute '{}'", stringify!($name), __n)),
+                };
+                if __on { self.value |= __bit; } else { self.value &= !__bit; }
+            }
+            fn flag_items(&self) -> Vec<(String, bool)> {
+                vec![$(( $flag.to_string(), self.value & ($bit as i64) == ($bit as i64) )),+]
+            }
+            fn is_truthy(&self) -> bool { self.value != 0 }
+        }
+        impl std::ops::BitOr for $name {
+            type Output = Self;
+            fn bitor(self, __o: Self) -> Self { Self { value: self.value | __o.value } }
+        }
+        impl std::ops::BitAnd for $name {
+            type Output = Self;
+            fn bitand(self, __o: Self) -> Self { Self { value: self.value & __o.value } }
+        }
+        impl std::ops::BitXor for $name {
+            type Output = Self;
+            fn bitxor(self, __o: Self) -> Self { Self { value: self.value ^ __o.value } }
+        }
+        impl std::ops::Not for $name {
+            type Output = Self;
+            fn not(self) -> Self { Self { value: !self.value } }
+        }
+        impl std::fmt::Display for $name {
+            fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                write!(__f, "<{} value={}>", stringify!($name).trim_start_matches("__Xlate"), self.value)
+            }
+        }
+    };
+}
+__xlate_flag_type!(
+    __XlatePermissions,
+    "permission",
+    ("create_instant_invite", 1),
+    ("kick_members", 2),
+    ("ban_members", 4),
+    ("administrator", 8),
+    ("manage_channels", 16),
+    ("manage_guild", 32),
+    ("add_reactions", 64),
+    ("view_audit_log", 128),
+    ("priority_speaker", 256),
+    ("stream", 512),
+    ("read_messages", 1024),
+    ("view_channel", 1024),
+    ("send_messages", 2048),
+    ("send_tts_messages", 4096),
+    ("manage_messages", 8192),
+    ("embed_links", 16384),
+    ("attach_files", 32768),
+    ("read_message_history", 65536),
+    ("mention_everyone", 131072),
+    ("external_emojis", 262144),
+    ("use_external_emojis", 262144),
+    ("view_guild_insights", 524288),
+    ("connect", 1048576),
+    ("speak", 2097152),
+    ("mute_members", 4194304),
+    ("deafen_members", 8388608),
+    ("move_members", 16777216),
+    ("use_voice_activation", 33554432),
+    ("change_nickname", 67108864),
+    ("manage_nicknames", 134217728),
+    ("manage_roles", 268435456),
+    ("manage_permissions", 268435456),
+    ("manage_webhooks", 536870912),
+    ("manage_expressions", 1073741824),
+    ("manage_emojis", 1073741824),
+    ("manage_emojis_and_stickers", 1073741824),
+    ("use_application_commands", 2147483648),
+    ("request_to_speak", 4294967296),
+    ("manage_events", 8589934592),
+    ("manage_threads", 17179869184),
+    ("create_public_threads", 34359738368),
+    ("create_private_threads", 68719476736),
+    ("external_stickers", 137438953472),
+    ("use_external_stickers", 137438953472),
+    ("send_messages_in_threads", 274877906944),
+    ("use_embedded_activities", 549755813888),
+    ("moderate_members", 1099511627776),
+    ("view_creator_monetization_analytics", 2199023255552),
+    ("use_soundboard", 4398046511104),
+    ("create_expressions", 8796093022208),
+    ("create_events", 17592186044416),
+    ("use_external_sounds", 35184372088832),
+    ("send_voice_messages", 70368744177664),
+    ("set_voice_channel_status", 281474976710656),
+    ("send_polls", 562949953421312),
+    ("create_polls", 562949953421312),
+    ("use_external_apps", 1125899906842624),
+    ("pin_messages", 2251799813685248),
+    ("bypass_slowmode", 4503599627370496)
+);
+impl __XlatePermissions {
+    fn all() -> Self {
+        Self::new(8866461766385663)
+    }
+    fn none() -> Self {
+        Self::new(0)
+    }
+    fn general() -> Self {
+        Self::new(10996995851440)
+    }
+    fn membership() -> Self {
+        Self::new(1099712954375)
+    }
+    fn text() -> Self {
+        Self::new(8515152769448000)
+    }
+    fn voice() -> Self {
+        Self::new(321607217185536)
+    }
+    fn stage() -> Self {
+        Self::new(4294967296)
+    }
+    fn stage_moderator() -> Self {
+        Self::new(20971536)
+    }
+    fn elevated() -> Self {
+        Self::new(1118570553406)
+    }
+    fn apps() -> Self {
+        Self::new(1126451810140160)
+    }
+    fn events() -> Self {
+        Self::new(17600775979008)
+    }
+    fn advanced() -> Self {
+        Self::new(8)
+    }
+    fn all_channel() -> Self {
+        Self::new(8555290110197585)
+    }
+    fn is_subset(&self, __o: Self) -> bool {
+        self.value & __o.value == self.value
+    }
+    fn is_superset(&self, __o: Self) -> bool {
+        self.value & __o.value == __o.value
+    }
+    fn is_strict_subset(&self, __o: Self) -> bool {
+        self.is_subset(__o) && self.value != __o.value
+    }
+    fn is_strict_superset(&self, __o: Self) -> bool {
+        self.is_superset(__o) && self.value != __o.value
+    }
+    fn update(&mut self, __flags: Vec<(&str, bool)>) {
+        *self = self.with_flags(__flags);
+    }
+    fn handle_overwrite(&mut self, __allow: i64, __deny: i64) {
+        self.value = (self.value & !__deny) | __allow;
+    }
+}
+__xlate_flag_type!(
+    __XlateIntents,
+    "flag",
+    ("guilds", 1),
+    ("members", 2),
+    ("moderation", 4),
+    ("bans", 4),
+    ("emojis", 8),
+    ("emojis_and_stickers", 8),
+    ("expressions", 8),
+    ("integrations", 16),
+    ("webhooks", 32),
+    ("invites", 64),
+    ("voice_states", 128),
+    ("presences", 256),
+    ("messages", 4608),
+    ("guild_messages", 512),
+    ("dm_messages", 4096),
+    ("reactions", 9216),
+    ("guild_reactions", 1024),
+    ("dm_reactions", 8192),
+    ("typing", 18432),
+    ("guild_typing", 2048),
+    ("dm_typing", 16384),
+    ("message_content", 32768),
+    ("guild_scheduled_events", 65536),
+    ("auto_moderation", 3145728),
+    ("auto_moderation_configuration", 1048576),
+    ("auto_moderation_execution", 2097152),
+    ("polls", 50331648),
+    ("guild_polls", 16777216),
+    ("dm_polls", 33554432)
+);
+impl __XlateIntents {
+    fn all() -> Self {
+        Self::new(53608447)
+    }
+    fn default_intents() -> Self {
+        Self::new(53575421)
+    }
+    fn none() -> Self {
+        Self::new(0)
+    }
+}
+__xlate_flag_type!(
+    __XlateMessageFlags,
+    "flag",
+    ("crossposted", 1),
+    ("is_crossposted", 2),
+    ("suppress_embeds", 4),
+    ("source_message_deleted", 8),
+    ("urgent", 16),
+    ("has_thread", 32),
+    ("ephemeral", 64),
+    ("loading", 128),
+    ("failed_to_mention_some_roles_in_thread", 256),
+    ("suppress_notifications", 4096),
+    ("silent", 4096),
+    ("voice", 8192),
+    ("forwarded", 16384),
+    ("components_v2", 32768)
+);
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+struct __XlatePermissionOverwrite {
+    allow: i64,
+    deny: i64,
+}
+impl __XlatePermissionOverwrite {
+    fn new() -> Self {
+        Self { allow: 0, deny: 0 }
+    }
+    fn from_flags(__flags: Vec<(&str, Option<bool>)>) -> Self {
+        let mut __s = Self::new();
+        __s.update(__flags);
+        __s
+    }
+    fn from_pair(__allow: __XlatePermissions, __deny: __XlatePermissions) -> Self {
+        Self {
+            allow: __allow.value,
+            deny: __deny.value,
+        }
+    }
+    fn pair(&self) -> (__XlatePermissions, __XlatePermissions) {
+        (
+            __XlatePermissions::new(self.allow),
+            __XlatePermissions::new(self.deny),
+        )
+    }
+    fn is_empty(&self) -> bool {
+        self.allow == 0 && self.deny == 0
+    }
+    fn get_flag(&self, __n: &str) -> Option<bool> {
+        let __bit = __XlatePermissions::from_flags(vec![(__n, true)]).value;
+        if self.allow & __bit != 0 {
+            Some(true)
+        } else if self.deny & __bit != 0 {
+            Some(false)
+        } else {
+            None
+        }
+    }
+    fn set_flag(&mut self, __n: &str, __v: Option<bool>) {
+        let __bit = __XlatePermissions::from_flags(vec![(__n, true)]).value;
+        match __v {
+            Some(true) => {
+                self.allow |= __bit;
+                self.deny &= !__bit;
+            }
+            Some(false) => {
+                self.deny |= __bit;
+                self.allow &= !__bit;
+            }
+            None => {
+                self.allow &= !__bit;
+                self.deny &= !__bit;
+            }
+        }
+    }
+    fn update(&mut self, __flags: Vec<(&str, Option<bool>)>) {
+        for (__n, __v) in __flags {
+            // PermissionOverwrite raises ValueError for unknown names.
+            if __XlatePermissions::new(0)
+                .flag_items()
+                .iter()
+                .all(|(__f, _)| __f != __n)
+            {
+                __xlate_raise("ValueError", format!("no permission called {}.", __n));
+            }
+            self.set_flag(__n, __v);
+        }
+    }
+}
+impl std::fmt::Display for __XlatePermissionOverwrite {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<PermissionOverwrite allow={} deny={}>",
+            self.allow, self.deny
+        )
+    }
+}
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+struct __XlateDiscordObject {
+    id: i64,
+}
+impl __XlateDiscordObject {
+    fn new(id: i64) -> Self {
+        Self { id }
+    }
+    fn get_id(&self) -> i64 {
+        self.id
+    }
+}
+impl std::fmt::Display for __XlateDiscordObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<Object id={} type=<class 'discord.object.Object'>>",
+            self.id
+        )
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+enum __XlateMentionSet {
+    Default,
+    All,
+    None_,
+    Ids(Vec<i64>),
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateAllowedMentions {
+    everyone: Option<bool>,
+    users: __XlateMentionSet,
+    roles: __XlateMentionSet,
+    replied_user: Option<bool>,
+}
+impl __XlateAllowedMentions {
+    fn new(
+        everyone: Option<bool>,
+        users: __XlateMentionSet,
+        roles: __XlateMentionSet,
+        replied_user: Option<bool>,
+    ) -> Self {
+        Self {
+            everyone,
+            users,
+            roles,
+            replied_user,
+        }
+    }
+    fn all() -> Self {
+        Self::new(
+            Some(true),
+            __XlateMentionSet::All,
+            __XlateMentionSet::All,
+            Some(true),
+        )
+    }
+    fn none() -> Self {
+        Self::new(
+            Some(false),
+            __XlateMentionSet::None_,
+            __XlateMentionSet::None_,
+            Some(false),
+        )
+    }
+    fn get_everyone(&self) -> bool {
+        self.everyone.unwrap_or(true)
+    }
+    fn get_replied_user(&self) -> bool {
+        self.replied_user.unwrap_or(true)
+    }
+    fn merge(&self, __o: Self) -> Self {
+        Self {
+            everyone: if __o.everyone.is_none() {
+                self.everyone
+            } else {
+                __o.everyone
+            },
+            users: if __o.users == __XlateMentionSet::Default {
+                self.users.clone()
+            } else {
+                __o.users
+            },
+            roles: if __o.roles == __XlateMentionSet::Default {
+                self.roles.clone()
+            } else {
+                __o.roles
+            },
+            replied_user: if __o.replied_user.is_none() {
+                self.replied_user
+            } else {
+                __o.replied_user
+            },
+        }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut __parse: Vec<serde_json::Value> = Vec::new();
+        let mut __m = serde_json::Map::new();
+        if self.get_everyone() {
+            __parse.push(serde_json::json!("everyone"));
+        }
+        match &self.users {
+            __XlateMentionSet::Default | __XlateMentionSet::All => {
+                __parse.push(serde_json::json!("users"))
+            }
+            __XlateMentionSet::None_ => {}
+            __XlateMentionSet::Ids(__ids) => {
+                __m.insert(
+                    "users".to_string(),
+                    serde_json::Value::Array(
+                        __ids.iter().map(|__i| serde_json::json!(__i)).collect(),
+                    ),
+                );
+            }
+        }
+        match &self.roles {
+            __XlateMentionSet::Default | __XlateMentionSet::All => {
+                __parse.push(serde_json::json!("roles"))
+            }
+            __XlateMentionSet::None_ => {}
+            __XlateMentionSet::Ids(__ids) => {
+                __m.insert(
+                    "roles".to_string(),
+                    serde_json::Value::Array(
+                        __ids.iter().map(|__i| serde_json::json!(__i)).collect(),
+                    ),
+                );
+            }
+        }
+        if self.get_replied_user() {
+            __m.insert("replied_user".to_string(), serde_json::json!(true));
+        }
+        __m.insert("parse".to_string(), serde_json::Value::Array(__parse));
+        serde_json::Value::Object(__m)
+    }
+}
+impl std::fmt::Display for __XlateAllowedMentions {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "AllowedMentions(everyone={}, replied_user={})",
+            self.get_everyone(),
+            self.get_replied_user()
+        )
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateDiscordFile {
+    data: Vec<u8>,
+    filename: String,
+    spoiler: bool,
+    description: Option<String>,
+    original_pos: usize,
+}
+impl __XlateDiscordFile {
+    fn __finish(
+        __data: Vec<u8>,
+        __filename: Option<String>,
+        __default_name: String,
+        __spoiler: Option<bool>,
+        __description: Option<String>,
+        __pos: usize,
+    ) -> Self {
+        let __name = __filename.unwrap_or(__default_name);
+        let mut __stripped = __name.as_str();
+        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") {
+            __stripped = __rest;
+        }
+        let __filename_spoiler = __stripped != __name;
+        Self {
+            data: __data,
+            filename: __stripped.to_string(),
+            spoiler: __spoiler.unwrap_or(__filename_spoiler),
+            description: __description,
+            original_pos: __pos,
+        }
+    }
+    fn from_bytesio(
+        __fp: __XlateBytesIO,
+        __filename: Option<String>,
+        __spoiler: Option<bool>,
+        __description: Option<String>,
+    ) -> Self {
+        let __pos = __fp.pos;
+        Self::__finish(
+            __fp.buf,
+            __filename,
+            "untitled".to_string(),
+            __spoiler,
+            __description,
+            __pos,
+        )
+    }
+    fn from_path(
+        __path: String,
+        __filename: Option<String>,
+        __spoiler: Option<bool>,
+        __description: Option<String>,
+    ) -> Self {
+        let __data = match std::fs::read(&__path) {
+            Ok(__d) => __d,
+            Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => __xlate_raise(
+                "FileNotFoundError",
+                format!("[Errno 2] No such file or directory: '{}'", __path),
+            ),
+            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+        };
+        let __default = __path.rsplit('/').next().unwrap_or(&__path).to_string();
+        Self::__finish(__data, __filename, __default, __spoiler, __description, 0)
+    }
+    fn get_filename(&self) -> String {
+        if self.spoiler {
+            format!("SPOILER_{}", self.filename)
+        } else {
+            self.filename.clone()
+        }
+    }
+    fn set_filename(&mut self, __v: String) {
+        let mut __stripped = __v.as_str();
+        while let Some(__rest) = __stripped.strip_prefix("SPOILER_") {
+            __stripped = __rest;
+        }
+        self.spoiler = __stripped != __v;
+        self.filename = __stripped.to_string();
+    }
+    fn get_uri(&self) -> String {
+        format!("attachment://{}", self.get_filename())
+    }
+    fn get_spoiler(&self) -> bool {
+        self.spoiler
+    }
+    fn get_description(&self) -> Option<String> {
+        self.description.clone()
+    }
+    fn to_dict(&self, __index: i64) -> serde_json::Value {
+        let mut __m = serde_json::Map::new();
+        __m.insert("id".to_string(), serde_json::json!(__index));
+        __m.insert(
+            "filename".to_string(),
+            serde_json::json!(self.get_filename()),
+        );
+        if let Some(__d) = &self.description {
+            __m.insert("description".to_string(), serde_json::json!(__d));
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn reset(&mut self) {}
+    fn close(&mut self) {}
+}
+impl std::fmt::Display for __XlateDiscordFile {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<File filename={:?}>", self.get_filename())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct __XlateClientTimeout {
+    total: Option<f64>,
+    connect: Option<f64>,
+    sock_read: Option<f64>,
+    sock_connect: Option<f64>,
+    ceil_threshold: f64,
+}
+impl __XlateClientTimeout {
+    fn new(
+        total: Option<f64>,
+        connect: Option<f64>,
+        sock_read: Option<f64>,
+        sock_connect: Option<f64>,
+        ceil_threshold: f64,
+    ) -> Self {
+        Self {
+            total,
+            connect,
+            sock_read,
+            sock_connect,
+            ceil_threshold,
+        }
+    }
+    fn get_total(&self) -> Option<f64> {
+        self.total
+    }
+    fn get_connect(&self) -> Option<f64> {
+        self.connect
+    }
+    fn get_sock_read(&self) -> Option<f64> {
+        self.sock_read
+    }
+    fn get_sock_connect(&self) -> Option<f64> {
+        self.sock_connect
+    }
+    fn get_ceil_threshold(&self) -> f64 {
+        self.ceil_threshold
+    }
+}
+impl std::fmt::Display for __XlateClientTimeout {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "ClientTimeout(total={:?}, connect={:?}, sock_read={:?}, sock_connect={:?}, ceil_threshold={:?})",
+            self.total, self.connect, self.sock_read, self.sock_connect, self.ceil_threshold)
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1061,6 +1696,160 @@ impl __XlateTempFile {
     }
 }
 
+#[derive(Clone, Debug, Default)]
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
+impl __XlateStringIO {
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
+    fn write(&mut self, s: impl AsRef<str>) -> i64 {
+        let chars: Vec<char> = s.as_ref().chars().collect();
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
+        for ch in &chars {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
+            self.pos += 1;
+        }
+        chars.len() as i64
+    }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
+    fn read(&mut self) -> String {
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let out: String = self.buf[self.pos..].iter().collect();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> String {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out: String = self.buf[self.pos..end].iter().collect();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
+impl __XlateBytesIO {
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
+    fn write(&mut self, b: &[u8]) -> i64 {
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
+        for &byte in b {
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
+            self.pos += 1;
+        }
+        b.len() as i64
+    }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
+    fn read(&mut self) -> Vec<u8> {
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let out = self.buf[self.pos..].to_vec();
+        self.pos = self.buf.len();
+        out
+    }
+    fn read_n(&mut self, n: i64) -> Vec<u8> {
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
+        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
+        let out = self.buf[self.pos..end].to_vec();
+        self.pos = end;
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = pos as usize;
+        self.pos as i64
+    }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
+    fn truncate(&mut self, size: Option<i64>) -> i64 {
+        let target = match size {
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
+            None => self.pos,
+        };
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
+        target as i64
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
     total_us: i128,
@@ -3464,6 +4253,12 @@ enum __XlatePyVal {
     Dict(Vec<(__XlatePyVal, __XlatePyVal)>),
     Path(String),
     Repr(String, String),
+    // Modelled object value (batch27): repr, Python type name,
+    // attribute fields, and base type names for isinstance.
+    // Attribute reads on a value recovered from a mock call
+    // (kwargs["embed"].description) resolve against the fields
+    // captured when the argument was recorded.
+    Object(String, String, Vec<(String, __XlatePyVal)>, Vec<String>),
 }
 #[allow(dead_code)]
 enum __XlateCleanup {
@@ -3714,6 +4509,7 @@ fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
         ),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
+        __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
     }
 }
 fn __xlate_py_str(__v: &__XlatePyVal) -> String {
@@ -3737,6 +4533,7 @@ fn __xlate_py_type_name(__v: &__XlatePyVal) -> String {
         __XlatePyVal::Dict(_) => "dict".to_string(),
         __XlatePyVal::Path(_) => "PosixPath".to_string(),
         __XlatePyVal::Repr(_, __t) => __t.clone(),
+        __XlatePyVal::Object(_, __t, _, _) => __t.clone(),
     }
 }
 fn __xlate_py_num(__v: &__XlatePyVal) -> Option<f64> {
@@ -3808,6 +4605,9 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
         (Repr(__x, _), Repr(__y, _)) => __x == __y,
+        (Object(__x, _, _, _), Object(__y, _, _, _)) => __x == __y,
+        (Object(__x, _, _, _), Repr(__y, _)) => __x == __y,
+        (Repr(__x, _), Object(__y, _, _, _)) => __x == __y,
         _ => __xlate_py_num_cmp(__a, __b) == Some(std::cmp::Ordering::Equal),
     }
 }
@@ -3824,6 +4624,42 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         }
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
+        __XlatePyVal::Object(_, __t, __fields, _) => {
+            // discord.py flag objects are bool(value); an Embed
+            // is truthy exactly when it carries any content
+            // (oracle-measured, discord.py 2.7.1).
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            match __t.as_str() {
+                "Permissions" | "Intents" | "MessageFlags" => {
+                    matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
+                }
+                "Embed" => {
+                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __proxy_set = |__n: &str| match __field(__n) {
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
+                            .iter()
+                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        _ => false,
+                    };
+                    __set("title")
+                        || __set("description")
+                        || __set("url")
+                        || __set("color")
+                        || __set("timestamp")
+                        || __proxy_set("footer")
+                        || __proxy_set("image")
+                        || __proxy_set("thumbnail")
+                        || __proxy_set("author")
+                        || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
+                }
+                _ => true,
+            }
+        }
     }
 }
 fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
@@ -4581,11 +5417,18 @@ fn __xlate_assert_is_instance(
     __msg: Option<String>,
 ) {
     let __actual = __xlate_py_type_name(&__v);
+    let __bases: Vec<String> = match &__v {
+        __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
+        _ => Vec::new(),
+    };
     let __matches = |__expected: &str| -> bool {
         if __expected == "object" {
             return true;
         }
         if __expected == __actual {
+            return true;
+        }
+        if __bases.iter().any(|__b| __b == __expected) {
             return true;
         }
         match (__actual.as_str(), __expected) {
@@ -7085,6 +7928,155 @@ fn __xlate_py_subscript(__container: __XlatePyVal, __index: __XlatePyVal) -> __X
         ),
     }
 }
+
+fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
+    // Attribute read on a modelled value (batch27).  Object
+    // fields were captured at recording/conversion time; a
+    // missing field is an AttributeError, as in CPython, except
+    // that a modelled pure method name yields a bound-method
+    // placeholder (truthy, never equal to a data value).
+    use __XlatePyVal::*;
+    let __no_attr = |__recv: &__XlatePyVal| -> ! {
+        __xlate_raise(
+            "AttributeError",
+            format!(
+                "'{}' object has no attribute '{}'",
+                __xlate_py_type_name(__recv),
+                __name
+            ),
+        )
+    };
+    match &__recv {
+        Object(_, __t, __fields, _) => {
+            if let Some((_, __v)) = __fields.iter().find(|(__k, _)| __k == __name) {
+                return __v.clone();
+            }
+            if __name == "__class__" {
+                return Repr(format!("<class '{}'>", __t), "type".to_string());
+            }
+            if __name == "__dict__" {
+                return Dict(
+                    __fields
+                        .iter()
+                        .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                        .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                        .collect(),
+                );
+            }
+            match __name {
+                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset" | "is_strict_subset"
+                | "is_strict_superset" | "is_empty" | "keys" | "values" | "items" | "get" => Repr(
+                    format!("<bound method {}.{}>", __t, __name),
+                    "method".to_string(),
+                ),
+                _ => __no_attr(&__recv),
+            }
+        }
+        Dict(_) => match __name {
+            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => Repr(
+                format!("<built-in method {} of dict object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        List(_) => match __name {
+            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove"
+            | "clear" | "sort" | "reverse" => Repr(
+                format!("<built-in method {} of list object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Tuple(_) => match __name {
+            "count" | "index" => Repr(
+                format!("<built-in method {} of tuple object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Set(_) => match __name {
+            "union"
+            | "intersection"
+            | "difference"
+            | "symmetric_difference"
+            | "issubset"
+            | "issuperset"
+            | "isdisjoint"
+            | "copy"
+            | "add"
+            | "discard"
+            | "remove"
+            | "clear"
+            | "pop" => Repr(
+                format!("<built-in method {} of set object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Str(_) => match __name {
+            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip"
+            | "rstrip" | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith"
+            | "endswith" | "find" | "rfind" | "index" | "rindex" | "count" | "format"
+            | "encode" | "zfill" | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal"
+            | "isalpha" | "isalnum" | "isspace" | "isupper" | "islower" | "istitle"
+            | "isidentifier" | "casefold" => Repr(
+                format!("<built-in method {} of str object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bytes(_) => Repr(
+            format!("<built-in method {} of bytes object>", __name),
+            "builtin_function_or_method".to_string(),
+        ),
+        Int(__n) => match __name {
+            "real" | "numerator" => Int(*__n),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            "bit_length" | "to_bytes" => Repr(
+                format!("<built-in method {} of int object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bool(__b) => match __name {
+            "real" | "numerator" => Int(if *__b { 1 } else { 0 }),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            _ => __no_attr(&__recv),
+        },
+        Float(__f) => match __name {
+            "real" => Float(*__f),
+            "imag" => Float(0.0),
+            "is_integer" | "hex" => Repr(
+                format!("<built-in method {} of float object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Path(__p) => {
+            let __base = __p.rsplit('/').next().unwrap_or(__p.as_str());
+            match __name {
+                "name" => Str(__base.to_string()),
+                "stem" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[..__i].to_string(),
+                    _ => __base.to_string(),
+                }),
+                "suffix" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[__i..].to_string(),
+                    _ => String::new(),
+                }),
+                "parent" => Path(match __p.rfind('/') {
+                    Some(0) => "/".to_string(),
+                    Some(__i) => __p[..__i].to_string(),
+                    None => ".".to_string(),
+                }),
+                _ => __no_attr(&__recv),
+            }
+        }
+        _ => __no_attr(&__recv),
+    }
+}
 fn __xlate_py_slice_indices(
     __len: i128,
     __start: Option<i128>,
@@ -7200,6 +8192,47 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
         Bytes(__b) => __b.len() as i128,
         List(__xs) | Tuple(__xs) | Set(__xs) => __xs.len() as i128,
         Dict(__pairs) => __pairs.len() as i128,
+        Object(_, __t, __fields, _) if __t == "Embed" => {
+            // discord.py Embed.__len__: total characters of
+            // title, description, footer text, author name and
+            // every field name/value.
+            let __chars = |__v: Option<&__XlatePyVal>| match __v {
+                Some(Str(__s)) => __s.chars().count() as i128,
+                _ => 0,
+            };
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            let __proxy = |__n: &str, __sub: &str| match __field(__n) {
+                Some(Object(_, _, __pf, _)) => __chars(
+                    __pf.iter()
+                        .find(|(__k, _)| __k == __sub)
+                        .map(|(_, __v)| __v),
+                ),
+                _ => 0,
+            };
+            let mut __total = __chars(__field("title"))
+                + __chars(__field("description"))
+                + __proxy("footer", "text")
+                + __proxy("author", "name");
+            if let Some(List(__xs)) = __field("fields") {
+                for __f in __xs {
+                    if let Object(_, _, __pf, _) = __f {
+                        for __sub in ["name", "value"] {
+                            __total += __chars(
+                                __pf.iter()
+                                    .find(|(__k, _)| __k == __sub)
+                                    .map(|(_, __v)| __v),
+                            );
+                        }
+                    }
+                }
+            }
+            __total
+        }
         _ => __xlate_raise(
             "TypeError",
             format!(
@@ -7839,6 +8872,88 @@ fn __xlate_py_method(
             128 - __n.unsigned_abs().leading_zeros() as i128
         }),
         (Float(__f), "is_integer") => Bool(__f.fract() == 0.0 && __f.is_finite()),
+        (Object(_, __t, __fields, _), __m) => {
+            // Modelled object methods (batch27): the payload
+            // dict captured at conversion time backs to_dict();
+            // flag objects answer subset questions from their
+            // value field; PermissionOverwrite.pair() rebuilds
+            // the two Permissions objects from the captured
+            // allow/deny bitfields.
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v.clone())
+            };
+            match __m {
+                "to_dict" => match __field("__xlate_dict") {
+                    Some(__d) => __d,
+                    None => __no_attr(&__recv),
+                },
+                "copy" => __recv.clone(),
+                "pair" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    let __perm = |__v: i128| {
+                        Object(
+                            format!("<Permissions value={}>", __v),
+                            "Permissions".to_string(),
+                            vec![("value".to_string(), Int(__v))],
+                            vec!["Permissions".to_string()],
+                        )
+                    };
+                    Tuple(vec![
+                        __perm(__bits("__xlate_allow")),
+                        __perm(__bits("__xlate_deny")),
+                    ])
+                }
+                "is_subset" | "is_superset" | "is_strict_subset" | "is_strict_superset" => {
+                    let __mine = match __field("value") {
+                        Some(Int(__v)) => __v,
+                        _ => __no_attr(&__recv),
+                    };
+                    let __other = match __args.first() {
+                        Some(Object(_, _, __of, _)) => {
+                            match __of.iter().find(|(__k, _)| __k == "value") {
+                                Some((_, Int(__v))) => *__v,
+                                _ => {
+                                    __xlate_raise("TypeError", "expected a flag object".to_string())
+                                }
+                            }
+                        }
+                        _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
+                    };
+                    Bool(match __m {
+                        "is_subset" => __mine & __other == __mine,
+                        "is_superset" => __mine & __other == __other,
+                        "is_strict_subset" => __mine & __other == __mine && __mine != __other,
+                        _ => __mine & __other == __other && __mine != __other,
+                    })
+                }
+                "is_empty" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    Bool(__bits("__xlate_allow") == 0 && __bits("__xlate_deny") == 0)
+                }
+                "get" | "keys" | "values" | "items" => {
+                    // SimpleNamespace-style objects: delegate to
+                    // the captured __dict__.
+                    let __d = Dict(
+                        __fields
+                            .iter()
+                            .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                            .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                            .collect(),
+                    );
+                    __xlate_py_method(__d, __m, __args)
+                }
+                _ => __no_attr(&__recv),
+            }
+        }
         _ => __no_attr(&__recv),
     }
 }
@@ -9980,8 +11095,58 @@ impl RegistrationTest {
             .get("support:person_analysis".to_string(), { None });
         {
             let __v = match &(spec) {
-                Some(__pyv_89) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_89)), "ActionSpec".to_string())
+                Some(__pyv_91) => {
+                    let __pyo_92 = (__pyv_91);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_92),
+                        "ActionSpec".to_string(),
+                        vec![
+                            (
+                                "id".to_string(),
+                                __XlatePyVal::Str((&__pyo_92.id).to_string()),
+                            ),
+                            (
+                                "root".to_string(),
+                                __XlatePyVal::Str((&__pyo_92.root).to_string()),
+                            ),
+                            (
+                                "value".to_string(),
+                                __XlatePyVal::Str((&__pyo_92.value).to_string()),
+                            ),
+                            (
+                                "label".to_string(),
+                                __XlatePyVal::Str((&__pyo_92.label).to_string()),
+                            ),
+                            (
+                                "genre".to_string(),
+                                __XlatePyVal::Str((&__pyo_92.genre).to_string()),
+                            ),
+                            (
+                                "genre_label".to_string(),
+                                __XlatePyVal::Str((&__pyo_92.genre_label).to_string()),
+                            ),
+                            (
+                                "description".to_string(),
+                                __XlatePyVal::Str((&__pyo_92.description).to_string()),
+                            ),
+                            (
+                                "permission".to_string(),
+                                match (&__pyo_92.permission) {
+                                    Some(__pyv_93) => __XlatePyVal::Str((__pyv_93).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "risk".to_string(),
+                                __XlatePyVal::Str((&__pyo_92.risk).to_string()),
+                            ),
+                            (
+                                "executor".to_string(),
+                                __XlatePyVal::Str((&__pyo_92.executor).to_string()),
+                            ),
+                        ],
+                        vec!["ActionSpec".to_string()],
+                    )
                 }
                 None => __XlatePyVal::Null,
             };
@@ -10254,8 +11419,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (admin_ids)
                     .iter()
-                    .map(|__pyv_91| {
-                        let _ = (__pyv_91);
+                    .map(|__pyv_95| {
+                        let _ = (__pyv_95);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -10268,8 +11433,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (admin_ids)
                     .iter()
-                    .map(|__pyv_93| {
-                        let _ = (__pyv_93);
+                    .map(|__pyv_97| {
+                        let _ = (__pyv_97);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -10279,8 +11444,34 @@ impl ViewTest {
         );
         {
             let __v = match &(admin_view.panel_file()) {
-                Some(__pyv_95) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_95)), "File".to_string())
+                Some(__pyv_101) => {
+                    let __pyo_102 = (__pyv_101);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_102),
+                        "File".to_string(),
+                        vec![
+                            (
+                                "filename".to_string(),
+                                __XlatePyVal::Str((__pyo_102.get_filename()).to_string()),
+                            ),
+                            (
+                                "uri".to_string(),
+                                __XlatePyVal::Str((__pyo_102.get_uri()).to_string()),
+                            ),
+                            (
+                                "spoiler".to_string(),
+                                __XlatePyVal::Bool((__pyo_102.get_spoiler())),
+                            ),
+                            (
+                                "description".to_string(),
+                                match &(__pyo_102.get_description()) {
+                                    Some(__pyv_103) => __XlatePyVal::Str((__pyv_103).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                        ],
+                        vec!["File".to_string()],
+                    )
                 }
                 None => __XlatePyVal::Null,
             };
@@ -10305,8 +11496,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (member_ids)
                     .iter()
-                    .map(|__pyv_97| {
-                        let _ = (__pyv_97);
+                    .map(|__pyv_105| {
+                        let _ = (__pyv_105);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -10321,8 +11512,34 @@ impl ViewTest {
         (view.prepare()).await;
         {
             let __v = match &(view.panel_file()) {
-                Some(__pyv_99) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_99)), "File".to_string())
+                Some(__pyv_109) => {
+                    let __pyo_110 = (__pyv_109);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_110),
+                        "File".to_string(),
+                        vec![
+                            (
+                                "filename".to_string(),
+                                __XlatePyVal::Str((__pyo_110.get_filename()).to_string()),
+                            ),
+                            (
+                                "uri".to_string(),
+                                __XlatePyVal::Str((__pyo_110.get_uri()).to_string()),
+                            ),
+                            (
+                                "spoiler".to_string(),
+                                __XlatePyVal::Bool((__pyo_110.get_spoiler())),
+                            ),
+                            (
+                                "description".to_string(),
+                                match &(__pyo_110.get_description()) {
+                                    Some(__pyv_111) => __XlatePyVal::Str((__pyv_111).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                        ],
+                        vec!["File".to_string()],
+                    )
                 }
                 None => __XlatePyVal::Null,
             };
@@ -10345,8 +11562,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_101| {
-                        let _ = (__pyv_101);
+                    .map(|__pyv_113| {
+                        let _ = (__pyv_113);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -10359,8 +11576,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_103| {
-                        let _ = (__pyv_103);
+                    .map(|__pyv_115| {
+                        let _ = (__pyv_115);
                         __XlatePyVal::Null
                     })
                     .collect(),

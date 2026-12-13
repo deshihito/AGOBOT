@@ -2,9 +2,9 @@
  "source": "tests/test_dice.py",
  "from": "python",
  "to": "rust",
- "total": 408,
- "full": 365,
- "partial": 11,
+ "total": 414,
+ "full": 371,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_dice.py:6:0",
@@ -191,12 +191,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_dice.py:105:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

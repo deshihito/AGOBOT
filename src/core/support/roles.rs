@@ -532,6 +532,79 @@ impl __XlateSelectOption {
         serde_json::Value::Object(m)
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
+    }
+}
 
 // ===== discord.py UI runtime (2.7.1 payload semantics) =====
 pub fn __xlate_discord_auto_id() -> String {
@@ -2526,7 +2599,90 @@ impl RoleSupportMixin {
     // UNIMPLEMENTED: function `handle_role_panel_assign` has unannotated parameter(s): interaction (core/support/roles.py:626:4)
     // UNIMPLEMENTED: function `_add_role` has unannotated parameter(s): interaction, role (core/support/roles.py:695:4)
     // UNIMPLEMENTED: function `_remove_role` has unannotated parameter(s): interaction, role (core/support/roles.py:714:4)
-    // UNIMPLEMENTED: return type of `bulk_role_update` cannot be determined uniquely from its return statements (core/support/roles.py:733:4)
+    pub async fn bulk_role_update(
+        &self,
+        guild: __XlateNamespace,
+        role: FakeRole,
+        adding: bool,
+        mut target_mode: String,
+    ) -> (i64, i64, Option<i64>) {
+        let mut me = guild
+            .attrs
+            .iter()
+            .find(|(k, _)| k == "me")
+            .map(|(_, v)| v.clone())
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        if role.is_none()
+            || role.is_default()
+            || getattr(role, "managed", false)
+            || me.is_none()
+            || !({
+                let _ = &{
+                    let _ = &me;
+                    ()
+                };
+                false
+            })
+            || role >= me.top_role
+        {
+            let mut member_count = guild
+                .attrs
+                .iter()
+                .find(|(k, _)| k == "member_count")
+                .map(|(_, v)| v.clone())
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            let mut total = if ({
+                let _ = &member_count;
+                false
+            }) && member_count > 0
+            {
+                {
+                    let _ = (member_count);
+                    None
+                }
+            } else {
+                Some(
+                    ((guild
+                        .attrs
+                        .iter()
+                        .find(|(k, _)| k == "members")
+                        .map(|(_, v)| v.clone())
+                        .unwrap_or(
+                            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                        ))
+                    .len() as i64),
+                )
+            };
+            return (0, 0, total);
+        }
+        if !std::collections::HashSet::from([
+            "humans".to_string(),
+            "all".to_string(),
+            "bots".to_string(),
+        ])
+        .contains(&target_mode)
+        {
+            target_mode = "humans".to_string();
+        }
+        // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (core/support/roles.py:760:8)
+        // UNIMPLEMENTED: project import `core.member_access` has unresolved symbol(s): list_all_members (core/support/roles.py:764:8)
+        for member in (list_all_members(guild)).await {
+            let mut is_bot = getattr(member, "bot", false);
+            if (target_mode.as_str() == "humans" && is_bot)
+                || (target_mode.as_str() == "bots" && !(is_bot))
+            {
+                skipped += 1;
+                continue;
+            }
+            let mut has_role = getattr(member, "roles", vec![]).contains(&(role));
+            if (adding && has_role) || (!(adding) && !(has_role)) {
+                skipped += 1;
+                continue;
+            }
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/roles.py:777:12)
+        }
+        (affected, skipped, failed)
+    }
     // UNIMPLEMENTED: function `_role_bulk` has unannotated parameter(s): role (core/support/roles.py:793:4)
 }
 

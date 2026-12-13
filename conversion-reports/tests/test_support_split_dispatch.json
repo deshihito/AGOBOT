@@ -2,9 +2,9 @@
  "source": "tests/test_support_split_dispatch.py",
  "from": "python",
  "to": "rust",
- "total": 714,
- "full": 608,
- "partial": 63,
+ "total": 718,
+ "full": 612,
+ "partial": 64,
  "unsupported": [
   {
    "src": "tests/test_support_split_dispatch.py:13:0",
@@ -227,12 +227,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_support_split_dispatch.py:195:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_support_split_dispatch.py:197:8",

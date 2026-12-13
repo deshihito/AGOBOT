@@ -2,8 +2,8 @@
  "source": "tests/test_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 3653,
- "full": 3427,
+ "total": 3657,
+ "full": 3432,
  "partial": 176,
  "unsupported": [
   {
@@ -137,12 +137,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:864:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gambling.py:889:19",

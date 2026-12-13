@@ -2,9 +2,9 @@
  "source": "tests/test_sokunuke_rta_improvements.py",
  "from": "python",
  "to": "rust",
- "total": 1319,
- "full": 1125,
- "partial": 106,
+ "total": 1329,
+ "full": 1136,
+ "partial": 107,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_rta_improvements.py:29:0",
@@ -271,12 +271,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:270:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:279:8",
    "node": "Import",
    "rule": "project-import",
@@ -431,12 +425,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:425:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:436:14",

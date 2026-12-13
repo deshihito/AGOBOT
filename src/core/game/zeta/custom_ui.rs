@@ -2391,8 +2391,8 @@ pub use crate::core::support::emojis::SUCCESS;
 pub use crate::core::game::zeta::common::*;
 
 pub use crate::core::game::zeta::common::_clip;
+pub use crate::core::game::zeta::common::validate_custom_fields;
 pub use crate::core::game::zeta::common::MAX_CUSTOM_PER_USER;
-// UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): validate_custom_fields (core/game/zeta/custom_ui.py:17:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

@@ -738,6 +738,7 @@ impl ModelGateway {
         Self {
             _tokens: HashMap::new(),
             _lock: __XlateLock::new(),
+            client: serde_json::Value::Null,
         }
     }
     pub fn register(&self, job_id: String) -> String {

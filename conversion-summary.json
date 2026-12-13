@@ -2,15 +2,15 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "c3fce160b9b2bb2508cea19830e299c8a0d8a802",
+ "engine_commit": "cc7793418d2956a44e5724622bf2b4461f847cb8",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 310038,
- "full": 277750,
- "partial": 16740,
- "converted_nodes": 294490,
- "unsupported": 15548,
- "node_coverage_percent": 94.99,
+ "total_nodes": 312992,
+ "full": 281145,
+ "partial": 16833,
+ "converted_nodes": 297978,
+ "unsupported": 15014,
+ "node_coverage_percent": 95.2,
  "dependencies": [
   "regex = \"1\"",
   "serde = { version = \"1.0\", features = [\"derive\"] }",
@@ -24,15 +24,15 @@
  "unsupported_by_node": [
   [
    "Call",
-   6015
+   5607
   ],
   [
    "Function",
-   3083
+   3065
   ],
   [
    "MethodCall",
-   2484
+   2376
   ],
   [
    "Import",
@@ -43,16 +43,16 @@
    585
   ],
   [
-   "Assign",
-   377
-  ],
-  [
    "With",
    376
   ],
   [
+   "Assign",
+   376
+  ],
+  [
    "Try",
-   333
+   335
   ],
   [
    "Slice",
@@ -99,12 +99,12 @@
    20
   ],
   [
-   "BinOp",
+   "GeneratorExp",
    10
   ],
   [
-   "GeneratorExp",
-   10
+   "BinOp",
+   9
   ],
   [
    "SetComp",
@@ -162,15 +162,15 @@
  "unsupported_by_reason": [
   [
    "argument type cannot be proven for assertion comparison",
-   2887
+   2481
   ],
   [
    "keyword arguments are not supported",
-   449
+   439
   ],
   [
    "isinstance target/class is not statically known",
-   239
+   240
   ],
   [
    "method `get` has no rule",
@@ -178,11 +178,11 @@
   ],
   [
    "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)",
-   190
+   192
   ],
   [
    "unknown function `getattr` (no rule; not defined in this module)",
-   161
+   165
   ],
   [
    "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)",
@@ -190,10 +190,6 @@
   ],
   [
    "method `assert_awaited_once` has no rule",
-   151
-  ],
-  [
-   "assignment target is unsupported",
    114
   ],
   [
@@ -205,12 +201,12 @@
    106
   ],
   [
-   "function `callback` has unannotated parameter(s): interaction",
-   94
+   "assignment target is unsupported",
+   102
   ],
   [
-   "method `assert_not_awaited` has no rule",
-   89
+   "function `callback` has unannotated parameter(s): interaction",
+   94
   ],
   [
    "inheritance from discord.ui.View is not supported in v1",
@@ -261,12 +257,16 @@
    60
   ],
   [
-   "method `callback` has no rule",
-   60
-  ],
-  [
    "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported",
    59
+  ],
+  [
+   "method `callback` has no rule",
+   59
+  ],
+  [
+   "method `assert_not_awaited` has no rule",
+   58
   ],
   [
    "statement AsyncWith is not supported in v1",
@@ -338,10 +338,10 @@
   },
   {
    "file": "tests/test_voice_session.py",
-   "total": 1167,
-   "full": 994,
-   "partial": 39,
-   "unsupported": 134
+   "total": 1178,
+   "full": 1007,
+   "partial": 40,
+   "unsupported": 131
   },
   {
    "file": "core/support/server_assist/features/luna_ai.py",
@@ -351,24 +351,17 @@
    "unsupported": 128
   },
   {
-   "file": "tests/test_worldbox_economy.py",
-   "total": 3795,
-   "full": 3589,
-   "partial": 79,
-   "unsupported": 127
-  },
-  {
-   "file": "tests/test_luna_ai.py",
-   "total": 3989,
-   "full": 3702,
-   "partial": 163,
-   "unsupported": 124
-  },
-  {
    "file": "core/support/sns.py",
    "total": 1180,
    "full": 1021,
    "partial": 36,
+   "unsupported": 123
+  },
+  {
+   "file": "tests/test_luna_ai.py",
+   "total": 3991,
+   "full": 3705,
+   "partial": 163,
    "unsupported": 123
   },
   {
@@ -387,52 +380,45 @@
   },
   {
    "file": "tests/test_seizon.py",
-   "total": 1397,
-   "full": 1239,
+   "total": 1410,
+   "full": 1255,
    "partial": 47,
-   "unsupported": 111
+   "unsupported": 108
   },
   {
    "file": "tests/test_support.py",
-   "total": 1106,
-   "full": 896,
-   "partial": 100,
-   "unsupported": 110
+   "total": 1150,
+   "full": 942,
+   "partial": 106,
+   "unsupported": 102
   },
   {
    "file": "tests/test_all_commands.py",
-   "total": 944,
-   "full": 752,
+   "total": 943,
+   "full": 751,
    "partial": 92,
    "unsupported": 100
   },
   {
    "file": "tests/test_safety_misc.py",
-   "total": 1232,
-   "full": 1012,
+   "total": 1234,
+   "full": 1015,
    "partial": 121,
-   "unsupported": 99
-  },
-  {
-   "file": "tests/test_storage.py",
-   "total": 935,
-   "full": 819,
-   "partial": 20,
-   "unsupported": 96
+   "unsupported": 98
   },
   {
    "file": "tests/test_nurupo_rta.py",
-   "total": 1362,
-   "full": 1187,
-   "partial": 84,
-   "unsupported": 91
+   "total": 1368,
+   "full": 1193,
+   "partial": 85,
+   "unsupported": 90
   },
   {
    "file": "tests/test_sokunuke_rta_improvements.py",
-   "total": 1319,
-   "full": 1125,
-   "partial": 106,
-   "unsupported": 88
+   "total": 1329,
+   "full": 1136,
+   "partial": 107,
+   "unsupported": 86
   },
   {
    "file": "tests/test_bump_rta_slowest.py",
@@ -443,8 +429,8 @@
   },
   {
    "file": "tests/test_errorhandler.py",
-   "total": 721,
-   "full": 606,
+   "total": 729,
+   "full": 614,
    "partial": 33,
    "unsupported": 82
   },
@@ -477,24 +463,24 @@
    "unsupported": 74
   },
   {
-   "file": "core/game/hub/board_image.py",
-   "total": 1069,
-   "full": 976,
-   "partial": 20,
-   "unsupported": 73
-  },
-  {
-   "file": "tests/test_panel_recovery.py",
-   "total": 815,
-   "full": 656,
-   "partial": 86,
-   "unsupported": 73
-  },
-  {
    "file": "core/game/clan/cog.py",
    "total": 857,
    "full": 771,
    "partial": 14,
+   "unsupported": 72
+  },
+  {
+   "file": "core/game/hub/board_image.py",
+   "total": 1084,
+   "full": 991,
+   "partial": 21,
+   "unsupported": 72
+  },
+  {
+   "file": "tests/test_panel_recovery.py",
+   "total": 819,
+   "full": 660,
+   "partial": 87,
    "unsupported": 72
   },
   {
@@ -526,11 +512,25 @@
    "unsupported": 67
   },
   {
-   "file": "tests/test_wordle_flow.py",
-   "total": 733,
-   "full": 654,
-   "partial": 13,
-   "unsupported": 66
+   "file": "core/game/shogi/cog.py",
+   "total": 662,
+   "full": 567,
+   "partial": 32,
+   "unsupported": 63
+  },
+  {
+   "file": "keep_alive.py",
+   "total": 700,
+   "full": 577,
+   "partial": 61,
+   "unsupported": 62
+  },
+  {
+   "file": "tests/test_nav_opt_game.py",
+   "total": 508,
+   "full": 417,
+   "partial": 29,
+   "unsupported": 62
   }
  ]
 }

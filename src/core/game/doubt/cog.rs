@@ -170,6 +170,12 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -867,6 +873,129 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
+}
 #[derive(Clone, Debug, PartialEq)]
 struct __XlateNamespace {
     attrs: Vec<(String, serde_json::Value)>,
@@ -1388,13 +1517,126 @@ pub const SUIT_ORDER: &[(&str, i64)] = &[("S", 0), ("H", 1), ("D", 2), ("C", 3),
 
 pub const SELECT_LIMIT: i64 = 25;
 
-// UNIMPLEMENTED: return type of `card_sort_key` cannot be determined uniquely from its return statements (core/game/doubt/cog.py:29:0)
+pub fn card_sort_key(card: String) -> (i64, Value, i64) {
+    let (mut suit, _, mut rank) = __xlate_partition(
+        &{
+            let __chars = "[]";
+            card.trim_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        },
+        &"-",
+        false,
+    );
+    let mut rank_num: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<(i64, Value, i64)> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<(i64, Value, i64)> {
+                rank_num = __xlate_parse_int(&rank);
+                None
+            },
+        ));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<(i64, Value, i64)> {
+                                rank_num = 0;
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    if suit.as_str() == "JK" {
+        return (
+            99,
+            serde_json::to_value(
+                &(SUIT_ORDER
+                    .iter()
+                    .find(|(__k, _)| *__k == "JK")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "JK")))),
+            )
+            .unwrap(),
+            rank_num,
+        );
+    }
+    (
+        rank_num,
+        serde_json::Value::String(
+            (SUIT_ORDER
+                .iter()
+                .find(|(__k, _)| *__k == suit.as_str())
+                .map(|(_, __v)| *__v)
+                .unwrap_or(9))
+            .to_string(),
+        ),
+        0,
+    )
+}
 
 // UNIMPLEMENTED: function `sort_hand` has unannotated parameter(s): hand (core/game/doubt/cog.py:41:0)
 
 pub const _RANK_LABELS: &[(i64, &str)] = &[(1, "A"), (11, "J"), (12, "Q"), (13, "K")];
 
-// UNIMPLEMENTED: return type of `card_spec_of` cannot be determined uniquely from its return statements (core/game/doubt/cog.py:50:0)
+pub fn card_spec_of(card: String) -> (String, String) {
+    let (mut suit, _, mut rank) = __xlate_partition(
+        &{
+            let __chars = "[]";
+            card.trim_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        },
+        &"-",
+        false,
+    );
+    if suit.as_str() == "JK" {
+        return {
+            let __t = (crate::core::game::hub::board_image::CARD_JOKER);
+            (__t.0.to_string(), __t.1.to_string())
+        };
+    }
+    let mut n = __xlate_parse_int(&rank);
+    crate::core::game::hub::board_image::card_spec(
+        _RANK_LABELS
+            .iter()
+            .find(|(__k, _)| *__k == n)
+            .map(|(_, __v)| *__v)
+            .unwrap_or(format!("{}", n))
+            .to_string(),
+        suit,
+    )
+}
 
 // UNIMPLEMENTED: function `hand_file` has unannotated parameter(s): hand, filename (core/game/doubt/cog.py:59:0)
 

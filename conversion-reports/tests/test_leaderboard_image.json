@@ -2,8 +2,8 @@
  "source": "tests/test_leaderboard_image.py",
  "from": "python",
  "to": "rust",
- "total": 382,
- "full": 335,
+ "total": 387,
+ "full": 341,
  "partial": 17,
  "unsupported": [
   {
@@ -179,12 +179,6 @@
    "node": "MethodCall",
    "rule": "py-discord-ui",
    "reason": "discord UI method callback has no rule"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:168:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

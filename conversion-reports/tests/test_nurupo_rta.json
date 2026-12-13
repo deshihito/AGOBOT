@@ -2,9 +2,9 @@
  "source": "tests/test_nurupo_rta.py",
  "from": "python",
  "to": "rust",
- "total": 1362,
- "full": 1187,
- "partial": 84,
+ "total": 1368,
+ "full": 1193,
+ "partial": 85,
  "unsupported": [
   {
    "src": "tests/test_nurupo_rta.py:29:0",
@@ -464,12 +464,6 @@
   },
   {
    "src": "tests/test_nurupo_rta.py:433:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:443:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

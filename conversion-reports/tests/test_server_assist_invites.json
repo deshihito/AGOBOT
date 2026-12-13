@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_invites.py",
  "from": "python",
  "to": "rust",
- "total": 449,
- "full": 399,
+ "total": 467,
+ "full": 423,
  "partial": 38,
  "unsupported": [
   {
@@ -19,36 +19,6 @@
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
-   "src": "tests/test_server_assist_invites.py:107:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_invites.py:109:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_invites.py:110:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_invites.py:116:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_invites.py:125:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_server_assist_invites.py:132:20",
    "node": "Call",
    "rule": null,
@@ -59,12 +29,6 @@
    "node": "Assign",
    "rule": "py-stdlib-unittest",
    "reason": "assignment to mock attribute .side_effect with a value whose type cannot be proven is unsupported"
-  },
-  {
-   "src": "tests/test_server_assist_invites.py:145:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_server_assist_invites.py:159:64",

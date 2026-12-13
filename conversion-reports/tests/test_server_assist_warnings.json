@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_warnings.py",
  "from": "python",
  "to": "rust",
- "total": 712,
- "full": 611,
- "partial": 68,
+ "total": 719,
+ "full": 622,
+ "partial": 69,
  "unsupported": [
   {
    "src": "tests/test_server_assist_warnings.py:60:4",
@@ -61,18 +61,6 @@
    "reason": "unittest.mock.AsyncMock return_value= value type cannot be proven"
   },
   {
-   "src": "tests/test_server_assist_warnings.py:165:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:166:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_warnings.py:167:8",
    "node": "MethodCall",
    "rule": null,
@@ -89,18 +77,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock return_value= value type cannot be proven"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:185:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:186:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_server_assist_warnings.py:192:8",
@@ -167,12 +143,6 @@
    "node": "MethodCall",
    "rule": "py-discord-ui",
    "reason": "discord UI method callback has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_warnings.py:236:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
   },
   {
    "src": "tests/test_server_assist_warnings.py:237:8",

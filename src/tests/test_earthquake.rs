@@ -3467,6 +3467,12 @@ enum __XlatePyVal {
     Dict(Vec<(__XlatePyVal, __XlatePyVal)>),
     Path(String),
     Repr(String, String),
+    // Modelled object value (batch27): repr, Python type name,
+    // attribute fields, and base type names for isinstance.
+    // Attribute reads on a value recovered from a mock call
+    // (kwargs["embed"].description) resolve against the fields
+    // captured when the argument was recorded.
+    Object(String, String, Vec<(String, __XlatePyVal)>, Vec<String>),
 }
 #[allow(dead_code)]
 enum __XlateCleanup {
@@ -3717,6 +3723,7 @@ fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
         ),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
+        __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
     }
 }
 fn __xlate_py_str(__v: &__XlatePyVal) -> String {
@@ -3740,6 +3747,7 @@ fn __xlate_py_type_name(__v: &__XlatePyVal) -> String {
         __XlatePyVal::Dict(_) => "dict".to_string(),
         __XlatePyVal::Path(_) => "PosixPath".to_string(),
         __XlatePyVal::Repr(_, __t) => __t.clone(),
+        __XlatePyVal::Object(_, __t, _, _) => __t.clone(),
     }
 }
 fn __xlate_py_num(__v: &__XlatePyVal) -> Option<f64> {
@@ -3811,6 +3819,9 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
         (Repr(__x, _), Repr(__y, _)) => __x == __y,
+        (Object(__x, _, _, _), Object(__y, _, _, _)) => __x == __y,
+        (Object(__x, _, _, _), Repr(__y, _)) => __x == __y,
+        (Repr(__x, _), Object(__y, _, _, _)) => __x == __y,
         _ => __xlate_py_num_cmp(__a, __b) == Some(std::cmp::Ordering::Equal),
     }
 }
@@ -3827,6 +3838,42 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         }
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
+        __XlatePyVal::Object(_, __t, __fields, _) => {
+            // discord.py flag objects are bool(value); an Embed
+            // is truthy exactly when it carries any content
+            // (oracle-measured, discord.py 2.7.1).
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            match __t.as_str() {
+                "Permissions" | "Intents" | "MessageFlags" => {
+                    matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
+                }
+                "Embed" => {
+                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __proxy_set = |__n: &str| match __field(__n) {
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
+                            .iter()
+                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        _ => false,
+                    };
+                    __set("title")
+                        || __set("description")
+                        || __set("url")
+                        || __set("color")
+                        || __set("timestamp")
+                        || __proxy_set("footer")
+                        || __proxy_set("image")
+                        || __proxy_set("thumbnail")
+                        || __proxy_set("author")
+                        || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
+                }
+                _ => true,
+            }
+        }
     }
 }
 fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
@@ -4584,11 +4631,18 @@ fn __xlate_assert_is_instance(
     __msg: Option<String>,
 ) {
     let __actual = __xlate_py_type_name(&__v);
+    let __bases: Vec<String> = match &__v {
+        __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
+        _ => Vec::new(),
+    };
     let __matches = |__expected: &str| -> bool {
         if __expected == "object" {
             return true;
         }
         if __expected == __actual {
+            return true;
+        }
+        if __bases.iter().any(|__b| __b == __expected) {
             return true;
         }
         match (__actual.as_str(), __expected) {
@@ -7088,6 +7142,155 @@ fn __xlate_py_subscript(__container: __XlatePyVal, __index: __XlatePyVal) -> __X
         ),
     }
 }
+
+fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
+    // Attribute read on a modelled value (batch27).  Object
+    // fields were captured at recording/conversion time; a
+    // missing field is an AttributeError, as in CPython, except
+    // that a modelled pure method name yields a bound-method
+    // placeholder (truthy, never equal to a data value).
+    use __XlatePyVal::*;
+    let __no_attr = |__recv: &__XlatePyVal| -> ! {
+        __xlate_raise(
+            "AttributeError",
+            format!(
+                "'{}' object has no attribute '{}'",
+                __xlate_py_type_name(__recv),
+                __name
+            ),
+        )
+    };
+    match &__recv {
+        Object(_, __t, __fields, _) => {
+            if let Some((_, __v)) = __fields.iter().find(|(__k, _)| __k == __name) {
+                return __v.clone();
+            }
+            if __name == "__class__" {
+                return Repr(format!("<class '{}'>", __t), "type".to_string());
+            }
+            if __name == "__dict__" {
+                return Dict(
+                    __fields
+                        .iter()
+                        .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                        .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                        .collect(),
+                );
+            }
+            match __name {
+                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset" | "is_strict_subset"
+                | "is_strict_superset" | "is_empty" | "keys" | "values" | "items" | "get" => Repr(
+                    format!("<bound method {}.{}>", __t, __name),
+                    "method".to_string(),
+                ),
+                _ => __no_attr(&__recv),
+            }
+        }
+        Dict(_) => match __name {
+            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => Repr(
+                format!("<built-in method {} of dict object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        List(_) => match __name {
+            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove"
+            | "clear" | "sort" | "reverse" => Repr(
+                format!("<built-in method {} of list object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Tuple(_) => match __name {
+            "count" | "index" => Repr(
+                format!("<built-in method {} of tuple object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Set(_) => match __name {
+            "union"
+            | "intersection"
+            | "difference"
+            | "symmetric_difference"
+            | "issubset"
+            | "issuperset"
+            | "isdisjoint"
+            | "copy"
+            | "add"
+            | "discard"
+            | "remove"
+            | "clear"
+            | "pop" => Repr(
+                format!("<built-in method {} of set object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Str(_) => match __name {
+            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip"
+            | "rstrip" | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith"
+            | "endswith" | "find" | "rfind" | "index" | "rindex" | "count" | "format"
+            | "encode" | "zfill" | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal"
+            | "isalpha" | "isalnum" | "isspace" | "isupper" | "islower" | "istitle"
+            | "isidentifier" | "casefold" => Repr(
+                format!("<built-in method {} of str object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bytes(_) => Repr(
+            format!("<built-in method {} of bytes object>", __name),
+            "builtin_function_or_method".to_string(),
+        ),
+        Int(__n) => match __name {
+            "real" | "numerator" => Int(*__n),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            "bit_length" | "to_bytes" => Repr(
+                format!("<built-in method {} of int object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bool(__b) => match __name {
+            "real" | "numerator" => Int(if *__b { 1 } else { 0 }),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            _ => __no_attr(&__recv),
+        },
+        Float(__f) => match __name {
+            "real" => Float(*__f),
+            "imag" => Float(0.0),
+            "is_integer" | "hex" => Repr(
+                format!("<built-in method {} of float object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Path(__p) => {
+            let __base = __p.rsplit('/').next().unwrap_or(__p.as_str());
+            match __name {
+                "name" => Str(__base.to_string()),
+                "stem" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[..__i].to_string(),
+                    _ => __base.to_string(),
+                }),
+                "suffix" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[__i..].to_string(),
+                    _ => String::new(),
+                }),
+                "parent" => Path(match __p.rfind('/') {
+                    Some(0) => "/".to_string(),
+                    Some(__i) => __p[..__i].to_string(),
+                    None => ".".to_string(),
+                }),
+                _ => __no_attr(&__recv),
+            }
+        }
+        _ => __no_attr(&__recv),
+    }
+}
 fn __xlate_py_slice_indices(
     __len: i128,
     __start: Option<i128>,
@@ -7203,6 +7406,47 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
         Bytes(__b) => __b.len() as i128,
         List(__xs) | Tuple(__xs) | Set(__xs) => __xs.len() as i128,
         Dict(__pairs) => __pairs.len() as i128,
+        Object(_, __t, __fields, _) if __t == "Embed" => {
+            // discord.py Embed.__len__: total characters of
+            // title, description, footer text, author name and
+            // every field name/value.
+            let __chars = |__v: Option<&__XlatePyVal>| match __v {
+                Some(Str(__s)) => __s.chars().count() as i128,
+                _ => 0,
+            };
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            let __proxy = |__n: &str, __sub: &str| match __field(__n) {
+                Some(Object(_, _, __pf, _)) => __chars(
+                    __pf.iter()
+                        .find(|(__k, _)| __k == __sub)
+                        .map(|(_, __v)| __v),
+                ),
+                _ => 0,
+            };
+            let mut __total = __chars(__field("title"))
+                + __chars(__field("description"))
+                + __proxy("footer", "text")
+                + __proxy("author", "name");
+            if let Some(List(__xs)) = __field("fields") {
+                for __f in __xs {
+                    if let Object(_, _, __pf, _) = __f {
+                        for __sub in ["name", "value"] {
+                            __total += __chars(
+                                __pf.iter()
+                                    .find(|(__k, _)| __k == __sub)
+                                    .map(|(_, __v)| __v),
+                            );
+                        }
+                    }
+                }
+            }
+            __total
+        }
         _ => __xlate_raise(
             "TypeError",
             format!(
@@ -7842,6 +8086,88 @@ fn __xlate_py_method(
             128 - __n.unsigned_abs().leading_zeros() as i128
         }),
         (Float(__f), "is_integer") => Bool(__f.fract() == 0.0 && __f.is_finite()),
+        (Object(_, __t, __fields, _), __m) => {
+            // Modelled object methods (batch27): the payload
+            // dict captured at conversion time backs to_dict();
+            // flag objects answer subset questions from their
+            // value field; PermissionOverwrite.pair() rebuilds
+            // the two Permissions objects from the captured
+            // allow/deny bitfields.
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v.clone())
+            };
+            match __m {
+                "to_dict" => match __field("__xlate_dict") {
+                    Some(__d) => __d,
+                    None => __no_attr(&__recv),
+                },
+                "copy" => __recv.clone(),
+                "pair" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    let __perm = |__v: i128| {
+                        Object(
+                            format!("<Permissions value={}>", __v),
+                            "Permissions".to_string(),
+                            vec![("value".to_string(), Int(__v))],
+                            vec!["Permissions".to_string()],
+                        )
+                    };
+                    Tuple(vec![
+                        __perm(__bits("__xlate_allow")),
+                        __perm(__bits("__xlate_deny")),
+                    ])
+                }
+                "is_subset" | "is_superset" | "is_strict_subset" | "is_strict_superset" => {
+                    let __mine = match __field("value") {
+                        Some(Int(__v)) => __v,
+                        _ => __no_attr(&__recv),
+                    };
+                    let __other = match __args.first() {
+                        Some(Object(_, _, __of, _)) => {
+                            match __of.iter().find(|(__k, _)| __k == "value") {
+                                Some((_, Int(__v))) => *__v,
+                                _ => {
+                                    __xlate_raise("TypeError", "expected a flag object".to_string())
+                                }
+                            }
+                        }
+                        _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
+                    };
+                    Bool(match __m {
+                        "is_subset" => __mine & __other == __mine,
+                        "is_superset" => __mine & __other == __other,
+                        "is_strict_subset" => __mine & __other == __mine && __mine != __other,
+                        _ => __mine & __other == __other && __mine != __other,
+                    })
+                }
+                "is_empty" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    Bool(__bits("__xlate_allow") == 0 && __bits("__xlate_deny") == 0)
+                }
+                "get" | "keys" | "values" | "items" => {
+                    // SimpleNamespace-style objects: delegate to
+                    // the captured __dict__.
+                    let __d = Dict(
+                        __fields
+                            .iter()
+                            .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                            .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                            .collect(),
+                    );
+                    __xlate_py_method(__d, __m, __args)
+                }
+                _ => __no_attr(&__recv),
+            }
+        }
         _ => __no_attr(&__recv),
     }
 }
@@ -8805,8 +9131,109 @@ impl ParseTest {
         let mut event = crate::core::support::earthquake::feed::parse_report(REAL_DETAIL_SCALE);
         {
             let __v = match &(event) {
-                Some(__pyv_1) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_1)), "QuakeEvent".to_string())
+                Some(__pyv_10) => {
+                    let __pyo_11 = (__pyv_10);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_11),
+                        "QuakeEvent".to_string(),
+                        vec![
+                            (
+                                "key".to_string(),
+                                __XlatePyVal::Str((&__pyo_11.key).to_string()),
+                            ),
+                            (
+                                "occurred_at".to_string(),
+                                match (&__pyo_11.occurred_at) {
+                                    Some(__pyv_12) => {
+                                        let __pyo_13 = (__pyv_12);
+                                        __XlatePyVal::Object(format!("{:?}", __pyo_13), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_13.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_13.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_13.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_13.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_13.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_13.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_13.microsecond as i128)), ("tzinfo".to_string(), match __pyo_13.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()])
+                                    }
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "issue_time".to_string(),
+                                match (&__pyo_11.issue_time) {
+                                    Some(__pyv_14) => {
+                                        let __pyo_15 = (__pyv_14);
+                                        __XlatePyVal::Object(format!("{:?}", __pyo_15), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_15.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_15.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_15.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_15.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_15.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_15.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_15.microsecond as i128)), ("tzinfo".to_string(), match __pyo_15.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()])
+                                    }
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "issue_type".to_string(),
+                                __XlatePyVal::Str((&__pyo_11.issue_type).to_string()),
+                            ),
+                            (
+                                "hypocenter_name".to_string(),
+                                __XlatePyVal::Str((&__pyo_11.hypocenter_name).to_string()),
+                            ),
+                            (
+                                "magnitude".to_string(),
+                                match (&__pyo_11.magnitude) {
+                                    Some(__pyv_16) => __XlatePyVal::Float(*(__pyv_16)),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "depth_km".to_string(),
+                                match (&__pyo_11.depth_km) {
+                                    Some(__pyv_17) => __XlatePyVal::Int((*(__pyv_17)) as i128),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "max_scale".to_string(),
+                                __XlatePyVal::Int((*(&__pyo_11.max_scale)) as i128),
+                            ),
+                            (
+                                "domestic_tsunami".to_string(),
+                                __XlatePyVal::Str((&__pyo_11.domestic_tsunami).to_string()),
+                            ),
+                            (
+                                "points".to_string(),
+                                __XlatePyVal::List(
+                                    (&__pyo_11.points)
+                                        .iter()
+                                        .map(|__pyv_18| {
+                                            let __pyo_19 = (__pyv_18);
+                                            __XlatePyVal::Object(
+                                                format!("{:?}", __pyo_19),
+                                                "QuakePoint".to_string(),
+                                                vec![
+                                                    (
+                                                        "pref".to_string(),
+                                                        __XlatePyVal::Str(
+                                                            (&__pyo_19.pref).to_string(),
+                                                        ),
+                                                    ),
+                                                    (
+                                                        "addr".to_string(),
+                                                        __XlatePyVal::Str(
+                                                            (&__pyo_19.addr).to_string(),
+                                                        ),
+                                                    ),
+                                                    (
+                                                        "scale".to_string(),
+                                                        __XlatePyVal::Int(
+                                                            (*(&__pyo_19.scale)) as i128,
+                                                        ),
+                                                    ),
+                                                    (
+                                                        "is_area".to_string(),
+                                                        __XlatePyVal::Bool(*(&__pyo_19.is_area)),
+                                                    ),
+                                                ],
+                                                vec!["QuakePoint".to_string()],
+                                            )
+                                        })
+                                        .collect(),
+                                ),
+                            ),
+                        ],
+                        vec!["QuakeEvent".to_string()],
+                    )
                 }
                 None => __XlatePyVal::Null,
             };
@@ -8865,8 +9292,109 @@ impl ParseTest {
         );
         {
             let __v = match &(crate::core::support::earthquake::feed::parse_report(foreign)) {
-                Some(__pyv_3) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_3)), "QuakeEvent".to_string())
+                Some(__pyv_30) => {
+                    let __pyo_31 = (__pyv_30);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_31),
+                        "QuakeEvent".to_string(),
+                        vec![
+                            (
+                                "key".to_string(),
+                                __XlatePyVal::Str((&__pyo_31.key).to_string()),
+                            ),
+                            (
+                                "occurred_at".to_string(),
+                                match (&__pyo_31.occurred_at) {
+                                    Some(__pyv_32) => {
+                                        let __pyo_33 = (__pyv_32);
+                                        __XlatePyVal::Object(format!("{:?}", __pyo_33), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_33.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_33.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_33.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_33.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_33.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_33.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_33.microsecond as i128)), ("tzinfo".to_string(), match __pyo_33.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()])
+                                    }
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "issue_time".to_string(),
+                                match (&__pyo_31.issue_time) {
+                                    Some(__pyv_34) => {
+                                        let __pyo_35 = (__pyv_34);
+                                        __XlatePyVal::Object(format!("{:?}", __pyo_35), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_35.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_35.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_35.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_35.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_35.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_35.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_35.microsecond as i128)), ("tzinfo".to_string(), match __pyo_35.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()])
+                                    }
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "issue_type".to_string(),
+                                __XlatePyVal::Str((&__pyo_31.issue_type).to_string()),
+                            ),
+                            (
+                                "hypocenter_name".to_string(),
+                                __XlatePyVal::Str((&__pyo_31.hypocenter_name).to_string()),
+                            ),
+                            (
+                                "magnitude".to_string(),
+                                match (&__pyo_31.magnitude) {
+                                    Some(__pyv_36) => __XlatePyVal::Float(*(__pyv_36)),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "depth_km".to_string(),
+                                match (&__pyo_31.depth_km) {
+                                    Some(__pyv_37) => __XlatePyVal::Int((*(__pyv_37)) as i128),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "max_scale".to_string(),
+                                __XlatePyVal::Int((*(&__pyo_31.max_scale)) as i128),
+                            ),
+                            (
+                                "domestic_tsunami".to_string(),
+                                __XlatePyVal::Str((&__pyo_31.domestic_tsunami).to_string()),
+                            ),
+                            (
+                                "points".to_string(),
+                                __XlatePyVal::List(
+                                    (&__pyo_31.points)
+                                        .iter()
+                                        .map(|__pyv_38| {
+                                            let __pyo_39 = (__pyv_38);
+                                            __XlatePyVal::Object(
+                                                format!("{:?}", __pyo_39),
+                                                "QuakePoint".to_string(),
+                                                vec![
+                                                    (
+                                                        "pref".to_string(),
+                                                        __XlatePyVal::Str(
+                                                            (&__pyo_39.pref).to_string(),
+                                                        ),
+                                                    ),
+                                                    (
+                                                        "addr".to_string(),
+                                                        __XlatePyVal::Str(
+                                                            (&__pyo_39.addr).to_string(),
+                                                        ),
+                                                    ),
+                                                    (
+                                                        "scale".to_string(),
+                                                        __XlatePyVal::Int(
+                                                            (*(&__pyo_39.scale)) as i128,
+                                                        ),
+                                                    ),
+                                                    (
+                                                        "is_area".to_string(),
+                                                        __XlatePyVal::Bool(*(&__pyo_39.is_area)),
+                                                    ),
+                                                ],
+                                                vec!["QuakePoint".to_string()],
+                                            )
+                                        })
+                                        .collect(),
+                                ),
+                            ),
+                        ],
+                        vec!["QuakeEvent".to_string()],
+                    )
                 }
                 None => __XlatePyVal::Null,
             };
@@ -8880,8 +9408,109 @@ impl ParseTest {
         };
         {
             let __v = match &(crate::core::support::earthquake::feed::parse_report(())) {
-                Some(__pyv_5) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_5)), "QuakeEvent".to_string())
+                Some(__pyv_50) => {
+                    let __pyo_51 = (__pyv_50);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_51),
+                        "QuakeEvent".to_string(),
+                        vec![
+                            (
+                                "key".to_string(),
+                                __XlatePyVal::Str((&__pyo_51.key).to_string()),
+                            ),
+                            (
+                                "occurred_at".to_string(),
+                                match (&__pyo_51.occurred_at) {
+                                    Some(__pyv_52) => {
+                                        let __pyo_53 = (__pyv_52);
+                                        __XlatePyVal::Object(format!("{:?}", __pyo_53), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_53.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_53.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_53.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_53.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_53.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_53.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_53.microsecond as i128)), ("tzinfo".to_string(), match __pyo_53.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()])
+                                    }
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "issue_time".to_string(),
+                                match (&__pyo_51.issue_time) {
+                                    Some(__pyv_54) => {
+                                        let __pyo_55 = (__pyv_54);
+                                        __XlatePyVal::Object(format!("{:?}", __pyo_55), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_55.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_55.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_55.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_55.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_55.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_55.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_55.microsecond as i128)), ("tzinfo".to_string(), match __pyo_55.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()])
+                                    }
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "issue_type".to_string(),
+                                __XlatePyVal::Str((&__pyo_51.issue_type).to_string()),
+                            ),
+                            (
+                                "hypocenter_name".to_string(),
+                                __XlatePyVal::Str((&__pyo_51.hypocenter_name).to_string()),
+                            ),
+                            (
+                                "magnitude".to_string(),
+                                match (&__pyo_51.magnitude) {
+                                    Some(__pyv_56) => __XlatePyVal::Float(*(__pyv_56)),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "depth_km".to_string(),
+                                match (&__pyo_51.depth_km) {
+                                    Some(__pyv_57) => __XlatePyVal::Int((*(__pyv_57)) as i128),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "max_scale".to_string(),
+                                __XlatePyVal::Int((*(&__pyo_51.max_scale)) as i128),
+                            ),
+                            (
+                                "domestic_tsunami".to_string(),
+                                __XlatePyVal::Str((&__pyo_51.domestic_tsunami).to_string()),
+                            ),
+                            (
+                                "points".to_string(),
+                                __XlatePyVal::List(
+                                    (&__pyo_51.points)
+                                        .iter()
+                                        .map(|__pyv_58| {
+                                            let __pyo_59 = (__pyv_58);
+                                            __XlatePyVal::Object(
+                                                format!("{:?}", __pyo_59),
+                                                "QuakePoint".to_string(),
+                                                vec![
+                                                    (
+                                                        "pref".to_string(),
+                                                        __XlatePyVal::Str(
+                                                            (&__pyo_59.pref).to_string(),
+                                                        ),
+                                                    ),
+                                                    (
+                                                        "addr".to_string(),
+                                                        __XlatePyVal::Str(
+                                                            (&__pyo_59.addr).to_string(),
+                                                        ),
+                                                    ),
+                                                    (
+                                                        "scale".to_string(),
+                                                        __XlatePyVal::Int(
+                                                            (*(&__pyo_59.scale)) as i128,
+                                                        ),
+                                                    ),
+                                                    (
+                                                        "is_area".to_string(),
+                                                        __XlatePyVal::Bool(*(&__pyo_59.is_area)),
+                                                    ),
+                                                ],
+                                                vec!["QuakePoint".to_string()],
+                                            )
+                                        })
+                                        .collect(),
+                                ),
+                            ),
+                        ],
+                        vec!["QuakeEvent".to_string()],
+                    )
                 }
                 None => __XlatePyVal::Null,
             };
@@ -8901,8 +9530,109 @@ impl ParseTest {
                         .collect(),
                 ),
             )) {
-                Some(__pyv_7) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_7)), "QuakeEvent".to_string())
+                Some(__pyv_70) => {
+                    let __pyo_71 = (__pyv_70);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_71),
+                        "QuakeEvent".to_string(),
+                        vec![
+                            (
+                                "key".to_string(),
+                                __XlatePyVal::Str((&__pyo_71.key).to_string()),
+                            ),
+                            (
+                                "occurred_at".to_string(),
+                                match (&__pyo_71.occurred_at) {
+                                    Some(__pyv_72) => {
+                                        let __pyo_73 = (__pyv_72);
+                                        __XlatePyVal::Object(format!("{:?}", __pyo_73), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_73.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_73.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_73.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_73.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_73.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_73.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_73.microsecond as i128)), ("tzinfo".to_string(), match __pyo_73.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()])
+                                    }
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "issue_time".to_string(),
+                                match (&__pyo_71.issue_time) {
+                                    Some(__pyv_74) => {
+                                        let __pyo_75 = (__pyv_74);
+                                        __XlatePyVal::Object(format!("{:?}", __pyo_75), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_75.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_75.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_75.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_75.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_75.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_75.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_75.microsecond as i128)), ("tzinfo".to_string(), match __pyo_75.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()])
+                                    }
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "issue_type".to_string(),
+                                __XlatePyVal::Str((&__pyo_71.issue_type).to_string()),
+                            ),
+                            (
+                                "hypocenter_name".to_string(),
+                                __XlatePyVal::Str((&__pyo_71.hypocenter_name).to_string()),
+                            ),
+                            (
+                                "magnitude".to_string(),
+                                match (&__pyo_71.magnitude) {
+                                    Some(__pyv_76) => __XlatePyVal::Float(*(__pyv_76)),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "depth_km".to_string(),
+                                match (&__pyo_71.depth_km) {
+                                    Some(__pyv_77) => __XlatePyVal::Int((*(__pyv_77)) as i128),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "max_scale".to_string(),
+                                __XlatePyVal::Int((*(&__pyo_71.max_scale)) as i128),
+                            ),
+                            (
+                                "domestic_tsunami".to_string(),
+                                __XlatePyVal::Str((&__pyo_71.domestic_tsunami).to_string()),
+                            ),
+                            (
+                                "points".to_string(),
+                                __XlatePyVal::List(
+                                    (&__pyo_71.points)
+                                        .iter()
+                                        .map(|__pyv_78| {
+                                            let __pyo_79 = (__pyv_78);
+                                            __XlatePyVal::Object(
+                                                format!("{:?}", __pyo_79),
+                                                "QuakePoint".to_string(),
+                                                vec![
+                                                    (
+                                                        "pref".to_string(),
+                                                        __XlatePyVal::Str(
+                                                            (&__pyo_79.pref).to_string(),
+                                                        ),
+                                                    ),
+                                                    (
+                                                        "addr".to_string(),
+                                                        __XlatePyVal::Str(
+                                                            (&__pyo_79.addr).to_string(),
+                                                        ),
+                                                    ),
+                                                    (
+                                                        "scale".to_string(),
+                                                        __XlatePyVal::Int(
+                                                            (*(&__pyo_79.scale)) as i128,
+                                                        ),
+                                                    ),
+                                                    (
+                                                        "is_area".to_string(),
+                                                        __XlatePyVal::Bool(*(&__pyo_79.is_area)),
+                                                    ),
+                                                ],
+                                                vec!["QuakePoint".to_string()],
+                                            )
+                                        })
+                                        .collect(),
+                                ),
+                            ),
+                        ],
+                        vec!["QuakeEvent".to_string()],
+                    )
                 }
                 None => __XlatePyVal::Null,
             };
@@ -8914,26 +9644,7 @@ impl ParseTest {
                 );
             }
         };
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (crate::core::support::earthquake::feed::parse_history(serde_json::Value::Object(
-                    vec![(
-                        ("not").to_string(),
-                        serde_json::to_value(&("a list")).unwrap(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                )))
-                .iter()
-                .map(|__pyv_9| {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_9)), "QuakeEvent".to_string())
-                })
-                .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::support::earthquake::feed::parse_history(serde_json::Value::Object(vec![(("not").to_string(), serde_json::to_value(&("a list")).unwrap())].into_iter().collect()))).iter().map(|__pyv_90| { let __pyo_91 = (__pyv_90); __XlatePyVal::Object(format!("{:?}", __pyo_91), "QuakeEvent".to_string(), vec![("key".to_string(), __XlatePyVal::Str((&__pyo_91.key).to_string())), ("occurred_at".to_string(), match (&__pyo_91.occurred_at) { Some(__pyv_92) => { let __pyo_93 = (__pyv_92); __XlatePyVal::Object(format!("{:?}", __pyo_93), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_93.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_93.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_93.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_93.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_93.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_93.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_93.microsecond as i128)), ("tzinfo".to_string(), match __pyo_93.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_time".to_string(), match (&__pyo_91.issue_time) { Some(__pyv_94) => { let __pyo_95 = (__pyv_94); __XlatePyVal::Object(format!("{:?}", __pyo_95), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_95.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_95.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_95.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_95.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_95.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_95.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_95.microsecond as i128)), ("tzinfo".to_string(), match __pyo_95.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_type".to_string(), __XlatePyVal::Str((&__pyo_91.issue_type).to_string())), ("hypocenter_name".to_string(), __XlatePyVal::Str((&__pyo_91.hypocenter_name).to_string())), ("magnitude".to_string(), match (&__pyo_91.magnitude) { Some(__pyv_96) => __XlatePyVal::Float(*(__pyv_96)), None => __XlatePyVal::Null }), ("depth_km".to_string(), match (&__pyo_91.depth_km) { Some(__pyv_97) => __XlatePyVal::Int((*(__pyv_97)) as i128), None => __XlatePyVal::Null }), ("max_scale".to_string(), __XlatePyVal::Int((*(&__pyo_91.max_scale)) as i128)), ("domestic_tsunami".to_string(), __XlatePyVal::Str((&__pyo_91.domestic_tsunami).to_string())), ("points".to_string(), __XlatePyVal::List((&__pyo_91.points).iter().map(|__pyv_98| { let __pyo_99 = (__pyv_98); __XlatePyVal::Object(format!("{:?}", __pyo_99), "QuakePoint".to_string(), vec![("pref".to_string(), __XlatePyVal::Str((&__pyo_99.pref).to_string())), ("addr".to_string(), __XlatePyVal::Str((&__pyo_99.addr).to_string())), ("scale".to_string(), __XlatePyVal::Int((*(&__pyo_99.scale)) as i128)), ("is_area".to_string(), __XlatePyVal::Bool(*(&__pyo_99.is_area)))], vec!["QuakePoint".to_string()]) }).collect()))], vec!["QuakeEvent".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (__xlate_index(
@@ -9077,11 +9788,11 @@ impl ScaleAndTsunamiTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_11 = (crate::core::support::earthquake::feed::scale_color(70)).clone();
+                let __pyt_101 = (crate::core::support::earthquake::feed::scale_color(70)).clone();
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*(&__pyt_11.0)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_11.1)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_11.2)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_101.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_101.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_101.2)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -9094,11 +9805,11 @@ impl ScaleAndTsunamiTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_13 = (crate::core::support::earthquake::feed::scale_color(20)).clone();
+                let __pyt_103 = (crate::core::support::earthquake::feed::scale_color(20)).clone();
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*(&__pyt_13.0)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_13.1)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_13.2)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_103.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_103.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_103.2)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -9111,11 +9822,11 @@ impl ScaleAndTsunamiTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_15 = (crate::core::support::earthquake::feed::scale_color(45)).clone();
+                let __pyt_105 = (crate::core::support::earthquake::feed::scale_color(45)).clone();
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*(&__pyt_15.0)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_15.1)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_15.2)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_105.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_105.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_105.2)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -9300,19 +10011,7 @@ impl PlanPostsTest {
             false,
             __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
         );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (posts)
-                    .iter()
-                    .map(|__pyv_17| {
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_17)), "QuakeEvent".to_string())
-                    })
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__XlatePyVal::List((posts).iter().map(|__pyv_116| { let __pyo_117 = (__pyv_116); __XlatePyVal::Object(format!("{:?}", __pyo_117), "QuakeEvent".to_string(), vec![("key".to_string(), __XlatePyVal::Str((&__pyo_117.key).to_string())), ("occurred_at".to_string(), match (&__pyo_117.occurred_at) { Some(__pyv_118) => { let __pyo_119 = (__pyv_118); __XlatePyVal::Object(format!("{:?}", __pyo_119), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_119.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_119.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_119.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_119.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_119.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_119.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_119.microsecond as i128)), ("tzinfo".to_string(), match __pyo_119.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_time".to_string(), match (&__pyo_117.issue_time) { Some(__pyv_120) => { let __pyo_121 = (__pyv_120); __XlatePyVal::Object(format!("{:?}", __pyo_121), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_121.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_121.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_121.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_121.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_121.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_121.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_121.microsecond as i128)), ("tzinfo".to_string(), match __pyo_121.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_type".to_string(), __XlatePyVal::Str((&__pyo_117.issue_type).to_string())), ("hypocenter_name".to_string(), __XlatePyVal::Str((&__pyo_117.hypocenter_name).to_string())), ("magnitude".to_string(), match (&__pyo_117.magnitude) { Some(__pyv_122) => __XlatePyVal::Float(*(__pyv_122)), None => __XlatePyVal::Null }), ("depth_km".to_string(), match (&__pyo_117.depth_km) { Some(__pyv_123) => __XlatePyVal::Int((*(__pyv_123)) as i128), None => __XlatePyVal::Null }), ("max_scale".to_string(), __XlatePyVal::Int((*(&__pyo_117.max_scale)) as i128)), ("domestic_tsunami".to_string(), __XlatePyVal::Str((&__pyo_117.domestic_tsunami).to_string())), ("points".to_string(), __XlatePyVal::List((&__pyo_117.points).iter().map(|__pyv_124| { let __pyo_125 = (__pyv_124); __XlatePyVal::Object(format!("{:?}", __pyo_125), "QuakePoint".to_string(), vec![("pref".to_string(), __XlatePyVal::Str((&__pyo_125.pref).to_string())), ("addr".to_string(), __XlatePyVal::Str((&__pyo_125.addr).to_string())), ("scale".to_string(), __XlatePyVal::Int((*(&__pyo_125.scale)) as i128)), ("is_area".to_string(), __XlatePyVal::Bool(*(&__pyo_125.is_area)))], vec!["QuakePoint".to_string()]) }).collect()))], vec!["QuakeEvent".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         let (mut posts, mut state) = crate::core::support::earthquake::feed::plan_posts(
             self._events(vec![serde_json::Value::String(
                 ("ScaleAndDestination").to_string(),
@@ -9341,19 +10040,7 @@ impl PlanPostsTest {
             false,
             __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
         );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (posts)
-                    .iter()
-                    .map(|__pyv_19| {
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_19)), "QuakeEvent".to_string())
-                    })
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__XlatePyVal::List((posts).iter().map(|__pyv_136| { let __pyo_137 = (__pyv_136); __XlatePyVal::Object(format!("{:?}", __pyo_137), "QuakeEvent".to_string(), vec![("key".to_string(), __XlatePyVal::Str((&__pyo_137.key).to_string())), ("occurred_at".to_string(), match (&__pyo_137.occurred_at) { Some(__pyv_138) => { let __pyo_139 = (__pyv_138); __XlatePyVal::Object(format!("{:?}", __pyo_139), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_139.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_139.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_139.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_139.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_139.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_139.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_139.microsecond as i128)), ("tzinfo".to_string(), match __pyo_139.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_time".to_string(), match (&__pyo_137.issue_time) { Some(__pyv_140) => { let __pyo_141 = (__pyv_140); __XlatePyVal::Object(format!("{:?}", __pyo_141), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_141.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_141.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_141.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_141.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_141.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_141.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_141.microsecond as i128)), ("tzinfo".to_string(), match __pyo_141.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_type".to_string(), __XlatePyVal::Str((&__pyo_137.issue_type).to_string())), ("hypocenter_name".to_string(), __XlatePyVal::Str((&__pyo_137.hypocenter_name).to_string())), ("magnitude".to_string(), match (&__pyo_137.magnitude) { Some(__pyv_142) => __XlatePyVal::Float(*(__pyv_142)), None => __XlatePyVal::Null }), ("depth_km".to_string(), match (&__pyo_137.depth_km) { Some(__pyv_143) => __XlatePyVal::Int((*(__pyv_143)) as i128), None => __XlatePyVal::Null }), ("max_scale".to_string(), __XlatePyVal::Int((*(&__pyo_137.max_scale)) as i128)), ("domestic_tsunami".to_string(), __XlatePyVal::Str((&__pyo_137.domestic_tsunami).to_string())), ("points".to_string(), __XlatePyVal::List((&__pyo_137.points).iter().map(|__pyv_144| { let __pyo_145 = (__pyv_144); __XlatePyVal::Object(format!("{:?}", __pyo_145), "QuakePoint".to_string(), vec![("pref".to_string(), __XlatePyVal::Str((&__pyo_145.pref).to_string())), ("addr".to_string(), __XlatePyVal::Str((&__pyo_145.addr).to_string())), ("scale".to_string(), __XlatePyVal::Int((*(&__pyo_145.scale)) as i128)), ("is_area".to_string(), __XlatePyVal::Bool(*(&__pyo_145.is_area)))], vec!["QuakePoint".to_string()]) }).collect()))], vec!["QuakeEvent".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub fn test_baseline_never_posts(&mut self) {
         let mut events = self._events(vec![serde_json::Value::String(("DetailScale").to_string())]);
@@ -9364,19 +10051,7 @@ impl PlanPostsTest {
             true,
             __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
         );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (posts)
-                    .iter()
-                    .map(|__pyv_21| {
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_21)), "QuakeEvent".to_string())
-                    })
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__XlatePyVal::List((posts).iter().map(|__pyv_156| { let __pyo_157 = (__pyv_156); __XlatePyVal::Object(format!("{:?}", __pyo_157), "QuakeEvent".to_string(), vec![("key".to_string(), __XlatePyVal::Str((&__pyo_157.key).to_string())), ("occurred_at".to_string(), match (&__pyo_157.occurred_at) { Some(__pyv_158) => { let __pyo_159 = (__pyv_158); __XlatePyVal::Object(format!("{:?}", __pyo_159), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_159.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_159.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_159.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_159.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_159.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_159.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_159.microsecond as i128)), ("tzinfo".to_string(), match __pyo_159.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_time".to_string(), match (&__pyo_157.issue_time) { Some(__pyv_160) => { let __pyo_161 = (__pyv_160); __XlatePyVal::Object(format!("{:?}", __pyo_161), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_161.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_161.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_161.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_161.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_161.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_161.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_161.microsecond as i128)), ("tzinfo".to_string(), match __pyo_161.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_type".to_string(), __XlatePyVal::Str((&__pyo_157.issue_type).to_string())), ("hypocenter_name".to_string(), __XlatePyVal::Str((&__pyo_157.hypocenter_name).to_string())), ("magnitude".to_string(), match (&__pyo_157.magnitude) { Some(__pyv_162) => __XlatePyVal::Float(*(__pyv_162)), None => __XlatePyVal::Null }), ("depth_km".to_string(), match (&__pyo_157.depth_km) { Some(__pyv_163) => __XlatePyVal::Int((*(__pyv_163)) as i128), None => __XlatePyVal::Null }), ("max_scale".to_string(), __XlatePyVal::Int((*(&__pyo_157.max_scale)) as i128)), ("domestic_tsunami".to_string(), __XlatePyVal::Str((&__pyo_157.domestic_tsunami).to_string())), ("points".to_string(), __XlatePyVal::List((&__pyo_157.points).iter().map(|__pyv_164| { let __pyo_165 = (__pyv_164); __XlatePyVal::Object(format!("{:?}", __pyo_165), "QuakePoint".to_string(), vec![("pref".to_string(), __XlatePyVal::Str((&__pyo_165.pref).to_string())), ("addr".to_string(), __XlatePyVal::Str((&__pyo_165.addr).to_string())), ("scale".to_string(), __XlatePyVal::Int((*(&__pyo_165.scale)) as i128)), ("is_area".to_string(), __XlatePyVal::Bool(*(&__pyo_165.is_area)))], vec!["QuakePoint".to_string()]) }).collect()))], vec!["QuakeEvent".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
@@ -9422,19 +10097,7 @@ impl PlanPostsTest {
             false,
             __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
         );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (posts)
-                    .iter()
-                    .map(|__pyv_23| {
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_23)), "QuakeEvent".to_string())
-                    })
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__XlatePyVal::List((posts).iter().map(|__pyv_176| { let __pyo_177 = (__pyv_176); __XlatePyVal::Object(format!("{:?}", __pyo_177), "QuakeEvent".to_string(), vec![("key".to_string(), __XlatePyVal::Str((&__pyo_177.key).to_string())), ("occurred_at".to_string(), match (&__pyo_177.occurred_at) { Some(__pyv_178) => { let __pyo_179 = (__pyv_178); __XlatePyVal::Object(format!("{:?}", __pyo_179), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_179.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_179.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_179.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_179.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_179.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_179.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_179.microsecond as i128)), ("tzinfo".to_string(), match __pyo_179.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_time".to_string(), match (&__pyo_177.issue_time) { Some(__pyv_180) => { let __pyo_181 = (__pyv_180); __XlatePyVal::Object(format!("{:?}", __pyo_181), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_181.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_181.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_181.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_181.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_181.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_181.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_181.microsecond as i128)), ("tzinfo".to_string(), match __pyo_181.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_type".to_string(), __XlatePyVal::Str((&__pyo_177.issue_type).to_string())), ("hypocenter_name".to_string(), __XlatePyVal::Str((&__pyo_177.hypocenter_name).to_string())), ("magnitude".to_string(), match (&__pyo_177.magnitude) { Some(__pyv_182) => __XlatePyVal::Float(*(__pyv_182)), None => __XlatePyVal::Null }), ("depth_km".to_string(), match (&__pyo_177.depth_km) { Some(__pyv_183) => __XlatePyVal::Int((*(__pyv_183)) as i128), None => __XlatePyVal::Null }), ("max_scale".to_string(), __XlatePyVal::Int((*(&__pyo_177.max_scale)) as i128)), ("domestic_tsunami".to_string(), __XlatePyVal::Str((&__pyo_177.domestic_tsunami).to_string())), ("points".to_string(), __XlatePyVal::List((&__pyo_177.points).iter().map(|__pyv_184| { let __pyo_185 = (__pyv_184); __XlatePyVal::Object(format!("{:?}", __pyo_185), "QuakePoint".to_string(), vec![("pref".to_string(), __XlatePyVal::Str((&__pyo_185.pref).to_string())), ("addr".to_string(), __XlatePyVal::Str((&__pyo_185.addr).to_string())), ("scale".to_string(), __XlatePyVal::Int((*(&__pyo_185.scale)) as i128)), ("is_area".to_string(), __XlatePyVal::Bool(*(&__pyo_185.is_area)))], vec!["QuakePoint".to_string()]) }).collect()))], vec!["QuakeEvent".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub fn test_unknown_scale_does_not_post(&mut self) {
         let mut events = crate::core::support::earthquake::feed::parse_history(vec![make_report(
@@ -9456,19 +10119,7 @@ impl PlanPostsTest {
             false,
             __XlateTimedelta::from_parts(0, 0, 0, 0, 15, 0, 0),
         );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (posts)
-                    .iter()
-                    .map(|__pyv_25| {
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_25)), "QuakeEvent".to_string())
-                    })
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__XlatePyVal::List((posts).iter().map(|__pyv_196| { let __pyo_197 = (__pyv_196); __XlatePyVal::Object(format!("{:?}", __pyo_197), "QuakeEvent".to_string(), vec![("key".to_string(), __XlatePyVal::Str((&__pyo_197.key).to_string())), ("occurred_at".to_string(), match (&__pyo_197.occurred_at) { Some(__pyv_198) => { let __pyo_199 = (__pyv_198); __XlatePyVal::Object(format!("{:?}", __pyo_199), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_199.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_199.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_199.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_199.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_199.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_199.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_199.microsecond as i128)), ("tzinfo".to_string(), match __pyo_199.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_time".to_string(), match (&__pyo_197.issue_time) { Some(__pyv_200) => { let __pyo_201 = (__pyv_200); __XlatePyVal::Object(format!("{:?}", __pyo_201), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_201.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_201.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_201.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_201.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_201.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_201.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_201.microsecond as i128)), ("tzinfo".to_string(), match __pyo_201.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_type".to_string(), __XlatePyVal::Str((&__pyo_197.issue_type).to_string())), ("hypocenter_name".to_string(), __XlatePyVal::Str((&__pyo_197.hypocenter_name).to_string())), ("magnitude".to_string(), match (&__pyo_197.magnitude) { Some(__pyv_202) => __XlatePyVal::Float(*(__pyv_202)), None => __XlatePyVal::Null }), ("depth_km".to_string(), match (&__pyo_197.depth_km) { Some(__pyv_203) => __XlatePyVal::Int((*(__pyv_203)) as i128), None => __XlatePyVal::Null }), ("max_scale".to_string(), __XlatePyVal::Int((*(&__pyo_197.max_scale)) as i128)), ("domestic_tsunami".to_string(), __XlatePyVal::Str((&__pyo_197.domestic_tsunami).to_string())), ("points".to_string(), __XlatePyVal::List((&__pyo_197.points).iter().map(|__pyv_204| { let __pyo_205 = (__pyv_204); __XlatePyVal::Object(format!("{:?}", __pyo_205), "QuakePoint".to_string(), vec![("pref".to_string(), __XlatePyVal::Str((&__pyo_205.pref).to_string())), ("addr".to_string(), __XlatePyVal::Str((&__pyo_205.addr).to_string())), ("scale".to_string(), __XlatePyVal::Int((*(&__pyo_205.scale)) as i128)), ("is_area".to_string(), __XlatePyVal::Bool(*(&__pyo_205.is_area)))], vec!["QuakePoint".to_string()]) }).collect()))], vec!["QuakeEvent".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub fn test_prune_state(&mut self) {
         let mut old =
@@ -9597,19 +10248,19 @@ impl GroupPointsTest {
                     __XlatePyVal::List(
                         (groups)
                             .iter()
-                            .map(|__pyv_35| {
-                                let __pyt_36 = (__pyv_35);
+                            .map(|__pyv_215| {
+                                let __pyt_216 = (__pyv_215);
                                 __XlatePyVal::Tuple(vec![
-                                    __XlatePyVal::Int((*(&__pyt_36.0)) as i128),
+                                    __XlatePyVal::Int((*(&__pyt_216.0)) as i128),
                                     __XlatePyVal::List(
-                                        (&__pyt_36.1)
+                                        (&__pyt_216.1)
                                             .iter()
-                                            .map(|__pyv_37| {
-                                                __XlatePyVal::Str((__pyv_37).to_string())
+                                            .map(|__pyv_217| {
+                                                __XlatePyVal::Str((__pyv_217).to_string())
                                             })
                                             .collect(),
                                     ),
-                                    __XlatePyVal::Int((*(&__pyt_36.2)) as i128),
+                                    __XlatePyVal::Int((*(&__pyt_216.2)) as i128),
                                 ])
                             })
                             .collect(),
@@ -9629,19 +10280,19 @@ impl GroupPointsTest {
                     __XlatePyVal::List(
                         (groups)
                             .iter()
-                            .map(|__pyv_47| {
-                                let __pyt_48 = (__pyv_47);
+                            .map(|__pyv_227| {
+                                let __pyt_228 = (__pyv_227);
                                 __XlatePyVal::Tuple(vec![
-                                    __XlatePyVal::Int((*(&__pyt_48.0)) as i128),
+                                    __XlatePyVal::Int((*(&__pyt_228.0)) as i128),
                                     __XlatePyVal::List(
-                                        (&__pyt_48.1)
+                                        (&__pyt_228.1)
                                             .iter()
-                                            .map(|__pyv_49| {
-                                                __XlatePyVal::Str((__pyv_49).to_string())
+                                            .map(|__pyv_229| {
+                                                __XlatePyVal::Str((__pyv_229).to_string())
                                             })
                                             .collect(),
                                     ),
-                                    __XlatePyVal::Int((*(&__pyt_48.2)) as i128),
+                                    __XlatePyVal::Int((*(&__pyt_228.2)) as i128),
                                 ])
                             })
                             .collect(),
@@ -9659,19 +10310,19 @@ impl GroupPointsTest {
                     __XlatePyVal::List(
                         (groups)
                             .iter()
-                            .map(|__pyv_59| {
-                                let __pyt_60 = (__pyv_59);
+                            .map(|__pyv_239| {
+                                let __pyt_240 = (__pyv_239);
                                 __XlatePyVal::Tuple(vec![
-                                    __XlatePyVal::Int((*(&__pyt_60.0)) as i128),
+                                    __XlatePyVal::Int((*(&__pyt_240.0)) as i128),
                                     __XlatePyVal::List(
-                                        (&__pyt_60.1)
+                                        (&__pyt_240.1)
                                             .iter()
-                                            .map(|__pyv_61| {
-                                                __XlatePyVal::Str((__pyv_61).to_string())
+                                            .map(|__pyv_241| {
+                                                __XlatePyVal::Str((__pyv_241).to_string())
                                             })
                                             .collect(),
                                     ),
-                                    __XlatePyVal::Int((*(&__pyt_60.2)) as i128),
+                                    __XlatePyVal::Int((*(&__pyt_240.2)) as i128),
                                 ])
                             })
                             .collect(),
@@ -9690,19 +10341,19 @@ impl GroupPointsTest {
                     __XlatePyVal::List(
                         (groups)
                             .iter()
-                            .map(|__pyv_74| {
-                                let __pyt_75 = (__pyv_74);
+                            .map(|__pyv_254| {
+                                let __pyt_255 = (__pyv_254);
                                 __XlatePyVal::Tuple(vec![
-                                    __XlatePyVal::Int((*(&__pyt_75.0)) as i128),
+                                    __XlatePyVal::Int((*(&__pyt_255.0)) as i128),
                                     __XlatePyVal::List(
-                                        (&__pyt_75.1)
+                                        (&__pyt_255.1)
                                             .iter()
-                                            .map(|__pyv_76| {
-                                                __XlatePyVal::Str((__pyv_76).to_string())
+                                            .map(|__pyv_256| {
+                                                __XlatePyVal::Str((__pyv_256).to_string())
                                             })
                                             .collect(),
                                     ),
-                                    __XlatePyVal::Int((*(&__pyt_75.2)) as i128),
+                                    __XlatePyVal::Int((*(&__pyt_255.2)) as i128),
                                 ])
                             })
                             .collect(),
@@ -9741,19 +10392,19 @@ impl GroupPointsTest {
                     __XlatePyVal::List(
                         (groups)
                             .iter()
-                            .map(|__pyv_86| {
-                                let __pyt_87 = (__pyv_86);
+                            .map(|__pyv_266| {
+                                let __pyt_267 = (__pyv_266);
                                 __XlatePyVal::Tuple(vec![
-                                    __XlatePyVal::Int((*(&__pyt_87.0)) as i128),
+                                    __XlatePyVal::Int((*(&__pyt_267.0)) as i128),
                                     __XlatePyVal::List(
-                                        (&__pyt_87.1)
+                                        (&__pyt_267.1)
                                             .iter()
-                                            .map(|__pyv_88| {
-                                                __XlatePyVal::Str((__pyv_88).to_string())
+                                            .map(|__pyv_268| {
+                                                __XlatePyVal::Str((__pyv_268).to_string())
                                             })
                                             .collect(),
                                     ),
-                                    __XlatePyVal::Int((*(&__pyt_87.2)) as i128),
+                                    __XlatePyVal::Int((*(&__pyt_267.2)) as i128),
                                 ])
                             })
                             .collect(),
@@ -9772,19 +10423,19 @@ impl GroupPointsTest {
                     __XlatePyVal::List(
                         (groups)
                             .iter()
-                            .map(|__pyv_98| {
-                                let __pyt_99 = (__pyv_98);
+                            .map(|__pyv_278| {
+                                let __pyt_279 = (__pyv_278);
                                 __XlatePyVal::Tuple(vec![
-                                    __XlatePyVal::Int((*(&__pyt_99.0)) as i128),
+                                    __XlatePyVal::Int((*(&__pyt_279.0)) as i128),
                                     __XlatePyVal::List(
-                                        (&__pyt_99.1)
+                                        (&__pyt_279.1)
                                             .iter()
-                                            .map(|__pyv_100| {
-                                                __XlatePyVal::Str((__pyv_100).to_string())
+                                            .map(|__pyv_280| {
+                                                __XlatePyVal::Str((__pyv_280).to_string())
                                             })
                                             .collect(),
                                     ),
-                                    __XlatePyVal::Int((*(&__pyt_99.2)) as i128),
+                                    __XlatePyVal::Int((*(&__pyt_279.2)) as i128),
                                 ])
                             })
                             .collect(),
@@ -9907,8 +10558,8 @@ impl SettingsStoreTest {
         );
     }
     pub fn test_posted_events_roundtrip(&mut self) {
-        let __td_101 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_101.name();
+        let __td_281 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_281.name();
         let mut path = std::path::PathBuf::from(tmp).join("eq.json");
         let mut store = crate::core::support::earthquake::store::PostedEvents::new(Some(path));
         __xlate_assert_eq(
@@ -9948,7 +10599,7 @@ impl SettingsStoreTest {
             self.__base.long_message,
             None,
         );
-        __td_101.exit();
+        __td_281.exit();
     }
 }
 
@@ -10377,24 +11028,12 @@ impl CogPollTest {
             todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")
         };
         let mut posts = (self.cog._poll_once()).await;
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (posts)
-                    .iter()
-                    .map(|__pyv_103| {
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_103)), "QuakeEvent".to_string())
-                    })
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_eq(__XlatePyVal::List((posts).iter().map(|__pyv_292| { let __pyo_293 = (__pyv_292); __XlatePyVal::Object(format!("{:?}", __pyo_293), "QuakeEvent".to_string(), vec![("key".to_string(), __XlatePyVal::Str((&__pyo_293.key).to_string())), ("occurred_at".to_string(), match (&__pyo_293.occurred_at) { Some(__pyv_294) => { let __pyo_295 = (__pyv_294); __XlatePyVal::Object(format!("{:?}", __pyo_295), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_295.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_295.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_295.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_295.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_295.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_295.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_295.microsecond as i128)), ("tzinfo".to_string(), match __pyo_295.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_time".to_string(), match (&__pyo_293.issue_time) { Some(__pyv_296) => { let __pyo_297 = (__pyv_296); __XlatePyVal::Object(format!("{:?}", __pyo_297), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_297.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_297.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_297.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_297.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_297.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_297.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_297.microsecond as i128)), ("tzinfo".to_string(), match __pyo_297.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null }), ("issue_type".to_string(), __XlatePyVal::Str((&__pyo_293.issue_type).to_string())), ("hypocenter_name".to_string(), __XlatePyVal::Str((&__pyo_293.hypocenter_name).to_string())), ("magnitude".to_string(), match (&__pyo_293.magnitude) { Some(__pyv_298) => __XlatePyVal::Float(*(__pyv_298)), None => __XlatePyVal::Null }), ("depth_km".to_string(), match (&__pyo_293.depth_km) { Some(__pyv_299) => __XlatePyVal::Int((*(__pyv_299)) as i128), None => __XlatePyVal::Null }), ("max_scale".to_string(), __XlatePyVal::Int((*(&__pyo_293.max_scale)) as i128)), ("domestic_tsunami".to_string(), __XlatePyVal::Str((&__pyo_293.domestic_tsunami).to_string())), ("points".to_string(), __XlatePyVal::List((&__pyo_293.points).iter().map(|__pyv_300| { let __pyo_301 = (__pyv_300); __XlatePyVal::Object(format!("{:?}", __pyo_301), "QuakePoint".to_string(), vec![("pref".to_string(), __XlatePyVal::Str((&__pyo_301.pref).to_string())), ("addr".to_string(), __XlatePyVal::Str((&__pyo_301.addr).to_string())), ("scale".to_string(), __XlatePyVal::Int((*(&__pyo_301.scale)) as i128)), ("is_area".to_string(), __XlatePyVal::Bool(*(&__pyo_301.is_area)))], vec!["QuakePoint".to_string()]) }).collect()))], vec!["QuakeEvent".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (self.sent)
                     .iter()
-                    .map(|__pyv_105| __xlate_py_from_json((__pyv_105)))
+                    .map(|__pyv_303| __xlate_py_from_json((__pyv_303)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -10420,7 +11059,7 @@ impl CogPollTest {
                 vec![__XlatePyVal::List(
                     (self.sent)
                         .iter()
-                        .map(|__pyv_108| __xlate_py_from_json((__pyv_108)))
+                        .map(|__pyv_306| __xlate_py_from_json((__pyv_306)))
                         .collect(),
                 )],
             ),
@@ -10436,7 +11075,7 @@ impl CogPollTest {
                         __XlatePyVal::List(
                             (self.sent)
                                 .iter()
-                                .map(|__pyv_113| __xlate_py_from_json((__pyv_113)))
+                                .map(|__pyv_311| __xlate_py_from_json((__pyv_311)))
                                 .collect(),
                         ),
                         __XlatePyVal::Int((0) as i128),
@@ -10474,7 +11113,7 @@ impl CogPollTest {
             __XlatePyVal::List(
                 (self.sent)
                     .iter()
-                    .map(|__pyv_115| __xlate_py_from_json((__pyv_115)))
+                    .map(|__pyv_313| __xlate_py_from_json((__pyv_313)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),

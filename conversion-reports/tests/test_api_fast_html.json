@@ -2,8 +2,8 @@
  "source": "tests/test_api_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 199,
- "full": 164,
+ "total": 205,
+ "full": 172,
  "partial": 9,
  "unsupported": [
   {
@@ -121,12 +121,6 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "tests/test_api_fast_html.py:99:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_api_fast_html.py:100:18",
    "node": "Call",
    "rule": null,
@@ -149,12 +143,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_api_fast_html.py:115:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_api_fast_html.py:116:8",

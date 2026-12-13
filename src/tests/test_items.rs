@@ -1855,6 +1855,12 @@ enum __XlatePyVal {
     Dict(Vec<(__XlatePyVal, __XlatePyVal)>),
     Path(String),
     Repr(String, String),
+    // Modelled object value (batch27): repr, Python type name,
+    // attribute fields, and base type names for isinstance.
+    // Attribute reads on a value recovered from a mock call
+    // (kwargs["embed"].description) resolve against the fields
+    // captured when the argument was recorded.
+    Object(String, String, Vec<(String, __XlatePyVal)>, Vec<String>),
 }
 #[allow(dead_code)]
 enum __XlateCleanup {
@@ -2105,6 +2111,7 @@ fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
         ),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
+        __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
     }
 }
 fn __xlate_py_str(__v: &__XlatePyVal) -> String {
@@ -2128,6 +2135,7 @@ fn __xlate_py_type_name(__v: &__XlatePyVal) -> String {
         __XlatePyVal::Dict(_) => "dict".to_string(),
         __XlatePyVal::Path(_) => "PosixPath".to_string(),
         __XlatePyVal::Repr(_, __t) => __t.clone(),
+        __XlatePyVal::Object(_, __t, _, _) => __t.clone(),
     }
 }
 fn __xlate_py_num(__v: &__XlatePyVal) -> Option<f64> {
@@ -2199,6 +2207,9 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
         (Repr(__x, _), Repr(__y, _)) => __x == __y,
+        (Object(__x, _, _, _), Object(__y, _, _, _)) => __x == __y,
+        (Object(__x, _, _, _), Repr(__y, _)) => __x == __y,
+        (Repr(__x, _), Object(__y, _, _, _)) => __x == __y,
         _ => __xlate_py_num_cmp(__a, __b) == Some(std::cmp::Ordering::Equal),
     }
 }
@@ -2215,6 +2226,42 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         }
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
+        __XlatePyVal::Object(_, __t, __fields, _) => {
+            // discord.py flag objects are bool(value); an Embed
+            // is truthy exactly when it carries any content
+            // (oracle-measured, discord.py 2.7.1).
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            match __t.as_str() {
+                "Permissions" | "Intents" | "MessageFlags" => {
+                    matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
+                }
+                "Embed" => {
+                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __proxy_set = |__n: &str| match __field(__n) {
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
+                            .iter()
+                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        _ => false,
+                    };
+                    __set("title")
+                        || __set("description")
+                        || __set("url")
+                        || __set("color")
+                        || __set("timestamp")
+                        || __proxy_set("footer")
+                        || __proxy_set("image")
+                        || __proxy_set("thumbnail")
+                        || __proxy_set("author")
+                        || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
+                }
+                _ => true,
+            }
+        }
     }
 }
 fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
@@ -2972,11 +3019,18 @@ fn __xlate_assert_is_instance(
     __msg: Option<String>,
 ) {
     let __actual = __xlate_py_type_name(&__v);
+    let __bases: Vec<String> = match &__v {
+        __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
+        _ => Vec::new(),
+    };
     let __matches = |__expected: &str| -> bool {
         if __expected == "object" {
             return true;
         }
         if __expected == __actual {
+            return true;
+        }
+        if __bases.iter().any(|__b| __b == __expected) {
             return true;
         }
         match (__actual.as_str(), __expected) {
@@ -5476,6 +5530,155 @@ fn __xlate_py_subscript(__container: __XlatePyVal, __index: __XlatePyVal) -> __X
         ),
     }
 }
+
+fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
+    // Attribute read on a modelled value (batch27).  Object
+    // fields were captured at recording/conversion time; a
+    // missing field is an AttributeError, as in CPython, except
+    // that a modelled pure method name yields a bound-method
+    // placeholder (truthy, never equal to a data value).
+    use __XlatePyVal::*;
+    let __no_attr = |__recv: &__XlatePyVal| -> ! {
+        __xlate_raise(
+            "AttributeError",
+            format!(
+                "'{}' object has no attribute '{}'",
+                __xlate_py_type_name(__recv),
+                __name
+            ),
+        )
+    };
+    match &__recv {
+        Object(_, __t, __fields, _) => {
+            if let Some((_, __v)) = __fields.iter().find(|(__k, _)| __k == __name) {
+                return __v.clone();
+            }
+            if __name == "__class__" {
+                return Repr(format!("<class '{}'>", __t), "type".to_string());
+            }
+            if __name == "__dict__" {
+                return Dict(
+                    __fields
+                        .iter()
+                        .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                        .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                        .collect(),
+                );
+            }
+            match __name {
+                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset" | "is_strict_subset"
+                | "is_strict_superset" | "is_empty" | "keys" | "values" | "items" | "get" => Repr(
+                    format!("<bound method {}.{}>", __t, __name),
+                    "method".to_string(),
+                ),
+                _ => __no_attr(&__recv),
+            }
+        }
+        Dict(_) => match __name {
+            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => Repr(
+                format!("<built-in method {} of dict object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        List(_) => match __name {
+            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove"
+            | "clear" | "sort" | "reverse" => Repr(
+                format!("<built-in method {} of list object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Tuple(_) => match __name {
+            "count" | "index" => Repr(
+                format!("<built-in method {} of tuple object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Set(_) => match __name {
+            "union"
+            | "intersection"
+            | "difference"
+            | "symmetric_difference"
+            | "issubset"
+            | "issuperset"
+            | "isdisjoint"
+            | "copy"
+            | "add"
+            | "discard"
+            | "remove"
+            | "clear"
+            | "pop" => Repr(
+                format!("<built-in method {} of set object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Str(_) => match __name {
+            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip"
+            | "rstrip" | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith"
+            | "endswith" | "find" | "rfind" | "index" | "rindex" | "count" | "format"
+            | "encode" | "zfill" | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal"
+            | "isalpha" | "isalnum" | "isspace" | "isupper" | "islower" | "istitle"
+            | "isidentifier" | "casefold" => Repr(
+                format!("<built-in method {} of str object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bytes(_) => Repr(
+            format!("<built-in method {} of bytes object>", __name),
+            "builtin_function_or_method".to_string(),
+        ),
+        Int(__n) => match __name {
+            "real" | "numerator" => Int(*__n),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            "bit_length" | "to_bytes" => Repr(
+                format!("<built-in method {} of int object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bool(__b) => match __name {
+            "real" | "numerator" => Int(if *__b { 1 } else { 0 }),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            _ => __no_attr(&__recv),
+        },
+        Float(__f) => match __name {
+            "real" => Float(*__f),
+            "imag" => Float(0.0),
+            "is_integer" | "hex" => Repr(
+                format!("<built-in method {} of float object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Path(__p) => {
+            let __base = __p.rsplit('/').next().unwrap_or(__p.as_str());
+            match __name {
+                "name" => Str(__base.to_string()),
+                "stem" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[..__i].to_string(),
+                    _ => __base.to_string(),
+                }),
+                "suffix" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[__i..].to_string(),
+                    _ => String::new(),
+                }),
+                "parent" => Path(match __p.rfind('/') {
+                    Some(0) => "/".to_string(),
+                    Some(__i) => __p[..__i].to_string(),
+                    None => ".".to_string(),
+                }),
+                _ => __no_attr(&__recv),
+            }
+        }
+        _ => __no_attr(&__recv),
+    }
+}
 fn __xlate_py_slice_indices(
     __len: i128,
     __start: Option<i128>,
@@ -5591,6 +5794,47 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
         Bytes(__b) => __b.len() as i128,
         List(__xs) | Tuple(__xs) | Set(__xs) => __xs.len() as i128,
         Dict(__pairs) => __pairs.len() as i128,
+        Object(_, __t, __fields, _) if __t == "Embed" => {
+            // discord.py Embed.__len__: total characters of
+            // title, description, footer text, author name and
+            // every field name/value.
+            let __chars = |__v: Option<&__XlatePyVal>| match __v {
+                Some(Str(__s)) => __s.chars().count() as i128,
+                _ => 0,
+            };
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            let __proxy = |__n: &str, __sub: &str| match __field(__n) {
+                Some(Object(_, _, __pf, _)) => __chars(
+                    __pf.iter()
+                        .find(|(__k, _)| __k == __sub)
+                        .map(|(_, __v)| __v),
+                ),
+                _ => 0,
+            };
+            let mut __total = __chars(__field("title"))
+                + __chars(__field("description"))
+                + __proxy("footer", "text")
+                + __proxy("author", "name");
+            if let Some(List(__xs)) = __field("fields") {
+                for __f in __xs {
+                    if let Object(_, _, __pf, _) = __f {
+                        for __sub in ["name", "value"] {
+                            __total += __chars(
+                                __pf.iter()
+                                    .find(|(__k, _)| __k == __sub)
+                                    .map(|(_, __v)| __v),
+                            );
+                        }
+                    }
+                }
+            }
+            __total
+        }
         _ => __xlate_raise(
             "TypeError",
             format!(
@@ -6230,6 +6474,88 @@ fn __xlate_py_method(
             128 - __n.unsigned_abs().leading_zeros() as i128
         }),
         (Float(__f), "is_integer") => Bool(__f.fract() == 0.0 && __f.is_finite()),
+        (Object(_, __t, __fields, _), __m) => {
+            // Modelled object methods (batch27): the payload
+            // dict captured at conversion time backs to_dict();
+            // flag objects answer subset questions from their
+            // value field; PermissionOverwrite.pair() rebuilds
+            // the two Permissions objects from the captured
+            // allow/deny bitfields.
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v.clone())
+            };
+            match __m {
+                "to_dict" => match __field("__xlate_dict") {
+                    Some(__d) => __d,
+                    None => __no_attr(&__recv),
+                },
+                "copy" => __recv.clone(),
+                "pair" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    let __perm = |__v: i128| {
+                        Object(
+                            format!("<Permissions value={}>", __v),
+                            "Permissions".to_string(),
+                            vec![("value".to_string(), Int(__v))],
+                            vec!["Permissions".to_string()],
+                        )
+                    };
+                    Tuple(vec![
+                        __perm(__bits("__xlate_allow")),
+                        __perm(__bits("__xlate_deny")),
+                    ])
+                }
+                "is_subset" | "is_superset" | "is_strict_subset" | "is_strict_superset" => {
+                    let __mine = match __field("value") {
+                        Some(Int(__v)) => __v,
+                        _ => __no_attr(&__recv),
+                    };
+                    let __other = match __args.first() {
+                        Some(Object(_, _, __of, _)) => {
+                            match __of.iter().find(|(__k, _)| __k == "value") {
+                                Some((_, Int(__v))) => *__v,
+                                _ => {
+                                    __xlate_raise("TypeError", "expected a flag object".to_string())
+                                }
+                            }
+                        }
+                        _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
+                    };
+                    Bool(match __m {
+                        "is_subset" => __mine & __other == __mine,
+                        "is_superset" => __mine & __other == __other,
+                        "is_strict_subset" => __mine & __other == __mine && __mine != __other,
+                        _ => __mine & __other == __other && __mine != __other,
+                    })
+                }
+                "is_empty" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    Bool(__bits("__xlate_allow") == 0 && __bits("__xlate_deny") == 0)
+                }
+                "get" | "keys" | "values" | "items" => {
+                    // SimpleNamespace-style objects: delegate to
+                    // the captured __dict__.
+                    let __d = Dict(
+                        __fields
+                            .iter()
+                            .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                            .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                            .collect(),
+                    );
+                    __xlate_py_method(__d, __m, __args)
+                }
+                _ => __no_attr(&__recv),
+            }
+        }
         _ => __no_attr(&__recv),
     }
 }
@@ -7397,7 +7723,7 @@ impl DefinitionTest {
                     __XlatePyVal::Set(
                         (crate::core::general::items::items::__data_BOX_NEVER_DROP())
                             .iter()
-                            .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                            .map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string()))
                             .collect(),
                     ),
                     self.__base.long_message,
@@ -7489,8 +7815,8 @@ impl StoreTest {
         __errs
     }
     pub fn test_add_remove_and_counts(&mut self) {
-        let __td_4 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_4.name();
+        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_5.name();
         let mut store = _store(tmp, { None });
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -7536,10 +7862,10 @@ impl StoreTest {
             __XlatePyVal::Dict(
                 (store.inventory("1".to_string(), { None }))
                     .iter()
-                    .map(|(__pyk_7, __pyv_8)| {
+                    .map(|(__pyk_8, __pyv_9)| {
                         (
-                            __XlatePyVal::Str((__pyk_7).to_string()),
-                            __XlatePyVal::Int((*(__pyv_8)) as i128),
+                            __XlatePyVal::Str((__pyk_8).to_string()),
+                            __XlatePyVal::Int((*(__pyv_9)) as i128),
                         )
                     })
                     .collect(),
@@ -7548,18 +7874,18 @@ impl StoreTest {
             self.__base.long_message,
             None,
         );
-        __td_4.exit();
+        __td_5.exit();
     }
     pub fn test_remove_insufficient_changes_nothing(&mut self) {
-        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_9.name();
+        let __td_10 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_10.name();
         let mut store = _store(tmp, { None });
         store.add("1".to_string(), "metal_piece".to_string(), 1, (), { None });
-        let __ut_res_10 = __xlate_catch(|| {
+        let __ut_res_11 = __xlate_catch(|| {
             store.remove("1".to_string(), "metal_piece".to_string(), 2, { None });
         });
         let _ = __xlate_check_raises(
-            __ut_res_10,
+            __ut_res_11,
             "ItemError",
             "ItemError",
             None,
@@ -7574,22 +7900,22 @@ impl StoreTest {
             self.__base.long_message,
             None,
         );
-        let __ut_res_11 = __xlate_catch(|| {
+        let __ut_res_12 = __xlate_catch(|| {
             store.remove("1".to_string(), "not_an_item".to_string(), 1, { None });
         });
         let _ = __xlate_check_raises(
-            __ut_res_11,
+            __ut_res_12,
             "ItemError",
             "ItemError",
             None,
             self.__base.long_message,
             None,
         );
-        __td_9.exit();
+        __td_10.exit();
     }
     pub fn test_expired_entries_are_purged_lazily(&mut self) {
-        let __td_12 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_12.name();
+        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_13.name();
         let mut store = _store(tmp, { None });
         let mut now = __XlateDatetime::new(
             2026,
@@ -7620,10 +7946,10 @@ impl StoreTest {
             __XlatePyVal::Dict(
                 (store.inventory("1".to_string(), Some(now)))
                     .iter()
-                    .map(|(__pyk_15, __pyv_16)| {
+                    .map(|(__pyk_16, __pyv_17)| {
                         (
-                            __XlatePyVal::Str((__pyk_15).to_string()),
-                            __XlatePyVal::Int((*(__pyv_16)) as i128),
+                            __XlatePyVal::Str((__pyk_16).to_string()),
+                            __XlatePyVal::Int((*(__pyv_17)) as i128),
                         )
                     })
                     .collect(),
@@ -7647,11 +7973,11 @@ impl StoreTest {
             self.__base.long_message,
             None,
         );
-        __td_12.exit();
+        __td_13.exit();
     }
     pub fn test_use_item_activates_effect_and_consumes(&mut self) {
-        let __td_17 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_17.name();
+        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_18.name();
         let mut store = _store(tmp, { None });
         let mut now = __XlateDatetime::new(
             2026,
@@ -7663,11 +7989,11 @@ impl StoreTest {
             0,
             Some(crate::core::general::items::items::__data_JST()),
         );
-        let __ut_res_18 = __xlate_catch(|| {
+        let __ut_res_19 = __xlate_catch(|| {
             store.use_item("1".to_string(), "fee_pass".to_string(), Some(now));
         });
         let _ = __xlate_check_raises(
-            __ut_res_18,
+            __ut_res_19,
             "ItemError",
             "ItemError",
             None,
@@ -7709,18 +8035,108 @@ impl StoreTest {
         );
         __xlate_assert_eq(
             match &(expires) {
-                Some(__pyv_20) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_20)), "datetime".to_string())
+                Some(__pyv_22) => {
+                    let __pyo_23 = (__pyv_22);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_23),
+                        "datetime".to_string(),
+                        vec![
+                            (
+                                "year".to_string(),
+                                __XlatePyVal::Int(__pyo_23.date.year as i128),
+                            ),
+                            (
+                                "month".to_string(),
+                                __XlatePyVal::Int(__pyo_23.date.month as i128),
+                            ),
+                            (
+                                "day".to_string(),
+                                __XlatePyVal::Int(__pyo_23.date.day as i128),
+                            ),
+                            ("hour".to_string(), __XlatePyVal::Int(__pyo_23.hour as i128)),
+                            (
+                                "minute".to_string(),
+                                __XlatePyVal::Int(__pyo_23.minute as i128),
+                            ),
+                            (
+                                "second".to_string(),
+                                __XlatePyVal::Int(__pyo_23.second as i128),
+                            ),
+                            (
+                                "microsecond".to_string(),
+                                __XlatePyVal::Int(__pyo_23.microsecond as i128),
+                            ),
+                            (
+                                "tzinfo".to_string(),
+                                match __pyo_23.offset_min {
+                                    Some(__m) => __XlatePyVal::Object(
+                                        format!(
+                                            "datetime.timezone(datetime.timedelta(minutes={}))",
+                                            __m
+                                        ),
+                                        "timezone".to_string(),
+                                        vec![],
+                                        vec!["timezone".to_string(), "tzinfo".to_string()],
+                                    ),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                        ],
+                        vec!["datetime".to_string(), "date".to_string()],
+                    )
                 }
                 None => __XlatePyVal::Null,
             },
-            __XlatePyVal::Repr(
-                format!(
-                    "{:?}",
-                    ((now) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 24, 0)))
-                ),
-                "datetime".to_string(),
-            ),
+            {
+                let __pyo_25 = &((now) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 24, 0)));
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_25),
+                    "datetime".to_string(),
+                    vec![
+                        (
+                            "year".to_string(),
+                            __XlatePyVal::Int(__pyo_25.date.year as i128),
+                        ),
+                        (
+                            "month".to_string(),
+                            __XlatePyVal::Int(__pyo_25.date.month as i128),
+                        ),
+                        (
+                            "day".to_string(),
+                            __XlatePyVal::Int(__pyo_25.date.day as i128),
+                        ),
+                        ("hour".to_string(), __XlatePyVal::Int(__pyo_25.hour as i128)),
+                        (
+                            "minute".to_string(),
+                            __XlatePyVal::Int(__pyo_25.minute as i128),
+                        ),
+                        (
+                            "second".to_string(),
+                            __XlatePyVal::Int(__pyo_25.second as i128),
+                        ),
+                        (
+                            "microsecond".to_string(),
+                            __XlatePyVal::Int(__pyo_25.microsecond as i128),
+                        ),
+                        (
+                            "tzinfo".to_string(),
+                            match __pyo_25.offset_min {
+                                Some(__m) => __XlatePyVal::Object(
+                                    format!(
+                                        "datetime.timezone(datetime.timedelta(minutes={}))",
+                                        __m
+                                    ),
+                                    "timezone".to_string(),
+                                    vec![],
+                                    vec!["timezone".to_string(), "tzinfo".to_string()],
+                                ),
+                                None => __XlatePyVal::Null,
+                            },
+                        ),
+                    ],
+                    vec!["datetime".to_string(), "date".to_string()],
+                )
+            },
             self.__base.long_message,
             None,
         );
@@ -7735,11 +8151,11 @@ impl StoreTest {
             self.__base.long_message,
             None,
         );
-        let __ut_res_21 = __xlate_catch(|| {
+        let __ut_res_26 = __xlate_catch(|| {
             store.use_item("1".to_string(), "scrap".to_string(), Some(now));
         });
         let _ = __xlate_check_raises(
-            __ut_res_21,
+            __ut_res_26,
             "ItemError",
             "ItemError",
             None,
@@ -7754,11 +8170,11 @@ impl StoreTest {
             self.__base.long_message,
             None,
         );
-        __td_17.exit();
+        __td_18.exit();
     }
     pub fn test_persistence_roundtrip(&mut self) {
-        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_22.name();
+        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_27.name();
         let mut store = _store(tmp, { None });
         let mut now = __XlateDatetime::new(
             2026,
@@ -7794,7 +8210,7 @@ impl StoreTest {
             self.__base.long_message,
             None,
         );
-        __td_22.exit();
+        __td_27.exit();
     }
 }
 
@@ -7925,8 +8341,8 @@ impl ShopFlowTest {
         (ItemsCog::new(bot, store), wallet, store)
     }
     pub fn test_buy_moves_coins_and_items_together(&mut self) {
-        let __td_23 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_23.name();
+        let __td_28 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_28.name();
         let (mut cog, mut wallet, mut store) =
             self._cog(tmp, HashMap::from([("1".to_string(), 1000)]));
         let mut message = __xlate_block_on(cog.execute_buy(1, "metal_piece".to_string(), 2));
@@ -7964,11 +8380,11 @@ impl ShopFlowTest {
             self.__base.long_message,
             None,
         );
-        __td_23.exit();
+        __td_28.exit();
     }
     pub fn test_buy_with_insufficient_funds_changes_nothing(&mut self) {
-        let __td_24 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_24.name();
+        let __td_29 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_29.name();
         let (mut cog, mut wallet, mut store) =
             self._cog(tmp, HashMap::from([("1".to_string(), 100)]));
         let mut message = __xlate_block_on(cog.execute_buy(1, "metal_piece".to_string(), 1));
@@ -7998,11 +8414,11 @@ impl ShopFlowTest {
             self.__base.long_message,
             None,
         );
-        __td_24.exit();
+        __td_29.exit();
     }
     pub fn test_buy_rejects_unpurchasable(&mut self) {
-        let __td_25 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_25.name();
+        let __td_30 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_30.name();
         let (mut cog, mut wallet, mut store) = self._cog(
             tmp,
             HashMap::from([("1".to_string(), __pypow_i64(10 as i64, 9 as u32))]),
@@ -8022,11 +8438,11 @@ impl ShopFlowTest {
             self.__base.long_message,
             None,
         );
-        __td_25.exit();
+        __td_30.exit();
     }
     pub fn test_sell_buyback(&mut self) {
-        let __td_26 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_26.name();
+        let __td_31 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_31.name();
         let (mut cog, mut wallet, mut store) =
             self._cog(tmp, HashMap::from([("1".to_string(), 0)]));
         store.add("1".to_string(), "gold_scrap".to_string(), 2, (), { None });
@@ -8110,7 +8526,7 @@ impl ShopFlowTest {
             self.__base.long_message,
             None,
         );
-        __td_26.exit();
+        __td_31.exit();
     }
 }
 
@@ -8154,8 +8570,8 @@ impl FeePassMarketTest {
         __errs
     }
     pub fn test_fee_pass_halves_market_fee(&mut self) {
-        let __td_29 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_29.name();
+        let __td_34 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_34.name();
         let mut item_store = _store(tmp, { None });
         let mut market_store = crate::core::general::market::market::MarketStore::new(
             std::path::PathBuf::from(tmp).join("market.json"),
@@ -8239,7 +8655,7 @@ impl FeePassMarketTest {
             self.__base.long_message,
             None,
         );
-        __td_29.exit();
+        __td_34.exit();
     }
 }
 
@@ -8289,8 +8705,8 @@ impl BoxTest {
         __errs
     }
     pub fn test_open_boxes_respects_never_drop_and_consumes(&mut self) {
-        let __td_30 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_30.name();
+        let __td_35 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_35.name();
         let mut store = _store(tmp, Some(__XlateRandom::new_seeded(1234)));
         store.add("1".to_string(), "treasure_box".to_string(), 30, (), {
             None
@@ -8336,7 +8752,7 @@ impl BoxTest {
                 __XlatePyVal::Set(
                     (crate::core::general::items::items::__data_BOX_NEVER_DROP())
                         .iter()
-                        .map(|__pyv_32| __XlatePyVal::Str((__pyv_32).to_string()))
+                        .map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string()))
                         .collect(),
                 ),
                 self.__base.long_message,
@@ -8369,38 +8785,38 @@ impl BoxTest {
                 None,
             );
         }
-        let __ut_res_33 = __xlate_catch(|| {
+        let __ut_res_38 = __xlate_catch(|| {
             store.open_boxes("1".to_string(), { None }, { None });
         });
         let _ = __xlate_check_raises(
-            __ut_res_33,
+            __ut_res_38,
             "ItemError",
             "ItemError",
             None,
             self.__base.long_message,
             None,
         );
-        __td_30.exit();
+        __td_35.exit();
     }
     pub fn test_open_boxes_is_deterministic_with_seed(&mut self) {
         let mut results = vec![];
         for _ in 0..2 {
-            let __td_34 = __XlateTempDir::new(None, None, None, false, true);
-            let tmp = __td_34.name();
+            let __td_39 = __XlateTempDir::new(None, None, None, false, true);
+            let tmp = __td_39.name();
             let mut store = _store(tmp, Some(__XlateRandom::new_seeded(99)));
             store.add("1".to_string(), "treasure_box".to_string(), 10, (), {
                 None
             });
             results.push(store.open_boxes("1".to_string(), { None }, { None }));
-            __td_34.exit();
+            __td_39.exit();
         }
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_rolls_never_yield_box_itself(&mut self) {
-        let __td_35 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_35.name();
+        let __td_41 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_41.name();
         let mut store = _store(tmp, Some(__XlateRandom::new_seeded(5)));
         for _ in 0..500 {
             let mut rolled = store.roll_box({ None });
@@ -8414,7 +8830,7 @@ impl BoxTest {
                 None,
             );
         }
-        __td_35.exit();
+        __td_41.exit();
     }
 }
 
@@ -8484,14 +8900,62 @@ impl RegistryTest {
                 __XlatePyVal::Dict(
                     (by_id)
                         .iter()
-                        .map(|(__pyk_38, __pyv_39)| {
-                            (
-                                __XlatePyVal::Str((__pyk_38).to_string()),
-                                __XlatePyVal::Repr(
-                                    format!("{:?}", (__pyv_39)),
+                        .map(|(__pyk_46, __pyv_47)| {
+                            (__XlatePyVal::Str((__pyk_46).to_string()), {
+                                let __pyo_48 = (__pyv_47);
+                                __XlatePyVal::Object(
+                                    format!("{:?}", __pyo_48),
                                     "ActionSpec".to_string(),
-                                ),
-                            )
+                                    vec![
+                                        (
+                                            "id".to_string(),
+                                            __XlatePyVal::Str((&__pyo_48.id).to_string()),
+                                        ),
+                                        (
+                                            "root".to_string(),
+                                            __XlatePyVal::Str((&__pyo_48.root).to_string()),
+                                        ),
+                                        (
+                                            "value".to_string(),
+                                            __XlatePyVal::Str((&__pyo_48.value).to_string()),
+                                        ),
+                                        (
+                                            "label".to_string(),
+                                            __XlatePyVal::Str((&__pyo_48.label).to_string()),
+                                        ),
+                                        (
+                                            "genre".to_string(),
+                                            __XlatePyVal::Str((&__pyo_48.genre).to_string()),
+                                        ),
+                                        (
+                                            "genre_label".to_string(),
+                                            __XlatePyVal::Str((&__pyo_48.genre_label).to_string()),
+                                        ),
+                                        (
+                                            "description".to_string(),
+                                            __XlatePyVal::Str((&__pyo_48.description).to_string()),
+                                        ),
+                                        (
+                                            "permission".to_string(),
+                                            match (&__pyo_48.permission) {
+                                                Some(__pyv_49) => {
+                                                    __XlatePyVal::Str((__pyv_49).to_string())
+                                                }
+                                                None => __XlatePyVal::Null,
+                                            },
+                                        ),
+                                        (
+                                            "risk".to_string(),
+                                            __XlatePyVal::Str((&__pyo_48.risk).to_string()),
+                                        ),
+                                        (
+                                            "executor".to_string(),
+                                            __XlatePyVal::Str((&__pyo_48.executor).to_string()),
+                                        ),
+                                    ],
+                                    vec!["ActionSpec".to_string()],
+                                )
+                            })
                         })
                         .collect(),
                 ),

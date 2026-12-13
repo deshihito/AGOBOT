@@ -2,9 +2,9 @@
  "source": "core/game/doubt/cog.py",
  "from": "python",
  "to": "rust",
- "total": 333,
- "full": 271,
- "partial": 27,
+ "total": 389,
+ "full": 327,
+ "partial": 29,
  "unsupported": [
   {
    "src": "core/game/doubt/cog.py:6:0",
@@ -25,22 +25,10 @@
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
   },
   {
-   "src": "core/game/doubt/cog.py:29:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `card_sort_key` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "core/game/doubt/cog.py:41:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `sort_hand` has unannotated parameter(s): hand"
-  },
-  {
-   "src": "core/game/doubt/cog.py:50:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `card_spec_of` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/doubt/cog.py:59:0",
@@ -265,6 +253,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/doubt/cog.py:29:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `card_sort_key` inferred as `(i64, Value, i64)`"
+  },
+  {
+   "src": "core/game/doubt/cog.py:50:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `card_spec_of` inferred as `(String, String)`"
   },
   {
    "src": "core/game/doubt/cog.py:76:0",

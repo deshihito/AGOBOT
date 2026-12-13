@@ -2,8 +2,8 @@
  "source": "tests/test_hidden_channel_safety.py",
  "from": "python",
  "to": "rust",
- "total": 451,
- "full": 385,
+ "total": 458,
+ "full": 394,
  "partial": 36,
  "unsupported": [
   {
@@ -91,12 +91,6 @@
    "reason": "addCleanup setattr on a non-mock target is unsupported"
   },
   {
-   "src": "tests/test_hidden_channel_safety.py:150:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_hidden_channel_safety.py:155:8",
    "node": "Class",
    "rule": "py-class-data",
@@ -179,12 +173,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_hidden_channel_safety.py:208:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

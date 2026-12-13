@@ -2,8 +2,8 @@
  "source": "tests/test_vc_components_v2.py",
  "from": "python",
  "to": "rust",
- "total": 214,
- "full": 169,
+ "total": 218,
+ "full": 174,
  "partial": 22,
  "unsupported": [
   {
@@ -137,12 +137,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_vc_components_v2.py:106:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

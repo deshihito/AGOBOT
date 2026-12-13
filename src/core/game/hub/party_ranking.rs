@@ -903,7 +903,126 @@ pub fn __data__MISSING() -> &'static __XlateObject {
     DATA.get_or_init(|| __XlateObject::new())
 }
 
-// UNIMPLEMENTED: return type of `_default_client` cannot be determined uniquely from its return statements (core/game/hub/party_ranking.py:35:0)
+pub fn _default_client() -> Option<crate::core::support::api_client::APIClient> {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Option<APIClient>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<Option<APIClient>> {
+                // project import `core.support` resolved via crate::
+                return Some(crate::core::support::api_client::get_client());
+                None
+            },
+        ));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ImportError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<APIClient>> { None },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<APIClient>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_4 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_6: Option<Option<APIClient>> = None;
+        let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<Option<APIClient>> {
+                // project import `config` resolved via crate::
+                return Some({
+                    let _ = (getattr(config, "db_api", ()));
+                    None
+                });
+                None
+            },
+        ));
+        match __try_res_5 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_6 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<APIClient>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_8 {
+                            Ok(__hr) => {
+                                __try_ret_6 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_7 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_7 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_7 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_7 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_6 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct PartyRanking {

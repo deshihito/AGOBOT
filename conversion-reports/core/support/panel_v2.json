@@ -2,8 +2,8 @@
  "source": "core/support/panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 479,
- "full": 424,
+ "total": 482,
+ "full": 430,
  "partial": 18,
  "unsupported": [
   {
@@ -85,12 +85,6 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/panel_v2.py:148:12",
-   "node": "Assign",
-   "rule": "py-discord-ui",
-   "reason": "assignment to discord UI ._delete_message_on_timeout attribute is unsupported"
-  },
-  {
    "src": "core/support/panel_v2.py:150:34",
    "node": "Call",
    "rule": null,
@@ -107,18 +101,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `type` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/panel_v2.py:154:12",
-   "node": "Assign",
-   "rule": "py-discord-ui",
-   "reason": "assignment to discord UI ._delete_message_on_timeout attribute is unsupported"
-  },
-  {
-   "src": "core/support/panel_v2.py:174:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/panel_v2.py:179:8",

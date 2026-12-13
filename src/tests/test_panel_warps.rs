@@ -2415,6 +2415,12 @@ enum __XlatePyVal {
     Dict(Vec<(__XlatePyVal, __XlatePyVal)>),
     Path(String),
     Repr(String, String),
+    // Modelled object value (batch27): repr, Python type name,
+    // attribute fields, and base type names for isinstance.
+    // Attribute reads on a value recovered from a mock call
+    // (kwargs["embed"].description) resolve against the fields
+    // captured when the argument was recorded.
+    Object(String, String, Vec<(String, __XlatePyVal)>, Vec<String>),
 }
 #[allow(dead_code)]
 enum __XlateCleanup {
@@ -2665,6 +2671,7 @@ fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
         ),
         __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
         __XlatePyVal::Repr(__r, _) => __r.clone(),
+        __XlatePyVal::Object(__r, _, _, _) => __r.clone(),
     }
 }
 fn __xlate_py_str(__v: &__XlatePyVal) -> String {
@@ -2688,6 +2695,7 @@ fn __xlate_py_type_name(__v: &__XlatePyVal) -> String {
         __XlatePyVal::Dict(_) => "dict".to_string(),
         __XlatePyVal::Path(_) => "PosixPath".to_string(),
         __XlatePyVal::Repr(_, __t) => __t.clone(),
+        __XlatePyVal::Object(_, __t, _, _) => __t.clone(),
     }
 }
 fn __xlate_py_num(__v: &__XlatePyVal) -> Option<f64> {
@@ -2759,6 +2767,9 @@ fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
         }
         (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
         (Repr(__x, _), Repr(__y, _)) => __x == __y,
+        (Object(__x, _, _, _), Object(__y, _, _, _)) => __x == __y,
+        (Object(__x, _, _, _), Repr(__y, _)) => __x == __y,
+        (Repr(__x, _), Object(__y, _, _, _)) => __x == __y,
         _ => __xlate_py_num_cmp(__a, __b) == Some(std::cmp::Ordering::Equal),
     }
 }
@@ -2775,6 +2786,42 @@ fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
         }
         __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
         __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
+        __XlatePyVal::Object(_, __t, __fields, _) => {
+            // discord.py flag objects are bool(value); an Embed
+            // is truthy exactly when it carries any content
+            // (oracle-measured, discord.py 2.7.1).
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            match __t.as_str() {
+                "Permissions" | "Intents" | "MessageFlags" => {
+                    matches!(__field("value"), Some(__XlatePyVal::Int(__n)) if *__n != 0)
+                }
+                "Embed" => {
+                    let __set = |__n: &str| matches!(__field(__n), Some(__v) if !matches!(__v, __XlatePyVal::Null));
+                    let __proxy_set = |__n: &str| match __field(__n) {
+                        Some(__XlatePyVal::Object(_, _, __pf, _)) => __pf
+                            .iter()
+                            .any(|(_, __v)| !matches!(__v, __XlatePyVal::Null)),
+                        _ => false,
+                    };
+                    __set("title")
+                        || __set("description")
+                        || __set("url")
+                        || __set("color")
+                        || __set("timestamp")
+                        || __proxy_set("footer")
+                        || __proxy_set("image")
+                        || __proxy_set("thumbnail")
+                        || __proxy_set("author")
+                        || matches!(__field("fields"), Some(__XlatePyVal::List(__xs)) if !__xs.is_empty())
+                }
+                _ => true,
+            }
+        }
     }
 }
 fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
@@ -3532,11 +3579,18 @@ fn __xlate_assert_is_instance(
     __msg: Option<String>,
 ) {
     let __actual = __xlate_py_type_name(&__v);
+    let __bases: Vec<String> = match &__v {
+        __XlatePyVal::Object(_, _, _, __b) => __b.clone(),
+        _ => Vec::new(),
+    };
     let __matches = |__expected: &str| -> bool {
         if __expected == "object" {
             return true;
         }
         if __expected == __actual {
+            return true;
+        }
+        if __bases.iter().any(|__b| __b == __expected) {
             return true;
         }
         match (__actual.as_str(), __expected) {
@@ -6036,6 +6090,155 @@ fn __xlate_py_subscript(__container: __XlatePyVal, __index: __XlatePyVal) -> __X
         ),
     }
 }
+
+fn __xlate_py_attr(__recv: __XlatePyVal, __name: &str) -> __XlatePyVal {
+    // Attribute read on a modelled value (batch27).  Object
+    // fields were captured at recording/conversion time; a
+    // missing field is an AttributeError, as in CPython, except
+    // that a modelled pure method name yields a bound-method
+    // placeholder (truthy, never equal to a data value).
+    use __XlatePyVal::*;
+    let __no_attr = |__recv: &__XlatePyVal| -> ! {
+        __xlate_raise(
+            "AttributeError",
+            format!(
+                "'{}' object has no attribute '{}'",
+                __xlate_py_type_name(__recv),
+                __name
+            ),
+        )
+    };
+    match &__recv {
+        Object(_, __t, __fields, _) => {
+            if let Some((_, __v)) = __fields.iter().find(|(__k, _)| __k == __name) {
+                return __v.clone();
+            }
+            if __name == "__class__" {
+                return Repr(format!("<class '{}'>", __t), "type".to_string());
+            }
+            if __name == "__dict__" {
+                return Dict(
+                    __fields
+                        .iter()
+                        .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                        .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                        .collect(),
+                );
+            }
+            match __name {
+                "to_dict" | "copy" | "pair" | "is_subset" | "is_superset" | "is_strict_subset"
+                | "is_strict_superset" | "is_empty" | "keys" | "values" | "items" | "get" => Repr(
+                    format!("<bound method {}.{}>", __t, __name),
+                    "method".to_string(),
+                ),
+                _ => __no_attr(&__recv),
+            }
+        }
+        Dict(_) => match __name {
+            "get" | "keys" | "values" | "items" | "copy" | "pop" | "setdefault" => Repr(
+                format!("<built-in method {} of dict object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        List(_) => match __name {
+            "count" | "index" | "copy" | "append" | "extend" | "insert" | "pop" | "remove"
+            | "clear" | "sort" | "reverse" => Repr(
+                format!("<built-in method {} of list object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Tuple(_) => match __name {
+            "count" | "index" => Repr(
+                format!("<built-in method {} of tuple object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Set(_) => match __name {
+            "union"
+            | "intersection"
+            | "difference"
+            | "symmetric_difference"
+            | "issubset"
+            | "issuperset"
+            | "isdisjoint"
+            | "copy"
+            | "add"
+            | "discard"
+            | "remove"
+            | "clear"
+            | "pop" => Repr(
+                format!("<built-in method {} of set object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Str(_) => match __name {
+            "upper" | "lower" | "title" | "capitalize" | "swapcase" | "strip" | "lstrip"
+            | "rstrip" | "split" | "rsplit" | "splitlines" | "join" | "replace" | "startswith"
+            | "endswith" | "find" | "rfind" | "index" | "rindex" | "count" | "format"
+            | "encode" | "zfill" | "ljust" | "rjust" | "center" | "isdigit" | "isdecimal"
+            | "isalpha" | "isalnum" | "isspace" | "isupper" | "islower" | "istitle"
+            | "isidentifier" | "casefold" => Repr(
+                format!("<built-in method {} of str object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bytes(_) => Repr(
+            format!("<built-in method {} of bytes object>", __name),
+            "builtin_function_or_method".to_string(),
+        ),
+        Int(__n) => match __name {
+            "real" | "numerator" => Int(*__n),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            "bit_length" | "to_bytes" => Repr(
+                format!("<built-in method {} of int object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Bool(__b) => match __name {
+            "real" | "numerator" => Int(if *__b { 1 } else { 0 }),
+            "imag" => Int(0),
+            "denominator" => Int(1),
+            _ => __no_attr(&__recv),
+        },
+        Float(__f) => match __name {
+            "real" => Float(*__f),
+            "imag" => Float(0.0),
+            "is_integer" | "hex" => Repr(
+                format!("<built-in method {} of float object>", __name),
+                "builtin_function_or_method".to_string(),
+            ),
+            _ => __no_attr(&__recv),
+        },
+        Path(__p) => {
+            let __base = __p.rsplit('/').next().unwrap_or(__p.as_str());
+            match __name {
+                "name" => Str(__base.to_string()),
+                "stem" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[..__i].to_string(),
+                    _ => __base.to_string(),
+                }),
+                "suffix" => Str(match __base.rfind('.') {
+                    Some(__i) if __i > 0 => __base[__i..].to_string(),
+                    _ => String::new(),
+                }),
+                "parent" => Path(match __p.rfind('/') {
+                    Some(0) => "/".to_string(),
+                    Some(__i) => __p[..__i].to_string(),
+                    None => ".".to_string(),
+                }),
+                _ => __no_attr(&__recv),
+            }
+        }
+        _ => __no_attr(&__recv),
+    }
+}
 fn __xlate_py_slice_indices(
     __len: i128,
     __start: Option<i128>,
@@ -6151,6 +6354,47 @@ fn __xlate_py_len(__v: &__XlatePyVal) -> i128 {
         Bytes(__b) => __b.len() as i128,
         List(__xs) | Tuple(__xs) | Set(__xs) => __xs.len() as i128,
         Dict(__pairs) => __pairs.len() as i128,
+        Object(_, __t, __fields, _) if __t == "Embed" => {
+            // discord.py Embed.__len__: total characters of
+            // title, description, footer text, author name and
+            // every field name/value.
+            let __chars = |__v: Option<&__XlatePyVal>| match __v {
+                Some(Str(__s)) => __s.chars().count() as i128,
+                _ => 0,
+            };
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v)
+            };
+            let __proxy = |__n: &str, __sub: &str| match __field(__n) {
+                Some(Object(_, _, __pf, _)) => __chars(
+                    __pf.iter()
+                        .find(|(__k, _)| __k == __sub)
+                        .map(|(_, __v)| __v),
+                ),
+                _ => 0,
+            };
+            let mut __total = __chars(__field("title"))
+                + __chars(__field("description"))
+                + __proxy("footer", "text")
+                + __proxy("author", "name");
+            if let Some(List(__xs)) = __field("fields") {
+                for __f in __xs {
+                    if let Object(_, _, __pf, _) = __f {
+                        for __sub in ["name", "value"] {
+                            __total += __chars(
+                                __pf.iter()
+                                    .find(|(__k, _)| __k == __sub)
+                                    .map(|(_, __v)| __v),
+                            );
+                        }
+                    }
+                }
+            }
+            __total
+        }
         _ => __xlate_raise(
             "TypeError",
             format!(
@@ -6790,6 +7034,88 @@ fn __xlate_py_method(
             128 - __n.unsigned_abs().leading_zeros() as i128
         }),
         (Float(__f), "is_integer") => Bool(__f.fract() == 0.0 && __f.is_finite()),
+        (Object(_, __t, __fields, _), __m) => {
+            // Modelled object methods (batch27): the payload
+            // dict captured at conversion time backs to_dict();
+            // flag objects answer subset questions from their
+            // value field; PermissionOverwrite.pair() rebuilds
+            // the two Permissions objects from the captured
+            // allow/deny bitfields.
+            let __field = |__n: &str| {
+                __fields
+                    .iter()
+                    .find(|(__k, _)| __k == __n)
+                    .map(|(_, __v)| __v.clone())
+            };
+            match __m {
+                "to_dict" => match __field("__xlate_dict") {
+                    Some(__d) => __d,
+                    None => __no_attr(&__recv),
+                },
+                "copy" => __recv.clone(),
+                "pair" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    let __perm = |__v: i128| {
+                        Object(
+                            format!("<Permissions value={}>", __v),
+                            "Permissions".to_string(),
+                            vec![("value".to_string(), Int(__v))],
+                            vec!["Permissions".to_string()],
+                        )
+                    };
+                    Tuple(vec![
+                        __perm(__bits("__xlate_allow")),
+                        __perm(__bits("__xlate_deny")),
+                    ])
+                }
+                "is_subset" | "is_superset" | "is_strict_subset" | "is_strict_superset" => {
+                    let __mine = match __field("value") {
+                        Some(Int(__v)) => __v,
+                        _ => __no_attr(&__recv),
+                    };
+                    let __other = match __args.first() {
+                        Some(Object(_, _, __of, _)) => {
+                            match __of.iter().find(|(__k, _)| __k == "value") {
+                                Some((_, Int(__v))) => *__v,
+                                _ => {
+                                    __xlate_raise("TypeError", "expected a flag object".to_string())
+                                }
+                            }
+                        }
+                        _ => __xlate_raise("TypeError", "expected a flag object".to_string()),
+                    };
+                    Bool(match __m {
+                        "is_subset" => __mine & __other == __mine,
+                        "is_superset" => __mine & __other == __other,
+                        "is_strict_subset" => __mine & __other == __mine && __mine != __other,
+                        _ => __mine & __other == __other && __mine != __other,
+                    })
+                }
+                "is_empty" => {
+                    let __bits = |__n: &str| match __field(__n) {
+                        Some(Int(__v)) => __v,
+                        _ => 0,
+                    };
+                    Bool(__bits("__xlate_allow") == 0 && __bits("__xlate_deny") == 0)
+                }
+                "get" | "keys" | "values" | "items" => {
+                    // SimpleNamespace-style objects: delegate to
+                    // the captured __dict__.
+                    let __d = Dict(
+                        __fields
+                            .iter()
+                            .filter(|(__k, _)| !__k.starts_with("__xlate_"))
+                            .map(|(__k, __v)| (Str(__k.clone()), __v.clone()))
+                            .collect(),
+                    );
+                    __xlate_py_method(__d, __m, __args)
+                }
+                _ => __no_attr(&__recv),
+            }
+        }
         _ => __no_attr(&__recv),
     }
 }
@@ -7668,12 +7994,59 @@ impl WarpTableValidityTest {
     }
     pub fn test_roots_and_genres_exist(&mut self) {
         for warp in PANEL_WARPS {
-            let __ut_label_1 = vec![format!(
+            let __ut_label_9 = vec![format!(
                 "warp={}",
-                __xlate_py_repr(&__XlatePyVal::Repr(
-                    format!("{:?}", (warp)),
-                    "PanelWarp".to_string()
-                ))
+                __xlate_py_repr(&{
+                    let __pyo_5 = &(warp);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_5),
+                        "PanelWarp".to_string(),
+                        vec![
+                            (
+                                "from_root".to_string(),
+                                __XlatePyVal::Str((&__pyo_5.from_root).to_string()),
+                            ),
+                            (
+                                "from_genre".to_string(),
+                                match (&__pyo_5.from_genre) {
+                                    Some(__pyv_6) => __XlatePyVal::Str((__pyv_6).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "to_root".to_string(),
+                                __XlatePyVal::Str((&__pyo_5.to_root).to_string()),
+                            ),
+                            (
+                                "to_genre".to_string(),
+                                match (&__pyo_5.to_genre) {
+                                    Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "label".to_string(),
+                                __XlatePyVal::Str((&__pyo_5.label).to_string()),
+                            ),
+                            (
+                                "landing".to_string(),
+                                __XlatePyVal::Str((&__pyo_5.landing).to_string()),
+                            ),
+                            (
+                                "scope".to_string(),
+                                __XlatePyVal::Str((&__pyo_5.scope).to_string()),
+                            ),
+                            (
+                                "anchor".to_string(),
+                                match (&__pyo_5.anchor) {
+                                    Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                        ],
+                        vec!["PanelWarp".to_string()],
+                    )
+                })
             )]
             .join(", ");
             let __ut_res_0 = __xlate_catch(|| {
@@ -7694,37 +8067,37 @@ impl WarpTableValidityTest {
                 );
                 __xlate_assert_true(
                     {
-                        let __pyb_26 = __XlatePyVal::Bool({
-                            let __pyc_24 = match &(warp.from_genre) {
-                                Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()),
+                        let __pyb_34 = __XlatePyVal::Bool({
+                            let __pyc_32 = match &(warp.from_genre) {
+                                Some(__pyv_31) => __XlatePyVal::Str((__pyv_31).to_string()),
                                 None => __XlatePyVal::Null,
                             };
-                            let __pyc_25 = __XlatePyVal::Null;
-                            __xlate_py_compare("is", &__pyc_24, &__pyc_25)
+                            let __pyc_33 = __XlatePyVal::Null;
+                            __xlate_py_compare("is", &__pyc_32, &__pyc_33)
                         });
-                        if __xlate_py_truthy(&__pyb_26) {
-                            __pyb_26
+                        if __xlate_py_truthy(&__pyb_34) {
+                            __pyb_34
                         } else {
                             __XlatePyVal::Bool({
-                                let __pyc_13 = match &(warp.from_genre) {
-                                    Some(__pyv_12) => __XlatePyVal::Str((__pyv_12).to_string()),
+                                let __pyc_21 = match &(warp.from_genre) {
+                                    Some(__pyv_20) => __XlatePyVal::Str((__pyv_20).to_string()),
                                     None => __XlatePyVal::Null,
                                 };
-                                let __pyc_20 = __XlatePyVal::Set(
+                                let __pyc_28 = __XlatePyVal::Set(
                                     (_genre_keys(warp.from_root))
                                         .iter()
-                                        .map(|__pyv_17| {
-                                            let __pyt_18 = (__pyv_17);
+                                        .map(|__pyv_25| {
+                                            let __pyt_26 = (__pyv_25);
                                             __XlatePyVal::Tuple(vec![
-                                                __XlatePyVal::Str((&__pyt_18.0).to_string()),
+                                                __XlatePyVal::Str((&__pyt_26.0).to_string()),
                                                 {
-                                                    let __pyt_19 = (&__pyt_18.1);
+                                                    let __pyt_27 = (&__pyt_26.1);
                                                     __XlatePyVal::Tuple(vec![
                                                         __XlatePyVal::Str(
-                                                            (&__pyt_19.0).to_string(),
+                                                            (&__pyt_27.0).to_string(),
                                                         ),
                                                         __XlatePyVal::Str(
-                                                            (&__pyt_19.1).to_string(),
+                                                            (&__pyt_27.1).to_string(),
                                                         ),
                                                     ])
                                                 },
@@ -7732,7 +8105,7 @@ impl WarpTableValidityTest {
                                         })
                                         .collect(),
                                 );
-                                __xlate_py_compare("in", &__pyc_13, &__pyc_20)
+                                __xlate_py_compare("in", &__pyc_21, &__pyc_28)
                             })
                         }
                     },
@@ -7744,37 +8117,37 @@ impl WarpTableValidityTest {
                 );
                 __xlate_assert_true(
                     {
-                        let __pyb_51 = __XlatePyVal::Bool({
-                            let __pyc_49 = match &(warp.to_genre) {
-                                Some(__pyv_48) => __XlatePyVal::Str((__pyv_48).to_string()),
+                        let __pyb_59 = __XlatePyVal::Bool({
+                            let __pyc_57 = match &(warp.to_genre) {
+                                Some(__pyv_56) => __XlatePyVal::Str((__pyv_56).to_string()),
                                 None => __XlatePyVal::Null,
                             };
-                            let __pyc_50 = __XlatePyVal::Null;
-                            __xlate_py_compare("is", &__pyc_49, &__pyc_50)
+                            let __pyc_58 = __XlatePyVal::Null;
+                            __xlate_py_compare("is", &__pyc_57, &__pyc_58)
                         });
-                        if __xlate_py_truthy(&__pyb_51) {
-                            __pyb_51
+                        if __xlate_py_truthy(&__pyb_59) {
+                            __pyb_59
                         } else {
                             __XlatePyVal::Bool({
-                                let __pyc_38 = match &(warp.to_genre) {
-                                    Some(__pyv_37) => __XlatePyVal::Str((__pyv_37).to_string()),
+                                let __pyc_46 = match &(warp.to_genre) {
+                                    Some(__pyv_45) => __XlatePyVal::Str((__pyv_45).to_string()),
                                     None => __XlatePyVal::Null,
                                 };
-                                let __pyc_45 = __XlatePyVal::Set(
+                                let __pyc_53 = __XlatePyVal::Set(
                                     (_genre_keys(warp.to_root))
                                         .iter()
-                                        .map(|__pyv_42| {
-                                            let __pyt_43 = (__pyv_42);
+                                        .map(|__pyv_50| {
+                                            let __pyt_51 = (__pyv_50);
                                             __XlatePyVal::Tuple(vec![
-                                                __XlatePyVal::Str((&__pyt_43.0).to_string()),
+                                                __XlatePyVal::Str((&__pyt_51.0).to_string()),
                                                 {
-                                                    let __pyt_44 = (&__pyt_43.1);
+                                                    let __pyt_52 = (&__pyt_51.1);
                                                     __XlatePyVal::Tuple(vec![
                                                         __XlatePyVal::Str(
-                                                            (&__pyt_44.0).to_string(),
+                                                            (&__pyt_52.0).to_string(),
                                                         ),
                                                         __XlatePyVal::Str(
-                                                            (&__pyt_44.1).to_string(),
+                                                            (&__pyt_52.1).to_string(),
                                                         ),
                                                     ])
                                                 },
@@ -7782,7 +8155,7 @@ impl WarpTableValidityTest {
                                         })
                                         .collect(),
                                 );
-                                __xlate_py_compare("in", &__pyc_38, &__pyc_45)
+                                __xlate_py_compare("in", &__pyc_46, &__pyc_53)
                             })
                         }
                     },
@@ -7795,7 +8168,7 @@ impl WarpTableValidityTest {
             });
             if let Err((__kind, __msg)) = __ut_res_0 {
                 if __kind == "AssertionError" {
-                    self.__base.sub_failures.push((__ut_label_1, __kind, __msg));
+                    self.__base.sub_failures.push((__ut_label_9, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -7814,12 +8187,12 @@ impl WarpTableValidityTest {
                 .map(|w| ((*w).to_root, (*w).to_genre))
                 .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_55| {
-                    let __pyt_56 = (__pyv_55);
+                .map(|__pyv_63| {
+                    let __pyt_64 = (__pyv_63);
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_56.0).to_string()),
-                        match (&__pyt_56.1) {
-                            Some(__pyv_57) => __XlatePyVal::Str((__pyv_57).to_string()),
+                        __XlatePyVal::Str((&__pyt_64.0).to_string()),
+                        match (&__pyt_64.1) {
+                            Some(__pyv_65) => __XlatePyVal::Str((__pyv_65).to_string()),
                             None => __XlatePyVal::Null,
                         },
                     ])
@@ -7841,8 +8214,56 @@ impl WarpTableValidityTest {
                     "genre".to_string(),
                 ))
                 .iter()
-                .map(|__pyv_59| {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_59)), "PanelWarp".to_string())
+                .map(|__pyv_71| {
+                    let __pyo_72 = (__pyv_71);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_72),
+                        "PanelWarp".to_string(),
+                        vec![
+                            (
+                                "from_root".to_string(),
+                                __XlatePyVal::Str((&__pyo_72.from_root).to_string()),
+                            ),
+                            (
+                                "from_genre".to_string(),
+                                match (&__pyo_72.from_genre) {
+                                    Some(__pyv_73) => __XlatePyVal::Str((__pyv_73).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "to_root".to_string(),
+                                __XlatePyVal::Str((&__pyo_72.to_root).to_string()),
+                            ),
+                            (
+                                "to_genre".to_string(),
+                                match (&__pyo_72.to_genre) {
+                                    Some(__pyv_74) => __XlatePyVal::Str((__pyv_74).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "label".to_string(),
+                                __XlatePyVal::Str((&__pyo_72.label).to_string()),
+                            ),
+                            (
+                                "landing".to_string(),
+                                __XlatePyVal::Str((&__pyo_72.landing).to_string()),
+                            ),
+                            (
+                                "scope".to_string(),
+                                __XlatePyVal::Str((&__pyo_72.scope).to_string()),
+                            ),
+                            (
+                                "anchor".to_string(),
+                                match (&__pyo_72.anchor) {
+                                    Some(__pyv_75) => __XlatePyVal::Str((__pyv_75).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                        ],
+                        vec!["PanelWarp".to_string()],
+                    )
                 })
                 .collect(),
             ),
@@ -7865,7 +8286,7 @@ impl WarpTableValidityTest {
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Str((__xlate_index(&notices, 0 as i64).to_root).to_string()),
                 match &(__xlate_index(&notices, 0 as i64).to_genre) {
-                    Some(__pyv_62) => __XlatePyVal::Str((__pyv_62).to_string()),
+                    Some(__pyv_78) => __XlatePyVal::Str((__pyv_78).to_string()),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str((__xlate_index(&notices, 0 as i64).label).to_string()),
@@ -7886,8 +8307,56 @@ impl WarpTableValidityTest {
                     "genre".to_string(),
                 ))
                 .iter()
-                .map(|__pyv_64| {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_64)), "PanelWarp".to_string())
+                .map(|__pyv_84| {
+                    let __pyo_85 = (__pyv_84);
+                    __XlatePyVal::Object(
+                        format!("{:?}", __pyo_85),
+                        "PanelWarp".to_string(),
+                        vec![
+                            (
+                                "from_root".to_string(),
+                                __XlatePyVal::Str((&__pyo_85.from_root).to_string()),
+                            ),
+                            (
+                                "from_genre".to_string(),
+                                match (&__pyo_85.from_genre) {
+                                    Some(__pyv_86) => __XlatePyVal::Str((__pyv_86).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "to_root".to_string(),
+                                __XlatePyVal::Str((&__pyo_85.to_root).to_string()),
+                            ),
+                            (
+                                "to_genre".to_string(),
+                                match (&__pyo_85.to_genre) {
+                                    Some(__pyv_87) => __XlatePyVal::Str((__pyv_87).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                            (
+                                "label".to_string(),
+                                __XlatePyVal::Str((&__pyo_85.label).to_string()),
+                            ),
+                            (
+                                "landing".to_string(),
+                                __XlatePyVal::Str((&__pyo_85.landing).to_string()),
+                            ),
+                            (
+                                "scope".to_string(),
+                                __XlatePyVal::Str((&__pyo_85.scope).to_string()),
+                            ),
+                            (
+                                "anchor".to_string(),
+                                match (&__pyo_85.anchor) {
+                                    Some(__pyv_88) => __XlatePyVal::Str((__pyv_88).to_string()),
+                                    None => __XlatePyVal::Null,
+                                },
+                            ),
+                        ],
+                        vec!["PanelWarp".to_string()],
+                    )
                 })
                 .collect(),
             ),
@@ -7989,47 +8458,47 @@ impl WarpTableValidityTest {
         ]);
         __xlate_assert_true(
             __XlatePyVal::Bool({
-                let __pyc_81 = __XlatePyVal::Set(
+                let __pyc_105 = __XlatePyVal::Set(
                     (expected)
                         .iter()
-                        .map(|__pyv_77| {
-                            let __pyt_78 = (__pyv_77);
+                        .map(|__pyv_101| {
+                            let __pyt_102 = (__pyv_101);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_78.0).to_string()),
-                                match (&__pyt_78.1) {
-                                    Some(__pyv_79) => __XlatePyVal::Str((__pyv_79).to_string()),
+                                __XlatePyVal::Str((&__pyt_102.0).to_string()),
+                                match (&__pyt_102.1) {
+                                    Some(__pyv_103) => __XlatePyVal::Str((__pyv_103).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
-                                __XlatePyVal::Str((&__pyt_78.2).to_string()),
-                                match (&__pyt_78.3) {
-                                    Some(__pyv_80) => __XlatePyVal::Str((__pyv_80).to_string()),
+                                __XlatePyVal::Str((&__pyt_102.2).to_string()),
+                                match (&__pyt_102.3) {
+                                    Some(__pyv_104) => __XlatePyVal::Str((__pyv_104).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
                             ])
                         })
                         .collect(),
                 );
-                let __pyc_90 = __XlatePyVal::Set(
+                let __pyc_114 = __XlatePyVal::Set(
                     (pairs)
                         .iter()
-                        .map(|__pyv_86| {
-                            let __pyt_87 = (__pyv_86);
+                        .map(|__pyv_110| {
+                            let __pyt_111 = (__pyv_110);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_87.0).to_string()),
-                                match (&__pyt_87.1) {
-                                    Some(__pyv_88) => __XlatePyVal::Str((__pyv_88).to_string()),
+                                __XlatePyVal::Str((&__pyt_111.0).to_string()),
+                                match (&__pyt_111.1) {
+                                    Some(__pyv_112) => __XlatePyVal::Str((__pyv_112).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
-                                __XlatePyVal::Str((&__pyt_87.2).to_string()),
-                                match (&__pyt_87.3) {
-                                    Some(__pyv_89) => __XlatePyVal::Str((__pyv_89).to_string()),
+                                __XlatePyVal::Str((&__pyt_111.2).to_string()),
+                                match (&__pyt_111.3) {
+                                    Some(__pyv_113) => __XlatePyVal::Str((__pyv_113).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
                             ])
                         })
                         .collect(),
                 );
-                __xlate_py_compare("<=", &__pyc_81, &__pyc_90)
+                __xlate_py_compare("<=", &__pyc_105, &__pyc_114)
             }),
             self.__base.long_message,
             Some(format!(
@@ -8105,14 +8574,14 @@ impl SupportPanelWarpRenderTest {
             __XlatePyVal::Dict(
                 (self._warp_ids("boardnotify"))
                     .iter()
-                    .map(|(__pyk_95, __pyv_96)| {
+                    .map(|(__pyk_119, __pyv_120)| {
                         (
-                            match (__pyk_95) {
-                                Some(__pyv_97) => __XlatePyVal::Str((__pyv_97).to_string()),
+                            match (__pyk_119) {
+                                Some(__pyv_121) => __XlatePyVal::Str((__pyv_121).to_string()),
                                 None => __XlatePyVal::Null,
                             },
-                            match (__pyv_96) {
-                                Some(__pyv_98) => __XlatePyVal::Str((__pyv_98).to_string()),
+                            match (__pyv_120) {
+                                Some(__pyv_122) => __XlatePyVal::Str((__pyv_122).to_string()),
                                 None => __XlatePyVal::Null,
                             },
                         )
@@ -8132,14 +8601,14 @@ impl SupportPanelWarpRenderTest {
             __XlatePyVal::Dict(
                 (self._warp_ids("rta"))
                     .iter()
-                    .map(|(__pyk_103, __pyv_104)| {
+                    .map(|(__pyk_127, __pyv_128)| {
                         (
-                            match (__pyk_103) {
-                                Some(__pyv_105) => __XlatePyVal::Str((__pyv_105).to_string()),
+                            match (__pyk_127) {
+                                Some(__pyv_129) => __XlatePyVal::Str((__pyv_129).to_string()),
                                 None => __XlatePyVal::Null,
                             },
-                            match (__pyv_104) {
-                                Some(__pyv_106) => __XlatePyVal::Str((__pyv_106).to_string()),
+                            match (__pyv_128) {
+                                Some(__pyv_130) => __XlatePyVal::Str((__pyv_130).to_string()),
                                 None => __XlatePyVal::Null,
                             },
                         )
@@ -8159,14 +8628,14 @@ impl SupportPanelWarpRenderTest {
             __XlatePyVal::Dict(
                 (self._warp_ids("notices"))
                     .iter()
-                    .map(|(__pyk_111, __pyv_112)| {
+                    .map(|(__pyk_135, __pyv_136)| {
                         (
-                            match (__pyk_111) {
-                                Some(__pyv_113) => __XlatePyVal::Str((__pyv_113).to_string()),
+                            match (__pyk_135) {
+                                Some(__pyv_137) => __XlatePyVal::Str((__pyv_137).to_string()),
                                 None => __XlatePyVal::Null,
                             },
-                            match (__pyv_112) {
-                                Some(__pyv_114) => __XlatePyVal::Str((__pyv_114).to_string()),
+                            match (__pyv_136) {
+                                Some(__pyv_138) => __XlatePyVal::Str((__pyv_138).to_string()),
                                 None => __XlatePyVal::Null,
                             },
                         )
@@ -8186,14 +8655,14 @@ impl SupportPanelWarpRenderTest {
             __XlatePyVal::Dict(
                 (self._warp_ids("automation"))
                     .iter()
-                    .map(|(__pyk_119, __pyv_120)| {
+                    .map(|(__pyk_143, __pyv_144)| {
                         (
-                            match (__pyk_119) {
-                                Some(__pyv_121) => __XlatePyVal::Str((__pyv_121).to_string()),
+                            match (__pyk_143) {
+                                Some(__pyv_145) => __XlatePyVal::Str((__pyv_145).to_string()),
                                 None => __XlatePyVal::Null,
                             },
-                            match (__pyv_120) {
-                                Some(__pyv_122) => __XlatePyVal::Str((__pyv_122).to_string()),
+                            match (__pyv_144) {
+                                Some(__pyv_146) => __XlatePyVal::Str((__pyv_146).to_string()),
                                 None => __XlatePyVal::Null,
                             },
                         )
@@ -8210,14 +8679,14 @@ impl SupportPanelWarpRenderTest {
             __XlatePyVal::Dict(
                 (self._warp_ids("moderation"))
                     .iter()
-                    .map(|(__pyk_127, __pyv_128)| {
+                    .map(|(__pyk_151, __pyv_152)| {
                         (
-                            match (__pyk_127) {
-                                Some(__pyv_129) => __XlatePyVal::Str((__pyv_129).to_string()),
+                            match (__pyk_151) {
+                                Some(__pyv_153) => __XlatePyVal::Str((__pyv_153).to_string()),
                                 None => __XlatePyVal::Null,
                             },
-                            match (__pyv_128) {
-                                Some(__pyv_130) => __XlatePyVal::Str((__pyv_130).to_string()),
+                            match (__pyv_152) {
+                                Some(__pyv_154) => __XlatePyVal::Str((__pyv_154).to_string()),
                                 None => __XlatePyVal::Null,
                             },
                         )
@@ -8299,8 +8768,8 @@ impl SupportPanelPagingTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_133| match (__pyv_133) {
-                        Some(__pyv_134) => __XlatePyVal::Str((__pyv_134).to_string()),
+                    .map(|__pyv_157| match (__pyv_157) {
+                        Some(__pyv_158) => __XlatePyVal::Str((__pyv_158).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),

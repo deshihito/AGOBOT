@@ -439,7 +439,15 @@ impl MajoritySession {
             None
         }
     }
-    // UNIMPLEMENTED: return type of `next_round` cannot be determined uniquely from its return statements (core/game/majority/majority.py:65:4)
+    pub fn next_round(&mut self) -> Option<Value> {
+        self.index += 1;
+        self.answers = serde_json::Value::Object(vec![].into_iter().collect());
+        if self.index >= ((self.topics).len() as i64) {
+            self.finished = true;
+            return { None };
+        }
+        self.current_topic().clone()
+    }
     pub fn submit(&mut self, user_id: i64, answer: String) -> bool {
         if self.finished || self.current_topic().is_none() {
             return false;

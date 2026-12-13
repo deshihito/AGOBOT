@@ -2,8 +2,8 @@
  "source": "tests/test_loveletter.py",
  "from": "python",
  "to": "rust",
- "total": 825,
- "full": 793,
+ "total": 829,
+ "full": 798,
  "partial": 25,
  "unsupported": [
   {
@@ -38,12 +38,6 @@
   },
   {
    "src": "tests/test_loveletter.py:92:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_loveletter.py:123:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -1,3 +1,5 @@
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1244,7 +1246,23 @@ impl VoiceHub {
     }
     // UNIMPLEMENTED: class variable `VOICE_ACTIONS` has no determinable type (core/vc/hub.py:34:4)
     // UNIMPLEMENTED: function `_cog` has unannotated parameter(s): interaction (core/vc/hub.py:65:4)
-    // UNIMPLEMENTED: return type of `_try_load_cog` cannot be determined uniquely from its return statements (core/vc/hub.py:73:4)
+    pub async fn _try_load_cog(&self, key: String) -> Option<Value> {
+        let mut module_name = LAZY_EXTENSIONS
+            .iter()
+            .find(|(__k, _)| *__k == key)
+            .map(|(_, __v)| *__v);
+        if !(!(module_name).is_empty()) {
+            return { None };
+        }
+        let mut extension = format!("cogs.{}", module_name);
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/hub.py:79:8)
+        self.bot.get_cog_meta(
+            COGS.iter()
+                .find(|(__k, _)| *__k == key)
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))),
+        )
+    }
     // UNIMPLEMENTED: function `status_embed` has unannotated parameter(s): guild (core/vc/hub.py:91:4)
     // UNIMPLEMENTED: function `voice_connection` has unannotated parameter(s): interaction (core/vc/hub.py:120:4)
     // UNIMPLEMENTED: function `voice_studio` has unannotated parameter(s): interaction, delay, channel (core/vc/hub.py:130:4)

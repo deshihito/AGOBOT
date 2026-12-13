@@ -2793,12 +2793,15 @@ impl PanelLayoutView {
         __this.panel = panel.clone();
         let mut explicit = getattr(panel, "delete_message_on_timeout", ());
         if explicit.is_some() {
-            // UNIMPLEMENTED: assignment to discord UI ._delete_message_on_timeout attribute is unsupported (core/support/panel_v2.py:148:12)
+            __this._delete_message_on_timeout = {
+                let _ = (explicit);
+                false
+            };
         } else {
             let mut own_timeout = getattr(r#type(panel), "on_timeout", ());
             let mut has_own_timeout =
                 own_timeout.is_some() && own_timeout != discord.ui.View.on_timeout;
-            // UNIMPLEMENTED: assignment to discord UI ._delete_message_on_timeout attribute is unsupported (core/support/panel_v2.py:154:12)
+            __this._delete_message_on_timeout = !(has_own_timeout);
         }
         __this._tracked_message = ();
         __this._sync();
@@ -2846,7 +2849,7 @@ impl PanelLayoutView {
         }
     }
     pub async fn on_timeout(&self) {
-        if !(getattr(self, "_delete_message_on_timeout", false)) {
+        if !(self._delete_message_on_timeout) {
             return;
         }
         let mut message = self._tracked_message;

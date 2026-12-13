@@ -7,6 +7,16 @@ use serde_json::Value;
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -2387,12 +2397,21 @@ impl TTSCog {
     }
     pub async fn _speaker_name(&self, speaker: i64) -> String {
         let mut speakers = (self._load_speakers()).await;
-        if {
-            let __cmp_9 = speaker;
-            (0 <= __cmp_9) && (__cmp_9 < ((speakers).len() as i64))
-        } && speakers[speaker as usize]
-        {
-            return format!("{}", speakers[speaker as usize]);
+        if __truthy(
+            &({
+                let __v = ({
+                    let __cmp_9 = speaker;
+                    (0 <= __cmp_9) && (__cmp_9 < ((speakers).len() as i64))
+                })
+                .clone();
+                if __v {
+                    speakers[speaker as usize]
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
+            return __str_of(&speakers[speaker as usize]);
         }
         format!("話者ID {}", speaker)
     }
@@ -2430,11 +2449,39 @@ impl TTSCog {
         }
         if speaker.is_some() {
             let mut speakers = (self._load_speakers()).await;
-            if speakers
-                && !({
-                    let __cmp_10 = speaker.unwrap();
-                    (0 <= __cmp_10) && (__cmp_10 < ((speakers).len() as i64))
-                } && speakers[speaker.unwrap() as usize])
+            if ({
+                let __v = (speakers).clone();
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                    Some(
+                        serde_json::to_value(
+                            &(!(__truthy(
+                                &({
+                                    let __v = ({
+                                        let __cmp_10 = speaker.unwrap();
+                                        (0 <= __cmp_10)
+                                            && (__cmp_10
+                                                < ((speakers.clone().unwrap()).len() as i64))
+                                    })
+                                    .clone();
+                                    if __v {
+                                        __xlate_index(
+                                            &speakers.clone().unwrap(),
+                                            speaker.unwrap() as i64,
+                                        )
+                                    } else {
+                                        serde_json::to_value(&(__v)).unwrap()
+                                    }
+                                }),
+                            ))),
+                        )
+                        .unwrap(),
+                    )
+                } else {
+                    (__v).map(|__x| serde_json::to_value(&(__x)).unwrap())
+                }
+            })
+            .as_ref()
+            .is_some_and(|__x| __truthy(__x))
             {
                 __xlate_raise("ValueError", format!("{}", format!("話者ID {} は使えません。設定画面では名前の一部（例: ずんだ）でも指定できます。", speaker.unwrap())));
             }
@@ -2736,7 +2783,7 @@ impl TTSCog {
             return __xlate_parse_int(&value);
         }
         let mut speakers = (self._load_speakers()).await;
-        if !(speakers) {
+        if !((speakers).as_ref().is_some_and(|__x| !__x.is_empty())) {
             __xlate_raise(
                 "ValueError",
                 format!(
@@ -2746,18 +2793,29 @@ impl TTSCog {
             );
         }
         let mut matches = speakers
-            .into_iter()
+            .clone()
+            .unwrap()
+            .iter()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
             .filter_map(|__comp_item| {
                 let (i, n) = __comp_item.clone();
-                if n && format!("{}", n)
-                    .to_lowercase()
-                    .contains(&value.to_lowercase())
-                {
-                    Some((i, format!("{}", n)))
+                if __truthy(
+                    &({
+                        let __v = (n).clone();
+                        if __truthy(&(__v)) {
+                            serde_json::to_value(
+                                &(__str_of(&n).to_lowercase().contains(&value.to_lowercase())),
+                            )
+                            .unwrap()
+                        } else {
+                            __v
+                        }
+                    }),
+                ) {
+                    Some((i, __str_of(&n)))
                 } else {
                     None
                 }

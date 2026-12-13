@@ -2,8 +2,8 @@
  "source": "tests/test_tts_sarashina_engine.py",
  "from": "python",
  "to": "rust",
- "total": 461,
- "full": 409,
+ "total": 466,
+ "full": 415,
  "partial": 23,
  "unsupported": [
   {
@@ -155,12 +155,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `_synthesize_all` has no rule"
-  },
-  {
-   "src": "tests/test_tts_sarashina_engine.py:176:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_tts_sarashina_engine.py:177:8",

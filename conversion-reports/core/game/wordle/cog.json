@@ -2,9 +2,9 @@
  "source": "core/game/wordle/cog.py",
  "from": "python",
  "to": "rust",
- "total": 654,
- "full": 595,
- "partial": 25,
+ "total": 692,
+ "full": 631,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/game/wordle/cog.py:24:0",
@@ -25,10 +25,10 @@
    "reason": "function score: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/wordle/cog.py:83:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `check_guess` cannot be determined uniquely from its return statements"
+   "src": "core/game/wordle/cog.py:86:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isascii` has no rule"
   },
   {
    "src": "core/game/wordle/cog.py:109:24",
@@ -277,6 +277,18 @@
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
    "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+  },
+  {
+   "src": "core/game/wordle/cog.py:83:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `check_guess` inferred as `(String, Option<String>)`"
+  },
+  {
+   "src": "core/game/wordle/cog.py:86:52",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
   },
   {
    "src": "core/game/wordle/cog.py:93:0",

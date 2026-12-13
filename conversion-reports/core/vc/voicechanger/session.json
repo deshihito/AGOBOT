@@ -2,9 +2,9 @@
  "source": "core/vc/voicechanger/session.py",
  "from": "python",
  "to": "rust",
- "total": 30,
- "full": 9,
- "partial": 7,
+ "total": 72,
+ "full": 51,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/vc/voicechanger/session.py:5:0",
@@ -59,12 +59,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `_changer_impl` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/vc/voicechanger/session.py:60:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_resolve_buffer` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/vc/voicechanger/session.py:71:4",
@@ -133,6 +127,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/voicechanger/session.py:60:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_resolve_buffer` inferred as `(Option<f64>, Option<f64>, Option<String>)`"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "tests/test_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 503,
- "full": 430,
- "partial": 26,
+ "total": 516,
+ "full": 444,
+ "partial": 27,
  "unsupported": [
   {
    "src": "tests/test_panel_v2.py:7:0",
@@ -265,12 +265,6 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
-   "src": "tests/test_panel_v2.py:195:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_panel_v2.py:196:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -281,12 +275,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
-  },
-  {
-   "src": "tests/test_panel_v2.py:207:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

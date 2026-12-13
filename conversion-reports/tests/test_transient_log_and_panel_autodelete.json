@@ -2,9 +2,9 @@
  "source": "tests/test_transient_log_and_panel_autodelete.py",
  "from": "python",
  "to": "rust",
- "total": 447,
- "full": 370,
- "partial": 47,
+ "total": 482,
+ "full": 405,
+ "partial": 52,
  "unsupported": [
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:17:0",
@@ -17,36 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_ctx` has unannotated parameter(s): send_result"
-  },
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:52:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:58:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:74:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:85:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:90:8",

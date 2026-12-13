@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_timed_reminders.py",
  "from": "python",
  "to": "rust",
- "total": 413,
- "full": 381,
+ "total": 417,
+ "full": 389,
  "partial": 24,
  "unsupported": [
   {
@@ -17,30 +17,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_add` has unannotated parameter `reminder_id`"
-  },
-  {
-   "src": "tests/test_server_assist_timed_reminders.py:75:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_timed_reminders.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_server_assist_timed_reminders.py:84:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_timed_reminders.py:91:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_not_awaited` has no rule"
   },
   {
    "src": "tests/test_server_assist_timed_reminders.py:100:8",
