@@ -117,21 +117,21 @@ impl __XlateLogger {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `socket` has no Rust mapping (core/game/rta/helpers.py:4:0)
+// import socket (unused stdlib erased)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/game/rta/helpers.py:5:0)
+// import struct (unused stdlib erased)
 
 // import time (mapped)
 
 // import collections (mapped)
 
-// UNIMPLEMENTED: import `concurrent.futures` has no Rust mapping (core/game/rta/helpers.py:8:0)
+// import concurrent.futures (unused stdlib erased)
 
 // import dataclasses (mapped)
 
 // import datetime (mapped)
 
-// UNIMPLEMENTED: import `statistics` has no Rust mapping (core/game/rta/helpers.py:11:0)
+// import statistics (unused stdlib erased)
 
 // import discord (subset mapped)
 

@@ -6518,7 +6518,9 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): ANSWERS, daily_answer, daily_key (tests/test_wordle_daily.py:6:0)
+pub use crate::core::game::wordle::cog::daily_answer;
+pub use crate::core::game::wordle::cog::daily_key;
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): ANSWERS (tests/test_wordle_daily.py:6:0)
 
 // project import `core.game.hub` resolved via crate::
 
@@ -6572,8 +6574,8 @@ impl DailyAnswerTest {
     }
     pub fn test_same_date_same_answer(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str((daily_answer("2026-11-06")).to_string()),
-            __XlatePyVal::Str((daily_answer("2026-11-06")).to_string()),
+            __XlatePyVal::Str((daily_answer("2026-11-06".to_string())).to_string()),
+            __XlatePyVal::Str((daily_answer("2026-11-06".to_string())).to_string()),
             self.__base.long_message,
             None,
         );

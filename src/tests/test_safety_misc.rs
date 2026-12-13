@@ -9113,8 +9113,41 @@ impl MusicImplGateTest {
         }
         __errs
     }
-    pub fn _interaction<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_interaction` has unannotated parameter `user_id`")
+    pub fn _interaction(&mut self, user_id: i64, vc: __XlateNamespace) -> __XlateNamespace {
+        let mut guild = __XlateNamespace::new(vec![
+            ("id".to_string(), serde_json::to_value(&(10)).unwrap()),
+            (
+                "voice_client".to_string(),
+                serde_json::to_value(&(vc)).unwrap(),
+            ),
+        ]);
+        __XlateNamespace::new(vec![
+            ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
+            ("guild_id".to_string(), serde_json::to_value(&(10)).unwrap()),
+            (
+                "user".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(user_id)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            (
+                "response".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        (
+                            "send_message".to_string(),
+                            serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+                        ),
+                        ("is_done".to_string(), serde_json::Value::Null),
+                    ])),
+                )
+                .unwrap(),
+            ),
+        ])
     }
     pub async fn test_skip_denied_for_non_member_and_allowed_for_member(&mut self) {
         use crate::core::vc::music::playback::PlaybackMixin;
@@ -9366,9 +9399,7 @@ impl RoleShopDefenseTest {
         }
         __errs
     }
-    pub fn _setup_cog<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_setup_cog` has unannotated parameter `tmp`")
-    }
+    // UNIMPLEMENTED: return type of `_setup_cog` cannot be determined uniquely from its return statements (tests/test_safety_misc.py:292:4)
     pub async fn test_register_denied_without_manage_roles(&mut self) {
         use crate::tests::test_role_shop::_Member;
         let __td_7 = __XlateTempDir::new(None, None, None, false, true);
@@ -9654,9 +9685,7 @@ impl PokerPrisonTest {
         }
         __errs
     }
-    pub fn _make<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_make` has unannotated parameter `tmp`")
-    }
+    // UNIMPLEMENTED: return type of `_make` cannot be determined uniquely from its return statements (tests/test_safety_misc.py:386:4)
     pub async fn test_buy_in_and_cash_out_blocked_while_imprisoned(&mut self) {
         // project import `core.game.hub` resolved via crate::
         let __td_9 = __XlateTempDir::new(None, None, None, false, true);
@@ -10132,7 +10161,7 @@ impl RefundFailureTest {
     pub fn test_workshop_buy_machine_refund_failure_is_reported(&mut self) {
         // project import `core.general.workshop` resolved via crate::
         // project import `core.general.items` resolved via crate::
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): WorkshopCog (tests/test_safety_misc.py:573:8)
+        use crate::core::general::workshop::cog::WorkshopCog;
         let __td_17 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_17.name();
         let mut price = ((crate::core::general::workshop::workshop::__data_MACHINE_TIERS())
@@ -10153,18 +10182,20 @@ impl RefundFailureTest {
         let mut bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
         let mut cog = WorkshopCog::new(
             bot,
-            crate::core::general::workshop::workshop::WorkshopStore::new(
-                std::path::PathBuf::from(tmp).join("workshop.json"),
-                Some(__XlateRandom::new_seeded(42)),
-                20,
-                60.0,
+            Some(
+                crate::core::general::workshop::workshop::WorkshopStore::new(
+                    std::path::PathBuf::from(tmp).join("workshop.json"),
+                    Some(__XlateRandom::new_seeded(42)),
+                    20,
+                    60.0,
+                ),
             ),
-            crate::core::general::items::items::ItemStore::new(
+            Some(crate::core::general::items::items::ItemStore::new(
                 std::path::PathBuf::from(tmp).join("items.json"),
                 Some(__XlateRandom::new_seeded(42)),
                 20,
                 60.0,
-            ),
+            )),
         );
         // UNIMPLEMENTED: function `fail_add` has unannotated parameter(s): uid, tier_id (tests/test_safety_misc.py:587:12)
         cog.workshop_store.add_machine = fail_add;
@@ -10175,7 +10206,7 @@ impl RefundFailureTest {
     }
     pub fn test_clan_create_refund_failure_is_reported(&mut self) {
         // project import `core.game.clan` resolved via crate::
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): ClanCog (tests/test_safety_misc.py:598:8)
+        use crate::core::game::clan::cog::ClanCog;
         let __td_18 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_18.name();
         let mut wallet = _CreditFailWallet::new(serde_json::Value::Object(
@@ -10186,11 +10217,11 @@ impl RefundFailureTest {
         let mut bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
         let mut cog = ClanCog::new(
             bot,
-            crate::core::game::clan::clan::ClanStore::new(
+            Some(crate::core::game::clan::clan::ClanStore::new(
                 std::path::PathBuf::from(tmp).join("clans.json"),
                 20,
                 60.0,
-            ),
+            )),
         );
         // UNIMPLEMENTED: function `fail_create` has unannotated parameter(s): uid, name (tests/test_safety_misc.py:607:12)
         cog.store.create = fail_create;
@@ -10253,7 +10284,7 @@ impl GachaCreditFailureTest {
         __errs
     }
     pub fn _cog<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
+        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `rng`")
     }
     pub fn test_duplicate_credit_failure_is_not_shown_as_success(&mut self) {
         use crate::tests::test_gacha::_Wallet;

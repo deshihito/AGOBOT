@@ -2,9 +2,9 @@
  "source": "core/vc/saito.py",
  "from": "python",
  "to": "rust",
- "total": 360,
- "full": 305,
- "partial": 17,
+ "total": 245,
+ "full": 205,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/vc/saito.py:5:0",
@@ -109,40 +109,10 @@
    "reason": "function `on_message` has unannotated parameter(s): message"
   },
   {
-   "src": "core/vc/saito.py:202:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/saito.py:203:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `get_channel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/saito.py:205:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/saito.py:207:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `fetch_channel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/saito.py:214:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/saito.py:214:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
+   "src": "core/vc/saito.py:188:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_relay_chat_message` has unannotated parameter(s): message"
   },
   {
    "src": "core/vc/saito.py:231:26",
@@ -234,67 +204,5 @@
    "rule": "py-fn-def",
    "reason": "return type of `_stop` cannot be determined uniquely from its return statements"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/saito.py:7:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/saito.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/saito.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/saito.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/saito.py:15:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/saito.py:188:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_relay_chat_message` inferred from same-module call sites/defaults: message: __XlateNamespace"
-  },
-  {
-   "src": "core/vc/saito.py:196:22",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/vc/saito.py:227:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/saito.py:238:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

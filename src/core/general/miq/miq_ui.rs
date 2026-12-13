@@ -1086,8 +1086,8 @@ fn __xlate_fmt_f64(__v: f64) -> String {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1198,17 +1198,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1359,12 +1359,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -4379,7 +4379,7 @@ impl MiqResetButton {
 
 pub const MIQ_OUTPUT_TIMEOUT: i64 = 3600;
 
-// UNIMPLEMENTED: function `miq_output_can_manage` has unannotated parameter(s): user_id, requester_id, target_author_id (core/general/miq/miq_ui.py:181:0)
+// UNIMPLEMENTED: function `miq_output_can_manage` has unannotated parameter(s): user_id, target_author_id (core/general/miq/miq_ui.py:181:0)
 
 // UNIMPLEMENTED: class MiqOutputFormatSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/miq/miq_ui.py:187:0)
 

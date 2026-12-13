@@ -888,6 +888,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1238,6 +1241,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -8221,8 +8254,25 @@ impl RenderTest {
         }
         __errs
     }
-    pub fn _overview_data<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_overview_data` has unannotated parameter `snapshot`")
+    pub fn _overview_data(
+        &mut self,
+        snapshot: &Value,
+    ) -> crate::core::support::server_analytics::render::OverviewImage {
+        let mut ov = crate::core::support::server_analytics::metrics::build_overview(
+            snapshot,
+            __XlateDate::new(2026, 11, 9),
+            14,
+            5,
+        );
+        crate::core::support::server_analytics::render::OverviewImage::new(
+            "テストサーバー".to_string(),
+            Some(42),
+            "2026-11-01T00:00:00+09:00".to_string(),
+            ov,
+            HashMap::from([(10, "ユーザー10".to_string())]),
+            std::collections::HashMap::new(),
+            std::collections::HashMap::new(),
+        )
     }
     pub fn test_overview_png(&mut self) {
         let mut snapshot = serde_json::Value::Object(
@@ -8264,7 +8314,7 @@ impl RenderTest {
             .collect(),
         );
         let mut png = crate::core::support::server_analytics::render::render_overview_png(
-            self._overview_data(snapshot),
+            self._overview_data(&(snapshot)),
         );
         __xlate_assert_true(
             __xlate_py_method(
@@ -8285,20 +8335,22 @@ impl RenderTest {
     }
     pub fn test_overview_empty_png(&mut self) {
         let mut png = crate::core::support::server_analytics::render::render_overview_png(
-            self._overview_data(serde_json::Value::Object(
-                vec![
-                    (
-                        ("started_at").to_string(),
-                        serde_json::to_value(&("")).unwrap(),
-                    ),
-                    (
-                        ("days").to_string(),
-                        (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )),
+            self._overview_data(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("started_at").to_string(),
+                            serde_json::to_value(&("")).unwrap(),
+                        ),
+                        (
+                            ("days").to_string(),
+                            (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            ),
         );
         __xlate_assert_true(
             __xlate_py_method(
@@ -8552,11 +8604,30 @@ impl CogCollectionTest {
         self.cog.store = self.store;
         self.cog._vc_since = serde_json::Value::Object(vec![].into_iter().collect());
     }
-    pub async fn _run_message<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_run_message` has unannotated parameter `message`")
+    pub async fn _run_message(&mut self, message: __XlateNamespace, enabled: bool) {
+        (self._run_message_raw(
+            message,
+            &(serde_json::Value::Object(
+                vec![(
+                    ("enabled").to_string(),
+                    serde_json::to_value(&(enabled)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        ))
+        .await;
     }
-    pub async fn _run_message_raw<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_run_message_raw` has unannotated parameter `message`")
+    pub async fn _run_message_raw(&mut self, message: __XlateNamespace, raw: &Value) {
+        let mut fake_settings = __XlateNamespace::new(vec![
+            (
+                "ensure_loaded".to_string(),
+                serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+            ),
+            ("get".to_string(), serde_json::Value::Null),
+        ]);
+        // project import `core.support` resolved via crate::
+        // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_server_analytics.py:295:8)
     }
     pub async fn test_message_recorded_when_enabled(&mut self) {
         (self._run_message(make_message(), true)).await;
@@ -8602,13 +8673,13 @@ impl CogCollectionTest {
         );
     }
     pub async fn test_message_recorded_when_unset(&mut self) {
-        (self._run_message_raw(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"), ())).await;
+        (self._run_message_raw(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"), { let _ = (()); &serde_json::Value::Null })).await;
         __xlate_assert_true(
             __XlatePyVal::Bool((self.store.has_data(1))),
             self.__base.long_message,
             None,
         );
-        (self._run_message_raw(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"), serde_json::Value::Object(vec![].into_iter().collect()))).await;
+        (self._run_message_raw(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"), &(serde_json::Value::Object(vec![].into_iter().collect())))).await;
         let mut day = ((self.store.guild_snapshot(1))
             .get("days")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))
@@ -8773,8 +8844,21 @@ impl PanelDisplayTest {
             ("bot".to_string(), serde_json::to_value(&(())).unwrap()),
         ]);
     }
-    pub fn _view<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_view` has unannotated parameter `enabled`")
+    pub fn _view(
+        &mut self,
+        enabled: bool,
+        explicit: bool,
+        is_admin: bool,
+    ) -> crate::core::support::server_analytics::cog::ServerAnalyticsView {
+        ServerAnalyticsView::new(
+            self.cog,
+            1,
+            serde_json::to_value(&(1)).unwrap(),
+            ((enabled) as i64),
+            explicit,
+            is_admin,
+            false,
+        )
     }
     pub fn test_off_embed_explains_opt_out(&mut self) {
         let mut view = self._view(false, true, false);
@@ -9039,8 +9123,13 @@ impl PanelToggleTest {
             ),
         ])
     }
-    pub async fn _toggle<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_toggle` has unannotated parameter `view`")
+    pub async fn _toggle(
+        &mut self,
+        view: crate::core::support::server_analytics::cog::ServerAnalyticsView,
+    ) {
+        // project import `core.support` resolved via crate::
+        // project import `core.support.server_analytics` resolved via crate::
+        // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_server_analytics.py:399:8)
     }
     pub async fn test_toggle_off_then_on_persists_explicit_values(&mut self) {
         let mut view = ServerAnalyticsView::new(

@@ -1132,6 +1132,15 @@ fn __xlate_parse_int(s: &str) -> i64 {
         Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
     }
 }
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1975,6 +1984,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -3011,7 +3070,11 @@ impl TTSCog {
                             "engine",
                             serde_json::to_value(&(TTS_ENGINE_VOICEVOX)).unwrap(),
                         ));
-                        if !__data_TTS_ENGINES().contains(&engine) {
+                        if !{
+                            let __in_lhs = engine;
+                            let __in_t = __data_TTS_ENGINES();
+                            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+                        } {
                             engine = TTS_ENGINE_VOICEVOX.to_string();
                         }
                         let mut voice = __str_of(&__get_or(
@@ -3026,15 +3089,21 @@ impl TTSCog {
                         self.settings.insert(
                             __xlate_parse_int(user_id),
                             TTSSettings::new(
-                                (__get_or(
+                                __xlate_val_to_i64(&__get_or(
                                     &value,
                                     "speaker",
                                     serde_json::to_value(&(TTS_DEFAULT_SPEAKER)).unwrap(),
-                                ) as i64),
-                                (__get_or(&value, "pitch", serde_json::to_value(&(0.0)).unwrap())
-                                    as f64),
-                                (__get_or(&value, "speed", serde_json::to_value(&(1.0)).unwrap())
-                                    as f64),
+                                )),
+                                __xlate_val_to_f64(&__get_or(
+                                    &value,
+                                    "pitch",
+                                    serde_json::to_value(&(0.0)).unwrap(),
+                                )),
+                                __xlate_val_to_f64(&__get_or(
+                                    &value,
+                                    "speed",
+                                    serde_json::to_value(&(1.0)).unwrap(),
+                                )),
                                 engine,
                                 voice,
                             ),
@@ -3247,7 +3316,11 @@ impl TTSCog {
         let mut cfg = todo!("UNIMPLEMENTED: keyword arguments are not supported");
         if engine.is_some() {
             engine = Some(engine.clone().unwrap().trim().to_string().to_lowercase());
-            if !__data_TTS_ENGINES().contains(&engine.clone().unwrap()) {
+            if !{
+                let __in_lhs = engine.clone().unwrap();
+                let __in_t = __data_TTS_ENGINES();
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+            } {
                 __xlate_raise(
                     "ValueError",
                     format!(
@@ -3649,7 +3722,94 @@ impl TTSCog {
         if channel.is_none() {
             return Some("先にボイスチャンネルに参加してください。".to_string());
         }
-        // UNIMPLEMENTED: except handler for unmodeled exception `VoiceBusy` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/tts.py:470:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_26: Option<Option<String>> = None;
+            let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_25 = __xlate_catch_future((async || -> Option<Option<String>> {
+                (self.voice_sessions.acquire(
+                    guild,
+                    channel,
+                    "tts".to_string(),
+                    r.user(),
+                    self._cleanup_tts(guild.id),
+                    {
+                        let _ = (r.channel());
+                        None
+                    },
+                    false,
+                    30.0,
+                    (if (false) { 1.0 } else { 0.0 }),
+                    true,
+                ))
+                .await;
+                None
+            })())
+            .await;
+            match __try_res_25 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_26 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "VoiceBusy") {
+                            let __h_res_28 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                                    let busy: String = __exc.msg.clone();
+                                    return Some(Some(format!("{}", busy)));
+                                    None
+                                }),
+                            );
+                            match __h_res_28 {
+                                Ok(__hr) => {
+                                    __try_ret_26 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_27 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_29 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                                    let exc: String = __exc.msg.clone();
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "TTS voice-session acquisition failed"
+                                    ));
+                                    return Some(Some(format!(
+                                        "ボイスチャンネルへ接続できませんでした: {}",
+                                        exc
+                                    )));
+                                    None
+                                }),
+                            );
+                            match __h_res_29 {
+                                Ok(__hr) => {
+                                    __try_ret_26 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_27 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_27 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_27 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_27 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_26 {
+                return __v;
+            }
+        }
         {
             None
         }

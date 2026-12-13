@@ -864,7 +864,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 // UNIMPLEMENTED: function `calculate_elo_change` has unannotated parameter(s): winner_rating, loser_rating (core/game/jinrou/ratings.py:25:0)
 
-// UNIMPLEMENTED: function `can_end_game` has unannotated parameter(s): game, user (core/game/jinrou/ratings.py:35:0)
+// UNIMPLEMENTED: function `can_end_game` has unannotated parameter(s): user (core/game/jinrou/ratings.py:35:0)
 
 // UNIMPLEMENTED: function `surrender_winner_is_wolf` has unannotated parameter(s): game, user_id (core/game/jinrou/ratings.py:43:0)
 

@@ -5949,7 +5949,7 @@ impl SharedEmbedFactoryTest {
     }
     pub fn test_each_cog_we_matches_its_base_color(&mut self) {
         use crate::core::support::embeds::we as music_we;
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): we (tests/test_embeds_and_shortcut_guard.py:19:8)
+        use crate::core::support::embeds::we as doubt_we;
         // UNIMPLEMENTED: project import `core.vc.karaoke.entry` has unresolved symbol(s): we (tests/test_embeds_and_shortcut_guard.py:20:8)
         use crate::core::support::embeds::we as rec_we;
         // UNIMPLEMENTED: project import `core.vc.transcription.entry` has unresolved symbol(s): we (tests/test_embeds_and_shortcut_guard.py:22:8)
@@ -5966,13 +5966,22 @@ impl SharedEmbedFactoryTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_attr(
+                match &(doubt_we(Some("x".to_string()), { None }, 16777215).color) {
+                    Some(__pyv_12) => __XlatePyVal::Int((*(__pyv_12)) as i128),
+                    None => __XlatePyVal::Null,
+                },
+                "value",
+            ),
+            __XlatePyVal::Int((16777215) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_attr(
                 match &(rec_we(Some("x".to_string()), { None }, 16777215).color) {
-                    Some(__pyv_12) => __XlatePyVal::Int((*(__pyv_12)) as i128),
+                    Some(__pyv_15) => __XlatePyVal::Int((*(__pyv_15)) as i128),
                     None => __XlatePyVal::Null,
                 },
                 "value",
@@ -6088,7 +6097,7 @@ impl MessageShortcutGuardTest {
             __XlatePyVal::Set(
                 (crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS())
                     .iter()
-                    .map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string()))
+                    .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6099,7 +6108,7 @@ impl MessageShortcutGuardTest {
             __XlatePyVal::Set(
                 (crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS())
                     .iter()
-                    .map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string()))
+                    .map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6116,54 +6125,54 @@ impl MessageShortcutGuardTest {
             let mut spec = registry.get(action_id, { None });
             {
                 let __v = match &(spec) {
-                    Some(__pyv_20) => {
-                        let __pyo_21 = (__pyv_20);
+                    Some(__pyv_23) => {
+                        let __pyo_24 = (__pyv_23);
                         __XlatePyVal::Object(
-                            format!("{:?}", __pyo_21),
+                            format!("{:?}", __pyo_24),
                             "ActionSpec".to_string(),
                             vec![
                                 (
                                     "id".to_string(),
-                                    __XlatePyVal::Str((&__pyo_21.id).to_string()),
+                                    __XlatePyVal::Str((&__pyo_24.id).to_string()),
                                 ),
                                 (
                                     "root".to_string(),
-                                    __XlatePyVal::Str((&__pyo_21.root).to_string()),
+                                    __XlatePyVal::Str((&__pyo_24.root).to_string()),
                                 ),
                                 (
                                     "value".to_string(),
-                                    __XlatePyVal::Str((&__pyo_21.value).to_string()),
+                                    __XlatePyVal::Str((&__pyo_24.value).to_string()),
                                 ),
                                 (
                                     "label".to_string(),
-                                    __XlatePyVal::Str((&__pyo_21.label).to_string()),
+                                    __XlatePyVal::Str((&__pyo_24.label).to_string()),
                                 ),
                                 (
                                     "genre".to_string(),
-                                    __XlatePyVal::Str((&__pyo_21.genre).to_string()),
+                                    __XlatePyVal::Str((&__pyo_24.genre).to_string()),
                                 ),
                                 (
                                     "genre_label".to_string(),
-                                    __XlatePyVal::Str((&__pyo_21.genre_label).to_string()),
+                                    __XlatePyVal::Str((&__pyo_24.genre_label).to_string()),
                                 ),
                                 (
                                     "description".to_string(),
-                                    __XlatePyVal::Str((&__pyo_21.description).to_string()),
+                                    __XlatePyVal::Str((&__pyo_24.description).to_string()),
                                 ),
                                 (
                                     "permission".to_string(),
-                                    match (&__pyo_21.permission) {
-                                        Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()),
+                                    match (&__pyo_24.permission) {
+                                        Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()),
                                         None => __XlatePyVal::Null,
                                     },
                                 ),
                                 (
                                     "risk".to_string(),
-                                    __XlatePyVal::Str((&__pyo_21.risk).to_string()),
+                                    __XlatePyVal::Str((&__pyo_24.risk).to_string()),
                                 ),
                                 (
                                     "executor".to_string(),
-                                    __XlatePyVal::Str((&__pyo_21.executor).to_string()),
+                                    __XlatePyVal::Str((&__pyo_24.executor).to_string()),
                                 ),
                             ],
                             vec!["ActionSpec".to_string()],

@@ -1,5 +1,23 @@
 //! ハニーポットの UI と設定取得。元 cogs/support.py から分割。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -121,8 +139,8 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
     })
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -233,17 +251,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -394,12 +412,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -2314,7 +2332,66 @@ pub use crate::core::support::common::*;
 
 pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
 
-// UNIMPLEMENTED: function get_honeypot_settings: return type annotation has no Rust equivalent in v1 (core/support/honeypot.py:9:0)
+pub fn get_honeypot_settings(
+    store: crate::core::support::guild_settings::GuildSettings,
+    guild_id: i64,
+) -> HashMap<String, Option<Value>> {
+    let mut raw = store.get(guild_id, HONEYPOT_SECTION);
+    if !(raw.is_object()) {
+        raw = serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut channel_id = __get(&raw, "channel_id");
+    if !(channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+        || ({
+            let _ = &{
+                let __v = &(channel_id);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            };
+            false
+        })
+    {
+        channel_id = {
+            let _ = (());
+            &serde_json::Value::Null
+        };
+    }
+    let mut message_id = __get(&raw, "message_id");
+    if !(message_id.is_boolean() || message_id.is_i64() || message_id.is_u64())
+        || ({
+            let _ = &{
+                let __v = &(message_id);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            };
+            false
+        })
+    {
+        message_id = {
+            let _ = (());
+            &serde_json::Value::Null
+        };
+    }
+    let mut enabled = if ({
+        let __v = &(__get(&raw, "enabled"));
+        (__v.is_boolean())
+    }) {
+        (__get(&raw, "enabled")).clone()
+    } else {
+        serde_json::to_value(&(__truthy(&(channel_id)))).unwrap()
+    };
+    HashMap::from([
+        ("enabled".to_string(), Some(enabled)),
+        ("channel_id".to_string(), Some((channel_id).clone())),
+        ("message_id".to_string(), Some((message_id).clone())),
+    ])
+}
 
 #[derive(Clone)]
 pub struct HoneypotPanelView {
@@ -2384,7 +2461,7 @@ impl HoneypotSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: return type of `show_honeypot_settings` cannot be determined uniquely from its return statements (core/support/honeypot.py:146:4)
+    // UNIMPLEMENTED: function `show_honeypot_settings` has unannotated parameter(s): interaction (core/support/honeypot.py:146:4)
     // UNIMPLEMENTED: function `_honeypot_channel` has unannotated parameter(s): guild (core/support/honeypot.py:163:4)
     // UNIMPLEMENTED: function `send_honeypot_panel` has unannotated parameter(s): guild (core/support/honeypot.py:187:4)
     // UNIMPLEMENTED: function `_handle_honeypot_message` has unannotated parameter(s): message (core/support/honeypot.py:226:4)

@@ -5,12 +5,5 @@
  "total": 169,
  "full": 169,
  "partial": 0,
- "unsupported": [],
- "partial_notes": [],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "unsupported": []
 }

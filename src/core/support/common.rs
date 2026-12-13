@@ -1667,21 +1667,21 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateChoice {
-    name: String,
-    value: serde_json::Value,
+pub struct __XlateChoice {
+    pub name: String,
+    pub value: serde_json::Value,
 }
 impl __XlateChoice {
-    fn new(name: String, value: serde_json::Value) -> Self {
+    pub fn new(name: String, value: serde_json::Value) -> Self {
         Self { name, value }
     }
-    fn to_dict(&self) -> serde_json::Value {
+    pub fn to_dict(&self) -> serde_json::Value {
         serde_json::json!({ "name": self.name, "value": self.value })
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1792,17 +1792,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1953,12 +1953,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -4252,7 +4252,7 @@ impl std::fmt::Display for __XlateModal {
 
 // import html (mapped)
 
-// UNIMPLEMENTED: import `inspect` has no Rust mapping (core/support/common.py:11:0)
+// import inspect (unused stdlib erased)
 
 // import json (mapped)
 
@@ -4266,15 +4266,15 @@ impl std::fmt::Display for __XlateModal {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `xml.etree.ElementTree` has no Rust mapping (core/support/common.py:18:0)
+// import xml.etree.ElementTree (unused stdlib erased)
 
 // import dataclasses (mapped)
 
 // import datetime (mapped)
 
-// UNIMPLEMENTED: import `email.utils` has no Rust mapping (core/support/common.py:21:0)
+// import email.utils (unused stdlib erased)
 
-// UNIMPLEMENTED: import `urllib.parse` has no Rust mapping (core/support/common.py:22:0)
+// import urllib.parse (unused stdlib erased)
 
 // import aiohttp (subset mapped)
 
@@ -5011,7 +5011,75 @@ pub fn get_role_panel_settings(
 
 // UNIMPLEMENTED: function `can_manage_role_panel` has unannotated parameter(s): interaction (core/support/common.py:434:0)
 
-// UNIMPLEMENTED: function get_sticky_settings: return type annotation has no Rust equivalent in v1 (core/support/common.py:438:0)
+pub fn get_sticky_settings(
+    store: crate::core::support::guild_settings::GuildSettings,
+    guild_id: i64,
+) -> HashMap<String, Option<Value>> {
+    let mut raw = store.get(guild_id, STICKY_SECTION.to_string());
+    if !(raw.is_object()) {
+        raw = serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut channel_id = __get(&raw, "channel_id");
+    if !(channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+        || ({
+            let _ = &{
+                let __v = &(channel_id);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            };
+            false
+        })
+    {
+        channel_id = {
+            let _ = (());
+            &serde_json::Value::Null
+        };
+    }
+    let mut message_id = __get(&raw, "message_id");
+    if !(message_id.is_boolean() || message_id.is_i64() || message_id.is_u64())
+        || ({
+            let _ = &{
+                let __v = &(message_id);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            };
+            false
+        })
+    {
+        message_id = {
+            let _ = (());
+            &serde_json::Value::Null
+        };
+    }
+    let mut enabled = if ({
+        let __v = &(__get(&raw, "enabled"));
+        (__v.is_boolean())
+    }) {
+        (__get(&raw, "enabled")).clone()
+    } else {
+        serde_json::to_value(&(false)).unwrap()
+    };
+    let mut content = if ({
+        let __v = &(__get(&raw, "content"));
+        (__v.is_string())
+    }) {
+        (__get(&raw, "content")).clone()
+    } else {
+        serde_json::Value::String(("").to_string())
+    };
+    HashMap::from([
+        ("enabled".to_string(), Some(enabled)),
+        ("channel_id".to_string(), Some((channel_id).clone())),
+        ("message_id".to_string(), Some((message_id).clone())),
+        ("content".to_string(), Some(content)),
+    ])
+}
 
 // UNIMPLEMENTED: function `self_clip` has unannotated parameter(s): value (core/support/common.py:463:0)
 

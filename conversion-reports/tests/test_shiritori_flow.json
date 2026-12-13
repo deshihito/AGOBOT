@@ -2,9 +2,9 @@
  "source": "tests/test_shiritori_flow.py",
  "from": "python",
  "to": "rust",
- "total": 355,
- "full": 332,
- "partial": 11,
+ "total": 365,
+ "full": 341,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_shiritori_flow.py:8:0",
@@ -16,7 +16,7 @@
    "src": "tests/test_shiritori_flow.py:11:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `msg` has unannotated parameter(s): author, channel"
+   "reason": "function `msg` has unannotated parameter(s): author"
   },
   {
    "src": "tests/test_shiritori_flow.py:65:8",
@@ -27,8 +27,8 @@
   {
    "src": "tests/test_shiritori_flow.py:81:4",
    "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `start` has unannotated parameter `joiners`"
+   "rule": "py-fn-def",
+   "reason": "return type of `start` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_shiritori_flow.py:91:8",
@@ -49,10 +49,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_shiritori_flow.py:106:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `wait_turn` has unannotated parameter `g`"
+   "src": "tests/test_shiritori_flow.py:108:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `real_sleep` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_shiritori_flow.py:112:8",
@@ -78,80 +78,5 @@
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_shiritori_flow.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:5:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:37:15",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:42:69",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:45:66",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:54:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:68:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:69:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:78:23",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:79:35",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

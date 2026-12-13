@@ -321,7 +321,11 @@ impl Piece {
         self.r#type.value().clone()
     }
     pub fn is_promotable(&self) -> bool {
-        !(PieceType::GOLD, PieceType::KING).contains(&self.r#type)
+        !{
+            let __in_lhs = self.r#type;
+            let __in_t = (PieceType::GOLD, PieceType::KING);
+            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+        }
     }
 }
 
@@ -474,14 +478,19 @@ impl ShogiGame {
                 add_if_valid(rank + dr, file + df);
             }
         } else if pt == PieceType::GOLD
-            || (prom
-                && (
+            || (prom && {
+                let __in_lhs = pt;
+                let __in_t = (
                     PieceType::PAWN,
                     PieceType::LANCE,
                     PieceType::KNIGHT,
                     PieceType::SILVER,
-                )
-                    .contains(&pt))
+                );
+                __in_t.0 == __in_lhs
+                    || __in_t.1 == __in_lhs
+                    || __in_t.2 == __in_lhs
+                    || __in_t.3 == __in_lhs
+            })
         {
             for (dr, df) in vec![(fwd, 0), (fwd, -1), (fwd, 1), (0, -1), (0, 1), (-fwd, 0)] {
                 add_if_valid(rank + dr, file + df);
@@ -597,8 +606,167 @@ impl ShogiGame {
         }
         squares
     }
-    // UNIMPLEMENTED: function `_apply_move_unchecked` has unannotated parameter(s): from_pos, to_pos, drop_type (core/game/shogi/shogi_engine.py:209:4)
-    // UNIMPLEMENTED: function `_move_is_legal` has unannotated parameter(s): from_pos, to_pos, drop_type (core/game/shogi/shogi_engine.py:242:4)
+    pub fn _apply_move_unchecked(
+        &self,
+        from_pos: Option<(i64, i64)>,
+        to_pos: (i64, i64),
+        promote: bool,
+        drop_type: Option<PieceType>,
+    ) {
+        let (mut tr, mut tf) = to_pos;
+        if (drop_type).as_ref().is_some_and(|__x| true) {
+            self.board[tr as usize][tf as usize] =
+                Piece::new(drop_type.clone().unwrap(), self.turn, false);
+            self.hands
+                .get(&self.turn)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.turn)))
+                .clone()
+                .get(&drop_type.clone().unwrap())
+                .unwrap_or_else(|| {
+                    __xlate_raise("KeyError", format!("{:?}", drop_type.clone().unwrap()))
+                })
+                .clone() -= 1;
+        } else {
+            let (mut fr, mut ff) = from_pos;
+            let mut piece = __xlate_index(&__xlate_index(&self.board, fr as i64), ff as i64);
+            let mut captured = __xlate_index(&__xlate_index(&self.board, tr as i64), tf as i64);
+            if (captured).as_ref().is_some_and(|__x| true) {
+                let mut cap_type = captured.clone().unwrap().r#type;
+                self.hands
+                    .get(&self.turn)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.turn)))
+                    .clone()
+                    .get(&cap_type)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", cap_type)))
+                    .clone() += 1;
+            }
+            self.board[tr as usize][tf as usize] = piece;
+            self.board[fr as usize][ff as usize] = ();
+            let mut force = false;
+            if piece.r#type == PieceType::PAWN && !(piece.promoted) {
+                if (piece.color == Color::SENTE && tr == 0)
+                    || (piece.color == Color::GOTE && tr == 8)
+                {
+                    force = true;
+                }
+            } else if piece.r#type == PieceType::LANCE && !(piece.promoted) {
+                if (piece.color == Color::SENTE && tr == 0)
+                    || (piece.color == Color::GOTE && tr == 8)
+                {
+                    force = true;
+                }
+            } else if piece.r#type == PieceType::KNIGHT && !(piece.promoted) {
+                if piece.color == Color::SENTE && tr <= 1 {
+                    force = true;
+                }
+                if piece.color == Color::GOTE && tr >= 7 {
+                    force = true;
+                }
+            }
+            if force || (promote && self.can_promote((piece).unwrap(), fr, tr)) {
+                piece.promoted = true;
+            }
+        }
+        self.turn = if self.turn == Color::SENTE {
+            Color::GOTE
+        } else {
+            Color::SENTE
+        };
+    }
+    pub fn _move_is_legal(
+        &self,
+        from_pos: Option<(i64, i64)>,
+        to_pos: (i64, i64),
+        promote: bool,
+        drop_type: Option<PieceType>,
+        validate_uchifuzume: bool,
+    ) -> bool {
+        let (mut tr, mut tf) = to_pos;
+        if !({
+            let __cmp_3 = tr;
+            (0 <= __cmp_3) && (__cmp_3 < 9)
+        } && {
+            let __cmp_4 = tf;
+            (0 <= __cmp_4) && (__cmp_4 < 9)
+        }) {
+            return false;
+        }
+        if (drop_type).as_ref().is_some_and(|__x| true) {
+            if !({
+                let _ = &drop_type.clone().unwrap();
+                true
+            }) || self
+                .hands
+                .get(&self.turn)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.turn)))
+                .clone()
+                .get(&drop_type.clone().unwrap())
+                .unwrap_or_else(|| {
+                    __xlate_raise("KeyError", format!("{:?}", drop_type.clone().unwrap()))
+                })
+                .clone()
+                <= 0
+            {
+                return false;
+            }
+            if __xlate_index(&__xlate_index(&self.board, tr as i64), tf as i64).is_some()
+                || !self
+                    .get_drop_squares(drop_type.clone().unwrap())
+                    .contains(&((tr, tf)))
+            {
+                return false;
+            }
+        } else {
+            if from_pos.is_none() {
+                return false;
+            }
+            let (mut fr, mut ff) = from_pos.clone().unwrap();
+            if !({
+                let __cmp_5 = fr;
+                (0 <= __cmp_5) && (__cmp_5 < 9)
+            } && {
+                let __cmp_6 = ff;
+                (0 <= __cmp_6) && (__cmp_6 < 9)
+            }) {
+                return false;
+            }
+            let mut piece = __xlate_index(&__xlate_index(&self.board, fr as i64), ff as i64);
+            let mut target = __xlate_index(&__xlate_index(&self.board, tr as i64), tf as i64);
+            if !((piece).as_ref().is_some_and(|__x| true))
+                || piece.clone().unwrap().color != self.turn
+                || ({
+                    let __v = (target).clone();
+                    if (__v).as_ref().is_some_and(|__x| true) {
+                        target.clone().unwrap().r#type == PieceType::KING
+                    } else {
+                        __v
+                    }
+                })
+            {
+                return false;
+            }
+            if !self._generate_moves(fr, ff).contains(&((tr, tf))) {
+                return false;
+            }
+            if promote && !(self.can_promote(piece.clone().unwrap(), fr, tr)) {
+                return false;
+            }
+        }
+        let mut mover = self.turn;
+        let mut trial = self.clone();
+        trial._apply_move_unchecked(from_pos, to_pos, promote, drop_type);
+        if trial.is_in_check(mover) {
+            return false;
+        }
+        if drop_type == PieceType::PAWN
+            && validate_uchifuzume
+            && trial.is_in_check(trial.turn)
+            && trial.is_checkmate(Some(trial.turn), false)
+        {
+            return false;
+        }
+        true
+    }
     pub fn make_move(
         &self,
         from_pos: Option<(i64, i64)>,
@@ -662,9 +830,9 @@ impl ShogiGame {
         self.turn = color.clone().unwrap().clone();
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_4: Option<bool> = None;
-            let mut __try_pend_5: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_3 =
+            let mut __try_ret_8: Option<bool> = None;
+            let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_7 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                     for r in 0..9 {
                         for f in 0..9 {
@@ -676,16 +844,21 @@ impl ShogiGame {
                                 continue;
                             }
                             for dest in self._generate_moves(r, f) {
-                                if self._move_is_legal((r, f), dest, false, (), validate_uchifuzume)
-                                {
+                                if self._move_is_legal(
+                                    Some((r, f)),
+                                    dest,
+                                    false,
+                                    { None },
+                                    validate_uchifuzume,
+                                ) {
                                     return Some(true);
                                 }
                                 if self.can_promote(piece.clone().unwrap(), r, (dest).0)
                                     && self._move_is_legal(
-                                        (r, f),
+                                        Some((r, f)),
                                         dest,
                                         true,
-                                        (),
+                                        { None },
                                         validate_uchifuzume,
                                     )
                                 {
@@ -696,8 +869,13 @@ impl ShogiGame {
                     }
                     for piece_type in self.get_hand_pieces() {
                         for dest in self.get_drop_squares(piece_type) {
-                            if self._move_is_legal((), dest, false, piece_type, validate_uchifuzume)
-                            {
+                            if self._move_is_legal(
+                                { None },
+                                dest,
+                                false,
+                                Some(piece_type),
+                                validate_uchifuzume,
+                            ) {
                                 return Some(true);
                             }
                         }
@@ -705,22 +883,22 @@ impl ShogiGame {
                     return Some(false);
                     None
                 }));
-            match __try_res_3 {
+            match __try_res_7 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_4 = __r;
+                        __try_ret_8 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_5 = Some(__payload);
+                    __try_pend_9 = Some(__payload);
                 }
             }
             self.turn = original_turn.clone();
-            if let Some(__p) = __try_pend_5 {
+            if let Some(__p) = __try_pend_9 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_4 {
+            if let Some(__v) = __try_ret_8 {
                 return __v;
             }
         }
@@ -743,11 +921,11 @@ impl ShogiGame {
     }
     pub fn legal_destinations(&self, rank: i64, file: i64) -> Vec<(i64, i64)> {
         if !({
-            let __cmp_6 = rank;
-            (0 <= __cmp_6) && (__cmp_6 < 9)
+            let __cmp_10 = rank;
+            (0 <= __cmp_10) && (__cmp_10 < 9)
         } && {
-            let __cmp_7 = file;
-            (0 <= __cmp_7) && (__cmp_7 < 9)
+            let __cmp_11 = file;
+            (0 <= __cmp_11) && (__cmp_11 < 9)
         }) {
             return Vec::<(i64, i64)>::new();
         }
@@ -758,10 +936,10 @@ impl ShogiGame {
         }
         let mut destinations: Vec<(i64, i64)> = Vec::new();
         for dest in self._generate_moves(rank, file) {
-            if self._move_is_legal((rank, file), dest, false, (), true) {
+            if self._move_is_legal(Some((rank, file)), dest, false, { None }, true) {
                 destinations.push(dest.clone());
             } else if self.can_promote(piece.clone().unwrap(), rank, (dest).0)
-                && self._move_is_legal((rank, file), dest, true, (), true)
+                && self._move_is_legal(Some((rank, file)), dest, true, { None }, true)
             {
                 destinations.push(dest.clone());
             }

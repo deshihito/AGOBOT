@@ -5869,7 +5869,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import discord (subset mapped)
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): SokuNukeRta (tests/test_rta_role_panel_fixes.py:9:0)
+pub use crate::core::game::sokunuke_rta::cog::SokuNukeRta;
 
 // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): RolePanelSendButton, RolePanelUserView (tests/test_rta_role_panel_fixes.py:10:0)
 
@@ -6077,7 +6077,7 @@ impl SokuNukeRtaFixTest {
         ]);
         guild.channel.voice_states[member.get_attr("id")] = serde_json::to_value(&(state)).unwrap();
         guild.voice_channels.push(guild.channel);
-        (SokuNukeRta(__XlateNamespace::new(vec![])).on_voice_state_update(
+        (SokuNukeRta::new(__XlateNamespace::new(vec![])).on_voice_state_update(
             member,
             __XlateNamespace::new(vec![(
                 "channel".to_string(),
@@ -6144,7 +6144,7 @@ impl SokuNukeRtaFixTest {
                 serde_json::to_value(&(followup)).unwrap(),
             ),
         ]);
-        (SokuNukeRta(__XlateNamespace::new(vec![])).leaderboard(
+        (SokuNukeRta::new(__XlateNamespace::new(vec![])).leaderboard(
             interaction,
             "local".to_string(),
             false,

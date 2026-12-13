@@ -746,20 +746,20 @@ impl Store {
         }
         __this
     }
-    // UNIMPLEMENTED: return type of `_exec` cannot be determined uniquely from its return statements (code-harness/harness/web/store.py:84:4)
+    pub fn _exec<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `_exec` has unannotated parameter `params`")
+    }
     pub fn _one<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `_one` has unannotated parameter `params`")
     }
-    pub fn _all<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_all` has unannotated parameter `params`")
-    }
+    // UNIMPLEMENTED: return type of `_all` cannot be determined uniquely from its return statements (code-harness/harness/web/store.py:95:4)
     pub fn upsert_user(
         &mut self,
         discord_id: String,
         username: String,
         avatar: Option<String>,
     ) -> Value {
-        self._exec(("INSERT INTO users(discord_id, username, avatar, created_at) VALUES(?,?,?,?) ON CONFLICT(discord_id) DO UPDATE SET username=excluded.username, avatar=excluded.avatar").to_string(), (discord_id, serde_json::to_value(&(username)).unwrap(), avatar, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
+        self._exec(("INSERT INTO users(discord_id, username, avatar, created_at) VALUES(?,?,?,?) ON CONFLICT(discord_id) DO UPDATE SET username=excluded.username, avatar=excluded.avatar").to_string(), (discord_id, username, avatar, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
         self._one(
             ("SELECT * FROM users WHERE discord_id=?").to_string(),
             (discord_id,),
@@ -775,7 +775,7 @@ impl Store {
             ("INSERT INTO sessions(token, user_id, expires_at) VALUES(?,?,?)").to_string(),
             (
                 token,
-                serde_json::to_value(&(user_id)).unwrap(),
+                user_id,
                 (std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
                     .unwrap()
@@ -814,7 +814,7 @@ impl Store {
         );
     }
     pub fn set_github(&mut self, user_id: i64, token: String, login: String) {
-        self._exec(("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at").to_string(), (user_id, serde_json::to_value(&(token.clone().unwrap())).unwrap(), login, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
+        self._exec(("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at").to_string(), (user_id, token.clone().unwrap(), login, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
     }
     pub fn github(&mut self, user_id: i64) -> Option<Value> {
         self._one(
@@ -862,13 +862,13 @@ impl Store {
                 }
             }
         };
-        self._exec(("INSERT INTO projects(id, user_id, name, source, github_full_name, github_repos, workspace, created_at) VALUES(?,?,?,?,?,?,?,?)").to_string(), (pid, serde_json::to_value(&(user_id)).unwrap(), name.clone(), source, github_full_name, __import__("json").dumps(repos), workspace, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
+        self._exec(("INSERT INTO projects(id, user_id, name, source, github_full_name, github_repos, workspace, created_at) VALUES(?,?,?,?,?,?,?,?)").to_string(), (pid, user_id, name.clone(), source, github_full_name, __import__("json").dumps(repos), workspace, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
         self._one(("SELECT * FROM projects WHERE id=?").to_string(), (pid,))
     }
     pub fn projects_of(&mut self, user_id: i64) -> Vec<Value> {
         self._all(
             ("SELECT * FROM projects WHERE user_id=? ORDER BY created_at DESC").to_string(),
-            (user_id,),
+            &(serde_json::to_value(&((serde_json::to_value(&(user_id)).unwrap(),))).unwrap()),
         )
     }
     pub fn project(&mut self, pid: String) -> Option<Value> {
@@ -890,7 +890,7 @@ impl Store {
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
             .as_secs_f64() as i64);
-        self._exec(("INSERT INTO jobs(id, user_id, project_id, task, profile, mode, status, created_at, updated_at) VALUES(?,?,?,?,?,?, 'queued', ?, ?)").to_string(), (jid, serde_json::to_value(&(user_id)).unwrap(), project_id, task, profile, mode, now, now));
+        self._exec(("INSERT INTO jobs(id, user_id, project_id, task, profile, mode, status, created_at, updated_at) VALUES(?,?,?,?,?,?, 'queued', ?, ?)").to_string(), (jid, user_id, project_id, task, profile, mode, now, now));
         self._one(("SELECT * FROM jobs WHERE id=?").to_string(), (jid,))
     }
     pub fn job(&mut self, jid: String) -> Option<Value> {
@@ -899,20 +899,29 @@ impl Store {
     pub fn jobs_of_project(&mut self, project_id: String, limit: i64) -> Vec<Value> {
         self._all(
             ("SELECT * FROM jobs WHERE project_id=? ORDER BY created_at DESC LIMIT ?").to_string(),
-            (project_id, limit),
+            &(serde_json::to_value(
+                &((
+                    serde_json::to_value(&(project_id)).unwrap(),
+                    serde_json::to_value(&(limit)).unwrap(),
+                )),
+            )
+            .unwrap()),
         )
     }
     pub fn queued_jobs(&mut self) -> Vec<Value> {
         self._all(
             ("SELECT * FROM jobs WHERE status='queued' ORDER BY created_at ASC").to_string(),
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
         )
     }
     pub fn active_jobs(&mut self) -> Vec<Value> {
-        self._all(
-            ("SELECT * FROM jobs WHERE status='running'").to_string(),
-            (),
-        )
+        self._all(("SELECT * FROM jobs WHERE status='running'").to_string(), {
+            let _ = (());
+            &serde_json::Value::Null
+        })
     }
     pub fn count_user_jobs_since(&mut self, user_id: i64, since_ts: i64) -> i64 {
         let mut row = self._one(

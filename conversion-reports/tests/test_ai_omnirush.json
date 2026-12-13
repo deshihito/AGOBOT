@@ -2,15 +2,15 @@
  "source": "tests/test_ai_omnirush.py",
  "from": "python",
  "to": "rust",
- "total": 135,
- "full": 125,
- "partial": 5,
+ "total": 160,
+ "full": 145,
+ "partial": 10,
  "unsupported": [
   {
-   "src": "tests/test_ai_omnirush.py:10:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `make_cli` has unannotated parameter `source`"
+   "src": "tests/test_ai_omnirush.py:15:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `chmod` has no rule"
   },
   {
    "src": "tests/test_ai_omnirush.py:24:8",
@@ -36,37 +36,5 @@
    "rule": "py-with",
    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_ai_omnirush.py:1:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_ai_omnirush.py:2:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_ai_omnirush.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_ai_omnirush.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

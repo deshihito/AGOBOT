@@ -228,49 +228,5 @@
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_autoplay.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_autoplay.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_autoplay.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_autoplay.py:28:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `choose` inferred as `AutoplayResult`"
-  },
-  {
-   "src": "tests/test_autoplay.py:113:23",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_autoplay.py:117:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

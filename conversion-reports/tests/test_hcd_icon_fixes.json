@@ -2,8 +2,8 @@
  "source": "tests/test_hcd_icon_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 89,
- "full": 75,
+ "total": 88,
+ "full": 74,
  "partial": 10,
  "unsupported": [
   {
@@ -30,49 +30,5 @@
    "rule": null,
    "reason": "method `splitlines` has no rule"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_hcd_icon_fixes.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_hcd_icon_fixes.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_hcd_icon_fixes.py:51:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_hcd_icon_fixes.py:53:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_hcd_icon_fixes.py:15:15",
-   "node": "Attribute",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path modelled as empty under static import resolution"
-  },
-  {
-   "src": "tests/test_hcd_icon_fixes.py:16:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

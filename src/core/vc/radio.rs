@@ -1012,6 +1012,341 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct __XlateColor {
+    pub value: i64,
+}
+impl __XlateColor {
+    fn new(value: i64) -> Self {
+        Self { value }
+    }
+    fn from_rgb(r: i64, g: i64, b: i64) -> Self {
+        Self {
+            value: (r << 16) + (g << 8) + b,
+        }
+    }
+    fn teal() -> Self {
+        Self::new(0x1abc9c)
+    }
+    fn dark_teal() -> Self {
+        Self::new(0x11806a)
+    }
+    fn green() -> Self {
+        Self::new(0x2ecc71)
+    }
+    fn dark_green() -> Self {
+        Self::new(0x1f8b4c)
+    }
+    fn blue() -> Self {
+        Self::new(0x3498db)
+    }
+    fn dark_blue() -> Self {
+        Self::new(0x206694)
+    }
+    fn purple() -> Self {
+        Self::new(0x9b59b6)
+    }
+    fn dark_purple() -> Self {
+        Self::new(0x71368a)
+    }
+    fn magenta() -> Self {
+        Self::new(0xe91e63)
+    }
+    fn dark_magenta() -> Self {
+        Self::new(0xad1457)
+    }
+    fn gold() -> Self {
+        Self::new(0xf1c40f)
+    }
+    fn dark_gold() -> Self {
+        Self::new(0xc27c0e)
+    }
+    fn orange() -> Self {
+        Self::new(0xe67e22)
+    }
+    fn dark_orange() -> Self {
+        Self::new(0xa84300)
+    }
+    fn red() -> Self {
+        Self::new(0xe74c3c)
+    }
+    fn dark_red() -> Self {
+        Self::new(0x992d22)
+    }
+    fn lighter_grey() -> Self {
+        Self::new(0x95a5a6)
+    }
+    fn dark_grey() -> Self {
+        Self::new(0x607d8b)
+    }
+    fn light_grey() -> Self {
+        Self::new(0x979c9f)
+    }
+    fn darker_grey() -> Self {
+        Self::new(0x546e7a)
+    }
+    fn og_blurple() -> Self {
+        Self::new(0x7289da)
+    }
+    fn blurple() -> Self {
+        Self::new(0x5865f2)
+    }
+    fn greyple() -> Self {
+        Self::new(0x99aab5)
+    }
+    fn dark_theme() -> Self {
+        Self::new(0x1a1a1e)
+    }
+    fn fuchsia() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn yellow() -> Self {
+        Self::new(0xfee75c)
+    }
+    fn brand_green() -> Self {
+        Self::new(0x57f287)
+    }
+    fn brand_red() -> Self {
+        Self::new(0xed4245)
+    }
+    fn pink() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn default() -> Self {
+        Self::new(0)
+    }
+    fn random() -> Self {
+        Self::new(0)
+    }
+}
+impl std::fmt::Display for __XlateColor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "#{:06x}", self.value)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
+}
+impl __XlateEmbed {
+    fn new(
+        title: Option<String>,
+        description: Option<String>,
+        url: Option<String>,
+        color: Option<i64>,
+        timestamp: Option<String>,
+    ) -> Self {
+        Self {
+            title,
+            description,
+            url,
+            color,
+            timestamp,
+            footer: None,
+            image: None,
+            thumbnail: None,
+            author: None,
+            fields: Vec::new(),
+        }
+    }
+    fn add_field(&mut self, name: String, value: String, inline: bool) -> Self {
+        self.fields
+            .push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
+        self.clone()
+    }
+    fn insert_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index).max(0) as usize
+        } else {
+            (index as usize).min(self.fields.len())
+        };
+        self.fields.insert(
+            i,
+            serde_json::json!({ "inline": inline, "name": name, "value": value }),
+        );
+        self.clone()
+    }
+    fn set_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        self.fields[i] = serde_json::json!({ "inline": inline, "name": name, "value": value });
+        self.clone()
+    }
+    fn remove_field(&mut self, index: i64) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        if i < self.fields.len() {
+            self.fields.remove(i);
+        }
+        self.clone()
+    }
+    fn clear_fields(&mut self) -> Self {
+        self.fields.clear();
+        self.clone()
+    }
+    fn set_footer(&mut self, text: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        if let Some(t) = text {
+            m.insert("text".to_string(), serde_json::Value::String(t));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.footer = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn set_image(&mut self, url: String) -> Self {
+        self.image = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_thumbnail(&mut self, url: String) -> Self {
+        self.thumbnail = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_author(&mut self, name: String, url: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        m.insert("name".to_string(), serde_json::Value::String(name));
+        if let Some(u) = url {
+            m.insert("url".to_string(), serde_json::Value::String(u));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.author = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        if let Some(v) = &self.footer {
+            m.insert("footer".to_string(), v.clone());
+        }
+        if let Some(v) = &self.image {
+            m.insert("image".to_string(), v.clone());
+        }
+        if let Some(v) = &self.thumbnail {
+            m.insert("thumbnail".to_string(), v.clone());
+        }
+        if let Some(v) = &self.author {
+            m.insert("author".to_string(), v.clone());
+        }
+        if !self.fields.is_empty() {
+            m.insert(
+                "fields".to_string(),
+                serde_json::Value::Array(self.fields.clone()),
+            );
+        }
+        m.insert("flags".to_string(), serde_json::json!(0));
+        if let Some(c) = self.color {
+            m.insert("color".to_string(), serde_json::json!(c));
+        }
+        if let Some(t) = &self.timestamp {
+            m.insert(
+                "timestamp".to_string(),
+                serde_json::Value::String(t.clone()),
+            );
+        }
+        m.insert(
+            "type".to_string(),
+            serde_json::Value::String("rich".to_string()),
+        );
+        if let Some(d) = &self.description {
+            if !d.is_empty() {
+                m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String(d.clone()),
+                );
+            }
+        }
+        if let Some(u) = &self.url {
+            if !u.is_empty() {
+                m.insert("url".to_string(), serde_json::Value::String(u.clone()));
+            }
+        }
+        if let Some(t) = &self.title {
+            if !t.is_empty() {
+                m.insert("title".to_string(), serde_json::Value::String(t.clone()));
+            }
+        }
+        serde_json::Value::Object(m)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
+}
+impl __XlateSelectOption {
+    fn new(
+        label: String,
+        value: String,
+        description: Option<String>,
+        emoji: Option<serde_json::Value>,
+        default: bool,
+    ) -> Self {
+        Self {
+            label,
+            value,
+            description,
+            emoji,
+            default,
+        }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        m.insert(
+            "label".to_string(),
+            serde_json::Value::String(self.label.clone()),
+        );
+        m.insert(
+            "value".to_string(),
+            serde_json::Value::String(self.value.clone()),
+        );
+        m.insert("default".to_string(), serde_json::json!(self.default));
+        if let Some(d) = &self.description {
+            m.insert(
+                "description".to_string(),
+                serde_json::Value::String(d.clone()),
+            );
+        }
+        if let Some(e) = &self.emoji {
+            m.insert("emoji".to_string(), e.clone());
+        }
+        serde_json::Value::Object(m)
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1388,6 +1723,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
 }
 
 // ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
@@ -1891,6 +2276,60 @@ impl Station {
     }
 }
 
+pub fn __data_STATIONS() -> &'static Vec<Station> {
+    static DATA: std::sync::OnceLock<Vec<Station>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            Station::new(
+                "groovesalad".to_string(),
+                ("SomaFM Groove Salad").to_string(),
+                "アンビエント".to_string(),
+                "https://ice1.somafm.com/groovesalad-128-mp3".to_string(),
+            ),
+            Station::new(
+                "lush".to_string(),
+                ("SomaFM Lush").to_string(),
+                "チルアウト".to_string(),
+                "https://ice1.somafm.com/lush-128-mp3".to_string(),
+            ),
+            Station::new(
+                "dronezone".to_string(),
+                ("SomaFM Drone Zone").to_string(),
+                "ドローン／作業用".to_string(),
+                "https://ice1.somafm.com/dronezone-128-mp3".to_string(),
+            ),
+            Station::new(
+                "poptron".to_string(),
+                ("SomaFM PopTron").to_string(),
+                "エレクトロポップ".to_string(),
+                "https://ice1.somafm.com/poptron-128-mp3".to_string(),
+            ),
+            Station::new(
+                "secretagent".to_string(),
+                ("SomaFM Secret Agent").to_string(),
+                "ラウンジ／スパイジャズ".to_string(),
+                "https://ice1.somafm.com/secretagent-128-mp3".to_string(),
+            ),
+            Station::new(
+                "nightride".to_string(),
+                ("Nightride FM").to_string(),
+                "シンセウェーブ".to_string(),
+                "https://stream.nightride.fm/nightride.mp3".to_string(),
+            ),
+        )
+    })
+}
+
+pub fn __data_STATION_BY_ID() -> &'static HashMap<String, Station> {
+    static DATA: std::sync::OnceLock<HashMap<String, Station>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __data_STATIONS()
+            .iter()
+            .map(|s| (((*s).id).clone(), (*s)))
+            .collect::<std::collections::HashMap<_, _>>()
+    })
+}
+
 pub const DEFAULT_STATION: &str = "groovesalad";
 
 pub fn clean_radio_settings(mut raw: &Value) -> Value {
@@ -1900,7 +2339,7 @@ pub fn clean_radio_settings(mut raw: &Value) -> Value {
         serde_json::Value::Object(vec![].into_iter().collect())
     };
     let mut station = __get(&raw, "station");
-    if !STATION_BY_ID.contains_key(&station) {
+    if !__data_STATION_BY_ID().contains_key(&station) {
         station = DEFAULT_STATION;
     }
     let mut channel_id = __get(&raw, "channel_id");
@@ -2100,7 +2539,7 @@ impl RadioCog {
         session.is_some()
             && (session.feature == FEATURE || session.shared_leases.contains(&FEATURE))
     }
-    // UNIMPLEMENTED: function `start_radio` has unannotated parameter(s): text_channel (core/vc/radio.py:143:4)
+    // UNIMPLEMENTED: function `start_radio` has unannotated parameter(s): guild, channel, user, text_channel (core/vc/radio.py:143:4)
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): vc (core/vc/radio.py:168:4)
     pub fn _schedule_restart(&self, guild_id: i64) {
         let mut state = self._state(guild_id);
@@ -2133,7 +2572,7 @@ impl RadioCog {
         self._play(
             guild_id,
             vc,
-            STATION_BY_ID
+            __data_STATION_BY_ID()
                 .get(&state.station_id)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", state.station_id)))
                 .clone(),
@@ -2147,15 +2586,11 @@ impl RadioCog {
                 state.restart_task.cancel();
             }
         }
-        let mut released = (self.manager.release(
-            Some(guild_id),
-            Some(FEATURE.to_string()),
-            "stop",
-            (),
-            (),
-            true,
-        ))
-        .await;
+        let mut released =
+            (self
+                .manager
+                .release(guild_id, Some(FEATURE.to_string()), "stop", (), (), true))
+            .await;
         (save_radio_settings(
             guild_id,
             HashMap::from([
@@ -2397,7 +2832,7 @@ impl RadioCog {
             let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_12 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    guild_id = (guild_key as i64);
+                    guild_id = __xlate_val_to_i64(guild_key);
                     None
                 }));
             match __try_res_12 {
@@ -2463,7 +2898,7 @@ impl RadioCog {
                 self._play(
                     guild_id,
                     vc,
-                    STATION_BY_ID
+                    __data_STATION_BY_ID()
                         .get(
                             &(cfg)
                                 .get("station")
@@ -2501,13 +2936,144 @@ impl RadioCog {
         if channel.is_none() {
             return;
         }
-        // UNIMPLEMENTED: except handler for unmodeled exception `VoiceBusy` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/radio.py:279:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_17: Option<()> = None;
+            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
+                (self.start_radio(
+                    guild,
+                    channel,
+                    self.bot.user,
+                    __str_of(
+                        &((cfg)
+                            .get("station")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "station"))
+                            })
+                            .clone()),
+                    ),
+                    (),
+                ))
+                .await;
+                None
+            })())
+            .await;
+            match __try_res_16 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_17 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "VoiceBusy") {
+                            let __h_res_19 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().debug(&format!("guild {}: 他の機能が VC 使用中のためラジオ復帰を次周期に回します", guild_id));
+                                    None
+                                }),
+                            );
+                            match __h_res_19 {
+                                Ok(__hr) => {
+                                    __try_ret_17 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_18 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_20 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "guild {}: ラジオの自動復帰に失敗しました",
+                                        guild_id
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_20 {
+                                Ok(__hr) => {
+                                    __try_ret_17 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_18 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_18 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_18 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_17 {
+                return;
+            }
+        }
     }
     // UNIMPLEMENTED: decorator `@_supervisor.before_loop` is unsupported by default (core/vc/radio.py:287:4)
     pub async fn _supervisor_before(&self) {
         (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
     }
-    // UNIMPLEMENTED: function `build_panel_embed` has unannotated parameter(s): guild (core/vc/radio.py:291:4)
+    pub fn build_panel_embed(&self, guild: (), cfg: &Value) -> __XlateEmbed {
+        let mut playing = self.session_has_radio(guild.id);
+        let mut station = __data_STATION_BY_ID()
+            .get(
+                &(cfg)
+                    .get("station")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station")))
+                    .clone(),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "{:?}",
+                        (cfg)
+                            .get("station")
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!("'{}'", "station")
+                            ))
+                            .clone()
+                    ),
+                )
+            })
+            .clone();
+        let mut channel = if __truthy(
+            &((cfg)
+                .get("channel_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                .clone()),
+        ) {
+            guild.get_channel(
+                (cfg)
+                    .get("channel_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                    .clone(),
+            )
+        } else {
+            ()
+        };
+        let mut embed = __XlateEmbed::new(
+            Some("📻 ラジオ".to_string()),
+            None,
+            None,
+            Some(3520242),
+            None,
+        );
+        embed.add_field("状態".to_string(), format!("再生中: **{}**\n局: **{}**（{}）\nチャンネル: {}\n24/7: **{}**（ON の間は誰もいなくても退出せず、切れても自動で戻ります）", if playing { "はい" } else { "いいえ" }, station.name, station.desc, { let __v = (getattr(channel, "mention", ())).clone(); if { let _ = (__v); false } { __v } else { "未設定" } }, if __truthy(&((cfg).get("always_on").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on"))).clone())) { "ON" } else { "OFF" }), false);
+        embed.add_field("使い方".to_string(), "1. ボイスチャンネルに入る\n2. 下のメニューで局を選ぶ（選ばなければ現在の局）\n3. 「再生開始」を押す\n24/7 の ON/OFF はサーバー管理権限がある人だけが切り替えられます。".to_string(), false);
+        embed.set_footer(Some("流れるのは各局が公式に公開しているストリームの再生だけです（再配信・録音はしません）。".to_string()), None);
+        embed
+    }
     pub async fn _radio_panel_impl(&self, r: crate::core::support::legacy::Responder) {
         let mut guild = r.guild();
         if guild.is_none() {
@@ -2562,60 +3128,4 @@ pub async fn setup(bot: __XlateBot) {
     };
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut STATIONS: Vec<Station> = (
-            Station::new(
-                "groovesalad".to_string(),
-                ("SomaFM Groove Salad").to_string(),
-                "アンビエント".to_string(),
-                "https://ice1.somafm.com/groovesalad-128-mp3".to_string(),
-            ),
-            Station::new(
-                "lush".to_string(),
-                ("SomaFM Lush").to_string(),
-                "チルアウト".to_string(),
-                "https://ice1.somafm.com/lush-128-mp3".to_string(),
-            ),
-            Station::new(
-                "dronezone".to_string(),
-                ("SomaFM Drone Zone").to_string(),
-                "ドローン／作業用".to_string(),
-                "https://ice1.somafm.com/dronezone-128-mp3".to_string(),
-            ),
-            Station::new(
-                "poptron".to_string(),
-                ("SomaFM PopTron").to_string(),
-                "エレクトロポップ".to_string(),
-                "https://ice1.somafm.com/poptron-128-mp3".to_string(),
-            ),
-            Station::new(
-                "secretagent".to_string(),
-                ("SomaFM Secret Agent").to_string(),
-                "ラウンジ／スパイジャズ".to_string(),
-                "https://ice1.somafm.com/secretagent-128-mp3".to_string(),
-            ),
-            Station::new(
-                "nightride".to_string(),
-                ("Nightride FM").to_string(),
-                "シンセウェーブ".to_string(),
-                "https://stream.nightride.fm/nightride.mp3".to_string(),
-            ),
-        );
-        let mut STATION_BY_ID: HashMap<String, Station> = STATIONS
-            .iter()
-            .map(|s| (((*s).id).clone(), (*s)))
-            .collect::<std::collections::HashMap<_, _>>();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

@@ -804,6 +804,9 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __str_of(v: &serde_json::Value) -> String {
+    __xlate_value_str(v)
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -2243,6 +2246,11 @@ pub fn __global__LEVELUP_FONT_PICK() -> &'static std::sync::Mutex<Option<(Option
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
+pub fn __global__LEVELUP_DISPLAY_PICK() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(false))
+}
+
 pub fn _levelup_pick_font() -> (Option<String>, bool) {
     if __global__LEVELUP_FONT_PICK()
         .lock()
@@ -2333,8 +2341,14 @@ pub fn _levelup_pick_font() -> (Option<String>, bool) {
 }
 
 pub fn _levelup_pick_display_font() -> Option<String> {
-    if _LEVELUP_DISPLAY_PICK != false {
-        return _LEVELUP_DISPLAY_PICK;
+    if __xlate_value_compare(
+        "is-not",
+        &__global__LEVELUP_DISPLAY_PICK().lock().unwrap().clone(),
+        &serde_json::to_value(&(false)).unwrap(),
+    ) {
+        return Some(__str_of(
+            &(__global__LEVELUP_DISPLAY_PICK().lock().unwrap().clone()),
+        ));
     }
     // PIL import (subset mapped)
     let mut chosen: Option<String> = { None };
@@ -2438,7 +2452,7 @@ pub fn _levelup_pick_display_font() -> Option<String> {
     if chosen.is_none() {
         chosen = (_levelup_pick_font()).0;
     }
-    let mut _LEVELUP_DISPLAY_PICK = chosen;
+    *__global__LEVELUP_DISPLAY_PICK().lock().unwrap() = chosen;
     chosen
 }
 
@@ -2467,7 +2481,11 @@ pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
                 let __cmp_10 = o;
                 (8592 <= __cmp_10) && (__cmp_10 <= 11263)
             }
-            || (8205, 65039, 65038).contains(&o)
+            || {
+                let __in_lhs = o;
+                let __in_t = (8205, 65039, 65038);
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
+            }
             || o < 32
         {
             continue;
@@ -3062,7 +3080,6 @@ pub fn main() {
             "C:/Windows/Fonts/ariblk.ttf".to_string(),
             "C:/Windows/Fonts/arialbd.ttf".to_string(),
         );
-        // UNIMPLEMENTED: annotated assignment `_LEVELUP_DISPLAY_PICK` has an unsupported type annotation (core/general/exp/levelup.py:95:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

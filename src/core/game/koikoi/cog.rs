@@ -7,6 +7,11 @@
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
         serde_json::Value::Null => "NoneType",
@@ -949,6 +954,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
@@ -3485,11 +3504,522 @@ impl Koikoi {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/koikoi/cog.py:246:4)
-    // UNIMPLEMENTED: function `_members_for_text` has unannotated parameter(s): session (core/game/koikoi/cog.py:286:4)
-    // UNIMPLEMENTED: function `_run_match` has unannotated parameter(s): session (core/game/koikoi/cog.py:296:4)
-    // UNIMPLEMENTED: function `_run_turn` has unannotated parameter(s): session (core/game/koikoi/cog.py:329:4)
-    // UNIMPLEMENTED: function `_auto_action` has unannotated parameter(s): session (core/game/koikoi/cog.py:382:4)
-    // UNIMPLEMENTED: function `_announce_turn` has unannotated parameter(s): session (core/game/koikoi/cog.py:396:4)
+    pub fn _members_for_text(&self, session: &Value) -> Value {
+        let mut members = serde_json::to_value(
+            &((session)
+                .get("members")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "members")))
+                .clone()),
+        )
+        .unwrap_or(serde_json::Value::Null);
+        if __xlate_value_compare("in", &serde_json::to_value(&(CPU_ID)).unwrap(), &members)
+            && __xlate_value_compare(
+                "is",
+                &(members)
+                    .get((CPU_ID) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+                &{
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+            )
+        {
+            #[derive(Clone, Debug, serde::Serialize)]
+            pub struct _Cpu {}
+            impl _Cpu {
+                pub fn __xlate_placeholder() -> Self {
+                    Self {}
+                }
+                pub fn __classvar_id() -> i64 {
+                    static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+                    DATA.get_or_init(|| CPU_ID).clone()
+                }
+                pub const mention: &'static str = "CPU";
+                pub const display_name: &'static str = "CPU";
+            }
+            members[CPU_ID] = serde_json::to_value(&(_Cpu())).unwrap();
+        }
+        members
+    }
+    pub async fn _run_match(&self, mut session: &Value) {
+        let mut channel = (session)
+            .get("channel")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel")))
+            .clone();
+        let mut r#match: KoikoiMatch = (session)
+            .get("match")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "match")))
+            .clone();
+        let mut members = self._members_for_text(session);
+        while r#match.phase.as_str() != "match_end" {
+            if r#match.phase.as_str() == "round_end" {
+                let mut result = r#match.round_result;
+                let mut text: String = String::new();
+                if __xlate_value_compare(
+                    "is",
+                    &(result)
+                        .get("winner")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winner")))
+                        .clone(),
+                    &{
+                        let _ = (());
+                        serde_json::Value::Null
+                    },
+                ) {
+                    text = format!("第{}局は流局でした。", r#match.round_no);
+                } else {
+                    text = format!(
+                        "第{}局: {} が {}点×{}＝{}点を取りました。",
+                        r#match.round_no,
+                        (members)
+                            .get(
+                                ((result)
+                                    .get("winner")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "winner")
+                                    ))
+                                    .clone())
+                                .as_str()
+                                .unwrap_or("")
+                            )
+                            .unwrap_or_else(|| __xlate_raise(
+                                "KeyError",
+                                format!(
+                                    "'{}'",
+                                    (result)
+                                        .get("winner")
+                                        .unwrap_or_else(|| __xlate_raise(
+                                            "KeyError",
+                                            format!("'{}'", "winner")
+                                        ))
+                                        .clone()
+                                )
+                            ))
+                            .clone()
+                            .mention,
+                        __str_of(
+                            &(result)
+                                .get("base_points")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "base_points")
+                                ))
+                                .clone()
+                        ),
+                        __str_of(
+                            &(result)
+                                .get("multiplier")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "multiplier")
+                                ))
+                                .clone()
+                        ),
+                        __str_of(
+                            &(result)
+                                .get("gained")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "gained")
+                                ))
+                                .clone()
+                        )
+                    );
+                }
+                (channel.send()).await;
+                (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                r#match.start_round();
+                continue;
+            }
+            (self._run_turn(session)).await;
+        }
+        (crate::core::game::hub::game_panels::clear(channel, "party".to_string())).await;
+        let mut notice = session.pop("last_notice", ());
+        if __xlate_value_compare("is-not", &notice, &{
+            let _ = (());
+            serde_json::Value::Null
+        }) {
+            (safe_delete(notice)).await;
+        }
+        let mut scores = (r#match.players.into_iter().map(|pid| {
+            format!(
+                "{} {}点",
+                (members)
+                    .get((pid) as usize)
+                    .unwrap_or_else(|| __xlate_raise(
+                        "IndexError",
+                        "list index out of range".to_string()
+                    ))
+                    .clone()
+                    .mention,
+                __str_of(&r#match.scores[pid])
+            )
+        }))
+        .collect::<Vec<_>>()
+        .join("・");
+        let mut text: String = String::new();
+        if r#match.match_winner.is_none() {
+            text = format!("引き分けです。\n{}", scores);
+        } else {
+            text = format!(
+                "🏆 勝者: {}\n{}",
+                (members)
+                    .get((r#match.match_winner) as usize)
+                    .unwrap_or_else(|| __xlate_raise(
+                        "IndexError",
+                        "list index out of range".to_string()
+                    ))
+                    .clone()
+                    .mention,
+                scores
+            );
+            if __xlate_value_compare(
+                "!=",
+                &(session)
+                    .get("mode")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
+                    .clone(),
+                &serde_json::to_value(&("cpu")).unwrap(),
+            ) {
+                (crate::core::game::hub::party_ranking::shared().record_win(
+                    (session)
+                        .get("guild_id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id")))
+                        .clone(),
+                    r#match.match_winner,
+                    GAME_ID.to_string(),
+                ))
+                .await;
+            }
+        }
+        if __xlate_value_compare(
+            "==",
+            &(session)
+                .get("mode")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
+                .clone(),
+            &serde_json::to_value(&("cpu")).unwrap(),
+        ) {
+            text.push_str("\n（CPU戦はランキングに記録されません）");
+        }
+        (channel.send()).await;
+    }
+    pub async fn _run_turn(&self, mut session: &Value) {
+        let mut channel = (session)
+            .get("channel")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel")))
+            .clone();
+        let mut r#match: KoikoiMatch = (session)
+            .get("match")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "match")))
+            .clone();
+        let mut members = self._members_for_text(session);
+        session["turn_events"] = serde_json::Value::Array(vec![]);
+        let mut current = r#match.current;
+        let mut is_cpu_turn = __xlate_value_compare(
+            "==",
+            &(session)
+                .get("mode")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
+                .clone(),
+            &serde_json::to_value(&("cpu")).unwrap(),
+        ) && __xlate_value_compare(
+            "==",
+            &(current).unwrap_or(serde_json::Value::Null),
+            &serde_json::to_value(&(CPU_ID)).unwrap(),
+        );
+        let mut note = "";
+        while true {
+            let mut phase = r#match.phase;
+            if {
+                let __in_lhs = phase;
+                let __in_t = ("round_end".to_string(), "match_end".to_string());
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+            } {
+                break;
+            }
+            if is_cpu_turn {
+                (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                self._auto_action(session);
+                if !{
+                    let __in_lhs = r#match.phase;
+                    let __in_t = (
+                        "choose_hand_capture".to_string(),
+                        "choose_draw_capture".to_string(),
+                        "decision".to_string(),
+                    );
+                    __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
+                } {
+                    break;
+                }
+                continue;
+            }
+            let mut turn_note = note;
+            if phase.as_str() == "decision" {
+                let mut points = (r#match.pending)
+                    .get("points")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                    .clone();
+                turn_note = format!("{} さんに役ができました（{}点）。「こいこい（続行）」か「勝負（確定）」を選んでください。", (members).get(((current)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().mention, __str_of(&points));
+            } else {
+                turn_note = format!(
+                    "{}{}",
+                    if !(turn_note).is_empty() {
+                        format!("{}{}", turn_note, "\n")
+                    } else {
+                        "".to_string()
+                    },
+                    format!(
+                        "{} さんの番です。「手札を見て出す」から札を選んでください。",
+                        (members)
+                            .get((current) as usize)
+                            .unwrap_or_else(|| __xlate_raise(
+                                "IndexError",
+                                "list index out of range".to_string()
+                            ))
+                            .clone()
+                            .mention
+                    )
+                );
+            }
+            {
+                ((session)
+                    .get("acted")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "acted")))
+                    .clone())
+                .as_object_mut()
+                .unwrap()
+                .clear();
+            };
+            let mut old_notice = session.pop("last_notice", ());
+            if __xlate_value_compare("is-not", &old_notice, &{
+                let _ = (());
+                serde_json::Value::Null
+            }) {
+                (safe_delete(old_notice)).await;
+            }
+            let mut board = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            let mut panel_kwargs = serde_json::Value::Object(vec![].into_iter().collect());
+            if board.is_some() {
+                panel_kwargs["file"] = serde_json::to_value(&(board)).unwrap();
+            }
+            (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_1: Option<()> = None;
+                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                    (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                    None
+                })()).await;
+                match __try_res_0 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_1 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "asyncio.TimeoutError") {
+                                let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
+                                    session["last_notice"] = serde_json::to_value(
+                                        &((channel.send(format!(
+                                            "{} さんは時間切れのため、自動でプレイしました。",
+                                            (members)
+                                                .get((current) as usize)
+                                                .unwrap_or_else(|| __xlate_raise(
+                                                    "IndexError",
+                                                    "list index out of range".to_string()
+                                                ))
+                                                .clone()
+                                                .mention
+                                        )))
+                                        .await),
+                                    )
+                                    .unwrap();
+                                    self._auto_action(session);
+                                    None
+                                })(
+                                ))
+                                .await;
+                                match __h_res_3 {
+                                    Ok(__hr) => {
+                                        __try_ret_1 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_2 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_2 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_2 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_1 {
+                    return;
+                }
+            }
+            if r#match.phase.as_str() == "decision" {
+                note = "";
+                continue;
+            }
+            break;
+        }
+        (self._announce_turn(session)).await;
+    }
+    pub fn _auto_action(&self, mut session: &Value) {
+        let mut r#match: KoikoiMatch = (session)
+            .get("match")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "match")))
+            .clone();
+        let mut pid = r#match.current;
+        if r#match.phase.as_str() == "play" {
+            let mut event = r#match.play_hand(pid, cpu_choose_play(r#match, pid));
+            (session)
+                .get("turn_events")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_events")))
+                .clone()
+                .push(event.clone());
+        }
+        if {
+            let __in_lhs = r#match.phase;
+            let __in_t = (
+                "choose_hand_capture".to_string(),
+                "choose_draw_capture".to_string(),
+            );
+            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+        } {
+            let mut event = r#match.choose_capture(
+                pid,
+                cpu_choose_capture(
+                    r#match,
+                    pid,
+                    (r#match.pending)
+                        .get("candidates")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "candidates")))
+                        .clone(),
+                ),
+            );
+            (session)
+                .get("turn_events")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_events")))
+                .clone()
+                .push(event.clone());
+        }
+        if r#match.phase.as_str() == "decision" {
+            let mut event = r#match.decide(
+                pid,
+                cpu_decide(
+                    r#match,
+                    pid,
+                    ((r#match.pending)
+                        .get("points")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                        .clone())
+                    .as_i64()
+                    .unwrap(),
+                ),
+            );
+            (session)
+                .get("turn_events")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_events")))
+                .clone()
+                .push(event.clone());
+        }
+    }
+    pub async fn _announce_turn(&self, session: &Value) {
+        let mut events = (session)
+            .get("turn_events")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_events")))
+            .clone();
+        if !(__truthy(&(events))) {
+            return;
+        }
+        let mut r#match: KoikoiMatch = (session)
+            .get("match")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "match")))
+            .clone();
+        let mut members = self._members_for_text(session);
+        let mut first = (events)
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
+        let mut parts: Vec<String> = Vec::new();
+        let mut played = __get(&first, "played");
+        if __xlate_value_compare("is-not", &(played).clone(), &{
+            let _ = (());
+            serde_json::Value::Null
+        }) {
+            parts.push(format!("手札から **{}** が出ました。", card_label(played)));
+        }
+        for ev in {
+            let __v = (events);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if __xlate_value_compare("is-not", &(__get(&ev, "drawn")).clone(), &{
+                let _ = (());
+                serde_json::Value::Null
+            }) {
+                parts.push(format!(
+                    "山からは **{}**。",
+                    card_label(
+                        ((ev)
+                            .get("drawn")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "drawn")))
+                            .clone())
+                        .as_i64()
+                        .unwrap()
+                    )
+                ));
+            }
+            if __xlate_value_compare("in", &serde_json::to_value(&("koikoi")).unwrap(), &ev) {
+                parts.push(
+                    (if __truthy(
+                        &((ev)
+                            .get("koikoi")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "koikoi")))
+                            .clone()),
+                    ) {
+                        "**こいこい！**"
+                    } else {
+                        "**勝負！**"
+                    })
+                    .to_string(),
+                );
+            }
+        }
+        if !(parts).is_empty() {
+            ((session)
+                .get("channel")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel")))
+                .clone()
+                .send(parts.join(" ")))
+            .await;
+        }
+    }
 }
 
 pub async fn setup(bot: __XlateBot) {

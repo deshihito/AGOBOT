@@ -7644,8 +7644,26 @@ impl KVStoreFailureLoggingTest {
         }
         __errs
     }
-    pub fn make_store<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `make_store` has unannotated parameter `tmp`")
+    pub fn make_store(
+        &mut self,
+        tmp: String,
+        client: crate::tests::fake_kv_supabase::FakeKVSupabase,
+    ) -> crate::core::support::storage::KVStore {
+        KVStore::new(
+            "guild_settings".to_string(),
+            client,
+            serde_json::to_value(
+                &(std::path::PathBuf::from(tmp)
+                    .join("bot_kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )
     }
     pub async fn test_failure_warns_and_recovery_is_logged(&mut self) {
         let __td_6 = __XlateTempDir::new(None, None, None, false, true);

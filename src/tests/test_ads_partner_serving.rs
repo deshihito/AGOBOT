@@ -1384,6 +1384,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1734,6 +1737,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -5161,7 +5194,7 @@ impl RecordFilterTest {
         __errs
     }
     pub fn select<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `select` has unannotated parameter `records`")
+        todo!("UNIMPLEMENTED: method `select` has unannotated parameter `registry`")
     }
     pub fn test_approved_in_registry_is_selected(&mut self) {
         let mut picked = self.select(serde_json::Value::Object(
@@ -5376,11 +5409,11 @@ impl RecordFilterTest {
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (self.select(
-                    serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(("a1").to_string(), (record(HashMap::new())).clone())]
                             .into_iter()
                             .collect(),
-                    ),
+                    )),
                     serde_json::Value::Object(vec![].into_iter().collect()),
                 ))
                 .iter()
@@ -5613,7 +5646,7 @@ impl DistributionTest {
         }
     }
     pub fn test_no_partners_means_house_rotation_as_before(&mut self) {
-        let mut picks = (0..((ads.CREATIVES).len() as i64))
+        let mut picks = (0..((crate::core::ads::__data_CREATIVES()).len() as i64))
             .collect::<Vec<i64>>()
             .iter()
             .map(|_| crate::core::ads::pick_creative())
@@ -5650,7 +5683,7 @@ impl DistributionTest {
                     .collect(),
             ),
             __xlate_py_list_of(__XlatePyVal::List(
-                (ads.CREATIVES)
+                (crate::core::ads::__data_CREATIVES())
                     .iter()
                     .map(|__pyv_25| {
                         let __pyo_26 = (__pyv_25);
@@ -5692,12 +5725,12 @@ impl DistributionTest {
             .collect::<Vec<_>>();
         let mut house = picks
             .iter()
-            .filter(|p| ads.CREATIVES.contains(&((**p).unwrap())))
+            .filter(|p| crate::core::ads::__data_CREATIVES().contains(&((**p).unwrap())))
             .map(|p| (*p).clone())
             .collect::<Vec<_>>();
         let mut partner = picks
             .iter()
-            .filter(|p| !ads.CREATIVES.contains(&((**p).unwrap())))
+            .filter(|p| !crate::core::ads::__data_CREATIVES().contains(&((**p).unwrap())))
             .map(|p| (*p).clone())
             .collect::<Vec<_>>();
         __xlate_assert_eq(
@@ -5964,11 +5997,11 @@ impl RefreshTest {
         __arg2: __T2,
         __arg3: __T3,
     ) {
-        todo!("UNIMPLEMENTED: method `install_kv` has unannotated parameter `partner_data`")
+        todo!("UNIMPLEMENTED: method `install_kv` has unannotated parameter `partner_error`")
     }
     pub async fn test_refresh_loads_filtered_partners(&mut self) {
         self.install_kv(
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (("a1").to_string(), (record(HashMap::new())).clone()),
                     (
@@ -5982,8 +6015,8 @@ impl RefreshTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
-            serde_json::Value::Object(
+            )),
+            &(serde_json::Value::Object(
                 vec![(
                     ("111").to_string(),
                     (serde_json::Value::Object(
@@ -5998,7 +6031,7 @@ impl RefreshTest {
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
             (),
             (),
         );
@@ -6034,8 +6067,8 @@ impl RefreshTest {
     }
     pub async fn test_refresh_respects_ttl(&mut self) {
         let mut stores = self.install_kv(
-            serde_json::Value::Object(vec![].into_iter().collect()),
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            &(serde_json::Value::Object(vec![].into_iter().collect())),
+            &(serde_json::Value::Object(vec![].into_iter().collect())),
             (),
             (),
         );
@@ -6084,7 +6117,18 @@ impl RefreshTest {
         );
     }
     pub async fn test_refresh_failure_keeps_previous_cache(&mut self) {
-        self.install_kv((), (), RuntimeError("api down"), ());
+        self.install_kv(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            RuntimeError("api down"),
+            (),
+        );
         {
             let __v = vec![crate::core::ads::Creative::new(
                 "keep".to_string(),
@@ -6118,7 +6162,18 @@ impl RefreshTest {
         );
     }
     pub async fn test_refresh_failure_from_empty_cache_means_house_only(&mut self) {
-        self.install_kv((), (), (), RuntimeError("api down"));
+        self.install_kv(
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
+            (),
+            RuntimeError("api down"),
+        );
         {
             let __v = ();
             *crate::core::ads::__global__partner_loaded_at()
@@ -6185,7 +6240,7 @@ impl RefreshTest {
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::List(
-                (ads.CREATIVES)
+                (crate::core::ads::__data_CREATIVES())
                     .iter()
                     .map(|__pyv_40| {
                         let __pyo_41 = (__pyv_40);
@@ -6217,12 +6272,12 @@ impl RefreshTest {
     }
     pub async fn test_pick_schedules_background_refresh_when_stale(&mut self) {
         self.install_kv(
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![(("a1").to_string(), (record(HashMap::new())).clone())]
                     .into_iter()
                     .collect(),
-            ),
-            serde_json::Value::Object(
+            )),
+            &(serde_json::Value::Object(
                 vec![(
                     ("111").to_string(),
                     (serde_json::Value::Object(
@@ -6237,7 +6292,7 @@ impl RefreshTest {
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
             (),
             (),
         );

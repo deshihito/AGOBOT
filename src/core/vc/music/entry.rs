@@ -1701,7 +1701,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/entry.py:9:0)
+// import string (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -1711,13 +1711,13 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/entry.py:14:0)
+// import shlex (unused stdlib erased)
 
 // import tempfile (mapped)
 
 // UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/entry.py:16:0)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/entry.py:17:0)
+// import struct (unused stdlib erased)
 
 // import math (mapped)
 
@@ -1735,7 +1735,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/entry.py:26:0)
+// import wave (unused stdlib erased)
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/entry.py:27:0)
 

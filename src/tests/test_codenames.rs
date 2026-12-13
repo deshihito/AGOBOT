@@ -7478,7 +7478,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 pub use crate::core::game::codenames::codenames::CodenamesGame;
 pub use crate::core::game::codenames::codenames::WORD_BANK;
 
-// UNIMPLEMENTED: function `indices_of` has unannotated parameter(s): game (tests/test_codenames.py:9:0)
+// UNIMPLEMENTED: return type of `indices_of` cannot be determined uniquely from its return statements (tests/test_codenames.py:9:0)
 
 pub struct BankAndSetupTest {
     pub __base: __XlateTestCase,

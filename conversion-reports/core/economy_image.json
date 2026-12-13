@@ -90,43 +90,5 @@
    "rule": "py-fn-def",
    "reason": "function `_draw_chart` has unannotated parameter(s): stats"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/economy_image.py:16:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/economy_image.py:17:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/economy_image.py:18:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/economy_image.py:20:0",
-   "node": "Import",
-   "rule": "py-pil",
-   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
-  },
-  {
-   "src": "core/economy_image.py:320:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `render_market_chart_png` inferred from same-module call sites/defaults: buckets: Vec<Value>, ma: Vec<Option<f64>>"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

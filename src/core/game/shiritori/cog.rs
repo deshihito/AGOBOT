@@ -1733,8 +1733,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1845,17 +1845,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -2006,12 +2006,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -5076,7 +5076,11 @@ pub fn loose(c: String) -> String {
         &(__xlate_unicode_normalize(&"NFD", &c)
             .chars()
             .map(|__c| __c.to_string())
-            .filter(|ch| !("゙".to_string(), "゚".to_string()).contains(&ch))
+            .filter(|ch| !{
+                let __in_lhs = ch;
+                let __in_t = ("゙".to_string(), "゚".to_string());
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+            })
             .map(|ch| ch))
         .collect::<Vec<_>>()
         .join(""),
@@ -5476,7 +5480,7 @@ impl OdaiShiritori {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/shiritori/cog.py:230:4)
+    // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/game/shiritori/cog.py:230:4)
     // UNIMPLEMENTED: function `_notice` has unannotated parameter(s): channel (core/game/shiritori/cog.py:259:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, rng (core/game/shiritori/cog.py:265:4)
     // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel (core/game/shiritori/cog.py:280:4)

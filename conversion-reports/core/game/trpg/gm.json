@@ -2,113 +2,111 @@
  "source": "core/game/trpg/gm.py",
  "from": "python",
  "to": "rust",
- "total": 246,
- "full": 228,
- "partial": 15,
+ "total": 549,
+ "full": 506,
+ "partial": 26,
  "unsupported": [
   {
-   "src": "core/game/trpg/gm.py:113:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_resolve_messages` has unannotated parameter(s): session"
-  },
-  {
-   "src": "core/game/trpg/gm.py:165:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fallback_resolution` has unannotated parameter(s): session"
-  },
-  {
-   "src": "core/game/trpg/gm.py:182:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `resolve_turn` has unannotated parameter(s): session"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/game/trpg/gm.py:13:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/trpg/gm.py:14:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/trpg/gm.py:15:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/trpg/gm.py:19:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/trpg/gm.py:32:8",
+   "src": "core/game/trpg/gm.py:117:33",
    "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/game/trpg/gm.py:34:10",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/game/trpg/gm.py:35:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/trpg/gm.py:50:8",
+   "src": "core/game/trpg/gm.py:117:33",
    "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/game/trpg/gm.py:81:16",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
+   "src": "core/game/trpg/gm.py:117:62",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/game/trpg/gm.py:82:12",
-   "node": "BinOp",
-   "rule": "py-binop-value",
-   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+   "src": "core/game/trpg/gm.py:118:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/game/trpg/gm.py:82:12",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   "src": "core/game/trpg/gm.py:118:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/game/trpg/gm.py:103:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
+   "src": "core/game/trpg/gm.py:118:60",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/game/trpg/gm.py:104:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
+   "src": "core/game/trpg/gm.py:120:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/trpg/gm.py:121:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/trpg/gm.py:121:57",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/trpg/gm.py:121:90",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/trpg/gm.py:145:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/trpg/gm.py:145:55",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/trpg/gm.py:146:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/trpg/gm.py:148:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/trpg/gm.py:148:62",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/trpg/gm.py:149:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/trpg/gm.py:155:22",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

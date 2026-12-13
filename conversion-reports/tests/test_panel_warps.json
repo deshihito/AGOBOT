@@ -2,16 +2,10 @@
  "source": "tests/test_panel_warps.py",
  "from": "python",
  "to": "rust",
- "total": 305,
- "full": 285,
- "partial": 13,
+ "total": 330,
+ "full": 308,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "tests/test_panel_warps.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.panel_warps` has unresolved symbol(s): PANEL_WARPS"
-  },
   {
    "src": "tests/test_panel_warps.py:20:0",
    "node": "Function",
@@ -19,10 +13,10 @@
    "reason": "function _genre_keys: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "tests/test_panel_warps.py:92:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_warp_ids` has unannotated parameter `genre`"
+   "src": "tests/test_panel_warps.py:93:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView"
   },
   {
    "src": "tests/test_panel_warps.py:132:8",
@@ -48,79 +42,5 @@
    "rule": "project-import",
    "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_panel_warps.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_panel_warps.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_panel_warps.py:13:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_panel_warps.py:38:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_panel_warps.py:58:12",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_panel_warps.py:71:16",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_panel_warps.py:72:19",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_panel_warps.py:135:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_panel_warps.py:148:14",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_panel_warps.py:14:20",
-   "node": "Attribute",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path modelled as empty under static import resolution"
-  },
-  {
-   "src": "tests/test_panel_warps.py:15:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

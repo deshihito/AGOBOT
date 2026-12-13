@@ -66,42 +66,5 @@
    "rule": null,
    "reason": "method `write_text` has no rule"
   }
- ],
- "partial_notes": [
-  {
-   "src": "scripts/translate_l10n_catalog.py:86:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `catalog` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "scripts/translate_l10n_catalog.py:86:10",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "scripts/translate_l10n_catalog.py:13:0",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "scripts/translate_l10n_catalog.py:77:10",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "scripts/translate_l10n_catalog.py:77:11",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -163,8 +163,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -275,17 +275,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -436,12 +436,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -8995,8 +8995,14 @@ impl CogSettingsGateTest {
     pub fn make_cog<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `make_cog` has unannotated parameter `clock`")
     }
-    pub async fn run_with<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `run_with` has unannotated parameter `settings`")
+    pub async fn run_with(
+        &mut self,
+        settings: &Value,
+        message: FakeMessage,
+    ) -> crate::core::general::commentgacha::cog::CommentGachaCog {
+        let mut cog = self.make_cog(|| 1000.0);
+        // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_commentgacha_settings.py:213:8)
+        cog
     }
     pub async fn test_disabled_guild_does_not_repost(&mut self) {
         let mut channel = FakeChannel::new(
@@ -9005,10 +9011,10 @@ impl CogSettingsGateTest {
             "general",
         );
         (self.run_with(
-            settings_dict(HashMap::from([(
+            &(settings_dict(HashMap::from([(
                 "enabled".to_string(),
                 serde_json::to_value(&(false)).unwrap(),
-            )])),
+            )]))),
             FakeMessage::new("コメントガチャ".to_string(), channel, (), ()),
         ))
         .await;
@@ -9021,10 +9027,10 @@ impl CogSettingsGateTest {
             "general",
         );
         (self.run_with(
-            settings_dict(HashMap::from([(
+            &(settings_dict(HashMap::from([(
                 "blocked_trigger_channel_ids".to_string(),
                 serde_json::to_value(&(vec![serde_json::to_value(&(100)).unwrap()])).unwrap(),
-            )])),
+            )]))),
             FakeMessage::new("コメントガチャ".to_string(), channel, (), ()),
         ))
         .await;
@@ -9037,10 +9043,10 @@ impl CogSettingsGateTest {
             "general",
         );
         (self.run_with(
-            settings_dict(HashMap::from([(
+            &(settings_dict(HashMap::from([(
                 "blocked_source_channel_ids".to_string(),
                 serde_json::to_value(&(vec![serde_json::to_value(&(100)).unwrap()])).unwrap(),
-            )])),
+            )]))),
             FakeMessage::new("コメントガチャ".to_string(), channel, (), ()),
         ))
         .await;
@@ -9060,10 +9066,10 @@ impl CogSettingsGateTest {
             (),
         );
         (self.run_with(
-            settings_dict(HashMap::from([(
+            &(settings_dict(HashMap::from([(
                 "blocked_source_channel_ids".to_string(),
                 serde_json::to_value(&(vec![serde_json::to_value(&(200)).unwrap()])).unwrap(),
-            )])),
+            )]))),
             message,
         ))
         .await;
@@ -9083,10 +9089,10 @@ impl CogSettingsGateTest {
             (),
         );
         (self.run_with(
-            settings_dict(HashMap::from([(
+            &(settings_dict(HashMap::from([(
                 "blocked_source_channel_ids".to_string(),
                 serde_json::to_value(&(vec![serde_json::to_value(&(999)).unwrap()])).unwrap(),
-            )])),
+            )]))),
             message,
         ))
         .await;

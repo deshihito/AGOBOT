@@ -2,21 +2,15 @@
  "source": "tests/test_nav_opt_round2_money.py",
  "from": "python",
  "to": "rust",
- "total": 96,
- "full": 79,
- "partial": 6,
+ "total": 139,
+ "full": 115,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_round2_money.py:18:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.game` has unresolved symbol(s): DiceModal, _dice_embed"
-  },
-  {
-   "src": "tests/test_nav_opt_round2_money.py:20:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "project import `cogs.game` has unresolved symbol(s): DiceModal"
   },
   {
    "src": "tests/test_nav_opt_round2_money.py:21:8",
@@ -37,10 +31,28 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nav_opt_round2_money.py:29:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_labels` has unannotated parameter `category`"
+   "src": "tests/test_nav_opt_round2_money.py:30:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): MoneyPanelView"
+  },
+  {
+   "src": "tests/test_nav_opt_round2_money.py:37:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_nav_opt_round2_money.py:37:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__init__` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_round2_money.py:39:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nav_opt_round2_money.py:46:8",
@@ -72,49 +84,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_nav_opt_round2_money.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_nav_opt_round2_money.py:14:17",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_nav_opt_round2_money.py:42:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_nav_opt_round2_money.py:47:8",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_nav_opt_round2_money.py:49:15",
-   "node": "Call",
-   "rule": "py-class-new",
-   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
-  },
-  {
-   "src": "tests/test_nav_opt_round2_money.py:55:17",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -1,4 +1,6 @@
-use serde_json::Value;
+use std::collections::HashMap;
+
+use std::collections::HashSet;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
@@ -936,6 +938,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
@@ -1939,79 +1955,6 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
-#[derive(Clone, Debug, PartialEq)]
-struct __XlateNamespace {
-    attrs: Vec<(String, serde_json::Value)>,
-}
-impl __XlateNamespace {
-    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
-        Self { attrs }
-    }
-    fn get_attr(&self, name: &str) -> serde_json::Value {
-        match self.attrs.iter().find(|(k, _)| k == name) {
-            Some((_, v)) => v.clone(),
-            None => __xlate_raise(
-                "AttributeError",
-                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
-            ),
-        }
-    }
-    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
-        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
-            e.1 = value;
-        } else {
-            self.attrs.push((name.to_string(), value));
-        }
-    }
-    fn py_repr(&self) -> String {
-        fn val_repr(v: &serde_json::Value) -> String {
-            match v {
-                serde_json::Value::Null => "None".to_string(),
-                serde_json::Value::Bool(b) => {
-                    if *b {
-                        "True".to_string()
-                    } else {
-                        "False".to_string()
-                    }
-                }
-                serde_json::Value::String(s) => format!("'{}'", s),
-                serde_json::Value::Array(a) => format!(
-                    "[{}]",
-                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
-                ),
-                serde_json::Value::Object(o) => format!(
-                    "{{{}}}",
-                    o.iter()
-                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ),
-                other => other.to_string(),
-            }
-        }
-        let parts: Vec<String> = self
-            .attrs
-            .iter()
-            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
-            .collect();
-        format!("namespace({})", parts.join(", "))
-    }
-}
-impl std::fmt::Display for __XlateNamespace {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.py_repr())
-    }
-}
-impl serde::Serialize for __XlateNamespace {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        use serde::ser::SerializeMap;
-        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
-        for (k, v) in &self.attrs {
-            map.serialize_entry(k, v)?;
-        }
-        map.end()
-    }
-}
 
 // import logging (mapped)
 
@@ -2081,93 +2024,306 @@ impl GameLoopMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function `_start_game_loop` has unannotated parameter(s): channel (core/game/jinrou/gameloop.py:32:4)
-    // UNIMPLEMENTED: function `run_discussion` has unannotated parameter(s): game, seconds, title (core/game/jinrou/gameloop.py:134:4)
+    pub async fn _start_game_loop(
+        &self,
+        mut game: crate::core::game::jinrou::game::JinrouGame,
+        channel: FakeChannel,
+    ) {
+        if ((game.players).len() as i64) < 5 {
+            game.is_running = false;
+            (channel.send(format!(
+                "{}参加者が5人未満のため、ゲームを中止します。",
+                FAILED
+            )))
+            .await;
+            return;
+        }
+        game.alive_players = game.players.clone();
+        game.started = true;
+        self.assign_roles(game);
+        crate::core::game::jinrou::jinrou_snapshot::save_boundary_safely(
+            game,
+            "roles_assigned".to_string(),
+        );
+        let mut mentions = game
+            .players
+            .iter()
+            .map(|p| ((*p).mention).clone())
+            .collect::<Vec<_>>()
+            .join(" ");
+        let mut is_mokumoku_active = game.alive_players.iter().any(|p| {
+            __xlate_value_compare(
+                "==",
+                &(__get(&game.roles, (*p).id)).clone(),
+                &serde_json::to_value(&("もくもく")).unwrap(),
+            )
+        }) && game.mokumoku_turns < 3;
+        let mut roles_list: String = String::new();
+        if is_mokumoku_active {
+            roles_list = "（もくもくにより非公開）".to_string();
+        } else {
+            let mut roles_for_display = vec![];
+            for (p_id, r) in game.roles.as_object().unwrap().iter() {
+                let mut display_r = _get_display_role(game, p_id, false);
+                roles_for_display.push(display_r.clone());
+            }
+            roles_list = roles_for_display
+                .iter()
+                .copied()
+                .collect::<std::collections::HashSet<_>>()
+                .join(" / ");
+        }
+        let mut role_check_view = RoleCheckView(game, self);
+        role_check_view.__base.set_content(
+            Some("ゲーム開始".to_string()),
+            Some(format!(
+                "{}{}\n今回の役職内訳: {}\n下のボタンで自分の役職確認を行ってください。",
+                SUCCESS, mentions, roles_list
+            )),
+        );
+        (crate::core::game::hub::game_panels::replace(
+            channel,
+            "party".to_string(),
+            Vec::<serde_json::Value>::new(),
+            HashMap::from([("view".to_string(), role_check_view)]),
+        ))
+        .await;
+        for p in game.players {
+            let mut role = (game.roles)
+                .get((p.id) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone();
+            if __xlate_value_compare("==", &role, &serde_json::to_value(&("リア充")).unwrap()) {
+                for pair in game.riacchu_pairs {
+                    if pair.get(&p.id).is_some() {
+                        let mut other_id = if (pair)
+                            .get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone()
+                            == p.id
+                        {
+                            (pair)
+                                .get((1) as usize)
+                                .unwrap_or_else(|| {
+                                    __xlate_raise(
+                                        "IndexError",
+                                        "list index out of range".to_string(),
+                                    )
+                                })
+                                .clone()
+                        } else {
+                            (pair)
+                                .get((0) as usize)
+                                .unwrap_or_else(|| {
+                                    __xlate_raise(
+                                        "IndexError",
+                                        "list index out of range".to_string(),
+                                    )
+                                })
+                                .clone()
+                        };
+                        let mut other_m = channel.guild.get_member(other_id);
+                        let mut name = if other_m {
+                            other_m.display_name
+                        } else {
+                            "不明"
+                        };
+                        {
+                            __xlate_install_exc_hook();
+                            let mut __try_ret_1: Option<()> = None;
+                            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                            let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+                                (p.send(format!("【リア充】あなたの相方は {} さんです。", name)))
+                                    .await;
+                                None
+                            })(
+                            ))
+                            .await;
+                            match __try_res_0 {
+                                Ok(__r) => {
+                                    if __r.is_some() {
+                                        __try_ret_1 = __r;
+                                    } else {
+                                    }
+                                }
+                                Err(__payload) => {
+                                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                        let __exc = __exc.clone();
+                                        if __xlate_exc_matches(&__exc, "Exception") {
+                                            let __h_res_3 = std::panic::catch_unwind(
+                                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                                    __data_logger().debug(&format!(
+                                                        "{}",
+                                                        "人狼: 役職情報のDM送信に失敗しました"
+                                                    ));
+                                                    None
+                                                }),
+                                            );
+                                            match __h_res_3 {
+                                                Ok(__hr) => {
+                                                    __try_ret_1 = __hr;
+                                                }
+                                                Err(__hp) => {
+                                                    __try_pend_2 = Some(__hp);
+                                                }
+                                            }
+                                        } else {
+                                            __try_pend_2 = Some(__payload);
+                                        }
+                                    } else {
+                                        __try_pend_2 = Some(__payload);
+                                    }
+                                }
+                            }
+                            if let Some(__p) = __try_pend_2 {
+                                std::panic::resume_unwind(__p);
+                            }
+                            if let Some(__v) = __try_ret_1 {
+                                return;
+                            }
+                        }
+                    }
+                }
+            } else if __xlate_value_compare("==", &role, &serde_json::to_value(&("貴族")).unwrap())
+            {
+                let mut slave_id = __get(&game.kizoku_slave, p.id);
+                if __truthy(&(slave_id)) {
+                    let mut slave_m = channel.guild.get_member(slave_id);
+                    let mut name = if slave_m {
+                        slave_m.display_name
+                    } else {
+                        "不明"
+                    };
+                    {
+                        __xlate_install_exc_hook();
+                        let mut __try_ret_5: Option<()> = None;
+                        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+                        let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+                            (p.send(format!("【貴族】あなたの奴隷は {} さんです。", name))).await;
+                            None
+                        })())
+                        .await;
+                        match __try_res_4 {
+                            Ok(__r) => {
+                                if __r.is_some() {
+                                    __try_ret_5 = __r;
+                                } else {
+                                }
+                            }
+                            Err(__payload) => {
+                                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                    let __exc = __exc.clone();
+                                    if __xlate_exc_matches(&__exc, "Exception") {
+                                        let __h_res_7 = std::panic::catch_unwind(
+                                            std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                                __data_logger().debug(&format!(
+                                                    "{}",
+                                                    "人狼: 役職情報のDM送信に失敗しました"
+                                                ));
+                                                None
+                                            }),
+                                        );
+                                        match __h_res_7 {
+                                            Ok(__hr) => {
+                                                __try_ret_5 = __hr;
+                                            }
+                                            Err(__hp) => {
+                                                __try_pend_6 = Some(__hp);
+                                            }
+                                        }
+                                    } else {
+                                        __try_pend_6 = Some(__payload);
+                                    }
+                                } else {
+                                    __try_pend_6 = Some(__payload);
+                                }
+                            }
+                        }
+                        if let Some(__p) = __try_pend_6 {
+                            std::panic::resume_unwind(__p);
+                        }
+                        if let Some(__v) = __try_ret_5 {
+                            return;
+                        }
+                    }
+                }
+            } else if __xlate_value_compare("==", &role, &serde_json::to_value(&("奴隷")).unwrap())
+            {
+                for (k_id, s_id) in game.kizoku_slave.as_object().unwrap().iter() {
+                    if s_id == p.id {
+                        let mut k_m = channel.guild.get_member(k_id);
+                        let mut name = if k_m { k_m.display_name } else { "不明" };
+                        {
+                            __xlate_install_exc_hook();
+                            let mut __try_ret_9: Option<()> = None;
+                            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                            let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
+                                (p.send(format!(
+                                    "【奴隷】あなたのご主人様（貴族）は {} さんです。",
+                                    name
+                                )))
+                                .await;
+                                None
+                            })(
+                            ))
+                            .await;
+                            match __try_res_8 {
+                                Ok(__r) => {
+                                    if __r.is_some() {
+                                        __try_ret_9 = __r;
+                                    } else {
+                                    }
+                                }
+                                Err(__payload) => {
+                                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                        let __exc = __exc.clone();
+                                        if __xlate_exc_matches(&__exc, "Exception") {
+                                            let __h_res_11 = std::panic::catch_unwind(
+                                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                                    __data_logger().debug(&format!(
+                                                        "{}",
+                                                        "人狼: 役職情報のDM送信に失敗しました"
+                                                    ));
+                                                    None
+                                                }),
+                                            );
+                                            match __h_res_11 {
+                                                Ok(__hr) => {
+                                                    __try_ret_9 = __hr;
+                                                }
+                                                Err(__hp) => {
+                                                    __try_pend_10 = Some(__hp);
+                                                }
+                                            }
+                                        } else {
+                                            __try_pend_10 = Some(__payload);
+                                        }
+                                    } else {
+                                        __try_pend_10 = Some(__payload);
+                                    }
+                                }
+                            }
+                            if let Some(__p) = __try_pend_10 {
+                                std::panic::resume_unwind(__p);
+                            }
+                            if let Some(__v) = __try_ret_9 {
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/game/jinrou/gameloop.py:89:8)
+    }
+    // UNIMPLEMENTED: function `run_discussion` has unannotated parameter(s): game (core/game/jinrou/gameloop.py:134:4)
     // UNIMPLEMENTED: function `run_night_phase` has unannotated parameter(s): game (core/game/jinrou/gameloop.py:172:4)
     // UNIMPLEMENTED: function `process_night_results` has unannotated parameter(s): game (core/game/jinrou/gameloop.py:235:4)
-    pub async fn check_victory(&self, mut game: __XlateNamespace) -> bool {
-        if !(__truthy(&(game.get_attr("is_running")))) {
-            return true;
-        }
-        let mut wolves_alive = {
-            let __v = (game.get_attr("alive_players"));
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .filter(|p| {
-            __xlate_value_compare(
-                "in",
-                &(__get(&game.get_attr("roles"), p.id)).clone(),
-                &serde_json::to_value(&(vec!["人狼".to_string(), "デカ狼".to_string()])).unwrap(),
-            )
-        })
-        .map(|p| p)
-        .collect::<Vec<_>>();
-        if !(!(wolves_alive).is_empty()) {
-            (game.get_attr("game_channel").send()).await;
-            (self._check_koumorimuni_win(game)).await;
-            (self._record_team_win(game)).await;
-            (self._process_elo_ratings(game)).await;
-            game.set_attr("is_running", serde_json::to_value(&(false)).unwrap());
-            return true;
-        }
-        // UNIMPLEMENTED: function `is_wolf_side` has unannotated parameter(s): p_id (core/game/jinrou/gameloop.py:446:8)
-        let mut wolves = {
-            let __v = (game.get_attr("alive_players"));
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .filter(|p| is_wolf_side(p.id))
-        .map(|p| p)
-        .collect::<Vec<_>>();
-        let mut non_wolves = {
-            let __v = (game.get_attr("alive_players"));
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .filter(|p| !(is_wolf_side(p.id)))
-        .map(|p| p)
-        .collect::<Vec<_>>();
-        if ((wolves).len() as i64) >= ((non_wolves).len() as i64) {
-            (game.get_attr("game_channel").send()).await;
-            (self._check_koumorimuni_win(game)).await;
-            (self._record_team_win(game)).await;
-            (self._process_elo_ratings(game)).await;
-            game.set_attr("is_running", serde_json::to_value(&(false)).unwrap());
-            return true;
-        }
-        false
-    }
+    // UNIMPLEMENTED: function `check_victory` has unannotated parameter(s): game (core/game/jinrou/gameloop.py:433:4)
 }
 
 pub const _BOUNDARY_LABELS: &[(&str, &str)] = &[
@@ -2179,7 +2335,69 @@ pub const _BOUNDARY_LABELS: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: function `resume_game_loop` has unannotated parameter(s): cog, game, channel, boundary (core/game/jinrou/gameloop.py:472:0)
 
-// UNIMPLEMENTED: function `restore_jinrou_sessions` has unannotated parameter(s): cog (core/game/jinrou/gameloop.py:527:0)
+pub async fn restore_jinrou_sessions(cog: crate::core::game::jinrou::entry::JinrouCog) {
+    let mut entries = crate::core::game::hub::game_restore::session_entries("jinrou".to_string());
+    for (channel_id, entry) in entries.iter() {
+        let mut restored: bool = false;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_13: Option<()> = None;
+            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_12 = __xlate_catch_future((async || -> Option<()> {
+                restored = (_restore_jinrou_session(cog, channel_id, entry)).await;
+                None
+            })())
+            .await;
+            match __try_res_12 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_13 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_15 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "channel {}: 人狼の復旧に失敗しました",
+                                        channel_id
+                                    ));
+                                    restored = false;
+                                    None
+                                }),
+                            );
+                            match __h_res_15 {
+                                Ok(__hr) => {
+                                    __try_ret_13 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_14 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_14 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_14 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_13 {
+                return;
+            }
+        }
+        if !(restored) {
+            crate::core::game::hub::game_restore::clear_session("jinrou".to_string(), channel_id);
+        }
+    }
+    crate::core::game::hub::game_restore::flush_store();
+}
 
 // UNIMPLEMENTED: function `_restore_jinrou_session` has unannotated parameter(s): cog, channel_id, entry (core/game/jinrou/gameloop.py:541:0)
 

@@ -1391,7 +1391,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/playback.py:9:0)
+// import string (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -1407,7 +1407,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/playback.py:16:0)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/playback.py:17:0)
+// import struct (unused stdlib erased)
 
 // import math (mapped)
 
@@ -1425,7 +1425,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/playback.py:26:0)
+// import wave (unused stdlib erased)
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/playback.py:27:0)
 
@@ -1467,11 +1467,11 @@ impl PlaybackMixin {
     // UNIMPLEMENTED: function `_send_message` has unannotated parameter(s): ctx_or_interaction (core/vc/music/playback.py:228:4)
     // UNIMPLEMENTED: function `_make_loop_track` has unannotated parameter(s): state (core/vc/music/playback.py:264:4)
     // UNIMPLEMENTED: function `play_next` has unannotated parameter(s): error (core/vc/music/playback.py:276:4)
-    // UNIMPLEMENTED: function `_play_impl` has unannotated parameter(s): interaction, file (core/vc/music/playback.py:355:4)
+    // UNIMPLEMENTED: function `_play_impl` has unannotated parameter(s): file (core/vc/music/playback.py:355:4)
     // UNIMPLEMENTED: return type of `_stop_impl` cannot be determined uniquely from its return statements (core/vc/music/playback.py:523:4)
     // UNIMPLEMENTED: function `_seek_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:546:4)
     // UNIMPLEMENTED: function `_pause_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:570:4)
-    // UNIMPLEMENTED: function `_skip_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:603:4)
+    // UNIMPLEMENTED: return type of `_skip_impl` cannot be determined uniquely from its return statements (core/vc/music/playback.py:603:4)
     // UNIMPLEMENTED: function `_loop_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:620:4)
     // UNIMPLEMENTED: function `_shuffle_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:629:4)
     pub async fn _files_impl(&self, r: crate::core::support::legacy::Responder, mut limit: i64) {

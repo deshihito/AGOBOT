@@ -880,6 +880,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1232,9 +1235,112 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
         __XlateTimedelta { total_us: diff_us }
     }
 }
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
+    }
+}
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.isoformat().replace('T', " "))
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
+impl serde::Serialize for __XlateNamespace {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.attrs.len()))?;
+        for (k, v) in &self.attrs {
+            map.serialize_entry(k, v)?;
+        }
+        map.end()
     }
 }
 
@@ -6831,7 +6937,26 @@ impl _ScriptedRandom {
     // UNIMPLEMENTED: return type of `random` cannot be determined uniquely from its return statements (tests/test_prison_jailbreak.py:33:4)
 }
 
-// UNIMPLEMENTED: function `_store` has unannotated parameter(s): tmp, rng (tests/test_prison_jailbreak.py:37:0)
+pub fn _store(
+    tmp: String,
+    rng: Option<_ScriptedRandom>,
+) -> crate::core::game::hub::prison::PrisonStore {
+    crate::core::game::hub::prison::PrisonStore::new(
+        std::path::PathBuf::from(tmp).join("prison.json"),
+        {
+            let __v = (rng).clone();
+            if (__v).as_ref().is_some_and(|__x| true) {
+                __v.unwrap()
+            } else {
+                _ScriptedRandom::new(
+                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                )
+            }
+        },
+        20,
+        60.0,
+    )
+}
 
 pub struct PrisonDurationBandTest {
     pub __base: __XlateTestCase,
@@ -6988,9 +7113,9 @@ impl JailbreakStoreTest {
         let tmp = __td_0.name();
         let mut store = _store(
             tmp,
-            _ScriptedRandom::new(
+            Some(_ScriptedRandom::new(
                 serde_json::to_value(&(vec![serde_json::to_value(&(0.0)).unwrap()])).unwrap(),
-            ),
+            )),
         );
         store.imprison("1".to_string(), 30, 0.0, "", __data_T0());
         let mut result = store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
@@ -7015,9 +7140,9 @@ impl JailbreakStoreTest {
         let tmp = __td_1.name();
         let mut store = _store(
             tmp,
-            _ScriptedRandom::new(
+            Some(_ScriptedRandom::new(
                 serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap()])).unwrap(),
-            ),
+            )),
         );
         store.imprison("1".to_string(), 30, 0.0, "", __data_T0());
         let mut result = store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
@@ -7066,7 +7191,7 @@ impl JailbreakStoreTest {
         let tmp = __td_2.name();
         let mut store = _store(
             tmp,
-            _ScriptedRandom::new(
+            Some(_ScriptedRandom::new(
                 serde_json::to_value(
                     &(vec![
                         serde_json::to_value(&(0.99)).unwrap(),
@@ -7076,7 +7201,7 @@ impl JailbreakStoreTest {
                     ]),
                 )
                 .unwrap(),
-            ),
+            )),
         );
         store.imprison("1".to_string(), 30, 0.0, "", __data_T0());
         store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
@@ -7169,7 +7294,7 @@ impl JailbreakStoreTest {
         let tmp = __td_5.name();
         let mut store = _store(
             tmp,
-            _ScriptedRandom::new(
+            Some(_ScriptedRandom::new(
                 serde_json::to_value(
                     &(vec![
                         serde_json::to_value(&(0.99)).unwrap(),
@@ -7177,7 +7302,7 @@ impl JailbreakStoreTest {
                     ]),
                 )
                 .unwrap(),
-            ),
+            )),
         );
         store.imprison("1".to_string(), 60, 0.0, "", __data_T0());
         let mut first = store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
@@ -7248,9 +7373,9 @@ impl JailbreakStoreTest {
         let tmp = __td_6.name();
         let mut store = _store(
             tmp,
-            _ScriptedRandom::new(
+            Some(_ScriptedRandom::new(
                 serde_json::to_value(&(vec![serde_json::to_value(&(0.0)).unwrap()])).unwrap(),
-            ),
+            )),
         );
         let mut result = store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
         __xlate_assert_eq(
@@ -7336,7 +7461,7 @@ impl JailbreakStoreTest {
         let tmp = __td_8.name();
         let mut store = _store(
             tmp,
-            _ScriptedRandom::new(
+            Some(_ScriptedRandom::new(
                 serde_json::to_value(
                     &(vec![
                         serde_json::to_value(&(0.99)).unwrap(),
@@ -7344,7 +7469,7 @@ impl JailbreakStoreTest {
                     ]),
                 )
                 .unwrap(),
-            ),
+            )),
         );
         store.imprison("1".to_string(), 30, 0.0, "", __data_T0());
         store.attempt_jailbreak("1".to_string(), Some(__data_T0()));
@@ -7450,8 +7575,28 @@ impl JailbreakPanelTest {
         }
         __errs
     }
-    pub fn _cog<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
+    pub fn _cog(
+        &mut self,
+        tmp: String,
+        rng: _ScriptedRandom,
+    ) -> (
+        crate::cogs::general::MoneyPanelCog,
+        crate::core::game::hub::prison::PrisonStore,
+    ) {
+        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelCog (tests/test_prison_jailbreak.py:153:8)
+        let mut store = _store(tmp, Some(rng));
+        let mut circulation = __XlateNamespace::new(vec![(
+            "prison_store".to_string(),
+            serde_json::to_value(&(store)).unwrap(),
+        )]);
+        let mut cog = MoneyPanelCog::new(
+            _FakeBot::new(serde_json::to_value(&(circulation)).unwrap()),
+            |uid| 0,
+            (),
+            (),
+            (),
+        );
+        (cog, store)
     }
     pub fn test_button_only_when_imprisoned(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelView (tests/test_prison_jailbreak.py:162:8)

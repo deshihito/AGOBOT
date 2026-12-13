@@ -24,7 +24,7 @@ impl VcAutoStartSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: return type of `show_vc_auto_start_settings` cannot be determined uniquely from its return statements (core/support/vc_auto_start.py:144:4)
+    // UNIMPLEMENTED: function `show_vc_auto_start_settings` has unannotated parameter(s): interaction (core/support/vc_auto_start.py:144:4)
 }
 
 fn main() {}

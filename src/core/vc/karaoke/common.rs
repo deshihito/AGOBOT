@@ -247,7 +247,7 @@ impl __XlateLogger {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `difflib` has no Rust mapping (core/vc/karaoke/common.py:10:0)
+// import difflib (unused stdlib erased)
 
 // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/karaoke/common.py:11:0)
 
@@ -272,7 +272,7 @@ pub use crate::core::vc::voice_session::VoiceBusy;
 
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/karaoke/common.py:24:0)
+// project import `core.support.messages` resolved via crate::
 
 pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;

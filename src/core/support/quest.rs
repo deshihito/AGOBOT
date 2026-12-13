@@ -1299,8 +1299,8 @@ fn __xlate_rand_shuffle<T>(xs: &mut [T]) {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1411,17 +1411,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1572,12 +1572,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -4691,7 +4691,7 @@ impl std::fmt::Display for __XlateModal {
 
 pub use crate::core::support::common::*;
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): _support_int (core/support/quest.py:6:0)
+pub use crate::core::support::common::_support_int;
 
 pub use crate::core::support::sns::parse_rss_feed;
 pub use crate::core::support::sns::sns_epoch;
@@ -4856,7 +4856,7 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<HashMap<String, QuestRegion>> {
-                payload = serde_json::from_str::<serde_json::Value>(
+                payload = serde_json::from_slice::<serde_json::Value>(
                     &data.removeprefix(vec![239u8, 187u8, 191u8]),
                 )
                 .unwrap();
@@ -5400,16 +5400,34 @@ pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
 
 pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
     data = data.removeprefix(vec![239u8, 187u8, 191u8]);
-    if (vec![123u8], vec![91u8]).contains(&todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")) {
+    if {
+        let __in_lhs = __xlate_slice_vec(
+            &{
+                let __b: &[u8] = &data;
+                let __s = __b
+                    .iter()
+                    .position(|__c| !matches!(__c, b' ' | 0x09 | 0x0a | 0x0d | 0x0b | 0x0c))
+                    .unwrap_or(__b.len());
+                __b[__s..].to_vec()
+            },
+            None,
+            Some(1 as i64),
+            None,
+        );
+        let __in_t = (vec![123u8], vec![91u8]);
+        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+    } {
         let mut payload: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
             let mut __try_ret_5: Option<Vec<QuestItem>> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<QuestItem>> {
-                payload = serde_json::from_str::<serde_json::Value>(&data).unwrap();
-                None
-            }));
+            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Vec<QuestItem>> {
+                    payload = serde_json::from_slice::<serde_json::Value>(&data).unwrap();
+                    None
+                },
+            ));
             match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -5421,15 +5439,21 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<QuestItem>> {
-                                let exc: String = __exc.msg.clone();
-                                crate::core::support::common::__data_logger().warning(&format!("QuestフィードのJSON解析に失敗: {} (size={}, head={}, tail={})", exc, ((data).len() as i64), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
-                                __xlate_raise("QuestError|Exception|Exception", format!("{}", format!("フィードのJSONを解析できませんでした（{}バイト受信: {}）。", __xlate_pyformat_i64(((data).len() as i64), ","), exc)));
-                                None
-                            }));
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Vec<QuestItem>> {
+                                    let exc: String = __exc.msg.clone();
+                                    crate::core::support::common::__data_logger().warning(&format!("QuestフィードのJSON解析に失敗: {} (size={}, head={}, tail={})", exc, ((data).len() as i64), __xlate_slice_vec(&data, None, Some(80 as i64), None), __xlate_slice_vec(&data, Some(-80 as i64), None, None)));
+                                    __xlate_raise("QuestError|Exception|Exception", format!("{}", format!("フィードのJSONを解析できませんでした（{}バイト受信: {}）。", __xlate_pyformat_i64(((data).len() as i64), ","), exc)));
+                                    None
+                                },
+                            ));
                             match __h_res_7 {
-                                Ok(__hr) => { __try_ret_5 = __hr; }
-                                Err(__hp) => { __try_pend_6 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_6 = Some(__payload);
@@ -5450,15 +5474,31 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
         if (payload.is_object()) {
             // UNIMPLEMENTED: `for ... else` is unsupported (core/support/quest.py:198:12)
         }
-        if !((rows.is_array())) {
-            __xlate_raise("QuestError|Exception|Exception", format!("{}", "JSONは配列、または {\"quests\": [...]} の形式にしてください。"));
+        if !(rows.is_array()) {
+            __xlate_raise(
+                "QuestError|Exception|Exception",
+                format!(
+                    "{}",
+                    "JSONは配列、または {\"quests\": [...]} の形式にしてください。"
+                ),
+            );
         }
         let mut items: Vec<QuestItem> = Vec::<QuestItem>::new();
         for row in rows.as_array().unwrap().clone() {
-            if !((row.is_object())) {
+            if !(row.is_object()) {
                 continue;
             }
-            if ({ let __v = &(__get(&row, "config")); (__v.is_object()) }) || __xlate_value_compare("in", &serde_json::to_value(&("rewards_config")).unwrap(), &row) || ({ let __v = &(__get(&row, "messages")); (__v.is_object()) }) {
+            if ({
+                let __v = &(__get(&row, "config"));
+                (__v.is_object())
+            }) || __xlate_value_compare(
+                "in",
+                &serde_json::to_value(&("rewards_config")).unwrap(),
+                &row,
+            ) || ({
+                let __v = &(__get(&row, "messages"));
+                (__v.is_object())
+            }) {
                 let mut converted = _quest_from_discord(&(row));
                 if converted.is_some() {
                     items.push(converted.clone().unwrap().clone());
@@ -5466,19 +5506,182 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
                 continue;
             }
             let mut raw_id = __get(&row, "id");
-            if (raw_id.is_boolean()) || !((raw_id.is_string() || (raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64()))) || !(!(__str_of(&raw_id).trim().to_string()).is_empty()) {
+            if (raw_id.is_boolean())
+                || !(raw_id.is_string()
+                    || (raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64()))
+                || !(!(__str_of(&raw_id).trim().to_string()).is_empty())
+            {
                 continue;
             }
-            items.push(QuestItem::new(__xlate_slice_str(&__str_of(&raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&row, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&row, "quest_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } } } } } }).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(__get(&row, "url"))).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "reward")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "reward_type")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(30 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "game")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(100 as i64), None), if __truthy(&(__get(&row, "ends_at"))) { Some(__str_of(&(row).get("ends_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ends_at"))).clone())) } else { { let _ = (()); None } }, _quest_http_url(__get(&row, "image"))));
+            items.push(QuestItem::new(
+                __xlate_slice_str(
+                    &__str_of(&raw_id).trim().to_string(),
+                    None,
+                    Some(100 as i64),
+                    None,
+                ),
+                __xlate_slice_str(
+                    &__str_of(&{
+                        let __v = (__get(&row, "title")).clone();
+                        if __truthy(&(__v)) {
+                            (__v).clone()
+                        } else {
+                            {
+                                let __v = (__get(&row, "name")).clone();
+                                if __truthy(&(__v)) {
+                                    (__v).clone()
+                                } else {
+                                    {
+                                        let __v = (__get(&row, "quest_name")).clone();
+                                        if __truthy(&(__v)) {
+                                            (__v).clone()
+                                        } else {
+                                            serde_json::Value::String(("").to_string())
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    })
+                    .trim()
+                    .to_string(),
+                    None,
+                    Some(200 as i64),
+                    None,
+                ),
+                {
+                    let __v = (_quest_http_url(__get(&row, "url"))).clone();
+                    if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                        __v.unwrap()
+                    } else {
+                        "".to_string()
+                    }
+                },
+                __xlate_slice_str(
+                    &__str_of(&{
+                        let __v = (__get(&row, "reward")).clone();
+                        if __truthy(&(__v)) {
+                            (__v).clone()
+                        } else {
+                            serde_json::Value::String(("").to_string())
+                        }
+                    })
+                    .trim()
+                    .to_string(),
+                    None,
+                    Some(100 as i64),
+                    None,
+                ),
+                __xlate_slice_str(
+                    &__str_of(&{
+                        let __v = (__get(&row, "reward_type")).clone();
+                        if __truthy(&(__v)) {
+                            (__v).clone()
+                        } else {
+                            serde_json::Value::String(("").to_string())
+                        }
+                    })
+                    .trim()
+                    .to_string(),
+                    None,
+                    Some(30 as i64),
+                    None,
+                ),
+                __xlate_slice_str(
+                    &__str_of(&{
+                        let __v = (__get(&row, "game")).clone();
+                        if __truthy(&(__v)) {
+                            (__v).clone()
+                        } else {
+                            serde_json::Value::String(("").to_string())
+                        }
+                    })
+                    .trim()
+                    .to_string(),
+                    None,
+                    Some(100 as i64),
+                    None,
+                ),
+                if __truthy(&(__get(&row, "ends_at"))) {
+                    Some(__str_of(
+                        &(row)
+                            .get("ends_at")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "ends_at"))
+                            })
+                            .clone(),
+                    ))
+                } else {
+                    {
+                        let _ = (());
+                        None
+                    }
+                },
+                _quest_http_url(__get(&row, "image")),
+            ));
         }
-        if __truthy(&({ let __v = (rows.as_array().unwrap().clone()).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(!(items).is_empty()))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
-            let mut sample = rows.as_array().unwrap().clone().iter().cloned().filter(|r| (r.is_object())).map(|r| r).iter().cloned().next().unwrap_or(());
-            let mut keys = if (sample).as_ref().is_some_and(|__x| __truthy(__x)) { __xlate_slice_vec(&{ let __v = (sample.clone().unwrap()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), None, Some(12 as i64), None).join(", ") } else { "?".to_string() };
-            __xlate_raise("QuestError|Exception|Exception", format!("{}", format!("Questの形式を認識できませんでした（先頭項目のキー: {}）。", keys)));
+        if __truthy(
+            &({
+                let __v = (rows.as_array().unwrap().clone()).clone();
+                if !(__v).is_empty() {
+                    serde_json::to_value(&(!(!(items).is_empty()))).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
+            let mut sample = rows
+                .as_array()
+                .unwrap()
+                .clone()
+                .iter()
+                .cloned()
+                .filter(|r| (r.is_object()))
+                .map(|r| r)
+                .iter()
+                .cloned()
+                .next()
+                .unwrap_or(());
+            let mut keys = if (sample).as_ref().is_some_and(|__x| __truthy(__x)) {
+                __xlate_slice_vec(
+                    &{
+                        let __v = (sample.clone().unwrap());
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .collect::<Vec<_>>(),
+                    None,
+                    Some(12 as i64),
+                    None,
+                )
+                .join(", ")
+            } else {
+                "?".to_string()
+            };
+            __xlate_raise(
+                "QuestError|Exception|Exception",
+                format!(
+                    "{}",
+                    format!(
+                        "Questの形式を認識できませんでした（先頭項目のキー: {}）。",
+                        keys
+                    )
+                ),
+            );
         }
         return items;
     }
-    // UNIMPLEMENTED: except handler for unmodeled exception `SnsError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:242:4)
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (rss_items) escape into enclosing scope (core/support/quest.py:242:4)
     rss_items.into_iter().map(|i| QuestItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (_quest_http_url(i.url)).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, "".to_string(), "".to_string(), "".to_string(), { None }, { None })).collect::<Vec<_>>()
 }
 
@@ -5888,11 +6091,11 @@ pub fn get_quest_settings(
             ),
             (
                 ("channel_id").to_string(),
-                serde_json::to_value(&(_support_int(__get(&raw, "channel_id")))).unwrap(),
+                serde_json::to_value(&(_support_int((__get(&raw, "channel_id")).clone()))).unwrap(),
             ),
             (
                 ("role_id").to_string(),
-                serde_json::to_value(&(_support_int(__get(&raw, "role_id")))).unwrap(),
+                serde_json::to_value(&(_support_int((__get(&raw, "role_id")).clone()))).unwrap(),
             ),
             (
                 ("orbs_only").to_string(),
@@ -6073,8 +6276,8 @@ impl QuestSupportMixin {
     }
     // UNIMPLEMENTED: function `quest_guild_language` has unannotated parameter(s): guild (core/support/quest.py:669:4)
     // UNIMPLEMENTED: function `quest_language_label` has unannotated parameter(s): guild (core/support/quest.py:704:4)
-    // UNIMPLEMENTED: return type of `show_quest_notify_settings` cannot be determined uniquely from its return statements (core/support/quest.py:716:4)
-    // UNIMPLEMENTED: return type of `show_quest_manual` cannot be determined uniquely from its return statements (core/support/quest.py:739:4)
+    // UNIMPLEMENTED: function `show_quest_notify_settings` has unannotated parameter(s): interaction (core/support/quest.py:716:4)
+    // UNIMPLEMENTED: function `show_quest_manual` has unannotated parameter(s): interaction (core/support/quest.py:739:4)
     // UNIMPLEMENTED: function `_quest_channel` has unannotated parameter(s): guild (core/support/quest.py:771:4)
     pub fn _quest_mentions(role_id: Option<i64>) -> __XlateAllowedMentions {
         discord.AllowedMentions()
@@ -6241,7 +6444,7 @@ impl QuestSupportMixin {
         crate::core::support::common::__data_logger()
             .error("Quest通知の巡回ループが異常終了しました");
     }
-    // UNIMPLEMENTED: function `_quest_poll_guild` has unannotated parameter(s): guild, store (core/support/quest.py:860:4)
+    // UNIMPLEMENTED: function `_quest_poll_guild` has unannotated parameter(s): guild (core/support/quest.py:860:4)
 }
 
 pub fn main() {

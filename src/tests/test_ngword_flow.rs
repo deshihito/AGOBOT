@@ -6460,7 +6460,7 @@ pub use crate::tests::game_fakes::FakeMember;
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: function `msg` has unannotated parameter(s): author, channel, content (tests/test_ngword_flow.py:13:0)
+// UNIMPLEMENTED: function `msg` has unannotated parameter(s): content (tests/test_ngword_flow.py:13:0)
 
 pub struct NGWordTest {
     pub __base: __XlateTestCase,
@@ -6629,9 +6629,7 @@ impl NGWordTest {
         .collect::<Vec<_>>();
         self.cog = crate::core::support::ngword::cog::NGWord::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn start<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `start` has unannotated parameter `joiners`")
-    }
+    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_ngword_flow.py:24:4)
     pub fn test_contains_ng_case_insensitive(&mut self) {
         __xlate_assert_true(
             __XlatePyVal::Bool(

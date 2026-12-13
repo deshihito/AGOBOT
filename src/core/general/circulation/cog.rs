@@ -727,8 +727,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -839,17 +839,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1000,12 +1000,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -1306,6 +1306,9 @@ impl __XlateDate {
     }
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
@@ -1657,6 +1660,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -2413,6 +2446,18 @@ pub const LOTTERY_ACCENT: (i64, i64, i64) = (230, 126, 34);
 
 pub const LOTTERY_FILENAME: &str = "lottery_panel.png";
 
+pub fn __data__LOTTERY_FOOTER() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        format!(
+            "チケットは1枚 {} AGO、1人{}枚まで。抽選は毎日{}:00 です。",
+            crate::core::game::lottery::TICKET_PRICE,
+            crate::core::game::lottery::MAX_TICKETS_PER_USER,
+            crate::core::game::lottery::DRAW_HOUR
+        )
+    })
+}
+
 pub const MINING_ID: &str = "MINING";
 
 pub const LOTTERY_ID: &str = "LOTTERY";
@@ -2541,7 +2586,7 @@ pub fn _lottery_embed(cog: CirculationCog, user_id: i64, image: bool) -> __Xlate
     );
     if image {
         embed.set_image(format!("attachment://{}", LOTTERY_FILENAME));
-        embed.set_footer(Some(_LOTTERY_FOOTER), None);
+        embed.set_footer(Some(__data__LOTTERY_FOOTER()), None);
         return embed;
     }
     let (mut hero, mut sections) = lottery_panel_content(cog, user_id);
@@ -2578,7 +2623,7 @@ pub fn _lottery_embed(cog: CirculationCog, user_id: i64, image: bool) -> __Xlate
         }
         embed.add_field(format!("{}", section_title), lines.join("\n"), false);
     }
-    embed.set_footer(Some(_LOTTERY_FOOTER), None);
+    embed.set_footer(Some(__data__LOTTERY_FOOTER()), None);
     embed
 }
 
@@ -2586,10 +2631,15 @@ pub fn _lottery_embed(cog: CirculationCog, user_id: i64, image: bool) -> __Xlate
 
 // UNIMPLEMENTED: class LotteryView: inheritance from discord.ui.View is not supported in v1 (core/general/circulation/cog.py:255:0)
 
+pub fn __data_STEAL_RULES() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| format!("成功すると相手の残高の一部（最大 {} AGO）を盗めます。\n失敗すると相手に罰金 **{} AGO** を払います。残高 {} AGO 未満の相手は保護されて盗めません。\n狙えるのは同じサーバーのメンバーだけです。狙われた相手はしばらく保護されます。", __xlate_pyformat_i64(crate::core::general::circulation::steal::STEAL_MAX_AMOUNT, ","), __xlate_pyformat_i64(crate::core::general::circulation::steal::FINE_AMOUNT, ","), __xlate_pyformat_i64(crate::core::general::circulation::steal::TARGET_MIN_BALANCE, ",")))
+}
+
 pub fn _steal_rules_embed() -> __XlateEmbed {
     __XlateEmbed::new(
         Some("盗む のルール".to_string()),
-        Some(STEAL_RULES),
+        Some(__data_STEAL_RULES()),
         None,
         Some(CIRCULATION_COLOR),
         None,
@@ -2652,14 +2702,7 @@ pub async fn setup(bot: __XlateBot) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _LOTTERY_FOOTER = format!(
-            "チケットは1枚 {} AGO、1人{}枚まで。抽選は毎日{}:00 です。",
-            crate::core::game::lottery::TICKET_PRICE,
-            crate::core::game::lottery::MAX_TICKETS_PER_USER,
-            crate::core::game::lottery::DRAW_HOUR
-        );
         let mut _item_name = crate::core::general::economy_helpers::item_name;
-        let mut STEAL_RULES = format!("成功すると相手の残高の一部（最大 {} AGO）を盗めます。\n失敗すると相手に罰金 **{} AGO** を払います。残高 {} AGO 未満の相手は保護されて盗めません。\n狙えるのは同じサーバーのメンバーだけです。狙われた相手はしばらく保護されます。", __xlate_pyformat_i64(crate::core::general::circulation::steal::STEAL_MAX_AMOUNT, ","), __xlate_pyformat_i64(crate::core::general::circulation::steal::FINE_AMOUNT, ","), __xlate_pyformat_i64(crate::core::general::circulation::steal::TARGET_MIN_BALANCE, ","));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

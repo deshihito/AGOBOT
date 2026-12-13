@@ -8524,8 +8524,17 @@ impl JackpotCapTest {
         }
         __errs
     }
-    pub fn _store<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> MiningStore {
-        todo!("UNIMPLEMENTED: method `_store` has unannotated parameter `rng`")
+    pub fn _store(
+        &mut self,
+        tmp: String,
+        rng: _JackpotRng,
+    ) -> crate::core::game::mining::MiningStore {
+        crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining.json"),
+            rng,
+            20,
+            60.0,
+        )
     }
     pub fn test_jackpot_capped_at_absolute_limit(&mut self) {
         let __td_9 = __XlateTempDir::new(None, None, None, false, true);

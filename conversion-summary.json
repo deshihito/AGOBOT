@@ -2,15 +2,15 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "355647298b4b69028df7e7b2ad8c0352d57fe63e",
+ "engine_commit": "fb445c08c7da7f60c873b17cc16945138f510984",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 338338,
- "full": 305863,
- "partial": 17878,
- "converted_nodes": 323741,
- "unsupported": 14597,
- "node_coverage_percent": 95.69,
+ "total_nodes": 349347,
+ "full": 316441,
+ "partial": 18723,
+ "converted_nodes": 335164,
+ "unsupported": 14183,
+ "node_coverage_percent": 95.94,
  "dependencies": [
   "regex = \"1\"",
   "serde = { version = \"1.0\", features = [\"derive\"] }",
@@ -24,39 +24,39 @@
  "unsupported_by_node": [
   [
    "Call",
-   5659
-  ],
-  [
-   "Function",
-   2776
+   5582
   ],
   [
    "MethodCall",
-   2639
+   2732
+  ],
+  [
+   "Function",
+   2557
   ],
   [
    "Import",
-   1623
+   1379
   ],
   [
    "Class",
-   565
+   564
   ],
   [
    "Assign",
-   397
+   420
   ],
   [
    "With",
-   350
+   363
   ],
   [
    "Try",
-   149
+   134
   ],
   [
    "Slice",
-   94
+   92
   ],
   [
    "Decorator",
@@ -64,7 +64,7 @@
   ],
   [
    "AsyncWith",
-   59
+   60
   ],
   [
    "Attribute",
@@ -72,26 +72,22 @@
   ],
   [
    "Starred",
-   27
+   28
   ],
   [
    "JoinedStr",
-   23
-  ],
-  [
-   "Yield",
-   20
+   27
   ],
   [
    "Subscript",
-   13
+   24
+  ],
+  [
+   "Yield",
+   21
   ],
   [
    "BinOp",
-   12
-  ],
-  [
-   "AnnAssign",
    12
   ],
   [
@@ -99,12 +95,12 @@
    10
   ],
   [
-   "AsyncFor",
+   "AnnAssign",
    10
   ],
   [
-   "Global",
-   8
+   "AsyncFor",
+   10
   ],
   [
    "Stmt",
@@ -115,7 +111,15 @@
    6
   ],
   [
+   "Global",
+   6
+  ],
+  [
    "NamedExpr",
+   5
+  ],
+  [
+   "For",
    5
   ],
   [
@@ -124,10 +128,6 @@
   ],
   [
    "AugAssign",
-   4
-  ],
-  [
-   "For",
    4
   ],
   [
@@ -524,5 +524,127 @@
    "partial": 42,
    "unsupported": 60
   }
+ ],
+ "unsupported_top_reasons": [
+  [
+   "argument type cannot be proven for assertion comparison",
+   2295
+  ],
+  [
+   "keyword arguments are not supported",
+   543
+  ],
+  [
+   "method `get` has no rule",
+   233
+  ],
+  [
+   "isinstance target/class is not statically known",
+   216
+  ],
+  [
+   "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)",
+   172
+  ],
+  [
+   "unknown function `getattr` (no rule; not defined in this module)",
+   157
+  ],
+  [
+   "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)",
+   129
+  ],
+  [
+   "assignment target is unsupported",
+   120
+  ],
+  [
+   "method `assert_awaited_once` has no rule",
+   114
+  ],
+  [
+   "function `callback` has unannotated parameter(s): interaction",
+   99
+  ],
+  [
+   "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
+   90
+  ],
+  [
+   "import `numpy` has no Rust mapping",
+   83
+  ],
+  [
+   "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)",
+   79
+  ],
+  [
+   "assignment to discord UI .callback attribute is unsupported",
+   77
+  ],
+  [
+   "inheritance from discord.ui.View is not supported in v1",
+   77
+  ],
+  [
+   "assignment to discord UI ._value attribute is unsupported",
+   77
+  ],
+  [
+   "`with` context manager is unsupported",
+   74
+  ],
+  [
+   "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)",
+   70
+  ],
+  [
+   "default argument requires non-literal expression or unsupported parameter signature",
+   64
+  ],
+  [
+   "import `discord.ext` has no Rust mapping",
+   64
+  ],
+  [
+   "method `assert_not_awaited` has no rule",
+   64
+  ],
+  [
+   "statement AsyncWith is not supported in v1",
+   60
+  ],
+  [
+   "project import `core.vc.voice_session` has unresolved symbol(s): get_manager",
+   60
+  ],
+  [
+   "inheritance from discord.ui.Modal is not supported in v1",
+   59
+  ],
+  [
+   "inheritance from discord.ui.Select is not supported in v1",
+   56
+  ],
+  [
+   "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)",
+   55
+  ],
+  [
+   "import `discord.opus` has no Rust mapping",
+   53
+  ],
+  [
+   "import `discord` has no Rust mapping",
+   51
+  ],
+  [
+   "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported",
+   51
+  ],
+  [
+   "method `callback` has no rule",
+   50
+  ]
  ]
 }

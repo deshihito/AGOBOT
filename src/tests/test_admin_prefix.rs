@@ -5892,7 +5892,24 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `cogs.support` resolved via crate::
 
-// UNIMPLEMENTED: function `ctx` has unannotated parameter(s): author_id (tests/test_admin_prefix.py:21:0)
+pub fn ctx(author_id: i64) -> __XlateNamespace {
+    __XlateNamespace::new(vec![
+        (
+            "author".to_string(),
+            serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(author_id)).unwrap(),
+                )])),
+            )
+            .unwrap(),
+        ),
+        (
+            "send".to_string(),
+            serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+        ),
+    ])
+}
 
 pub struct AdminPrefixTest {
     pub __base: __XlateTestCase,

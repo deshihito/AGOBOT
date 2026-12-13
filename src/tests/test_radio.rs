@@ -152,8 +152,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -264,17 +264,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -425,12 +425,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -8463,7 +8463,7 @@ pub use crate::core::vc::radio::radio_settings;
 pub use crate::core::vc::radio::save_radio_settings;
 pub use crate::core::vc::radio::RadioCog;
 pub use crate::core::vc::radio::DEFAULT_STATION;
-// UNIMPLEMENTED: project import `core.vc.radio` has unresolved symbol(s): STATIONS, STATION_BY_ID, RadioPanelView (tests/test_radio.py:21:0)
+// UNIMPLEMENTED: project import `core.vc.radio` has unresolved symbol(s): RadioPanelView (tests/test_radio.py:21:0)
 
 pub use crate::core::vc::voice_session::VoiceSession;
 // UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceSessionManager (tests/test_radio.py:25:0)
@@ -8513,7 +8513,7 @@ impl StationListTest {
         __errs
     }
     pub fn test_ids_unique_and_default_exists(&mut self) {
-        let mut ids = STATIONS
+        let mut ids = crate::core::vc::radio::__data_STATIONS()
             .iter()
             .map(|s| ((*s).id).clone())
             .collect::<Vec<_>>();
@@ -8542,7 +8542,7 @@ impl StationListTest {
         __xlate_assert_in(
             __XlatePyVal::Str((DEFAULT_STATION).to_string()),
             __XlatePyVal::Dict(
-                (STATION_BY_ID)
+                (crate::core::vc::radio::__data_STATION_BY_ID())
                     .iter()
                     .map(|(__pyk_10, __pyv_11)| {
                         (__XlatePyVal::Str((__pyk_10).to_string()), {
@@ -8579,7 +8579,7 @@ impl StationListTest {
         );
     }
     pub fn test_urls_are_https_streams(&mut self) {
-        for station in STATIONS {
+        for station in crate::core::vc::radio::__data_STATIONS() {
             __xlate_assert_true(
                 __xlate_py_method(
                     __XlatePyVal::Str((station.url).to_string()),
@@ -9533,7 +9533,7 @@ impl PanelViewTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_eq(
             __XlatePyVal::Int(((select.options).len() as i64) as i128),
-            __XlatePyVal::Int(((STATIONS).len() as i64) as i128),
+            __XlatePyVal::Int(((crate::core::vc::radio::__data_STATIONS()).len() as i64) as i128),
             self.__base.long_message,
             None,
         );

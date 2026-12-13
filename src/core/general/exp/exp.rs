@@ -665,18 +665,26 @@ pub fn _merge_exp(mut dst: &Value, src: &Value) {
                 continue;
             }
             for (k, v) in u.as_object().unwrap().iter() {
-                if ("chat_exp".to_string(), "vc_exp".to_string()).contains(&k) {
+                if {
+                    let __in_lhs = k;
+                    let __in_t = ("chat_exp".to_string(), "vc_exp".to_string());
+                    __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs
+                } {
                     du[k] = serde_json::to_value(
                         &(std::cmp::max(_as_int(__get(&du, k), 0), _as_int(v, 0))),
                     )
                     .unwrap();
-                } else if (
-                    "last_chat_grant".to_string(),
-                    "vc_last_tick".to_string(),
-                    "vc_accum_sec".to_string(),
-                )
-                    .contains(&k)
-                {
+                } else if {
+                    let __in_lhs = k;
+                    let __in_t = (
+                        "last_chat_grant".to_string(),
+                        "vc_last_tick".to_string(),
+                        "vc_accum_sec".to_string(),
+                    );
+                    __in_t.0.as_str() == __in_lhs
+                        || __in_t.1.as_str() == __in_lhs
+                        || __in_t.2.as_str() == __in_lhs
+                } {
                     du[k] = serde_json::to_value(
                         &((_as_float(__get(&du, k), 0.0)).max(_as_float(v, 0.0))),
                     )

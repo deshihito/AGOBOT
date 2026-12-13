@@ -2321,6 +2321,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -2671,6 +2674,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -8491,7 +8524,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // project import `cogs` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): WorkshopCog (tests/test_workshop.py:27:0)
+pub use crate::core::general::workshop::cog::WorkshopCog;
 
 pub fn __data_T0() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
@@ -8652,7 +8685,7 @@ impl TierDefinitionTest {
                     __xlate_py_from_json((tier)),
                     __XlatePyVal::Str(("rare_item").to_string()),
                 ),
-                __xlate_py_from_json(&(items.ITEM_DEFS)),
+                __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                 self.__base.long_message,
                 Some(format!("{}", tier_id)),
             );
@@ -9250,8 +9283,16 @@ impl StreakTest {
         }
         __errs
     }
-    pub fn _claim_next_day<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
-        todo!("UNIMPLEMENTED: method `_claim_next_day` has unannotated parameter `store`")
+    pub fn _claim_next_day(
+        &mut self,
+        store: crate::core::general::workshop::workshop::WorkshopStore,
+        day_offset: i64,
+    ) -> Value {
+        store.claim_production(
+            "1".to_string(),
+            Some(((__data_T0()) + (__XlateTimedelta::from_parts(day_offset, 0, 0, 0, 0, 0, 0)))),
+            1.0,
+        )
     }
     pub fn test_streak_increments_caps_and_resets(&mut self) {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
@@ -9409,7 +9450,7 @@ impl StreakTest {
             self.__base.long_message,
             None,
         );
-        let mut total_items = todo!("UNIMPLEMENTED: tuple subscript with a non-literal index over mixed element types is unsupported").values().into_iter().sum::<i64>();
+        let mut total_items = result["items"].values().into_iter().sum::<i64>();
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
@@ -9988,7 +10029,7 @@ impl DurabilityTest {
                 ),
                 1.0,
             );
-            settled += todo!("UNIMPLEMENTED: tuple subscript with a non-literal index over mixed element types is unsupported");
+            settled += result["cycles"];
             if !(!(store.machines("1".to_string())).is_empty()) {
                 break;
             }
@@ -10145,7 +10186,7 @@ impl DurabilityTest {
                 Some(((__data_T0()) + (__XlateTimedelta::from_parts(day, 0, 0, 0, 0, 4, 0)))),
                 1.0,
             );
-            total_cycles += todo!("UNIMPLEMENTED: tuple subscript with a non-literal index over mixed element types is unsupported");
+            total_cycles += result["cycles"];
         }
         if !(result.is_some()) {
             __xlate_raise("AssertionError", String::new());
@@ -10774,7 +10815,7 @@ impl BuyMachineFlowTest {
         tmp: String,
         balances: HashMap<String, i64>,
     ) -> (
-        crate::cogs::general::WorkshopCog,
+        crate::core::general::workshop::cog::WorkshopCog,
         _FakeWallet,
         crate::core::general::workshop::workshop::WorkshopStore,
     ) {
@@ -10789,7 +10830,7 @@ impl BuyMachineFlowTest {
             .into_iter()
             .collect(),
         ));
-        let mut cog = WorkshopCog::new(bot, ws_store, item_store);
+        let mut cog = WorkshopCog::new(bot, Some(ws_store), Some(item_store));
         (cog, wallet, ws_store)
     }
     pub fn test_buy_moves_coins_and_adds_machine(&mut self) {

@@ -12,54 +12,5 @@
    "rule": "py-fn-def",
    "reason": "function `ensure_model` has unannotated parameter(s): holder, model_cls"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/vosk_model.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/vosk_model.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/vosk_model.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/vosk_model.py:12:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/vosk_model.py:14:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `MODEL_MISSING_MESSAGE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/vosk_model.py:17:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `VOSK_MISSING_MESSAGE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/vosk_model.py:18:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `MODEL_LOAD_FAILED_MESSAGE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

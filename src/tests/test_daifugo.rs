@@ -5850,7 +5850,8 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `game_fakes` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): DaifugoGame, label (tests/test_daifugo.py:10:0)
+pub use crate::core::game::daifugo::cog::DaifugoGame;
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): label (tests/test_daifugo.py:10:0)
 
 pub use crate::core::game::daifugo::cog::card_label;
 pub use crate::core::game::daifugo::cog::JOKER;
@@ -5897,7 +5898,11 @@ impl DaifugoRulesTest {
         __errs
     }
     pub fn test_eight_cut_clears_table_and_lead_returns_to_player(&mut self) {
-        let mut game = DaifugoGame(10, 20, 1);
+        let mut game = DaifugoGame::new(
+            serde_json::to_value(&(10)).unwrap(),
+            serde_json::to_value(&(20)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+        );
         game.players = HashMap::from([
             (1, __XlateObject::new()),
             (2, __XlateObject::new()),
@@ -6010,8 +6015,36 @@ impl DaifugoAutoEndTest {
         }
         __errs
     }
-    pub fn game<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `game` has unannotated parameter `hands`")
+    pub fn game(
+        &mut self,
+        hands: HashMap<i64, Vec<String>>,
+        turn: i64,
+    ) -> crate::core::game::daifugo::cog::DaifugoGame {
+        let mut g = DaifugoGame::new(
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(2)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+        );
+        g.players = (hands)
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
+            .into_iter()
+            .map(|u| (u, ()))
+            .collect::<std::collections::HashMap<_, _>>();
+        g.hands = hands
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (u, h) = __comp_item.clone();
+                Some((u, h.iter().cloned().collect::<Vec<_>>()))
+            })
+            .collect::<std::collections::HashMap<_, _>>();
+        g.phase = "playing".to_string();
+        g.turn = Some(serde_json::to_value(&(turn)).unwrap());
+        g
     }
     pub fn test_all_humans_pass_twice_auto_ends(&mut self) {
         let mut g = self.game(
@@ -6284,8 +6317,34 @@ impl DaifugoRuleOptionsTest {
         }
         __errs
     }
-    pub fn game<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `game` has unannotated parameter `hands`")
+    pub fn game(
+        &mut self,
+        hands: HashMap<i64, Vec<String>>,
+    ) -> crate::core::game::daifugo::cog::DaifugoGame {
+        let mut g = DaifugoGame::new(
+            serde_json::to_value(&(1)).unwrap(),
+            serde_json::to_value(&(2)).unwrap(),
+            serde_json::to_value(&(1)).unwrap(),
+        );
+        g.players = (hands)
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
+            .into_iter()
+            .map(|u| (u, ()))
+            .collect::<std::collections::HashMap<_, _>>();
+        g.hands = hands
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (u, h) = __comp_item.clone();
+                Some((u, h.iter().cloned().collect::<Vec<_>>()))
+            })
+            .collect::<std::collections::HashMap<_, _>>();
+        g.phase = "playing".to_string();
+        g
     }
     pub fn test_eight_cut_disabled_keeps_table(&mut self) {
         let mut g = self.game(HashMap::from([

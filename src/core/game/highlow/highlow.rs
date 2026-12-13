@@ -1841,7 +1841,10 @@ pub fn rank_label(rank: i64) -> String {
     .unwrap_or(format!("{}", rank))
 }
 
-// UNIMPLEMENTED: function `card_label` has unannotated parameter(s): card (core/game/highlow/highlow.py:22:0)
+pub fn card_label(card: Option<Value>) -> String {
+    let (mut rank, mut suit) = card;
+    format!("{}{}", suit, rank_label(rank))
+}
 
 pub fn new_deck(rng: __XlateRandom) -> Vec<Value> {
     let mut deck = {

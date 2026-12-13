@@ -277,9 +277,9 @@ impl __XlateLogger {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/rec/restore.py:9:0)
+// import wave (unused stdlib erased)
 
-// UNIMPLEMENTED: import `ctypes.util` has no Rust mapping (core/vc/rec/restore.py:10:0)
+// import ctypes.util (unused stdlib erased)
 
 // import math (mapped)
 
@@ -307,7 +307,6 @@ pub use crate::core::vc::voice_session::VoiceBusy;
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 pub use crate::core::support::messages::voice_connection_failed;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/rec/restore.py:23:0)
 
 pub use crate::core::support::emojis::CLOCK;
 pub use crate::core::support::emojis::FAILED;

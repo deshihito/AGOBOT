@@ -5944,9 +5944,9 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import zipfile (mapped)
 
+pub use crate::core::general::ai::ai_input::build_user_content;
 pub use crate::core::general::ai::ai_input::has_image_attachment;
 pub use crate::core::general::ai::ai_input::AttachmentInputError;
-// UNIMPLEMENTED: project import `core.general.ai.ai_input` has unresolved symbol(s): build_user_content (tests/test_ai_input.py:5:0)
 
 pub use crate::core::general::ai::ai_provider_router::supports_images;
 
@@ -6115,7 +6115,7 @@ impl AiInputTest {
             )
             .unwrap(),
         );
-        let mut content = (build_user_content("これ何？", vec![image], true)).await;
+        let mut content = (build_user_content("これ何？".to_string(), vec![image], true)).await;
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(content)),
@@ -6180,7 +6180,7 @@ impl AiInputTest {
             None,
         );
         let __ut_res_0 = __xlate_catch_future(async {
-            (build_user_content("説明して", vec![image], false)).await;
+            (build_user_content("説明して".to_string(), vec![image], false)).await;
         })
         .await;
         let _ = __xlate_check_raises(
@@ -6198,7 +6198,7 @@ impl AiInputTest {
             serde_json::to_value(&("text/markdown")).unwrap(),
             serde_json::to_value(&("内容です".as_bytes().to_vec())).unwrap(),
         );
-        let mut content = (build_user_content("要約", vec![text_file], false)).await;
+        let mut content = (build_user_content("要約".to_string(), vec![text_file], false)).await;
         __xlate_assert_in(
             __XlatePyVal::Str(("【添付ファイル: notes.md】\n内容です").to_string()),
             __xlate_py_from_json(&(content)),
@@ -6215,7 +6215,7 @@ impl AiInputTest {
             serde_json::Value::Null,
             serde_json::to_value(&(buffer.getvalue())).unwrap(),
         );
-        let mut content = (build_user_content("要約", vec![attachment], false)).await;
+        let mut content = (build_user_content("要約".to_string(), vec![attachment], false)).await;
         __xlate_assert_in(
             __XlatePyVal::Str(("【添付ファイル: report.docx】\n文書の内容").to_string()),
             __xlate_py_from_json(&(content)),
@@ -6230,7 +6230,7 @@ impl AiInputTest {
             serde_json::to_value(&(vec![122u8, 105u8, 112u8])).unwrap(),
         );
         let __ut_res_1 = __xlate_catch_future(async {
-            (build_user_content("見て", vec![attachment], false)).await;
+            (build_user_content("見て".to_string(), vec![attachment], false)).await;
         })
         .await;
         let _ = __xlate_check_raises(

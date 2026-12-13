@@ -235,7 +235,7 @@ impl __XlateLogger {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/transcription/common.py:4:0)
+// import functools (unused stdlib erased)
 
 // import io (mapped)
 
@@ -247,7 +247,7 @@ impl __XlateLogger {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/transcription/common.py:10:0)
+// import wave (unused stdlib erased)
 
 // import collections (mapped)
 

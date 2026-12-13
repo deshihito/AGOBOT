@@ -842,6 +842,21 @@ fn __truthy(v: &serde_json::Value) -> bool {
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1020,6 +1035,15 @@ fn __xlate_parse_int(s: &str) -> i64 {
     match s.trim().parse::<i64>() {
         Ok(v) => v,
         Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
     }
 }
 struct __XlateMt19937 {
@@ -1608,8 +1632,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1720,17 +1744,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1881,12 +1905,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -2303,6 +2327,111 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
+    // Python round(): ties to even on the exact binary value.
+    match __ndigits {
+        None => {
+            let __f = __v.floor();
+            let __diff = __v - __f;
+            if __diff < 0.5 {
+                __f
+            } else if __diff > 0.5 {
+                __f + 1.0
+            } else if (__f % 2.0).abs() == 0.0 {
+                __f
+            } else {
+                __f + 1.0
+            }
+        }
+        Some(__n) => {
+            let __p = 10f64.powi(__n as i32);
+            __xlate_round_f64(__v * __p, None) / __p
+        }
+    }
+}
+fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
+    if __b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let __q = __floordiv(__a, __b);
+    (__q, __a - __q * __b)
+}
+fn __xlate_ord(__s: &str) -> i64 {
+    let mut __chars = __s.chars();
+    match (__chars.next(), __chars.next()) {
+        (Some(__c), None) => __c as i64,
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
+        ),
+    }
+}
+fn __xlate_chr(__n: i64) -> String {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
+        Some(__c) => __c.to_string(),
+        None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
+    }
 }
 
 // ===== discord.py UI runtime (2.7.1 payload semantics) =====
@@ -4744,9 +4873,11 @@ impl EscrowLedger {
                             if !(entry.is_object()) {
                                 continue;
                             }
-                            let mut wager =
-                                (__get_or(&entry, "wager", serde_json::to_value(&(0)).unwrap())
-                                    as i64);
+                            let mut wager = __xlate_val_to_i64(&__get_or(
+                                &entry,
+                                "wager",
+                                serde_json::to_value(&(0)).unwrap(),
+                            ));
                             let mut users = {
                                 let __v =
                                     (__get_or(&entry, "users", serde_json::Value::Array(vec![])));
@@ -4764,8 +4895,8 @@ impl EscrowLedger {
                                 }
                                 __items.into_iter()
                             }
-                            .filter(|u| (u as i64) > 0)
-                            .map(|u| (u as i64))
+                            .filter(|u| __xlate_val_to_i64(&u) > 0)
+                            .map(|u| __xlate_val_to_i64(&u))
                             .collect::<Vec<_>>();
                             if __truthy(
                                 &({
@@ -4783,12 +4914,11 @@ impl EscrowLedger {
                                             (
                                                 ("guild_id").to_string(),
                                                 serde_json::to_value(
-                                                    &(__get_or(
+                                                    &(__xlate_val_to_i64(&__get_or(
                                                         &entry,
                                                         "guild_id",
                                                         serde_json::to_value(&(0)).unwrap(),
-                                                    )
-                                                        as i64),
+                                                    ))),
                                                 )
                                                 .unwrap(),
                                             ),
@@ -5439,12 +5569,105 @@ impl Janken {
             }
             debited.push(uid.clone());
             self.escrow_ledger
-                .record(g.channel_id, g.guild_id, g.wager, uid);
+                .record(g.channel_id, g.guild_id, g.wager, &(uid));
         }
         g.escrow = debited.clone();
         true
     }
-    // UNIMPLEMENTED: function `_pay_winners` has unannotated parameter(s): g, winners (core/game/janken/cog.py:368:4)
+    pub async fn _pay_winners(&self, mut g: JankenGame, winners: Vec<Value>) {
+        if !(!(g.escrow).is_empty()) {
+            return;
+        }
+        let mut wallet = self._wallet();
+        if wallet.is_none() {
+            return;
+        }
+        let mut prize = ((g.escrow).len() as i64) * g.wager;
+        let mut recipients = winners
+            .iter()
+            .filter(|uid| {
+                __xlate_value_compare("in", &(**uid), &serde_json::to_value(&(g.escrow)).unwrap())
+            })
+            .map(|uid| (*uid).clone())
+            .collect::<Vec<_>>();
+        if !(!(recipients).is_empty()) {
+            recipients = g.escrow;
+        }
+        let (mut each, mut remainder) = __xlate_divmod_i64(prize, ((recipients).len() as i64));
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_16: Option<()> = None;
+            let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
+                for (index, uid) in recipients
+                    .iter()
+                    .cloned()
+                    .enumerate()
+                    .map(|(__i, __x)| (__i as i64 + 0, __x))
+                {
+                    (wallet.clone().unwrap()._change_balance(
+                        __str_of(&uid),
+                        each + (if index < remainder { 1 } else { 0 }),
+                    ))
+                    .await;
+                }
+                None
+            })())
+            .await;
+            match __try_res_15 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_16 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_18 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().critical(&format!(
+                                        "janken: 精算に失敗しました。台帳に残します channel={}",
+                                        g.channel_id
+                                    ));
+                                    __data_logger().exception(&format!("{}", "janken: 精算の例外"));
+                                    return Some(());
+                                    None
+                                }),
+                            );
+                            match __h_res_18 {
+                                Ok(__hr) => {
+                                    __try_ret_16 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_17 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_17 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_17 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_17 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_16 {
+                return;
+            }
+        }
+        g.escrow = {
+            let __src: Vec<String> = (vec![]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        };
+        self.escrow_ledger.clear_channel(g.channel_id);
+    }
     pub async fn _refund_orphaned(&self) {
         if self._refunded {
             return;
@@ -5496,23 +5719,23 @@ impl Janken {
             } {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_17: Option<()> = None;
-                    let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-                    let mut __try_jump_15: u8 = 0;
-                    let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
+                    let mut __try_ret_21: Option<()> = None;
+                    let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+                    let mut __try_jump_19: u8 = 0;
+                    let __try_res_20 = __xlate_catch_future((async || -> Option<()> {
                         let mut result = (wallet.clone().unwrap()._change_balance(__str_of(&uid), (entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone())).await;
                         if result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
                             __data_logger().critical(&format!("janken: 未精算の預かり金の返金に失敗しました。手動対応が必要です user={} amount={}", uid, (entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone()));
-                            { __try_jump_15 = 2; return None; }
+                            { __try_jump_19 = 2; return None; }
                         }
                         self.escrow_ledger.remove_user(channel_id, uid);
                         __data_logger().info(&format!("janken: 未精算の預かり金を返金しました user={} amount={}", uid, (entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone()));
                         None
                     })()).await;
-                    match __try_res_16 {
+                    match __try_res_20 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_17 = __r;
+                                __try_ret_21 = __r;
                             } else {
                             }
                         }
@@ -5520,7 +5743,7 @@ impl Janken {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_19 = std::panic::catch_unwind(
+                                    let __h_res_23 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<()> {
                                             __data_logger().exception(&format!(
                                                 "janken: 未精算の預かり金の返金で例外 user={}",
@@ -5529,31 +5752,31 @@ impl Janken {
                                             None
                                         }),
                                     );
-                                    match __h_res_19 {
+                                    match __h_res_23 {
                                         Ok(__hr) => {
-                                            __try_ret_17 = __hr;
+                                            __try_ret_21 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_18 = Some(__hp);
+                                            __try_pend_22 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_18 = Some(__payload);
+                                    __try_pend_22 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_18 = Some(__payload);
+                                __try_pend_22 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_18 {
+                    if let Some(__p) = __try_pend_22 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_17 {
+                    if let Some(__v) = __try_ret_21 {
                         return;
                     }
-                    if __try_jump_15 == 1 {
+                    if __try_jump_19 == 1 {
                         break;
-                    } else if __try_jump_15 == 2 {
+                    } else if __try_jump_19 == 2 {
                         continue;
                     }
                 }

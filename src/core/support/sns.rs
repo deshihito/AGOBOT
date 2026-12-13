@@ -1107,9 +1107,18 @@ fn __xlate_parse_int(s: &str) -> i64 {
         Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
     }
 }
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1220,17 +1229,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1381,12 +1390,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -1426,6 +1435,668 @@ impl __XlateSelectOption {
         }
         serde_json::Value::Object(m)
     }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateTimedelta {
+    total_us: i128,
+}
+impl __XlateTimedelta {
+    fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
+        Self {
+            total_us: (days as i128) * 86_400_000_000
+                + (seconds as i128) * 1_000_000
+                + (microseconds as i128),
+        }
+    }
+    fn from_parts(
+        days: i64,
+        seconds: i64,
+        microseconds: i64,
+        milliseconds: i64,
+        minutes: i64,
+        hours: i64,
+        weeks: i64,
+    ) -> Self {
+        Self {
+            total_us: (weeks as i128) * 604_800_000_000
+                + (days as i128) * 86_400_000_000
+                + (hours as i128) * 3_600_000_000
+                + (minutes as i128) * 60_000_000
+                + (seconds as i128) * 1_000_000
+                + (milliseconds as i128) * 1_000
+                + (microseconds as i128),
+        }
+    }
+    fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
+    }
+    fn total_seconds(&self) -> f64 {
+        (self.total_us as f64) / 1_000_000.0
+    }
+    fn days(&self) -> i64 {
+        self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
+    }
+}
+impl std::ops::Add for __XlateTimedelta {
+    type Output = Self;
+    fn add(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us + rhs.total_us,
+        }
+    }
+}
+impl std::ops::Sub for __XlateTimedelta {
+    type Output = Self;
+    fn sub(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us - rhs.total_us,
+        }
+    }
+}
+impl std::ops::Neg for __XlateTimedelta {
+    type Output = Self;
+    fn neg(self) -> Self {
+        Self {
+            total_us: -self.total_us,
+        }
+    }
+}
+impl std::fmt::Display for __XlateTimedelta {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let d = self.total_us.div_euclid(86_400_000_000);
+        let rem = self.total_us.rem_euclid(86_400_000_000);
+        let secs = rem / 1_000_000;
+        let us = rem % 1_000_000;
+        let hh = secs / 3600;
+        let mm = (secs % 3600) / 60;
+        let ss = secs % 60;
+        if d != 0 {
+            let unit = if d == 1 || d == -1 { "day" } else { "days" };
+            if us != 0 {
+                write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us)
+            } else {
+                write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss)
+            }
+        } else if us != 0 {
+            write!(f, "{}:{:02}:{:02}.{:06}", hh, mm, ss, us)
+        } else {
+            write!(f, "{}:{:02}:{:02}", hh, mm, ss)
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateDate {
+    year: i64,
+    month: i64,
+    day: i64,
+}
+impl __XlateDate {
+    fn new(year: i64, month: i64, day: i64) -> Self {
+        if year < 1 || year > 9999 || month < 1 || month > 12 {
+            __xlate_raise("ValueError", "date out of range".to_string());
+        }
+        let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        let dim = match month {
+            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+            4 | 6 | 9 | 11 => 30,
+            2 => {
+                if leap {
+                    29
+                } else {
+                    28
+                }
+            }
+            _ => 0,
+        };
+        if day < 1 || day > dim {
+            __xlate_raise("ValueError", "day is out of range for month".to_string());
+        }
+        Self { year, month, day }
+    }
+    fn isoformat(&self) -> String {
+        format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
+    fn to_ordinal(&self) -> i64 {
+        let y = self.year - if self.month <= 2 { 1 } else { 0 };
+        let era = y.div_euclid(400);
+        let yoe = y - era * 400;
+        let doy = (153 * (self.month + if self.month > 2 { -3 } else { 9 }) + 2) / 5 + self.day - 1;
+        let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        era * 146097 + doe - 305
+    }
+    fn from_ordinal(ord: i64) -> Self {
+        if ord < 1 || ord > 3652059 {
+            __xlate_raise("OverflowError", "date value out of range".to_string());
+        }
+        let z = ord + 305;
+        let era = z.div_euclid(146097);
+        let doe = z - era * 146097;
+        let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+        let y = yoe + era * 400;
+        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        let mp = (5 * doy + 2) / 153;
+        let d = doy - (153 * mp + 2) / 5 + 1;
+        let m = mp + if mp < 10 { 3 } else { -9 };
+        let y = y + if m <= 2 { 1 } else { 0 };
+        Self {
+            year: y,
+            month: m,
+            day: d,
+        }
+    }
+}
+impl std::ops::Sub<__XlateDate> for __XlateDate {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta {
+        __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0)
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for __XlateDate {
+    type Output = __XlateDate;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() + rhs.days())
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
+    type Output = __XlateDate;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() - rhs.days())
+    }
+}
+impl std::fmt::Display for __XlateDate {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateTimezone {
+    offset_min: i64,
+}
+impl __XlateTimezone {
+    fn utc() -> Self {
+        Self { offset_min: 0 }
+    }
+    fn from_timedelta(td: __XlateTimedelta) -> Self {
+        let mins = (td.total_us / 60_000_000) as i64;
+        if mins <= -1440 || mins >= 1440 {
+            __xlate_raise("ValueError", "offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24)".to_string());
+        }
+        Self { offset_min: mins }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateDatetime {
+    date: __XlateDate,
+    hour: i64,
+    minute: i64,
+    second: i64,
+    microsecond: i64,
+    offset_min: Option<i64>,
+}
+impl __XlateDatetime {
+    fn new(
+        year: i64,
+        month: i64,
+        day: i64,
+        hour: i64,
+        minute: i64,
+        second: i64,
+        microsecond: i64,
+        tz: Option<__XlateTimezone>,
+    ) -> Self {
+        if !(0..24).contains(&hour)
+            || !(0..60).contains(&minute)
+            || !(0..60).contains(&second)
+            || !(0..1_000_000).contains(&microsecond)
+        {
+            __xlate_raise("ValueError", "datetime component out of range".to_string());
+        }
+        Self {
+            date: __XlateDate::new(year, month, day),
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min: tz.map(|t| t.offset_min),
+        }
+    }
+    fn isoformat(&self) -> String {
+        let base = format!(
+            "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
+            self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
+        );
+        let base = if self.microsecond != 0 {
+            format!("{}.{:06}", base, self.microsecond)
+        } else {
+            base
+        };
+        match self.offset_min {
+            Some(off) => {
+                let sign = if off < 0 { '-' } else { '+' };
+                let a = off.abs();
+                format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
+            }
+            None => base,
+        }
+    }
+    fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
+        let time = match timespec {
+            "hours" => format!("{:02}", self.hour),
+
+            "minutes" => format!("{:02}:{:02}", self.hour, self.minute),
+
+            "seconds" => format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second),
+
+            "milliseconds" => format!(
+                "{:02}:{:02}:{:02}.{:03}",
+                self.hour,
+                self.minute,
+                self.second,
+                self.microsecond / 1000
+            ),
+
+            "microseconds" => format!(
+                "{:02}:{:02}:{:02}.{:06}",
+                self.hour, self.minute, self.second, self.microsecond
+            ),
+
+            "auto" => {
+                if self.microsecond != 0 {
+                    format!(
+                        "{:02}:{:02}:{:02}.{:06}",
+                        self.hour, self.minute, self.second, self.microsecond
+                    )
+                } else {
+                    format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second)
+                }
+            }
+
+            _ => __xlate_raise(
+                "ValueError",
+                format!("Unknown timespec value: {}", timespec),
+            ),
+        };
+
+        let base = format!(
+            "{:04}-{:02}-{:02}{}{}",
+            self.date.year, self.date.month, self.date.day, sep, time
+        );
+
+        match self.offset_min {
+            Some(off) => {
+                let sign = if off < 0 { '-' } else { '+' };
+
+                let a = off.abs();
+
+                format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
+            }
+
+            None => base,
+        }
+    }
+
+    fn date(&self) -> __XlateDate {
+        self.date
+    }
+    fn timestamp(&self) -> f64 {
+        let days = self.date.to_ordinal() - 719163;
+        let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
+        let off = self.offset_min.unwrap_or(0) * 60;
+        (secs - off) as f64 + (self.microsecond as f64) / 1_000_000.0
+    }
+    fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
+        let off = tz.map(|t| t.offset_min).unwrap_or(0);
+        let total = ts + (off * 60) as f64;
+        let days = total.div_euclid(86400.0) as i64;
+        let rem = total.rem_euclid(86400.0);
+        let date = __XlateDate::from_ordinal(days + 719163);
+        let hour = (rem / 3600.0) as i64;
+        let minute = ((rem % 3600.0) / 60.0) as i64;
+        let second = (rem % 60.0) as i64;
+        let microsecond = ((rem.fract()) * 1_000_000.0).round() as i64 % 1_000_000;
+        Self {
+            date,
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min: tz.map(|t| t.offset_min),
+        }
+    }
+    fn now(tz: Option<__XlateTimezone>) -> Self {
+        let ts = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs_f64())
+            .unwrap_or(0.0);
+        Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
+    }
+    fn fromisoformat(s: &str) -> Self {
+        let bad =
+            || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
+        let t = s.trim();
+        let (date_part, rest) = match t.split_once(|c| c == 'T' || c == ' ') {
+            Some((d, r)) => (d, Some(r)),
+            None => (t, None),
+        };
+        let dp: Vec<&str> = date_part.split('-').collect();
+        if dp.len() != 3 {
+            bad();
+        }
+        let year: i64 = dp[0].parse().unwrap_or_else(|_| bad());
+        let month: i64 = dp[1].parse().unwrap_or_else(|_| bad());
+        let day: i64 = dp[2].parse().unwrap_or_else(|_| bad());
+        let (mut hour, mut minute, mut second, mut microsecond) = (0i64, 0i64, 0i64, 0i64);
+        let mut offset_min: Option<i64> = None;
+        if let Some(rest) = rest {
+            let mut time_part = rest;
+            if let Some(stripped) = time_part.strip_suffix('Z') {
+                offset_min = Some(0);
+                time_part = stripped;
+            } else if let Some(pos) = time_part.rfind(|c| c == '+' || c == '-') {
+                if pos > 0 {
+                    let (tp, off) = time_part.split_at(pos);
+                    let sign = if off.starts_with('-') { -1 } else { 1 };
+                    let off = &off[1..];
+                    let parts: Vec<&str> = off.split(':').collect();
+                    let oh: i64 = parts[0].parse().unwrap_or_else(|_| bad());
+                    let om: i64 = if parts.len() > 1 {
+                        parts[1].parse().unwrap_or_else(|_| bad())
+                    } else {
+                        0
+                    };
+                    offset_min = Some(sign * (oh * 60 + om));
+                    time_part = tp;
+                }
+            }
+            let tp: Vec<&str> = time_part.split(':').collect();
+            if tp.len() < 2 || tp.len() > 3 {
+                bad();
+            }
+            hour = tp[0].parse().unwrap_or_else(|_| bad());
+            minute = tp[1].parse().unwrap_or_else(|_| bad());
+            if tp.len() == 3 {
+                let (sec, frac) = match tp[2].split_once('.') {
+                    Some((a, b)) => (a, Some(b)),
+                    None => (tp[2], None),
+                };
+                second = sec.parse().unwrap_or_else(|_| bad());
+                if let Some(frac) = frac {
+                    let mut f = frac.to_string();
+                    while f.len() < 6 {
+                        f.push('0');
+                    }
+                    microsecond = f[..6].parse().unwrap_or_else(|_| bad());
+                }
+            }
+        }
+        Self {
+            date: __XlateDate::new(year, month, day),
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min,
+        }
+    }
+    fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
+        let mut out = *self;
+        out.offset_min = tz.map(|t| t.offset_min);
+        out
+    }
+    fn astimezone(&self, tz: __XlateTimezone) -> Self {
+        let ts = self.timestamp();
+        Self::from_timestamp(ts, Some(tz))
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        let mut out = String::new();
+        let mut chars = fmt.chars();
+        while let Some(c) = chars.next() {
+            if c != '%' {
+                out.push(c);
+                continue;
+            }
+            match chars.next() {
+                Some('Y') => out.push_str(&format!("{:04}", self.date.year)),
+                Some('m') => out.push_str(&format!("{:02}", self.date.month)),
+                Some('d') => out.push_str(&format!("{:02}", self.date.day)),
+                Some('H') => out.push_str(&format!("{:02}", self.hour)),
+                Some('M') => out.push_str(&format!("{:02}", self.minute)),
+                Some('S') => out.push_str(&format!("{:02}", self.second)),
+                Some('f') => out.push_str(&format!("{:06}", self.microsecond)),
+                Some('z') => {
+                    if let Some(off) = self.offset_min {
+                        let sign = if off < 0 { '-' } else { '+' };
+                        let a = off.abs();
+                        out.push_str(&format!("{}{:02}{:02}", sign, a / 60, a % 60));
+                    }
+                }
+                Some('%') => out.push('%'),
+                Some(other) => {
+                    out.push('%');
+                    out.push(other);
+                }
+                None => out.push('%'),
+            }
+        }
+        out
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for __XlateDatetime {
+    type Output = Self;
+    fn add(self, rhs: __XlateTimedelta) -> Self {
+        let ts = self.timestamp() + rhs.total_seconds();
+        Self::from_timestamp(
+            ts,
+            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
+        )
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for __XlateDatetime {
+    type Output = Self;
+    fn sub(self, rhs: __XlateTimedelta) -> Self {
+        let ts = self.timestamp() - rhs.total_seconds();
+        Self::from_timestamp(
+            ts,
+            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
+        )
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
+        __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
+    }
+}
+impl std::fmt::Display for __XlateDatetime {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.isoformat().replace('T', " "))
+    }
+}
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
 }
 fn __xlate_bytes_hex(__b: &[u8]) -> String {
     __b.iter().map(|__c| format!("{:02x}", __c)).collect()
@@ -1761,6 +2432,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -3781,7 +4502,8 @@ impl std::fmt::Display for __XlateModal {
 
 pub use crate::core::support::common::*;
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): _html, _support_int (core/support/sns.py:6:0)
+pub use crate::core::support::common::_support_int;
+// UNIMPLEMENTED: project import `common` has unresolved symbol(s): _html (core/support/sns.py:6:0)
 
 pub use crate::core::support::emojis::FAILED;
 
@@ -3804,14 +4526,14 @@ pub fn _sns_env_int(name: String, default: i64, minimum: i64) -> i64 {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                 return Some(std::cmp::max(
                     minimum,
-                    ({
+                    __xlate_val_to_i64(&{
                         let __v = (std::env::var(&name).unwrap_or_else(|_| "".to_string())).clone();
                         if !(__v).is_empty() {
                             serde_json::to_value(&(__v)).unwrap()
                         } else {
                             serde_json::to_value(&(default)).unwrap()
                         }
-                    } as i64),
+                    }),
                 ));
                 None
             }));
@@ -3999,11 +4721,368 @@ pub fn parse_github_repo(raw: String) -> String {
     format!("{}/{}", owner, repo)
 }
 
-// UNIMPLEMENTED: function `github_items_from_pulls` has unannotated parameter(s): pulls (core/support/sns.py:85:0)
+pub fn github_items_from_pulls(pulls: &Value, full_name: String) -> Vec<Value> {
+    let mut items: Vec<Value> = Vec::<serde_json::Value>::new();
+    for pr in {
+        let __v = (if (pulls.is_array()) {
+            pulls.as_array().unwrap().clone()
+        } else {
+            {
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        if !(pr.is_object()) {
+            continue;
+        }
+        let mut number = __get(&pr, "number");
+        if !(number.is_boolean() || number.is_i64() || number.is_u64())
+            || ({
+                let _ = &{
+                    let __v = &(number);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                };
+                false
+            })
+        {
+            continue;
+        }
+        let mut published = __get(&pr, "created_at");
+        items.push(SnsItem::new(
+            format!("gh:pr:{}", {
+                let __v = &(number);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            }),
+            format!(
+                "新しいPR #{}: {}",
+                {
+                    let __v = &(number);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                },
+                __str_of(&{
+                    let __v = (__get(&pr, "title")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("").to_string())
+                    }
+                })
+                .trim()
+                .to_string()
+            ),
+            __str_of(&{
+                let __v = (__get(&pr, "html_url")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::to_value(
+                        &(format!("https://github.com/{}/pull/{}", full_name, {
+                            let __v = &(number);
+                            if let Some(__b) = __v.as_bool() {
+                                __b as i64
+                            } else {
+                                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                            }
+                        })),
+                    )
+                    .unwrap()
+                }
+            }),
+            full_name,
+            (if (published.is_string()) {
+                Some(published.as_str().unwrap().to_string())
+            } else {
+                {
+                    let _ = (());
+                    None
+                }
+            })
+            .map(|__x| __str_of(&(__x))),
+            { None },
+            false,
+            { None },
+            { None },
+            { None },
+            (),
+        ));
+    }
+    items
+}
 
-// UNIMPLEMENTED: function `github_items_from_issues` has unannotated parameter(s): issues (core/support/sns.py:105:0)
+pub fn github_items_from_issues(issues: &Value, full_name: String) -> Vec<Value> {
+    let mut items: Vec<Value> = Vec::<serde_json::Value>::new();
+    for issue in {
+        let __v = (if (issues.is_array()) {
+            issues.as_array().unwrap().clone()
+        } else {
+            {
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        if !(issue.is_object())
+            || __xlate_value_compare(
+                "in",
+                &serde_json::to_value(&("pull_request")).unwrap(),
+                &issue,
+            )
+        {
+            continue;
+        }
+        let mut number = __get(&issue, "number");
+        if !(number.is_boolean() || number.is_i64() || number.is_u64())
+            || ({
+                let _ = &{
+                    let __v = &(number);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                };
+                false
+            })
+        {
+            continue;
+        }
+        let mut published = __get(&issue, "created_at");
+        items.push(SnsItem::new(
+            format!("gh:issue:{}", {
+                let __v = &(number);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            }),
+            format!(
+                "新しいIssue #{}: {}",
+                {
+                    let __v = &(number);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                },
+                __str_of(&{
+                    let __v = (__get(&issue, "title")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("").to_string())
+                    }
+                })
+                .trim()
+                .to_string()
+            ),
+            __str_of(&{
+                let __v = (__get(&issue, "html_url")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::to_value(
+                        &(format!("https://github.com/{}/issues/{}", full_name, {
+                            let __v = &(number);
+                            if let Some(__b) = __v.as_bool() {
+                                __b as i64
+                            } else {
+                                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                            }
+                        })),
+                    )
+                    .unwrap()
+                }
+            }),
+            full_name,
+            (if (published.is_string()) {
+                Some(published.as_str().unwrap().to_string())
+            } else {
+                {
+                    let _ = (());
+                    None
+                }
+            })
+            .map(|__x| __str_of(&(__x))),
+            { None },
+            false,
+            { None },
+            { None },
+            { None },
+            (),
+        ));
+    }
+    items
+}
 
-// UNIMPLEMENTED: function `github_items_from_commits` has unannotated parameter(s): commits (core/support/sns.py:125:0)
+pub fn github_items_from_commits(commits: &Value, full_name: String) -> Vec<Value> {
+    let mut items: Vec<Value> = Vec::<serde_json::Value>::new();
+    for row in {
+        let __v = (if (commits.is_array()) {
+            commits.as_array().unwrap().clone()
+        } else {
+            {
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        if !(row.is_object()) {
+            continue;
+        }
+        let mut sha = __str_of(&{
+            let __v = (__get(&row, "sha")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string();
+        if !(!(sha).is_empty()) {
+            continue;
+        }
+        let mut commit = if ({
+            let __v = &(__get(&row, "commit"));
+            (__v.is_object())
+        }) {
+            (__get(&row, "commit")).clone()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        };
+        let mut lines = __xlate_splitlines(
+            &__str_of(&{
+                let __v = (__get(&commit, "message")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::String(("").to_string())
+                }
+            })
+            .trim()
+            .to_string(),
+        );
+        let mut stamp = if ({
+            let __v = &(__get(&commit, "committer"));
+            (__v.is_object())
+        }) {
+            (__get(&commit, "committer")).clone()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        };
+        let mut published = __get(&stamp, "date");
+        if !(published.is_string()) {
+            let mut author = if ({
+                let __v = &(__get(&commit, "author"));
+                (__v.is_object())
+            }) {
+                (__get(&commit, "author")).clone()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            };
+            published = __get(&author, "date");
+        }
+        items.push(SnsItem::new(
+            format!("gh:commit:{}", sha),
+            format!(
+                "新しいコミット: {}",
+                if !(lines).is_empty() {
+                    __xlate_index(&lines, 0 as i64)
+                } else {
+                    __xlate_slice_str(&sha, None, Some(7 as i64), None)
+                }
+            ),
+            __str_of(&{
+                let __v = (__get(&row, "html_url")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::to_value(
+                        &(format!("https://github.com/{}/commit/{}", full_name, sha)),
+                    )
+                    .unwrap()
+                }
+            }),
+            full_name,
+            (if (published.is_string()) {
+                Some(published.as_str().unwrap().to_string())
+            } else {
+                {
+                    let _ = (());
+                    None
+                }
+            })
+            .map(|__x| __str_of(&(__x))),
+            { None },
+            false,
+            { None },
+            { None },
+            { None },
+            (),
+        ));
+    }
+    items
+}
 
 pub fn _sns_github_token() -> String {
     {
@@ -4334,7 +5413,12 @@ pub fn normalize_rss_url(raw: String) -> String {
         );
     }
     let mut parsed = urlparse(text);
-    if !("http".to_string(), "https".to_string()).contains(&parsed.scheme) || !(parsed.hostname) {
+    if !{
+        let __in_lhs = parsed.scheme;
+        let __in_t = ("http".to_string(), "https".to_string());
+        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+    } || !(parsed.hostname)
+    {
         __xlate_raise(
             "SnsError|Exception|Exception",
             format!("{}", "フィードのURL (http/https) を入力してください。"),
@@ -4473,7 +5557,66 @@ pub fn _sns_fx_base() -> String {
     }
 }
 
-// UNIMPLEMENTED: function `parse_fx_profile` has unannotated parameter(s): payload (core/support/sns.py:364:0)
+pub fn parse_fx_profile(payload: &Value, username: String) -> (String, String) {
+    if !(payload.is_object())
+        || __xlate_value_compare(
+            "!=",
+            &(__get(&payload, "code")).clone(),
+            &serde_json::to_value(&(200)).unwrap(),
+        )
+    {
+        __xlate_raise(
+            "SnsError|Exception|Exception",
+            format!("{}", "Xのアカウント情報を取得できませんでした。"),
+        );
+    }
+    let mut user = __get(&payload, "user");
+    if !(user.is_object()) {
+        __xlate_raise(
+            "SnsError|Exception|Exception",
+            format!("{}", format!("@{} が見つかりませんでした。", username)),
+        );
+    }
+    if __truthy(&(__get(&user, "protected"))) {
+        __xlate_raise(
+            "SnsError|Exception|Exception",
+            format!(
+                "{}",
+                format!(
+                    "@{} は鍵アカウントのため、ポストを取得できません。",
+                    username
+                )
+            ),
+        );
+    }
+    let mut uid = __str_of(&{
+        let __v = (__get(&user, "id")).clone();
+        if __truthy(&(__v)) {
+            (__v).clone()
+        } else {
+            serde_json::Value::String(("").to_string())
+        }
+    });
+    let mut name = {
+        let __v = (__str_of(&{
+            let __v = (__get(&user, "name")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string())
+        .clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            format!("@{}", username)
+        }
+    };
+    (uid, name)
+}
 
 pub fn _fx_count(row: &Value, key: String) -> Option<i64> {
     let mut value = __get(&row, &key);
@@ -4634,7 +5777,153 @@ pub fn sns_metrics_text(item: SnsItem) -> Option<String> {
     Some(format!("{}{}", "-# ", parts.join(" · ")))
 }
 
-// UNIMPLEMENTED: function `parse_fx_statuses` has unannotated parameter(s): payload (core/support/sns.py:435:0)
+pub fn parse_fx_statuses(payload: &Value, username: String) -> Vec<SnsItem> {
+    if !(payload.is_object())
+        || __xlate_value_compare(
+            "!=",
+            &(__get(&payload, "code")).clone(),
+            &serde_json::to_value(&(200)).unwrap(),
+        )
+    {
+        __xlate_raise(
+            "SnsError|Exception|Exception",
+            format!("{}", "Xのポスト一覧を取得できませんでした。"),
+        );
+    }
+    let mut owner = username.to_lowercase();
+    let mut items: Vec<SnsItem> = Vec::<SnsItem>::new();
+    for row in {
+        let __v = ({
+            let __v = (__get(&payload, "results")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::Array(vec![])
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        if !(row.is_object()) {
+            continue;
+        }
+        let mut author = if ({
+            let __v = &(__get(&row, "author"));
+            (__v.is_object())
+        }) {
+            (__get(&row, "author")).clone()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        };
+        let mut screen = __str_of(&{
+            let __v = (__get(&author, "screen_name")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        });
+        if screen.to_lowercase() != owner {
+            continue;
+        }
+        if __truthy(&(__get(&row, "reposted_by"))) {
+            continue;
+        }
+        let mut replying_to = __get(&row, "replying_to");
+        if (replying_to.is_object()) {
+            let mut target = __str_of(&{
+                let __v = (__get(&replying_to, "screen_name")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::String(("").to_string())
+                }
+            });
+            if __truthy(
+                &({
+                    let __v = (target).clone();
+                    if !(__v).is_empty() {
+                        serde_json::to_value(&(target.to_lowercase() != owner)).unwrap()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
+                continue;
+            }
+        }
+        let mut post_id = __str_of(&{
+            let __v = (__get(&row, "id")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        });
+        if !(!(post_id).is_empty()) {
+            continue;
+        }
+        let mut published = ();
+        let mut stamp = __get(&row, "created_timestamp");
+        if ((stamp.is_boolean() || stamp.is_i64() || stamp.is_u64()) || stamp.is_f64())
+            && !(stamp.is_boolean())
+        {
+            published = datetime.fromtimestamp(stamp).isoformat();
+        } else if ({
+            let __v = &(__get(&row, "created_at"));
+            (__v.is_string())
+        }) {
+            published = (row)
+                .get("created_at")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at")))
+                .clone();
+        }
+        items.push(SnsItem::new(
+            post_id,
+            __str_of(&{
+                let __v = (__get(&row, "text")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::String(("").to_string())
+                }
+            }),
+            __str_of(&{
+                let __v = (__get(&row, "url")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::to_value(
+                        &(format!("https://x.com/{}/status/{}", username, post_id)),
+                    )
+                    .unwrap()
+                }
+            }),
+            screen,
+            {
+                let _ = (published);
+                None
+            },
+            { None },
+            false,
+            _fx_count(&(row), "views".to_string()),
+            _fx_count(&(row), "likes".to_string()),
+            _fx_count(&(row), "reposts".to_string()),
+            _fx_media(&(row)),
+        ));
+    }
+    items
+}
 
 pub struct SnsFetcher {
     pub session: ClientSession,
@@ -4643,7 +5932,88 @@ impl SnsFetcher {
     pub fn new(session: ClientSession) -> Self {
         Self { session }
     }
-    // UNIMPLEMENTED: function `_get` has unannotated parameter(s): params, headers (core/support/sns.py:493:4)
+    pub async fn _get(&self, url: String, params: &Value, headers: &Value) -> (i64, Vec<u8>) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<(i64, Vec<u8>)> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<(i64, Vec<u8>)> {
+                    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:495:12)
+                    None
+                },
+            ));
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "asyncio.TimeoutError") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<(i64, Vec<u8>)> {
+                                    let exc: String = __exc.msg.clone();
+                                    __xlate_raise(
+                                        "SnsError|Exception|Exception",
+                                        format!("{}", "通信がタイムアウトしました。"),
+                                    );
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "aiohttp.ClientError") {
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<(i64, Vec<u8>)> {
+                                    let exc: String = __exc.msg.clone();
+                                    __xlate_raise(
+                                        "SnsError|Exception|Exception",
+                                        format!(
+                                            "{}",
+                                            format!(
+                                                "通信に失敗しました（{}）。",
+                                                "str".to_string()
+                                            )
+                                        ),
+                                    );
+                                    None
+                                },
+                            ));
+                            match __h_res_8 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return __v;
+            }
+        }
+        unreachable!();
+    }
     pub async fn resolve_youtube(&self, mut raw: String) -> String {
         raw = {
             let __v = (raw).clone();
@@ -4727,7 +6097,7 @@ impl SnsFetcher {
         let (mut status, mut body) = (self._get(
             page_url,
             (),
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("Accept-Language").to_string(),
@@ -4740,7 +6110,7 @@ impl SnsFetcher {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         ))
         .await;
         if status == 404 {
@@ -4787,7 +6157,10 @@ impl SnsFetcher {
                 .into_iter()
                 .collect(),
             ),
-            (),
+            {
+                let _ = (());
+                &serde_json::Value::Null
+            },
         ))
         .await;
         if status == 404 {
@@ -4808,22 +6181,25 @@ impl SnsFetcher {
         parse_youtube_feed(body)
     }
     pub async fn _fx_get_json(&self, path: String) -> Value {
-        let (mut status, mut body) =
-            (self._get(format!("{}{}", _sns_fx_base(), path), (), ())).await;
+        let (mut status, mut body) = (self._get(format!("{}{}", _sns_fx_base(), path), (), {
+            let _ = (());
+            &serde_json::Value::Null
+        }))
+        .await;
         let mut payload: Option<Value> = None;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<Value> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 =
+            let mut __try_ret_10: Option<Value> = None;
+            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_9 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                     payload = Some(serde_json::from_slice::<serde_json::Value>(&body).unwrap());
                     None
                 }));
-            match __try_res_4 {
+            match __try_res_9 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_10 = __r;
                     } else {
                     }
                 }
@@ -4831,35 +6207,35 @@ impl SnsFetcher {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<Value> {
+                            let __h_res_12 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
                                     payload = {
                                         let _ = (());
                                         None
                                     };
                                     None
-                                },
-                            ));
-                            match __h_res_7 {
+                                }),
+                            );
+                            match __h_res_12 {
                                 Ok(__hr) => {
-                                    __try_ret_5 = __hr;
+                                    __try_ret_10 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
+                                    __try_pend_11 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_11 = Some(__payload);
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_11 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_11 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_10 {
                 return __v;
             }
         }
@@ -4950,12 +6326,12 @@ impl SnsFetcher {
     }
     pub async fn x_fx_lookup_user(&self, username: String) -> (String, String) {
         let mut payload = (self._fx_get_json(format!("/2/profile/{}", quote(username)))).await;
-        parse_fx_profile(payload, username)
+        parse_fx_profile(&(payload), username)
     }
     pub async fn x_fx_posts(&self, username: String) -> Vec<SnsItem> {
         let mut payload =
             (self._fx_get_json(format!("/2/profile/{}/statuses", quote(username)))).await;
-        parse_fx_statuses(payload, username)
+        parse_fx_statuses(&(payload), username)
     }
     pub fn _github_headers(&self) -> Value {
         let mut headers = serde_json::Value::Object(
@@ -4979,10 +6355,90 @@ impl SnsFetcher {
         }
         headers
     }
-    // UNIMPLEMENTED: function `_github_json` has unannotated parameter(s): params (core/support/sns.py:593:4)
+    pub async fn _github_json(&self, path: String, params: &Value) -> Value {
+        let (mut status, mut body) = (self._get(
+            format!("https://api.github.com{}", path),
+            params,
+            &(self._github_headers()),
+        ))
+        .await;
+        if status == 404 {
+            __xlate_raise(
+                "SnsError|Exception|Exception",
+                format!("{}", "リポジトリが見つかりませんでした。"),
+            );
+        }
+        if status == 403 {
+            __xlate_raise("SnsError|Exception|Exception", format!("{}", "GitHub APIのレート制限に達した可能性があります。GITHUB_TOKEN を設定すると緩和されます。"));
+        }
+        if status != 200 {
+            __xlate_raise(
+                "SnsError|Exception|Exception",
+                format!("{}", format!("GitHub APIがHTTP {}を返しました。", status)),
+            );
+        }
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_14: Option<Value> = None;
+            let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_13 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    return Some(serde_json::from_slice::<serde_json::Value>(&body).unwrap());
+                    None
+                }));
+            match __try_res_13 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_14 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError") {
+                            let __h_res_16 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    let exc: String = __exc.msg.clone();
+                                    __xlate_raise(
+                                        "SnsError|Exception|Exception",
+                                        format!("{}", "GitHub APIの応答を解析できませんでした。"),
+                                    );
+                                    None
+                                }),
+                            );
+                            match __h_res_16 {
+                                Ok(__hr) => {
+                                    __try_ret_14 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_15 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_15 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_15 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_15 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_14 {
+                return __v;
+            }
+        }
+        unreachable!();
+    }
     pub async fn resolve_github(&self, raw: String) -> String {
         let mut full_name = parse_github_repo(raw);
-        let mut data = (self._github_json(format!("/repos/{}", full_name), ())).await;
+        let mut data = (self._github_json(format!("/repos/{}", full_name), {
+            let _ = (());
+            &serde_json::Value::Null
+        }))
+        .await;
         let mut canonical = if (data.is_object()) {
             Some((__get(&data, "full_name")).clone())
         } else {
@@ -4997,9 +6453,105 @@ impl SnsFetcher {
             full_name
         }
     }
-    // UNIMPLEMENTED: function `github_items` has unannotated parameter(s): options (core/support/sns.py:614:4)
+    pub async fn github_items(&self, full_name: String, mut options: &Value) -> Vec<Value> {
+        options = normalize_github_options(options);
+        let mut items: Vec<Value> = Vec::<serde_json::Value>::new();
+        if __truthy(
+            &((options)
+                .get("prs")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "prs")))
+                .clone()),
+        ) {
+            let mut data = (self._github_json(
+                format!("/repos/{}/pulls", full_name),
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("state").to_string(),
+                            serde_json::to_value(&("all")).unwrap(),
+                        ),
+                        (
+                            ("sort").to_string(),
+                            serde_json::to_value(&("created")).unwrap(),
+                        ),
+                        (
+                            ("direction").to_string(),
+                            serde_json::to_value(&("desc")).unwrap(),
+                        ),
+                        (
+                            ("per_page").to_string(),
+                            serde_json::to_value(&("10")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            ))
+            .await;
+            items.extend(github_items_from_pulls(&(data), full_name));
+        }
+        if __truthy(
+            &((options)
+                .get("issues")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "issues")))
+                .clone()),
+        ) {
+            let mut data = (self._github_json(
+                format!("/repos/{}/issues", full_name),
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("state").to_string(),
+                            serde_json::to_value(&("all")).unwrap(),
+                        ),
+                        (
+                            ("sort").to_string(),
+                            serde_json::to_value(&("created")).unwrap(),
+                        ),
+                        (
+                            ("direction").to_string(),
+                            serde_json::to_value(&("desc")).unwrap(),
+                        ),
+                        (
+                            ("per_page").to_string(),
+                            serde_json::to_value(&("10")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            ))
+            .await;
+            items.extend(github_items_from_issues(&(data), full_name));
+        }
+        if __truthy(
+            &((options)
+                .get("commits")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commits")))
+                .clone()),
+        ) {
+            let mut data = (self._github_json(
+                format!("/repos/{}/commits", full_name),
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("per_page").to_string(),
+                        serde_json::to_value(&("10")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            ))
+            .await;
+            items.extend(github_items_from_commits(&(data), full_name));
+        }
+        items
+    }
     pub async fn rss_items(&self, url: String) -> (String, Vec<SnsItem>) {
-        let (mut status, mut body) = (self._get(url, (), ())).await;
+        let (mut status, mut body) = (self._get(url, (), {
+            let _ = (());
+            &serde_json::Value::Null
+        }))
+        .await;
         if status != 200 {
             __xlate_raise(
                 "SnsError|Exception|Exception",
@@ -5070,7 +6622,7 @@ impl SnsFetcher {
         }
         if platform.as_str() == "github" {
             let mut full_name = (self.resolve_github(raw)).await;
-            let mut items = (self.github_items(full_name, default_github_options())).await;
+            let mut items = (self.github_items(full_name, &(default_github_options()))).await;
             return serde_json::Value::Object(
                 vec![
                     (
@@ -5208,8 +6760,8 @@ impl SnsNotifyMessage {
         let __base: __XlateView = __XlateView::new_layout(Some(180.0f64));
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_8 = None;
-            __XlateView::new_layout(__ui_8)
+            let __ui_17 = None;
+            __XlateView::new_layout(__ui_17)
         };
         let mut meta = SNS_PLATFORMS
             .iter()
@@ -5486,17 +7038,17 @@ impl SnsSupportMixin {
         let mut store = crate::core::support::guild_settings::get_store();
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_10: Option<()> = None;
-            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_9 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_19: Option<()> = None;
+            let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_18 = __xlate_catch_future((async || -> Option<()> {
                 (store.ensure_loaded()).await;
                 None
             })())
             .await;
-            match __try_res_9 {
+            match __try_res_18 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_10 = __r;
+                        __try_ret_19 = __r;
                     } else {
                     }
                 }
@@ -5504,7 +7056,7 @@ impl SnsSupportMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_12 = std::panic::catch_unwind(
+                            let __h_res_21 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     crate::core::support::common::__data_logger().exception(
                                         &format!(
@@ -5516,26 +7068,26 @@ impl SnsSupportMixin {
                                     None
                                 }),
                             );
-                            match __h_res_12 {
+                            match __h_res_21 {
                                 Ok(__hr) => {
-                                    __try_ret_10 = __hr;
+                                    __try_ret_19 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_11 = Some(__hp);
+                                    __try_pend_20 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_11 = Some(__payload);
+                            __try_pend_20 = Some(__payload);
                         }
                     } else {
-                        __try_pend_11 = Some(__payload);
+                        __try_pend_20 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_11 {
+            if let Some(__p) = __try_pend_20 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_10 {
+            if let Some(__v) = __try_ret_19 {
                 return;
             }
         }
@@ -5543,17 +7095,17 @@ impl SnsSupportMixin {
         for guild in self.bot.guilds.into_iter().collect::<Vec<_>>() {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_14: Option<()> = None;
-                let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_13 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_23: Option<()> = None;
+                let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_22 = __xlate_catch_future((async || -> Option<()> {
                     (self._sns_poll_guild(guild, store, cache)).await;
                     None
                 })())
                 .await;
-                match __try_res_13 {
+                match __try_res_22 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_14 = __r;
+                            __try_ret_23 = __r;
                         } else {
                         }
                     }
@@ -5561,7 +7113,7 @@ impl SnsSupportMixin {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_16 = std::panic::catch_unwind(
+                                let __h_res_25 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         crate::core::support::common::__data_logger().exception(
                                             &format!(
@@ -5572,26 +7124,26 @@ impl SnsSupportMixin {
                                         None
                                     }),
                                 );
-                                match __h_res_16 {
+                                match __h_res_25 {
                                     Ok(__hr) => {
-                                        __try_ret_14 = __hr;
+                                        __try_ret_23 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_15 = Some(__hp);
+                                        __try_pend_24 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_15 = Some(__payload);
+                                __try_pend_24 = Some(__payload);
                             }
                         } else {
-                            __try_pend_15 = Some(__payload);
+                            __try_pend_24 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_15 {
+                if let Some(__p) = __try_pend_24 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_14 {
+                if let Some(__v) = __try_ret_23 {
                     return;
                 }
             }
@@ -5606,7 +7158,7 @@ impl SnsSupportMixin {
         crate::core::support::common::__data_logger()
             .error("SNS通知の巡回ループが異常終了しました");
     }
-    // UNIMPLEMENTED: function `_sns_poll_guild` has unannotated parameter(s): guild, store (core/support/sns.py:1314:4)
+    // UNIMPLEMENTED: function `_sns_poll_guild` has unannotated parameter(s): guild (core/support/sns.py:1314:4)
 }
 
 pub fn main() {

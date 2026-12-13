@@ -4,6 +4,8 @@
 //! - allstats: _get_py_file_tree（.py ファイルツリー生成）
 //! - ggrks: 検索キーワードの URL エンコード
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -158,6 +160,45 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -6609,7 +6650,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): FIELD_VALUE_LIMIT, SystemStatsCog, _limit_field_value (tests/test_small_cogs.py:14:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GoogleSearch (tests/test_small_cogs.py:15:0)
+pub use crate::core::general::ggrks::cog::GoogleSearch;
 
 pub use crate::core::support::status_updater::cog::truncate_text;
 
@@ -7005,8 +7046,51 @@ impl AllStatsEmbedTests {
         }
         __errs
     }
-    pub async fn _run_all_stats<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_run_all_stats` has unannotated parameter `cog_names`")
+    pub async fn _run_all_stats(&mut self, cog_names: Vec<String>) -> String {
+        let mut bot = __XlateNamespace::new(vec![
+            (
+                "cogs".to_string(),
+                serde_json::to_value(
+                    &(cog_names
+                        .iter()
+                        .map(|name| ((*name).clone(), __XlateObject::new()))
+                        .collect::<std::collections::HashMap<_, _>>()),
+                )
+                .unwrap(),
+            ),
+            (
+                "guilds".to_string(),
+                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+            ),
+            ("latency".to_string(), serde_json::to_value(&(0.0)).unwrap()),
+        ]);
+        let mut cog = SystemStatsCog(bot);
+        let mut sent = vec![];
+        let mut ctx = __XlateNamespace::new(vec![
+            ("typing".to_string(), serde_json::Value::Null),
+            (
+                "author".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "display_avatar".to_string(),
+                        serde_json::to_value(
+                            &(__XlateNamespace::new(vec![(
+                                "url".to_string(),
+                                serde_json::to_value(&("https://example.com/a.png")).unwrap(),
+                            )])),
+                        )
+                        .unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            (
+                "send".to_string(),
+                serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+            ),
+        ]);
+        (cog.all_stats.callback(cog, ctx)).await;
+        __xlate_index(&sent, 0 as i64)[1 as usize]["embed"]
     }
     pub async fn test_many_cogs_fields_within_limit_and_remainder_shown(&mut self) {
         let mut embed = (self._run_all_stats(
@@ -7123,7 +7207,7 @@ impl GgrksTests {
         __errs
     }
     pub async fn test_keyword_is_url_encoded(&mut self) {
-        let mut cog = GoogleSearch(__XlateNamespace::new(vec![]));
+        let mut cog = GoogleSearch::new(__XlateNamespace::new(vec![]));
         let mut sent = vec![];
         let mut ctx = __XlateNamespace::new(vec![(
             "send".to_string(),

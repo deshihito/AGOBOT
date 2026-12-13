@@ -18,9 +18,5 @@
    "rule": "py-fn-def",
    "reason": "function `channel_display_name` has unannotated parameter(s): channel"
   }
- ],
- "partial_notes": [],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": []
+ ]
 }

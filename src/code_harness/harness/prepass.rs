@@ -836,12 +836,6 @@ fn __truthy(v: &serde_json::Value) -> bool {
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1779,7 +1773,7 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
     let mut lines_by_file: HashMap<String, i64> = HashMap::new();
     let mut binary = 0;
     for rel in files.clone().unwrap() {
-        let mut n = _count_lines(__truediv((root as f64), (rel as f64)));
+        let mut n = _count_lines(root.join(&rel));
         if n.is_none() {
             binary += 1;
         } else {
@@ -1920,8 +1914,7 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
             let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<Vec<String>> {
                     let mut pkg = serde_json::from_str::<serde_json::Value>(
-                        &std::fs::read_to_string(__truediv((root as f64), ("package.json" as f64)))
-                            .unwrap(),
+                        &std::fs::read_to_string(root.join("package.json")).unwrap(),
                     )
                     .unwrap();
                     let mut scripts = {
@@ -2089,7 +2082,7 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
                 let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                     || -> Option<Vec<String>> {
                         for line in __xlate_splitlines(&__xlate_bytes_decode_replace(
-                            &std::fs::read(__truediv((root as f64), (readme as f64))).unwrap(),
+                            &std::fs::read(root.join(&readme)).unwrap(),
                         )) {
                             if !(line.trim().to_string()).is_empty() {
                                 found.push(format!(
@@ -2151,6 +2144,89 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
     found
 }
 
-// UNIMPLEMENTED: function `build_project_map` has unannotated parameter(s): root (code-harness/harness/prepass.py:149:0)
+pub fn build_project_map(mut root: &PathBuf, max_chars: i64) -> String {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_17: Option<String> = None;
+        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_16 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                root = std::path::PathBuf::from(root)
+                    .canonicalize()
+                    .unwrap_or_else(|_| std::path::PathBuf::from(root).to_path_buf());
+                if !(root.is_dir()) {
+                    return Some("".to_string());
+                }
+                let mut children = if _git_files(root).is_some() {
+                    vec![]
+                } else {
+                    _child_repos(root)
+                };
+                let mut text: String = String::new();
+                if children {
+                    let mut parts = vec![format!(
+                        "multi-repo project: {} repositories",
+                        ((children).len() as i64)
+                    )];
+                    for sub in children {
+                        parts.push(format!("== {} ==", sub.name));
+                        parts.push(_repo_map(sub, "".to_string()));
+                    }
+                    text = parts.join("\n");
+                } else {
+                    text = _repo_map(root, "".to_string());
+                }
+                if ((text).chars().count() as i64) > max_chars {
+                    text = format!(
+                        "{}{}",
+                        __xlate_slice_str(&text, None, Some(max_chars as i64), None),
+                        "\n... [project map truncated by the harness]"
+                    );
+                }
+                return Some(text);
+                None
+            }));
+        match __try_res_16 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_17 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                return Some("".to_string());
+                                None
+                            },
+                        ));
+                        match __h_res_19 {
+                            Ok(__hr) => {
+                                __try_ret_17 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_18 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_18 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_18 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_17 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
 
 fn main() {}

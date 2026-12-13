@@ -2189,10 +2189,237 @@ pub async fn generate_scenario(pack: &Value) -> Value {
         .clone()
 }
 
-// UNIMPLEMENTED: function `build_resolve_messages` has unannotated parameter(s): session (core/game/trpg/gm.py:113:0)
+pub fn build_resolve_messages(
+    session: Option<crate::core::game::trpg::session::TrpgSession>,
+    declarations: Vec<Value>,
+    check_results: Vec<Value>,
+) -> Vec<Value> {
+    let mut pack = get_pack(session.pack_id);
+    let mut scenario = session.scenario;
+    let mut revealed_clues = scenario
+        .get("clues", vec![])
+        .into_iter()
+        .filter(|c| session.revealed.contains(&c.get("id")))
+        .map(|c| c)
+        .collect::<Vec<_>>();
+    let mut locked_clues = scenario
+        .get("clues", vec![])
+        .into_iter()
+        .filter(|c| !session.revealed.contains(&c.get("id")))
+        .map(|c| c)
+        .collect::<Vec<_>>();
+    let mut npcs = vec![];
+    for npc in scenario.get("npcs", vec![]) {
+        let mut entry = serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&(npc.get("name"))).unwrap(),
+                ),
+                (
+                    ("personality").to_string(),
+                    serde_json::to_value(&(npc.get("personality"))).unwrap(),
+                ),
+                (
+                    ("knows").to_string(),
+                    serde_json::to_value(&(npc.get("knows"))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        npcs.push(entry.clone());
+    }
+    let mut party: Vec<Value> = Vec::new();
+    for (uid, character) in session.characters.iter() {
+        party.push({
+            let mut __dict_12 = serde_json::Map::new();
+            __dict_12.insert(
+                ("user_id").to_string(),
+                serde_json::to_value(&(uid as i64)).unwrap(),
+            );
+            __dict_12.insert(
+                ("name").to_string(),
+                serde_json::to_value(&(character["name"])).unwrap(),
+            );
+            __dict_12.insert(
+                ("occupation").to_string(),
+                serde_json::to_value(&(character["occupation"])).unwrap(),
+            );
+            __dict_12.insert(
+                ("hp").to_string(),
+                serde_json::to_value(&(character["hp"])).unwrap(),
+            );
+            __dict_12.insert(
+                ("max_hp").to_string(),
+                serde_json::to_value(&(character["max_hp"])).unwrap(),
+            );
+            __dict_12.insert(
+                ("skills").to_string(),
+                serde_json::to_value(&(character["skills"])).unwrap(),
+            );
+            __dict_12.insert(
+                ("abilities").to_string(),
+                serde_json::to_value(&(character["abilities"])).unwrap(),
+            );
+            __dict_12.insert(
+                ("items").to_string(),
+                serde_json::to_value(&(character["items"])).unwrap(),
+            );
+            match &(if character.contains(&"mental") {
+                serde_json::Value::Object(
+                    vec![(
+                        ("mental").to_string(),
+                        serde_json::to_value(&(character["mental"])).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }) {
+                serde_json::Value::Object(__dm) => {
+                    for (__dk, __dv) in __dm {
+                        __dict_12.insert(__dk.clone(), __dv.clone());
+                    }
+                }
+                __other => {
+                    __xlate_raise(
+                        "TypeError",
+                        format!(
+                            "'{}' object is not a mapping",
+                            match __other {
+                                serde_json::Value::Null => "NoneType",
+                                serde_json::Value::Bool(_) => "bool",
+                                serde_json::Value::Number(__n) =>
+                                    if __n.is_i64() || __n.is_u64() {
+                                        "int"
+                                    } else {
+                                        "float"
+                                    },
+                                serde_json::Value::String(_) => "str",
+                                serde_json::Value::Array(_) => "list",
+                                serde_json::Value::Object(_) => "dict",
+                            }
+                        ),
+                    );
+                }
+            }
+            serde_json::Value::Object(__dict_12)
+        });
+    }
+    let mut system_prompt = format!("{}{}", __str_of(&__xlate_value_binop("+", &serde_json::to_value(&("あなたは TRPG のゲームマスターです。")).unwrap(), &(pack).get("tone").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tone"))).clone())), "プレイヤーの宣言と、コードが確定した判定結果（事実として覆せない）を受けて、場面の結果を語ってください。出力は JSON のみ。キーは narration（描写と結果、1200字以内）, npc_lines（[{name, line}]), check_requests（[{user_id, skill, modifier, require_hard, reason}]、必要な時だけ最大で人数分）, reveals（開示条件を満たした手がかりの id の配列）, deltas（[{type: hp|mental|item|flag|scene, user_id, amount, item, remove, name, value}]、必要な時だけ）, ended（bool）, epilogue（ended の時だけ）。判定の成否は自分で決めず、必ず check_requests でプレイヤーに振らせてください。秘密は、プレイヤーの行動が gate を満たした時だけ reveals に入れてください。");
+    let mut context = serde_json::Value::Object(vec![(("scenario").to_string(), (serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(scenario.get("title"))).unwrap()), (("premise").to_string(), serde_json::to_value(&(scenario.get("premise"))).unwrap()), (("locations").to_string(), serde_json::to_value(&(scenario.get("locations"))).unwrap()), (("npcs").to_string(), serde_json::to_value(&(npcs)).unwrap()), (("revealed_clues").to_string(), serde_json::to_value(&(revealed_clues)).unwrap()), (("locked_clue_gates").to_string(), serde_json::to_value(&(locked_clues.into_iter().map(|c| serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(c.get("id"))).unwrap()), (("gate").to_string(), serde_json::to_value(&(c.get("gate"))).unwrap())].into_iter().collect())).collect::<Vec<_>>())).unwrap()), (("endings").to_string(), serde_json::to_value(&(scenario.get("endings"))).unwrap())].into_iter().collect())).clone()), (("scene").to_string(), serde_json::to_value(&(session.scene)).unwrap()), (("round").to_string(), serde_json::to_value(&(session.round)).unwrap()), (("party").to_string(), serde_json::to_value(&(party)).unwrap()), (("flags").to_string(), serde_json::to_value(&(session.flags)).unwrap()), (("recent_log").to_string(), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null }), (("declarations").to_string(), serde_json::to_value(&(declarations)).unwrap()), (("check_results").to_string(), serde_json::to_value(&(check_results)).unwrap())].into_iter().collect());
+    vec![
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("role").to_string(),
+                    serde_json::to_value(&("system")).unwrap(),
+                ),
+                (
+                    ("content").to_string(),
+                    serde_json::to_value(&(system_prompt)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ),
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("role").to_string(),
+                    serde_json::to_value(&("user")).unwrap(),
+                ),
+                (
+                    ("content").to_string(),
+                    serde_json::to_value(&(serde_json::to_string(&context).unwrap())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ),
+    ]
+}
 
-// UNIMPLEMENTED: function `fallback_resolution` has unannotated parameter(s): session (core/game/trpg/gm.py:165:0)
+pub fn fallback_resolution(
+    session: Option<crate::core::game::trpg::session::TrpgSession>,
+    declarations: Vec<Value>,
+) -> Value {
+    let mut names = {
+        let __v = ((declarations.iter().cloned().map(|d| {
+            (d).get("name")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                .clone()
+        }))
+        .collect::<Vec<_>>()
+        .join("、"))
+        .clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            "一行".to_string()
+        }
+    };
+    let mut location = session.scene;
+    serde_json::Value::Object(vec![(("narration").to_string(), serde_json::to_value(&(format!("{}の行動で、{}の状況は少しずつ動き始めた。手がかりはまだ奥にありそうだ。次の行動を宣言してほしい。", names, location))).unwrap()), (("npc_lines").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("check_requests").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("reveals").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("deltas").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("ended").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())
+}
 
-// UNIMPLEMENTED: function `resolve_turn` has unannotated parameter(s): session (core/game/trpg/gm.py:182:0)
+pub async fn resolve_turn(
+    session: Option<crate::core::game::trpg::session::TrpgSession>,
+    declarations: Vec<Value>,
+    check_results: Vec<Value>,
+) -> Value {
+    let mut text = (_chat(
+        build_resolve_messages(session, declarations, check_results),
+        1800,
+    ))
+    .await;
+    let mut data = parse_gm_json(text);
+    if !((data).as_ref().is_some_and(|__x| __truthy(__x)))
+        || __xlate_value_compare(
+            "not-in",
+            &serde_json::to_value(&("narration")).unwrap(),
+            &data.clone().unwrap(),
+        )
+    {
+        return fallback_resolution(session, declarations);
+    }
+    data.as_mut().unwrap()["narration"] = serde_json::to_value(
+        &(__xlate_slice_str(
+            &__str_of(&{
+                let __v = (__get(&data.clone().unwrap(), "narration")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::String(("").to_string())
+                }
+            }),
+            None,
+            Some(_MAX_NARRATION as i64),
+            None,
+        )),
+    )
+    .unwrap();
+    for (key, default) in {
+        let __t = ((
+            ("npc_lines".to_string(), vec![]),
+            ("check_requests".to_string(), vec![]),
+            ("reveals".to_string(), vec![]),
+            ("deltas".to_string(), vec![]),
+        ));
+        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+    } {
+        if !({
+            let __v = &(__get(&data.clone().unwrap(), &key));
+            (__v.is_array())
+        }) {
+            data.as_mut().unwrap()[key] = serde_json::to_value(&(default.clone())).unwrap();
+        }
+    }
+    data.as_mut().unwrap()["ended"] =
+        serde_json::to_value(&(__truthy(&(__get(&data.clone().unwrap(), "ended"))))).unwrap();
+    data.clone().unwrap()
+}
 
 fn main() {}

@@ -5948,7 +5948,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
 // import discord (subset mapped)
 
 pub use crate::core::vc::common::GVC_ROOM_FORMS;
-// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): GVC_ROOM_ACTIONS, VOICE_ACTIONS_BY_GENRE (tests/test_vc_split_entries.py:26:0)
+// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): GVC_ROOM_ACTIONS (tests/test_vc_split_entries.py:26:0)
 
 pub use crate::core::vc::hub::VoiceHub;
 // UNIMPLEMENTED: project import `core.vc.hub` has unresolved symbol(s): MusicSearchModal (tests/test_vc_split_entries.py:29:0)
@@ -6015,7 +6015,7 @@ impl GenreListTest {
         __errs
     }
     pub fn test_total_is_45(&mut self) {
-        let mut total = VOICE_ACTIONS_BY_GENRE
+        let mut total = crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE()
             .as_object()
             .unwrap()
             .values()
@@ -6029,7 +6029,7 @@ impl GenreListTest {
         );
     }
     pub fn test_echo_status_in_studio(&mut self) {
-        let mut studio = (VOICE_ACTIONS_BY_GENRE)
+        let mut studio = (crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE())
             .get("studio")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "studio")))
             .clone();
@@ -6090,7 +6090,7 @@ impl GenreListTest {
     pub fn test_music_genre_entries(&mut self) {
         __xlate_assert_eq(
             __xlate_py_subscript(
-                __xlate_py_from_json(&(VOICE_ACTIONS_BY_GENRE)),
+                __xlate_py_from_json(&(crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE())),
                 __XlatePyVal::Str(("music").to_string()),
             ),
             __XlatePyVal::List(
@@ -6118,7 +6118,7 @@ impl GenreListTest {
         );
     }
     pub fn test_gvc_auto_connect_registered(&mut self) {
-        let mut rooms = (VOICE_ACTIONS_BY_GENRE)
+        let mut rooms = (crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE())
             .get("gvc_rooms")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gvc_rooms")))
             .clone();

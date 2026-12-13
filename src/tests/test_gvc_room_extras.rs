@@ -4615,14 +4615,30 @@ impl MembersWiringTest {
     }
     pub fn test_members_action_registered(&mut self) {
         use crate::core::general::action_registry::build_vc_actions;
-        // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): GVC_ROOM_ACTIONS, VOICE_ACTIONS_BY_GENRE (tests/test_gvc_room_extras.py:304:8)
-        let mut genre_values = VOICE_ACTIONS_BY_GENRE["gvc_rooms"]
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (_l, v) = __comp_item.clone();
-                Some(v)
-            })
-            .collect::<Vec<_>>();
+        // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): GVC_ROOM_ACTIONS (tests/test_gvc_room_extras.py:304:8)
+        let mut genre_values = {
+            let __v = ((crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE())
+                .get("gvc_rooms")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gvc_rooms")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter_map(|__comp_item| {
+            let (_l, v) = __comp_item.clone();
+            Some(v)
+        })
+        .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(

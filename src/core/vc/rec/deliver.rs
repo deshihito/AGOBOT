@@ -2472,7 +2472,7 @@ fn __xlate_chr(__n: i64) -> String {
 
 // UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/rec/deliver.py:9:0)
 
-// UNIMPLEMENTED: import `ctypes.util` has no Rust mapping (core/vc/rec/deliver.py:10:0)
+// import ctypes.util (unused stdlib erased)
 
 // import math (mapped)
 
@@ -2500,7 +2500,6 @@ pub use crate::core::vc::voice_session::VoiceBusy;
 pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 pub use crate::core::support::messages::voice_connection_failed;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/rec/deliver.py:23:0)
 
 pub use crate::core::support::emojis::CLOCK;
 pub use crate::core::support::emojis::FAILED;
@@ -2562,11 +2561,11 @@ impl DeliverMixin {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
                 (self._send_recording(
-                    channel,
-                    (session)
+                    &(channel),
+                    &((session)
                         .get("guild")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild")))
-                        .clone(),
+                        .clone()),
                     audio,
                     elapsed,
                     headline,
@@ -2619,7 +2618,7 @@ impl DeliverMixin {
             }
         }
     }
-    // UNIMPLEMENTED: function `_send_recording` has unannotated parameter(s): ctx, guild, audio, elapsed, headline (core/vc/rec/deliver.py:58:4)
+    // UNIMPLEMENTED: function `_send_recording` has unannotated parameter(s): headline (core/vc/rec/deliver.py:58:4)
     pub async fn build_files(
         &self,
         audio: HashMap<String, Vec<u8>>,

@@ -122,6 +122,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -6367,8 +6459,8 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
+pub use crate::core::game::game2048::game2048::_merge_line;
 pub use crate::core::game::game2048::game2048::Game2048;
-// UNIMPLEMENTED: project import `core.game.game2048.game2048` has unresolved symbol(s): _merge_line (tests/test_game2048.py:6:0)
 
 pub struct MergeLineTest {
     pub __base: __XlateTestCase,
@@ -6418,7 +6510,13 @@ impl MergeLineTest {
     pub fn test_merge_pairs(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyt_2 = (_merge_line(vec![2, 2, 0, 0])).clone();
+                let __pyt_2 = (_merge_line(vec![
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(0)).unwrap(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ]))
+                .clone();
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::List(
                         (&__pyt_2.0)
@@ -6443,7 +6541,13 @@ impl MergeLineTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_6 = (_merge_line(vec![2, 2, 2, 2])).clone();
+                let __pyt_6 = (_merge_line(vec![
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                ]))
+                .clone();
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::List(
                         (&__pyt_6.0)
@@ -6468,7 +6572,13 @@ impl MergeLineTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_10 = (_merge_line(vec![2, 2, 4, 4])).clone();
+                let __pyt_10 = (_merge_line(vec![
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(4)).unwrap(),
+                    serde_json::to_value(&(4)).unwrap(),
+                ]))
+                .clone();
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::List(
                         (&__pyt_10.0)
@@ -6495,7 +6605,13 @@ impl MergeLineTest {
     pub fn test_no_double_merge(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyt_14 = (_merge_line(vec![2, 2, 4, 0])).clone();
+                let __pyt_14 = (_merge_line(vec![
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(4)).unwrap(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ]))
+                .clone();
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::List(
                         (&__pyt_14.0)
@@ -6520,7 +6636,13 @@ impl MergeLineTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_18 = (_merge_line(vec![4, 4, 8, 0])).clone();
+                let __pyt_18 = (_merge_line(vec![
+                    serde_json::to_value(&(4)).unwrap(),
+                    serde_json::to_value(&(4)).unwrap(),
+                    serde_json::to_value(&(8)).unwrap(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ]))
+                .clone();
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::List(
                         (&__pyt_18.0)
@@ -6547,7 +6669,13 @@ impl MergeLineTest {
     pub fn test_slide_only(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyt_22 = (_merge_line(vec![0, 2, 0, 4])).clone();
+                let __pyt_22 = (_merge_line(vec![
+                    serde_json::to_value(&(0)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(0)).unwrap(),
+                    serde_json::to_value(&(4)).unwrap(),
+                ]))
+                .clone();
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::List(
                         (&__pyt_22.0)
@@ -6633,8 +6761,20 @@ impl MoveTest {
         }
         __errs
     }
-    pub fn make<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `make` has unannotated parameter `board`")
+    pub fn make(
+        &mut self,
+        board: Vec<Vec<i64>>,
+    ) -> crate::core::game::game2048::game2048::Game2048 {
+        Game2048::new(
+            __XlateRandom::new_seeded(0),
+            serde_json::to_value(
+                &(board
+                    .iter()
+                    .map(|row| __xlate_slice_vec(&(*row), None, None, None))
+                    .collect::<Vec<_>>()),
+            )
+            .unwrap(),
+        )
     }
     pub fn test_move_left_merges_and_spawns(&mut self) {
         let mut game = self.make(vec![

@@ -2,21 +2,15 @@
  "source": "tests/test_disboard_rta_sabacha.py",
  "from": "python",
  "to": "rust",
- "total": 144,
- "full": 112,
- "partial": 12,
+ "total": 202,
+ "full": 159,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta_sabacha.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.game` has unresolved symbol(s): SABACHA_BOT_ID, TAKASUMI_BOT_ID, COOLDOWN, _sabacha_next_time, detect_event"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:12:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_message` has unannotated parameter(s): description"
+   "reason": "project import `cogs.game` has unresolved symbol(s): _sabacha_next_time, detect_event"
   },
   {
    "src": "tests/test_disboard_rta_sabacha.py:42:16",
@@ -126,86 +120,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:2:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:3:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:5:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:8:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `EVENT_AT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:57:41",
-   "node": "MethodCall",
-   "rule": "py-stdlib-datetime",
-   "reason": "naive timestamp modelled in UTC"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:62:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:62:42",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:69:16",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:69:40",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:70:15",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:70:39",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:9:18",
-   "node": "MethodCall",
-   "rule": "py-stdlib-datetime",
-   "reason": "naive timestamp modelled in UTC"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

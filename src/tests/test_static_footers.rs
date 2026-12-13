@@ -160,8 +160,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -272,17 +272,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -433,12 +433,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -6148,8 +6148,8 @@ pub use crate::tests::game_fakes::FakeInteraction;
 pub use crate::tests::game_fakes::FakeMember;
 // UNIMPLEMENTED: project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time, press, real_sleep (tests/test_static_footers.py:24:0)
 
+pub use crate::tests::test_all_commands::fake_interaction;
 pub use crate::tests::test_all_commands::USER_ID;
-// UNIMPLEMENTED: project import `tests.test_all_commands` has unresolved symbol(s): fake_interaction (tests/test_static_footers.py:25:0)
 
 // project import `core.game.hub.cog` resolved via crate::
 
@@ -6528,11 +6528,26 @@ impl HelpFooterTest {
             None,
         );
         for embed in pages {
-            todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
+            {
+                let __v = __xlate_py_attr(
+                    match &(embed.footer) {
+                        Some(__pyv_14) => __xlate_py_from_json((__pyv_14)),
+                        None => __XlatePyVal::Null,
+                    },
+                    "text",
+                );
+                if !matches!(__v, __XlatePyVal::Null) {
+                    __xlate_assert_fail(
+                        self.__base.long_message,
+                        format!("{} is not None", __xlate_py_repr(&__v)),
+                        None,
+                    );
+                }
+            };
             __xlate_assert_in(
                 __XlatePyVal::Str(("<:book:").to_string()),
                 match &(embed.description) {
-                    Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
+                    Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -6545,7 +6560,7 @@ impl HelpFooterTest {
         __xlate_assert_in(
             __XlatePyVal::Str((BOOK_LEGEND).to_string()),
             match &(embed.description) {
-                Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
+                Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -6599,9 +6614,22 @@ impl GameFooterTest {
     pub fn test_detail_embed_has_no_footer(&mut self) {
         let mut embed =
             crate::core::game::hub::cog::detail_embed(GAME_ORDER[0 as usize].to_string());
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = __xlate_py_attr(
+                match &(embed.footer) {
+                    Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
+                    None => __XlatePyVal::Null,
+                },
+                "text",
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         let mut field_names = embed
             .fields
             .iter()
@@ -6616,13 +6644,26 @@ impl GameFooterTest {
             GAME_ORDER[0 as usize].to_string(),
             (),
         ));
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = __xlate_py_attr(
+                match &(embed.footer) {
+                    Some(__pyv_24) => __xlate_py_from_json((__pyv_24)),
+                    None => __XlatePyVal::Null,
+                },
+                "text",
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         __xlate_assert_true(
             __xlate_py_method(
                 match &(embed.title) {
-                    Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
+                    Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()),
                     None => __XlatePyVal::Null,
                 },
                 "endswith",

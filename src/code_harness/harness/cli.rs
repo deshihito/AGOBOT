@@ -4654,9 +4654,64 @@ pub use crate::code_harness::harness::deepai::DeepAIError;
 
 pub fn _cmd_models(args: __XlateArgs) -> i64 {
     let mut client = DeepAIClient::new({ None }, 120.0);
-    // UNIMPLEMENTED: except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/cli.py:16:4)
+    let mut free: Vec<Value> = Vec::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<i64> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                free = client.free_models();
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "DeepAIError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<i64> {
+                                let exc: String = __exc.msg.clone();
+                                eprintln!("error: {}", exc);
+                                return Some(1);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
     for m in free {
-        println!("{}\t{}", m.get("id"), m.get("name"));
+        println!(
+            "{}\t{}",
+            __str_of(&__get(&m, "id")),
+            __str_of(&__get(&m, "name"))
+        );
     }
     println!(
         "({} free models; premier models are excluded by design)",
@@ -4754,19 +4809,142 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
         println!("resuming session {}", session_id.clone().unwrap());
     }
     let mut runner = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-    // UNIMPLEMENTED: except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/cli.py:47:4)
+    let mut result: Value = serde_json::Value::Null;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<i64> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                result = runner.run(
+                    args.clone().get_string("task"),
+                    profile.clone().unwrap(),
+                    args.clone().get_string("mode"),
+                    session_id,
+                    args.clone().get_bool("resume"),
+                    !(args.clone().get_bool("no_branch")),
+                    true,
+                    0,
+                );
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "DeepAIError") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<i64> {
+                                let exc: String = __exc.msg.clone();
+                                eprintln!("error: {}", exc);
+                                return Some(1);
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
     println!("{}", "\n=== RESULT ===");
     println!(
         "status: {}  steps: {}  seconds: {}",
-        result["status"], result["steps"], result["seconds"]
+        __str_of(
+            &(result)
+                .get("status")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                .clone()
+        ),
+        __str_of(
+            &(result)
+                .get("steps")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "steps")))
+                .clone()
+        ),
+        __str_of(
+            &(result)
+                .get("seconds")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "seconds")))
+                .clone()
+        )
     );
-    println!("tokens: {}", result["usage"]);
-    println!("artifacts: {}", result["run_dir"]);
-    if result["diff_stat"] {
-        println!("diff stat:\n{}", result["diff_stat"]);
+    println!(
+        "tokens: {}",
+        __str_of(
+            &(result)
+                .get("usage")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "usage")))
+                .clone()
+        )
+    );
+    println!(
+        "artifacts: {}",
+        __str_of(
+            &(result)
+                .get("run_dir")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "run_dir")))
+                .clone()
+        )
+    );
+    if __truthy(
+        &((result)
+            .get("diff_stat")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "diff_stat")))
+            .clone()),
+    ) {
+        println!(
+            "diff stat:\n{}",
+            __str_of(
+                &(result)
+                    .get("diff_stat")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "diff_stat")))
+                    .clone()
+            )
+        );
     }
-    println!("{}", format!("{}{}", "\n", result["final_text"]));
-    if result["status"] == "completed" {
+    println!(
+        "{}",
+        __str_of(&__xlate_value_binop(
+            "+",
+            &serde_json::to_value(&("\n")).unwrap(),
+            &(result)
+                .get("final_text")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "final_text")))
+                .clone()
+        ))
+    );
+    if __xlate_value_compare(
+        "==",
+        &(result)
+            .get("status")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+            .clone(),
+        &serde_json::to_value(&("completed")).unwrap(),
+    ) {
         0
     } else {
         3
@@ -4810,10 +4988,10 @@ pub fn _cmd_sessions(args: __XlateArgs) -> i64 {
         let mut d: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_2: Option<i64> = None;
-            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
-            let mut __try_jump_0: u8 = 0;
-            let __try_res_1 =
+            let mut __try_ret_10: Option<i64> = None;
+            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_8: u8 = 0;
+            let __try_res_9 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                     d = serde_json::from_str::<serde_json::Value>(
                         &std::fs::read_to_string(&f).unwrap(),
@@ -4821,10 +4999,10 @@ pub fn _cmd_sessions(args: __XlateArgs) -> i64 {
                     .unwrap();
                     None
                 }));
-            match __try_res_1 {
+            match __try_res_9 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_2 = __r;
+                        __try_ret_10 = __r;
                     } else {
                     }
                 }
@@ -4832,40 +5010,40 @@ pub fn _cmd_sessions(args: __XlateArgs) -> i64 {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "json.JSONDecodeError") {
-                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<i64> {
+                            let __h_res_12 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<i64> {
                                     {
-                                        __try_jump_0 = 2;
+                                        __try_jump_8 = 2;
                                         return None;
                                     }
                                     None
-                                },
-                            ));
-                            match __h_res_4 {
+                                }),
+                            );
+                            match __h_res_12 {
                                 Ok(__hr) => {
-                                    __try_ret_2 = __hr;
+                                    __try_ret_10 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_3 = Some(__hp);
+                                    __try_pend_11 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_3 = Some(__payload);
+                            __try_pend_11 = Some(__payload);
                         }
                     } else {
-                        __try_pend_3 = Some(__payload);
+                        __try_pend_11 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_3 {
+            if let Some(__p) = __try_pend_11 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_2 {
+            if let Some(__v) = __try_ret_10 {
                 return __v;
             }
-            if __try_jump_0 == 1 {
+            if __try_jump_8 == 1 {
                 break;
-            } else if __try_jump_0 == 2 {
+            } else if __try_jump_8 == 2 {
                 continue;
             }
         }

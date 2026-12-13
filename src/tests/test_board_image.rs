@@ -6509,7 +6509,8 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 // project import `core.game.hub` resolved via crate::
 
 pub use crate::core::game::hub::board_image::render_2048;
-// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_bingo_card, render_cached, render_minesweeper, render_nonogram, render_sudoku, render_wirecut_board (tests/test_board_image.py:15:0)
+pub use crate::core::game::hub::board_image::render_wirecut_board;
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_bingo_card, render_cached, render_minesweeper, render_nonogram, render_sudoku (tests/test_board_image.py:15:0)
 
 // UNIMPLEMENTED: return type of `png_size` cannot be determined uniquely from its return statements (tests/test_board_image.py:21:0)
 
@@ -7531,8 +7532,9 @@ impl VersusRenderTest {
         );
     }
     pub fn test_shogi_render_keeps_geometry(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): IMG_H, IMG_W, ShogiGame, ShogiRenderer (tests/test_board_image.py:196:8)
-        let mut out = ShogiRenderer().render(ShogiGame(), (), ());
+        use crate::core::game::shogi::cog::ShogiRenderer;
+        use crate::core::game::shogi::shogi_engine::ShogiGame;
+        let mut out = ShogiRenderer::new().render(ShogiGame::new(), (), ());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

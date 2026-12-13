@@ -2,9 +2,9 @@
  "source": "core/game/majority/cog.py",
  "from": "python",
  "to": "rust",
- "total": 302,
- "full": 271,
- "partial": 19,
+ "total": 76,
+ "full": 59,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/majority/cog.py:16:0",
@@ -55,132 +55,10 @@
    "reason": "function `_bars_file` has unannotated parameter(s): rows"
   },
   {
-   "src": "core/game/majority/cog.py:136:22",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/game/majority/cog.py:153:18",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/game/majority/cog.py:163:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/majority/cog.py:163:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "core/game/majority/cog.py:7:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/majority/cog.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/majority/cog.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/majority/cog.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/majority/cog.py:12:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/majority/cog.py:13:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/majority/cog.py:20:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/majority/cog.py:70:24",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
    "src": "core/game/majority/cog.py:121:4",
    "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_play` inferred from same-module call sites/defaults: channel: __XlateNamespace"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/majority/cog.py:140:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/majority/cog.py:148:23",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/majority/cog.py:155:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/majority/cog.py:161:16",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/game/majority/cog.py:167:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
+   "rule": "py-fn-def",
+   "reason": "function `_play` has unannotated parameter(s): channel"
   }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -8046,13 +8046,13 @@ impl RecipeDefinitionTest {
                 .clone();
             __xlate_assert_in(
                 __xlate_py_from_json(&(a)),
-                __xlate_py_from_json(&(items.ITEM_DEFS)),
+                __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                 self.__base.long_message,
                 Some(__str_of(&recipe)),
             );
             __xlate_assert_in(
                 __xlate_py_from_json(&(b)),
-                __xlate_py_from_json(&(items.ITEM_DEFS)),
+                __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                 self.__base.long_message,
                 Some(__str_of(&recipe)),
             );
@@ -8406,14 +8406,14 @@ impl RecipeDefinitionTest {
         }
         __xlate_assert_in(
             __XlatePyVal::Str(("ago_core").to_string()),
-            __xlate_py_from_json(&(items.ITEM_DEFS)),
+            __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_from_json(&(items.ITEM_DEFS)),
+                    __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                     __XlatePyVal::Str(("ago_core").to_string()),
                 ),
                 __XlatePyVal::Str(("kind").to_string()),
@@ -8425,7 +8425,7 @@ impl RecipeDefinitionTest {
         __xlate_assert_false(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_from_json(&(items.ITEM_DEFS)),
+                    __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                     __XlatePyVal::Str(("ago_core").to_string()),
                 ),
                 __XlatePyVal::Str(("purchasable").to_string()),
@@ -8436,7 +8436,7 @@ impl RecipeDefinitionTest {
         __xlate_assert_cmp(
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_from_json(&(items.ITEM_DEFS)),
+                    __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                     __XlatePyVal::Str(("ago_core").to_string()),
                 ),
                 __XlatePyVal::Str(("sell_price").to_string()),
@@ -8459,14 +8459,16 @@ impl RecipeDefinitionTest {
         } {
             __xlate_assert_in(
                 __XlatePyVal::Str((item_id).to_string()),
-                __xlate_py_from_json(&(items.ITEM_DEFS)),
+                __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                 self.__base.long_message,
                 None,
             );
             __xlate_assert_eq(
                 __xlate_py_subscript(
                     __xlate_py_subscript(
-                        __xlate_py_from_json(&(items.ITEM_DEFS)),
+                        __xlate_py_from_json(
+                            &(crate::core::general::items::items::__data_ITEM_DEFS()),
+                        ),
                         __XlatePyVal::Str((item_id).to_string()),
                     ),
                     __XlatePyVal::Str(("kind").to_string()),
@@ -8478,7 +8480,9 @@ impl RecipeDefinitionTest {
             __xlate_assert_false(
                 __xlate_py_subscript(
                     __xlate_py_subscript(
-                        __xlate_py_from_json(&(items.ITEM_DEFS)),
+                        __xlate_py_from_json(
+                            &(crate::core::general::items::items::__data_ITEM_DEFS()),
+                        ),
                         __XlatePyVal::Str((item_id).to_string()),
                     ),
                     __XlatePyVal::Str(("purchasable").to_string()),

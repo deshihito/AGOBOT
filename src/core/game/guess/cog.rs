@@ -1,19 +1,5 @@
 use serde_json::Value;
 
-static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
-fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
-    v.get(k).unwrap_or(&__XLATE_NULL)
-}
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -153,46 +139,6 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
         }
     })
     .await
-}
-fn __xlate_fmt_f64(__v: f64) -> String {
-    if __v.is_nan() {
-        return "nan".to_string();
-    }
-    if __v.is_infinite() {
-        return if __v.is_sign_negative() {
-            "-inf".to_string()
-        } else {
-            "inf".to_string()
-        };
-    }
-    if __v == 0.0 {
-        return if __v.is_sign_negative() {
-            "-0.0".to_string()
-        } else {
-            "0.0".to_string()
-        };
-    }
-    let __abs = __v.abs();
-    if __abs >= 1e16 || __abs < 1e-4 {
-        let __raw = format!("{:e}", __v);
-        if let Some((__mant, __exp_str)) = __raw.split_once('e') {
-            let __exp: i32 = __exp_str.parse().unwrap_or(0);
-            let __sign = if __exp < 0 { '-' } else { '+' };
-            let __exp_abs = __exp.abs();
-            return if __exp_abs < 10 {
-                format!("{}e{}0{}", __mant, __sign, __exp_abs)
-            } else {
-                format!("{}e{}{}", __mant, __sign, __exp_abs)
-            };
-        }
-        return __raw;
-    }
-    let __s = format!("{}", __v);
-    if !__s.contains('.') && !__s.contains('e') {
-        format!("{}.0", __s)
-    } else {
-        __s
-    }
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -780,8 +726,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -892,17 +838,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1053,12 +999,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -1210,271 +1156,6 @@ impl __XlateLogger {
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
     }
-}
-fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
-    let __neg = __int_part.starts_with('-');
-    let __digits = if __neg { &__int_part[1..] } else { __int_part };
-    let mut __out = String::new();
-    if __neg {
-        __out.push('-');
-    }
-    for (__i, __c) in __digits.chars().enumerate() {
-        if __i > 0 && (__digits.len() - __i) % 3 == 0 {
-            __out.push(__sep);
-        }
-        __out.push(__c);
-    }
-    __out
-}
-struct __XlateSpec {
-    fill: char,
-    align: Option<char>,
-    sign: Option<char>,
-    zero: bool,
-    width: usize,
-    grouping: Option<char>,
-    precision: Option<usize>,
-    ty: Option<char>,
-}
-fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
-    let __chars: Vec<char> = __spec.chars().collect();
-    let mut __i = 0usize;
-    let mut __fill = ' ';
-    let mut __align = None;
-    if __chars.len() >= 2 && matches!(__chars[1], '<' | '>' | '=' | '^') {
-        __fill = __chars[0];
-        __align = Some(__chars[1]);
-        __i = 2;
-    } else if !__chars.is_empty() && matches!(__chars[0], '<' | '>' | '=' | '^') {
-        __align = Some(__chars[0]);
-        __i = 1;
-    }
-    let mut __sign = None;
-    if __i < __chars.len() && matches!(__chars[__i], '+' | '-' | ' ') {
-        __sign = Some(__chars[__i]);
-        __i += 1;
-    }
-    if __i < __chars.len() && __chars[__i] == '#' {
-        __i += 1;
-    }
-    let mut __zero = false;
-    if __i < __chars.len() && __chars[__i] == '0' {
-        __zero = true;
-        __i += 1;
-    }
-    let mut __width = 0usize;
-    while __i < __chars.len() && __chars[__i].is_ascii_digit() {
-        __width = __width * 10 + (__chars[__i] as usize - '0' as usize);
-        __i += 1;
-    }
-    let mut __grouping = None;
-    if __i < __chars.len() && matches!(__chars[__i], ',' | '_') {
-        __grouping = Some(__chars[__i]);
-        __i += 1;
-    }
-    let mut __precision = None;
-    if __i < __chars.len() && __chars[__i] == '.' {
-        __i += 1;
-        let mut __p = 0usize;
-        while __i < __chars.len() && __chars[__i].is_ascii_digit() {
-            __p = __p * 10 + (__chars[__i] as usize - '0' as usize);
-            __i += 1;
-        }
-        __precision = Some(__p);
-    }
-    let __ty = if __i < __chars.len() {
-        Some(__chars[__i])
-    } else {
-        None
-    };
-    __XlateSpec {
-        fill: __fill,
-        align: __align,
-        sign: __sign,
-        zero: __zero,
-        width: __width,
-        grouping: __grouping,
-        precision: __precision,
-        ty: __ty,
-    }
-}
-fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> String {
-    let __len = __body.chars().count();
-    if __sp.width <= __len {
-        return __body;
-    }
-    let __pad = __sp.width - __len;
-    let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
-    if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len =
-            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
-        return format!(
-            "{}{}{}",
-            &__body[..__sign_len],
-            "0".repeat(__pad),
-            &__body[__sign_len..]
-        );
-    }
-    match __align {
-        '<' => format!("{}{}", __body, __sp.fill.to_string().repeat(__pad)),
-        '^' => {
-            let __left = __pad / 2;
-            format!(
-                "{}{}{}",
-                __sp.fill.to_string().repeat(__left),
-                __body,
-                __sp.fill.to_string().repeat(__pad - __left)
-            )
-        }
-        '=' if __numeric => {
-            let __sign_len =
-                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                    1
-                } else {
-                    0
-                };
-            format!(
-                "{}{}{}",
-                &__body[..__sign_len],
-                __sp.fill.to_string().repeat(__pad),
-                &__body[__sign_len..]
-            )
-        }
-        _ => format!("{}{}", __sp.fill.to_string().repeat(__pad), __body),
-    }
-}
-fn __xlate_apply_sign(__body: String, __neg: bool, __sp: &__XlateSpec) -> String {
-    if __neg {
-        format!("-{}", __body)
-    } else {
-        match __sp.sign {
-            Some('+') => format!("+{}", __body),
-            Some(' ') => format!(" {}", __body),
-            _ => __body,
-        }
-    }
-}
-fn __xlate_group_body(__body: &str, __sp: &__XlateSpec) -> String {
-    if let Some(__sep) = __sp.grouping {
-        let (__int, __rest) = match __body.find('.') {
-            Some(__p) => (&__body[..__p], &__body[__p..]),
-            None => (__body, ""),
-        };
-        format!("{}{}", __xlate_group_digits(__int, __sep), __rest)
-    } else {
-        __body.to_string()
-    }
-}
-fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
-    let __sp = __xlate_parse_spec(__spec);
-    let __ty = __sp.ty.unwrap_or('g');
-    if __v.is_nan() {
-        let __body = if __ty.is_uppercase() { "NAN" } else { "nan" };
-        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
-        return __xlate_pad_spec(__signed, &__sp, true);
-    }
-    if __v.is_infinite() {
-        let __body = if __ty.is_uppercase() { "INF" } else { "inf" };
-        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
-        return __xlate_pad_spec(__signed, &__sp, true);
-    }
-    let __neg = __v.is_sign_negative();
-    let __a = __v.abs();
-    let __body = match __ty {
-        'f' | 'F' => {
-            let __p = __sp.precision.unwrap_or(6);
-            __xlate_group_body(&format!("{:.*}", __p, __a), &__sp)
-        }
-        '%' => {
-            let __p = __sp.precision.unwrap_or(6);
-            format!(
-                "{}%",
-                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
-            )
-        }
-        'e' | 'E' => {
-            let __p = __sp.precision.unwrap_or(6);
-            let __raw = format!("{:.*e}", __p, __a);
-            let (__mant, __exp) = __raw.split_once('e').unwrap();
-            let __exp: i32 = __exp.parse().unwrap_or(0);
-            format!(
-                "{}{}{}{:02}",
-                __mant,
-                if __ty == 'E' { 'E' } else { 'e' },
-                if __exp < 0 { '-' } else { '+' },
-                __exp.abs()
-            )
-        }
-        _ => {
-            // 'g' / 'G' / default
-            let __p = __sp.precision.unwrap_or(6).max(1);
-            if __a == 0.0 {
-                "0".to_string()
-            } else {
-                let __exp = __a.log10().floor() as i32;
-                if __exp < -4 || __exp >= __p as i32 {
-                    let __raw = format!("{:.*e}", __p - 1, __a);
-                    let (__mant, __e) = __raw.split_once('e').unwrap();
-                    let __mant = __mant.trim_end_matches('0').trim_end_matches('.');
-                    let __e: i32 = __e.parse().unwrap_or(0);
-                    format!(
-                        "{}{}{}{:02}",
-                        __mant,
-                        if __ty == 'G' { 'E' } else { 'e' },
-                        if __e < 0 { '-' } else { '+' },
-                        __e.abs()
-                    )
-                } else {
-                    let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
-                    let __raw = format!("{:.*}", __dec, __a);
-                    let __trimmed = if __raw.contains('.') {
-                        __raw
-                            .trim_end_matches('0')
-                            .trim_end_matches('.')
-                            .to_string()
-                    } else {
-                        __raw
-                    };
-                    __xlate_group_body(&__trimmed, &__sp)
-                }
-            }
-        }
-    };
-    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
-    __xlate_pad_spec(__signed, &__sp, true)
-}
-fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
-    let __sp = __xlate_parse_spec(__spec);
-    let __ty = __sp.ty.unwrap_or('d');
-    if matches!(__ty, 'f' | 'F' | 'e' | 'E' | 'g' | 'G' | '%') {
-        return __xlate_pyformat_f64(__v as f64, __spec);
-    }
-    let __neg = __v < 0;
-    let __a = (__v as i128).unsigned_abs() as u64;
-    let __body = match __ty {
-        'x' => format!("{:x}", __a),
-        'X' => format!("{:X}", __a),
-        'o' => format!("{:o}", __a),
-        'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32)
-            .map(|__c| __c.to_string())
-            .unwrap_or_default(),
-        _ => __xlate_group_body(&__a.to_string(), &__sp),
-    };
-    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
-    __xlate_pad_spec(__signed, &__sp, true)
-}
-fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
-    let __sp = __xlate_parse_spec(__spec);
-    let __body: String = match __sp.precision {
-        Some(__p) => __v.chars().take(__p).collect(),
-        None => __v.to_string(),
-    };
-    __xlate_pad_spec(__body, &__sp, false)
 }
 
 // ===== discord.py UI runtime (2.7.1 payload semantics) =====
@@ -3780,7 +3461,15 @@ pub fn resolve_guess(bet: i64, selected: i64, answer: i64) -> (bool, i64) {
     if bet <= 0 {
         __xlate_raise("ValueError", format!("{}", "bet must be positive"));
     }
-    if !(1, 2, 3).contains(&selected) || !(1, 2, 3).contains(&answer) {
+    if !{
+        let __in_lhs = selected;
+        let __in_t = (1, 2, 3);
+        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
+    } || !{
+        let __in_lhs = answer;
+        let __in_t = (1, 2, 3);
+        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
+    } {
         __xlate_raise(
             "ValueError",
             format!("{}", "choice must be between 1 and 3"),
@@ -3964,196 +3653,7 @@ impl Guess {
         "".to_string()
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/guess/cog.py:68:4)
-    pub async fn play(&self, interaction: FakeInteraction, bet: i64, choice: i64) {
-        let mut user_id = format!("{}", interaction.user.id);
-        if bet <= 0 {
-            (interaction
-                .response
-                .send_message("賭け額は1以上で指定してください。"))
-            .await;
-            return;
-        }
-        if !(1, 2, 3).contains(&choice) {
-            (interaction
-                .response
-                .send_message("数字は1・2・3から選んでください。"))
-            .await;
-            return;
-        }
-        let mut balance: i64 = 0i64;
-        {
-            __xlate_install_exc_hook();
-            let mut __try_ret_7: Option<()> = None;
-            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_6 = __xlate_catch_future((async || -> Option<()> {
-                let mut profile = (self._get_profile(user_id)).await;
-                balance = ({
-                    let __v = (__get(&profile, "balance")).clone();
-                    if __truthy(&(__v)) {
-                        (__v).clone()
-                    } else {
-                        serde_json::to_value(&(0)).unwrap()
-                    }
-                } as i64);
-                None
-            })())
-            .await;
-            match __try_res_6 {
-                Ok(__r) => {
-                    if __r.is_some() {
-                        __try_ret_7 = __r;
-                    } else {
-                    }
-                }
-                Err(__payload) => {
-                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                        let __exc = __exc.clone();
-                        if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_9 = __xlate_catch_future((async || -> Option<()> {
-                                (interaction.response.send_message(
-                                    "残高を読み込めませんでした。時間を置いて再度お試しください。",
-                                ))
-                                .await;
-                                return Some(());
-                                None
-                            })())
-                            .await;
-                            match __h_res_9 {
-                                Ok(__hr) => {
-                                    __try_ret_7 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_8 = Some(__hp);
-                                }
-                            }
-                        } else {
-                            __try_pend_8 = Some(__payload);
-                        }
-                    } else {
-                        __try_pend_8 = Some(__payload);
-                    }
-                }
-            }
-            if let Some(__p) = __try_pend_8 {
-                std::panic::resume_unwind(__p);
-            }
-            if let Some(__v) = __try_ret_7 {
-                return;
-            }
-        }
-        if balance <= 0 {
-            (interaction.response.send_message(format!(
-                "残高が {} ago のため、賭けられません。",
-                __xlate_pyformat_i64(balance, ",")
-            )))
-            .await;
-            return;
-        }
-        if bet > balance || max_loss(bet) > balance {
-            (interaction.response.send_message(format!("残高が足りません。負けると賭け額の{}倍が引かれるため、現在の残高 {} ago で賭けられるのは {} ago までです。", __xlate_fmt_f64(LOSS_MULTIPLIER), __xlate_pyformat_i64(balance, ","), __xlate_pyformat_i64(max_bet(balance), ",")))).await;
-            return;
-        }
-        let mut answer = __xlate_rand_randint(1, 3);
-        let (mut won, mut delta) = resolve_guess(bet, choice, answer);
-        let mut applied: Option<(i64, i64)> = None;
-        {
-            __xlate_install_exc_hook();
-            let mut __try_ret_11: Option<()> = None;
-            let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_10 = __xlate_catch_future((async || -> Option<()> {
-                applied = (self._apply_delta(user_id, delta, won)).await;
-                None
-            })())
-            .await;
-            match __try_res_10 {
-                Ok(__r) => {
-                    if __r.is_some() {
-                        __try_ret_11 = __r;
-                    } else {
-                    }
-                }
-                Err(__payload) => {
-                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                        let __exc = __exc.clone();
-                        if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_13 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    applied = {
-                                        let _ = (());
-                                        None
-                                    };
-                                    None
-                                }),
-                            );
-                            match __h_res_13 {
-                                Ok(__hr) => {
-                                    __try_ret_11 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_12 = Some(__hp);
-                                }
-                            }
-                        } else {
-                            __try_pend_12 = Some(__payload);
-                        }
-                    } else {
-                        __try_pend_12 = Some(__payload);
-                    }
-                }
-            }
-            if let Some(__p) = __try_pend_12 {
-                std::panic::resume_unwind(__p);
-            }
-            if let Some(__v) = __try_ret_11 {
-                return;
-            }
-        }
-        if applied.is_none() {
-            (interaction.response.send_message("残高を更新できなかったため、このゲームは無効になりました。時間を置いて再度お試しください。")).await;
-            return;
-        }
-        let (mut actual_delta, mut new_balance) = applied.clone().unwrap();
-        let mut lines = vec![
-            format!("選択した数字: **{}**", choice),
-            format!("正解の数字: **{}**", answer),
-            "".to_string(),
-            format!(
-                "{}",
-                if won {
-                    "正解です。"
-                } else {
-                    "不正解です。"
-                }
-            ),
-            format!(
-                "結果: {} | 変動 **{} ago**",
-                if won { "勝ち" } else { "負け" },
-                __xlate_pyformat_i64(actual_delta, "+,")
-            ),
-            format!("残高: **{} ago**", __xlate_pyformat_i64(new_balance, ",")),
-        ];
-        let mut stats = crate::core::game::hub::game_records::record_guess_safely(
-            user_id,
-            bet,
-            won,
-            actual_delta,
-        );
-        if stats.is_some() {
-            lines.extend(vec![
-                "".to_string(),
-                "あなたの通算成績:".to_string(),
-                crate::core::game::hub::game_records::format_guess_stats(
-                    &(serde_json::to_value(&(stats.clone().unwrap())).unwrap()),
-                ),
-            ]);
-        }
-        lines.push(format!(
-            "（勝利時は賭け額の{}倍、敗北時は{}倍を反映）",
-            __xlate_fmt_f64(WIN_MULTIPLIER),
-            __xlate_fmt_f64(LOSS_MULTIPLIER)
-        ));
-        (interaction.response.send_message()).await;
-    }
+    // UNIMPLEMENTED: function `play` has unannotated parameter(s): interaction (core/game/guess/cog.py:72:4)
     pub async fn _get_profile(&self, user_id: String) -> Value {
         let mut result = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         if result.data {
@@ -4177,16 +3677,16 @@ impl Guess {
             let mut actual_delta = new_balance - old_balance;
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_15: Option<Option<(i64, i64)>> = None;
-                let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_14 = __xlate_catch_future((async || -> Option<Option<(i64, i64)>> {
+                let mut __try_ret_7: Option<Option<(i64, i64)>> = None;
+                let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_6 = __xlate_catch_future((async || -> Option<Option<(i64, i64)>> {
                     (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
                     None
                 })()).await;
-                match __try_res_14 {
+                match __try_res_6 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_15 = __r;
+                            __try_ret_7 = __r;
                         } else {
                         }
                     }
@@ -4194,7 +3694,7 @@ impl Guess {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_17 =
+                                let __h_res_9 =
                                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                         || -> Option<Option<(i64, i64)>> {
                                             __data_logger().warning(&format!(
@@ -4204,26 +3704,26 @@ impl Guess {
                                             None
                                         },
                                     ));
-                                match __h_res_17 {
+                                match __h_res_9 {
                                     Ok(__hr) => {
-                                        __try_ret_15 = __hr;
+                                        __try_ret_7 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_16 = Some(__hp);
+                                        __try_pend_8 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_16 = Some(__payload);
+                                __try_pend_8 = Some(__payload);
                             }
                         } else {
-                            __try_pend_16 = Some(__payload);
+                            __try_pend_8 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_16 {
+                if let Some(__p) = __try_pend_8 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_15 {
+                if let Some(__v) = __try_ret_7 {
                     return __v;
                 }
             }

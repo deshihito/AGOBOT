@@ -6540,34 +6540,42 @@ impl LostUpdateTest {
         }
         __errs
     }
-    pub fn make_store<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `make_store` has unannotated parameter `remote`")
+    pub fn make_store(
+        &mut self,
+        remote: &Value,
+    ) -> (crate::core::support::guild_settings::GuildSettings, FakeKV) {
+        let mut kv = FakeKV::new(remote.clone());
+        let mut store = GuildSettings::new(kv);
+        store.reload_interval = ((3600) as f64);
+        (store, kv)
     }
     pub async fn test_dashboard_save_survives_stale_update_other_section(&mut self) {
-        let (mut store, mut kv) = self.make_store(serde_json::Value::Object(
-            vec![(
-                ("123").to_string(),
-                (serde_json::Value::Object(
-                    vec![(
-                        ("assist_welcome").to_string(),
-                        (serde_json::Value::Object(
-                            vec![(
-                                ("enabled").to_string(),
-                                serde_json::to_value(&(false)).unwrap(),
-                            )]
-                            .into_iter()
-                            .collect(),
-                        ))
-                        .clone(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let (mut store, mut kv) = self.make_store(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("123").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("assist_welcome").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("enabled").to_string(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         (store.ensure_loaded()).await;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_guild_settings_lost_update.py:61:8)
         (store.update(
@@ -6623,30 +6631,32 @@ impl LostUpdateTest {
         );
     }
     pub async fn test_dashboard_save_survives_stale_update_same_section(&mut self) {
-        let (mut store, mut kv) = self.make_store(serde_json::Value::Object(
-            vec![(
-                ("123").to_string(),
-                (serde_json::Value::Object(
-                    vec![(
-                        ("assist_timed").to_string(),
-                        (serde_json::Value::Object(
-                            vec![(
-                                ("channel_id").to_string(),
-                                serde_json::to_value(&(111)).unwrap(),
-                            )]
-                            .into_iter()
-                            .collect(),
-                        ))
-                        .clone(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let (mut store, mut kv) = self.make_store(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("123").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("assist_timed").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("channel_id").to_string(),
+                                    serde_json::to_value(&(111)).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         (store.ensure_loaded()).await;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_guild_settings_lost_update.py:75:8)
         (store.update(
@@ -6691,30 +6701,32 @@ impl LostUpdateTest {
         );
     }
     pub async fn test_saved_value_intact_after_ttl_expiry(&mut self) {
-        let (mut store, mut kv) = self.make_store(serde_json::Value::Object(
-            vec![(
-                ("123").to_string(),
-                (serde_json::Value::Object(
-                    vec![(
-                        ("assist_welcome").to_string(),
-                        (serde_json::Value::Object(
-                            vec![(
-                                ("enabled").to_string(),
-                                serde_json::to_value(&(false)).unwrap(),
-                            )]
-                            .into_iter()
-                            .collect(),
-                        ))
-                        .clone(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let (mut store, mut kv) = self.make_store(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("123").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("assist_welcome").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(
+                                    ("enabled").to_string(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         (store.ensure_loaded()).await;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_guild_settings_lost_update.py:85:8)
         (store.update(
@@ -6754,27 +6766,29 @@ impl LostUpdateTest {
         );
     }
     pub async fn test_update_delete_keeps_external_sections(&mut self) {
-        let (mut store, mut kv) = self.make_store(serde_json::Value::Object(
-            vec![(
-                ("123").to_string(),
-                (serde_json::Value::Object(
-                    vec![(
-                        ("a").to_string(),
-                        (serde_json::Value::Object(
-                            vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())]
-                                .into_iter()
-                                .collect(),
-                        ))
-                        .clone(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let (mut store, mut kv) = self.make_store(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("123").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("a").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())]
+                                    .into_iter()
+                                    .collect(),
+                            ))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         (store.ensure_loaded()).await;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_guild_settings_lost_update.py:97:8)
         (store.update(
@@ -6810,7 +6824,10 @@ impl LostUpdateTest {
         );
     }
     pub async fn test_plain_update_still_roundtrips(&mut self) {
-        let (mut store, mut kv) = self.make_store(());
+        let (mut store, mut kv) = self.make_store({
+            let _ = (());
+            &serde_json::Value::Null
+        });
         (store.update(
             456,
             "assist_invites".to_string(),
@@ -7009,8 +7026,20 @@ impl LoadOneTest {
             .to_string_lossy()
             .into_owned();
     }
-    pub fn store<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `store` has unannotated parameter `client`")
+    pub fn store(
+        &mut self,
+        client: crate::tests::fake_kv_supabase::FakeKVSupabase,
+        namespace: String,
+    ) -> crate::core::support::storage::KVStore {
+        KVStore::new(
+            namespace,
+            client,
+            serde_json::to_value(&(self.path)).unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        )
     }
     pub async fn test_returns_remote_value_and_none_for_missing(&mut self) {
         let mut db = FakeKVSupabase::new(

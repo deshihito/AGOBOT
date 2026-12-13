@@ -2,9 +2,9 @@
  "source": "core/game/seizon/cog.py",
  "from": "python",
  "to": "rust",
- "total": 366,
- "full": 327,
- "partial": 22,
+ "total": 362,
+ "full": 323,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/game/seizon/cog.py:32:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
-  },
-  {
-   "src": "core/game/seizon/cog.py:34:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.seizon.analysis` has unresolved symbol(s): average_hourly_profile"
   },
   {
    "src": "core/game/seizon/cog.py:39:0",
@@ -108,126 +102,5 @@
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/game/seizon/cog.py:21:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/seizon/cog.py:22:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/seizon/cog.py:23:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/seizon/cog.py:24:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/seizon/cog.py:25:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/seizon/cog.py:26:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/seizon/cog.py:28:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/seizon/cog.py:29:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/seizon/cog.py:30:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/game/seizon/cog.py:59:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/seizon/cog.py:61:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/seizon/cog.py:62:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `RECORD_INTERVAL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/seizon/cog.py:74:0",
-   "node": "AnnAssign",
-   "rule": "py-global",
-   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-  },
-  {
-   "src": "core/game/seizon/cog.py:144:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/seizon/cog.py:166:11",
-   "node": "MethodCall",
-   "rule": "py-stdlib-datetime",
-   "reason": "naive now() modelled in UTC"
-  },
-  {
-   "src": "core/game/seizon/cog.py:190:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `ALTITUDE_BANDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/seizon/cog.py:238:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/seizon/cog.py:82:45",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/game/seizon/cog.py:82:55",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

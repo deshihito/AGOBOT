@@ -6461,7 +6461,72 @@ impl ShortcutRootsGenerationTest {
     }
 }
 
-// UNIMPLEMENTED: function `_action_candidates` has unannotated parameter(s): registry (tests/test_action_registry.py:159:0)
+pub fn _action_candidates(
+    mut registry: Option<crate::core::general::action_registry::ActionRegistry>,
+) -> Value {
+    registry = Some({
+        let __v = (registry).clone();
+        if (__v).as_ref().is_some_and(|__x| true) {
+            __v.unwrap()
+        } else {
+            crate::core::general::action_registry::default_registry()
+        }
+    });
+    let mut candidates = serde_json::Value::Object(vec![].into_iter().collect());
+    for spec in registry.clone().unwrap().all() {
+        if !spec.surfaces.contains(&"aitools") || spec.risk.as_str() == "blocked" {
+            continue;
+        }
+        if crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
+            .contains(&spec.id)
+        {
+            continue;
+        }
+        candidates[spec.id.to_lowercase()] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("root").to_string(),
+                        serde_json::to_value(&(spec.root)).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&(spec.value)).unwrap(),
+                    ),
+                    (
+                        ("label").to_string(),
+                        serde_json::to_value(&(spec.label)).unwrap(),
+                    ),
+                    (
+                        ("genre").to_string(),
+                        serde_json::to_value(
+                            &(crate::core::general::action_registry::ROOT_LABELS
+                                .iter()
+                                .find(|(__k, _)| *__k == spec.root)
+                                .map(|(_, __v)| *__v)
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("{:?}", spec.root))
+                                })),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("risk").to_string(),
+                        serde_json::to_value(&(spec.risk)).unwrap(),
+                    ),
+                    (
+                        ("params").to_string(),
+                        serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
+    }
+    candidates
+}
 
 pub struct AICandidatesTest {
     pub __base: __XlateTestCase,
@@ -6519,7 +6584,8 @@ impl AICandidatesTest {
         DATA.get_or_init(|| std::sync::Mutex::new(None))
     }
     pub fn setUpClass() {
-        *AICandidatesTest::__classvar_candidates().lock().unwrap() = Some(_action_candidates(()));
+        *AICandidatesTest::__classvar_candidates().lock().unwrap() =
+            Some(_action_candidates({ None }));
     }
     pub fn test_blocked_actions_are_excluded(&mut self) {
         for key in crate::core::general::action_registry::__data_AI_BLOCKED_IDS()
@@ -6751,12 +6817,12 @@ impl ConfirmTierTest {
     pub fn setUpClass() {
         *ConfirmTierTest::__classvar_registry().lock().unwrap() =
             crate::core::general::action_registry::default_registry();
-        *ConfirmTierTest::__classvar_candidates().lock().unwrap() = Some(_action_candidates(
+        *ConfirmTierTest::__classvar_candidates().lock().unwrap() = Some(_action_candidates(Some(
             ConfirmTierTest::__classvar_registry()
                 .lock()
                 .unwrap()
                 .clone(),
-        ));
+        )));
     }
     pub fn test_id_sets_match_the_decision(&mut self) {
         __xlate_assert_eq(

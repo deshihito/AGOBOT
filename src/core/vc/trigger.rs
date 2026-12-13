@@ -1178,7 +1178,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/trigger.py:7:0)
+// import shlex (unused stdlib erased)
 
 // import subprocess (mapped)
 

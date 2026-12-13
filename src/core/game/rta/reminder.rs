@@ -1,5 +1,3 @@
-use serde_json::Value;
-
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -119,15 +117,15 @@ impl __XlateLogger {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `socket` has no Rust mapping (core/game/rta/reminder.py:4:0)
+// import socket (unused stdlib erased)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/game/rta/reminder.py:5:0)
+// import struct (unused stdlib erased)
 
 // import time (mapped)
 
 // import collections (mapped)
 
-// UNIMPLEMENTED: import `concurrent.futures` has no Rust mapping (core/game/rta/reminder.py:8:0)
+// import concurrent.futures (unused stdlib erased)
 
 // import dataclasses (mapped)
 
@@ -168,29 +166,46 @@ impl ReminderMixin {
     // UNIMPLEMENTED: return type of `_send_lead` cannot be determined uniquely from its return statements (core/game/rta/reminder.py:26:4)
     // UNIMPLEMENTED: function `_observe_send` has unannotated parameter(s): source, started, message (core/game/rta/reminder.py:35:4)
     // UNIMPLEMENTED: function `_send_timed` has unannotated parameter(s): channel (core/game/rta/reminder.py:44:4)
-    // UNIMPLEMENTED: function `_register` has unannotated parameter(s): rem (core/game/rta/reminder.py:51:4)
-    pub fn _cancel(&self, mid: &Value, mark_done: bool) {
-        if mark_done {
-            self._done.add(mid);
+    pub fn _register(&self, rem: crate::core::game::rta::types::_Reminder) -> bool {
+        let mut mid = rem.message_id;
+        if self._timers.contains(&mid) || self._done.contains(&mid) {
+            return false;
         }
-        let mut task = self._timers.pop(mid, ());
-        self._reminders.pop(mid, ());
-        if task.is_some() && !(task.done()) {
-            task.cancel();
-        }
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/rta/reminder.py:55:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/rta/reminder.py:56:8)
+        true
     }
+    // UNIMPLEMENTED: function `_cancel` has unannotated parameter(s): mid (core/game/rta/reminder.py:61:4)
     // UNIMPLEMENTED: function `_cancel_guild` has unannotated parameter(s): guild_id (core/game/rta/reminder.py:70:4)
     // UNIMPLEMENTED: function `_register_reminder` has unannotated parameter(s): message, user_id, kind, event_at, due_at (core/game/rta/reminder.py:76:4)
     // UNIMPLEMENTED: function `_persist_reminder` has unannotated parameter(s): rem, superseded (core/game/rta/reminder.py:98:4)
     // UNIMPLEMENTED: function `_start_rta_timer` has unannotated parameter(s): rem (core/game/rta/reminder.py:113:4)
     // UNIMPLEMENTED: function `_mark_sent` has unannotated parameter(s): message_ids (core/game/rta/reminder.py:129:4)
     // UNIMPLEMENTED: function `_sleep_until` has unannotated parameter(s): target_fn (core/game/rta/reminder.py:143:4)
-    // UNIMPLEMENTED: function `_fire_target` has unannotated parameter(s): rem (core/game/rta/reminder.py:157:4)
-    // UNIMPLEMENTED: function `_run_reminder` has unannotated parameter(s): rem (core/game/rta/reminder.py:161:4)
-    // UNIMPLEMENTED: function `_resolve_channel` has unannotated parameter(s): channel_id (core/game/rta/reminder.py:182:4)
-    // UNIMPLEMENTED: function `_finish` has unannotated parameter(s): rem, reason, level (core/game/rta/reminder.py:194:4)
-    // UNIMPLEMENTED: function `_prepare` has unannotated parameter(s): rem (core/game/rta/reminder.py:201:4)
-    // UNIMPLEMENTED: function `_fire` has unannotated parameter(s): rem, channel, embed, reference, role_id (core/game/rta/reminder.py:241:4)
+    // UNIMPLEMENTED: return type of `_fire_target` cannot be determined uniquely from its return statements (core/game/rta/reminder.py:157:4)
+    pub async fn _run_reminder(&self, mut rem: crate::core::game::rta::types::_Reminder) {
+        let mut mid = rem.message_id;
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/game/rta/reminder.py:163:8)
+    }
+    // UNIMPLEMENTED: return type of `_resolve_channel` cannot be determined uniquely from its return statements (core/game/rta/reminder.py:182:4)
+    pub async fn _finish(
+        &self,
+        rem: crate::core::game::rta::types::_Reminder,
+        reason: String,
+        level: i64,
+    ) {
+        self._done.add(rem.message_id);
+        __data_logger().log(
+            level,
+            "Reminder finished without a send: message=%s kind=%s reason=%s",
+            rem.message_id,
+            rem.kind,
+            reason,
+        );
+        (self._mark_sent(vec![rem.message_id])).await;
+    }
+    // UNIMPLEMENTED: return type of `_prepare` cannot be determined uniquely from its return statements (core/game/rta/reminder.py:201:4)
+    // UNIMPLEMENTED: function `_fire` has unannotated parameter(s): channel, embed, reference, role_id (core/game/rta/reminder.py:241:4)
 }
 
 fn main() {}

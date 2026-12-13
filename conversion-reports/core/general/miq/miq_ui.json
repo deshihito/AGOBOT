@@ -64,7 +64,7 @@
    "src": "core/general/miq/miq_ui.py:181:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `miq_output_can_manage` has unannotated parameter(s): user_id, requester_id, target_author_id"
+   "reason": "function `miq_output_can_manage` has unannotated parameter(s): user_id, target_author_id"
   },
   {
    "src": "core/general/miq/miq_ui.py:187:0",
@@ -198,54 +198,5 @@
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/general/miq/miq_ui.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/general/miq/miq_ui.py:43:20",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/general/miq/miq_ui.py:60:20",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/general/miq/miq_ui.py:77:20",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/general/miq/miq_ui.py:328:15",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/general/miq/miq_ui.py:333:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/miq/miq_ui.py:362:21",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

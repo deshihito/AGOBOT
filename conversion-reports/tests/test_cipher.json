@@ -18,49 +18,5 @@
    "rule": "py-fn-def",
    "reason": "function `play_round` has unannotated parameter(s): intercept0"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_cipher.py:9:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `make_game` inferred as `CipherGame`"
-  },
-  {
-   "src": "tests/test_cipher.py:15:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `wrong_code` inferred from same-module call sites/defaults: actual: Value"
-  },
-  {
-   "src": "tests/test_cipher.py:15:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `wrong_code` inferred as `Vec<i64>`"
-  },
-  {
-   "src": "tests/test_cipher.py:16:11",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_cipher.py:35:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_cipher.py:113:45",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict values lowered to Vec (insertion order not preserved)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

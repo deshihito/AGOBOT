@@ -1243,6 +1243,16 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 pub use crate::core::support::emojis::FAILED;
 
+pub fn __data_VOICE_NOT_JOINED() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        format!(
+            "{} ボイスチャンネルに参加してから実行してください。",
+            FAILED
+        )
+    })
+}
+
 pub const FEATURE_UNAVAILABLE_CONTACT: &str =
     "この機能は現在利用できません。Botの運営に連絡してください。";
 
@@ -1357,22 +1367,4 @@ pub const PAY_TO_BOT: &str = "Bot には送金できません。";
 
 pub const REFUND_FAILED_CONTACT: &str = "返金に失敗しました。Botの運営に連絡してください。";
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut VOICE_NOT_JOINED = format!(
-            "{} ボイスチャンネルに参加してから実行してください。",
-            FAILED
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

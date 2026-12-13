@@ -1405,6 +1405,34 @@ pub const DEFAULT_COOLDOWN_SECONDS: i64 = 1;
 
 pub const MAX_BLOCKED_CHANNELS: i64 = 25;
 
+pub fn __data_DEFAULTS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("enabled").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    ("cooldown_seconds").to_string(),
+                    serde_json::to_value(&(DEFAULT_COOLDOWN_SECONDS)).unwrap(),
+                ),
+                (
+                    ("blocked_source_channel_ids").to_string(),
+                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                ),
+                (
+                    ("blocked_trigger_channel_ids").to_string(),
+                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
+}
+
 pub fn _clean_channel_ids(value: &Value) -> Vec<i64> {
     let mut result: Vec<i64> = Vec::<i64>::new();
     if (value.is_array()) {
@@ -1546,40 +1574,4 @@ pub async fn fetch_settings(guild_id: i64) -> Value {
     unreachable!();
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut DEFAULTS: Value = serde_json::Value::Object(
-            vec![
-                (
-                    ("enabled").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-                (
-                    ("cooldown_seconds").to_string(),
-                    serde_json::to_value(&(DEFAULT_COOLDOWN_SECONDS)).unwrap(),
-                ),
-                (
-                    ("blocked_source_channel_ids").to_string(),
-                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                ),
-                (
-                    ("blocked_trigger_channel_ids").to_string(),
-                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

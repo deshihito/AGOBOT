@@ -2,6 +2,8 @@
 //!
 //! 偽の Discord と偽の Supabase は tests/test_all_commands.py のものを使う。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -154,6 +156,44 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
             Poll::Ready(v) => return v,
             Poll::Pending => std::thread::yield_now(),
         }
+    }
+}
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+impl serde::Serialize for __XlateObject {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        // A bare object() has no JSON representation; absorbed
+        // into a Value slot it becomes an empty object (identity
+        // is lost, as with any object -> JSON absorption).
+        use serde::ser::SerializeMap;
+        serializer.serialize_map(Some(0))?.end()
     }
 }
 
@@ -7080,9 +7120,9 @@ pub fn __data_ROOT() -> &'static PathBuf {
     })
 }
 
+pub use crate::tests::test_all_commands::fake_interaction;
 pub use crate::tests::test_all_commands::FakeDBAPI;
 pub use crate::tests::test_all_commands::USER_ID;
-// UNIMPLEMENTED: project import `tests.test_all_commands` has unresolved symbol(s): fake_interaction (tests/test_guess_clear.py:16:0)
 
 // import discord (subset mapped)
 
@@ -7099,7 +7139,16 @@ pub use crate::core::support::clear::cog::MAX_CLEAR;
 
 // UNIMPLEMENTED: function `sent_text` has unannotated parameter(s): entry (tests/test_guess_clear.py:30:0)
 
-// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): bot (tests/test_guess_clear.py:42:0)
+pub fn make_interaction(bot: __XlateBot) -> (__XlateNamespace, HashMap<String, __XlateMock>) {
+    let (mut interaction, mut recorder, mut objects) = fake_interaction(bot);
+    let mut sent: Vec<Value> = Vec::new();
+    // UNIMPLEMENTED: function `capture` has unannotated parameter(s): original (tests/test_guess_clear.py:46:4)
+    interaction.get_attr("response").send_message =
+        capture(interaction.get_attr("response").send_message);
+    interaction.get_attr("followup").send = capture(interaction.get_attr("followup").send);
+    interaction.set_attr("_sent", serde_json::to_value(&(sent)).unwrap());
+    (interaction, objects)
+}
 
 pub struct GuessTest {
     pub __base: __XlateTestCase,
@@ -7214,8 +7263,24 @@ impl GuessTest {
         self.bot = __XlateBot::new(serde_json::Value::String("!".to_string()), true);
         self.cog = crate::core::game::guess::cog::Guess::new(self.bot);
     }
-    pub fn set_balance<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `set_balance` has unannotated parameter `balance`")
+    pub fn set_balance(&mut self, balance: i64) {
+        self.db
+            .table("users".to_string())
+            .insert(serde_json::Value::Object(
+                vec![
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&(format!("{}", USER_ID))).unwrap(),
+                    ),
+                    (
+                        ("balance").to_string(),
+                        serde_json::to_value(&(balance)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .execute();
     }
     // UNIMPLEMENTED: return type of `balance` cannot be determined uniquely from its return statements (tests/test_guess_clear.py:72:4)
     pub fn history(&mut self) -> Vec<Value> {
@@ -7231,9 +7296,7 @@ impl GuessTest {
                     .collect::<Vec<Value>>()
             })
     }
-    pub fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `play` has unannotated parameter `bet`")
-    }
+    // UNIMPLEMENTED: return type of `play` cannot be determined uniquely from its return statements (tests/test_guess_clear.py:78:4)
     pub fn test_zero_balance_cannot_bet_even_if_it_would_win(&mut self) {
         self.set_balance(0);
         let (mut sent, mut played) = self.play(1000000, 1, 1);
@@ -7509,14 +7572,34 @@ impl ClearTest {
         self.bot = __XlateBot::new(serde_json::Value::String("!".to_string()), true);
         self.cog = ClearCog::new(self.bot);
     }
-    pub fn invoke<__T0, __T1, __T2, __T3>(
+    pub fn invoke(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-    ) {
-        todo!("UNIMPLEMENTED: method `invoke` has unannotated parameter `amount`")
+        amount: i64,
+        user_permissions: __XlatePermissions,
+        bot_permissions: Option<__XlatePermissions>,
+        purge: Option<__XlateMock>,
+    ) -> __XlateNamespace {
+        let (mut interaction, mut objects) = make_interaction(self.bot);
+        interaction.set_attr(
+            "permissions",
+            serde_json::to_value(&(user_permissions)).unwrap(),
+        );
+        if bot_permissions.is_some() {
+            interaction.set_attr(
+                "app_permissions",
+                serde_json::to_value(&(bot_permissions.clone().unwrap())).unwrap(),
+            );
+        }
+        interaction.get_attr("channel").purge = {
+            let __v = (purge).clone();
+            if (__v).as_ref().is_some_and(|__x| true) {
+                __v.unwrap()
+            } else {
+                __XlateMock::new("AsyncMock")
+            }
+        };
+        run(self.cog.clear(interaction, amount, ()));
+        interaction
     }
     pub fn test_command_is_hidden_from_members_without_manage_messages(&mut self) {
         // UNIMPLEMENTED: project import `core.support.entry` has unresolved symbol(s): SupportCog (tests/test_guess_clear.py:179:8)
@@ -7535,8 +7618,8 @@ impl ClearTest {
                 ("send_messages", true),
                 ("read_message_history", true),
             ]),
-            (),
-            (),
+            { None },
+            { None },
         );
         interaction.get_attr("channel").purge.assert_not_awaited();
         __xlate_assert_in(
@@ -7567,8 +7650,8 @@ impl ClearTest {
         let mut interaction = self.invoke(
             5,
             __XlatePermissions::new(0i64).with_flags(vec![("manage_messages", true)]),
-            (),
-            (),
+            { None },
+            { None },
         );
         interaction.get_attr("channel").purge.assert_awaited_once();
         __xlate_assert_eq(
@@ -7627,8 +7710,8 @@ impl ClearTest {
                 let mut interaction = self.invoke(
                     amount,
                     __XlatePermissions::new(0i64).with_flags(vec![("manage_messages", true)]),
-                    (),
-                    (),
+                    { None },
+                    { None },
                 );
                 interaction.get_attr("channel").purge.assert_not_awaited();
                 __xlate_assert_in(
@@ -7657,8 +7740,8 @@ impl ClearTest {
         let mut interaction = self.invoke(
             MAX_CLEAR,
             __XlatePermissions::new(0i64).with_flags(vec![("manage_messages", true)]),
-            (),
-            (),
+            { None },
+            { None },
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -7683,8 +7766,8 @@ impl ClearTest {
         let mut interaction = self.invoke(
             5,
             __XlatePermissions::new(0i64).with_flags(vec![("manage_messages", true)]),
-            __XlatePermissions::new(0i64).with_flags(vec![("send_messages", true)]),
-            (),
+            Some(__XlatePermissions::new(0i64).with_flags(vec![("send_messages", true)])),
+            { None },
         );
         interaction.get_attr("channel").purge.assert_not_awaited();
         __xlate_assert_in(
@@ -7725,14 +7808,14 @@ impl ClearTest {
         let mut interaction = self.invoke(
             5,
             __XlatePermissions::new(0i64).with_flags(vec![("manage_messages", true)]),
-            (),
-            {
+            { None },
+            Some({
                 let __mock = __XlateMock::new("AsyncMock");
                 {
                     let _ = &(forbidden);
                 }
                 __mock
-            },
+            }),
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("削除できませんでした").to_string()),

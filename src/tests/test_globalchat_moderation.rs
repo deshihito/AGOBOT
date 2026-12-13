@@ -7067,18 +7067,69 @@ impl CogTest {
         self.cog.active_channels = std::collections::HashSet::from([11, 22, 33]);
         self.cog.rate_limiter = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     }
-    pub fn msg<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `msg` has unannotated parameter `content`")
+    pub fn msg(&mut self, content: String, user_id: i64) -> __XlateNamespace {
+        let mut author = __XlateNamespace::new(vec![
+            ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+            (
+                "display_name".to_string(),
+                serde_json::to_value(&("u")).unwrap(),
+            ),
+            (
+                "display_avatar".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "url".to_string(),
+                        serde_json::to_value(&("x")).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            (
+                "send".to_string(),
+                serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+            ),
+        ]);
+        __XlateNamespace::new(vec![
+            (
+                "content".to_string(),
+                serde_json::to_value(&(content)).unwrap(),
+            ),
+            (
+                "author".to_string(),
+                serde_json::to_value(&(author)).unwrap(),
+            ),
+            (
+                "webhook_id".to_string(),
+                serde_json::to_value(&(())).unwrap(),
+            ),
+            (
+                "channel".to_string(),
+                serde_json::to_value(&(self.c1)).unwrap(),
+            ),
+            (
+                "guild".to_string(),
+                serde_json::to_value(&(self.g1)).unwrap(),
+            ),
+            (
+                "add_reaction".to_string(),
+                serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+            ),
+            (
+                "reply".to_string(),
+                serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+            ),
+        ])
     }
     // UNIMPLEMENTED: return type of `sent` cannot be determined uniquely from its return statements (tests/test_globalchat_moderation.py:110:4)
     pub async fn test_relay_normal(&mut self) {
-        (self.cog.on_message(self.msg("こんにちは", 7))).await;
+        (self.cog.on_message(self.msg("こんにちは".to_string(), 7))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_default_ng_word_blocked_and_notified(&mut self) {
-        let mut m = self.msg("ﾌｧｯｸ fUcK", 7);
+        let mut m = self.msg(("ﾌｧｯｸ fUcK").to_string(), 7);
         (self.cog.on_message(m)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -7093,7 +7144,7 @@ impl CogTest {
             Vec::<i64>::new(),
         ))
         .await;
-        (self.cog.on_message(self.msg("すぱむです", 7))).await;
+        (self.cog.on_message(self.msg("すぱむです".to_string(), 7))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -7106,13 +7157,13 @@ impl CogTest {
             Vec::<i64>::new(),
         ))
         .await;
-        (self.cog.on_message(self.msg("ねたばれ注意", 7))).await;
+        (self.cog.on_message(self.msg("ねたばれ注意".to_string(), 7))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_dm_fail_falls_back_to_reply(&mut self) {
-        let mut m = self.msg("死ね", 7);
+        let mut m = self.msg("死ね".to_string(), 7);
         m.get_attr("author").send.side_effect = RuntimeError("closed");
         (self.cog.on_message(m)).await;
         m.get_attr("add_reaction")
@@ -7145,11 +7196,11 @@ impl CogTest {
             vec![1],
         ))
         .await;
-        (self.cog.on_message(self.msg("hi", 7))).await;
+        (self.cog.on_message(self.msg("hi".to_string(), 7))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (self.cog.on_message(self.msg("hi", 8))).await;
+        (self.cog.on_message(self.msg("hi".to_string(), 8))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

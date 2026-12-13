@@ -6432,8 +6432,8 @@ impl VcPanelFallbackTest {
         let mut bot = __XlateBot::new(serde_json::Value::String("!".to_string()), true);
         self.cog = crate::core::vc::hub::VoiceHub::new(bot);
     }
-    pub async fn run_vc<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `run_vc` has unannotated parameter `interaction`")
+    pub async fn run_vc(&mut self, interaction: __XlateNamespace) {
+        // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_vc_hub_panel_fallback.py:56:8)
     }
     pub async fn test_normal_path_uses_followup(&mut self) {
         let mut interaction = make_interaction(());

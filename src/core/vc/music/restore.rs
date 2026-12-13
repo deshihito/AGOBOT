@@ -997,6 +997,15 @@ fn __xlate_parse_int(s: &str) -> i64 {
         Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
     }
 }
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -2426,6 +2435,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
+}
 #[derive(Clone, Debug, PartialEq)]
 struct __XlateNamespace {
     attrs: Vec<(String, serde_json::Value)>,
@@ -2516,7 +2575,7 @@ impl serde::Serialize for __XlateNamespace {
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/restore.py:9:0)
+// import string (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -2526,13 +2585,13 @@ impl serde::Serialize for __XlateNamespace {
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/restore.py:14:0)
+// import shlex (unused stdlib erased)
 
 // import tempfile (mapped)
 
 // UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/restore.py:16:0)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/restore.py:17:0)
+// import struct (unused stdlib erased)
 
 // import math (mapped)
 
@@ -2550,7 +2609,7 @@ impl serde::Serialize for __XlateNamespace {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/restore.py:26:0)
+// import wave (unused stdlib erased)
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/restore.py:27:0)
 
@@ -3478,14 +3537,14 @@ impl RestoreMixin {
         let mut is_yt = __truthy(&(__get(&current, "is_yt")));
         let mut filename = __get(&current, "filename");
         let mut b62_id = __get(&current, "b62_id");
-        let mut elapsed = ({
+        let mut elapsed = __xlate_val_to_f64(&{
             let __v = (__get(&current, "elapsed")).clone();
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(0)).unwrap()
             }
-        } as f64);
+        });
         if is_yt {
             let mut page_url = __get(&current, "page_url");
             if !(__truthy(&(page_url))) {

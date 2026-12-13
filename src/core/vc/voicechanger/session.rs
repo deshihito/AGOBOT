@@ -1364,7 +1364,6 @@ pub use crate::core::support::legacy::Responder;
 
 pub use crate::core::support::messages::not_running;
 pub use crate::core::support::messages::voice_connection_failed;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/voicechanger/session.py:12:0)
 
 pub use crate::core::vc::voice_session::VoiceBusy;
 // UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/voicechanger/session.py:13:0)
@@ -1375,7 +1374,7 @@ pub use crate::core::support::emojis::MUSIC;
 pub use crate::core::support::emojis::PAUSE;
 pub use crate::core::support::emojis::THU;
 
-// UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/voicechanger/session.py:15:0)
+// import functools (unused stdlib erased)
 
 pub use crate::core::vc::voicechanger::common::*;
 
@@ -1447,9 +1446,9 @@ impl SessionMixin {
         }
         (target, resolved_max, { None })
     }
-    // UNIMPLEMENTED: function `_apply` has unannotated parameter(s): pitch, buffer_ms, max_ms (core/vc/voicechanger/session.py:71:4)
+    // UNIMPLEMENTED: return type of `_apply` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:71:4)
     // UNIMPLEMENTED: return type of `_send_status` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:92:4)
-    // UNIMPLEMENTED: function `_start` has unannotated parameter(s): pitch, buffer_ms, max_ms (core/vc/voicechanger/session.py:103:4)
+    // UNIMPLEMENTED: return type of `_start` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:103:4)
     // UNIMPLEMENTED: return type of `_cleanup` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:144:4)
 }
 

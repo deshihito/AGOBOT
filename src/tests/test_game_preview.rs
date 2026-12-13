@@ -1591,8 +1591,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1703,17 +1703,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1864,12 +1864,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -10398,9 +10398,9 @@ impl CogPanelTest {
         __errs
     }
     pub fn test_wirecut_main_panel(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): WireCut (tests/test_game_preview.py:145:8)
+        use crate::core::game::wirecut::cog::WireCut;
         // UNIMPLEMENTED: project import `core.game.wirecut.wirecut` has unresolved symbol(s): WireCutGame (tests/test_game_preview.py:146:8)
-        let mut cog = WireCut(FakeBot::new(vec![]));
+        let mut cog = WireCut::new(FakeBot::new(vec![]));
         let mut panel = cog._panel(WireCutGame::new(vec![1, 2], (), (), 4));
         __xlate_assert_in(
             match &(preview_notice_line("wirecut".to_string())) {
@@ -10413,9 +10413,9 @@ impl CogPanelTest {
         );
     }
     pub fn test_liardice_main_panel(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): LiarDice (tests/test_game_preview.py:152:8)
+        use crate::core::game::liardice::cog::LiarDice;
         use crate::core::game::liardice::liardice::LiarDiceGame;
-        let mut cog = LiarDice(FakeBot::new(vec![]));
+        let mut cog = LiarDice::new(FakeBot::new(vec![]));
         let mut panel = cog._panel(LiarDiceGame::new(vec![1, 2], {
             let _ = (());
             serde_json::Value::Null
@@ -10431,9 +10431,9 @@ impl CogPanelTest {
         );
     }
     pub fn test_hanabi_main_panel(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): Hanabi (tests/test_game_preview.py:159:8)
+        use crate::core::game::hanabi::cog::Hanabi;
         use crate::core::game::hanabi::hanabi::HanabiGame;
-        let mut cog = Hanabi(FakeBot::new(vec![]));
+        let mut cog = Hanabi::new(FakeBot::new(vec![]));
         let mut panel = cog._panel(123, HanabiGame::new(vec![1, 2], { None }));
         __xlate_assert_in(
             match &(preview_notice_line("hanabi".to_string())) {
@@ -10538,7 +10538,7 @@ impl CogPanelAsyncTest {
         __errs
     }
     pub async fn test_wirecut_recruit_panel(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): WireCut (tests/test_game_preview.py:168:8)
+        use crate::core::game::wirecut::cog::WireCut;
         let mut guild = FakeGuild::new(1);
         let mut channel = FakeChannel::new(
             serde_json::to_value(&(777)).unwrap(),
@@ -10549,7 +10549,7 @@ impl CogPanelAsyncTest {
             let _ = (());
             serde_json::Value::Null
         });
-        let mut cog = WireCut(FakeBot::new(vec![channel]));
+        let mut cog = WireCut::new(FakeBot::new(vec![channel]));
         let mut inter = FakeInteraction::new(
             host,
             channel,
@@ -10575,7 +10575,7 @@ impl CogPanelAsyncTest {
         );
     }
     pub async fn test_ito_round_panel(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): Ito (tests/test_game_preview.py:181:8)
+        use crate::core::game::ito::cog::Ito;
         use crate::core::game::ito::ito::ItoSession;
         let mut guild = FakeGuild::new(1);
         let mut channel = FakeChannel::new(
@@ -10583,7 +10583,7 @@ impl CogPanelAsyncTest {
             guild,
             "game".to_string(),
         );
-        let mut cog = Ito(FakeBot::new(vec![channel]));
+        let mut cog = Ito::new(FakeBot::new(vec![channel]));
         let mut session = ItoSession::new(vec![1, 2], vec!["テーマ".to_string()], { None });
         session.next_round();
         (cog._round_panel(channel, session)).await;
@@ -10600,7 +10600,7 @@ impl CogPanelAsyncTest {
         );
     }
     pub async fn test_hoshi_phase_panel(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): Hoshi (tests/test_game_preview.py:192:8)
+        use crate::core::game::hoshi::cog::Hoshi;
         use crate::core::game::hoshi::hoshi::HoshiGame;
         let mut guild = FakeGuild::new(1);
         let mut channel = FakeChannel::new(
@@ -10608,7 +10608,7 @@ impl CogPanelAsyncTest {
             guild,
             "game".to_string(),
         );
-        let mut cog = Hoshi(FakeBot::new(vec![channel]));
+        let mut cog = Hoshi::new(FakeBot::new(vec![channel]));
         let mut game = HoshiGame::new(vec![1, 2, 3], Some(__XlateRandom::new_seeded(0)));
         (cog._phase_panel(channel, game)).await;
         __xlate_assert_in(
@@ -10771,8 +10771,38 @@ impl StartNoticeTest {
         }
         __errs
     }
-    pub fn _setup<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_setup` has unannotated parameter `cogs`")
+    pub fn _setup(
+        &mut self,
+        cogs: HashMap<String, _StubCog>,
+    ) -> (
+        crate::core::game::hub::cog::GameHub,
+        crate::tests::game_fakes::FakeInteraction,
+    ) {
+        let mut guild = FakeGuild::new(1);
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(780)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
+        let mut host = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
+        let mut hub = GameHub::new(_StubBot::new(serde_json::to_value(&(cogs)).unwrap()));
+        let mut inter = FakeInteraction::new(
+            host,
+            channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
+        inter.followup = _RecordingFollowup::new();
+        (hub, inter)
     }
     pub async fn test_preview_game_sends_start_notice_once(&mut self) {
         let mut stub = _StubCog::new();
@@ -10812,8 +10842,7 @@ impl StartNoticeTest {
         );
     }
     pub async fn test_missing_cog_sends_no_notice(&mut self) {
-        let (mut hub, mut inter) =
-            self._setup(serde_json::Value::Object(vec![].into_iter().collect()));
+        let (mut hub, mut inter) = self._setup(HashMap::new());
         (hub.start_game(inter, "wirecut".to_string(), HashMap::new())).await;
         (real_sleep(0.3)).await;
         todo!(

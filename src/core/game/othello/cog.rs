@@ -809,6 +809,16 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2428,7 +2438,54 @@ pub const SELECT_PAGE_SIZE: i64 = 25;
 
 // UNIMPLEMENTED: function `play_move` has unannotated parameter(s): board, player, row, col (core/game/othello/cog.py:103:0)
 
-// UNIMPLEMENTED: function `record_result` has unannotated parameter(s): g (core/game/othello/cog.py:113:0)
+pub async fn record_result(g: OthelloGame) -> String {
+    if g.mode.as_str() == "cpu" {
+        return "".to_string();
+    }
+    let (mut black, mut white) = g.score();
+    let mut black_p = __get(&g.players, BLACK);
+    let mut white_p = __get(&g.players, WHITE);
+    if __xlate_value_compare("is", &(black_p).clone(), &{
+        let _ = (());
+        serde_json::Value::Null
+    }) || __xlate_value_compare("is", &(white_p).clone(), &{
+        let _ = (());
+        serde_json::Value::Null
+    }) {
+        return "".to_string();
+    }
+    if black == white {
+        let mut result = crate::core::game::hub::elo::record_draw_safely(
+            g.guild_id,
+            GAME_ID.to_string(),
+            black_p.id,
+            white_p.id,
+        );
+        if (result).as_ref().is_some_and(|__x| __truthy(__x)) {
+            return crate::core::game::hub::elo::format_draw_line(
+                black_p,
+                white_p,
+                Some(result.clone().unwrap()),
+            );
+        }
+        return "".to_string();
+    }
+    let mut winner = if black > white { black_p } else { white_p };
+    let mut loser = if black > white { white_p } else { black_p };
+    (crate::core::game::hub::party_ranking::shared().record_win(
+        g.guild_id,
+        winner.id,
+        GAME_ID.to_string(),
+    ))
+    .await;
+    let mut result = crate::core::game::hub::elo::record_match_safely(
+        g.guild_id,
+        GAME_ID.to_string(),
+        winner.id,
+        loser.id,
+    );
+    crate::core::game::hub::elo::format_match_line(winner, loser, result)
+}
 
 // UNIMPLEMENTED: function `_copy_board` has unannotated parameter(s): board (core/game/othello/cog.py:140:0)
 
@@ -2556,10 +2613,10 @@ impl Othello {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: function `player_label` has unannotated parameter(s): game, color (core/game/othello/cog.py:267:4)
+    // UNIMPLEMENTED: function `player_label` has unannotated parameter(s): color (core/game/othello/cog.py:267:4)
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/othello/cog.py:272:4)
-    // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, g (core/game/othello/cog.py:313:4)
-    // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel, g (core/game/othello/cog.py:324:4)
+    // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel (core/game/othello/cog.py:313:4)
+    // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel (core/game/othello/cog.py:324:4)
     pub fn _save_snapshot(&self, g: OthelloGame) {
         if g.phase.as_str() != "playing" {
             return;
@@ -2722,7 +2779,7 @@ impl Othello {
         crate::core::game::hub::game_restore::flush_store();
     }
     // UNIMPLEMENTED: function `_restore_session` has unannotated parameter(s): channel_id, entry (core/game/othello/cog.py:425:4)
-    // UNIMPLEMENTED: function `_run_restored_session` has unannotated parameter(s): channel, g (core/game/othello/cog.py:458:4)
+    // UNIMPLEMENTED: function `_run_restored_session` has unannotated parameter(s): channel (core/game/othello/cog.py:458:4)
 }
 
 pub async fn setup(bot: __XlateBot) {

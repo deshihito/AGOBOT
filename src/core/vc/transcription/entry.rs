@@ -638,7 +638,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/transcription/entry.py:3:0)
+// import functools (unused stdlib erased)
 
 // import io (mapped)
 
@@ -650,7 +650,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/transcription/entry.py:9:0)
+// import wave (unused stdlib erased)
 
 // import collections (mapped)
 

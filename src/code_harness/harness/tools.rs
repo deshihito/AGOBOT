@@ -3310,7 +3310,11 @@ impl ToolExecutor {
             return ("ERROR: web access is disabled in the harness settings").to_string();
         }
         let mut parsed = urllib.parse.urlparse(url);
-        if !("http".to_string(), "https".to_string()).contains(&parsed.scheme) || !(parsed.hostname)
+        if !{
+            let __in_lhs = parsed.scheme;
+            let __in_t = ("http".to_string(), "https".to_string());
+            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+        } || !(parsed.hostname)
         {
             return ("ERROR: only http/https URLs are allowed").to_string();
         }

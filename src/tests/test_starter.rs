@@ -9,6 +9,9 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -6554,8 +6557,39 @@ impl ClaimTest {
         }
         __errs
     }
-    pub fn _cog<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
+    pub fn _cog(
+        &mut self,
+        tmp: String,
+        wallet: _Wallet,
+    ) -> (crate::cogs::general::MoneyPanelCog, __XlateNamespace) {
+        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelCog (tests/test_starter.py:84:8)
+        let mut items_cog = __XlateNamespace::new(vec![(
+            "store".to_string(),
+            serde_json::to_value(&(_ItemStore::new())).unwrap(),
+        )]);
+        let mut cog = MoneyPanelCog::new(
+            _Bot::new(
+                serde_json::to_value(&(wallet)).unwrap(),
+                serde_json::to_value(&(items_cog)).unwrap(),
+            ),
+            |uid| match &(wallet.balances) {
+                Some(__xlate_dict) => {
+                    __get_or(&__xlate_dict, uid, serde_json::to_value(&(10)).unwrap())
+                }
+                None => __xlate_raise(
+                    "AttributeError",
+                    "'NoneType' object has no attribute 'get'".to_string(),
+                ),
+            },
+            crate::core::general::money_panel::starter::StarterStore::new(
+                std::path::PathBuf::from(tmp).join("starter.json"),
+                20,
+                60.0,
+            ),
+            (),
+            (),
+        );
+        (cog, items_cog)
     }
     pub fn test_claim_grants_once(&mut self) {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
@@ -6736,33 +6770,58 @@ impl PanelTest {
         );
     }
     pub fn test_guide_line_only_for_low_balance(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): status_embed (tests/test_starter.py:137:8)
+        use crate::core::general::money_panel::cog::status_embed;
         let mut embed = status_embed(
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![(
                     ("balance").to_string(),
                     serde_json::to_value(&(10)).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
             false,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("採掘と宝くじ").to_string()),
+            {
+                let __pyb_17 = match &(embed.description) {
+                    Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+                if __xlate_py_truthy(&__pyb_17) {
+                    __pyb_17
+                } else {
+                    __XlatePyVal::Str(("").to_string())
+                }
+            },
+            self.__base.long_message,
+            None,
+        );
         embed = status_embed(
-            serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![(
                     ("balance").to_string(),
                     serde_json::to_value(&(5000)).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
             false,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(embed.description) {
+                Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 

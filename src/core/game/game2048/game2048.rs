@@ -1951,7 +1951,7 @@ pub const SIZE: i64 = 4;
 
 pub const DIRECTIONS: (&str, &str, &str, &str) = ("up", "down", "left", "right");
 
-// UNIMPLEMENTED: function `_merge_line` has unannotated parameter(s): line (core/game/game2048/game2048.py:16:0)
+// UNIMPLEMENTED: return type of `_merge_line` cannot be determined uniquely from its return statements (core/game/game2048/game2048.py:16:0)
 
 #[derive(Clone, Debug)]
 pub struct Game2048 {
@@ -2078,11 +2078,74 @@ impl Game2048 {
     pub fn max_tile(&mut self) -> i64 {
         max(self.board.into_iter().map(|row| max(row)))
     }
-    pub fn _lines<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_lines` has unannotated parameter `direction`")
+    pub fn _lines(&mut self, direction: String) -> Vec<Vec<(i64, i64)>> {
+        let mut b = self.board;
+        if direction.as_str() == "left" {
+            return (0..SIZE)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|r| {
+                    (0..SIZE)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|c| ((*r), (*c)))
+                        .collect::<Vec<_>>()
+                })
+                .collect::<Vec<_>>();
+        }
+        if direction.as_str() == "right" {
+            return (0..SIZE)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|r| {
+                    {
+                        let mut __v = (0..SIZE).collect::<Vec<i64>>().clone();
+                        __v.reverse();
+                        __v
+                    }
+                    .iter()
+                    .map(|c| ((*r), (*c)))
+                    .collect::<Vec<_>>()
+                })
+                .collect::<Vec<_>>();
+        }
+        if direction.as_str() == "up" {
+            return (0..SIZE)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|c| {
+                    (0..SIZE)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|r| ((*r), (*c)))
+                        .collect::<Vec<_>>()
+                })
+                .collect::<Vec<_>>();
+        }
+        (0..SIZE)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|c| {
+                {
+                    let mut __v = (0..SIZE).collect::<Vec<i64>>().clone();
+                    __v.reverse();
+                    __v
+                }
+                .iter()
+                .map(|r| ((*r), (*c)))
+                .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>()
     }
     pub fn r#move(&mut self, direction: String) -> bool {
-        if !DIRECTIONS.contains(&direction) {
+        if !{
+            let __in_lhs = direction;
+            let __in_t = DIRECTIONS;
+            __in_t.0 == __in_lhs.as_str()
+                || __in_t.1 == __in_lhs.as_str()
+                || __in_t.2 == __in_lhs.as_str()
+                || __in_t.3 == __in_lhs.as_str()
+        } {
             __xlate_raise("ValueError", format!("{}", direction));
         }
         let mut changed = false;

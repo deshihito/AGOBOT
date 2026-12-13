@@ -1615,6 +1615,24 @@ impl Creative {
     }
 }
 
+pub fn __data_CREATIVES() -> &'static Vec<Creative> {
+    static DATA: std::sync::OnceLock<Vec<Creative>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        vec![
+            Creative::new(
+                ("サーバー連携 募集中").to_string(),
+                ("サーバー連携 募集中 — あなたのサーバーもこの広告枠に掲載できます").to_string(),
+                "https://agobot.app/dashboard/ads".to_string(),
+            ),
+            Creative::new(
+                ("AGO BOT 公式サイト").to_string(),
+                ("AGO BOT 公式サイト — 全機能の解説と導入はこちら").to_string(),
+                "https://agobot.app".to_string(),
+            ),
+        ]
+    })
+}
+
 pub fn __data__slot_counter() -> &'static __XlateCount {
     static DATA: std::sync::OnceLock<__XlateCount> = std::sync::OnceLock::new();
     DATA.get_or_init(|| __XlateCount::new(0, 1))
@@ -1882,14 +1900,14 @@ pub fn _schedule_refresh() {
 }
 
 pub fn _pick_house() -> Option<Creative> {
-    if !(!(CREATIVES).is_empty()) {
+    if !(!(__data_CREATIVES()).is_empty()) {
         return { None };
     }
     Some(__xlate_index(
-        &CREATIVES,
+        &__data_CREATIVES(),
         __pymod(
             __data__house_counter().next_val(),
-            ((CREATIVES).len() as i64),
+            ((__data_CREATIVES()).len() as i64),
         ) as i64,
     ))
 }
@@ -1930,30 +1948,4 @@ pub fn next_ad_field() -> Option<(String, String)> {
     ad_field(pick_creative())
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut CREATIVES: Vec<Creative> = vec![
-            Creative::new(
-                ("サーバー連携 募集中").to_string(),
-                ("サーバー連携 募集中 — あなたのサーバーもこの広告枠に掲載できます").to_string(),
-                "https://agobot.app/dashboard/ads".to_string(),
-            ),
-            Creative::new(
-                ("AGO BOT 公式サイト").to_string(),
-                ("AGO BOT 公式サイト — 全機能の解説と導入はこちら").to_string(),
-                "https://agobot.app".to_string(),
-            ),
-        ];
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

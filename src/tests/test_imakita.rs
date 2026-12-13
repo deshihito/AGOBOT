@@ -5859,7 +5859,9 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: import `groq` has no Rust mapping (tests/test_imakita.py:6:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): FAILURE_MESSAGE, MODEL, ImakitaSummaryCog (tests/test_imakita.py:7:0)
+pub use crate::core::general::imakita::cog::FAILURE_MESSAGE;
+pub use crate::core::general::imakita::cog::MODEL;
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): ImakitaSummaryCog (tests/test_imakita.py:7:0)
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
@@ -6033,10 +6035,25 @@ impl ImakitaSummaryTest {
         __errs
     }
     pub fn make_client<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `make_client` has unannotated parameter `result`")
+        todo!("UNIMPLEMENTED: method `make_client` has unannotated parameter `error`")
     }
-    pub fn completion<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `completion` has unannotated parameter `text`")
+    pub fn completion(&mut self, text: String) -> __XlateNamespace {
+        __XlateNamespace::new(vec![(
+            "choices".to_string(),
+            serde_json::to_value(
+                &(vec![__XlateNamespace::new(vec![(
+                    "message".to_string(),
+                    serde_json::to_value(
+                        &(__XlateNamespace::new(vec![(
+                            "content".to_string(),
+                            serde_json::to_value(&(text)).unwrap(),
+                        )])),
+                    )
+                    .unwrap(),
+                )])]),
+            )
+            .unwrap(),
+        )])
     }
     pub async fn test_trigger_summarizes_recent_non_bot_chat_in_chronological_order(&mut self) {
         let mut trigger = FakeMessage::new(3, "今北産業", "asker".to_string(), false);
@@ -6048,7 +6065,9 @@ impl ImakitaSummaryTest {
         );
         trigger.channel = channel.clone();
         let (mut client, mut create) = self.make_client(
-            self.completion("・話題は最初の話題から新しい話題へ移行。\n・決定事項なし。"),
+            Some(self.completion(
+                "・話題は最初の話題から新しい話題へ移行。\n・決定事項なし。".to_string(),
+            )),
             (),
         );
         let mut cog = ImakitaSummaryCog::new(
@@ -6147,7 +6166,8 @@ impl ImakitaSummaryTest {
             )
             .unwrap(),
         );
-        let (mut client, _) = self.make_client((), RuntimeError("HTTP 429 rate limit details"));
+        let (mut client, _) =
+            self.make_client({ None }, RuntimeError("HTTP 429 rate limit details"));
         let mut cog = ImakitaSummaryCog::new(
             __XlateNamespace::new(vec![(
                 "command_prefix".to_string(),
@@ -6193,7 +6213,8 @@ impl ImakitaSummaryTest {
         let mut message = FakeMessage::new(5, "普通のメッセージ", "user".to_string(), false);
         message.channel =
             FakeChannel::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
-        let (mut client, mut create) = self.make_client(self.completion("unused"), ());
+        let (mut client, mut create) =
+            self.make_client(Some(self.completion("unused".to_string())), ());
         let mut cog = ImakitaSummaryCog::new(
             __XlateNamespace::new(vec![(
                 "command_prefix".to_string(),
@@ -6240,7 +6261,10 @@ impl ImakitaSummaryTest {
             "id".to_string(),
             serde_json::to_value(&(99)).unwrap(),
         )]);
-        let (mut client, mut create) = self.make_client(self.completion("should not be used"), ());
+        let (mut client, mut create) = self.make_client(
+            Some(self.completion(("should not be used").to_string())),
+            (),
+        );
         let mut cog = ImakitaSummaryCog::new(
             __XlateNamespace::new(vec![(
                 "command_prefix".to_string(),
@@ -6268,7 +6292,8 @@ impl ImakitaSummaryTest {
             "id".to_string(),
             serde_json::to_value(&(99)).unwrap(),
         )]);
-        let (mut client, mut create) = self.make_client(self.completion("要約"), ());
+        let (mut client, mut create) =
+            self.make_client(Some(self.completion("要約".to_string())), ());
         let mut cog = ImakitaSummaryCog::new(
             __XlateNamespace::new(vec![(
                 "command_prefix".to_string(),

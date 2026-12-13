@@ -134,7 +134,6 @@ pub use crate::core::support::legacy::Responder;
 // project import `core.vc` resolved via crate::
 
 pub use crate::core::support::messages::voice_connection_failed;
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/voicechanger/sink.py:12:0)
 
 pub use crate::core::vc::voice_session::VoiceBusy;
 // UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/voicechanger/sink.py:13:0)
@@ -145,7 +144,7 @@ pub use crate::core::support::emojis::MUSIC;
 pub use crate::core::support::emojis::PAUSE;
 pub use crate::core::support::emojis::THU;
 
-// UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/voicechanger/sink.py:15:0)
+// import functools (unused stdlib erased)
 
 pub use crate::core::vc::voicechanger::common::*;
 

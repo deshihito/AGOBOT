@@ -746,8 +746,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -858,17 +858,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1019,12 +1019,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -9913,19 +9913,33 @@ impl StoreTest {
     }
     pub fn test_plant_and_persist(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool((self.store.plant(111, 0, "grass".to_string(), T0))),
+            __XlatePyVal::Bool(
+                (self.store.plant(
+                    &(serde_json::to_value(&(111)).unwrap()),
+                    0,
+                    "grass".to_string(),
+                    T0,
+                )),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((self.store.plant(111, 0, "tree".to_string(), T0))),
+            __XlatePyVal::Bool(
+                (self.store.plant(
+                    &(serde_json::to_value(&(111)).unwrap()),
+                    0,
+                    "tree".to_string(),
+                    T0,
+                )),
+            ),
             self.__base.long_message,
             None,
         );
         self.store.flush();
         let mut reloaded =
             crate::core::general::garden::garden::GardenStore::new(self.path, { None }, 20, 60.0);
-        let mut snapshot = reloaded.snapshot(111);
+        let mut snapshot = reloaded.snapshot(&(serde_json::to_value(&(111)).unwrap()));
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
@@ -9955,7 +9969,9 @@ impl StoreTest {
         );
         __xlate_assert_eq(
             __xlate_py_subscript(
-                __xlate_py_from_json(&(reloaded.snapshot(222))),
+                __xlate_py_from_json(
+                    &(reloaded.snapshot(&(serde_json::to_value(&(222)).unwrap()))),
+                ),
                 __XlatePyVal::Str(("pots").to_string()),
             ),
             __xlate_py_binop(
@@ -9968,18 +9984,35 @@ impl StoreTest {
         );
     }
     pub fn test_harvest_records_and_clears(&mut self) {
-        self.store.plant(111, 1, "grass".to_string(), T0);
+        self.store.plant(
+            &(serde_json::to_value(&(111)).unwrap()),
+            1,
+            "grass".to_string(),
+            T0,
+        );
         __xlate_assert_false(
-            __XlatePyVal::Bool((self.store.harvest_grass(111, 1, T0 + HOUR))),
+            __XlatePyVal::Bool(
+                (self
+                    .store
+                    .harvest_grass(&(serde_json::to_value(&(111)).unwrap()), 1, T0 + HOUR)),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((self.store.harvest_grass(111, 1, T0 + 12 * HOUR))),
+            __XlatePyVal::Bool(
+                (self.store.harvest_grass(
+                    &(serde_json::to_value(&(111)).unwrap()),
+                    1,
+                    T0 + 12 * HOUR,
+                )),
+            ),
             self.__base.long_message,
             None,
         );
-        let mut snapshot = self.store.snapshot(111);
+        let mut snapshot = self
+            .store
+            .snapshot(&(serde_json::to_value(&(111)).unwrap()));
         {
             let __v = __xlate_py_subscript(
                 __xlate_py_subscript(
@@ -10010,18 +10043,35 @@ impl StoreTest {
         );
     }
     pub fn test_water_and_fruit_records(&mut self) {
-        self.store.plant(111, 0, "tree".to_string(), T0);
+        self.store.plant(
+            &(serde_json::to_value(&(111)).unwrap()),
+            0,
+            "tree".to_string(),
+            T0,
+        );
         __xlate_assert_true(
-            __XlatePyVal::Bool((self.store.water(111, 0, T0))),
+            __XlatePyVal::Bool(
+                (self
+                    .store
+                    .water(&(serde_json::to_value(&(111)).unwrap()), 0, T0)),
+            ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((self.store.pick_fruit(111, 0, T0 + 4 * __data_DAY()))),
+            __XlatePyVal::Bool(
+                (self.store.pick_fruit(
+                    &(serde_json::to_value(&(111)).unwrap()),
+                    0,
+                    T0 + 4 * __data_DAY(),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
-        let mut snapshot = self.store.snapshot(111);
+        let mut snapshot = self
+            .store
+            .snapshot(&(serde_json::to_value(&(111)).unwrap()));
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_subscript(
@@ -10112,7 +10162,7 @@ impl StoreTest {
             __xlate_py_builtin(
                 "len",
                 vec![__xlate_py_subscript(
-                    __xlate_py_from_json(&(store.snapshot(9))),
+                    __xlate_py_from_json(&(store.snapshot(&(serde_json::to_value(&(9)).unwrap())))),
                     __XlatePyVal::Str(("pots").to_string()),
                 )],
             ),
@@ -10131,7 +10181,7 @@ impl StoreTest {
             crate::core::general::garden::garden::GardenStore::new(self.path, { None }, 20, 60.0);
         __xlate_assert_eq(
             __xlate_py_subscript(
-                __xlate_py_from_json(&(store.snapshot(1))),
+                __xlate_py_from_json(&(store.snapshot(&(serde_json::to_value(&(1)).unwrap())))),
                 __XlatePyVal::Str(("pots").to_string()),
             ),
             __xlate_py_binop(
@@ -10309,8 +10359,12 @@ impl PanelBranchTest {
         );
     }
     pub fn test_growing_shows_water(&mut self) {
-        self.store
-            .plant(555, 0, "grass".to_string(), _now_seconds());
+        self.store.plant(
+            &(serde_json::to_value(&(555)).unwrap()),
+            0,
+            "grass".to_string(),
+            _now_seconds(),
+        );
         self.view.load();
         self.view.refresh();
         __xlate_assert_in(
@@ -10335,7 +10389,12 @@ impl PanelBranchTest {
             .unwrap()
             .as_secs_f64() as i64)
             - 13 * HOUR;
-        self.store.plant(555, 0, "grass".to_string(), past);
+        self.store.plant(
+            &(serde_json::to_value(&(555)).unwrap()),
+            0,
+            "grass".to_string(),
+            past,
+        );
         self.view.load();
         self.view.refresh();
         let mut labels = self.labels();

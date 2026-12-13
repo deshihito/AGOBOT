@@ -814,7 +814,107 @@ impl ModelGateway {
                 ),
             );
         }
-        // UNIMPLEMENTED: except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/web/gateway.py:51:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<(i64, Value)> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<(i64, Value)> {
+                    let mut models = self
+                        .client
+                        .free_models()
+                        .into_iter()
+                        .map(|m| {
+                            serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("id").to_string(),
+                                        serde_json::to_value(&(m.get("id"))).unwrap(),
+                                    ),
+                                    (
+                                        ("name").to_string(),
+                                        serde_json::to_value(&(m.get("name"))).unwrap(),
+                                    ),
+                                    (
+                                        ("maxTokens").to_string(),
+                                        serde_json::to_value(&(m.get("maxTokens"))).unwrap(),
+                                    ),
+                                    (
+                                        ("contextWindow").to_string(),
+                                        serde_json::to_value(&(m.get("contextWindow"))).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            )
+                        })
+                        .collect::<Vec<_>>();
+                    return Some((
+                        200,
+                        serde_json::Value::Object(
+                            vec![(
+                                ("models").to_string(),
+                                serde_json::to_value(&(models)).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ),
+                    ));
+                    None
+                },
+            ));
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "DeepAIError") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<(i64, Value)> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some((
+                                        502,
+                                        serde_json::Value::Object(
+                                            vec![(
+                                                ("error").to_string(),
+                                                serde_json::to_value(&(format!("{}", exc)))
+                                                    .unwrap(),
+                                            )]
+                                            .into_iter()
+                                            .collect(),
+                                        ),
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return __v;
+            }
+        }
         unreachable!();
     }
     pub fn handle_check(&self, token: Option<String>, payload: &Value) -> (i64, Value) {
@@ -832,7 +932,82 @@ impl ModelGateway {
             );
         }
         let mut model = format!("{}", __get_str(&payload, "model", ""));
-        // UNIMPLEMENTED: except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/web/gateway.py:64:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_9: Option<(i64, Value)> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<(i64, Value)> {
+                    self.client.ensure_free(model);
+                    return Some((
+                        200,
+                        serde_json::Value::Object(
+                            vec![(("free").to_string(), serde_json::to_value(&(true)).unwrap())]
+                                .into_iter()
+                                .collect(),
+                        ),
+                    ));
+                    None
+                },
+            ));
+            match __try_res_8 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_9 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "DeepAIError") {
+                            let __h_res_11 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some((
+                                        200,
+                                        serde_json::Value::Object(
+                                            vec![
+                                                (
+                                                    ("free").to_string(),
+                                                    serde_json::to_value(&(false)).unwrap(),
+                                                ),
+                                                (
+                                                    ("error").to_string(),
+                                                    serde_json::to_value(&(format!("{}", exc)))
+                                                        .unwrap(),
+                                                ),
+                                            ]
+                                            .into_iter()
+                                            .collect(),
+                                        ),
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_11 {
+                                Ok(__hr) => {
+                                    __try_ret_9 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_10 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_10 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_9 {
+                return __v;
+            }
+        }
         unreachable!();
     }
     // UNIMPLEMENTED: return type of `handle_chat` cannot be determined uniquely from its return statements (code-harness/harness/web/gateway.py:70:4)

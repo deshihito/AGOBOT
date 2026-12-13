@@ -838,12 +838,6 @@ fn __len(v: &serde_json::Value) -> i64 {
         _ => 0,
     }
 }
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3335,9 +3329,7 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                     "-hls_flags".to_string(),
                     "independent_segments".to_string(),
                     "-hls_segment_filename".to_string(),
-                    __truediv((directory as f64), ("seg-%06d.ts" as f64))
-                        .to_string_lossy()
-                        .into_owned(),
+                    directory.join("seg-%06d.ts").to_string_lossy().into_owned(),
                     manifest.to_string_lossy().into_owned(),
                 ]);
                 process = subprocess.Popen(command);

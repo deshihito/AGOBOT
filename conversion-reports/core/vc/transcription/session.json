@@ -3,21 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 43,
- "full": 15,
+ "full": 17,
  "partial": 12,
  "unsupported": [
-  {
-   "src": "core/vc/transcription/session.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `functools` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/transcription/session.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `wave` has no Rust mapping"
-  },
   {
    "src": "core/vc/transcription/session.py:11:0",
    "node": "Import",
@@ -76,7 +64,7 @@
    "src": "core/vc/transcription/session.py:66:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_build_sender` has unannotated parameter(s): webhook, notice_channel"
+   "reason": "function `_build_sender` has unannotated parameter(s): webhook"
   },
   {
    "src": "core/vc/transcription/session.py:109:4",
@@ -102,85 +90,5 @@
    "rule": "py-import-external",
    "reason": "import `scipy.signal` has no Rust mapping"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/transcription/session.py:2:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/transcription/session.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/transcription/session.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/transcription/session.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/transcription/session.py:7:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `threading` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/transcription/session.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/transcription/session.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `collections` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/transcription/session.py:12:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/transcription/session.py:13:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/transcription/session.py:15:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/transcription/session.py:31:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/vc/transcription/session.py:36:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

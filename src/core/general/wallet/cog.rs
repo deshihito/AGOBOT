@@ -1092,6 +1092,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone)]
@@ -1132,8 +1147,8 @@ impl serde::Serialize for __XlateObject {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1244,17 +1259,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1405,12 +1420,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -2711,6 +2726,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
+}
 
 // ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
 #[derive(Clone, Debug)]
@@ -3244,22 +3309,22 @@ pub fn compute_asset_ranking(
     .collect::<std::collections::HashSet<_>>();
     let mut rows: Vec<Value> = Vec::new();
     for uid in user_ids.iter().cloned() {
-        let mut balance = ({
+        let mut balance = __xlate_val_to_i64(&{
             let __v = (__get(&balances, uid)).clone();
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(0)).unwrap()
             }
-        } as i64);
-        let mut tokens = ({
+        });
+        let mut tokens = __xlate_val_to_f64(&{
             let __v = (__get(&token_balances, uid)).clone();
             if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(0.0)).unwrap()
             }
-        } as f64);
+        });
         let mut token_value = (tokens * (rate as f64) as i64);
         rows.push(serde_json::Value::Object(
             vec![
@@ -3504,7 +3569,7 @@ impl WalletCog {
             }
         }
     }
-    // UNIMPLEMENTED: function `user_status` has unannotated parameter(s): interaction, target (core/general/wallet/cog.py:143:4)
+    // UNIMPLEMENTED: function `user_status` has unannotated parameter(s): target (core/general/wallet/cog.py:143:4)
     // UNIMPLEMENTED: function `pay` has unannotated parameter(s): interaction, receiver (core/general/wallet/cog.py:184:4)
     // UNIMPLEMENTED: return type of `_change_balance` cannot be determined uniquely from its return statements (core/general/wallet/cog.py:299:4)
     // UNIMPLEMENTED: return type of `_transfer_atomic` cannot be determined uniquely from its return statements (core/general/wallet/cog.py:336:4)

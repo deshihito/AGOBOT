@@ -155,8 +155,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -267,17 +267,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -428,12 +428,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -8818,7 +8818,8 @@ impl HistoryExpansionTest {
         );
     }
     pub fn test_game_hub_with_history(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameHistorySelect, GameHubView (tests/test_nav_opt_vc_forms.py:74:8)
+        use crate::core::game::hub::cog::GameHubView;
+        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameHistorySelect (tests/test_nav_opt_vc_forms.py:74:8)
         let mut specs = vec![(r#type(
             "S",
             (),
@@ -8837,12 +8838,23 @@ impl HistoryExpansionTest {
                 .collect(),
             ),
         ))()];
-        let mut view = GameHubView::new((), false, (), (), specs, 0);
+        let mut view = GameHubView::new(
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            false,
+            { None },
+            { None },
+            specs,
+            0,
+        );
         let mut history = view
-            .children
-            .into_iter()
+            .clone()
+            .get_children()
+            .iter()
             .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-            .map(|c| c)
+            .map(|c| (*c).clone())
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(((history).len() as i64) as i128),
@@ -8853,8 +8865,14 @@ impl HistoryExpansionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(__xlate_index(&history, 0 as i64).get_custom_id()) {
+                Some(__pyv_70) => __XlatePyVal::Str((__pyv_70).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("panel:game:history").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

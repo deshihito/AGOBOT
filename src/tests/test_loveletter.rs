@@ -7607,7 +7607,7 @@ impl DeckTest {
             __xlate_py_builtin(
                 "sum",
                 vec![__XlatePyVal::List(
-                    (counts.values())
+                    (counts.iter().map(|(_, __v)| *__v).collect::<Vec<i64>>())
                         .iter()
                         .map(|__pyv_2| __XlatePyVal::Int((*(__pyv_2)) as i128))
                         .collect(),

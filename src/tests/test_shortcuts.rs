@@ -1035,8 +1035,8 @@ impl serde::Serialize for __XlateObject {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1147,17 +1147,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1308,12 +1308,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -9204,7 +9204,8 @@ pub use crate::core::general::common::GENERAL_GENRES;
 pub use crate::core::general::shortcuts::ShortcutManagerView;
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralPanel, GeneralCog, ShortcutRootPanel, ShortcutMessageInteraction (tests/test_shortcuts.py:4:0)
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView, GameHubView (tests/test_shortcuts.py:7:0)
+pub use crate::core::game::hub::cog::GameHubView;
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView (tests/test_shortcuts.py:7:0)
 
 // project import `core.general` resolved via crate::
 
@@ -9590,7 +9591,17 @@ impl ShortcutTest {
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_game_selection_keeps_components_v2_wrapper(&mut self) {
-        let mut panel = GameHubView::new((), true, (), (), (), 0);
+        let mut panel = GameHubView::new(
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            true,
+            { None },
+            { None },
+            { None },
+            0,
+        );
         let mut wrapper = as_panel_v2(panel);
         let mut genre_select = __xlate_index(&wrapper.clone().get_children(), 0 as i64).children
             [1 as usize]

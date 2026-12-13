@@ -16,7 +16,7 @@
    "src": "tests/test_genre_descriptions.py:11:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.vc` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, VoicePanelView"
+   "reason": "project import `cogs.vc` has unresolved symbol(s): VoicePanelView"
   },
   {
    "src": "tests/test_genre_descriptions.py:12:0",
@@ -54,49 +54,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_genre_descriptions.py:73:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_genre_descriptions.py:84:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_genre_descriptions.py:98:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_genre_descriptions.py:99:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_genre_descriptions.py:102:25",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_genre_descriptions.py:103:23",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

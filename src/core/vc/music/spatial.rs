@@ -1300,7 +1300,7 @@ impl __XlateTempFile {
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/spatial.py:10:0)
+// import string (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -1310,7 +1310,7 @@ impl __XlateTempFile {
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/spatial.py:15:0)
+// import shlex (unused stdlib erased)
 
 // import tempfile (mapped)
 
@@ -1338,7 +1338,7 @@ impl __XlateTempFile {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/spatial.py:29:0)
+// import wave (unused stdlib erased)
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/spatial.py:30:0)
 

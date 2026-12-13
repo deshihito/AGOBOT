@@ -1433,12 +1433,33 @@ pub fn _genre_meta(root: String) -> HashMap<String, (String, String)> {
 }
 
 pub fn _vc_genre_by_value() -> HashMap<String, String> {
-    // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE (tools/export_action_guides.py:51:4)
+    // project import `core.vc.common` resolved via crate::
     {
         let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
-        for __comp_item in VOICE_ACTIONS_BY_GENRE.items().into_iter() {
+        for __comp_item in crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE()
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+        {
             let (genre, items) = __comp_item.clone();
-            for __comp_item in items.into_iter() {
+            for __comp_item in {
+                let __v = (items);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            } {
                 let (_label, value) = __comp_item.clone();
                 __out.insert(value, genre);
             }

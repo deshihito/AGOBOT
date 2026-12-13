@@ -3102,13 +3102,25 @@ pub async fn _request(
 }
 
 pub fn _raise_for_status(status: i64, payload: &Value, headers: HashMap<String, String>) {
-    if (301, 302, 303, 307, 308).contains(&status) {
+    if {
+        let __in_lhs = status;
+        let __in_t = (301, 302, 303, 307, 308);
+        __in_t.0 == __in_lhs
+            || __in_t.1 == __in_lhs
+            || __in_t.2 == __in_lhs
+            || __in_t.3 == __in_lhs
+            || __in_t.4 == __in_lhs
+    } {
         __xlate_raise("DeepAICodeAuthError|DeepAICodeError|RuntimeError|Exception", format!("{}", "DeepAI Codeの認証に失敗しました。Pi の `.env` の `DEEPAI_API_KEY` を確認してください。"));
     }
     if status < 400 {
         return;
     }
-    if (401, 404).contains(&status) {
+    if {
+        let __in_lhs = status;
+        let __in_t = (401, 404);
+        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+    } {
         __xlate_raise("DeepAICodeAuthError|DeepAICodeError|RuntimeError|Exception", format!("{}", "DeepAI Codeの認証に失敗しました。Pi の `.env` の `DEEPAI_API_KEY` を確認してください。"));
     }
     if status == 409 {
@@ -3796,7 +3808,7 @@ pub async fn chat_completion(
     max_tokens: i64,
     timeout_seconds: Option<f64>,
     tools: Option<Vec<Value>>,
-    tool_choice: Option<String>,
+    tool_choice: Option<Value>,
 ) -> Value {
     if !(!(api_key()).is_empty()) {
         __xlate_raise("DeepAICodeAuthError|DeepAICodeError|RuntimeError|Exception", format!("{}", "DeepAI CodeのAPIキーが未設定です。Pi の `.env` に `DEEPAI_API_KEY` を設定してください。"));
@@ -3861,10 +3873,10 @@ pub async fn chat_completion(
         payload["tool_choice"] = serde_json::to_value(
             &({
                 let __v = (tool_choice).clone();
-                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
                     __v.unwrap()
                 } else {
-                    "auto".to_string()
+                    serde_json::Value::String(("auto").to_string())
                 }
             }),
         )

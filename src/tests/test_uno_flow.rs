@@ -1,5 +1,7 @@
 //! UNO（cogs/uno.py）のゲーム進行テスト。偽の Discord 部品（tests/game_fakes.py）で動かし、通信はしない。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 use serde_json::Value;
@@ -6942,14 +6944,104 @@ impl UnoFlowTest {
         .collect::<Vec<_>>();
         self.cog = crate::core::game::uno::cog::Uno::new(FakeBot::new(vec![self.channel]));
     }
-    pub fn new_game<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `new_game` has unannotated parameter `hands`")
+    pub fn new_game(
+        &mut self,
+        hands: Vec<Vec<String>>,
+        top: String,
+    ) -> crate::core::game::uno::cog::UnoGame {
+        let mut game = crate::core::game::uno::cog::UnoGame::new(
+            self.channel.id,
+            __xlate_index(&self.players, 0 as i64).id,
+        );
+        game.players = {
+            let __src: Vec<Option<Value>> = (self
+                .players
+                .iter()
+                .map(|p| ((*p).id).clone())
+                .collect::<Vec<_>>());
+            __src
+                .into_iter()
+                .map(|__x| (__x).unwrap())
+                .collect::<Vec<Value>>()
+        };
+        game.hands = self
+            .players
+            .iter()
+            .zip(hands.iter())
+            .map(|(__a, __b)| (__a.clone(), __b.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (p, h) = __comp_item.clone();
+                Some((p.id, h.iter().cloned().collect::<Vec<_>>()))
+            })
+            .collect::<std::collections::HashMap<_, _>>();
+        game.deck = Some(
+            serde_json::to_value(
+                &({
+                    let __seq = (vec!["黄の9".to_string()]);
+                    let __n = (30).max(0) as usize;
+                    __seq
+                        .iter()
+                        .cloned()
+                        .cycle()
+                        .take(__seq.len() * __n)
+                        .collect::<Vec<_>>()
+                }),
+            )
+            .unwrap(),
+        );
+        game.discard_pile = Some(serde_json::to_value(&(vec![top])).unwrap());
+        game.current_color = Some(
+            serde_json::to_value(
+                &(__xlate_index(
+                    &top.split(&"の")
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>(),
+                    0 as i64,
+                )),
+            )
+            .unwrap(),
+        );
+        game.is_started = true;
+        self.cog.games[self.channel.id] = serde_json::to_value(&(game)).unwrap();
+        game
     }
-    pub async fn select<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `select` has unannotated parameter `game`")
+    pub async fn select(
+        &mut self,
+        game: crate::core::game::uno::cog::UnoGame,
+        member: crate::tests::game_fakes::FakeMember,
+        value: String,
+    ) -> crate::tests::game_fakes::FakeInteraction {
+        let mut view = game.active_view;
+        let mut select = view
+            .walk_children()
+            .into_iter()
+            .filter(|s| {
+                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && s.options.into_iter().any(|o| (*o).value == value)
+            })
+            .map(|s| s)
+            .into_iter()
+            .next()
+            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut inter = FakeInteraction::new(
+            member,
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
+        (choose(select, value, inter)).await;
+        inter
     }
-    pub fn current<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `current` has unannotated parameter `game`")
+    pub fn current(&mut self, game: crate::core::game::uno::cog::UnoGame) -> Value {
+        __xlate_index(&game.players, game.current_player_idx as i64)
     }
     pub async fn test_wild_color_survives_draw_and_pass(&mut self) {
         let mut game = self.new_game(
@@ -6961,7 +7053,12 @@ impl UnoFlowTest {
             "赤の5".to_string(),
         );
         (self.cog.send_game_panel(self.channel, game, "".to_string())).await;
-        (self.select(game, __xlate_index(&self.players, 0 as i64), "Wild")).await;
+        (self.select(
+            game,
+            __xlate_index(&self.players, 0 as i64),
+            "Wild".to_string(),
+        ))
+        .await;
         (press(
             game.active_view,
             "blue",
@@ -6988,10 +7085,18 @@ impl UnoFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(self.current(game))),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        (self.select(game, __xlate_index(&self.players, 1 as i64), "DRAW_PASS")).await;
+        (self.select(
+            game,
+            __xlate_index(&self.players, 1 as i64),
+            "DRAW_PASS".to_string(),
+        ))
+        .await;
         __xlate_assert_eq(
             match &(game.current_color) {
                 Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
@@ -7001,8 +7106,11 @@ impl UnoFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(self.current(game))),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("青の1").to_string()),
@@ -7033,7 +7141,12 @@ impl UnoFlowTest {
             "赤の5".to_string(),
         );
         (self.cog.send_game_panel(self.channel, game, "".to_string())).await;
-        (self.select(game, __xlate_index(&self.players, 0 as i64), "Wild")).await;
+        (self.select(
+            game,
+            __xlate_index(&self.players, 0 as i64),
+            "Wild".to_string(),
+        ))
+        .await;
         let mut wild_view = game.active_view;
         __xlate_assert_is_instance(
             match &(wild_view) {
@@ -7067,8 +7180,11 @@ impl UnoFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(self.current(game))),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_is_instance(
             match &(game.active_view) {
@@ -7103,8 +7219,11 @@ impl UnoFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(self.current(game))),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_turn_timeout_draws_and_passes_then_ends_idle_game(&mut self) {
@@ -7143,12 +7262,18 @@ impl UnoFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(self.current(game))),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         (first.on_timeout()).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(self.current(game))),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         (game.active_view.on_timeout()).await;
         __xlate_assert_in(
@@ -7222,7 +7347,12 @@ impl UnoFlowTest {
             self.__base.long_message,
             None,
         );
-        (self.select(game, __xlate_index(&self.players, 2 as i64), "赤の6")).await;
+        (self.select(
+            game,
+            __xlate_index(&self.players, 2 as i64),
+            "赤の6".to_string(),
+        ))
+        .await;
         __xlate_assert_eq(
             __XlatePyVal::Int((game.timeout_streak) as i128),
             __XlatePyVal::Int((0) as i128),
@@ -7528,7 +7658,12 @@ impl UnoFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (self.select(game, __xlate_index(&self.players, 0 as i64), "赤の1")).await;
+        (self.select(
+            game,
+            __xlate_index(&self.players, 0 as i64),
+            "赤の1".to_string(),
+        ))
+        .await;
         __xlate_assert_eq(
             __xlate_py_builtin(
                 "len",

@@ -3771,7 +3771,7 @@ impl Drop for __XlatePatchGuard {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `importlib.util` has no Rust mapping (tests/test_cog_loading.py:7:0)
+// import importlib.util (unused stdlib erased)
 
 // import os (mapped)
 

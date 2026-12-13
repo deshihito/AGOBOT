@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 50,
- "full": 26,
+ "full": 27,
  "partial": 15,
  "unsupported": [
-  {
-   "src": "core/vc/voice_entry.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `shlex` has no Rust mapping"
-  },
   {
    "src": "core/vc/voice_entry.py:23:0",
    "node": "Import",
@@ -40,7 +34,7 @@
    "src": "core/vc/voice_entry.py:30:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, GVC_ROOM_ACTIONS"
+   "reason": "project import `core.vc.common` has unresolved symbol(s): GVC_ROOM_ACTIONS"
   },
   {
    "src": "core/vc/voice_entry.py:31:0",
@@ -60,103 +54,5 @@
    "rule": "project-import",
    "reason": "project import `core.vc.tts` has unresolved symbol(s): clean_message_text, TTSSettingsModal, TTSSayModal"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/voice_entry.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voice_entry.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voice_entry.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voice_entry.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voice_entry.py:12:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voice_entry.py:14:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voice_entry.py:15:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voice_entry.py:16:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voice_entry.py:17:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voice_entry.py:18:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/voice_entry.py:19:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/voice_entry.py:20:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/voice_entry.py:21:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/voice_entry.py:22:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/voice_entry.py:35:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

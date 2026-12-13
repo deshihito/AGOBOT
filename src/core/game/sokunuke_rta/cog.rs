@@ -1010,6 +1010,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1270,6 +1285,9 @@ impl __XlateDate {
     }
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
@@ -1623,6 +1641,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
         __XlateTimedelta { total_us: diff_us }
     }
 }
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
+    }
+}
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.isoformat().replace('T', " "))
@@ -1892,6 +1940,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
 }
 
 // ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
@@ -2383,7 +2481,7 @@ pub fn _notify_channel_id(settings: &Value) -> Option<i64> {
                         let _ = (());
                         serde_json::Value::Null
                     }) {
-                        Some((raw as i64))
+                        Some(__xlate_val_to_i64(raw))
                     } else {
                         {
                             let _ = (());
@@ -2499,7 +2597,7 @@ pub fn _global_best_records(all_settings: &Value) -> Vec<Value> {
                 let mut __try_jump_4: u8 = 0;
                 let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                     || -> Option<Vec<Value>> {
-                        elapsed = (__get(&row, "elapsed") as f64);
+                        elapsed = __xlate_val_to_f64(__get(&row, "elapsed"));
                         None
                     },
                 ));
@@ -2563,10 +2661,12 @@ pub fn _global_best_records(all_settings: &Value) -> Vec<Value> {
                 let _ = (());
                 serde_json::Value::Null
             }) || elapsed
-                < ((current)
-                    .get("elapsed")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed")))
-                    .clone() as f64)
+                < __xlate_val_to_f64(
+                    &(current)
+                        .get("elapsed")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed")))
+                        .clone(),
+                )
             {
                 best[key] = serde_json::to_value(
                     &(serde_json::Value::Object(
@@ -2599,10 +2699,12 @@ pub fn _global_best_records(all_settings: &Value) -> Vec<Value> {
         let __rev = false;
         let __kf = |__xlate_elem: Value| {
             let row = __xlate_elem;
-            ((row)
-                .get("elapsed")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed")))
-                .clone() as f64)
+            __xlate_val_to_f64(
+                &(row)
+                    .get("elapsed")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed")))
+                    .clone(),
+            )
         };
         let mut __d: Vec<_> = __v
             .into_iter()
@@ -2674,7 +2776,7 @@ pub fn _global_worst_records(all_settings: &Value) -> Vec<Value> {
                 let mut __try_jump_9: u8 = 0;
                 let __try_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                     || -> Option<Vec<Value>> {
-                        elapsed = (__get(&row, "elapsed") as f64);
+                        elapsed = __xlate_val_to_f64(__get(&row, "elapsed"));
                         None
                     },
                 ));
@@ -2738,10 +2840,12 @@ pub fn _global_worst_records(all_settings: &Value) -> Vec<Value> {
                 let _ = (());
                 serde_json::Value::Null
             }) || elapsed
-                > ((current)
-                    .get("elapsed")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed")))
-                    .clone() as f64)
+                > __xlate_val_to_f64(
+                    &(current)
+                        .get("elapsed")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed")))
+                        .clone(),
+                )
             {
                 worst[key] = serde_json::to_value(
                     &(serde_json::Value::Object(
@@ -2774,10 +2878,12 @@ pub fn _global_worst_records(all_settings: &Value) -> Vec<Value> {
         let __rev = true;
         let __kf = |__xlate_elem: Value| {
             let row = __xlate_elem;
-            ((row)
-                .get("elapsed")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed")))
-                .clone() as f64)
+            __xlate_val_to_f64(
+                &(row)
+                    .get("elapsed")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed")))
+                    .clone(),
+            )
         };
         let mut __d: Vec<_> = __v
             .into_iter()
@@ -2887,7 +2993,7 @@ impl SokuNukeRta {
     // UNIMPLEMENTED: function `on_voice_state_update` has unannotated parameter(s): member, before, after (core/game/sokunuke_rta/cog.py:282:4)
     // UNIMPLEMENTED: return type of `build_board` cannot be determined uniquely from its return statements (core/game/sokunuke_rta/cog.py:307:4)
     // UNIMPLEMENTED: return type of `leaderboard` cannot be determined uniquely from its return statements (core/game/sokunuke_rta/cog.py:361:4)
-    // UNIMPLEMENTED: function `show_settings` has unannotated parameter(s): interaction (core/game/sokunuke_rta/cog.py:372:4)
+    // UNIMPLEMENTED: return type of `show_settings` cannot be determined uniquely from its return statements (core/game/sokunuke_rta/cog.py:372:4)
     // UNIMPLEMENTED: return type of `sokunuke_command` cannot be determined uniquely from its return statements (core/game/sokunuke_rta/cog.py:380:4)
 }
 

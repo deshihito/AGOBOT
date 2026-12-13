@@ -2,16 +2,10 @@
  "source": "tests/test_storage.py",
  "from": "python",
  "to": "rust",
- "total": 1048,
- "full": 981,
- "partial": 20,
+ "total": 1070,
+ "full": 1001,
+ "partial": 24,
  "unsupported": [
-  {
-   "src": "tests/test_storage.py:25:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `store` has unannotated parameter `client`"
-  },
   {
    "src": "tests/test_storage.py:28:4",
    "node": "Function",
@@ -277,114 +271,10 @@
    "reason": "unknown function `Exception` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_storage.py:233:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `store` has unannotated parameter `client`"
-  },
-  {
    "src": "tests/test_storage.py:240:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_storage.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_storage.py:4:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_storage.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `sys` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_storage.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_storage.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_storage.py:9:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_storage.py:11:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "tests/test_storage.py:21:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_storage.py:180:33",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_storage.py:198:19",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_storage.py:215:8",
-   "node": "With",
-   "rule": "py-with-open",
-   "reason": "with open(..., 'w') lowered to std::fs file handle"
-  },
-  {
-   "src": "tests/test_storage.py:226:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
-  },
-  {
-   "src": "tests/test_storage.py:227:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_storage.py:12:20",
-   "node": "Attribute",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path modelled as empty under static import resolution"
-  },
-  {
-   "src": "tests/test_storage.py:13:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "sys.path.insert has no effect under static import resolution"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

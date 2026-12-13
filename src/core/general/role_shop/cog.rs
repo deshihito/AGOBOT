@@ -1011,8 +1011,8 @@ fn __xlate_fmt_f64(__v: f64) -> String {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1123,17 +1123,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1284,12 +1284,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -1590,6 +1590,9 @@ impl __XlateDate {
     }
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
@@ -1941,6 +1944,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -2946,92 +2979,12 @@ impl RoleShopCog {
         ))
         .await;
     }
-    pub async fn snapshot(
-        &self,
-        guild: crate::tests::test_role_shop::_Guild,
-        user_id: i64,
-    ) -> Value {
-        let mut section = (self._section(guild.id)).await;
-        let mut member = guild.get_member(user_id);
-        let mut can_manage =
-            (member).as_ref().is_some_and(|__x| true) && member.guild_permissions.manage_roles;
-        let mut grants = self.store.grants_of_user(guild.id, user_id);
-        let mut items: Vec<Value> = Vec::new();
-        for product in crate::core::general::role_shop::role_shop::products(Some(section)) {
-            let mut role = guild.get_role(
-                (product)
-                    .get("role_id")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "role_id")))
-                    .clone(),
-            );
-            items.push({
-                let mut __dict_4 = serde_json::Map::new();
-                match &(product) {
-                    serde_json::Value::Object(__dm) => {
-                        for (__dk, __dv) in __dm {
-                            __dict_4.insert(__dk.clone(), __dv.clone());
-                        }
-                    }
-                    __other => {
-                        __xlate_raise(
-                            "TypeError",
-                            format!(
-                                "'{}' object is not a mapping",
-                                match __other {
-                                    serde_json::Value::Null => "NoneType",
-                                    serde_json::Value::Bool(_) => "bool",
-                                    serde_json::Value::Number(__n) =>
-                                        if __n.is_i64() || __n.is_u64() {
-                                            "int"
-                                        } else {
-                                            "float"
-                                        },
-                                    serde_json::Value::String(_) => "str",
-                                    serde_json::Value::Array(_) => "list",
-                                    serde_json::Value::Object(_) => "dict",
-                                }
-                            ),
-                        );
-                    }
-                }
-                __dict_4.insert(
-                    ("name").to_string(),
-                    serde_json::to_value(
-                        &(if role.is_some() {
-                            (role.clone().unwrap().name).unwrap()
-                        } else {
-                            serde_json::Value::String(("（削除済みのロール）").to_string())
-                        }),
-                    )
-                    .unwrap(),
-                );
-                serde_json::Value::Object(__dict_4)
-            });
-        }
-        serde_json::Value::Object(
-            vec![
-                (
-                    ("products").to_string(),
-                    serde_json::to_value(&(items)).unwrap(),
-                ),
-                (
-                    ("grants").to_string(),
-                    serde_json::to_value(&(grants)).unwrap(),
-                ),
-                (
-                    ("can_manage").to_string(),
-                    serde_json::to_value(&(can_manage)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    }
+    // UNIMPLEMENTED: function `snapshot` has unannotated parameter(s): guild (core/general/role_shop/cog.py:393:4)
     // UNIMPLEMENTED: function `show_shop` has unannotated parameter(s): interaction (core/general/role_shop/cog.py:408:4)
     // UNIMPLEMENTED: function `open_manage` has unannotated parameter(s): interaction (core/general/role_shop/cog.py:427:4)
     // UNIMPLEMENTED: function `_bot_can_manage` has unannotated parameter(s): guild, role (core/general/role_shop/cog.py:449:4)
     // UNIMPLEMENTED: function `_operator_can_manage` has unannotated parameter(s): operator (core/general/role_shop/cog.py:460:4)
-    // UNIMPLEMENTED: function `register_product` has unannotated parameter(s): operator (core/general/role_shop/cog.py:465:4)
+    // UNIMPLEMENTED: function `register_product` has unannotated parameter(s): guild, role, operator (core/general/role_shop/cog.py:465:4)
     // UNIMPLEMENTED: function `unregister_product` has unannotated parameter(s): guild, operator (core/general/role_shop/cog.py:484:4)
     // UNIMPLEMENTED: return type of `_wallet` cannot be determined uniquely from its return statements (core/general/role_shop/cog.py:498:4)
     pub async fn _record_history(
@@ -3055,18 +3008,18 @@ impl RoleShopCog {
     pub async fn sweep_loop(&self) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_6: Option<()> = None;
-            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
                 (self.sweep_expired({ None })).await;
                 self.store.maybe_flush();
                 None
             })())
             .await;
-            match __try_res_5 {
+            match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_6 = __r;
+                        __try_ret_5 = __r;
                     } else {
                     }
                 }
@@ -3074,7 +3027,7 @@ impl RoleShopCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
@@ -3083,26 +3036,26 @@ impl RoleShopCog {
                                     None
                                 },
                             ));
-                            match __h_res_8 {
+                            match __h_res_7 {
                                 Ok(__hr) => {
-                                    __try_ret_6 = __hr;
+                                    __try_ret_5 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_7 = Some(__hp);
+                                    __try_pend_6 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_7 = Some(__payload);
+                            __try_pend_6 = Some(__payload);
                         }
                     } else {
-                        __try_pend_7 = Some(__payload);
+                        __try_pend_6 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_7 {
+            if let Some(__p) = __try_pend_6 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_6 {
+            if let Some(__v) = __try_ret_5 {
                 return;
             }
         }
@@ -3134,17 +3087,17 @@ impl RoleShopCog {
             if member.is_none() {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_10: Option<i64> = None;
-                    let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_9 = __xlate_catch_future((async || -> Option<i64> {
+                    let mut __try_ret_9: Option<i64> = None;
+                    let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_8 = __xlate_catch_future((async || -> Option<i64> {
                         member = (guild.fetch_member(user_id)).await;
                         None
                     })())
                     .await;
-                    match __try_res_9 {
+                    match __try_res_8 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_10 = __r;
+                                __try_ret_9 = __r;
                             } else {
                             }
                         }
@@ -3152,32 +3105,32 @@ impl RoleShopCog {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_12 = std::panic::catch_unwind(
+                                    let __h_res_11 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<i64> {
                                             member = ();
                                             None
                                         }),
                                     );
-                                    match __h_res_12 {
+                                    match __h_res_11 {
                                         Ok(__hr) => {
-                                            __try_ret_10 = __hr;
+                                            __try_ret_9 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_11 = Some(__hp);
+                                            __try_pend_10 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_11 = Some(__payload);
+                                    __try_pend_10 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_11 = Some(__payload);
+                                __try_pend_10 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_11 {
+                    if let Some(__p) = __try_pend_10 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_10 {
+                    if let Some(__v) = __try_ret_9 {
                         return __v;
                     }
                 }
@@ -3185,18 +3138,18 @@ impl RoleShopCog {
             if member.is_some() && role.is_some() && member.roles.contains(&role) {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_15: Option<i64> = None;
-                    let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
-                    let mut __try_jump_13: u8 = 0;
-                    let __try_res_14 = __xlate_catch_future((async || -> Option<i64> {
+                    let mut __try_ret_14: Option<i64> = None;
+                    let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+                    let mut __try_jump_12: u8 = 0;
+                    let __try_res_13 = __xlate_catch_future((async || -> Option<i64> {
                         (member.remove_roles(role)).await;
                         None
                     })())
                     .await;
-                    match __try_res_14 {
+                    match __try_res_13 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_15 = __r;
+                                __try_ret_14 = __r;
                             } else {
                             }
                         }
@@ -3204,41 +3157,41 @@ impl RoleShopCog {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_17 = std::panic::catch_unwind(
+                                    let __h_res_16 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<i64> {
                                             __data_logger().exception(&format!("role_shop: 期限切れロールの剥奪に失敗 guild={} user={} role={}", guild_id, user_id, role_id));
                                             {
-                                                __try_jump_13 = 2;
+                                                __try_jump_12 = 2;
                                                 return None;
                                             }
                                             None
                                         }),
                                     );
-                                    match __h_res_17 {
+                                    match __h_res_16 {
                                         Ok(__hr) => {
-                                            __try_ret_15 = __hr;
+                                            __try_ret_14 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_16 = Some(__hp);
+                                            __try_pend_15 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_16 = Some(__payload);
+                                    __try_pend_15 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_16 = Some(__payload);
+                                __try_pend_15 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_16 {
+                    if let Some(__p) = __try_pend_15 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_15 {
+                    if let Some(__v) = __try_ret_14 {
                         return __v;
                     }
-                    if __try_jump_13 == 1 {
+                    if __try_jump_12 == 1 {
                         break;
-                    } else if __try_jump_13 == 2 {
+                    } else if __try_jump_12 == 2 {
                         continue;
                     }
                 }

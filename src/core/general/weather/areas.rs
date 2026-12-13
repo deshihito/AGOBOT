@@ -149,6 +149,49 @@ pub fn __data_BLOCKS() -> &'static Vec<(String, String, Vec<(String, String)>)> 
     })
 }
 
+pub fn __data_OFFICE_NAMES() -> &'static HashMap<String, String> {
+    static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
+        for __comp_item in __data_BLOCKS().iter() {
+            let (_block, _label, offices) = __comp_item.clone();
+            for __comp_item in offices.iter() {
+                let (code, name) = __comp_item.clone();
+                __out.insert(code, name);
+            }
+        }
+        __out
+    })
+}
+
+pub fn __data_OFFICE_BLOCK() -> &'static HashMap<String, String> {
+    static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
+        for __comp_item in __data_BLOCKS().iter() {
+            let (block, _label, offices) = __comp_item.clone();
+            for __comp_item in offices.iter() {
+                let (code, _name) = __comp_item.clone();
+                __out.insert(code, block);
+            }
+        }
+        __out
+    })
+}
+
+pub fn __data_BLOCK_LABELS() -> &'static HashMap<String, String> {
+    static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __data_BLOCKS()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (block, label, _o) = __comp_item.clone();
+                Some((block, label))
+            })
+            .collect::<std::collections::HashMap<_, _>>()
+    })
+}
+
 pub fn __data_MAJOR_CITIES() -> &'static Vec<(String, String)> {
     static DATA: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
@@ -182,7 +225,7 @@ pub fn office_name(code: Option<String>) -> Option<String> {
     if !((code).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return { None };
     }
-    OFFICE_NAMES
+    __data_OFFICE_NAMES()
         .get(&format!("{}", code.clone().unwrap()))
         .cloned()
 }
@@ -192,15 +235,15 @@ pub fn resolve_area(query: Option<String>) -> Option<String> {
         return { None };
     }
     let mut text = format!("{}", query.clone().unwrap()).trim().to_string();
-    if OFFICE_NAMES.contains_key(&text) {
+    if __data_OFFICE_NAMES().contains_key(&text) {
         return Some(text);
     }
-    for (code, name) in OFFICE_NAMES.iter() {
+    for (code, name) in __data_OFFICE_NAMES().iter() {
         if name == text {
             return Some(code);
         }
     }
-    for (code, name) in OFFICE_NAMES.iter() {
+    for (code, name) in __data_OFFICE_NAMES().iter() {
         if name.starts_with(&text) || name.contains(&text) {
             return Some(code);
         }
@@ -210,34 +253,4 @@ pub fn resolve_area(query: Option<String>) -> Option<String> {
     }
 }
 
-pub fn main() {
-    let mut OFFICE_NAMES: HashMap<String, String> = {
-        let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
-        for __comp_item in __data_BLOCKS().iter() {
-            let (_block, _label, offices) = __comp_item.clone();
-            for __comp_item in offices.iter() {
-                let (code, name) = __comp_item.clone();
-                __out.insert(code, name);
-            }
-        }
-        __out
-    };
-    let mut OFFICE_BLOCK: HashMap<String, String> = {
-        let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
-        for __comp_item in __data_BLOCKS().iter() {
-            let (block, _label, offices) = __comp_item.clone();
-            for __comp_item in offices.iter() {
-                let (code, _name) = __comp_item.clone();
-                __out.insert(code, block);
-            }
-        }
-        __out
-    };
-    let mut BLOCK_LABELS: HashMap<String, String> = __data_BLOCKS()
-        .iter()
-        .filter_map(|__comp_item| {
-            let (block, label, _o) = __comp_item.clone();
-            Some((block, label))
-        })
-        .collect::<std::collections::HashMap<_, _>>();
-}
+fn main() {}

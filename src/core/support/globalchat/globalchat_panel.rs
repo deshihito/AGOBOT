@@ -175,7 +175,7 @@ impl GlobalChatSupportMixin {
         Self {}
     }
     // UNIMPLEMENTED: function `show_globalchat_settings` has unannotated parameter(s): interaction (core/support/globalchat/globalchat_panel.py:210:4)
-    // UNIMPLEMENTED: return type of `show_globalchat_moderation` cannot be determined uniquely from its return statements (core/support/globalchat/globalchat_panel.py:219:4)
+    // UNIMPLEMENTED: function `show_globalchat_moderation` has unannotated parameter(s): interaction (core/support/globalchat/globalchat_panel.py:219:4)
 }
 
 fn main() {}

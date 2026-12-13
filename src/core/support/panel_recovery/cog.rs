@@ -717,7 +717,7 @@ pub const UNKNOWN_INTERACTION_CODE: i64 = 10062;
 
 pub const ALREADY_ACKNOWLEDGED_CODE: i64 = 40060;
 
-// UNIMPLEMENTED: function `_live_callback_expected` has unannotated parameter(s): bot, interaction (core/support/panel_recovery/cog.py:71:0)
+// UNIMPLEMENTED: function `_live_callback_expected` has unannotated parameter(s): interaction (core/support/panel_recovery/cog.py:71:0)
 
 // UNIMPLEMENTED: function `_wait_for_live_response` has unannotated parameter(s): interaction (core/support/panel_recovery/cog.py:108:0)
 

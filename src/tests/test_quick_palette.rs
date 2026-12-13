@@ -992,8 +992,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1104,17 +1104,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1265,12 +1265,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -9993,13 +9993,11 @@ impl QuickCommandFlowTest {
             "UNIMPLEMENTED: keyword arguments are not supported"
         ))
     }
-    pub async fn run_quick<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `run_quick` has unannotated parameter `cog`")
-    }
+    // UNIMPLEMENTED: return type of `run_quick` cannot be determined uniquely from its return statements (tests/test_quick_palette.py:134:4)
     pub async fn test_unknown_action_replies_error(&mut self) {
         let mut cog = self.make_cog(HashMap::new());
         let mut interaction = fake_interaction(42);
-        (self.run_quick(cog, interaction, "general:no_such_action")).await;
+        (self.run_quick(cog, interaction, "general:no_such_action".to_string())).await;
         interaction
             .get_attr("response")
             .send_message
@@ -10030,7 +10028,7 @@ impl QuickCommandFlowTest {
         )]);
         let mut cog = self.make_cog(HashMap::from([("GeneralCog".to_string(), general)]));
         let mut interaction = fake_interaction(42);
-        (self.run_quick(cog, interaction, "general:status")).await;
+        (self.run_quick(cog, interaction, "general:status".to_string())).await;
         general.get_attr("dispatch_general").assert_awaited_once();
     }
     pub async fn test_required_param_action_enters_completion_flow(&mut self) {
@@ -10040,7 +10038,7 @@ impl QuickCommandFlowTest {
         )]);
         let mut cog = self.make_cog(HashMap::from([("VoiceHub".to_string(), hub)]));
         let mut interaction = fake_interaction(42);
-        (self.run_quick(cog, interaction, "vc:karaoke_start")).await;
+        (self.run_quick(cog, interaction, "vc:karaoke_start".to_string())).await;
         hub.get_attr("dispatch_voice_action").assert_not_awaited();
         interaction
             .get_attr("response")

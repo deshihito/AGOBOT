@@ -1,3 +1,5 @@
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -6352,11 +6354,27 @@ impl OmniRushCliTest {
         }
         __errs
     }
-    pub fn make_cli<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `make_cli` has unannotated parameter `source`")
+    pub fn make_cli(&mut self, source: String) -> String {
+        let mut temp = __XlateTempDir::new(None, None, None, false, true);
+        {
+            let __cleanup_recv = (temp).clone();
+            self.__base
+                .cleanups
+                .push(__XlateCleanup::Closure(Box::new(move || {
+                    __cleanup_recv.cleanup();
+                })));
+        };
+        let mut executable = std::path::PathBuf::from(temp.name()).join("omnirush");
+        {
+            let __s = &format!("{}{}", "#!/usr/bin/env python3\n", source);
+            std::fs::write(&executable, __s).unwrap();
+            __s.chars().count() as i64
+        };
+        executable.chmod(493);
+        executable.to_string_lossy().into_owned()
     }
     pub async fn test_cli_uses_careful_permissions_clean_workspace_and_clean_env(&mut self) {
-        let mut executable = self.make_cli("import json, os, sys\nprint(json.dumps({'args': sys.argv[1:], 'cwd': os.listdir('.'), 'bot_secret': os.getenv('BOT_SECRET'), 'path': os.getenv('PATH')}))\n");
+        let mut executable = self.make_cli(("import json, os, sys\nprint(json.dumps({'args': sys.argv[1:], 'cwd': os.listdir('.'), 'bot_secret': os.getenv('BOT_SECRET'), 'path': os.getenv('PATH')}))\n").to_string());
         // UNIMPLEMENTED: unittest.mock.patch.dict `with` is unsupported except for os.environ (the patched mapping cannot be proven) (tests/test_ai_omnirush.py:24:8)
         let mut payload = serde_json::from_str::<serde_json::Value>(&result).unwrap();
         __xlate_assert_in(
@@ -6447,7 +6465,8 @@ impl OmniRushCliTest {
         );
     }
     pub async fn test_default_model_uses_official_default_without_model_override(&mut self) {
-        let mut executable = self.make_cli("import sys\nprint(' '.join(sys.argv[1:]))\n");
+        let mut executable =
+            self.make_cli(("import sys\nprint(' '.join(sys.argv[1:]))\n").to_string());
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_ai_omnirush.py:42:8)
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -6466,7 +6485,8 @@ impl OmniRushCliTest {
     }
     pub async fn test_login_error_is_reported_without_forwarding_stderr(&mut self) {
         let mut executable = self.make_cli(
-            "import sys\nprint('Please log in first', file=sys.stderr)\nraise SystemExit(1)\n",
+            ("import sys\nprint('Please log in first', file=sys.stderr)\nraise SystemExit(1)\n")
+                .to_string(),
         );
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_ai_omnirush.py:53:8)
     }

@@ -2138,16 +2138,19 @@ impl HoshiGame {
         if self.phase.as_str() != "place" || user_id != self.current() {
             return false;
         }
-        if !(FLOWER.to_string(), BOMB.to_string()).contains(&kind)
-            || self
-                .owned
-                .get(&user_id)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
-                .clone()
-                .get(&kind)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind)))
-                .clone()
-                <= 0
+        if !{
+            let __in_lhs = kind;
+            let __in_t = (FLOWER.to_string(), BOMB.to_string());
+            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+        } || self
+            .owned
+            .get(&user_id)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+            .clone()
+            .get(&kind)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind)))
+            .clone()
+            <= 0
         {
             return false;
         }

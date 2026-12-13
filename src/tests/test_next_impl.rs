@@ -16,6 +16,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -2425,6 +2427,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -2775,6 +2780,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -8688,13 +8723,14 @@ pub use crate::core::general::wallet::cog::compute_asset_ranking;
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): CirculationCog (tests/test_next_impl.py:44:0)
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): ClanCog (tests/test_next_impl.py:45:0)
+pub use crate::core::game::clan::cog::ClanCog;
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): collection_embed (tests/test_next_impl.py:46:0)
+pub use crate::core::game::gacha::cog::collection_embed;
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GamblingCog (tests/test_next_impl.py:47:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): CATEGORIES, MoneyPanelCog, status_embed (tests/test_next_impl.py:48:0)
+pub use crate::core::general::money_panel::cog::status_embed;
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelCog (tests/test_next_impl.py:48:0)
 
 // project import `tools` resolved via crate::
 
@@ -9238,8 +9274,16 @@ impl TreasuryOutletTest {
         }
         __errs
     }
-    pub fn _store<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_store` has unannotated parameter `tmp`")
+    pub fn _store(
+        &mut self,
+        tmp: String,
+    ) -> crate::core::general::circulation::economy_pool::EconomyPoolStore {
+        crate::core::general::circulation::economy_pool::EconomyPoolStore::new(
+            std::path::PathBuf::from(tmp).join("economy.json"),
+            20,
+            60.0,
+            { None },
+        )
     }
     pub fn test_first_call_only_initializes(&mut self) {
         let __td_9 = __XlateTempDir::new(None, None, None, false, true);
@@ -9613,8 +9657,12 @@ impl ClanLevelTest {
             None,
         );
     }
-    pub fn _store<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_store` has unannotated parameter `tmp`")
+    pub fn _store(&mut self, tmp: String) -> crate::core::game::clan::clan::ClanStore {
+        crate::core::game::clan::clan::ClanStore::new(
+            std::path::PathBuf::from(tmp).join("clans.json"),
+            20,
+            60.0,
+        )
     }
     pub fn test_cumulative_points_survive_leave(&mut self) {
         let __td_19 = __XlateTempDir::new(None, None, None, false, true);
@@ -10027,7 +10075,7 @@ impl ClanBonusCogTest {
             )
             .unwrap(),
         );
-        let mut cog = ClanCog::new(bot, store);
+        let mut cog = ClanCog::new(bot, Some(store));
         let mut message = __xlate_block_on(cog.claim_clan_bonus(1));
         __xlate_assert_in(
             __XlatePyVal::Str(("宝箱×1").to_string()),
@@ -10200,8 +10248,72 @@ impl PartyBonusTest {
             None,
         );
     }
-    pub fn _gacha_store<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_gacha_store` has unannotated parameter `tmp`")
+    pub fn _gacha_store(
+        &mut self,
+        tmp: String,
+        rarities: Vec<String>,
+    ) -> crate::core::game::gacha::gacha::GachaStore {
+        let mut store = crate::core::game::gacha::gacha::GachaStore::new(
+            std::path::PathBuf::from(tmp).join("gacha.json"),
+            20,
+            60.0,
+        );
+        let mut pools = rarities
+            .iter()
+            .cloned()
+            .collect::<std::collections::HashSet<_>>()
+            .iter()
+            .map(|rarity| {
+                (
+                    (*rarity).clone(),
+                    gacha_core
+                        .CHARACTERS
+                        .iter()
+                        .filter(|c| {
+                            __xlate_value_compare(
+                                "==",
+                                &(**c)
+                                    .get("rarity")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "rarity"))
+                                    })
+                                    .clone(),
+                                &serde_json::to_value(&(*rarity)).unwrap(),
+                            )
+                        })
+                        .map(|c| {
+                            (*c).get("id")
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                                .clone()
+                        })
+                        .collect::<Vec<_>>(),
+                )
+            })
+            .collect::<std::collections::HashMap<_, _>>();
+        let mut party = vec![];
+        for rarity in rarities {
+            let mut char_id = {
+                let __i = 0;
+                let __len = pools
+                    .get(&rarity)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rarity)))
+                    .clone()
+                    .len() as i64;
+                let __pos = if __i < 0 { __len + __i } else { __i };
+                if __pos < 0 || __pos >= __len {
+                    __xlate_raise("IndexError", "pop index out of range".to_string());
+                }
+                pools
+                    .get(&rarity)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rarity)))
+                    .clone()
+                    .remove(__pos as usize)
+            };
+            store.add("1".to_string(), __str_of(&(char_id)));
+            party.push(char_id.clone());
+        }
+        store.set_party("1".to_string(), party);
+        store
     }
     pub fn test_mining_party_bonus_pays_from_pool(&mut self) {
         let __td_56 = __XlateTempDir::new(None, None, None, false, true);
@@ -10449,14 +10561,86 @@ impl DailyBonusTest {
         );
         __td_64.exit();
     }
-    pub fn _panel_cog<__T0, __T1, __T2, __T3>(
+    pub fn _panel_cog(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
+        tmp: String,
+        wallet: _FakeWallet,
+        rng: Option<_StubRng>,
+        prison_store: Option<crate::core::game::hub::prison::PrisonStore>,
+    ) -> (
+        crate::cogs::general::MoneyPanelCog,
+        crate::core::general::items::items::ItemStore,
     ) {
-        todo!("UNIMPLEMENTED: method `_panel_cog` has unannotated parameter `tmp`")
+        let mut item_store = crate::core::general::items::items::ItemStore::new(
+            std::path::PathBuf::from(tmp).join("items.json"),
+            { None },
+            20,
+            60.0,
+        );
+        let mut cogs = serde_json::Value::Object(
+            vec![
+                (
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(wallet)).unwrap(),
+                ),
+                (
+                    ("ItemsCog").to_string(),
+                    serde_json::to_value(
+                        &(__XlateNamespace::new(vec![(
+                            "store".to_string(),
+                            serde_json::to_value(&(item_store)).unwrap(),
+                        )])),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        if prison_store.is_some() {
+            cogs["CirculationCog"] = serde_json::to_value(
+                &(__XlateNamespace::new(vec![(
+                    "prison_store".to_string(),
+                    serde_json::to_value(&(prison_store.clone().unwrap())).unwrap(),
+                )])),
+            )
+            .unwrap();
+        }
+        let mut bot = _FakeBot::new(cogs);
+        let mut cog = MoneyPanelCog::new(
+            bot,
+            |uid| match &(wallet.balances) {
+                Some(__xlate_dict) => {
+                    __get_or(&__xlate_dict, uid, serde_json::to_value(&(0)).unwrap())
+                }
+                None => __xlate_raise(
+                    "AttributeError",
+                    "'NoneType' object has no attribute 'get'".to_string(),
+                ),
+            },
+            crate::core::general::money_panel::starter::StarterStore::new(
+                std::path::PathBuf::from(tmp).join("starter.json"),
+                20,
+                60.0,
+            ),
+            crate::core::general::money_panel::daily_bonus::DailyBonusStore::new(Some(
+                std::path::PathBuf::from(tmp).join("daily.json"),
+            )),
+            {
+                let __v = (rng).clone();
+                if (__v).as_ref().is_some_and(|__x| true) {
+                    __v.unwrap()
+                } else {
+                    _StubRng::new(
+                        serde_json::to_value(&(())).unwrap(),
+                        serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap()]))
+                            .unwrap(),
+                        serde_json::Value::Null,
+                    )
+                }
+            },
+        );
+        (cog, item_store)
     }
     pub fn test_claim_grants_coins_and_box_by_chance(&mut self) {
         let __td_65 = __XlateTempDir::new(None, None, None, false, true);
@@ -10477,7 +10661,7 @@ impl DailyBonusTest {
                 serde_json::to_value(&(vec![serde_json::to_value(&(0.1)).unwrap()])).unwrap(),
                 serde_json::Value::Null,
             ),
-            (),
+            { None },
         );
         let mut message = __xlate_block_on(cog.claim_daily_bonus(1));
         __xlate_assert_in(
@@ -10859,13 +11043,33 @@ impl DuelCoreTest {
         }
         __errs
     }
-    pub fn _store<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_store` has unannotated parameter `tmp`")
+    pub fn _store(
+        &mut self,
+        tmp: String,
+        rng: Option<_StubRng>,
+    ) -> crate::core::game::gambling::gambling::GamblingStore {
+        crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            {
+                let __v = (rng).clone();
+                if (__v).as_ref().is_some_and(|__x| true) {
+                    __v.unwrap()
+                } else {
+                    _StubRng::new(
+                        serde_json::to_value(&(())).unwrap(),
+                        serde_json::to_value(&(())).unwrap(),
+                        serde_json::Value::Null,
+                    )
+                }
+            },
+            20,
+            60.0,
+        )
     }
     pub fn test_min_bet_and_self_join_rejected(&mut self) {
         let __td_89 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_89.name();
-        let mut store = self._store(tmp, ());
+        let mut store = self._store(tmp, { None });
         let __ut_res_90 = __xlate_catch(|| {
             store.create_duel(
                 "1".to_string(),
@@ -10899,11 +11103,11 @@ impl DuelCoreTest {
         let tmp = __td_92.name();
         let mut store = self._store(
             tmp,
-            _StubRng::new(
+            Some(_StubRng::new(
                 serde_json::to_value(&(())).unwrap(),
                 serde_json::to_value(&(())).unwrap(),
                 serde_json::Value::Null,
-            ),
+            )),
         );
         store._rng = _CardRng::new(vec![10, 9, 10, 6]);
         store.create_duel("1".to_string(), 500);
@@ -10952,7 +11156,7 @@ impl DuelCoreTest {
     pub fn test_bust_loses_immediately(&mut self) {
         let __td_95 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_95.name();
-        let mut store = self._store(tmp, ());
+        let mut store = self._store(tmp, { None });
         store._rng = _CardRng::new(vec![10, 9, 10, 6, 5]);
         store.create_duel("1".to_string(), 500);
         store.join_duel("1".to_string(), "2".to_string());
@@ -10988,7 +11192,7 @@ impl DuelCoreTest {
     pub fn test_draw_when_totals_equal(&mut self) {
         let __td_96 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_96.name();
-        let mut store = self._store(tmp, ());
+        let mut store = self._store(tmp, { None });
         store._rng = _CardRng::new(vec![10, 8, 9, 9]);
         store.create_duel("1".to_string(), 500);
         store.join_duel("1".to_string(), "2".to_string());
@@ -11020,7 +11224,7 @@ impl DuelCoreTest {
     pub fn test_cancel_and_orphan_refunds_cover_both_sides(&mut self) {
         let __td_97 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_97.name();
-        let mut store = self._store(tmp, ());
+        let mut store = self._store(tmp, { None });
         store._rng = _CardRng::new(vec![10, 9, 10, 6]);
         store.create_duel("1".to_string(), 500);
         let mut result = store.cancel_duel("1".to_string());
@@ -11160,8 +11364,53 @@ impl DuelCogTest {
         }
         __errs
     }
-    pub fn _cog<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
+    pub fn _cog(
+        &mut self,
+        tmp: String,
+        wallet: _FakeWallet,
+        cards: Vec<i64>,
+    ) -> crate::cogs::game::GamblingCog {
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            _CardRng::new(cards),
+            20,
+            60.0,
+        );
+        let mut economy = crate::core::general::circulation::economy_pool::EconomyPoolStore::new(
+            std::path::PathBuf::from(tmp).join("economy.json"),
+            20,
+            60.0,
+            { None },
+        );
+        let mut bot = _FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        );
+        let mut cog = GamblingCog::new(
+            bot,
+            store,
+            |uid| match &(wallet.balances) {
+                Some(__xlate_dict) => {
+                    __get_or(&__xlate_dict, uid, serde_json::to_value(&(0)).unwrap())
+                }
+                None => __xlate_raise(
+                    "AttributeError",
+                    "'NoneType' object has no attribute 'get'".to_string(),
+                ),
+            },
+            (),
+            economy,
+        );
+        cog
     }
     pub fn test_full_flow_winner_takes_pot(&mut self) {
         let __td_104 = __XlateTempDir::new(None, None, None, false, true);
@@ -11312,7 +11561,7 @@ impl DuelCogTest {
             ),
             false,
         );
-        let mut cog = self._cog(tmp, wallet, vec![]);
+        let mut cog = self._cog(tmp, wallet, Vec::<i64>::new());
         __xlate_block_on(cog.execute_duel_create(1, 500));
         let mut message = __xlate_block_on(cog.cancel_duel_for(1, false));
         __xlate_assert_in(
@@ -11414,14 +11663,16 @@ impl NewItemsTest {
         } {
             __xlate_assert_in(
                 __XlatePyVal::Str((item_id).to_string()),
-                __xlate_py_from_json(&(items_core.ITEM_DEFS)),
+                __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                 self.__base.long_message,
                 None,
             );
             __xlate_assert_eq(
                 __xlate_py_subscript(
                     __xlate_py_subscript(
-                        __xlate_py_from_json(&(items_core.ITEM_DEFS)),
+                        __xlate_py_from_json(
+                            &(crate::core::general::items::items::__data_ITEM_DEFS()),
+                        ),
                         __XlatePyVal::Str((item_id).to_string()),
                     ),
                     __XlatePyVal::Str(("price").to_string()),
@@ -11974,7 +12225,7 @@ impl MoneyPanelNextStepTest {
         status
     }
     pub fn test_category_labels_carry_roles(&mut self) {
-        let mut labels = CATEGORIES
+        let mut labels = crate::core::general::money_panel::cog::__data_CATEGORIES()
             .into_iter()
             .collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(
@@ -12004,7 +12255,7 @@ impl MoneyPanelNextStepTest {
     }
     pub fn test_next_step_priority(&mut self) {
         let mut embed = status_embed(
-            self._status(HashMap::from([
+            &(self._status(HashMap::from([
                 (
                     "prison_remaining".to_string(),
                     serde_json::to_value(&(600.0)).unwrap(),
@@ -12021,7 +12272,7 @@ impl MoneyPanelNextStepTest {
                     "daily_claimed".to_string(),
                     serde_json::to_value(&(false)).unwrap(),
                 ),
-            ])),
+            ]))),
             false,
         );
         {
@@ -12049,7 +12300,7 @@ impl MoneyPanelNextStepTest {
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         }
         embed = status_embed(
-            self._status(HashMap::from([
+            &(self._status(HashMap::from([
                 (
                     "workshop_ready".to_string(),
                     serde_json::to_value(&(true)).unwrap(),
@@ -12062,7 +12313,7 @@ impl MoneyPanelNextStepTest {
                     "daily_claimed".to_string(),
                     serde_json::to_value(&(false)).unwrap(),
                 ),
-            ])),
+            ]))),
             false,
         );
         __xlate_assert_in(
@@ -12075,7 +12326,7 @@ impl MoneyPanelNextStepTest {
             None,
         );
         embed = status_embed(
-            self._status(HashMap::from([
+            &(self._status(HashMap::from([
                 (
                     "starter_claimed".to_string(),
                     serde_json::to_value(&(false)).unwrap(),
@@ -12084,7 +12335,7 @@ impl MoneyPanelNextStepTest {
                     "daily_claimed".to_string(),
                     serde_json::to_value(&(false)).unwrap(),
                 ),
-            ])),
+            ]))),
             false,
         );
         __xlate_assert_in(
@@ -12097,7 +12348,7 @@ impl MoneyPanelNextStepTest {
             None,
         );
         embed = status_embed(
-            self._status(HashMap::from([
+            &(self._status(HashMap::from([
                 (
                     "starter_claimed".to_string(),
                     serde_json::to_value(&(true)).unwrap(),
@@ -12106,7 +12357,7 @@ impl MoneyPanelNextStepTest {
                     "daily_claimed".to_string(),
                     serde_json::to_value(&(false)).unwrap(),
                 ),
-            ])),
+            ]))),
             false,
         );
         __xlate_assert_in(
@@ -12119,7 +12370,7 @@ impl MoneyPanelNextStepTest {
             None,
         );
         embed = status_embed(
-            self._status(HashMap::from([
+            &(self._status(HashMap::from([
                 (
                     "starter_claimed".to_string(),
                     serde_json::to_value(&(true)).unwrap(),
@@ -12128,7 +12379,7 @@ impl MoneyPanelNextStepTest {
                     "daily_claimed".to_string(),
                     serde_json::to_value(&(true)).unwrap(),
                 ),
-            ])),
+            ]))),
             false,
         );
         {
@@ -12145,7 +12396,7 @@ impl MoneyPanelNextStepTest {
             }
         };
         embed = status_embed(
-            self._status(HashMap::from([
+            &(self._status(HashMap::from([
                 ("balance".to_string(), serde_json::to_value(&(10)).unwrap()),
                 (
                     "starter_claimed".to_string(),
@@ -12155,7 +12406,7 @@ impl MoneyPanelNextStepTest {
                     "daily_claimed".to_string(),
                     serde_json::to_value(&(true)).unwrap(),
                 ),
-            ])),
+            ]))),
             false,
         );
         __xlate_assert_in(
@@ -12170,7 +12421,7 @@ impl MoneyPanelNextStepTest {
     }
     pub fn test_active_effects_field(&mut self) {
         let mut embed = status_embed(
-            self._status(HashMap::from([(
+            &(self._status(HashMap::from([(
                 "active_effect_details".to_string(),
                 serde_json::to_value(
                     &(vec![serde_json::Value::Object(
@@ -12189,7 +12440,7 @@ impl MoneyPanelNextStepTest {
                     )]),
                 )
                 .unwrap(),
-            )])),
+            )]))),
             false,
         );
         let mut fields = embed
@@ -12203,10 +12454,10 @@ impl MoneyPanelNextStepTest {
     }
     pub fn test_party_count_field(&mut self) {
         let mut embed = status_embed(
-            self._status(HashMap::from([(
+            &(self._status(HashMap::from([(
                 "party_count".to_string(),
                 serde_json::to_value(&(3)).unwrap(),
-            )])),
+            )]))),
             false,
         );
         let mut fields = embed

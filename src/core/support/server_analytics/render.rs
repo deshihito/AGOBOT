@@ -2198,7 +2198,8 @@ pub fn _overview_version(data: OverviewImage) -> String {
                 .collect::<Vec<_>>()
             )
         )
-        .encode("utf-8", "ignore"),
+        .as_bytes()
+        .to_vec(),
     );
     __xlate_slice_str(&h.hexdigest(), None, Some(16 as i64), None)
 }
@@ -2547,7 +2548,8 @@ pub fn _heatmap_version(data: HeatmapImage) -> String {
                     .collect::<Vec<_>>()
             )
         )
-        .encode("utf-8", "ignore"),
+        .as_bytes()
+        .to_vec(),
     );
     __xlate_slice_str(&h.hexdigest(), None, Some(16 as i64), None)
 }

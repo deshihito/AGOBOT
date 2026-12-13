@@ -1267,6 +1267,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1617,6 +1620,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -7654,7 +7687,7 @@ impl FakeDb {
     }
     // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_bump_rta_record_ranks.py:104:4)
     // UNIMPLEMENTED: function `rpc` has unannotated parameter(s): name, params (tests/test_bump_rta_record_ranks.py:107:4)
-    // UNIMPLEMENTED: function `_match` has unannotated parameter(s): row, filters (tests/test_bump_rta_record_ranks.py:110:4)
+    // UNIMPLEMENTED: function `_match` has unannotated parameter(s): filters (tests/test_bump_rta_record_ranks.py:110:4)
     // UNIMPLEMENTED: function `run_query` has unannotated parameter(s): query (tests/test_bump_rta_record_ranks.py:113:4)
     // UNIMPLEMENTED: function `run_rpc` has unannotated parameter(s): name, params (tests/test_bump_rta_record_ranks.py:139:4)
 }
@@ -7669,7 +7702,38 @@ pub fn make_cog(db: FakeDb) -> crate::cogs::game::BumpRta {
     cog
 }
 
-// UNIMPLEMENTED: function `seed_pending` has unannotated parameter(s): db, bump_at, message_id (tests/test_bump_rta_record_ranks.py:240:0)
+pub fn seed_pending(mut db: FakeDb, bump_at: __XlateDatetime, message_id: String, user_id: String) {
+    (db.tables)
+        .get("bump_rta_pending")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_pending")))
+        .clone()
+        .push(serde_json::Value::Object(
+            vec![
+                (
+                    ("guild_id").to_string(),
+                    serde_json::to_value(&("456")).unwrap(),
+                ),
+                (
+                    ("event_type").to_string(),
+                    serde_json::to_value(&("bump")).unwrap(),
+                ),
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(user_id)).unwrap(),
+                ),
+                (
+                    ("bump_message_id").to_string(),
+                    serde_json::to_value(&(message_id)).unwrap(),
+                ),
+                (
+                    ("bump_at").to_string(),
+                    serde_json::to_value(&(bump_at.isoformat())).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+}
 
 pub fn make_message() -> __XlateNamespace {
     __XlateNamespace::new(vec![
@@ -7893,16 +7957,23 @@ impl RecordRanksTest {
         }
         __errs
     }
-    pub async fn record<__T0, __T1, __T2, __T3, __T4, __T5>(
+    pub async fn record(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
-        __arg4: __T4,
-        __arg5: __T5,
+        cog: crate::cogs::game::BumpRta,
+        db: FakeDb,
+        start: __XlateDatetime,
+        seconds: i64,
+        message_id: String,
+        user_id: i64,
     ) {
-        todo!("UNIMPLEMENTED: method `record` has unannotated parameter `cog`")
+        seed_pending(db, start, message_id, format!("{}", user_id));
+        (cog._record_rta_event(
+            make_message(),
+            "bump",
+            user_id,
+            ((start) + (__XlateTimedelta::from_parts(0, seconds, 0, 0, 0, 0, 0))),
+        ))
+        .await;
     }
     pub async fn test_first_record_is_rank_one_everywhere(&mut self) {
         let mut db = FakeDb::new(false, true, false);
@@ -9561,7 +9632,7 @@ impl RecordRanksTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        seed_pending(db, __data_T0(), "111", "321".to_string());
+        seed_pending(db, __data_T0(), "111".to_string(), "321".to_string());
         (cog._record_rta_event(
             make_message(),
             "bump",

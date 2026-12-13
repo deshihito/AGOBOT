@@ -157,8 +157,8 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -269,17 +269,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -430,12 +430,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -5757,8 +5757,11 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
         }
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             for kw in node.keywords {
-                if ("label".to_string(), "placeholder".to_string()).contains(&kw.arg)
-                    && _value_uses_emoji(kw.value, emoji_names)
+                if {
+                    let __in_lhs = kw.arg;
+                    let __in_t = ("label".to_string(), "placeholder".to_string());
+                    __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+                } && _value_uses_emoji(kw.value, emoji_names)
                 {
                     found.push(format!(
                         "{}:{} {}= にアプリ絵文字が埋め込まれている",
@@ -5770,7 +5773,11 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             for target in node.targets {
                 if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && ("label".to_string(), "placeholder".to_string()).contains(&target.attr)
+                    && {
+                        let __in_lhs = target.attr;
+                        let __in_t = ("label".to_string(), "placeholder".to_string());
+                        __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+                    }
                     && _value_uses_emoji(node.value, emoji_names)
                 {
                     found.push(format!(
@@ -6047,11 +6054,25 @@ impl SpatialControlViewEmojiTest {
         }
         __errs
     }
-    pub fn _view<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_view` has unannotated parameter `rot_mode`")
+    pub fn _view(
+        &mut self,
+        rot_mode: String,
+    ) -> crate::core::vc::music::spatial::SpatialControlView {
+        // UNIMPLEMENTED: project import `core.vc.music.spatial` has unresolved symbol(s): SpatialControlView (tests/test_emoji_component_guard.py:141:8)
+        let mut state = serde_json::Value::Object(
+            vec![(
+                ("spatial_rot_mode").to_string(),
+                serde_json::to_value(&(rot_mode)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        let mut cog =
+            __XlateNamespace::new(vec![("get_state".to_string(), serde_json::Value::Null)]);
+        SpatialControlView(cog, 1)
     }
     pub fn test_rot_off_uses_pause_emoji_arg(&mut self) {
-        let mut view = self._view("off");
+        let mut view = self._view("off".to_string());
         __xlate_assert_eq(
             match &(view.toggle_rot_mode.get_label()) {
                 Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
@@ -6103,7 +6124,7 @@ impl SpatialControlViewEmojiTest {
         );
     }
     pub fn test_rot_standard_has_text_label_without_emoji(&mut self) {
-        let mut view = self._view("standard");
+        let mut view = self._view("standard".to_string());
         __xlate_assert_eq(
             match &(view.toggle_rot_mode.get_label()) {
                 Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
@@ -6152,7 +6173,7 @@ impl SpatialControlViewEmojiTest {
         };
     }
     pub fn test_select_placeholders_and_options_have_no_markup(&mut self) {
-        let mut view = self._view("standard");
+        let mut view = self._view("standard".to_string());
         let mut selects = view
             .clone()
             .get_children()

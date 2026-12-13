@@ -15,6 +15,11 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
         serde_json::Value::Null => "NoneType",
@@ -817,6 +822,16 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
@@ -1092,9 +1107,24 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1205,17 +1235,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1366,12 +1396,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -2462,6 +2492,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -2814,6 +2847,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
         __XlateTimedelta { total_us: diff_us }
     }
 }
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
+    }
+}
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.isoformat().replace('T', " "))
@@ -3083,6 +3146,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
 }
 
 // ===== discord.py UI runtime (2.7.1 payload semantics) =====
@@ -5444,7 +5557,7 @@ pub fn _tier_rows() -> Vec<crate::core::economy_image::PanelRow> {
         .filter_map(|__comp_item| {
             let (item_id, _w) = __comp_item.clone();
             Some(
-                ((items_core.ITEM_DEFS)
+                ((crate::core::general::items::items::__data_ITEM_DEFS())
                     .get((item_id) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -5506,11 +5619,15 @@ pub fn workshop_panel_content(cog: WorkshopCog, user_id: i64) -> (String, Vec<Va
             state.push_str("（受け取ると寿命が尽きます）");
         }
         let mut lifespan = {
-            let __v = ((tier)
-                .get("lifespan_cycles")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
-                .clone() as i64)
-                .clone();
+            let __v = (__xlate_val_to_i64(
+                &(tier)
+                    .get("lifespan_cycles")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))
+                    })
+                    .clone(),
+            ))
+            .clone();
             if (__v != 0) {
                 __v
             } else {
@@ -6629,27 +6746,775 @@ impl WorkshopCog {
     }
     pub async fn execute_buy_machine(&self, user_id: i64, tier_id: String) -> String {
         let mut uid = format!("{}", user_id);
-        // UNIMPLEMENTED: except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/cog.py:513:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_44: Option<String> = None;
+            let mut __try_pend_45: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_43 = __xlate_catch_future((async || -> Option<String> {
+                let mut blocked = crate::core::game::hub::prison::block_message(uid, { None }, { None });
+                if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                    return Some(workshop_action_failed(&(serde_json::to_value(&(blocked.clone().unwrap())).unwrap())));
+                }
+                let mut tier = __get(&crate::core::general::workshop::workshop::__data_MACHINE_TIERS(), &tier_id);
+                if __xlate_value_compare("is", &(tier).clone(), &{ let _ = (()); serde_json::Value::Null }) {
+                    return Some(workshop_action_failed(&(serde_json::Value::String(("その加工機は存在しません。").to_string()))));
+                }
+                let mut price = __xlate_val_to_i64(&(tier).get("price").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price"))).clone());
+                let mut wallet = self._wallet();
+                let mut debit = (wallet._change_balance(uid, -price)).await;
+                if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+                    return Some(workshop_action_failed(&(serde_json::Value::String(("コインが不足しています。").to_string()))));
+                }
+                if debit.is_none() {
+                    return Some(workshop_action_failed(&(serde_json::to_value(&(COIN_UPDATE_FAILED_RETRY)).unwrap())));
+                }
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_47: Option<String> = None;
+                    let mut __try_pend_48: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_46 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                        self.workshop_store.add_machine(uid, tier_id);
+                        None
+                    }));
+                    match __try_res_46 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_47 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "items_core.ItemError") {
+                                    let __h_res_49 = __xlate_catch_future((async || -> Option<String> {
+                                        let exc: String = __exc.msg.clone();
+                                        let mut refund = (wallet._change_balance(uid, price)).await;
+                                        if refund.is_none() {
+                                            __data_logger().critical(&format!("workshop: 加工機購入の返金に失敗しました。手動で戻してください user={} amount={}", uid, price));
+                                            return Some(workshop_action_failed(&(serde_json::to_value(&(format!("{}\n{}", exc, REFUND_FAILED_CONTACT))).unwrap())));
+                                        }
+                                        return Some(workshop_action_failed(&(serde_json::to_value(&(exc)).unwrap())));
+                                        None
+                                    })()).await;
+                                    match __h_res_49 {
+                                        Ok(__hr) => { __try_ret_47 = __hr; }
+                                        Err(__hp) => { __try_pend_48 = Some(__hp); }
+                                    }
+                                } else {
+                                    __try_pend_48 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_48 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_48 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_47 {
+                        return Some(__v);
+                    }
+                }
+                (self._record_history(uid, WORKSHOP_ID.to_string(), price, "machine_buy".to_string())).await;
+                return Some(format!("{} **{}を購入しました**\n{} AGO（{}時間ごとに素材を生産します）\n寿命は{}サイクル分（満稼働で約{}日）の使い捨てです\nコイン残高: {} AGO", SUCCESS, __str_of(&(tier).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), __xlate_pyformat_i64(price, ","), __str_of(&(tier).get("cycle_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours"))).clone()), __str_of(&(tier).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone()), __xlate_pyformat_f64(crate::core::general::workshop::workshop::lifetime_days(tier_id), ".0f"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
+                None
+            })()).await;
+            match __try_res_43 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_44 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "items_core.ItemError") {
+                            let __h_res_50 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some(workshop_action_failed(
+                                        &(serde_json::to_value(&(exc)).unwrap()),
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_50 {
+                                Ok(__hr) => {
+                                    __try_ret_44 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_45 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_51 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    __data_logger().exception(&format!(
+                                        "workshop: 加工機の購入に失敗 user={} tier={}",
+                                        uid, tier_id
+                                    ));
+                                    return Some(workshop_action_failed(
+                                        &(serde_json::to_value(&(PURCHASE_FAILED_RETRY)).unwrap()),
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_51 {
+                                Ok(__hr) => {
+                                    __try_ret_44 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_45 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_45 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_45 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_45 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_44 {
+                return __v;
+            }
+        }
         unreachable!();
     }
     pub fn execute_claim(&self, user_id: i64) -> String {
         let mut uid = format!("{}", user_id);
-        // UNIMPLEMENTED: except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/cog.py:556:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_53: Option<String> = None;
+            let mut __try_pend_54: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_52 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<String> {
+                    let mut blocked =
+                        crate::core::game::hub::prison::block_message(uid, { None }, { None });
+                    if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                        return Some(workshop_action_failed(
+                            &(serde_json::to_value(&(blocked.clone().unwrap())).unwrap()),
+                        ));
+                    }
+                    let mut time_scale = 1.0;
+                    {
+                        __xlate_install_exc_hook();
+                        let mut __try_ret_56: Option<String> = None;
+                        let mut __try_pend_57: Option<Box<dyn std::any::Any + Send>> = None;
+                        let __try_res_55 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                if self._item_store().has_effect(
+                                    uid,
+                                    crate::core::general::items::items::WORKSHOP_HASTE_EFFECT,
+                                    { None },
+                                ) {
+                                    time_scale = crate::core::general::items::items::WORKSHOP_HASTE_MULTIPLIER;
+                                }
+                                None
+                            },
+                        ));
+                        match __try_res_55 {
+                            Ok(__r) => {
+                                if __r.is_some() {
+                                    __try_ret_56 = __r;
+                                } else {
+                                }
+                            }
+                            Err(__payload) => {
+                                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                    let __exc = __exc.clone();
+                                    if __xlate_exc_matches(&__exc, "Exception") {
+                                        let __h_res_58 = std::panic::catch_unwind(
+                                            std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                                time_scale = 1.0;
+                                                None
+                                            }),
+                                        );
+                                        match __h_res_58 {
+                                            Ok(__hr) => {
+                                                __try_ret_56 = __hr;
+                                            }
+                                            Err(__hp) => {
+                                                __try_pend_57 = Some(__hp);
+                                            }
+                                        }
+                                    } else {
+                                        __try_pend_57 = Some(__payload);
+                                    }
+                                } else {
+                                    __try_pend_57 = Some(__payload);
+                                }
+                            }
+                        }
+                        if let Some(__p) = __try_pend_57 {
+                            std::panic::resume_unwind(__p);
+                        }
+                        if let Some(__v) = __try_ret_56 {
+                            return Some(__v);
+                        }
+                    }
+                    let mut result = self.workshop_store.claim_production(uid);
+                    if todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") <= 0 {
+                    return Some(workshop_action_failed(&(serde_json::Value::String(("まだ受け取れる生産物がありません。").to_string()))));
+                }
+                    let mut store = self._item_store();
+                    for (item_id, count) in todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type").iter() {
+                    store.add(uid, item_id, count, (), { None });
+                }
+                    let mut lines = vec![format!("{} **生産物を {} サイクル分受け取りました**", SUCCESS, todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"))];
+                    for (item_id, count) in {
+                        let mut __v = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type").items().clone();
+                        let __rev = false;
+                        __v.sort_by(|__a, __b| {
+                            let __o = __a.cmp(__b);
+                            if __rev {
+                                __o.reverse()
+                            } else {
+                                __o
+                            }
+                        });
+                        __v
+                    } {
+                        lines.push(format!("・{} ×{}", _item_name(item_id), count));
+                    }
+                    for tier_id in result.get("exhausted", vec![]) {
+                        lines.push(format!(
+                            "・{} は寿命が尽きて使えなくなりました（使い捨て）",
+                            __str_of(
+                                &((crate::core::general::workshop::workshop::__data_MACHINE_TIERS(
+                                ))
+                                .get((tier_id) as usize)
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "IndexError",
+                                    "list index out of range".to_string()
+                                ))
+                                .clone())
+                                .get("name")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "name")
+                                ))
+                                .clone()
+                            )
+                        ));
+                    }
+                    if todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") > 0 {
+                    lines.push(format!("連続稼働ストリーク {} 日（生産ボーナスが付きました）", todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")));
+                }
+                    return Some(lines.join("\n"));
+                    None
+                },
+            ));
+            match __try_res_52 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_53 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "items_core.ItemError") {
+                            let __h_res_59 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some(workshop_action_failed(
+                                        &(serde_json::to_value(&(exc)).unwrap()),
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_59 {
+                                Ok(__hr) => {
+                                    __try_ret_53 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_54 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_60 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    __data_logger().exception(&format!(
+                                        "workshop: 生産物の受け取りに失敗 user={}",
+                                        uid
+                                    ));
+                                    return Some(workshop_action_failed(&(serde_json::Value::String(("受け取り中にエラーが発生しました。時間をおいて再試行してください。").to_string()))));
+                                    None
+                                }),
+                            );
+                            match __h_res_60 {
+                                Ok(__hr) => {
+                                    __try_ret_53 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_54 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_54 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_54 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_54 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_53 {
+                return __v;
+            }
+        }
         unreachable!();
     }
     pub fn execute_craft(&self, user_id: i64, item_a: String, item_b: String) -> String {
         let mut uid = format!("{}", user_id);
-        // UNIMPLEMENTED: except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/cog.py:595:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_62: Option<String> = None;
+            let mut __try_pend_63: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_61 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<String> {
+                    let mut blocked =
+                        crate::core::game::hub::prison::block_message(uid, { None }, { None });
+                    if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                        return Some(craft_action_failed(
+                            &(serde_json::to_value(&(blocked.clone().unwrap())).unwrap()),
+                        ));
+                    }
+                    let mut rare_boost = 1.0;
+                    {
+                        __xlate_install_exc_hook();
+                        let mut __try_ret_65: Option<String> = None;
+                        let mut __try_pend_66: Option<Box<dyn std::any::Any + Send>> = None;
+                        let __try_res_64 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                if self._item_store().has_effect(
+                                    uid,
+                                    crate::core::general::items::items::CRAFT_CATALYST_EFFECT,
+                                    { None },
+                                ) {
+                                    rare_boost = crate::core::general::items::items::CRAFT_CATALYST_MULTIPLIER;
+                                }
+                                None
+                            },
+                        ));
+                        match __try_res_64 {
+                            Ok(__r) => {
+                                if __r.is_some() {
+                                    __try_ret_65 = __r;
+                                } else {
+                                }
+                            }
+                            Err(__payload) => {
+                                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                    let __exc = __exc.clone();
+                                    if __xlate_exc_matches(&__exc, "Exception") {
+                                        let __h_res_67 = std::panic::catch_unwind(
+                                            std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                                rare_boost = 1.0;
+                                                None
+                                            }),
+                                        );
+                                        match __h_res_67 {
+                                            Ok(__hr) => {
+                                                __try_ret_65 = __hr;
+                                            }
+                                            Err(__hp) => {
+                                                __try_pend_66 = Some(__hp);
+                                            }
+                                        }
+                                    } else {
+                                        __try_pend_66 = Some(__payload);
+                                    }
+                                } else {
+                                    __try_pend_66 = Some(__payload);
+                                }
+                            }
+                        }
+                        if let Some(__p) = __try_pend_66 {
+                            std::panic::resume_unwind(__p);
+                        }
+                        if let Some(__v) = __try_ret_65 {
+                            return Some(__v);
+                        }
+                    }
+                    let mut result = crate::core::general::workshop::craft::execute_craft(
+                        self._item_store(),
+                        uid,
+                        item_a,
+                        item_b,
+                        { None },
+                        { None },
+                        rare_boost,
+                    );
+                    let mut names = format!("{} ＋ {}", _item_name(item_a), _item_name(item_b));
+                    let mut outcome = format!(
+                        "{} ×{}",
+                        _item_name(
+                            (result)
+                                .get("item")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "item")
+                                ))
+                                .clone()
+                        ),
+                        __str_of(
+                            &(result)
+                                .get("count")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "count")
+                                ))
+                                .clone()
+                        )
+                    );
+                    crate::core::game::clan::clan::award_points(
+                        uid,
+                        crate::core::game::clan::clan::POINTS_CRAFT,
+                        Some("craft".to_string()),
+                    );
+                    if __truthy(
+                        &((result)
+                            .get("rare")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare")))
+                            .clone()),
+                    ) {
+                        return Some(format!("✨ **大成功！** {} → **{}**", names, outcome));
+                    }
+                    return Some(format!(
+                        "{} **合成しました** {} → **{}**",
+                        SUCCESS, names, outcome
+                    ));
+                    None
+                },
+            ));
+            match __try_res_61 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_62 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "items_core.ItemError") {
+                            let __h_res_68 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some(craft_action_failed(
+                                        &(serde_json::to_value(&(exc)).unwrap()),
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_68 {
+                                Ok(__hr) => {
+                                    __try_ret_62 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_63 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_69 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    __data_logger().exception(&format!(
+                                        "workshop: 合成に失敗 user={} a={} b={}",
+                                        uid, item_a, item_b
+                                    ));
+                                    return Some(craft_action_failed(&(serde_json::Value::String(("合成中にエラーが発生しました。時間をおいて再試行してください。").to_string()))));
+                                    None
+                                }),
+                            );
+                            match __h_res_69 {
+                                Ok(__hr) => {
+                                    __try_ret_62 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_63 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_63 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_63 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_63 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_62 {
+                return __v;
+            }
+        }
         unreachable!();
     }
     pub fn execute_commission(&self, user_id: i64, item_a: String, item_b: String) -> String {
         let mut uid = format!("{}", user_id);
-        // UNIMPLEMENTED: except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/cog.py:624:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_71: Option<String> = None;
+            let mut __try_pend_72: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_70 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<String> {
+                    let mut blocked =
+                        crate::core::game::hub::prison::block_message(uid, { None }, { None });
+                    if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                        return Some(craft_action_failed(
+                            &(serde_json::to_value(&(blocked.clone().unwrap())).unwrap()),
+                        ));
+                    }
+                    self.workshop_store
+                        .start_commission(self._item_store(), uid, item_a, item_b);
+                    let mut names = format!("{} ＋ {}", _item_name(item_a), _item_name(item_b));
+                    return Some(format!("{} **委託加工を開始しました** {}\n約{}時間後に工房から受け取れます。通常の合成よりレアな結果が出やすくなります。", SUCCESS, names, __xlate_pyformat_f64(crate::core::general::workshop::workshop::COMMISSION_HOURS, ".0f")));
+                    None
+                },
+            ));
+            match __try_res_70 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_71 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "items_core.ItemError") {
+                            let __h_res_73 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some(craft_action_failed(
+                                        &(serde_json::to_value(&(exc)).unwrap()),
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_73 {
+                                Ok(__hr) => {
+                                    __try_ret_71 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_72 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_74 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    __data_logger().exception(&format!(
+                                        "workshop: 委託加工の開始に失敗 user={} a={} b={}",
+                                        uid, item_a, item_b
+                                    ));
+                                    return Some(craft_action_failed(&(serde_json::Value::String(("委託加工の開始中にエラーが発生しました。時間をおいて再試行してください。").to_string()))));
+                                    None
+                                }),
+                            );
+                            match __h_res_74 {
+                                Ok(__hr) => {
+                                    __try_ret_71 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_72 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_72 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_72 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_72 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_71 {
+                return __v;
+            }
+        }
         unreachable!();
     }
     pub fn execute_claim_commissions(&self, user_id: i64) -> String {
         let mut uid = format!("{}", user_id);
-        // UNIMPLEMENTED: except handler for unmodeled exception `items_core.ItemError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/workshop/cog.py:644:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_76: Option<String> = None;
+            let mut __try_pend_77: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_75 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<String> {
+                    let mut blocked =
+                        crate::core::game::hub::prison::block_message(uid, { None }, { None });
+                    if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                        return Some(workshop_action_failed(
+                            &(serde_json::to_value(&(blocked.clone().unwrap())).unwrap()),
+                        ));
+                    }
+                    let mut jobs = self.workshop_store.commissions(uid);
+                    if !(jobs) {
+                        return Some(workshop_action_failed(
+                            &(serde_json::Value::String(
+                                ("委託加工中の品目がありません。").to_string(),
+                            )),
+                        ));
+                    }
+                    let mut extra_boost = 1.0;
+                    {
+                        __xlate_install_exc_hook();
+                        let mut __try_ret_79: Option<String> = None;
+                        let mut __try_pend_80: Option<Box<dyn std::any::Any + Send>> = None;
+                        let __try_res_78 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                if self._item_store().has_effect(
+                                    uid,
+                                    crate::core::general::items::items::CRAFT_CATALYST_EFFECT,
+                                    { None },
+                                ) {
+                                    extra_boost = crate::core::general::items::items::CRAFT_CATALYST_MULTIPLIER;
+                                }
+                                None
+                            },
+                        ));
+                        match __try_res_78 {
+                            Ok(__r) => {
+                                if __r.is_some() {
+                                    __try_ret_79 = __r;
+                                } else {
+                                }
+                            }
+                            Err(__payload) => {
+                                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                    let __exc = __exc.clone();
+                                    if __xlate_exc_matches(&__exc, "Exception") {
+                                        let __h_res_81 = std::panic::catch_unwind(
+                                            std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                                extra_boost = 1.0;
+                                                None
+                                            }),
+                                        );
+                                        match __h_res_81 {
+                                            Ok(__hr) => {
+                                                __try_ret_79 = __hr;
+                                            }
+                                            Err(__hp) => {
+                                                __try_pend_80 = Some(__hp);
+                                            }
+                                        }
+                                    } else {
+                                        __try_pend_80 = Some(__payload);
+                                    }
+                                } else {
+                                    __try_pend_80 = Some(__payload);
+                                }
+                            }
+                        }
+                        if let Some(__p) = __try_pend_80 {
+                            std::panic::resume_unwind(__p);
+                        }
+                        if let Some(__v) = __try_ret_79 {
+                            return Some(__v);
+                        }
+                    }
+                    let mut results = self
+                        .workshop_store
+                        .claim_commissions(self._item_store(), uid);
+                    if !(results) {
+                        return Some(workshop_action_failed(
+                            &(serde_json::Value::String(
+                                ("まだ完了した委託加工がありません。").to_string(),
+                            )),
+                        ));
+                    }
+                    let mut lines = vec![format!(
+                        "{} **委託加工を {} 件受け取りました**",
+                        SUCCESS,
+                        ((results).len() as i64)
+                    )];
+                    for result in results {
+                        let (mut a, mut b) = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type");
+                        let mut names = format!("{} ＋ {}", _item_name(a), _item_name(b));
+                        let mut outcome = format!("{} ×{}", _item_name(todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")), todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"));
+                        let mut mark = if todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") { "✨ " } else { "" };
+                        lines.push(format!("・{}{} → **{}**", mark, names, outcome));
+                    }
+                    return Some(lines.join("\n"));
+                    None
+                },
+            ));
+            match __try_res_75 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_76 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "items_core.ItemError") {
+                            let __h_res_82 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    let exc: String = __exc.msg.clone();
+                                    return Some(workshop_action_failed(
+                                        &(serde_json::to_value(&(exc)).unwrap()),
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_82 {
+                                Ok(__hr) => {
+                                    __try_ret_76 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_77 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_83 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    __data_logger().exception(&format!(
+                                        "workshop: 委託加工の受け取りに失敗 user={}",
+                                        uid
+                                    ));
+                                    return Some(workshop_action_failed(&(serde_json::Value::String(("受け取り中にエラーが発生しました。時間をおいて再試行してください。").to_string()))));
+                                    None
+                                }),
+                            );
+                            match __h_res_83 {
+                                Ok(__hr) => {
+                                    __try_ret_76 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_77 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_77 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_77 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_77 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_76 {
+                return __v;
+            }
+        }
         unreachable!();
     }
 }

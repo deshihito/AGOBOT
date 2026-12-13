@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 624,
- "full": 571,
+ "full": 572,
  "partial": 18,
  "unsupported": [
-  {
-   "src": "tests/test_voicechanger.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `struct` has no Rust mapping"
-  },
   {
    "src": "tests/test_voicechanger.py:13:0",
    "node": "Import",
@@ -216,116 +210,5 @@
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_voicechanger.py:9:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_voicechanger.py:45:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_voicechanger.py:143:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_view_text` inferred from same-module call sites/defaults: view: Value"
-  },
-  {
-   "src": "tests/test_voicechanger.py:143:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `_view_text` inferred as `String`"
-  },
-  {
-   "src": "tests/test_voicechanger.py:154:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_voicechanger.py:159:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_voicechanger.py:161:21",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_voicechanger.py:162:20",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_voicechanger.py:163:23",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_voicechanger.py:193:19",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_voicechanger.py:193:23",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_voicechanger.py:193:32",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": "tests/test_voicechanger.py:193:48",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": "tests/test_voicechanger.py:212:15",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_voicechanger.py:213:44",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": "tests/test_voicechanger.py:221:15",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_voicechanger.py:222:44",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

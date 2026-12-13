@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 871,
- "full": 766,
+ "full": 770,
  "partial": 35,
  "unsupported": [
   {
@@ -13,28 +13,10 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
   },
   {
-   "src": "core/vc/music/restore.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `string` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/restore.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `shlex` has no Rust mapping"
-  },
-  {
    "src": "core/vc/music/restore.py:16:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `yt_dlp` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/restore.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `struct` has no Rust mapping"
   },
   {
    "src": "core/vc/music/restore.py:19:0",
@@ -59,12 +41,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `numpy` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/music/restore.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `wave` has no Rust mapping"
   },
   {
    "src": "core/vc/music/restore.py:27:0",
@@ -426,224 +402,5 @@
    "rule": null,
    "reason": "method `check_queue` has no rule"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/vc/music/restore.py:1:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/music/restore.py:3:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/music/restore.py:4:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "core/vc/music/restore.py:5:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/restore.py:6:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `time` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/restore.py:7:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "core/vc/music/restore.py:8:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/restore.py:10:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/restore.py:11:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/restore.py:12:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/restore.py:13:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `os` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/restore.py:15:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/restore.py:18:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/restore.py:20:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `threading` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/restore.py:21:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/restore.py:25:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/vc/music/restore.py:35:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-  },
-  {
-   "src": "core/vc/music/restore.py:38:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/music/restore.py:54:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/music/restore.py:59:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/vc/music/restore.py:77:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/music/restore.py:140:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/music/restore.py:149:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/music/restore.py:162:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/vc/music/restore.py:164:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/music/restore.py:172:16",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/music/restore.py:179:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/vc/music/restore.py:189:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/music/restore.py:193:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/music/restore.py:204:19",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "core/vc/music/restore.py:212:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/music/restore.py:219:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/music/restore.py:223:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/music/restore.py:241:16",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/vc/music/restore.py:258:8",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

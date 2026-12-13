@@ -3,60 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 340,
- "full": 332,
- "partial": 8,
- "unsupported": [],
- "partial_notes": [
-  {
-   "src": "core/general/weather/areas.py:20:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `BLOCKS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/general/weather/areas.py:49:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `MAJOR_CITIES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/general/weather/areas.py:67:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/weather/areas.py:92:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/weather/areas.py:95:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/weather/areas.py:35:31",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/general/weather/areas.py:40:31",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/general/weather/areas.py:45:31",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": []
+ "full": 329,
+ "partial": 11,
+ "unsupported": []
 }

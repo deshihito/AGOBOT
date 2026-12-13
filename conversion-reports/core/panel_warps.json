@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 170,
- "full": 166,
- "partial": 2,
+ "full": 165,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/panel_warps.py:84:0",
@@ -18,25 +18,5 @@
    "rule": "py-fn-def",
    "reason": "function `build_warp_panel` has unannotated parameter(s): bot"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/panel_warps.py:24:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/panel_warps.py:78:11",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

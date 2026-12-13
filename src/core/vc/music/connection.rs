@@ -1701,7 +1701,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import discord (subset mapped)
 
-// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED (core/vc/music/connection.py:2:0)
+// project import `core.support.messages` resolved via crate::
 
 pub use crate::core::support::panel_v2::as_embed_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2 (core/vc/music/connection.py:3:0)
@@ -1718,7 +1718,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/connection.py:10:0)
+// import string (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -1728,13 +1728,13 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/connection.py:15:0)
+// import shlex (unused stdlib erased)
 
 // import tempfile (mapped)
 
 // UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/connection.py:17:0)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/connection.py:18:0)
+// import struct (unused stdlib erased)
 
 // import math (mapped)
 
@@ -1752,7 +1752,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/connection.py:27:0)
+// import wave (unused stdlib erased)
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/connection.py:28:0)
 
@@ -1882,7 +1882,79 @@ impl ConnectionMixin {
                 && session.feature != "music"
                 && !session.shared_leases.contains(&"music")
             {
-                // UNIMPLEMENTED: except handler for unmodeled exception `VoiceBusy` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/music/connection.py:144:16)
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_6: Option<Option<String>> = None;
+                    let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_5 = __xlate_catch_future((async || -> Option<Option<String>> {
+                        (self._acquire_music(guild, vc.channel, r.user(), r.channel())).await;
+                        None
+                    })())
+                    .await;
+                    match __try_res_5 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_6 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "VoiceBusy") {
+                                    let __h_res_8 =
+                                        std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                            || -> Option<Option<String>> {
+                                                let busy: String = __exc.msg.clone();
+                                                return Some(Some(format!("{}", busy)));
+                                                None
+                                            },
+                                        ));
+                                    match __h_res_8 {
+                                        Ok(__hr) => {
+                                            __try_ret_6 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_7 = Some(__hp);
+                                        }
+                                    }
+                                } else if __xlate_exc_matches(&__exc, "Exception") {
+                                    let __h_res_9 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(
+                                            || -> Option<Option<String>> {
+                                                let exc: String = __exc.msg.clone();
+                                                __data_logger().exception(&format!(
+                                                    "{}",
+                                                    "Failed to join shared music session"
+                                                ));
+                                                return Some(Some(format!("共有ボイスセッションに参加できませんでした: {}", exc)));
+                                                None
+                                            },
+                                        ),
+                                    );
+                                    match __h_res_9 {
+                                        Ok(__hr) => {
+                                            __try_ret_6 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_7 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_7 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_7 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_7 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_6 {
+                        return __v;
+                    }
+                }
             }
             return { None };
         }
@@ -1897,7 +1969,91 @@ impl ConnectionMixin {
         if channel.is_none() {
             return Some("先にボイスチャンネルに参加してください。".to_string());
         }
-        // UNIMPLEMENTED: except handler for unmodeled exception `VoiceBusy` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/music/connection.py:156:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_11: Option<Option<String>> = None;
+            let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_10 = __xlate_catch_future((async || -> Option<Option<String>> {
+                (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                None
+            })()).await;
+            match __try_res_10 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_11 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "VoiceBusy") {
+                            let __h_res_13 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                                    let busy: String = __exc.msg.clone();
+                                    return Some(Some(format!("{}", busy)));
+                                    None
+                                }),
+                            );
+                            match __h_res_13 {
+                                Ok(__hr) => {
+                                    __try_ret_11 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_12 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "asyncio.TimeoutError") {
+                            let __h_res_14 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                                    return Some(Some(format!("{} タイムアウト: ボイスチャンネルへの接続応答時間が超過しました。Botの権限やネットワーク状態をご確認ください。", CLOCK)));
+                                    None
+                                }),
+                            );
+                            match __h_res_14 {
+                                Ok(__hr) => {
+                                    __try_ret_11 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_12 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_15 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                                    let exc: String = __exc.msg.clone();
+                                    __data_logger()
+                                        .exception(&format!("{}", "Failed to connect for music"));
+                                    return Some(Some(format!(
+                                        "ボイスチャンネルへ接続できませんでした: {}",
+                                        exc
+                                    )));
+                                    None
+                                }),
+                            );
+                            match __h_res_15 {
+                                Ok(__hr) => {
+                                    __try_ret_11 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_12 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_12 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_12 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_12 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_11 {
+                return __v;
+            }
+        }
         {
             None
         }

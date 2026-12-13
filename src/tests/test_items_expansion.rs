@@ -2335,6 +2335,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -2685,6 +2688,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -8515,11 +8548,11 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GamblingCog (tests/test_items_expansion.py:31:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): ItemsCog (tests/test_items_expansion.py:32:0)
+pub use crate::core::general::items::cog::ItemsCog;
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MarketCog (tests/test_items_expansion.py:33:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): WorkshopCog (tests/test_items_expansion.py:34:0)
+pub use crate::core::general::workshop::cog::WorkshopCog;
 
 pub fn __data_T0() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
@@ -9006,7 +9039,7 @@ impl NewItemDefinitionTest {
     }
     pub fn test_effect_items_are_purchasable_with_duration(&mut self) {
         for (item_id, (effect_id, hours)) in __data_NEW_EFFECT_ITEMS().as_object().unwrap().iter() {
-            let mut definition = (items.ITEM_DEFS)
+            let mut definition = (crate::core::general::items::items::__data_ITEM_DEFS())
                 .get(item_id)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", item_id)))
                 .clone();
@@ -9063,7 +9096,7 @@ impl NewItemDefinitionTest {
             .into_iter()
         }
         .map(|key| {
-            ((items.ITEM_DEFS)
+            ((crate::core::general::items::items::__data_ITEM_DEFS())
                 .get(key.as_str())
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
                 .clone())
@@ -9115,7 +9148,9 @@ impl NewItemDefinitionTest {
             __xlate_assert_false(
                 __xlate_py_subscript(
                     __xlate_py_subscript(
-                        __xlate_py_from_json(&(items.ITEM_DEFS)),
+                        __xlate_py_from_json(
+                            &(crate::core::general::items::items::__data_ITEM_DEFS()),
+                        ),
                         __XlatePyVal::Str((key).to_string()),
                     ),
                     __XlatePyVal::Str(("purchasable").to_string()),
@@ -9190,7 +9225,11 @@ impl NewItemDefinitionTest {
             }
             __out
         };
-        for (item_id, definition) in items.ITEM_DEFS.as_object().unwrap().iter() {
+        for (item_id, definition) in crate::core::general::items::items::__data_ITEM_DEFS()
+            .as_object()
+            .unwrap()
+            .iter()
+        {
             let mut route = {
                 let __v = ((definition)
                     .get("purchasable")
@@ -9281,7 +9320,9 @@ impl NewItemDefinitionTest {
             __xlate_assert_true(
                 __xlate_py_subscript(
                     __xlate_py_subscript(
-                        __xlate_py_from_json(&(items.ITEM_DEFS)),
+                        __xlate_py_from_json(
+                            &(crate::core::general::items::items::__data_ITEM_DEFS()),
+                        ),
                         __XlatePyVal::Str((item_id).to_string()),
                     ),
                     __XlatePyVal::Str(("box_drop").to_string()),
@@ -9295,7 +9336,7 @@ impl NewItemDefinitionTest {
             __XlatePyVal::Float((ev)),
             __xlate_py_subscript(
                 __xlate_py_subscript(
-                    __xlate_py_from_json(&(items.ITEM_DEFS)),
+                    __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())),
                     __XlatePyVal::Str(("treasure_box").to_string()),
                 ),
                 __XlatePyVal::Str(("price").to_string()),
@@ -9663,14 +9704,43 @@ impl MiningDrinkTest {
         }
         __errs
     }
-    pub fn _cog<__T0, __T1, __T2, __T3>(
+    pub fn _cog(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
+        tmp: String,
+        wallet: _FakeWallet,
+        item_store: crate::core::general::items::items::ItemStore,
+        rng: _MiningRng,
+    ) -> (
+        crate::cogs::general::CirculationCog,
+        crate::core::general::circulation::economy_pool::EconomyPoolStore,
     ) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
+        let mut mining_store = crate::core::game::mining::MiningStore::new(
+            std::path::PathBuf::from(tmp).join("mining.json"),
+            rng,
+            20,
+            60.0,
+        );
+        let mut economy = _economy_store(tmp);
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
+        let mut cog = CirculationCog::new(
+            bot,
+            mining_store,
+            (),
+            (),
+            item_store,
+            |uid| wallet.balances.get(&uid).cloned().unwrap_or(0),
+            economy,
+            (),
+            (),
+        );
+        (cog, economy)
     }
     pub fn test_bonus_roll_paid_from_pool_without_consuming_session(&mut self) {
         let __td_42 = __XlateTempDir::new(None, None, None, false, true);
@@ -9997,7 +10067,7 @@ impl CraftCatalystTest {
             .into_iter()
             .collect(),
         ));
-        let mut cog = WorkshopCog::new(bot, (), item_store);
+        let mut cog = WorkshopCog::new(bot, { None }, Some(item_store));
         let mut captured = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `fake_execute` has unannotated parameter(s): store, uid, a, b (tests/test_items_expansion.py:359:12)
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_items_expansion.py:363:12)
@@ -10128,8 +10198,48 @@ impl StealGuardTest {
         }
         __errs
     }
-    pub fn _cog<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
+    pub fn _cog(
+        &mut self,
+        tmp: String,
+        wallet: _FakeWallet,
+        item_store: crate::core::general::items::items::ItemStore,
+    ) -> crate::cogs::general::CirculationCog {
+        // project import `core.game` resolved via crate::
+        // project import `core.general.circulation` resolved via crate::
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
+        CirculationCog::new(
+            bot,
+            crate::core::game::mining::MiningStore::new(
+                std::path::PathBuf::from(tmp).join("mining.json"),
+                { None },
+                20,
+                60.0,
+            ),
+            crate::core::game::lottery::LotteryStore::new(
+                std::path::PathBuf::from(tmp).join("lottery.json"),
+                { None },
+                20,
+                60.0,
+            ),
+            crate::core::general::circulation::steal::StealStore::new(
+                std::path::PathBuf::from(tmp).join("steal.json"),
+                _ScriptedRandom::new(vec![0.0]),
+                20,
+                60.0,
+            ),
+            item_store,
+            |uid| wallet.balances.get(&uid).cloned().unwrap_or(0),
+            _economy_store(tmp),
+            (),
+            (),
+        )
     }
     pub fn test_guarded_target_always_fails_but_fine_and_cooldown_apply(&mut self) {
         let __td_58 = __XlateTempDir::new(None, None, None, false, true);
@@ -10286,14 +10396,39 @@ impl GamblingGuardAndRecycleTest {
         }
         __errs
     }
-    pub fn _cog<__T0, __T1, __T2, __T3>(
+    pub fn _cog(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-        __arg3: __T3,
+        tmp: String,
+        wallet: _FakeWallet,
+        rng: _GamblingRandom,
+        item_store: Option<crate::core::general::items::items::ItemStore>,
+    ) -> (
+        crate::cogs::game::GamblingCog,
+        crate::core::general::circulation::economy_pool::EconomyPoolStore,
     ) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            rng,
+            20,
+            60.0,
+        );
+        let mut economy = _economy_store(tmp);
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
+        let mut cog = GamblingCog::new(
+            bot,
+            store,
+            |uid| wallet.balances.get(&uid).cloned().unwrap_or(0),
+            item_store,
+            economy,
+        );
+        (cog, economy)
     }
     pub fn test_confiscation_guard_converts_to_penalty_and_is_consumed(&mut self) {
         let __td_60 = __XlateTempDir::new(None, None, None, false, true);
@@ -10307,7 +10442,7 @@ impl GamblingGuardAndRecycleTest {
             { None },
         );
         let mut rng = _GamblingRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
-        let (mut cog, mut economy) = self._cog(tmp, wallet, rng, item_store);
+        let (mut cog, mut economy) = self._cog(tmp, wallet, rng, Some(item_store));
         __xlate_block_on(cog.execute_slot_start(1, 10));
         let mut message = __xlate_block_on(cog.execute_slot_spin(1));
         __xlate_assert_in(
@@ -10363,7 +10498,7 @@ impl GamblingGuardAndRecycleTest {
         let tmp = __td_61.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _GamblingRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
-        let (mut cog, mut economy) = self._cog(tmp, wallet, rng, _item_store(tmp));
+        let (mut cog, mut economy) = self._cog(tmp, wallet, rng, Some(_item_store(tmp)));
         __xlate_block_on(cog.execute_slot_start(1, 10));
         let mut message = __xlate_block_on(cog.execute_slot_spin(1));
         __xlate_assert_in(
@@ -10404,7 +10539,7 @@ impl GamblingGuardAndRecycleTest {
         let tmp = __td_62.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _GamblingRandom::new(vec![0.99], (), (), ());
-        let (mut cog, mut economy) = self._cog(tmp, wallet, rng, ());
+        let (mut cog, mut economy) = self._cog(tmp, wallet, rng, { None });
         __xlate_block_on(cog.execute_double_start(1, 1000));
         __xlate_block_on(cog.execute_double_go(1));
         __xlate_assert_eq(
@@ -10426,7 +10561,7 @@ impl GamblingGuardAndRecycleTest {
         let tmp = __td_63.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _GamblingRandom::new((), (), (), vec![3]);
-        let (mut cog, mut economy) = self._cog(tmp, wallet, rng, ());
+        let (mut cog, mut economy) = self._cog(tmp, wallet, rng, { None });
         let mut message = __xlate_block_on(cog.execute_dice(1, 6, 5, 500));
         __xlate_assert_in(
             __XlatePyVal::Str(("はずれ").to_string()),
@@ -10447,7 +10582,7 @@ impl GamblingGuardAndRecycleTest {
         let tmp = __td_64.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _GamblingRandom::new((), (), vec![10, 6, 5, 9, 10], ());
-        let (mut cog, mut economy) = self._cog(tmp, wallet, rng, ());
+        let (mut cog, mut economy) = self._cog(tmp, wallet, rng, { None });
         __xlate_block_on(cog.execute_blackjack_start(1, 1000));
         let (mut message, mut finished) = __xlate_block_on(cog.execute_blackjack_hit(1));
         __xlate_assert_true(
@@ -10477,7 +10612,7 @@ impl GamblingGuardAndRecycleTest {
         let mut pair = vec![1, 1, 2, 3, 4, 5, 9];
         let mut reels = vec![miss, miss, pair, miss, miss, pair, miss, miss, pair, miss];
         let mut rng = _GamblingRandom::new((), reels, (), ());
-        let (mut cog, mut economy) = self._cog(tmp, wallet, rng, ());
+        let (mut cog, mut economy) = self._cog(tmp, wallet, rng, { None });
         economy._state["pool"] = serde_json::to_value(&(300)).unwrap();
         __xlate_block_on(cog.execute_slot_start(1, 10));
         let (mut _message, mut info) = __xlate_block_on(cog.execute_slot_spin_bulk(1, 10));
@@ -10661,7 +10796,7 @@ impl WorkshopHasteTest {
             .into_iter()
             .collect(),
         ));
-        let mut cog = WorkshopCog::new(bot, workshop_store, item_store);
+        let mut cog = WorkshopCog::new(bot, Some(workshop_store), Some(item_store));
         let mut anchor =
             ((__XlateDatetime::now(Some(crate::core::general::items::items::__data_JST())))
                 - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
@@ -10814,7 +10949,7 @@ impl TradeVipTest {
                 .into_iter()
                 .collect(),
             )),
-            item_store,
+            Some(item_store),
         );
         let mut bot = _FakeBot::new(
             &(serde_json::Value::Object(

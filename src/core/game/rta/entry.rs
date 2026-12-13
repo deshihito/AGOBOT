@@ -640,9 +640,9 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `socket` has no Rust mapping (core/game/rta/entry.py:4:0)
+// import socket (unused stdlib erased)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/game/rta/entry.py:5:0)
+// import struct (unused stdlib erased)
 
 // import time (mapped)
 
@@ -654,7 +654,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import datetime (mapped)
 
-// UNIMPLEMENTED: import `statistics` has no Rust mapping (core/game/rta/entry.py:11:0)
+// import statistics (unused stdlib erased)
 
 // import discord (subset mapped)
 

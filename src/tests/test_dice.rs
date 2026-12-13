@@ -6440,7 +6440,10 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // from unittest.mock import AsyncMock (mapped)
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): DiceCog, MAX_DICE_COUNT, MAX_SIDES, MAX_SIDES_DIGITS, parse_dice_message, roll_dice (tests/test_dice.py:6:0)
+pub use crate::core::game::dice::cog::parse_dice_message;
+pub use crate::core::game::dice::cog::MAX_DICE_COUNT;
+pub use crate::core::game::dice::cog::MAX_SIDES_DIGITS;
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): DiceCog, MAX_SIDES, roll_dice (tests/test_dice.py:6:0)
 
 pub struct DiceParsingTest {
     pub __base: __XlateTestCase,
@@ -6495,7 +6498,7 @@ impl DiceParsingTest {
     }
     pub fn test_parses_count_and_alias(&mut self) {
         __xlate_assert_eq(
-            match &(parse_dice_message("1d100")) {
+            match &(parse_dice_message("1d100".to_string())) {
                 Some(__pyv_3) => {
                     let __pyt_4 = (__pyv_3);
                     __XlatePyVal::Tuple(vec![
@@ -6520,7 +6523,7 @@ impl DiceParsingTest {
             None,
         );
         __xlate_assert_eq(
-            match &(parse_dice_message("3d8")) {
+            match &(parse_dice_message("3d8".to_string())) {
                 Some(__pyv_9) => {
                     let __pyt_10 = (__pyv_9);
                     __XlatePyVal::Tuple(vec![
@@ -6545,7 +6548,7 @@ impl DiceParsingTest {
             None,
         );
         __xlate_assert_eq(
-            match &(parse_dice_message("4id7")) {
+            match &(parse_dice_message("4id7".to_string())) {
                 Some(__pyv_15) => {
                     let __pyt_16 = (__pyv_15);
                     __XlatePyVal::Tuple(vec![
@@ -6570,7 +6573,7 @@ impl DiceParsingTest {
             None,
         );
         __xlate_assert_eq(
-            match &(parse_dice_message("1d8 int8")) {
+            match &(parse_dice_message(("1d8 int8").to_string())) {
                 Some(__pyv_21) => {
                     let __pyt_22 = (__pyv_21);
                     __XlatePyVal::Tuple(vec![
@@ -6597,7 +6600,7 @@ impl DiceParsingTest {
     }
     pub fn test_parses_any(&mut self) {
         __xlate_assert_eq(
-            match &(parse_dice_message("1dany")) {
+            match &(parse_dice_message("1dany".to_string())) {
                 Some(__pyv_27) => {
                     let __pyt_28 = (__pyv_27);
                     __XlatePyVal::Tuple(vec![
@@ -6622,7 +6625,7 @@ impl DiceParsingTest {
             None,
         );
         __xlate_assert_eq(
-            match &(parse_dice_message("4idany int8")) {
+            match &(parse_dice_message(("4idany int8").to_string())) {
                 Some(__pyv_33) => {
                     let __pyt_34 = (__pyv_33);
                     __XlatePyVal::Tuple(vec![
@@ -6695,7 +6698,7 @@ impl DiceParsingTest {
     }
     pub fn test_invalid_limits_are_marked(&mut self) {
         __xlate_assert_eq(
-            match &(parse_dice_message("0d6")) {
+            match &(parse_dice_message("0d6".to_string())) {
                 Some(__pyv_45) => {
                     let __pyt_46 = (__pyv_45);
                     __XlatePyVal::Tuple(vec![
@@ -6720,7 +6723,7 @@ impl DiceParsingTest {
             None,
         );
         __xlate_assert_eq(
-            match &(parse_dice_message("1d0")) {
+            match &(parse_dice_message("1d0".to_string())) {
                 Some(__pyv_51) => {
                     let __pyt_52 = (__pyv_51);
                     __XlatePyVal::Tuple(vec![
@@ -6961,12 +6964,31 @@ impl DiceCogTest {
         }
         __errs
     }
-    pub fn message<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `message` has unannotated parameter `content`")
+    pub fn message(&mut self, content: String) -> __XlateNamespace {
+        __XlateNamespace::new(vec![
+            (
+                "content".to_string(),
+                serde_json::to_value(&(content)).unwrap(),
+            ),
+            (
+                "author".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "bot".to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            (
+                "reply".to_string(),
+                serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+            ),
+        ])
     }
     pub async fn test_explicit_dice_replies_with_result(&mut self) {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
-        let mut message = self.message("1d6");
+        let mut message = self.message("1d6".to_string());
         (cog.on_message(message)).await;
         let mut text = message.get_attr("reply").await_args.args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -6986,10 +7008,10 @@ impl DiceCogTest {
     }
     pub async fn test_multiple_dice_are_summed(&mut self) {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
-        let mut message = self.message("-1d10");
+        let mut message = self.message("-1d10".to_string());
         (cog.on_message(message)).await;
         message.get_attr("reply").assert_not_awaited();
-        message = self.message("3d8");
+        message = self.message("3d8".to_string());
         (cog.on_message(message)).await;
         let mut text = message.get_attr("reply").await_args.args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7010,7 +7032,7 @@ impl DiceCogTest {
     }
     pub async fn test_id_alias_replies(&mut self) {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
-        let mut message = self.message("4id7");
+        let mut message = self.message("4id7".to_string());
         (cog.on_message(message)).await;
         let mut text = message.get_attr("reply").await_args.args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7018,7 +7040,7 @@ impl DiceCogTest {
     }
     pub async fn test_int8_replies_in_octal(&mut self) {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
-        let mut message = self.message("1d8 int8");
+        let mut message = self.message(("1d8 int8").to_string());
         (cog.on_message(message)).await;
         let mut text = message.get_attr("reply").await_args.args[0 as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7028,7 +7050,7 @@ impl DiceCogTest {
     }
     pub async fn test_any_selects_sides_and_rolls_within_limit(&mut self) {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(2));
-        let mut message = self.message("3dany");
+        let mut message = self.message("3dany".to_string());
         (cog.on_message(message)).await;
         let mut text = message.get_attr("reply").await_args.args[0 as usize];
         let mut sides = (text.split("3d")[1 as usize].split("`")[0 as usize] as i64);
@@ -7062,14 +7084,14 @@ impl DiceCogTest {
     }
     pub async fn test_bot_messages_are_ignored(&mut self) {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
-        let mut message = self.message("1d6");
+        let mut message = self.message("1d6".to_string());
         message.get_attr("author").bot = true;
         (cog.on_message(message)).await;
         message.get_attr("reply").assert_not_awaited();
     }
     pub async fn test_invalid_sides_get_feedback(&mut self) {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
-        let mut message = self.message("1d0");
+        let mut message = self.message("1d0".to_string());
         (cog.on_message(message)).await;
         __xlate_assert_in(
             __XlatePyVal::Str(("1以上").to_string()),

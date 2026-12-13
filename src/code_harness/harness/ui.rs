@@ -768,7 +768,14 @@ pub fn _start_run(
     {
         let __k = run_id;
         let __v = state;
-        __global__RUNS().lock().unwrap()[__k as usize] = __v;
+        if let Some(__m) = __global__RUNS().lock().unwrap().as_object_mut() {
+            __m.insert(__k.to_string(), __v);
+        } else {
+            __xlate_raise(
+                "TypeError",
+                "object does not support item assignment".to_string(),
+            );
+        }
     }
     drop(__lock_0);
     fn _log(line: String) {

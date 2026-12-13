@@ -2,6 +2,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -6234,8 +6236,33 @@ impl GuildCommandTest {
         }
         __errs
     }
-    pub fn run_cmd<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `run_cmd` has unannotated parameter `author_id`")
+    pub fn run_cmd(&mut self, author_id: i64) -> Value {
+        let mut bot = __XlateNamespace::new(vec![(
+            "guilds".to_string(),
+            serde_json::to_value(&(vec![g(1, "テスト".to_string(), 5)])).unwrap(),
+        )]);
+        let mut cog = crate::core::support::terminal::cog::TerminalCog::__xlate_placeholder();
+        cog.bot = bot.clone();
+        let mut ctx = __XlateNamespace::new(vec![
+            (
+                "author".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(author_id)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            (
+                "send".to_string(),
+                serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+            ),
+        ]);
+        __xlate_block_on(
+            crate::core::support::terminal::cog::TerminalCog::guild_list.callback(cog, ctx),
+        );
+        ctx.get_attr("send").clone()
     }
     pub fn test_allowed_user_gets_reply(&mut self) {
         let mut send = self.run_cmd(

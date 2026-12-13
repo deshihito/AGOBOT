@@ -5,18 +5,5 @@
  "total": 354,
  "full": 353,
  "partial": 1,
- "unsupported": [],
- "partial_notes": [
-  {
-   "src": "core/game/trpg/packs.py:11:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `PACKS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "unsupported": []
 }

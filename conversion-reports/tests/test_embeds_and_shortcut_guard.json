@@ -2,16 +2,10 @@
  "source": "tests/test_embeds_and_shortcut_guard.py",
  "from": "python",
  "to": "rust",
- "total": 210,
- "full": 178,
+ "total": 217,
+ "full": 187,
  "partial": 12,
  "unsupported": [
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:19:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.game` has unresolved symbol(s): we"
-  },
   {
    "src": "tests/test_embeds_and_shortcut_guard.py:20:8",
    "node": "Import",
@@ -29,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voicechanger.entry` has unresolved symbol(s): we"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:26:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_embeds_and_shortcut_guard.py:28:8",
@@ -126,86 +114,5 @@
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:2:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:33:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:36:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:44:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:51:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:59:17",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:60:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:69:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:71:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:72:19",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:73:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:74:20",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

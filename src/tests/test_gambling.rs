@@ -1593,8 +1593,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1705,17 +1705,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1866,12 +1866,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -10246,7 +10246,8 @@ pub use crate::core::general::items::items::ItemError;
 
 // project import `cogs` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): BetModal, BlackjackView, DiceModal, DiceView, DoubleView, GamblingCog, SlotStartModal, SlotView, _slot_embed (tests/test_gambling.py:28:0)
+pub use crate::core::game::gambling::cog::_slot_embed;
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): BetModal, BlackjackView, DiceModal, DiceView, DoubleView, GamblingCog, SlotStartModal, SlotView (tests/test_gambling.py:28:0)
 
 pub use crate::core::game::gambling::cog::_double_status_text;
 pub use crate::core::game::gambling::cog::_fmt_multiplier;
@@ -12845,14 +12846,50 @@ impl CogFlowTest {
         }
         __errs
     }
-    pub fn _cog<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `rng`")
+    pub fn _cog(
+        &mut self,
+        tmp: String,
+        wallet: _FakeWallet,
+        rng: Option<_ScriptedRandom>,
+    ) -> (
+        crate::cogs::game::GamblingCog,
+        crate::core::game::gambling::gambling::GamblingStore,
+    ) {
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            {
+                let __v = (rng).clone();
+                if (__v).as_ref().is_some_and(|__x| true) {
+                    __v.unwrap()
+                } else {
+                    __XlateRandom::new_seeded(42)
+                }
+            },
+            20,
+            60.0,
+        );
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
+        let mut cog = GamblingCog::new(
+            bot,
+            store,
+            |uid| wallet.balances.get(&uid).cloned().unwrap_or(0),
+            (),
+            _funded_economy(tmp),
+        );
+        (cog, store)
     }
     pub fn test_slot_start_insufficient_keeps_balance(&mut self) {
         let __td_95 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_95.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 5000)]));
-        let (mut cog, mut store) = self._cog(tmp, wallet, ());
+        let (mut cog, mut store) = self._cog(tmp, wallet, { None });
         let mut message = __xlate_block_on(cog.execute_slot_start(1, 10));
         __xlate_assert_in(
             __XlatePyVal::Str(("不足").to_string()),
@@ -12892,7 +12929,7 @@ impl CogFlowTest {
         let tmp = __td_98.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new((), vec![vec![1, 1, 2, 3, 4, 5, 9]], (), ());
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         let mut message = __xlate_block_on(cog.execute_slot_start(1, 10));
         __xlate_assert_in(
             __XlatePyVal::Str(("スロット開始").to_string()),
@@ -12960,7 +12997,7 @@ impl CogFlowTest {
         let tmp = __td_99.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         __xlate_block_on(cog.execute_slot_start(1, 10));
         let mut message = __xlate_block_on(cog.execute_slot_spin(1));
         __xlate_assert_in(
@@ -12988,7 +13025,7 @@ impl CogFlowTest {
         let tmp = __td_100.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 1, 2, 3, 4, 5]], (), ());
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         __xlate_block_on(cog.execute_slot_start(1, 10));
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -13022,7 +13059,7 @@ impl CogFlowTest {
         let tmp = __td_101.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         __xlate_block_on(cog.execute_double_start(1, 1000));
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -13091,7 +13128,7 @@ impl CogFlowTest {
         let tmp = __td_102.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new(vec![0.5, 0.5, 0.5], (), (), ());
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         __xlate_block_on(cog.execute_double_start(1, 10000));
         let mut message = "";
         for _ in 0..3 {
@@ -13168,7 +13205,7 @@ impl CogFlowTest {
         let tmp = __td_103.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new(vec![0.99], (), (), ());
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         __xlate_block_on(cog.execute_double_start(1, 1000));
         let mut message = __xlate_block_on(cog.execute_double_go(1));
         __xlate_assert_in(
@@ -13209,7 +13246,7 @@ impl CogFlowTest {
         let tmp = __td_106.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 6, 10], ());
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         __xlate_block_on(cog.execute_blackjack_start(1, 1000));
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -13252,7 +13289,7 @@ impl CogFlowTest {
         let __td_107 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_107.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100)]));
-        let (mut cog, mut store) = self._cog(tmp, wallet, ());
+        let (mut cog, mut store) = self._cog(tmp, wallet, { None });
         let mut message = __xlate_block_on(cog.execute_blackjack_start(1, 1000));
         __xlate_assert_in(
             __XlatePyVal::Str(("不足").to_string()),
@@ -13292,7 +13329,7 @@ impl CogFlowTest {
         let tmp = __td_110.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), (), (), vec![7, 3]);
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         let mut message = __xlate_block_on(cog.execute_dice(1, 100, 7, 100));
         __xlate_assert_in(
             __XlatePyVal::Str(("当たり").to_string()),
@@ -13365,7 +13402,7 @@ impl CogFlowTest {
         let __td_111 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_111.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
-        let (mut cog, mut store) = self._cog(tmp, wallet, ());
+        let (mut cog, mut store) = self._cog(tmp, wallet, { None });
         let mut message = __xlate_block_on(cog.execute_dice(1, 100, 7, 5));
         __xlate_assert_in(
             __XlatePyVal::Str(("以上").to_string()),
@@ -13737,15 +13774,51 @@ impl ViewEditTest {
         }
         __errs
     }
-    pub fn _cog<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `rng`")
+    pub fn _cog(
+        &mut self,
+        tmp: String,
+        wallet: _FakeWallet,
+        rng: Option<_ScriptedRandom>,
+    ) -> (
+        crate::cogs::game::GamblingCog,
+        crate::core::game::gambling::gambling::GamblingStore,
+    ) {
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
+            std::path::PathBuf::from(tmp).join("gambling.json"),
+            {
+                let __v = (rng).clone();
+                if (__v).as_ref().is_some_and(|__x| true) {
+                    __v.unwrap()
+                } else {
+                    __XlateRandom::new_seeded(42)
+                }
+            },
+            20,
+            60.0,
+        );
+        let mut bot = _FakeBot::new(serde_json::Value::Object(
+            vec![(
+                ("WalletCog").to_string(),
+                serde_json::to_value(&(wallet)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
+        let mut cog = GamblingCog::new(
+            bot,
+            store,
+            |uid| wallet.balances.get(&uid).cloned().unwrap_or(0),
+            (),
+            _funded_economy(tmp),
+        );
+        (cog, store)
     }
     pub fn test_slot_spin_edits_panel_instead_of_new_message(&mut self) {
         let __td_115 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_115.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new((), vec![vec![1, 1, 2, 3, 4, 5, 9]], (), ());
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         __xlate_block_on(cog.execute_slot_start(1, 10));
         let mut view = SlotView(cog, 1);
         view.message = _FakePanelMessage::new();
@@ -13840,7 +13913,7 @@ impl ViewEditTest {
             (),
             (),
         );
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         __xlate_block_on(cog.execute_slot_start(1, 10));
         let mut view = SlotView(cog, 1);
         view.message = _FakePanelMessage::new();
@@ -13943,7 +14016,7 @@ impl ViewEditTest {
         let tmp = __td_131.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         __xlate_block_on(cog.execute_slot_start(1, 10));
         let mut view = SlotView(cog, 1);
         view.message = _FakePanelMessage::new();
@@ -14045,7 +14118,7 @@ impl ViewEditTest {
             .collect(),
         ));
         let mut cog = GamblingCog::new(bot, store, |uid| 0, (), ());
-        let mut embed = _slot_embed(cog, 1, (), 12345, ());
+        let mut embed = _slot_embed(cog, 1, { None }, Some(12345), { None });
         let mut internal = _field(embed, "内部状態".to_string());
         __xlate_assert_in(
             __XlatePyVal::Str(("確変残り **3** 回").to_string()),
@@ -14078,7 +14151,7 @@ impl ViewEditTest {
         let tmp = __td_135.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         __xlate_block_on(cog.execute_double_start(1, 1000));
         let mut view = DoubleView(cog, 1);
         view.message = _FakePanelMessage::new();
@@ -14217,7 +14290,7 @@ impl ViewEditTest {
         let __td_148 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_148.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
-        let (mut cog, mut store) = self._cog(tmp, wallet, ());
+        let (mut cog, mut store) = self._cog(tmp, wallet, { None });
         let mut view = DoubleView(cog, 1);
         let mut panel_message = _FakePanelMessage::new();
         view.message = panel_message.clone();
@@ -14280,7 +14353,7 @@ impl ViewEditTest {
         let tmp = __td_156.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 6, 5], ());
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         __xlate_block_on(cog.execute_blackjack_start(1, 1000));
         let mut view = BlackjackView(cog, 1);
         view.message = _FakePanelMessage::new();
@@ -14349,7 +14422,7 @@ impl ViewEditTest {
         let tmp = __td_164.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), (), (), vec![7]);
-        let (mut cog, mut store) = self._cog(tmp, wallet, rng);
+        let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
         let mut view = DiceView(cog, 1);
         let mut panel_message = _FakePanelMessage::new();
         view.message = panel_message.clone();
@@ -14424,7 +14497,7 @@ impl ViewEditTest {
         let __td_170 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_170.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
-        let (mut cog, mut store) = self._cog(tmp, wallet, ());
+        let (mut cog, mut store) = self._cog(tmp, wallet, { None });
         let mut view = SlotView(cog, 1);
         let mut panel_message = _FakePanelMessage::new();
         view.message = panel_message.clone();
@@ -14490,7 +14563,7 @@ impl ViewEditTest {
         let __td_178 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_178.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
-        let (mut cog, mut store) = self._cog(tmp, wallet, ());
+        let (mut cog, mut store) = self._cog(tmp, wallet, { None });
         let mut view = SlotView(cog, 1);
         let mut panel_message = _FakePanelMessage::new();
         view.message = panel_message.clone();

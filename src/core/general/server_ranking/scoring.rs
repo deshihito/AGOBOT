@@ -970,6 +970,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1106,6 +1114,15 @@ fn __xlate_parse_int(s: &str) -> i64 {
     match s.trim().parse::<i64>() {
         Ok(v) => v,
         Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -1256,6 +1273,9 @@ impl __XlateDate {
     }
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
@@ -1609,6 +1629,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
         __XlateTimedelta { total_us: diff_us }
     }
 }
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
+    }
+}
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.isoformat().replace('T', " "))
@@ -1879,6 +1929,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
+}
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.
     match __ndigits {
@@ -1968,7 +2068,7 @@ pub fn _as_int(value: &Value) -> i64 {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                return Some((value as i64));
+                return Some(__xlate_val_to_i64(value));
                 None
             }));
         match __try_res_0 {
@@ -2156,7 +2256,9 @@ pub fn build_rows(
             let __try_res_6 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                     {
-                        excluded.insert(serde_json::to_value(&(guild_id as i64)).unwrap());
+                        excluded.insert(
+                            serde_json::to_value(&(__xlate_val_to_i64(&guild_id))).unwrap(),
+                        );
                     };
                     None
                 }));
@@ -2383,9 +2485,148 @@ pub fn paginate(rows: Vec<Value>, mut page: i64, per_page: i64) -> (Vec<Value>, 
     )
 }
 
-// UNIMPLEMENTED: function `find_row` has unannotated parameter(s): guild_id (core/general/server_ranking/scoring.py:153:0)
+pub fn find_row(rows: Vec<Value>, guild_id: i64) -> Option<Value> {
+    let mut gid: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_17: Option<Option<Value>> = None;
+        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_16 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                gid = (guild_id as i64);
+                None
+            }));
+        match __try_res_16 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_17 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_19 {
+                            Ok(__hr) => {
+                                __try_ret_17 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_18 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_18 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_18 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_17 {
+            return __v;
+        }
+    }
+    for row in rows {
+        if __xlate_value_compare(
+            "==",
+            &(row)
+                .get("guild_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id")))
+                .clone(),
+            &serde_json::to_value(&(gid)).unwrap(),
+        ) {
+            return Some(row);
+        }
+    }
+    {
+        None
+    }
+}
 
-// UNIMPLEMENTED: function `rival_info` has unannotated parameter(s): guild_id (core/general/server_ranking/scoring.py:165:0)
+pub fn rival_info(rows: Vec<Value>, guild_id: i64) -> Option<Value> {
+    let mut me = find_row(rows, guild_id);
+    if me.is_none() {
+        return { None };
+    }
+    let mut rank = (me.clone().unwrap())
+        .get("rank")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rank")))
+        .clone();
+    if __xlate_value_compare("==", &rank, &serde_json::to_value(&(1)).unwrap()) {
+        return Some(serde_json::Value::Object(
+            vec![
+                (("rank").to_string(), serde_json::to_value(&(1)).unwrap()),
+                (
+                    ("above_guild_id").to_string(),
+                    serde_json::to_value(&(())).unwrap(),
+                ),
+                (("gap").to_string(), serde_json::to_value(&(0)).unwrap()),
+                (
+                    ("points").to_string(),
+                    ((me.clone().unwrap())
+                        .get("points")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                        .clone())
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
+    }
+    let mut above = __xlate_index(
+        &rows,
+        __xlate_value_binop("-", &rank, &serde_json::to_value(&(2)).unwrap()) as i64,
+    );
+    Some(serde_json::Value::Object(
+        vec![
+            (("rank").to_string(), (rank).clone()),
+            (
+                ("above_guild_id").to_string(),
+                ((above)
+                    .get("guild_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id")))
+                    .clone())
+                .clone(),
+            ),
+            (
+                ("gap").to_string(),
+                (__xlate_value_binop(
+                    "-",
+                    &(above)
+                        .get("points")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                        .clone(),
+                    &(me.clone().unwrap())
+                        .get("points")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                        .clone(),
+                ))
+                .clone(),
+            ),
+            (
+                ("points").to_string(),
+                ((me.clone().unwrap())
+                    .get("points")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                    .clone())
+                .clone(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ))
+}
 
 pub fn format_vc(seconds: i64) -> String {
     let mut total_minutes = __floordiv(

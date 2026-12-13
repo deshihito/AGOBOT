@@ -3377,17 +3377,41 @@ impl GameHubEmbedTest {
         __errs
     }
     pub fn test_hub_embed_has_no_fields(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): hub_embed (tests/test_nav_opt_small.py:34:8)
+        use crate::core::game::hub::cog::hub_embed;
         let mut embed = hub_embed();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(embed.title) {
+                Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("パーティーゲーム").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (embed.fields)
+                    .iter()
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(embed.description) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 
@@ -3480,7 +3504,7 @@ impl GameGenreDescriptionTest {
         __errs
     }
     pub fn test_genre_descriptions_empty(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GAME_GENRES (tests/test_nav_opt_small.py:58:8)
+        use crate::core::game::hub::cog::GAME_GENRES;
         for (key, (_label, description)) in GAME_GENRES.iter() {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }

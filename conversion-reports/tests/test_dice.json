@@ -2,93 +2,21 @@
  "source": "tests/test_dice.py",
  "from": "python",
  "to": "rust",
- "total": 414,
- "full": 371,
- "partial": 12,
+ "total": 421,
+ "full": 386,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_dice.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.game` has unresolved symbol(s): DiceCog, MAX_DICE_COUNT, MAX_SIDES, MAX_SIDES_DIGITS, parse_dice_message, roll_dice"
-  },
-  {
-   "src": "tests/test_dice.py:11:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_dice.py:12:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_dice.py:13:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_dice.py:14:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_dice.py:17:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_dice.py:18:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_dice.py:22:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_dice.py:25:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_dice.py:26:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_dice.py:27:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_dice.py:28:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
+   "reason": "project import `cogs.game` has unresolved symbol(s): DiceCog, MAX_SIDES, roll_dice"
   },
   {
    "src": "tests/test_dice.py:33:21",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `roll_dice` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_dice.py:38:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `message` has unannotated parameter `content`"
   },
   {
    "src": "tests/test_dice.py:50:8",
@@ -192,32 +120,5 @@
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_dice.py:1:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_dice.py:2:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_dice.py:21:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

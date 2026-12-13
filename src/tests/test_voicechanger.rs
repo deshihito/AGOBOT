@@ -5936,7 +5936,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
     }
 }
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (tests/test_voicechanger.py:8:0)
+// import struct (unused stdlib erased)
 
 // import types (SimpleNamespace mapped)
 

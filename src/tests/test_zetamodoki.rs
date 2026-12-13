@@ -5874,7 +5874,8 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // from unittest.mock import AsyncMock, patch (mapped)
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): CharacterSelect, ChatButtonView, CharacterSelectView, ModeButton, PRESETS, ZetaModoki (tests/test_zetamodoki.py:4:0)
+pub use crate::core::game::zeta::chat_ui::ModeButton;
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): CharacterSelect, ChatButtonView, CharacterSelectView, ZetaModoki (tests/test_zetamodoki.py:4:0)
 
 pub struct ZetaModokiDeepAITests {
     pub __base: __XlateTestCase,
@@ -6036,7 +6037,7 @@ impl ZetaModokiDeepAITests {
         let mut cog = ZetaModoki::new(());
         cog.active_personas.insert(
             123,
-            PRESETS
+            crate::core::game::zeta::common::__data_PRESETS()
                 .get("alice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
                 .clone(),
@@ -6091,7 +6092,7 @@ impl ZetaModokiDeepAITests {
                 (
                     __XlatePyVal::Str(("content").to_string()),
                     __XlatePyVal::Str(
-                        (PRESETS
+                        (crate::core::game::zeta::common::__data_PRESETS()
                             .get("alice")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
                             .clone()
@@ -6119,7 +6120,7 @@ impl ZetaModokiDeepAITests {
                 (
                     __XlatePyVal::Str(("content").to_string()),
                     __XlatePyVal::Str(
-                        (PRESETS
+                        (crate::core::game::zeta::common::__data_PRESETS()
                             .get("alice")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
                             .clone()
@@ -6259,7 +6260,7 @@ impl ZetaModokiDeepAITests {
         let mut cog = ZetaModoki::new(());
         cog.active_personas.insert(
             123,
-            PRESETS
+            crate::core::game::zeta::common::__data_PRESETS()
                 .get("alice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
                 .clone(),
@@ -6316,7 +6317,7 @@ impl ZetaModokiDeepAITests {
         let mut cog = ZetaModoki::new(());
         cog.active_personas.insert(
             123,
-            PRESETS
+            crate::core::game::zeta::common::__data_PRESETS()
                 .get("alice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
                 .clone(),
@@ -6406,7 +6407,7 @@ impl ZetaModokiDeepAITests {
         let mut cog = ZetaModoki::new(());
         cog.active_personas.insert(
             123,
-            PRESETS
+            crate::core::game::zeta::common::__data_PRESETS()
                 .get("alice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
                 .clone(),

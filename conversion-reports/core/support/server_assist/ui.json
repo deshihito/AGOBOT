@@ -72,18 +72,5 @@
    "rule": "py-fn-def",
    "reason": "return type of `required_field` cannot be determined uniquely from its return statements"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/support/server_assist/ui.py:6:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

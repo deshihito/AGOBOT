@@ -2,41 +2,8 @@
  "source": "tests/test_highlow.py",
  "from": "python",
  "to": "rust",
- "total": 242,
- "full": 238,
- "partial": 1,
- "unsupported": [
-  {
-   "src": "tests/test_highlow.py:6:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.highlow.highlow` has unresolved symbol(s): card_label"
-  },
-  {
-   "src": "tests/test_highlow.py:18:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `card_label` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_highlow.py:22:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `make` has unannotated parameter `current_rank`"
-  }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_highlow.py:3:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `random` mapped to Rust std/crate equivalent"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
- ]
+ "total": 262,
+ "full": 258,
+ "partial": 4,
+ "unsupported": []
 }

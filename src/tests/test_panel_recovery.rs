@@ -217,8 +217,8 @@ impl serde::Serialize for __XlateObject {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -329,17 +329,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -490,12 +490,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -8277,7 +8277,8 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // project import `core.support.panel_recovery` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView, GameHubView (tests/test_panel_recovery.py:21:0)
+pub use crate::core::game::hub::cog::GameHubView;
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView (tests/test_panel_recovery.py:21:0)
 
 pub use crate::core::help::help::cog::CommandView;
 // UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): BackView, HelpView (tests/test_panel_recovery.py:22:0)
@@ -8498,7 +8499,17 @@ impl CustomIdTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut view = GameHubView::new((), false, (), (), (), 0);
+        let mut view = GameHubView::new(
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            false,
+            { None },
+            { None },
+            { None },
+            0,
+        );
         view.genre = "party";
         view.refresh();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -8510,7 +8521,17 @@ impl CustomIdTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        view = GameHubView::new((), false, (), (), (), 0);
+        view = GameHubView::new(
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            false,
+            { None },
+            { None },
+            { None },
+            0,
+        );
         view.genre = "solo";
         view.refresh();
         todo!(
@@ -8958,9 +8979,7 @@ impl FallbackTest {
             FakeBot::new(self.cogs),
         );
     }
-    pub async fn dispatch<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `dispatch` has unannotated parameter `interaction`")
-    }
+    // UNIMPLEMENTED: return type of `dispatch` cannot be determined uniquely from its return statements (tests/test_panel_recovery.py:207:4)
     pub fn reopened_panel<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `reopened_panel` has unannotated parameter `calls`")
     }

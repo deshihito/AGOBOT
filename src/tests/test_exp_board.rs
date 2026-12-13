@@ -802,8 +802,8 @@ impl __XlateImageDraw {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -914,17 +914,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1075,12 +1075,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -10875,14 +10875,23 @@ impl RankingViewWiringTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_attr(
+                match &(embed.image) {
+                    Some(__pyv_93) => __xlate_py_from_json((__pyv_93)),
+                    None => __XlatePyVal::Null,
+                },
+                "url",
+            ),
+            __XlatePyVal::Str(("attachment://exp_board.png").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool({
-                let __pyc_91 = __XlatePyVal::Str((view.board_file().get_filename()).to_string());
-                let __pyc_92 = __XlatePyVal::Str(("exp_board.png").to_string());
-                __xlate_py_compare("==", &__pyc_91, &__pyc_92)
+                let __pyc_94 = __XlatePyVal::Str((view.board_file().get_filename()).to_string());
+                let __pyc_95 = __XlatePyVal::Str(("exp_board.png").to_string());
+                __xlate_py_compare("==", &__pyc_94, &__pyc_95)
             }),
             self.__base.long_message,
             None,

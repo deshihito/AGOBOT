@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_phase_summary.py",
  "from": "python",
  "to": "rust",
- "total": 278,
- "full": 242,
- "partial": 23,
+ "total": 334,
+ "full": 290,
+ "partial": 32,
  "unsupported": [
   {
    "src": "tests/test_jinrou_phase_summary.py:28:4",
@@ -37,12 +37,6 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "tests/test_jinrou_phase_summary.py:47:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `make_game` has unannotated parameter(s): roles"
-  },
-  {
    "src": "tests/test_jinrou_phase_summary.py:64:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -61,10 +55,10 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "tests/test_jinrou_phase_summary.py:73:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `run_exile` has unannotated parameter `roles`"
+   "src": "tests/test_jinrou_phase_summary.py:81:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   },
   {
    "src": "tests/test_jinrou_phase_summary.py:88:8",
@@ -84,116 +78,5 @@
    "rule": "py-with",
    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
   }
- ],
- "partial_notes": [
-  {
-   "src": "tests/test_jinrou_phase_summary.py:7:0",
-   "node": "Import",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:11:0",
-   "node": "Import",
-   "rule": "py-discord-data",
-   "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:18:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `member` inferred from same-module call sites/defaults: uid: i64, name: String"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:18:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `member` inferred as `__XlateNamespace`"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:19:11",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:22:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:25:21",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:35:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `panel_texts` inferred as `Vec<String>`"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:38:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:86:45",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:96:30",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:97:43",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:98:28",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:100:16",
-   "node": "Call",
-   "rule": "py-class-new",
-   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:116:30",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:117:43",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_jinrou_phase_summary.py:119:16",
-   "node": "Call",
-   "rule": "py-class-new",
-   "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "regex = \"1\"",
-  "serde = { version = \"1.0\", features = [\"derive\"] }",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

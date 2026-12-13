@@ -1727,6 +1727,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -2077,6 +2080,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -7931,7 +7964,45 @@ pub fn load_fixture(code: String) -> Value {
     .unwrap()
 }
 
-// UNIMPLEMENTED: function `use_temp_settings` has unannotated parameter(s): test (tests/test_weather.py:33:0)
+pub fn use_temp_settings(test: SettingsTest) {
+    let mut tmp = __XlateTempDir::new(None, None, None, false, true);
+    {
+        let __cleanup_recv = (tmp).clone();
+        test.__base
+            .cleanups
+            .push(__XlateCleanup::Closure(Box::new(move || {
+                __cleanup_recv.cleanup();
+            })));
+    };
+    crate::core::support::guild_settings::set_store(Some(
+        crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new(
+            "guild_settings".to_string(),
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            serde_json::to_value(
+                &(std::path::PathBuf::from(&tmp.name())
+                    .join(&"kv.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
+            10.0,
+            5.0,
+            60.0,
+            (if (false) { 1.0 } else { 0.0 }),
+        ))),
+    ));
+    {
+        let __cleanup_arg_0 = { None };
+        test.__base
+            .cleanups
+            .push(__XlateCleanup::Closure(Box::new(move || {
+                crate::core::support::guild_settings::set_store(__cleanup_arg_0);
+            })));
+    };
+}
 
 pub struct AreasTest {
     pub __base: __XlateTestCase,
@@ -8015,7 +8086,7 @@ impl AreasTest {
             __xlate_py_builtin(
                 "len",
                 vec![__XlatePyVal::Dict(
-                    (areas.OFFICE_NAMES)
+                    (crate::core::general::weather::areas::__data_OFFICE_NAMES())
                         .iter()
                         .map(|(__pyk_16, __pyv_17)| {
                             (
@@ -8050,8 +8121,7 @@ impl AreasTest {
             for (code, _name) in offices {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
-                        (areas
-                            .OFFICE_BLOCK
+                        (crate::core::general::weather::areas::__data_OFFICE_BLOCK()
                             .get(&code)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", code)))
                             .clone())

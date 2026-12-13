@@ -1299,7 +1299,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/loader.py:9:0)
+// import string (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -1309,13 +1309,13 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/loader.py:14:0)
+// import shlex (unused stdlib erased)
 
 // import tempfile (mapped)
 
 // UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/loader.py:16:0)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/loader.py:17:0)
+// import struct (unused stdlib erased)
 
 // import math (mapped)
 
@@ -1333,7 +1333,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/loader.py:26:0)
+// import wave (unused stdlib erased)
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/loader.py:27:0)
 

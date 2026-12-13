@@ -6569,11 +6569,29 @@ impl BuildEmbedTest {
             crate::core::support::server_assist::features::embedbuilder::build_embed_from_spec(
                 &(spec),
             );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_attr(
+                match &(embed.image) {
+                    Some(__pyv_2) => __xlate_py_from_json((__pyv_2)),
+                    None => __XlatePyVal::Null,
+                },
+                "url",
+            ),
+            __XlatePyVal::Str(("https://example.com/a.png").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_attr(
+                match &(embed.thumbnail) {
+                    Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                    None => __XlatePyVal::Null,
+                },
+                "url",
+            ),
+            __XlatePyVal::Str(("https://example.com/b.png").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_builtin(
@@ -6581,7 +6599,7 @@ impl BuildEmbedTest {
                 vec![__XlatePyVal::List(
                     (embed.fields)
                         .iter()
-                        .map(|__pyv_2| __xlate_py_from_json((__pyv_2)))
+                        .map(|__pyv_8| __xlate_py_from_json((__pyv_8)))
                         .collect(),
                 )],
             ),
@@ -6595,7 +6613,7 @@ impl BuildEmbedTest {
                     __XlatePyVal::List(
                         (embed.fields)
                             .iter()
-                            .map(|__pyv_6| __xlate_py_from_json((__pyv_6)))
+                            .map(|__pyv_12| __xlate_py_from_json((__pyv_12)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -6623,13 +6641,13 @@ impl BuildEmbedTest {
             .into_iter()
             .collect(),
         );
-        let __ut_res_7 = __xlate_catch(|| {
+        let __ut_res_13 = __xlate_catch(|| {
             crate::core::support::server_assist::features::embedbuilder::build_embed_from_spec(
                 &(spec),
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_7,
+            __ut_res_13,
             "ValueError",
             "ValueError",
             None,
@@ -6656,13 +6674,13 @@ impl BuildEmbedTest {
             .into_iter()
             .collect(),
         );
-        let __ut_res_8 = __xlate_catch(|| {
+        let __ut_res_14 = __xlate_catch(|| {
             crate::core::support::server_assist::features::embedbuilder::build_embed_from_spec(
                 &(spec),
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_8,
+            __ut_res_14,
             "ValueError",
             "ValueError",
             None,

@@ -1001,6 +1001,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -1587,8 +1602,8 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1699,17 +1714,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1860,12 +1875,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -2282,6 +2297,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
 }
 
 // ===== discord.py UI runtime (2.7.1 payload semantics) =====
@@ -4744,9 +4809,11 @@ pub fn build_embed(g: &Value) -> (__XlateEmbed, Value) {
     if status == RUNNING {
         embed.description = Some(format!(
             "下の「参加する」を押して参加。もう一度押すと取り消せます。\n締め切り: <t:{}:R>",
-            ((g).get("ends_at")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ends_at")))
-                .clone() as i64)
+            __xlate_val_to_i64(
+                &(g).get("ends_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ends_at")))
+                    .clone()
+            )
         ));
     } else if status == ENDED {
         let mut winners = {
@@ -4870,10 +4937,10 @@ impl ManageView {
         // UNIMPLEMENTED: assignment to discord UI .message_id attribute is unsupported (core/game/giveaway/cog.py:89:8)
         __this.host_id = host_id.clone();
         if status == RUNNING {
-            __this._add("今すぐ抽選して終了", 1i64, __this.on_end);
-            __this._add("中止（参加費は返金）", 4i64, __this.on_cancel);
+            __this._add("今すぐ抽選して終了".to_string(), 1i64, __this.on_end);
+            __this._add("中止（参加費は返金）".to_string(), 4i64, __this.on_cancel);
         } else {
-            __this._add("再抽選", 1i64, __this.on_reroll);
+            __this._add("再抽選".to_string(), 1i64, __this.on_reroll);
         }
         __this
     }
@@ -4914,7 +4981,7 @@ impl ManageView {
         self.__base.get_id()
     }
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/game/giveaway/cog.py:97:4)
-    // UNIMPLEMENTED: function `_add` has unannotated parameter(s): label, style, handler (core/game/giveaway/cog.py:109:4)
+    // UNIMPLEMENTED: function `_add` has unannotated parameter(s): style, handler (core/game/giveaway/cog.py:109:4)
     // UNIMPLEMENTED: function `on_end` has unannotated parameter(s): interaction (core/game/giveaway/cog.py:114:4)
     // UNIMPLEMENTED: function `on_cancel` has unannotated parameter(s): interaction (core/game/giveaway/cog.py:118:4)
     // UNIMPLEMENTED: function `on_reroll` has unannotated parameter(s): interaction (core/game/giveaway/cog.py:122:4)

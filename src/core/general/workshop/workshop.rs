@@ -1007,6 +1007,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -1969,6 +1984,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -1995,7 +2060,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 // project import `core.general.workshop` resolved via crate::
 
 pub use crate::core::general::items::items::ItemError;
-// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, ItemStore (core/general/workshop/workshop.py:35:0)
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ItemStore (core/general/workshop/workshop.py:35:0)
 
 pub use crate::core::store_flush::DirtyFlushMixin;
 
@@ -2247,14 +2312,16 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn _material_value(item_id: String) -> f64 {
-    let mut definition = (ITEM_DEFS)
+    let mut definition = (crate::core::general::items::items::__data_ITEM_DEFS())
         .get(item_id.as_str())
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", item_id.as_str())))
         .clone();
-    ((definition)
-        .get("sell_price")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sell_price")))
-        .clone() as f64)
+    __xlate_val_to_f64(
+        &(definition)
+            .get("sell_price")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sell_price")))
+            .clone(),
+    )
 }
 
 pub fn production_expected_value(tier_id: String) -> f64 {
@@ -2304,10 +2371,12 @@ pub fn production_expected_value(tier_id: String) -> f64 {
         __truediv((weight as f64), (total_weight as f64)) * _material_value(item_id)
     })
     .sum::<i64>();
-    let mut rare_rate = ((tier)
-        .get("rare_rate")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare_rate")))
-        .clone() as f64);
+    let mut rare_rate = __xlate_val_to_f64(
+        &(tier)
+            .get("rare_rate")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare_rate")))
+            .clone(),
+    );
     (1.0 - rare_rate) * normal_ev
         + rare_rate
             * _material_value(__str_of(
@@ -2324,10 +2393,12 @@ pub fn lifetime_expected_value(tier_id: String) -> f64 {
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier_id.as_str())))
         .clone();
     production_expected_value(tier_id)
-        * (((tier)
-            .get("lifespan_cycles")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
-            .clone() as i64) as f64)
+        * (__xlate_val_to_i64(
+            &(tier)
+                .get("lifespan_cycles")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
+                .clone(),
+        ) as f64)
 }
 
 pub fn lifetime_days(tier_id: String) -> f64 {
@@ -2336,14 +2407,18 @@ pub fn lifetime_days(tier_id: String) -> f64 {
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier_id.as_str())))
         .clone();
     __truediv(
-        (((tier)
-            .get("lifespan_cycles")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
-            .clone() as i64) as f64)
-            * ((tier)
-                .get("cycle_hours")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours")))
-                .clone() as f64),
+        (__xlate_val_to_i64(
+            &(tier)
+                .get("lifespan_cycles")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
+                .clone(),
+        ) as f64)
+            * __xlate_val_to_f64(
+                &(tier)
+                    .get("cycle_hours")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours")))
+                    .clone(),
+            ),
         24.0,
     )
 }
@@ -2410,13 +2485,17 @@ pub fn _clean_state(raw: &Value) -> Value {
             if __xlate_value_compare("in", &(tier).clone(), &__data_MACHINE_TIERS())
                 && (anchor.is_string())
             {
-                let mut lifespan = (((__data_MACHINE_TIERS())
-                    .get((tier).as_str().unwrap_or(""))
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier)))
-                    .clone())
-                .get("lifespan_cycles")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
-                .clone() as i64);
+                let mut lifespan = __xlate_val_to_i64(
+                    &((__data_MACHINE_TIERS())
+                        .get((tier).as_str().unwrap_or(""))
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier)))
+                        .clone())
+                    .get("lifespan_cycles")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))
+                    })
+                    .clone(),
+                );
                 let mut raw_left = __get(&machine, "cycles_left");
                 if (raw_left.is_boolean() || raw_left.is_i64() || raw_left.is_u64())
                     && !({
@@ -2501,12 +2580,12 @@ pub fn _clean_state(raw: &Value) -> Value {
                 && __xlate_value_compare(
                     "in",
                     &serde_json::to_value(&(a.as_str().unwrap().to_string())).unwrap(),
-                    &ITEM_DEFS,
+                    &crate::core::general::items::items::__data_ITEM_DEFS(),
                 )
                 && __xlate_value_compare(
                     "in",
                     &serde_json::to_value(&(b.as_str().unwrap().to_string())).unwrap(),
-                    &ITEM_DEFS,
+                    &crate::core::general::items::items::__data_ITEM_DEFS(),
                 )
                 && (ready_at.is_string())
                 && crate::core::general::workshop::craft::find_recipe(

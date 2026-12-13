@@ -839,21 +839,21 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateChoice {
-    name: String,
-    value: serde_json::Value,
+pub struct __XlateChoice {
+    pub name: String,
+    pub value: serde_json::Value,
 }
 impl __XlateChoice {
-    fn new(name: String, value: serde_json::Value) -> Self {
+    pub fn new(name: String, value: serde_json::Value) -> Self {
         Self { name, value }
     }
-    fn to_dict(&self) -> serde_json::Value {
+    pub fn to_dict(&self) -> serde_json::Value {
         serde_json::json!({ "name": self.name, "value": self.value })
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -964,17 +964,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1125,12 +1125,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -2161,7 +2161,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/panel.py:9:0)
+// import string (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -2171,13 +2171,13 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/panel.py:14:0)
+// import shlex (unused stdlib erased)
 
 // import tempfile (mapped)
 
 // UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/panel.py:16:0)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/panel.py:17:0)
+// import struct (unused stdlib erased)
 
 // import math (mapped)
 
@@ -2195,7 +2195,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/panel.py:26:0)
+// import wave (unused stdlib erased)
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/panel.py:27:0)
 
@@ -2521,7 +2521,51 @@ impl PanelMixin {
             }
         }
     }
-    // UNIMPLEMENTED: function `apply_immediate_setting` has unannotated parameter(s): ctx_or_interaction (core/vc/music/panel.py:133:4)
+    pub async fn apply_immediate_setting(
+        &self,
+        ctx_or_interaction: Option<Value>,
+        elapsed_speed: Option<f64>,
+    ) {
+        let mut guild = {
+            let __xlate_default = serde_json::to_value(&(())).unwrap();
+            (ctx_or_interaction)
+                .as_ref()
+                .and_then(|__v| __v.get("guild").cloned())
+                .unwrap_or(__xlate_default)
+        };
+        if !({
+            let _ = (guild);
+            false
+        }) {
+            return;
+        }
+        let mut vc = guild.voice_client;
+        let mut state = self.get_state(guild.id);
+        if vc && has_audio_source(vc, "music") && state["current_track"] {
+            let mut playback_speed = if elapsed_speed.is_some() {
+                elapsed_speed.unwrap()
+            } else {
+                state.get("speed", 1.0)
+            };
+            let mut actual_played = (std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_secs_f64()
+                - state["start_time"])
+                * playback_speed;
+            state["elapsed_offset"] += actual_played;
+            // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/panel.py:148:12)
+            remove_audio_source(vc, "music", (), true);
+            // UNIMPLEMENTED: `for ... else` is unsupported (core/vc/music/panel.py:153:12)
+            // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/panel.py:164:12)
+            // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/panel.py:165:12)
+            (self.check_queue(guild.id)).await;
+            self._save_music_snapshot(guild.id);
+        } else {
+            (self.update_panel(guild.id)).await;
+            self._save_music_snapshot(guild.id);
+        }
+    }
     // UNIMPLEMENTED: function `_eq_impl` has unannotated parameter(s): interaction (core/vc/music/panel.py:173:4)
     pub fn _eq_choices(current: String) -> Vec<__XlateChoice> {
         let mut choices = crate::core::vc::music::common::__data_EQ_SETTINGS()

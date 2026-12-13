@@ -823,6 +823,9 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -962,6 +965,106 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -1064,8 +1167,8 @@ impl serde::Serialize for __XlateObject {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct __XlateColor {
-    value: i64,
+pub struct __XlateColor {
+    pub value: i64,
 }
 impl __XlateColor {
     fn new(value: i64) -> Self {
@@ -1176,17 +1279,17 @@ impl std::fmt::Display for __XlateColor {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateEmbed {
-    title: Option<String>,
-    description: Option<String>,
-    url: Option<String>,
-    color: Option<i64>,
-    timestamp: Option<String>,
-    footer: Option<serde_json::Value>,
-    image: Option<serde_json::Value>,
-    thumbnail: Option<serde_json::Value>,
-    author: Option<serde_json::Value>,
-    fields: Vec<serde_json::Value>,
+pub struct __XlateEmbed {
+    pub title: Option<String>,
+    pub description: Option<String>,
+    pub url: Option<String>,
+    pub color: Option<i64>,
+    pub timestamp: Option<String>,
+    pub footer: Option<serde_json::Value>,
+    pub image: Option<serde_json::Value>,
+    pub thumbnail: Option<serde_json::Value>,
+    pub author: Option<serde_json::Value>,
+    pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
     fn new(
@@ -1337,12 +1440,12 @@ impl __XlateEmbed {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
-struct __XlateSelectOption {
-    label: String,
-    value: String,
-    description: Option<String>,
-    emoji: Option<serde_json::Value>,
-    default: bool,
+pub struct __XlateSelectOption {
+    pub label: String,
+    pub value: String,
+    pub description: Option<String>,
+    pub emoji: Option<serde_json::Value>,
+    pub default: bool,
 }
 impl __XlateSelectOption {
     fn new(
@@ -1643,6 +1746,9 @@ impl __XlateDate {
     }
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
     }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
@@ -1994,6 +2100,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -9819,7 +9955,7 @@ pub fn _embed(
     ])
 }
 
-// UNIMPLEMENTED: function `_service_message` has unannotated parameter(s): kind, channel (tests/test_disboard_rta_notify_flow.py:55:0)
+// UNIMPLEMENTED: function `_service_message` has unannotated parameter(s): channel (tests/test_disboard_rta_notify_flow.py:55:0)
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeTable {
@@ -10226,32 +10362,243 @@ impl NotifyFlowTest {
         }
         __errs
     }
-    pub fn _make_cog<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_make_cog` has unannotated parameter `db`")
-    }
-    pub async fn _run_cycle<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_run_cycle` has unannotated parameter `kind`")
+    // UNIMPLEMENTED: return type of `_make_cog` cannot be determined uniquely from its return statements (tests/test_disboard_rta_notify_flow.py:256:4)
+    pub async fn _run_cycle(&mut self, kind: String) {
+        let mut db = FakeDB::new();
+        let mut channel = FakeChannel::new(serde_json::to_value(&(CHANNEL_ID)).unwrap());
+        let (mut cog, mut gate) = self._make_cog(db, channel);
+        let mut t0 = __XlateDatetime::new(2026, 11, 8, 1, 0, 0, 0, Some(__XlateTimezone::utc()));
+        (cog.on_message(_service_message(kind, t0, channel))).await;
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((cog._reminders).len() as i64) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            Some(format!(
+                "{}",
+                format!("{}: リマインダーが登録されていない", kind)
+            )),
+        );
+        let mut reminders = __get_or(
+            &db.tables,
+            "bump_rta_reminders",
+            serde_json::Value::Array(vec![]),
+        );
+        __xlate_assert_eq(
+            __xlate_py_builtin("len", vec![__xlate_py_from_json(&(reminders))]),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            Some(format!(
+                "{}",
+                format!("{}: リマインダーが永続化されていない", kind)
+            )),
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(reminders)),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                __XlatePyVal::Str(("event_type").to_string()),
+            ),
+            __XlatePyVal::Str((kind).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        let mut pending = __get_or(
+            &db.tables,
+            "bump_rta_pending",
+            serde_json::Value::Array(vec![]),
+        );
+        __xlate_assert_eq(
+            __xlate_py_builtin("len", vec![__xlate_py_from_json(&(pending))]),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            Some(format!("{}", format!("{}: pending マーカーがない", kind))),
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(pending)),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                __XlatePyVal::Str(("event_type").to_string()),
+            ),
+            __XlatePyVal::Str((kind).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        gate.set();
+        for task in cog._timers.values().into_iter().collect::<Vec<_>>() {
+            (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        }
+        let mut titles = channel
+            .sent
+            .iter()
+            .filter(|kw| {
+                ((**kw).get("embed").cloned())
+                    .as_ref()
+                    .is_some_and(|__x| __truthy(__x))
+            })
+            .map(|kw| {
+                ((*kw)
+                    .get("embed")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+                    .clone()
+                    .title)
+                    .clone()
+            })
+            .collect::<Vec<_>>();
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (titles
+                    .into_iter()
+                    .any(|t| (*t) && (*t).endswith("できます"))),
+            ),
+            self.__base.long_message,
+            Some(format!(
+                "{}",
+                format!(
+                    "{}: リマインダー embed が投稿されていない: {}",
+                    kind, channel.sent
+                )
+            )),
+        );
+        let mut due = __XlateDatetime::fromisoformat(
+            &((reminders)
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+            .get("due_at")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "due_at")))
+            .clone()
+            .replace("Z", "+00:00"),
+        );
+        let mut t1 = ((due) + (__XlateTimedelta::from_parts(0, 3, 0, 0, 0, 0, 0)));
+        let mut before = ((channel.sent).len() as i64);
+        (cog.on_message(_service_message(kind, t1, channel))).await;
+        let mut new_sends = __xlate_slice_vec(&channel.sent, Some(before as i64), None, None);
+        let mut rta = new_sends
+            .iter()
+            .filter(|kw| {
+                ({
+                    let __v = ((**kw).get("embed").cloned()).clone();
+                    if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
+                        Some(
+                            serde_json::to_value(
+                                &((**kw)
+                                    .get("embed")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("{:?}", "embed"))
+                                    })
+                                    .clone()
+                                    .title
+                                    == "RTA記録"),
+                            )
+                            .unwrap(),
+                        )
+                    } else {
+                        __v
+                    }
+                })
+                .as_ref()
+                .is_some_and(|__x| __truthy(__x))
+            })
+            .map(|kw| (*kw).clone())
+            .collect::<Vec<_>>();
+        __xlate_assert_true(
+            __XlatePyVal::List(
+                (rta)
+                    .iter()
+                    .map(|__pyv_3| {
+                        __XlatePyVal::Dict(
+                            (__pyv_3)
+                                .iter()
+                                .map(|(__pyk_4, __pyv_5)| {
+                                    (
+                                        __XlatePyVal::Str((__pyk_4).to_string()),
+                                        __xlate_py_from_json((__pyv_5)),
+                                    )
+                                })
+                                .collect(),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            Some(format!(
+                "{}",
+                format!("{}: RTA記録 embed が投稿されていない: {}", kind, new_sends)
+            )),
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str((kind).to_string()),
+            __xlate_py_attr(
+                __xlate_py_from_json(
+                    &(__xlate_index(&rta, 0 as i64)
+                        .get("embed")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+                        .clone()),
+                ),
+                "description",
+            ),
+            self.__base.long_message,
+            None,
+        );
+        let mut events = __get_or(
+            &db.tables,
+            "bump_rta_events",
+            serde_json::Value::Array(vec![]),
+        );
+        __xlate_assert_eq(
+            __xlate_py_builtin("len", vec![__xlate_py_from_json(&(events))]),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            Some(format!("{}", format!("{}: イベント記録がない", kind))),
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __xlate_py_subscript(
+                    __xlate_py_from_json(&(events)),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                __XlatePyVal::Str(("event_type").to_string()),
+            ),
+            __XlatePyVal::Str((kind).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        let mut rpc_names = db
+            .rpc_calls
+            .iter()
+            .filter_map(|__comp_item| {
+                let (name, _) = __comp_item.clone();
+                Some(name)
+            })
+            .collect::<Vec<_>>();
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_bump_full_cycle(&mut self) {
-        (self._run_cycle("bump")).await;
+        (self._run_cycle("bump".to_string())).await;
     }
     pub async fn test_up_full_cycle(&mut self) {
-        (self._run_cycle("up")).await;
+        (self._run_cycle("up".to_string())).await;
     }
     pub async fn test_vote_full_cycle(&mut self) {
-        (self._run_cycle("vote")).await;
+        (self._run_cycle("vote".to_string())).await;
     }
     pub async fn test_takasumi_full_cycle(&mut self) {
-        (self._run_cycle("takasumi")).await;
+        (self._run_cycle("takasumi".to_string())).await;
     }
     pub async fn test_dicoall_full_cycle(&mut self) {
-        (self._run_cycle("dicoall")).await;
+        (self._run_cycle("dicoall".to_string())).await;
     }
     pub async fn test_dcafe_full_cycle(&mut self) {
-        (self._run_cycle("dcafe")).await;
+        (self._run_cycle("dcafe".to_string())).await;
     }
     pub async fn test_sharkbot_full_cycle(&mut self) {
-        (self._run_cycle("sharkbot")).await;
+        (self._run_cycle("sharkbot".to_string())).await;
     }
 }
 
@@ -10360,17 +10707,120 @@ impl ReconcileRestoreTest {
         }
         __errs
     }
-    pub async fn _run_restore<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_run_restore` has unannotated parameter `kind`")
+    pub async fn _run_restore(&mut self, kind: String) {
+        let mut db = FakeDB::new();
+        let mut channel = FakeChannel::new(serde_json::to_value(&(CHANNEL_ID)).unwrap());
+        let mut bot = __XlateNamespace::new(vec![
+            (
+                "db_api".to_string(),
+                serde_json::to_value(&(__XlateObject::new())).unwrap(),
+            ),
+            ("get_channel".to_string(), serde_json::Value::Null),
+        ]);
+        let mut cog = BumpRta(bot);
+        cog.db = db.clone();
+        let mut gate = todo!("UNIMPLEMENTED: `asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported");
+        cog._sleep_until = |target| gate.wait();
+        cog._send_lead = || 0.0;
+        let mut t0 = __XlateDatetime::new(2026, 11, 8, 1, 0, 0, 0, Some(__XlateTimezone::utc()));
+        let mut due = ((t0) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 5, 0, 0)));
+        cog.clock.observe(_snowflake_ts(_snowflake(t0)));
+        db.tables["bump_rta_reminders"] = serde_json::to_value(
+            &(vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("message_id").to_string(),
+                        serde_json::to_value(&(format!("{}", _snowflake(t0)))).unwrap(),
+                    ),
+                    (
+                        ("guild_id").to_string(),
+                        serde_json::to_value(&(format!("{}", GUILD_ID))).unwrap(),
+                    ),
+                    (
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(format!("{}", CHANNEL_ID))).unwrap(),
+                    ),
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&(format!("{}", USER_ID))).unwrap(),
+                    ),
+                    (
+                        ("event_type").to_string(),
+                        serde_json::to_value(&(kind)).unwrap(),
+                    ),
+                    (
+                        ("due_at").to_string(),
+                        serde_json::to_value(&(due.isoformat())).unwrap(),
+                    ),
+                    (
+                        ("sent_at").to_string(),
+                        serde_json::to_value(&(())).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )]),
+        )
+        .unwrap();
+        (cog._reconcile()).await;
+        __xlate_assert_eq(
+            __xlate_py_builtin("len", vec![__xlate_py_from_json(&(cog._reminders))]),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            Some(format!("{}", format!("{}: 復元されていない", kind))),
+        );
+        gate.set();
+        for task in cog
+            ._timers
+            .as_object()
+            .unwrap()
+            .values()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
+        {
+            (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        }
+        let mut titles = channel
+            .sent
+            .iter()
+            .filter(|kw| {
+                ((**kw).get("embed").cloned())
+                    .as_ref()
+                    .is_some_and(|__x| __truthy(__x))
+            })
+            .map(|kw| {
+                ((*kw)
+                    .get("embed")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+                    .clone()
+                    .title)
+                    .clone()
+            })
+            .collect::<Vec<_>>();
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (titles
+                    .into_iter()
+                    .any(|t| (*t) && (*t).endswith("できます"))),
+            ),
+            self.__base.long_message,
+            Some(format!(
+                "{}",
+                format!("{}: 復元後に発火していない: {}", kind, channel.sent)
+            )),
+        );
     }
     pub async fn test_dicoall_restored_after_restart(&mut self) {
-        (self._run_restore("dicoall")).await;
+        (self._run_restore("dicoall".to_string())).await;
     }
     pub async fn test_dcafe_restored_after_restart(&mut self) {
-        (self._run_restore("dcafe")).await;
+        (self._run_restore("dcafe".to_string())).await;
     }
     pub async fn test_sharkbot_restored_after_restart(&mut self) {
-        (self._run_restore("sharkbot")).await;
+        (self._run_restore("sharkbot".to_string())).await;
     }
 }
 
@@ -10516,14 +10966,14 @@ impl SendFailureVisibilityTest {
         .unwrap();
         let mut t1 = ((t0) + (__XlateTimedelta::from_parts(0, 5, 0, 0, 0, 2, 0)));
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 40i64);
-        let __ut_res_0 = __xlate_catch_future(async {
-            (cog.on_message(_service_message("dcafe", t1, channel))).await;
+        let __ut_res_9 = __xlate_catch_future(async {
+            (cog.on_message(_service_message("dcafe".to_string(), t1, channel))).await;
         })
         .await;
-        let __ut_records_1 = __xlate_log_capture_end();
+        let __ut_records_10 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(
-            __ut_res_0,
-            __ut_records_1,
+            __ut_res_9,
+            __ut_records_10,
             "cogs.disboard_rta".to_string(),
             40i64,
             false,
@@ -10567,7 +11017,7 @@ impl SendFailureVisibilityTest {
         cog._sleep_until = |target| gate.wait();
         cog._send_lead = || 0.0;
         let mut t0 = __XlateDatetime::new(2026, 11, 8, 1, 0, 0, 0, Some(__XlateTimezone::utc()));
-        (cog.on_message(_service_message("sharkbot", t0, channel))).await;
+        (cog.on_message(_service_message("sharkbot".to_string(), t0, channel))).await;
         __xlate_assert_eq(
             __xlate_py_builtin("len", vec![__xlate_py_from_json(&(cog._reminders))]),
             __XlatePyVal::Int((1) as i128),
@@ -10575,16 +11025,16 @@ impl SendFailureVisibilityTest {
             None,
         );
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 30i64);
-        let __ut_res_2 = __xlate_catch_future(async {
+        let __ut_res_11 = __xlate_catch_future(async {
             gate.set();
             for task in cog._timers.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().collect::<Vec<_>>() {
                 (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
             }
         }).await;
-        let __ut_records_3 = __xlate_log_capture_end();
+        let __ut_records_12 = __xlate_log_capture_end();
         let logs = __xlate_check_logs(
-            __ut_res_2,
-            __ut_records_3,
+            __ut_res_11,
+            __ut_records_12,
             "cogs.disboard_rta".to_string(),
             30i64,
             false,
@@ -10601,7 +11051,7 @@ impl SendFailureVisibilityTest {
                         .map(|line| line.contains("could not be resolved")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_6| __XlatePyVal::Bool(*(__pyv_6)))
+                    .map(|__pyv_15| __XlatePyVal::Bool(*(__pyv_15)))
                     .collect(),
                 )],
             ),
@@ -10652,7 +11102,7 @@ impl SendFailureVisibilityTest {
         cog._sleep_until = |target| gate.wait();
         cog._send_lead = || 0.0;
         let mut t0 = __XlateDatetime::new(2026, 11, 8, 1, 0, 0, 0, Some(__XlateTimezone::utc()));
-        (cog.on_message(_service_message("dicoall", t0, channel))).await;
+        (cog.on_message(_service_message("dicoall".to_string(), t0, channel))).await;
         __xlate_assert_eq(
             __xlate_py_builtin("len", vec![__xlate_py_from_json(&(cog._reminders))]),
             __XlatePyVal::Int((1) as i128),
@@ -10660,16 +11110,16 @@ impl SendFailureVisibilityTest {
             None,
         );
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 30i64);
-        let __ut_res_7 = __xlate_catch_future(async {
+        let __ut_res_16 = __xlate_catch_future(async {
             gate.set();
             for task in cog._timers.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().collect::<Vec<_>>() {
                 (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
             }
         }).await;
-        let __ut_records_8 = __xlate_log_capture_end();
+        let __ut_records_17 = __xlate_log_capture_end();
         let logs = __xlate_check_logs(
-            __ut_res_7,
-            __ut_records_8,
+            __ut_res_16,
+            __ut_records_17,
             "cogs.disboard_rta".to_string(),
             30i64,
             false,
@@ -10686,7 +11136,7 @@ impl SendFailureVisibilityTest {
                         .map(|line| line.contains("send rejected")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_11| __XlatePyVal::Bool(*(__pyv_11)))
+                    .map(|__pyv_20| __XlatePyVal::Bool(*(__pyv_20)))
                     .collect(),
                 )],
             ),

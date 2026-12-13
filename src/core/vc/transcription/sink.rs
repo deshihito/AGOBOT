@@ -235,7 +235,7 @@ impl __XlateLogger {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/transcription/sink.py:3:0)
+// import functools (unused stdlib erased)
 
 // import io (mapped)
 

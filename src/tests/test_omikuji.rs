@@ -10008,7 +10008,7 @@ impl FormatWeightsTest {
     pub fn test_each_format_rank_table_sums_to_100(&mut self) {
         __xlate_assert_eq(
             __xlate_py_set_of(__XlatePyVal::Dict(
-                (F.FORMAT_RANK_WEIGHTS)
+                (crate::core::general::omikuji::fortunes::__data_FORMAT_RANK_WEIGHTS())
                     .iter()
                     .map(|(__pyk_201, __pyv_202)| {
                         (
@@ -10033,8 +10033,7 @@ impl FormatWeightsTest {
             None,
         );
         for fmt in crate::core::general::omikuji::fortunes::__data_FORMATS() {
-            let mut weights = F
-                .FORMAT_RANK_WEIGHTS
+            let mut weights = crate::core::general::omikuji::fortunes::__data_FORMAT_RANK_WEIGHTS()
                 .get(&fmt)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", fmt)))
                 .clone();
@@ -10077,7 +10076,7 @@ impl FormatWeightsTest {
         }
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (F.FORMAT_RANK_WEIGHTS
+                (crate::core::general::omikuji::fortunes::__data_FORMAT_RANK_WEIGHTS()
                     .get("normal")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "normal")))
                     .clone())
@@ -10349,8 +10348,47 @@ impl FormatStorageTest {
         }
         __errs
     }
-    pub fn _fortune<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_fortune` has unannotated parameter `fmt`")
+    pub fn _fortune(&mut self, fmt: String) -> crate::core::general::omikuji::fortunes::Fortune {
+        crate::core::general::omikuji::fortunes::Fortune::new(
+            7,
+            "吉".to_string(),
+            __xlate_index(
+                &crate::core::general::omikuji::fortunes::__data_WAKA()
+                    .get("吉")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "吉")))
+                    .clone(),
+                0 as i64,
+            ),
+            __xlate_index(
+                &crate::core::general::omikuji::fortunes::__data_SUMMARIES()
+                    .get("吉")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "吉")))
+                    .clone(),
+                0 as i64,
+            ),
+            crate::core::general::omikuji::fortunes::__data_ITEMS()
+                .iter()
+                .cloned()
+                .map(|n| {
+                    (
+                        n.clone(),
+                        __xlate_index(
+                            &crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
+                                .get("吉")
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "吉")))
+                                .clone()
+                                .get(&n)
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", n)))
+                                .clone(),
+                            0 as i64,
+                        ),
+                    )
+                })
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>(),
+            fmt,
+        )
     }
     pub fn test_draw_includes_a_format(&mut self) {
         let mut fortune = crate::core::general::omikuji::fortunes::draw_fortune(
@@ -10509,7 +10547,7 @@ impl FormatStorageTest {
         }
     }
     pub fn test_legacy_record_without_format_is_normal(&mut self) {
-        let mut raw = self._fortune("luxury").to_dict();
+        let mut raw = self._fortune("luxury".to_string()).to_dict();
         __xlate_value_delete(&mut raw, &serde_json::to_value(&("format")).unwrap());
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -10522,7 +10560,7 @@ impl FormatStorageTest {
         );
     }
     pub fn test_unknown_format_falls_back_to_normal(&mut self) {
-        let mut raw = self._fortune("luxury").to_dict();
+        let mut raw = self._fortune("luxury".to_string()).to_dict();
         raw["format"] = serde_json::to_value(&("rainbow")).unwrap();
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -10807,8 +10845,52 @@ impl RenderFormatTest {
         }
         __errs
     }
-    pub fn _fortune<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_fortune` has unannotated parameter `fmt`")
+    pub fn _fortune(
+        &mut self,
+        fmt: String,
+        rank: String,
+    ) -> crate::core::general::omikuji::fortunes::Fortune {
+        let mut pools = crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
+            .get(&rank)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+            .clone();
+        crate::core::general::omikuji::fortunes::Fortune::new(
+            100,
+            rank,
+            __xlate_index(
+                &crate::core::general::omikuji::fortunes::__data_WAKA()
+                    .get(&rank)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+                    .clone(),
+                0 as i64,
+            ),
+            __xlate_index(
+                &crate::core::general::omikuji::fortunes::__data_SUMMARIES()
+                    .get(&rank)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+                    .clone(),
+                0 as i64,
+            ),
+            crate::core::general::omikuji::fortunes::__data_ITEMS()
+                .iter()
+                .cloned()
+                .map(|name| {
+                    (
+                        name.clone(),
+                        __xlate_index(
+                            &pools
+                                .get(&name)
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name)))
+                                .clone(),
+                            0 as i64,
+                        ),
+                    )
+                })
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>(),
+            fmt,
+        )
     }
     pub fn test_render_every_format(&mut self) {
         let mut expected_paper = serde_json::Value::Object(
@@ -11008,12 +11090,56 @@ impl RenderGamingTest {
         }
         __errs
     }
-    pub fn _fortune<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_fortune` has unannotated parameter `fmt`")
+    pub fn _fortune(
+        &mut self,
+        fmt: String,
+        rank: String,
+    ) -> crate::core::general::omikuji::fortunes::Fortune {
+        let mut pools = crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
+            .get(&rank)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+            .clone();
+        crate::core::general::omikuji::fortunes::Fortune::new(
+            100,
+            rank,
+            __xlate_index(
+                &crate::core::general::omikuji::fortunes::__data_WAKA()
+                    .get(&rank)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+                    .clone(),
+                0 as i64,
+            ),
+            __xlate_index(
+                &crate::core::general::omikuji::fortunes::__data_SUMMARIES()
+                    .get(&rank)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
+                    .clone(),
+                0 as i64,
+            ),
+            crate::core::general::omikuji::fortunes::__data_ITEMS()
+                .iter()
+                .cloned()
+                .map(|name| {
+                    (
+                        name.clone(),
+                        __xlate_index(
+                            &pools
+                                .get(&name)
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name)))
+                                .clone(),
+                            0 as i64,
+                        ),
+                    )
+                })
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>(),
+            fmt,
+        )
     }
     pub fn test_gaming_renders_animated_gif(&mut self) {
         let (mut data, mut filename) = crate::core::general::omikuji::render::render_omikuji_image(
-            self._fortune("gaming", "大吉".to_string()),
+            self._fortune("gaming".to_string(), "大吉".to_string()),
         );
         __xlate_assert_eq(
             __XlatePyVal::Str((filename).to_string()),

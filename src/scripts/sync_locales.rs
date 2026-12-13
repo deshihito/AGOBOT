@@ -822,12 +822,6 @@ fn __truthy(v: &serde_json::Value) -> bool {
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -947,6 +941,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
 }
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
@@ -4745,7 +4753,7 @@ pub async fn sync_target(
     output_dir: &PathBuf,
     overwrite: bool,
 ) -> Option<PathBuf> {
-    let mut path = __truediv((output_dir as f64), (format!("{}.json", target) as f64));
+    let mut path = output_dir.join(&format!("{}.json", target));
     let mut existing = load_json(path);
     let mut pending = (source)
         .keys()
@@ -5086,7 +5094,71 @@ pub async fn __py_main() -> i64 {
         30.0,
     );
     let mut changed_paths: Vec<PathBuf> = Vec::<PathBuf>::new();
-    // UNIMPLEMENTED: except handler for unmodeled exception `LibreTranslateError` is unsupported (inheritance hierarchy cannot be verified statically) (scripts/sync_locales.py:152:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<i64> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 = __xlate_catch_future((async || -> Option<i64> {
+            for target in targets {
+                let mut changed = (sync_target(
+                    client,
+                    source,
+                    target,
+                    &(std::path::PathBuf::from(args.clone().get_string("output_dir"))),
+                    args.clone().get_bool("overwrite"),
+                ))
+                .await;
+                if changed.is_some() {
+                    changed_paths.push(changed.clone().unwrap().clone());
+                }
+            }
+            if args.clone().get_bool("git_commit") || args.clone().get_bool("git_push") {
+                commit_and_push(
+                    changed_paths,
+                    args.clone().get_string("commit_message"),
+                    args.clone().get_bool("git_push"),
+                    args.clone().get_string("git_remote"),
+                );
+            }
+            None
+        })())
+        .await;
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "OSError|json.JSONDecodeError|LibreTranslateError|RuntimeError|subprocess.CalledProcessError") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                            let exc: String = __exc.msg.clone();
+                            eprintln!("Locale sync failed: {}", exc);
+                            return Some(1);
+                            None
+                        }));
+                        match __h_res_7 {
+                            Ok(__hr) => { __try_ret_5 = __hr; }
+                            Err(__hp) => { __try_pend_6 = Some(__hp); }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
     0
 }
 

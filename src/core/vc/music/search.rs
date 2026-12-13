@@ -1301,7 +1301,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/search.py:10:0)
+// import string (unused stdlib erased)
 
 // import subprocess (mapped)
 
@@ -1311,13 +1311,13 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import os (mapped)
 
-// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/search.py:15:0)
+// import shlex (unused stdlib erased)
 
 // import tempfile (mapped)
 
 // UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/search.py:17:0)
 
-// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/search.py:18:0)
+// import struct (unused stdlib erased)
 
 // import math (mapped)
 
@@ -1335,7 +1335,7 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/search.py:27:0)
+// import wave (unused stdlib erased)
 
 // UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/search.py:28:0)
 

@@ -3963,8 +3963,28 @@ impl JankenEscrowTest {
         cog.escrow_ledger = crate::core::game::janken::cog::EscrowLedger::new(self.path);
         cog
     }
-    pub fn make_game<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `make_game` has unannotated parameter `players`")
+    pub fn make_game(
+        &mut self,
+        wager: i64,
+        players: (i64),
+    ) -> crate::core::game::janken::cog::JankenGame {
+        let mut game = crate::core::game::janken::cog::JankenGame::new(700, 77, 1);
+        game.wager = wager;
+        game.players = {
+            let __t = (players);
+            vec![__t.0.clone()].into_iter()
+        }
+        .map(|uid| {
+            (
+                uid,
+                __XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(uid)).unwrap(),
+                )]),
+            )
+        })
+        .collect::<std::collections::HashMap<_, _>>();
+        game
     }
     pub fn reload_entries(&mut self) -> HashMap<i64, Value> {
         crate::core::game::janken::cog::EscrowLedger::new(self.path).entries()
@@ -4100,7 +4120,7 @@ impl JankenEscrowTest {
             self.__base.long_message,
             None,
         );
-        (cog._pay_winners(game, vec![1])).await;
+        (cog._pay_winners(game, vec![serde_json::to_value(&(1)).unwrap()])).await;
         __xlate_assert_eq(
             __xlate_py_from_json(&(self.wallet.balances)),
             __XlatePyVal::Dict(vec![

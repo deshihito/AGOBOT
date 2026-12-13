@@ -5882,6 +5882,20 @@ impl _FakePool {
 
 pub const _KEY: &str = "test-key";
 
+pub fn __data_AUTH() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![(
+                ("Authorization").to_string(),
+                serde_json::to_value(&(format!("Bearer {}", _KEY))).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    })
+}
+
 pub struct FastHtmlEndpointsRemovedTest {
     pub __base: __XlateTestCase,
     pub env: __XlateMockPatcher,
@@ -6068,14 +6082,6 @@ impl FastHtmlEndpointsRemovedTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut AUTH = serde_json::Value::Object(
-            vec![(
-                ("Authorization").to_string(),
-                serde_json::to_value(&(format!("Bearer {}", _KEY))).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        );
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

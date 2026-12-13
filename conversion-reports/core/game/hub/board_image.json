@@ -2,9 +2,9 @@
  "source": "core/game/hub/board_image.py",
  "from": "python",
  "to": "rust",
- "total": 1931,
- "full": 1794,
- "partial": 58,
+ "total": 2202,
+ "full": 2058,
+ "partial": 62,
  "unsupported": [
   {
    "src": "core/game/hub/board_image.py:38:0",
@@ -118,7 +118,7 @@
    "src": "core/game/hub/board_image.py:186:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `render_minesweeper` has unannotated parameter(s): states, selected"
+   "reason": "function `render_minesweeper` has unannotated parameter(s): selected"
   },
   {
    "src": "core/game/hub/board_image.py:253:4",
@@ -145,10 +145,28 @@
    "reason": "function `render_nonogram` has unannotated parameter(s): selected"
   },
   {
-   "src": "core/game/hub/board_image.py:386:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `render_wirecut_board` has unannotated parameter(s): players"
+   "src": "core/game/hub/board_image.py:402:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:410:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:426:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:427:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:446:0",
@@ -480,336 +498,5 @@
    "rule": "py-pil",
    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   }
- ],
- "partial_notes": [
-  {
-   "src": "core/game/hub/board_image.py:20:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `io` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/hub/board_image.py:21:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `collections` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/hub/board_image.py:22:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/hub/board_image.py:25:0",
-   "node": "Import",
-   "rule": "py-pil",
-   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:30:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `FONT_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/hub/board_image.py:52:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_render_cache` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/hub/board_image.py:52:46",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "collections.OrderedDict lowered to Vec<(K, V)>"
-  },
-  {
-   "src": "core/game/hub/board_image.py:87:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/board_image.py:89:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/board_image.py:99:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:120:20",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/game/hub/board_image.py:139:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:247:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `render_2048` inferred from same-module call sites/defaults: board: Option<Value>"
-  },
-  {
-   "src": "core/game/hub/board_image.py:266:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:501:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `suited_card_spec` inferred as `(String, String)`"
-  },
-  {
-   "src": "core/game/hub/board_image.py:560:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_card_stem` inferred from same-module call sites/defaults: draw: __XlateImageDraw, cx: f64, cy: f64, size: f64, color: (i64, i64, i64)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:570:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_draw_star` inferred from same-module call sites/defaults: draw: __XlateImageDraw, cx: Value, cy: Value, r: f64, color: (i64, i64, i64)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:572:4",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/hub/board_image.py:577:20",
-   "node": "BinOp",
-   "rule": "py-binop-value",
-   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:577:46",
-   "node": "BinOp",
-   "rule": "py-binop-value",
-   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:762:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:817:0",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `math` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1296:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_HANA_MOTIFS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1362:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `render_hanafuda` inferred from same-module call sites/defaults: card_id: Option<i64>"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1370:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1420:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `render_hanafuda_rows` inferred from same-module call sites/defaults: rows: Vec<Value>"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1434:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1446:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1451:12",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1456:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1528:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `codenames_public_cells` inferred from same-module call sites/defaults: key: Option<Value>, revealed: Vec<bool>"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1528:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `codenames_public_cells` inferred as `Vec<(Option<Value>, bool)>`"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1530:11",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1533:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `codenames_key_cells` inferred from same-module call sites/defaults: key: Option<Value>, revealed: Vec<bool>"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1533:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `codenames_key_cells` inferred as `Vec<(Value, bool)>`"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1535:11",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1546:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `render_bingo_board` inferred from same-module call sites/defaults: drawn: Value"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1551:12",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1559:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1573:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1651:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `render_mendou_rows` inferred from same-module call sites/defaults: rows: Vec<Value>"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1657:11",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1657:25",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1670:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1675:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1691:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1706:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `render_loveletter_cards` inferred from same-module call sites/defaults: cards: Vec<(Value, String)>"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1711:12",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1722:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1734:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1742:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `render_hoshi_board` inferred from same-module call sites/defaults: rows: Vec<Value>"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1764:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1771:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/game/hub/board_image.py:1789:4",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-  }
- ],
- "llm_filled": 0,
- "elapsed_ms": 0.0,
- "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

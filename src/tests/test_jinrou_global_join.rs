@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -5911,7 +5913,7 @@ impl Chan {
     }
 }
 
-// UNIMPLEMENTED: function `interaction` has unannotated parameter(s): uid, chan (tests/test_jinrou_global_join.py:24:0)
+// UNIMPLEMENTED: function `interaction` has unannotated parameter(s): chan (tests/test_jinrou_global_join.py:24:0)
 
 pub struct GlobalJoinTest {
     pub __base: __XlateTestCase,
@@ -5999,7 +6001,7 @@ impl GlobalJoinTest {
         )]);
     }
     pub fn press<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `press` has unannotated parameter `uid`")
+        todo!("UNIMPLEMENTED: method `press` has unannotated parameter `chan`")
     }
     pub fn test_join_during_recruit(&mut self) {
         let mut replies = self.press(10, self.other);
@@ -6158,7 +6160,7 @@ impl GlobalRelayLookupTest {
             .collect(),
         );
         g.is_dead_player = |uid| true;
-        let mut deleted = vec![];
+        let mut deleted: Vec<i64> = Vec::new();
         async fn delete() {
             deleted.push(1);
         }
@@ -6183,8 +6185,16 @@ impl GlobalRelayLookupTest {
             ),
         ]);
         __xlate_block_on(J.JinrouCog.on_message(cog, msg));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (deleted)
+                    .iter()
+                    .map(|__pyv_18| __XlatePyVal::Int((*(__pyv_18)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -6234,8 +6244,65 @@ impl GlobalNightSilenceTest {
         }
         __errs
     }
-    pub fn run_msg<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `run_msg` has unannotated parameter `in_discussion`")
+    pub fn run_msg(&mut self, in_discussion: bool) -> Vec<String> {
+        let mut cog = J.JinrouCog.__new__(J.JinrouCog);
+        cog.games = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut g = crate::core::game::jinrou::game::JinrouGame::new();
+        let mut user = __XlateNamespace::new(vec![
+            ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
+            ("id".to_string(), serde_json::to_value(&(5)).unwrap()),
+        ]);
+        g.is_global = true;
+        g.is_running = true;
+        g.started = true;
+        g.channels = vec![
+            Chan::new(serde_json::to_value(&(1)).unwrap()),
+            Chan::new(serde_json::to_value(&(2)).unwrap()),
+        ];
+        g.players = vec![user];
+        g.alive_players = vec![user];
+        g.in_discussion = in_discussion;
+        if !(in_discussion) {
+            g.silenced_players = {
+                let __src: HashSet<i64> = (std::collections::HashSet::from([5]));
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<HashSet<Value>>()
+            };
+        }
+        // UNIMPLEMENTED: assignment target is unsupported (tests/test_jinrou_global_join.py:99:8)
+        g.last_speak_time = serde_json::Value::Object(vec![].into_iter().collect());
+        // UNIMPLEMENTED: assignment target is unsupported (tests/test_jinrou_global_join.py:101:8)
+        let mut deleted: Vec<i64> = Vec::new();
+        async fn delete() {
+            deleted.push(1);
+        }
+        let mut msg = __XlateNamespace::new(vec![
+            ("author".to_string(), serde_json::to_value(&(user)).unwrap()),
+            ("channel".to_string(), __xlate_index(&g.channels, 1 as i64)),
+            (
+                "delete".to_string(),
+                serde_json::to_value(&(delete)).unwrap(),
+            ),
+            (
+                "content".to_string(),
+                serde_json::to_value(&("やあ")).unwrap(),
+            ),
+            (
+                "guild".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "name".to_string(),
+                        serde_json::to_value(&("s")).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+        ]);
+        cog.webhook_cache = serde_json::Value::Object(vec![].into_iter().collect());
+        __xlate_block_on(J.JinrouCog.on_message(cog, msg));
+        deleted
     }
     pub fn test_night_message_deleted(&mut self) {
         __xlate_assert_eq(

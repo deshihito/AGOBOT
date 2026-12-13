@@ -1088,6 +1088,21 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -1938,6 +1953,56 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
+        }
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -2063,7 +2128,7 @@ impl TrpgSession {
             }
             __items.into_iter()
         }
-        .map(|uid| (uid as i64))
+        .map(|uid| __xlate_val_to_i64(&uid))
         .collect::<Vec<_>>()
     }
     pub fn character_of(&self, user_id: i64) -> Option<Value> {
@@ -2154,7 +2219,7 @@ impl TrpgSession {
                 let mut __try_jump_0: u8 = 0;
                 let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                     || -> Option<Vec<Value>> {
-                        user_id = (__get(&req, "user_id") as i64);
+                        user_id = __xlate_val_to_i64(__get(&req, "user_id"));
                         None
                     },
                 ));
@@ -2252,14 +2317,14 @@ impl TrpgSession {
                                 -50,
                                 std::cmp::min(
                                     50,
-                                    ({
+                                    __xlate_val_to_i64(&{
                                         let __v = (__get(&req, "modifier")).clone();
                                         if __truthy(&(__v)) {
                                             (__v).clone()
                                         } else {
                                             serde_json::to_value(&(0)).unwrap()
                                         }
-                                    } as i64),
+                                    }),
                                 ),
                             )),
                         )
@@ -2493,8 +2558,8 @@ impl TrpgSession {
                     let mut __try_jump_6: u8 = 0;
                     let __try_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                         || -> Option<Vec<String>> {
-                            user_id = (__get(&delta, "user_id") as i64);
-                            amount = (__get(&delta, "amount") as i64);
+                            user_id = __xlate_val_to_i64(__get(&delta, "user_id"));
+                            amount = __xlate_val_to_i64(__get(&delta, "amount"));
                             None
                         },
                     ));
@@ -2682,7 +2747,7 @@ impl TrpgSession {
                     let mut __try_jump_11: u8 = 0;
                     let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                         || -> Option<Vec<String>> {
-                            user_id = (__get(&delta, "user_id") as i64);
+                            user_id = __xlate_val_to_i64(__get(&delta, "user_id"));
                             None
                         },
                     ));

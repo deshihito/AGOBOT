@@ -888,6 +888,9 @@ impl __XlateDate {
     fn isoformat(&self) -> String {
         format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
+    fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1238,6 +1241,36 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
     fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
         let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
         __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
+    type Output = __XlateDatetime;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
+}
+impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
     }
 }
 impl std::fmt::Display for __XlateDatetime {
@@ -8457,8 +8490,11 @@ impl AdminDeleteTest {
         );
         cog
     }
-    pub async fn delete<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `user_id`")
+    pub async fn delete(&mut self, user_id: i64, room_name: String) -> FakeResponder {
+        let mut cog = self.make_cog();
+        let mut r = FakeResponder::new(serde_json::to_value(&(user_id)).unwrap());
+        (cog._room_delete_impl(r, room_name)).await;
+        r
     }
     pub async fn test_admin_deletes_permanent_room_of_other(&mut self) {
         {
@@ -8486,7 +8522,7 @@ impl AdminDeleteTest {
                 .unwrap()
                 .insert(__k, __v);
         }
-        (self.delete(ADMIN_ID, "常設")).await;
+        (self.delete(ADMIN_ID, "常設".to_string())).await;
         __xlate_assert_not_in(
             __XlatePyVal::Str(("常設").to_string()),
             __XlatePyVal::Dict(
@@ -8591,7 +8627,7 @@ impl AdminDeleteTest {
                 .unwrap()
                 .insert(__k, __v);
         }
-        (self.delete(ADMIN_ID, "通常")).await;
+        (self.delete(ADMIN_ID, "通常".to_string())).await;
         __xlate_assert_not_in(
             __XlatePyVal::Str(("通常").to_string()),
             __XlatePyVal::Dict(
@@ -8696,7 +8732,7 @@ impl AdminDeleteTest {
                 .unwrap()
                 .insert(__k, __v);
         }
-        let mut r = (self.delete(111, "常設")).await;
+        let mut r = (self.delete(111, "常設".to_string())).await;
         __xlate_assert_in(
             __XlatePyVal::Str(("常設").to_string()),
             __XlatePyVal::Dict(
@@ -8815,7 +8851,7 @@ impl AdminDeleteTest {
                 .unwrap()
                 .insert(__k, __v);
         }
-        (self.delete(111, "通常")).await;
+        (self.delete(111, "通常".to_string())).await;
         __xlate_assert_in(
             __XlatePyVal::Str(("通常").to_string()),
             __XlatePyVal::Dict(
@@ -8920,7 +8956,7 @@ impl AdminDeleteTest {
                 .unwrap()
                 .insert(__k, __v);
         }
-        (self.delete(111, "通常")).await;
+        (self.delete(111, "通常".to_string())).await;
         __xlate_assert_not_in(
             __XlatePyVal::Str(("通常").to_string()),
             __XlatePyVal::Dict(
@@ -9268,16 +9304,51 @@ impl GvcPermCommandTest {
         };
         self.tmp.cleanup();
     }
-    pub fn make_ctx<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `make_ctx` has unannotated parameter `user_id`")
+    pub fn make_ctx(&mut self, user_id: i64) -> __XlateNamespace {
+        // from unittest.mock import AsyncMock (mapped)
+        __XlateNamespace::new(vec![
+            (
+                "guild".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![(
+                        "id".to_string(),
+                        serde_json::to_value(&(10)).unwrap(),
+                    )])),
+                )
+                .unwrap(),
+            ),
+            (
+                "author".to_string(),
+                serde_json::to_value(
+                    &(__XlateNamespace::new(vec![
+                        ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()),
+                        ("voice".to_string(), serde_json::to_value(&(())).unwrap()),
+                    ])),
+                )
+                .unwrap(),
+            ),
+            ("channel".to_string(), serde_json::to_value(&(())).unwrap()),
+            (
+                "send".to_string(),
+                serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
+            ),
+        ])
     }
-    pub async fn run_command<__T0, __T1, __T2>(
+    pub async fn run_command(
         &mut self,
-        __arg0: __T0,
-        __arg1: __T1,
-        __arg2: __T2,
-    ) {
-        todo!("UNIMPLEMENTED: method `run_command` has unannotated parameter `user_id`")
+        user_id: i64,
+        room_name: String,
+        theme: String,
+    ) -> __XlateNamespace {
+        // UNIMPLEMENTED: project import `core.vc.globalvc.entry` has unresolved symbol(s): GlobalVCCog (tests/test_gvc_room_themes.py:317:8)
+        let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GlobalVCCog` is not a proven associated item (nested classes are not emitted as Rust types)");
+        cog.bot = FakeBot::new(
+            serde_json::to_value(&(std::collections::HashSet::from([ADMIN_ID]))).unwrap(),
+        );
+        let mut ctx = self.make_ctx(user_id);
+        (crate::core::vc::globalvc::entry::GlobalVCCog::gvcperm.callback(cog, ctx, room_name))
+            .await;
+        ctx
     }
     pub async fn test_admin_creates_permanent_room_via_command(&mut self) {
         (self.run_command(ADMIN_ID, "常設コマンド".to_string(), "".to_string())).await;
@@ -9404,11 +9475,28 @@ impl GvcPermCommandTest {
     pub fn test_not_in_genre_or_registry(&mut self) {
         use crate::core::general::action_registry::build_vc_actions;
         use crate::core::vc::common::GVC_ROOM_FORMS;
-        // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE (tests/test_gvc_room_themes.py:342:8)
         let mut genre_values = {
             let mut __out: Vec<_> = Vec::new();
-            for items in VOICE_ACTIONS_BY_GENRE.values().into_iter() {
-                for __comp_item in items.into_iter() {
+            for items in crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE()
+                .as_object()
+                .unwrap()
+                .values()
+            {
+                for __comp_item in {
+                    let __v = (items);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                } {
                     let (_l, v) = __comp_item.clone();
                     __out.push(v);
                 }
