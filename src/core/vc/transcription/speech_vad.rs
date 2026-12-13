@@ -302,7 +302,16 @@ impl SpeechDetector {
                 Some(__data_FRAME_BYTES() as i64),
                 None,
             ));
-            // UNIMPLEMENTED: statement Delete is not supported in v1 (core/vc/transcription/speech_vad.py:37:12)
+            {
+                let __lo = 0usize;
+                let __hi = if (__data_FRAME_BYTES()) < 0 {
+                    ((__data_FRAME_BYTES()) + self._pending.len() as i64).max(0) as usize
+                } else {
+                    (__data_FRAME_BYTES()).min(self._pending.len() as i64) as usize
+                }
+                .max(__lo);
+                self._pending.drain(__lo..__hi);
+            }
             detected = self._vad.is_speech(frame, SAMPLE_RATE) || detected;
         }
         detected

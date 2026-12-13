@@ -2,8 +2,8 @@
  "source": "tests/test_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 873,
- "full": 818,
+ "total": 874,
+ "full": 820,
  "partial": 28,
  "unsupported": [
   {
@@ -155,12 +155,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_fast_html.py:376:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_fast_html.py:383:8",

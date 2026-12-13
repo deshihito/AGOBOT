@@ -2,7 +2,7 @@
  "source": "core/support/person_analysis/render.py",
  "from": "python",
  "to": "rust",
- "total": 723,
+ "total": 722,
  "full": 661,
  "partial": 16,
  "unsupported": [
@@ -113,12 +113,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/person_analysis/render.py:154:48",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `.2f` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/support/person_analysis/render.py:157:17",

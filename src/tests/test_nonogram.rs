@@ -128,6 +128,12 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -6523,7 +6529,7 @@ impl PatternTest {
             .iter()
             .map(|(_, __v)| *__v)
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
             .map(|v| ((v).len() as i64))
             .sum::<i64>();
         __xlate_assert_cmp(
@@ -6586,8 +6592,13 @@ impl PatternTest {
     }
     pub fn test_pattern_shapes(&mut self) {
         for (key, entries) in PATTERNS.iter() {
-            let mut n = (key.split("x")[0 as usize] as i64);
-            for (name, rows) in entries {
+            let mut n = __xlate_parse_int(&__xlate_index(
+                &key.split(&"x")
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>(),
+                0 as i64,
+            ));
+            for (name, rows) in (entries).iter().cloned() {
                 // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (row) escape into enclosing scope (tests/test_nonogram.py:28:16)
             }
         }

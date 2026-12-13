@@ -638,11 +638,7 @@ impl ShogiGame {
         false
     }
     pub fn is_in_check(&self, color: Color) -> bool {
-        let mut king =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
-                .into_iter()
-                .next()
-                .unwrap_or(());
+        let mut king = todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().next().unwrap_or(());
         king.is_some()
             && self.is_square_attacked(
                 king,

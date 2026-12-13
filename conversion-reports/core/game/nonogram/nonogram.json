@@ -2,9 +2,9 @@
  "source": "core/game/nonogram/nonogram.py",
  "from": "python",
  "to": "rust",
- "total": 339,
- "full": 323,
- "partial": 9,
+ "total": 338,
+ "full": 321,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/nonogram/nonogram.py:39:0",
@@ -22,25 +22,19 @@
    "src": "core/game/nonogram/nonogram.py:86:19",
    "node": "GeneratorExp",
    "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
+   "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
   },
   {
    "src": "core/game/nonogram/nonogram.py:90:19",
    "node": "GeneratorExp",
    "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
+   "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
   },
   {
    "src": "core/game/nonogram/nonogram.py:92:16",
    "node": "GeneratorExp",
    "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "core/game/nonogram/nonogram.py:108:29",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `>2` on a value whose type is not statically known is unsupported"
+   "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
   },
   {
    "src": "core/game/nonogram/nonogram.py:113:28",
@@ -97,6 +91,18 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:78:26",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:78:27",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/nonogram/nonogram.py:100:16",

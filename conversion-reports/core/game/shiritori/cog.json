@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 550,
- "full": 496,
- "partial": 25,
+ "full": 494,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/game/shiritori/cog.py:26:0",
@@ -273,10 +273,22 @@
    "reason": "return type of `next_player` inferred as `Option<Value>`"
   },
   {
+   "src": "core/game/shiritori/cog.py:144:20",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
    "src": "core/game/shiritori/cog.py:147:4",
    "node": "Function",
    "rule": "param-type-inference",
    "reason": "parameter type(s) of `eliminate` inferred from same-module call sites/defaults: uid: Option<Value>"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:152:17",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/shiritori/cog.py:158:4",

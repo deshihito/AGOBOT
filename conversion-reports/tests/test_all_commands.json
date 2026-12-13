@@ -2,9 +2,9 @@
  "source": "tests/test_all_commands.py",
  "from": "python",
  "to": "rust",
- "total": 943,
- "full": 751,
- "partial": 92,
+ "total": 958,
+ "full": 767,
+ "partial": 93,
  "unsupported": [
   {
    "src": "tests/test_all_commands.py:16:0",
@@ -269,12 +269,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.MagicMock spec= is unsupported (not modelled)"
-  },
-  {
-   "src": "tests/test_all_commands.py:256:4",
-   "node": "Assign",
-   "rule": "py-assign-chained",
-   "reason": "chained assignment (`a = b = ...`) is unsupported"
   },
   {
    "src": "tests/test_all_commands.py:265:4",
@@ -577,12 +571,6 @@
    "reason": "expression Yield is not supported in v1"
   },
   {
-   "src": "tests/test_all_commands.py:535:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_all_commands.py:545:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
@@ -835,6 +823,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `fake_member` inferred as `__XlateMock`"
+  },
+  {
+   "src": "tests/test_all_commands.py:256:4",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment targets receive clones, not aliases"
   },
   {
    "src": "tests/test_all_commands.py:322:4",

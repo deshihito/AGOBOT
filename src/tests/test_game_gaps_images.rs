@@ -6140,24 +6140,69 @@ impl TestRenderersDeterministic {
         ];
         __xlate_assert_eq(
             __XlatePyVal::Bytes(
-                (crate::core::game::hub::board_image::render_mendou_rows(rows, { None }, 880))
-                    .clone(),
+                (crate::core::game::hub::board_image::render_mendou_rows(
+                    {
+                        let __src: Vec<(String, Vec<(String, i64)>)> = (rows);
+                        __src
+                            .into_iter()
+                            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                            .collect::<Vec<Value>>()
+                    },
+                    { None },
+                    880,
+                ))
+                .clone(),
             ),
             __XlatePyVal::Bytes(
-                (crate::core::game::hub::board_image::render_mendou_rows(rows, { None }, 880))
-                    .clone(),
+                (crate::core::game::hub::board_image::render_mendou_rows(
+                    {
+                        let __src: Vec<(String, Vec<(String, i64)>)> = (rows);
+                        __src
+                            .into_iter()
+                            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                            .collect::<Vec<Value>>()
+                    },
+                    { None },
+                    880,
+                ))
+                .clone(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_ne(
             __XlatePyVal::Bytes(
-                (crate::core::game::hub::board_image::render_mendou_rows(rows, { None }, 880))
-                    .clone(),
+                (crate::core::game::hub::board_image::render_mendou_rows(
+                    {
+                        let __src: Vec<(String, Vec<(String, i64)>)> = (rows);
+                        __src
+                            .into_iter()
+                            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                            .collect::<Vec<Value>>()
+                    },
+                    { None },
+                    880,
+                ))
+                .clone(),
             ),
             __XlatePyVal::Bytes(
                 (crate::core::game::hub::board_image::render_mendou_rows(
-                    vec![(("A の場").to_string(), vec![("宿題".to_string(), 3)])],
+                    vec![serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("A の場").to_string()),
+                            serde_json::to_value(
+                                &(vec![serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("宿題").to_string()),
+                                        serde_json::to_value(&(3)).unwrap(),
+                                    )),
+                                )
+                                .unwrap()]),
+                            )
+                            .unwrap(),
+                        )),
+                    )
+                    .unwrap()],
                     { None },
                     880,
                 ))

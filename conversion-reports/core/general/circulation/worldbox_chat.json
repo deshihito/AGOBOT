@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 322,
- "full": 308,
- "partial": 13,
+ "full": 307,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/general/circulation/worldbox_chat.py:138:0",
@@ -73,6 +73,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/circulation/worldbox_chat.py:130:25",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/general/circulation/worldbox_chat.py:135:11",

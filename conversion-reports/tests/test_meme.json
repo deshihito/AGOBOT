@@ -70,7 +70,7 @@
    "src": "tests/test_meme.py:56:12",
    "node": "GeneratorExp",
    "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
+   "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
   },
   {
    "src": "tests/test_meme.py:59:8",

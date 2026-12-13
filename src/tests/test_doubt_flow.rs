@@ -6259,9 +6259,19 @@ impl DoubtFlowTest {
         );
     }
     pub async fn test_every_card_is_selectable_with_big_hand(&mut self) {
-        let mut big =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
-                + vec!["[JK-1]".to_string()];
+        let mut big = ({
+            let mut __out: Vec<_> = Vec::new();
+            for s in "SH".chars().map(|__c| __c.to_string()) {
+                for r in (1..14).collect::<Vec<i64>>().iter() {
+                    __out.push(format!("[{}-{}]", s, (*r)));
+                }
+            }
+            __out
+        })
+        .iter()
+        .cloned()
+        .chain((vec!["[JK-1]".to_string()]).iter().cloned())
+        .collect::<Vec<_>>();
         let mut game = self.new_game(vec![
             big,
             vec!["[D-1]".to_string()],
@@ -6286,8 +6296,15 @@ impl DoubtFlowTest {
         ))
         .await;
         let mut view = inter.response.sent[0 as usize].view;
-        let mut values =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+        let mut values = {
+            let mut __out: Vec<_> = Vec::new();
+            for s in view.children.into_iter() {
+                for o in s.options.into_iter() {
+                    __out.push(o.value);
+                }
+            }
+            __out
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

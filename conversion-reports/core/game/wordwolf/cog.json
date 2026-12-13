@@ -2,8 +2,8 @@
  "source": "core/game/wordwolf/cog.py",
  "from": "python",
  "to": "rust",
- "total": 649,
- "full": 613,
+ "total": 653,
+ "full": 618,
  "partial": 12,
  "unsupported": [
   {
@@ -107,12 +107,6 @@
    "node": "Compare",
    "rule": "py-identity-cmp",
    "reason": "object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported"
-  },
-  {
-   "src": "core/game/wordwolf/cog.py:234:12",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
   },
   {
    "src": "core/game/wordwolf/cog.py:236:4",

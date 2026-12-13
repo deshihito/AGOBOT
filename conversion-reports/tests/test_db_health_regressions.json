@@ -2,9 +2,9 @@
  "source": "tests/test_db_health_regressions.py",
  "from": "python",
  "to": "rust",
- "total": 460,
- "full": 396,
- "partial": 32,
+ "total": 456,
+ "full": 391,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/test_db_health_regressions.py:12:0",
@@ -283,6 +283,12 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_db_health_regressions.py:85:16",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "tests/test_db_health_regressions.py:91:8",

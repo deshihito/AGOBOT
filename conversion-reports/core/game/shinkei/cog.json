@@ -2,9 +2,9 @@
  "source": "core/game/shinkei/cog.py",
  "from": "python",
  "to": "rust",
- "total": 454,
- "full": 403,
- "partial": 25,
+ "total": 463,
+ "full": 410,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/game/shinkei/cog.py:17:0",
@@ -13,10 +13,16 @@
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
   },
   {
-   "src": "core/game/shinkei/cog.py:41:12",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
+   "src": "core/game/shinkei/cog.py:41:24",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:41:24",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/game/shinkei/cog.py:42:4",
@@ -205,6 +211,12 @@
    "node": "Function",
    "rule": "param-type-inference",
    "reason": "parameter type(s) of `deal` inferred from same-module call sites/defaults: rng: __XlateRandom"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:41:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/game/shinkei/cog.py:48:4",

@@ -2,21 +2,15 @@
  "source": "tests/test_wirecut.py",
  "from": "python",
  "to": "rust",
- "total": 611,
- "full": 580,
- "partial": 22,
+ "total": 616,
+ "full": 584,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tests/test_wirecut.py:5:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.wirecut.wirecut` has unresolved symbol(s): WireCutGame"
-  },
-  {
-   "src": "tests/test_wirecut.py:11:20",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
   },
   {
    "src": "tests/test_wirecut.py:12:17",
@@ -67,6 +61,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_wirecut.py:11:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_wirecut.py:11:35",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "tests/test_wirecut.py:20:20",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 932,
- "full": 850,
- "partial": 46,
+ "full": 846,
+ "partial": 50,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/automod.py:15:0",
@@ -303,6 +303,12 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "core/support/server_assist/features/automod.py:101:77",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
    "src": "core/support/server_assist/features/automod.py:101:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -321,10 +327,22 @@
    "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
+   "src": "core/support/server_assist/features/automod.py:104:21",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
    "src": "core/support/server_assist/features/automod.py:140:19",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:141:37",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/support/server_assist/features/automod.py:140:8",
@@ -343,6 +361,12 @@
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:144:21",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/support/server_assist/features/automod.py:148:15",

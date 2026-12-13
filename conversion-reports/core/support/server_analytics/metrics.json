@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 238,
- "full": 223,
- "partial": 8,
+ "full": 222,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/support/server_analytics/metrics.py:62:31",
@@ -73,6 +73,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_analytics/metrics.py:47:31",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/support/server_analytics/metrics.py:70:14",

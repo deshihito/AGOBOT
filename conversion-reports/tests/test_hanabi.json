@@ -2,17 +2,10 @@
  "source": "tests/test_hanabi.py",
  "from": "python",
  "to": "rust",
- "total": 355,
- "full": 346,
+ "total": 356,
+ "full": 348,
  "partial": 8,
- "unsupported": [
-  {
-   "src": "tests/test_hanabi.py:14:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "tests/test_hanabi.py:2:0",

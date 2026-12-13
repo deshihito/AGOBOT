@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 157,
- "full": 134,
- "partial": 17,
+ "full": 133,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/game/hub/party_ranking.py:45:15",
@@ -109,6 +109,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/hub/party_ranking.py:69:16",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/hub/party_ranking.py:168:0",

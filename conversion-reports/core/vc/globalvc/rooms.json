@@ -2,8 +2,8 @@
  "source": "core/vc/globalvc/rooms.py",
  "from": "python",
  "to": "rust",
- "total": 593,
- "full": 523,
+ "total": 595,
+ "full": 526,
  "partial": 46,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/globalvc/rooms.py:243:16",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
   },
   {
    "src": "core/vc/globalvc/rooms.py:258:12",

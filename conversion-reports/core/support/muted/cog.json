@@ -2,8 +2,8 @@
  "source": "core/support/muted/cog.py",
  "from": "python",
  "to": "rust",
- "total": 417,
- "full": 362,
+ "total": 423,
+ "full": 369,
  "partial": 25,
  "unsupported": [
   {
@@ -101,12 +101,6 @@
    "node": "Starred",
    "rule": "py-starred",
    "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/support/muted/cog.py:155:16",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
   },
   {
    "src": "core/support/muted/cog.py:162:16",

@@ -2,16 +2,10 @@
  "source": "core/game/giveaway/cog.py",
  "from": "python",
  "to": "rust",
- "total": 284,
+ "total": 283,
  "full": 261,
  "partial": 13,
  "unsupported": [
-  {
-   "src": "core/game/giveaway/cog.py:54:48",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
   {
    "src": "core/game/giveaway/cog.py:89:8",
    "node": "Assign",

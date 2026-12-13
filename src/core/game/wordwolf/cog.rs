@@ -4037,7 +4037,7 @@ impl CustomWordWolf {
     }
     pub fn _discard(&self, session: WordWolfSession) {
         if todo!("UNIMPLEMENTED: object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported") {
-            // UNIMPLEMENTED: statement Delete is not supported in v1 (core/game/wordwolf/cog.py:234:12)
+            { let __k = session.channel_id; if self.sessions.remove(&__k).is_none() { __xlate_raise("KeyError", format!("{:?}", __k)); } }
         }
     }
     // UNIMPLEMENTED: function `_session_for` has unannotated parameter(s): channel (core/game/wordwolf/cog.py:236:4)

@@ -2,9 +2,9 @@
  "source": "core/general/exp/exp.py",
  "from": "python",
  "to": "rust",
- "total": 507,
- "full": 455,
- "partial": 28,
+ "total": 530,
+ "full": 478,
+ "partial": 31,
  "unsupported": [
   {
    "src": "core/general/exp/exp.py:42:0",
@@ -89,24 +89,6 @@
    "node": "AsyncWith",
    "rule": null,
    "reason": "statement AsyncWith is not supported in v1"
-  },
-  {
-   "src": "core/general/exp/exp.py:207:12",
-   "node": "Assign",
-   "rule": "py-assign-chained",
-   "reason": "chained assignment (`a = b = ...`) is unsupported"
-  },
-  {
-   "src": "core/general/exp/exp.py:225:8",
-   "node": "Assign",
-   "rule": "py-assign-chained",
-   "reason": "chained assignment (`a = b = ...`) is unsupported"
-  },
-  {
-   "src": "core/general/exp/exp.py:228:8",
-   "node": "Assign",
-   "rule": "py-assign-chained",
-   "reason": "chained assignment (`a = b = ...`) is unsupported"
   },
   {
    "src": "core/general/exp/exp.py:229:4",
@@ -231,6 +213,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/exp/exp.py:207:12",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment targets receive clones, not aliases"
+  },
+  {
    "src": "core/general/exp/exp.py:208:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -241,6 +229,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/exp/exp.py:225:8",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment targets receive clones, not aliases"
+  },
+  {
+   "src": "core/general/exp/exp.py:228:8",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment targets receive clones, not aliases"
   }
  ],
  "llm_filled": 0,

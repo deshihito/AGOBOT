@@ -2,29 +2,10 @@
  "source": "tests/test_game_hub_round5.py",
  "from": "python",
  "to": "rust",
- "total": 128,
- "full": 112,
- "partial": 13,
- "unsupported": [
-  {
-   "src": "tests/test_game_hub_round5.py:25:15",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "tests/test_game_hub_round5.py:35:15",
-   "node": "SetComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "tests/test_game_hub_round5.py:37:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  }
- ],
+ "total": 137,
+ "full": 123,
+ "partial": 14,
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "tests/test_game_hub_round5.py:3:0",
@@ -51,10 +32,10 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
-   "src": "tests/test_game_hub_round5.py:26:40",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
+   "src": "tests/test_game_hub_round5.py:25:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_game_hub_round5.py:32:25",
@@ -67,6 +48,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_hub_round5.py:35:15",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_game_hub_round5.py:36:8",

@@ -8746,11 +8746,74 @@ impl MoneyGenreDisplayTest {
         );
     }
     pub fn test_money_entries_match_money_panel_categories(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::general::panel::__data_MONEY_PANEL_ENTRIES()
+                    .iter()
+                    .filter_map(|__comp_item| {
+                        let (_label, value) = __comp_item.clone();
+                        Some(value)
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                .collect(),
+            ),
+            __xlate_py_list_of(__XlatePyVal::Dict(
+                MONEY_PANEL_CATEGORY_VALUES
+                    .iter()
+                    .map(|__pyv_14| {
+                        (
+                            __XlatePyVal::Str((&__pyv_14.0).to_string()),
+                            __XlatePyVal::Str((&__pyv_14.1).to_string()),
+                        )
+                    })
+                    .collect(),
+            )),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::general::panel::__data_MONEY_PANEL_ENTRIES()
+                    .iter()
+                    .filter_map(|__comp_item| {
+                        let (_label, value) = __comp_item.clone();
+                        Some(
+                            MONEY_PANEL_CATEGORY_VALUES
+                                .iter()
+                                .find(|(__k, _)| *__k == value)
+                                .map(|(_, __v)| *__v)
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("{:?}", value))
+                                }),
+                        )
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_17| {
+                    let __pyt_18 = (__pyv_17);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_18.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_18.1).to_string()),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(
+                (CATEGORIES
+                    .iter()
+                    .filter_map(|__comp_item| {
+                        let (value, _label) = __comp_item.clone();
+                        Some(value)
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_20| __XlatePyVal::Str((__pyv_20).to_string()))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         let mut panel_labels = CATEGORIES
             .into_iter()
@@ -8824,17 +8887,17 @@ impl MoneyGenreDisplayTest {
                     __XlatePyVal::Dict(
                         GENERAL_ACTIONS
                             .iter()
-                            .map(|__pyv_20| {
+                            .map(|__pyv_25| {
                                 (
-                                    __XlatePyVal::Str((&__pyv_20.0).to_string()),
+                                    __XlatePyVal::Str((&__pyv_25.0).to_string()),
                                     __XlatePyVal::List(
-                                        (&__pyv_20.1)
+                                        (&__pyv_25.1)
                                             .iter()
-                                            .map(|__pyv_21| {
-                                                let __pyt_22 = (__pyv_21);
+                                            .map(|__pyv_26| {
+                                                let __pyt_27 = (__pyv_26);
                                                 __XlatePyVal::Tuple(vec![
-                                                    __XlatePyVal::Str((&__pyt_22.0).to_string()),
-                                                    __XlatePyVal::Str((&__pyt_22.1).to_string()),
+                                                    __XlatePyVal::Str((&__pyt_27.0).to_string()),
+                                                    __XlatePyVal::Str((&__pyt_27.1).to_string()),
                                                 ])
                                             })
                                             .collect(),
@@ -8857,17 +8920,17 @@ impl MoneyGenreDisplayTest {
                     __XlatePyVal::Dict(
                         GENERAL_ACTIONS
                             .iter()
-                            .map(|__pyv_27| {
+                            .map(|__pyv_32| {
                                 (
-                                    __XlatePyVal::Str((&__pyv_27.0).to_string()),
+                                    __XlatePyVal::Str((&__pyv_32.0).to_string()),
                                     __XlatePyVal::List(
-                                        (&__pyv_27.1)
+                                        (&__pyv_32.1)
                                             .iter()
-                                            .map(|__pyv_28| {
-                                                let __pyt_29 = (__pyv_28);
+                                            .map(|__pyv_33| {
+                                                let __pyt_34 = (__pyv_33);
                                                 __XlatePyVal::Tuple(vec![
-                                                    __XlatePyVal::Str((&__pyt_29.0).to_string()),
-                                                    __XlatePyVal::Str((&__pyt_29.1).to_string()),
+                                                    __XlatePyVal::Str((&__pyt_34.0).to_string()),
+                                                    __XlatePyVal::Str((&__pyt_34.1).to_string()),
                                                 ])
                                             })
                                             .collect(),
@@ -8890,17 +8953,17 @@ impl MoneyGenreDisplayTest {
                     __XlatePyVal::Dict(
                         GENERAL_ACTIONS
                             .iter()
-                            .map(|__pyv_34| {
+                            .map(|__pyv_39| {
                                 (
-                                    __XlatePyVal::Str((&__pyv_34.0).to_string()),
+                                    __XlatePyVal::Str((&__pyv_39.0).to_string()),
                                     __XlatePyVal::List(
-                                        (&__pyv_34.1)
+                                        (&__pyv_39.1)
                                             .iter()
-                                            .map(|__pyv_35| {
-                                                let __pyt_36 = (__pyv_35);
+                                            .map(|__pyv_40| {
+                                                let __pyt_41 = (__pyv_40);
                                                 __XlatePyVal::Tuple(vec![
-                                                    __XlatePyVal::Str((&__pyt_36.0).to_string()),
-                                                    __XlatePyVal::Str((&__pyt_36.1).to_string()),
+                                                    __XlatePyVal::Str((&__pyt_41.0).to_string()),
+                                                    __XlatePyVal::Str((&__pyt_41.1).to_string()),
                                                 ])
                                             })
                                             .collect(),
@@ -8924,11 +8987,12 @@ impl MoneyGenreDisplayTest {
                         .iter()
                         .map(|(_, __v)| *__v)
                         .collect::<Vec<_>>()
-                        .into_iter()
+                        .iter()
+                        .cloned()
                         .map(|v| ((v).len() as i64)))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_39| __XlatePyVal::Int((*(__pyv_39)) as i128))
+                    .map(|__pyv_44| __XlatePyVal::Int((*(__pyv_44)) as i128))
                     .collect(),
                 )],
             ),
@@ -8988,7 +9052,7 @@ impl ShortcutModeCatalogTest {
                 vec![__XlatePyVal::List(
                     (general_panel_genres(true))
                         .iter()
-                        .map(|__pyv_42| __XlatePyVal::Str((__pyv_42).to_string()))
+                        .map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string()))
                         .collect(),
                 )],
             ),
@@ -9001,7 +9065,7 @@ impl ShortcutModeCatalogTest {
             __XlatePyVal::List(
                 (general_panel_genres(true))
                     .iter()
-                    .map(|__pyv_44| __XlatePyVal::Str((__pyv_44).to_string()))
+                    .map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -9012,7 +9076,7 @@ impl ShortcutModeCatalogTest {
             __XlatePyVal::List(
                 (general_panel_genres(true))
                     .iter()
-                    .map(|__pyv_46| __XlatePyVal::Str((__pyv_46).to_string()))
+                    .map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -9029,7 +9093,7 @@ impl ShortcutModeCatalogTest {
                 vec![__XlatePyVal::List(
                     (general_panel_actions("money".to_string(), true))
                         .iter()
-                        .map(|__pyv_49| __xlate_py_from_json((__pyv_49)))
+                        .map(|__pyv_54| __xlate_py_from_json((__pyv_54)))
                         .collect(),
                 )],
             ),
@@ -9205,7 +9269,7 @@ impl MoneyCategoryDispatchTest {
     }
     pub async fn test_each_category_value_opens_panel_at_category(&mut self) {
         for (value, category) in MONEY_PANEL_CATEGORY_VALUES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (calls, panel_cog, cog) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (cog, calls, panel_cog) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
         }
     }
 }
@@ -9372,8 +9436,8 @@ impl ShowPanelCategoryTest {
         todo!("UNIMPLEMENTED: method `_sent_panel` has unannotated parameter `interaction`")
     }
     pub async fn test_show_panel_opens_at_given_category(&mut self) {
-        let __td_50 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_50.name();
+        let __td_55 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_55.name();
         let mut cog = self._panel_cog(tmp);
         for (category, label) in {
             let __t = ((
@@ -9383,13 +9447,13 @@ impl ShowPanelCategoryTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, labels, panel) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, panel, labels) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
         }
-        __td_50.exit();
+        __td_55.exit();
     }
     pub async fn test_show_panel_defaults_to_home(&mut self) {
-        let __td_51 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_51.name();
+        let __td_56 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_56.name();
         let mut cog = self._panel_cog(tmp);
         let mut interaction = self._interaction();
         (cog.show_panel(interaction, "home".to_string())).await;
@@ -9413,7 +9477,7 @@ impl ShowPanelCategoryTest {
             self.__base.long_message,
             None,
         );
-        __td_51.exit();
+        __td_56.exit();
     }
 }
 

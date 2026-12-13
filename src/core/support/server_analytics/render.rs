@@ -2282,21 +2282,49 @@ pub fn _draw_trend(
     let mut chart_w = BOARD_W - MARGIN * 2 - 8;
     let mut baseline = y + chart_h - 28;
     let mut top = y + 6;
-    let mut values = ov
-        .daily
-        .iter()
-        .filter_map(|__comp_item| {
-            let (_d, count) = __comp_item.clone();
-            Some(count)
-        })
-        .collect::<Vec<_>>()
-        || !(vec![0]).is_empty();
-    let mut peak = max(values) || (1 != 0);
+    let mut values = {
+        let __v = (ov
+            .daily
+            .iter()
+            .filter_map(|__comp_item| {
+                let (_d, count) = __comp_item.clone();
+                Some(count)
+            })
+            .collect::<Vec<_>>())
+        .clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            vec![0]
+        }
+    };
+    let mut peak = {
+        let __v = (values
+            .iter()
+            .cloned()
+            .reduce(|__a: i64, __b: i64| {
+                if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+            .unwrap_or_else(|| {
+                __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+            }))
+        .clone();
+        if (__v != 0) {
+            __v
+        } else {
+            1
+        }
+    };
     todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     let mut n = ((values).len() as i64);
     let mut points = vec![];
     for (index, value) in values
-        .into_iter()
+        .iter()
+        .cloned()
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {

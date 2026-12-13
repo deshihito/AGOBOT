@@ -2,9 +2,9 @@
  "source": "tests/test_commentgacha_settings.py",
  "from": "python",
  "to": "rust",
- "total": 685,
- "full": 603,
- "partial": 51,
+ "total": 693,
+ "full": 608,
+ "partial": 55,
  "unsupported": [
   {
    "src": "tests/test_commentgacha_settings.py:27:0",
@@ -101,12 +101,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:283:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `load_all` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_commentgacha_settings.py:286:4",
@@ -367,6 +361,18 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `load_local` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:283:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `load_all` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:284:15",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "tests/test_commentgacha_settings.py:309:4",

@@ -2,9 +2,9 @@
  "source": "core/game/hanabi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 267,
- "full": 237,
- "partial": 10,
+ "total": 356,
+ "full": 318,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/game/hanabi/cog.py:21:0",
@@ -31,10 +31,34 @@
    "reason": "assignment to discord UI .callback attribute is unsupported"
   },
   {
-   "src": "core/game/hanabi/cog.py:76:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/game/hanabi/cog.py:93:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_target` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/hanabi/cog.py:97:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_value` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/hanabi/cog.py:102:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/hanabi/cog.py:103:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/hanabi/cog.py:108:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `confirm` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/hanabi/cog.py:123:4",
@@ -187,6 +211,30 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hanabi/cog.py:85:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/hanabi/cog.py:87:28",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/hanabi/cog.py:89:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/hanabi/cog.py:90:27",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

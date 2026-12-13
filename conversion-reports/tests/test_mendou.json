@@ -2,8 +2,8 @@
  "source": "tests/test_mendou.py",
  "from": "python",
  "to": "rust",
- "total": 695,
- "full": 655,
+ "total": 719,
+ "full": 681,
  "partial": 25,
  "unsupported": [
   {
@@ -13,22 +13,22 @@
    "reason": "method `update` has no rule"
   },
   {
-   "src": "tests/test_mendou.py:19:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_mendou.py:19:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
-   "src": "tests/test_mendou.py:20:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_mendou.py:20:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
-   "src": "tests/test_mendou.py:30:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_mendou.py:30:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
    "src": "tests/test_mendou.py:37:34",
@@ -43,16 +43,10 @@
    "reason": "method `items` has no rule"
   },
   {
-   "src": "tests/test_mendou.py:51:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:53:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_mendou.py:53:54",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
    "src": "tests/test_mendou.py:58:34",
@@ -89,12 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:161:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 718,
- "full": 686,
- "partial": 19,
+ "full": 685,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/game/koikoi/koikoi.py:55:0",
@@ -133,6 +133,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/koikoi/koikoi.py:143:44",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/koikoi/koikoi.py:147:24",

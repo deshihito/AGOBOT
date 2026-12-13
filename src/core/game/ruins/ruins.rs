@@ -924,7 +924,7 @@ impl RuinsGame {
                 .map(|(__i, __x)| (__i as i64 + 0, __x))
             {
                 if card == ("hazard".to_string(), hazard) {
-                    // UNIMPLEMENTED: statement Delete is not supported in v1 (core/game/ruins/ruins.py:70:20)
+                    // UNIMPLEMENTED: deletion from a value whose type is not statically known is unsupported (core/game/ruins/ruins.py:70:20)
                     break;
                 }
             }

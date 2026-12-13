@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1434,
- "full": 1315,
- "partial": 104,
+ "full": 1313,
+ "partial": 106,
  "unsupported": [
   {
    "src": "tests/test_economy_inflation_plan_a.py:33:0",
@@ -151,6 +151,18 @@
    "node": "Function",
    "rule": "param-type-inference",
    "reason": "parameter type(s) of `_total` inferred from same-module call sites/defaults: economy: EconomyPoolStore"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:128:11",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:128:11",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:128:15",

@@ -2,16 +2,10 @@
  "source": "core/game/trpg/store.py",
  "from": "python",
  "to": "rust",
- "total": 180,
- "full": 153,
- "partial": 25,
+ "total": 183,
+ "full": 156,
+ "partial": 26,
  "unsupported": [
-  {
-   "src": "core/game/trpg/store.py:73:12",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
-  },
   {
    "src": "core/game/trpg/store.py:90:0",
    "node": "Function",
@@ -109,6 +103,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/trpg/store.py:73:12",
+   "node": "Delete",
+   "rule": "py-delete",
+   "reason": "deletion from a dynamic Value (object/array only)"
   },
   {
    "src": "core/game/trpg/store.py:78:0",

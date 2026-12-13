@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1237,
- "full": 1203,
- "partial": 29,
+ "full": 1196,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/general/items/items.py:35:0",
@@ -29,12 +29,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "core/general/items/items.py:477:0",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -135,6 +129,48 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/items/items.py:520:21",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/items/items.py:520:21",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/items/items.py:520:38",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/items/items.py:524:21",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/items/items.py:524:21",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/items/items.py:524:21",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/items/items.py:524:38",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
    "src": "core/general/items/items.py:537:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -187,6 +223,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/items/items.py:477:0",
+   "node": "Delete",
+   "rule": "py-delete",
+   "reason": "deleting a name with no local Rust binding is a no-op"
   }
  ],
  "llm_filled": 0,

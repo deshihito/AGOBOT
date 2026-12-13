@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 841,
- "full": 712,
- "partial": 70,
+ "full": 711,
+ "partial": 71,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/tempvoice.py:12:0",
@@ -421,6 +421,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:44:11",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:84:12",

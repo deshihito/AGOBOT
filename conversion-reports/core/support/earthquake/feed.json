@@ -2,8 +2,8 @@
  "source": "core/support/earthquake/feed.py",
  "from": "python",
  "to": "rust",
- "total": 523,
- "full": 476,
+ "total": 529,
+ "full": 488,
  "partial": 28,
  "unsupported": [
   {
@@ -67,30 +67,6 @@
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "core/support/earthquake/feed.py:253:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:254:42",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:254:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:255:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/support/earthquake/feed.py:258:16",
    "node": "BinOp",
    "rule": "py-stdlib-datetime",
@@ -101,18 +77,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:276:52",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:272:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "core/support/earthquake/feed.py:295:32",

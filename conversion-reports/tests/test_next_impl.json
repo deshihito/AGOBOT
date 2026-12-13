@@ -2,8 +2,8 @@
  "source": "tests/test_next_impl.py",
  "from": "python",
  "to": "rust",
- "total": 2758,
- "full": 2575,
+ "total": 2760,
+ "full": 2579,
  "partial": 139,
  "unsupported": [
   {
@@ -242,18 +242,6 @@
   },
   {
    "src": "tests/test_next_impl.py:853:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:887:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_next_impl.py:888:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

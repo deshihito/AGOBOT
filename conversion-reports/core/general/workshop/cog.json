@@ -2,9 +2,9 @@
  "source": "core/general/workshop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 954,
- "full": 874,
- "partial": 28,
+ "total": 952,
+ "full": 873,
+ "partial": 29,
  "unsupported": [
   {
    "src": "core/general/workshop/cog.py:28:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, edit_panel_view, wrap_panel_view"
-  },
-  {
-   "src": "core/general/workshop/cog.py:71:26",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/workshop/cog.py:96:19",
@@ -95,12 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/cog.py:226:22",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/workshop/cog.py:229:12",
@@ -391,6 +379,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/cog.py:99:21",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/general/workshop/cog.py:121:8",

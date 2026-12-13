@@ -5958,8 +5958,16 @@ impl MiqPurificationTest {
             Some(v)
         })
         .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("miq_settings").to_string()),
+            __XlatePyVal::List(
+                (custom_values)
+                    .iter()
+                    .map(|__pyv_6| __XlatePyVal::Str((__pyv_6).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         let mut make_image_values = (GENERAL_ACTIONS
             .iter()
@@ -5973,58 +5981,68 @@ impl MiqPurificationTest {
             Some(v)
         })
         .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("miq_settings").to_string()),
+            __XlatePyVal::List(
+                (make_image_values)
+                    .iter()
+                    .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut registry = crate::core::general::action_registry::default_registry();
         {
             let __v = match &(registry.get("general:miq_help".to_string(), { None })) {
-                Some(__pyv_8) => {
-                    let __pyo_9 = (__pyv_8);
+                Some(__pyv_12) => {
+                    let __pyo_13 = (__pyv_12);
                     __XlatePyVal::Object(
-                        format!("{:?}", __pyo_9),
+                        format!("{:?}", __pyo_13),
                         "ActionSpec".to_string(),
                         vec![
                             (
                                 "id".to_string(),
-                                __XlatePyVal::Str((&__pyo_9.id).to_string()),
+                                __XlatePyVal::Str((&__pyo_13.id).to_string()),
                             ),
                             (
                                 "root".to_string(),
-                                __XlatePyVal::Str((&__pyo_9.root).to_string()),
+                                __XlatePyVal::Str((&__pyo_13.root).to_string()),
                             ),
                             (
                                 "value".to_string(),
-                                __XlatePyVal::Str((&__pyo_9.value).to_string()),
+                                __XlatePyVal::Str((&__pyo_13.value).to_string()),
                             ),
                             (
                                 "label".to_string(),
-                                __XlatePyVal::Str((&__pyo_9.label).to_string()),
+                                __XlatePyVal::Str((&__pyo_13.label).to_string()),
                             ),
                             (
                                 "genre".to_string(),
-                                __XlatePyVal::Str((&__pyo_9.genre).to_string()),
+                                __XlatePyVal::Str((&__pyo_13.genre).to_string()),
                             ),
                             (
                                 "genre_label".to_string(),
-                                __XlatePyVal::Str((&__pyo_9.genre_label).to_string()),
+                                __XlatePyVal::Str((&__pyo_13.genre_label).to_string()),
                             ),
                             (
                                 "description".to_string(),
-                                __XlatePyVal::Str((&__pyo_9.description).to_string()),
+                                __XlatePyVal::Str((&__pyo_13.description).to_string()),
                             ),
                             (
                                 "permission".to_string(),
-                                match (&__pyo_9.permission) {
-                                    Some(__pyv_10) => __XlatePyVal::Str((__pyv_10).to_string()),
+                                match (&__pyo_13.permission) {
+                                    Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
                             ),
                             (
                                 "risk".to_string(),
-                                __XlatePyVal::Str((&__pyo_9.risk).to_string()),
+                                __XlatePyVal::Str((&__pyo_13.risk).to_string()),
                             ),
                             (
                                 "executor".to_string(),
-                                __XlatePyVal::Str((&__pyo_9.executor).to_string()),
+                                __XlatePyVal::Str((&__pyo_13.executor).to_string()),
                             ),
                         ],
                         vec!["ActionSpec".to_string()],
@@ -6052,10 +6070,10 @@ impl MiqPurificationTest {
                 __XlatePyVal::Dict(
                     GENERAL_GENRE_ALIASES
                         .iter()
-                        .map(|__pyv_11| {
+                        .map(|__pyv_15| {
                             (
-                                __XlatePyVal::Str((&__pyv_11.0).to_string()),
-                                __XlatePyVal::Str((&__pyv_11.1).to_string()),
+                                __XlatePyVal::Str((&__pyv_15.0).to_string()),
+                                __XlatePyVal::Str((&__pyv_15.1).to_string()),
                             )
                         })
                         .collect(),
@@ -6075,7 +6093,7 @@ impl MiqPurificationTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("引用画像にする").to_string()),
             match &(embed.description) {
-                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
+                Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -6084,7 +6102,7 @@ impl MiqPurificationTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("@BOT miq").to_string()),
             match &(embed.description) {
-                Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
+                Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,

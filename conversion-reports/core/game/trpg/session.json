@@ -2,16 +2,10 @@
  "source": "core/game/trpg/session.py",
  "from": "python",
  "to": "rust",
- "total": 764,
- "full": 749,
- "partial": 11,
+ "total": 767,
+ "full": 750,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "core/game/trpg/session.py:108:12",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
-  },
   {
    "src": "core/game/trpg/session.py:149:24",
    "node": "MethodCall",
@@ -81,10 +75,28 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/game/trpg/session.py:95:39",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
    "src": "core/game/trpg/session.py:118:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/trpg/session.py:133:70",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/trpg/session.py:136:78",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/trpg/session.py:168:8",

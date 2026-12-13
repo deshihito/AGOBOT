@@ -6436,13 +6436,16 @@ impl FakeMember {
         }
     }
     pub fn new(user_id: i64, bot: bool) -> Self {
-        // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (tests/test_vc_auto_start.py:115:8)
+        let __chain_26 = "ユーザー";
+        let __chain_27 = __chain_26.clone();
+        self.name = __chain_27;
+        self.display_name = __chain_26;
         Self {
             id: user_id,
             bot,
             voice: (),
-            name: String::new(),
             display_name: String::new(),
+            name: String::new(),
         }
     }
 }
@@ -7069,14 +7072,14 @@ impl RunnerTest {
             __XlatePyVal::List(
                 (self.guild.text_channel.sent)
                     .iter()
-                    .map(|__pyv_29| {
+                    .map(|__pyv_31| {
                         __XlatePyVal::Dict(
-                            (__pyv_29)
+                            (__pyv_31)
                                 .iter()
-                                .map(|(__pyk_30, __pyv_31)| {
+                                .map(|(__pyk_32, __pyv_33)| {
                                     (
-                                        __XlatePyVal::Str((__pyk_30).to_string()),
-                                        __xlate_py_from_json((__pyv_31)),
+                                        __XlatePyVal::Str((__pyk_32).to_string()),
+                                        __xlate_py_from_json((__pyv_33)),
                                     )
                                 })
                                 .collect(),
@@ -7121,7 +7124,7 @@ impl RunnerTest {
             __XlatePyVal::List(
                 (self.guild.text_channel.plain_contents)
                     .iter()
-                    .map(|__pyv_33| __xlate_py_from_json((__pyv_33)))
+                    .map(|__pyv_35| __xlate_py_from_json((__pyv_35)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7239,7 +7242,7 @@ impl RunnerTest {
             __XlatePyVal::List(
                 (self.global_cog.calls)
                     .iter()
-                    .map(|__pyv_35| __xlate_py_from_json((__pyv_35)))
+                    .map(|__pyv_37| __xlate_py_from_json((__pyv_37)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7267,7 +7270,7 @@ impl RunnerTest {
             __XlatePyVal::List(
                 (self.global_cog.calls)
                     .iter()
-                    .map(|__pyv_37| __xlate_py_from_json((__pyv_37)))
+                    .map(|__pyv_39| __xlate_py_from_json((__pyv_39)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![

@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_room_themes.py",
  "from": "python",
  "to": "rust",
- "total": 983,
- "full": 909,
- "partial": 60,
+ "total": 990,
+ "full": 914,
+ "partial": 61,
  "unsupported": [
   {
    "src": "tests/test_gvc_room_themes.py:84:8",
@@ -79,10 +79,16 @@
    "reason": "project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:344:23",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
+   "src": "tests/test_gvc_room_themes.py:344:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:344:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
    "src": "tests/test_gvc_room_themes.py:345:8",
@@ -241,6 +247,12 @@
    "node": "Call",
    "rule": "py-stdlib-tempfile",
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:344:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_gvc_room_themes.py:347:49",

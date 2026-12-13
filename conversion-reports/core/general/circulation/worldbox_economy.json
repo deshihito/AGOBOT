@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 602,
- "full": 573,
- "partial": 27,
+ "full": 569,
+ "partial": 31,
  "unsupported": [
   {
    "src": "core/general/circulation/worldbox_economy.py:261:0",
@@ -67,6 +67,30 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:88:30",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:90:31",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:92:37",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:93:39",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/general/circulation/worldbox_economy.py:100:0",

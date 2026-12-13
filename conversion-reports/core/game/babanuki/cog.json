@@ -2,9 +2,9 @@
  "source": "core/game/babanuki/cog.py",
  "from": "python",
  "to": "rust",
- "total": 351,
- "full": 304,
- "partial": 18,
+ "total": 358,
+ "full": 309,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/game/babanuki/cog.py:22:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
-  },
-  {
-   "src": "core/game/babanuki/cog.py:47:11",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
   },
   {
    "src": "core/game/babanuki/cog.py:60:0",
@@ -225,6 +219,12 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/game/babanuki/cog.py:47:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "core/game/babanuki/cog.py:55:0",
    "node": "Function",
    "rule": "return-type-inference",
@@ -247,6 +247,18 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:123:24",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:123:25",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/babanuki/cog.py:161:8",

@@ -7967,7 +7967,7 @@ impl StoreSnapshotsTest {
             self.__base.long_message,
             None,
         );
-        // UNIMPLEMENTED: statement Delete is not supported in v1 (tests/test_server_ranking.py:217:12)
+        drop(today_key);
         __td_39.exit();
     }
 }

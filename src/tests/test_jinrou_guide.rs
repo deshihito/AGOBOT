@@ -9111,9 +9111,31 @@ impl PhaseButtonTest {
         let mut real = asyncio.sleep;
         jinrou.asyncio.sleep = __XlateMock::new("AsyncMock");
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_jinrou_guide.py:158:8)
-        let mut labels =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut labels = {
+            let mut __out: Vec<_> = Vec::new();
+            for k in sent.iter() {
+                if (*k).get("view") {
+                    for i in (*k)["view"].walk_children().into_iter() {
+                        __out.push(getattr(i, "label", ()));
+                    }
+                }
+            }
+            __out
+        };
+        __xlate_assert_in(
+            __XlatePyVal::Str(("？").to_string()),
+            __XlatePyVal::List(
+                (labels)
+                    .iter()
+                    .map(|__pyv_35| {
+                        let _ = (__pyv_35);
+                        __XlatePyVal::Null
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut night = crate::core::game::jinrou::views::NightActionView::new(game);
         night.add_help_button(
             crate::core::game::jinrou::jinrou_guide::PhaseHelpButton::new(

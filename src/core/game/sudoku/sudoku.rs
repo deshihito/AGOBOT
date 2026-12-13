@@ -1440,9 +1440,16 @@ pub fn generate(rng: __XlateRandom, difficulty: String) -> (Vec<Vec<i64>>, Vec<V
         .iter()
         .map(|row| __xlate_slice_vec(&(*row), None, None, None))
         .collect::<Vec<_>>();
-    let mut cells =
-        todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
-    rng.shuffle(cells);
+    let mut cells = {
+        let mut __out: Vec<_> = Vec::new();
+        for r in (0..SIZE).collect::<Vec<i64>>().iter() {
+            for c in (0..SIZE).collect::<Vec<i64>>().iter() {
+                __out.push(((*r), (*c)));
+            }
+        }
+        __out
+    };
+    rng.shuffle(&mut cells);
     let mut removed = 0;
     for (r, c) in cells {
         if removed >= target {

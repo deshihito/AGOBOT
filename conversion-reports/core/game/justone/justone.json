@@ -2,17 +2,10 @@
  "source": "core/game/justone/justone.py",
  "from": "python",
  "to": "rust",
- "total": 368,
- "full": 357,
- "partial": 10,
- "unsupported": [
-  {
-   "src": "core/game/justone/justone.py:49:14",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  }
- ],
+ "total": 381,
+ "full": 369,
+ "partial": 12,
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "core/game/justone/justone.py:11:0",
@@ -43,6 +36,18 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "core/game/justone/justone.py:49:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/justone/justone.py:49:37",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "core/game/justone/justone.py:54:0",

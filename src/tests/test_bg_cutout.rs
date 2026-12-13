@@ -7342,14 +7342,31 @@ impl PostPlanTest {
             .collect(),
         );
         let (mut posts, mut discards) = bgcut_result_post_plan(&(records), _NOW);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (posts
+                    .iter()
+                    .filter_map(|__comp_item| {
+                        let (k, _r) = __comp_item.clone();
+                        Some(k)
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_48| __XlatePyVal::Str((__pyv_48).to_string()))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("a").to_string()),
+                __XlatePyVal::Str(("b").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (discards)
                     .iter()
-                    .map(|__pyv_48| __XlatePyVal::Str((__pyv_48).to_string()))
+                    .map(|__pyv_50| __XlatePyVal::Str((__pyv_50).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7360,14 +7377,28 @@ impl PostPlanTest {
     pub fn test_expired_and_malformed_records_are_discarded(&mut self) {
         let mut records = serde_json::Value::Object(vec![(("old").to_string(), (_record(HashMap::from([("created_at".to_string(), serde_json::to_value(&(_NOW - crate::core::general::bg_cutout::__data_BG_CUTOUT_RESULT_TTL_SECONDS() - 1.0)).unwrap())]))).clone()), (("bad").to_string(), (_record(HashMap::from([("data_b64".to_string(), serde_json::Value::String(("").to_string()))]))).clone()), (("done").to_string(), (_record(HashMap::from([("status".to_string(), serde_json::Value::String(("posted").to_string()))]))).clone()), (("junk").to_string(), serde_json::to_value(&("not-a-dict")).unwrap()), (("ok").to_string(), (_record(HashMap::new())).clone())].into_iter().collect());
         let (mut posts, mut discards) = bgcut_result_post_plan(&(records), _NOW);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (posts
+                    .iter()
+                    .filter_map(|__comp_item| {
+                        let (k, _r) = __comp_item.clone();
+                        Some(k)
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_52| __XlatePyVal::Str((__pyv_52).to_string()))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("ok").to_string())]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_sorted_of(__XlatePyVal::List(
                 (discards)
                     .iter()
-                    .map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string()))
+                    .map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string()))
                     .collect(),
             )),
             __XlatePyVal::List(vec![
@@ -7545,22 +7576,22 @@ impl PollerTest {
                 vec![__XlatePyVal::List(
                     (self.channel.sent)
                         .iter()
-                        .map(|__pyv_62| {
-                            let __pyt_63 = (__pyv_62);
+                        .map(|__pyv_66| {
+                            let __pyt_67 = (__pyv_66);
                             __XlatePyVal::Tuple(vec![
                                 __XlatePyVal::List(
-                                    (&__pyt_63.0)
+                                    (&__pyt_67.0)
                                         .iter()
-                                        .map(|__pyv_64| __xlate_py_from_json((__pyv_64)))
+                                        .map(|__pyv_68| __xlate_py_from_json((__pyv_68)))
                                         .collect(),
                                 ),
                                 __XlatePyVal::Dict(
-                                    (&__pyt_63.1)
+                                    (&__pyt_67.1)
                                         .iter()
-                                        .map(|(__pyk_65, __pyv_66)| {
+                                        .map(|(__pyk_69, __pyv_70)| {
                                             (
-                                                __XlatePyVal::Str((__pyk_65).to_string()),
-                                                __xlate_py_from_json((__pyv_66)),
+                                                __XlatePyVal::Str((__pyk_69).to_string()),
+                                                __xlate_py_from_json((__pyv_70)),
                                             )
                                         })
                                         .collect(),
@@ -7625,7 +7656,7 @@ impl PollerTest {
             __XlatePyVal::List(
                 (kv.deleted)
                     .iter()
-                    .map(|__pyv_68| __xlate_py_from_json((__pyv_68)))
+                    .map(|__pyv_72| __xlate_py_from_json((__pyv_72)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("job1").to_string())]),
@@ -7634,7 +7665,7 @@ impl PollerTest {
         );
         __xlate_assert_eq(
             match &(kv.records) {
-                Some(__pyv_70) => __xlate_py_from_json((__pyv_70)),
+                Some(__pyv_74) => __xlate_py_from_json((__pyv_74)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Dict(vec![]),
@@ -7660,22 +7691,22 @@ impl PollerTest {
             __XlatePyVal::List(
                 (self.channel.sent)
                     .iter()
-                    .map(|__pyv_76| {
-                        let __pyt_77 = (__pyv_76);
+                    .map(|__pyv_80| {
+                        let __pyt_81 = (__pyv_80);
                         __XlatePyVal::Tuple(vec![
                             __XlatePyVal::List(
-                                (&__pyt_77.0)
+                                (&__pyt_81.0)
                                     .iter()
-                                    .map(|__pyv_78| __xlate_py_from_json((__pyv_78)))
+                                    .map(|__pyv_82| __xlate_py_from_json((__pyv_82)))
                                     .collect(),
                             ),
                             __XlatePyVal::Dict(
-                                (&__pyt_77.1)
+                                (&__pyt_81.1)
                                     .iter()
-                                    .map(|(__pyk_79, __pyv_80)| {
+                                    .map(|(__pyk_83, __pyv_84)| {
                                         (
-                                            __XlatePyVal::Str((__pyk_79).to_string()),
-                                            __xlate_py_from_json((__pyv_80)),
+                                            __XlatePyVal::Str((__pyk_83).to_string()),
+                                            __xlate_py_from_json((__pyv_84)),
                                         )
                                     })
                                     .collect(),
@@ -7692,7 +7723,7 @@ impl PollerTest {
             __XlatePyVal::List(
                 (kv.deleted)
                     .iter()
-                    .map(|__pyv_82| __xlate_py_from_json((__pyv_82)))
+                    .map(|__pyv_86| __xlate_py_from_json((__pyv_86)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("job1").to_string())]),
@@ -7715,7 +7746,7 @@ impl PollerTest {
             __XlatePyVal::List(
                 (kv.deleted)
                     .iter()
-                    .map(|__pyv_84| __xlate_py_from_json((__pyv_84)))
+                    .map(|__pyv_88| __xlate_py_from_json((__pyv_88)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7725,7 +7756,7 @@ impl PollerTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("job1").to_string()),
             match &(kv.records) {
-                Some(__pyv_86) => __xlate_py_from_json((__pyv_86)),
+                Some(__pyv_90) => __xlate_py_from_json((__pyv_90)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -7793,22 +7824,41 @@ impl RegistryTest {
             Some(v)
         })
         .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut labels = dict(
-            (GENERAL_ACTIONS
-                .iter()
-                .find(|(__k, _)| *__k == "make_image")
-                .map(|(_, __v)| *__v)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image"))))
-            .iter()
-            .cloned()
-            .filter_map(|__comp_item| {
-                let (label, v) = __comp_item.clone();
-                Some((v.to_string(), label.to_string()))
-            }),
+        __xlate_assert_in(
+            __XlatePyVal::Str(("bg_cutout").to_string()),
+            __XlatePyVal::List(
+                (values)
+                    .iter()
+                    .map(|__pyv_92| __XlatePyVal::Str((__pyv_92).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut labels = (GENERAL_ACTIONS
+            .iter()
+            .find(|(__k, _)| *__k == "make_image")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image"))))
+        .iter()
+        .cloned()
+        .filter_map(|__comp_item| {
+            let (label, v) = __comp_item.clone();
+            Some((v.to_string(), label.to_string()))
+        })
+        .into_iter()
+        .collect::<std::collections::HashMap<_, _>>();
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (labels
+                    .get("bg_cutout")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bg_cutout")))
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("背景透過・絵文字/スタンプ化").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_registry_spec_is_ai_blocked(&mut self) {
@@ -7817,54 +7867,54 @@ impl RegistryTest {
         let mut spec = registry.get("general:bg_cutout".to_string(), { None });
         {
             let __v = match &(spec) {
-                Some(__pyv_90) => {
-                    let __pyo_91 = (__pyv_90);
+                Some(__pyv_96) => {
+                    let __pyo_97 = (__pyv_96);
                     __XlatePyVal::Object(
-                        format!("{:?}", __pyo_91),
+                        format!("{:?}", __pyo_97),
                         "ActionSpec".to_string(),
                         vec![
                             (
                                 "id".to_string(),
-                                __XlatePyVal::Str((&__pyo_91.id).to_string()),
+                                __XlatePyVal::Str((&__pyo_97.id).to_string()),
                             ),
                             (
                                 "root".to_string(),
-                                __XlatePyVal::Str((&__pyo_91.root).to_string()),
+                                __XlatePyVal::Str((&__pyo_97.root).to_string()),
                             ),
                             (
                                 "value".to_string(),
-                                __XlatePyVal::Str((&__pyo_91.value).to_string()),
+                                __XlatePyVal::Str((&__pyo_97.value).to_string()),
                             ),
                             (
                                 "label".to_string(),
-                                __XlatePyVal::Str((&__pyo_91.label).to_string()),
+                                __XlatePyVal::Str((&__pyo_97.label).to_string()),
                             ),
                             (
                                 "genre".to_string(),
-                                __XlatePyVal::Str((&__pyo_91.genre).to_string()),
+                                __XlatePyVal::Str((&__pyo_97.genre).to_string()),
                             ),
                             (
                                 "genre_label".to_string(),
-                                __XlatePyVal::Str((&__pyo_91.genre_label).to_string()),
+                                __XlatePyVal::Str((&__pyo_97.genre_label).to_string()),
                             ),
                             (
                                 "description".to_string(),
-                                __XlatePyVal::Str((&__pyo_91.description).to_string()),
+                                __XlatePyVal::Str((&__pyo_97.description).to_string()),
                             ),
                             (
                                 "permission".to_string(),
-                                match (&__pyo_91.permission) {
-                                    Some(__pyv_92) => __XlatePyVal::Str((__pyv_92).to_string()),
+                                match (&__pyo_97.permission) {
+                                    Some(__pyv_98) => __XlatePyVal::Str((__pyv_98).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
                             ),
                             (
                                 "risk".to_string(),
-                                __XlatePyVal::Str((&__pyo_91.risk).to_string()),
+                                __XlatePyVal::Str((&__pyo_97.risk).to_string()),
                             ),
                             (
                                 "executor".to_string(),
-                                __XlatePyVal::Str((&__pyo_91.executor).to_string()),
+                                __XlatePyVal::Str((&__pyo_97.executor).to_string()),
                             ),
                         ],
                         vec!["ActionSpec".to_string()],
@@ -7891,7 +7941,7 @@ impl RegistryTest {
             __XlatePyVal::Set(
                 (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
                     .iter()
-                    .map(|__pyv_94| __XlatePyVal::Str((__pyv_94).to_string()))
+                    .map(|__pyv_100| __XlatePyVal::Str((__pyv_100).to_string()))
                     .collect(),
             ),
             self.__base.long_message,

@@ -5858,8 +5858,15 @@ impl WireCutGameTest {
     }
     pub fn test_tile_composition(&mut self) {
         let mut game = WireCutGame::new(vec![1, 2, 3], (), (), 4);
-        let mut all_tiles =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+        let mut all_tiles = {
+            let mut __out: Vec<_> = Vec::new();
+            for rack in game.racks.values().cloned().collect::<Vec<_>>().iter() {
+                for t in (*rack).iter() {
+                    __out.push((*t));
+                }
+            }
+            __out
+        };
         let mut counts = Counter(all_tiles);
         for n in 1..13 {
             __xlate_assert_eq(
@@ -5888,7 +5895,15 @@ impl WireCutGameTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((all_tiles).len() as i64) as i128),
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::List(
+                    (all_tiles)
+                        .iter()
+                        .map(|__pyv_2| __XlatePyVal::Int((*(__pyv_2)) as i128))
+                        .collect(),
+                )],
+            ),
             __XlatePyVal::Int((51) as i128),
             self.__base.long_message,
             None,
@@ -5906,13 +5921,13 @@ impl WireCutGameTest {
                 __XlatePyVal::List(
                     (numbers)
                         .iter()
-                        .map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128))
+                        .map(|__pyv_4| __XlatePyVal::Int((*(__pyv_4)) as i128))
                         .collect(),
                 ),
                 __xlate_py_sorted_of(__XlatePyVal::List(
                     (numbers)
                         .iter()
-                        .map(|__pyv_4| __XlatePyVal::Int((*(__pyv_4)) as i128))
+                        .map(|__pyv_7| __XlatePyVal::Int((*(__pyv_7)) as i128))
                         .collect(),
                 )),
                 self.__base.long_message,
@@ -5956,7 +5971,8 @@ impl WireCutGameTest {
                     None
                 }
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut hit_num = __xlate_index(&game.rack(target), hit_pos as i64);
@@ -5964,7 +5980,7 @@ impl WireCutGameTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                    Some(__pyv_10) => __xlate_py_from_json((__pyv_10)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("result").to_string()),
@@ -5996,7 +6012,8 @@ impl WireCutGameTest {
                     None
                 }
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut real = __xlate_index(&game.rack(target2), pos2 as i64);
@@ -6013,7 +6030,7 @@ impl WireCutGameTest {
         let mut result2 = game.declare(actor2, target2, pos2, wrong);
         {
             let __v = match &(result2) {
-                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
+                Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -6027,7 +6044,7 @@ impl WireCutGameTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(result2) {
-                    Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
+                    Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("result").to_string()),
@@ -6078,12 +6095,13 @@ impl WireCutGameTest {
                     None
                 }
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         {
             let __v = match &(game.declare(actor, target, pos, 1)) {
-                Some(__pyv_14) => __xlate_py_from_json((__pyv_14)),
+                Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6119,7 +6137,7 @@ impl WireCutGameTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
+                    Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("result").to_string()),
@@ -6146,7 +6164,7 @@ impl WireCutGameTest {
         let mut result = game.use_info(actor, target, 0);
         {
             let __v = match &(result) {
-                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
+                Some(__pyv_22) => __xlate_py_from_json((__pyv_22)),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -6160,7 +6178,7 @@ impl WireCutGameTest {
         __xlate_assert_in(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_22) => __xlate_py_from_json((__pyv_22)),
+                    Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("parity").to_string()),
@@ -6191,7 +6209,7 @@ impl WireCutGameTest {
                 __XlatePyVal::List(
                     (marks)
                         .iter()
-                        .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
+                        .map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string()))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -6256,7 +6274,8 @@ impl WireCutGameTest {
                     None
                 }
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut wrong = (1..13)
@@ -6279,7 +6298,7 @@ impl WireCutGameTest {
                     vec![__XlatePyVal::List(
                         (game.rack(uid))
                             .iter()
-                            .map(|__pyv_28| __XlatePyVal::Int((*(__pyv_28)) as i128))
+                            .map(|__pyv_31| __XlatePyVal::Int((*(__pyv_31)) as i128))
                             .collect(),
                     )],
                 ),
@@ -6358,7 +6377,7 @@ impl WireCutGameTest {
                         __xlate_assert_eq(
                             __xlate_py_subscript(
                                 match &(game.declare(actor, target, i, t)) {
-                                    Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
+                                    Some(__pyv_34) => __xlate_py_from_json((__pyv_34)),
                                     None => __XlatePyVal::Null,
                                 },
                                 __XlatePyVal::Str(("result").to_string()),

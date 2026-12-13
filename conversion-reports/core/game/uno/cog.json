@@ -2,9 +2,9 @@
  "source": "core/game/uno/cog.py",
  "from": "python",
  "to": "rust",
- "total": 583,
- "full": 525,
- "partial": 23,
+ "total": 586,
+ "full": 526,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/game/uno/cog.py:2:0",
@@ -199,12 +199,6 @@
    "reason": "method `delete` has no rule"
   },
   {
-   "src": "core/game/uno/cog.py:931:12",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
-  },
-  {
    "src": "core/game/uno/cog.py:934:14",
    "node": "Call",
    "rule": null,
@@ -306,7 +300,19 @@
    "src": "core/game/uno/cog.py:127:4",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type of `next_turn_idx` inferred as `Option<Value>`"
+   "reason": "return type of `next_turn_idx` inferred as `Value`"
+  },
+  {
+   "src": "core/game/uno/cog.py:130:15",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/uno/cog.py:130:16",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/uno/cog.py:169:0",
@@ -355,6 +361,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/uno/cog.py:931:12",
+   "node": "Delete",
+   "rule": "py-delete",
+   "reason": "deletion from a dynamic Value (object/array only)"
   }
  ],
  "llm_filled": 0,

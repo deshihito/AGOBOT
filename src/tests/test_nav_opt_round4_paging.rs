@@ -11,6 +11,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -8278,19 +8280,58 @@ impl EconomyGenreSplitTest {
         );
     }
     pub fn test_split_preserves_all_actions_exactly_once(&mut self) {
-        let mut values =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut values = {
+            let mut __out: Vec<_> = Vec::new();
+            for genre in {
+                let __t = (_ECONOMY_GENRES);
+                vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+            } {
+                for __comp_item in (GENERAL_ACTIONS
+                    .iter()
+                    .find(|(__k, _)| *__k == genre)
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", genre))))
+                .iter()
+                .cloned()
+                {
+                    let (_label, value) = __comp_item.clone();
+                    __out.push(value.to_string());
+                }
+            }
+            __out
+        };
+        __xlate_assert_eq(
+            __xlate_py_set_of(__XlatePyVal::List(
+                (values)
+                    .iter()
+                    .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                    .collect(),
+            )),
+            __XlatePyVal::Set(
+                (__data__OLD_MONEY_VALUES())
+                    .iter()
+                    .map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((values).len() as i64) as i128),
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::List(
+                    (values)
+                        .iter()
+                        .map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string()))
+                        .collect(),
+                )],
+            ),
             __xlate_py_builtin(
                 "len",
                 vec![__XlatePyVal::Set(
                     (__data__OLD_MONEY_VALUES())
                         .iter()
-                        .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                        .map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string()))
                         .collect(),
                 )],
             ),
@@ -8301,7 +8342,21 @@ impl EconomyGenreSplitTest {
     pub fn test_all_genres_fit_single_page(&mut self) {
         for (genre, actions) in GENERAL_ACTIONS.iter() {
             __xlate_assert_cmp(
-                __XlatePyVal::Int(((actions).len() as i64) as i128),
+                __xlate_py_builtin(
+                    "len",
+                    vec![__XlatePyVal::List(
+                        (actions)
+                            .iter()
+                            .map(|__pyv_42| {
+                                let __pyt_43 = (__pyv_42);
+                                __XlatePyVal::Tuple(vec![
+                                    __XlatePyVal::Str((&__pyt_43.0).to_string()),
+                                    __XlatePyVal::Str((&__pyt_43.1).to_string()),
+                                ])
+                            })
+                            .collect(),
+                    )],
+                ),
                 __XlatePyVal::Int((25) as i128),
                 "less_equal",
                 self.__base.long_message,
@@ -8311,9 +8366,9 @@ impl EconomyGenreSplitTest {
                 __xlate_py_builtin(
                     "len",
                     vec![__XlatePyVal::List(
-                        (general_action_pages(genre, false))
+                        (general_action_pages(genre.to_string(), false))
                             .iter()
-                            .map(|__pyv_32| __xlate_py_from_json((__pyv_32)))
+                            .map(|__pyv_46| __xlate_py_from_json((__pyv_46)))
                             .collect(),
                     )],
                 ),
@@ -8342,8 +8397,8 @@ impl EconomyGenreSplitTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_35| match (__pyv_35) {
-                        Some(__pyv_36) => __XlatePyVal::Str((__pyv_36).to_string()),
+                    .map(|__pyv_49| match (__pyv_49) {
+                        Some(__pyv_50) => __XlatePyVal::Str((__pyv_50).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -8356,8 +8411,8 @@ impl EconomyGenreSplitTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_39| match (__pyv_39) {
-                        Some(__pyv_40) => __XlatePyVal::Str((__pyv_40).to_string()),
+                    .map(|__pyv_53| match (__pyv_53) {
+                        Some(__pyv_54) => __XlatePyVal::Str((__pyv_54).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -8370,8 +8425,8 @@ impl EconomyGenreSplitTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_43| match (__pyv_43) {
-                        Some(__pyv_44) => __XlatePyVal::Str((__pyv_44).to_string()),
+                    .map(|__pyv_57| match (__pyv_57) {
+                        Some(__pyv_58) => __XlatePyVal::Str((__pyv_58).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -8525,7 +8580,7 @@ impl PagingMachineryTest {
             __XlatePyVal::List(
                 (pages.iter().map(|p| __len(&(*p))).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_46| __XlatePyVal::Int((*(__pyv_46)) as i128))
+                    .map(|__pyv_60| __XlatePyVal::Int((*(__pyv_60)) as i128))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -8535,8 +8590,30 @@ impl PagingMachineryTest {
             self.__base.long_message,
             None,
         );
-        let mut flat =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+        let mut flat = {
+            let mut __out: Vec<_> = Vec::new();
+            for page in pages.iter() {
+                for __comp_item in {
+                    let __v = (*page);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                } {
+                    let (_label, value) = __comp_item.clone();
+                    __out.push((value).clone());
+                }
+            }
+            __out
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -8552,7 +8629,7 @@ impl PagingMachineryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("1/2").to_string()),
             match &(select.clone().get_placeholder()) {
-                Some(__pyv_48) => __XlatePyVal::Str((__pyv_48).to_string()),
+                Some(__pyv_62) => __XlatePyVal::Str((__pyv_62).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -8570,7 +8647,7 @@ impl PagingMachineryTest {
                     .map(|o| ((*o).value).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_50| __XlatePyVal::Str((__pyv_50).to_string()))
+                .map(|__pyv_64| __XlatePyVal::Str((__pyv_64).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(
@@ -8580,7 +8657,7 @@ impl PagingMachineryTest {
                     .map(|i| format!("v{}", (*i)))
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_52| __XlatePyVal::Str((__pyv_52).to_string()))
+                .map(|__pyv_66| __XlatePyVal::Str((__pyv_66).to_string()))
                 .collect(),
             ),
             self.__base.long_message,
@@ -8589,7 +8666,7 @@ impl PagingMachineryTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("2/2").to_string()),
             match &(select.clone().get_placeholder()) {
-                Some(__pyv_54) => __XlatePyVal::Str((__pyv_54).to_string()),
+                Some(__pyv_68) => __XlatePyVal::Str((__pyv_68).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -8637,7 +8714,7 @@ impl PagingMachineryTest {
                 .clone()
                 .get_label())
             {
-                Some(__pyv_56) => __XlatePyVal::Str((__pyv_56).to_string()),
+                Some(__pyv_70) => __XlatePyVal::Str((__pyv_70).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("1 / 2ページ").to_string()),

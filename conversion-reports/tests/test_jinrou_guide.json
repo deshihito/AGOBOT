@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_guide.py",
  "from": "python",
  "to": "rust",
- "total": 637,
- "full": 557,
- "partial": 47,
+ "total": 655,
+ "full": 572,
+ "partial": 48,
  "unsupported": [
   {
    "src": "tests/test_jinrou_guide.py:20:0",
@@ -121,16 +121,28 @@
    "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
   },
   {
-   "src": "tests/test_jinrou_guide.py:162:17",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
+   "src": "tests/test_jinrou_guide.py:162:61",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "tests/test_jinrou_guide.py:163:8",
+   "src": "tests/test_jinrou_guide.py:162:84",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:162:84",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:162:18",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_jinrou_guide.py:166:42",
@@ -373,6 +385,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:162:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_jinrou_guide.py:166:24",

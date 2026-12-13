@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 1013,
- "full": 966,
+ "full": 967,
  "partial": 34,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_server_ranking.py:217:12",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
   },
   {
    "src": "tests/test_server_ranking.py:298:8",

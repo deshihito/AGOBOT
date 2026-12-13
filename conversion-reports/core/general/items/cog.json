@@ -2,7 +2,7 @@
  "source": "core/general/items/cog.py",
  "from": "python",
  "to": "rust",
- "total": 736,
+ "total": 731,
  "full": 672,
  "partial": 22,
  "unsupported": [
@@ -23,24 +23,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_item_name` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/items/cog.py:110:14",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/general/items/cog.py:114:36",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/general/items/cog.py:117:36",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/items/cog.py:170:0",
@@ -67,12 +49,6 @@
    "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/items/cog.py:248:22",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
    "src": "core/general/items/cog.py:250:20",
    "node": "MethodCall",
    "rule": null,
@@ -83,12 +59,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/general/items/cog.py:253:21",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/items/cog.py:255:25",

@@ -6447,7 +6447,7 @@ pub struct TextLinkTestCase {
     pub path: PathBuf,
     pub store: crate::core::vc::voice_restore::VoiceRestoreStore,
     pub saved_rooms: HashMap<String, crate::core::vc::globalvc::rooms::RoomConfig>,
-    pub saved_links: Option<Value>,
+    pub saved_links: HashMap<String, Vec<crate::core::vc::globalvc::textlink::TextLink>>,
     pub saved_c2r: HashMap<i64, String>,
 }
 impl TextLinkTestCase {
@@ -6458,7 +6458,7 @@ impl TextLinkTestCase {
             path: std::path::PathBuf::new(),
             store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
             saved_rooms: std::collections::HashMap::new(),
-            saved_links: None,
+            saved_links: std::collections::HashMap::new(),
             saved_c2r: std::collections::HashMap::new(),
         }
     }
@@ -6469,7 +6469,7 @@ impl TextLinkTestCase {
             path: std::path::PathBuf::new(),
             store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
             saved_rooms: std::collections::HashMap::new(),
-            saved_links: None,
+            saved_links: std::collections::HashMap::new(),
             saved_c2r: std::collections::HashMap::new(),
         };
         __this
@@ -6520,24 +6520,19 @@ impl TextLinkTestCase {
             .unwrap()
             .clone()
             .clone();
-        self.saved_links = Some(
-            serde_json::to_value(
-                &(crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
-                    .lock()
-                    .unwrap()
-                    .clone()
-                    .iter()
-                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .filter_map(|__comp_item| {
-                        let (k, v) = __comp_item.clone();
-                        Some((k, v.iter().cloned().collect::<Vec<_>>()))
-                    })
-                    .collect::<std::collections::HashMap<_, _>>()),
-            )
-            .unwrap(),
-        );
+        self.saved_links = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+            .lock()
+            .unwrap()
+            .clone()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (k, v) = __comp_item.clone();
+                Some((k, v.iter().cloned().collect::<Vec<_>>()))
+            })
+            .collect::<std::collections::HashMap<_, _>>();
         self.saved_c2r = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
             .lock()
             .unwrap()
@@ -6582,11 +6577,13 @@ impl TextLinkTestCase {
                 .unwrap();
             __g.clear()
         };
-        crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
-            .lock()
-            .unwrap()
-            .clone()
-            .extend(self.saved_links);
+        {
+            let __ga0 = self.saved_links;
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
         {
             let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
                 .lock()
@@ -6665,7 +6662,7 @@ pub struct TextLinkPersistTest {
     pub path: PathBuf,
     pub store: crate::core::vc::voice_restore::VoiceRestoreStore,
     pub saved_rooms: HashMap<String, crate::core::vc::globalvc::rooms::RoomConfig>,
-    pub saved_links: Option<Value>,
+    pub saved_links: HashMap<String, Vec<crate::core::vc::globalvc::textlink::TextLink>>,
     pub saved_c2r: HashMap<i64, String>,
 }
 impl TextLinkPersistTest {
@@ -6676,7 +6673,7 @@ impl TextLinkPersistTest {
             path: std::path::PathBuf::new(),
             store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
             saved_rooms: std::collections::HashMap::new(),
-            saved_links: None,
+            saved_links: std::collections::HashMap::new(),
             saved_c2r: std::collections::HashMap::new(),
         }
     }
@@ -6687,7 +6684,7 @@ impl TextLinkPersistTest {
             path: std::path::PathBuf::new(),
             store: crate::core::vc::voice_restore::VoiceRestoreStore::__xlate_placeholder(),
             saved_rooms: std::collections::HashMap::new(),
-            saved_links: None,
+            saved_links: std::collections::HashMap::new(),
             saved_c2r: std::collections::HashMap::new(),
         };
         __this
@@ -6814,24 +6811,19 @@ impl TextLinkPersistTest {
             .unwrap()
             .clone()
             .clone();
-        self.saved_links = Some(
-            serde_json::to_value(
-                &(crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
-                    .lock()
-                    .unwrap()
-                    .clone()
-                    .iter()
-                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .filter_map(|__comp_item| {
-                        let (k, v) = __comp_item.clone();
-                        Some((k, v.iter().cloned().collect::<Vec<_>>()))
-                    })
-                    .collect::<std::collections::HashMap<_, _>>()),
-            )
-            .unwrap(),
-        );
+        self.saved_links = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+            .lock()
+            .unwrap()
+            .clone()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (k, v) = __comp_item.clone();
+                Some((k, v.iter().cloned().collect::<Vec<_>>()))
+            })
+            .collect::<std::collections::HashMap<_, _>>();
         self.saved_c2r = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
             .lock()
             .unwrap()
@@ -6876,11 +6868,13 @@ impl TextLinkPersistTest {
                 .unwrap();
             __g.clear()
         };
-        crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
-            .lock()
-            .unwrap()
-            .clone()
-            .extend(self.saved_links);
+        {
+            let __ga0 = self.saved_links;
+            let mut __g = crate::core::vc::globalvc::textlink::__global_ROOM_TEXT_LINKS()
+                .lock()
+                .unwrap();
+            __g.extend(__ga0)
+        };
         {
             let mut __g = crate::core::vc::globalvc::textlink::__global_CHANNEL_TO_ROOM()
                 .lock()

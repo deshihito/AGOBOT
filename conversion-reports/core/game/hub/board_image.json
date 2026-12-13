@@ -2,9 +2,9 @@
  "source": "core/game/hub/board_image.py",
  "from": "python",
  "to": "rust",
- "total": 1727,
- "full": 1601,
- "partial": 48,
+ "total": 1931,
+ "full": 1794,
+ "partial": 58,
  "unsupported": [
   {
    "src": "core/game/hub/board_image.py:38:0",
@@ -337,12 +337,6 @@
    "reason": "function `_paint_hanafuda` has unannotated parameter(s): x, w, h, card_id"
   },
   {
-   "src": "core/game/hub/board_image.py:1362:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `render_hanafuda` has unannotated parameter(s): card_id"
-  },
-  {
    "src": "core/game/hub/board_image.py:1374:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -403,10 +397,22 @@
    "reason": "function `_mendou_tiles_height` has unannotated parameter(s): rows, per_row"
   },
   {
-   "src": "core/game/hub/board_image.py:1651:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `render_mendou_rows` has unannotated parameter(s): rows"
+   "src": "core/game/hub/board_image.py:1666:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1671:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1682:16",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:1715:10",
@@ -585,6 +591,18 @@
    "reason": "Python `math` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/hub/board_image.py:577:20",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:577:46",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
    "src": "core/game/hub/board_image.py:762:4",
    "node": "Call",
    "rule": "py-pil",
@@ -601,6 +619,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_HANA_MOTIFS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1362:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `render_hanafuda` inferred from same-module call sites/defaults: card_id: Option<i64>"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1370:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   },
   {
    "src": "core/game/hub/board_image.py:1420:0",
@@ -688,6 +718,42 @@
   },
   {
    "src": "core/game/hub/board_image.py:1573:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1651:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `render_mendou_rows` inferred from same-module call sites/defaults: rows: Vec<Value>"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1657:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1657:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1670:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1675:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1691:4",
    "node": "Call",
    "rule": "py-pil",
    "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"

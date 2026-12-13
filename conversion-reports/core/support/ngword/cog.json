@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 317,
- "full": 285,
- "partial": 16,
+ "full": 284,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/support/ngword/cog.py:14:0",
@@ -157,6 +157,12 @@
    "node": "Function",
    "rule": "param-type-inference",
    "reason": "parameter type(s) of `deal` inferred from same-module call sites/defaults: rng: __XlateRandom"
+  },
+  {
+   "src": "core/support/ngword/cog.py:95:70",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/support/ngword/cog.py:198:4",

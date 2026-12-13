@@ -2,8 +2,8 @@
  "source": "core/vc/transcription/speech_vad.py",
  "from": "python",
  "to": "rust",
- "total": 107,
- "full": 86,
+ "total": 110,
+ "full": 90,
  "partial": 2,
  "unsupported": [
   {
@@ -107,12 +107,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `bytes` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/transcription/speech_vad.py:37:12",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
   },
   {
    "src": "core/vc/transcription/speech_vad.py:38:23",

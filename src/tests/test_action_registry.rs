@@ -6060,10 +6060,36 @@ impl RegistryConsistencyTest {
             .iter()
             .map(|spec| ((*spec).value).clone())
             .collect::<std::collections::HashSet<_>>();
-        let mut expected =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut expected = {
+            let mut __out: std::collections::HashSet<_> = std::collections::HashSet::new();
+            for items in GENERAL_ACTIONS
+                .iter()
+                .map(|(_, __v)| *__v)
+                .collect::<Vec<_>>()
+                .iter()
+            {
+                for __comp_item in (*items).iter().cloned() {
+                    let (_label, value) = __comp_item.clone();
+                    __out.insert(value.to_string());
+                }
+            }
+            __out
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (registered)
+                    .iter()
+                    .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::Set(
+                (expected)
+                    .iter()
+                    .map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_game_registration_matches_game_order(&mut self) {
@@ -6080,7 +6106,7 @@ impl RegistryConsistencyTest {
             __XlatePyVal::Set(
                 (registered)
                     .iter()
-                    .map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string()))
+                    .map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string()))
                     .collect(),
             ),
             __xlate_py_binop(
@@ -6092,7 +6118,7 @@ impl RegistryConsistencyTest {
                         .map(|game| format!("game:{}", game))
                         .collect::<std::collections::HashSet<_>>())
                     .iter()
-                    .map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string()))
+                    .map(|__pyv_36| __XlatePyVal::Str((__pyv_36).to_string()))
                     .collect(),
                 ),
                 __XlatePyVal::Set(vec![__XlatePyVal::Str(("game:monthly_king").to_string())]),
@@ -6115,7 +6141,7 @@ impl RegistryConsistencyTest {
             __XlatePyVal::Set(
                 (vc_values)
                     .iter()
-                    .map(|__pyv_36| __XlatePyVal::Str((__pyv_36).to_string()))
+                    .map(|__pyv_38| __XlatePyVal::Str((__pyv_38).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6127,7 +6153,7 @@ impl RegistryConsistencyTest {
                 vec![__XlatePyVal::Set(
                     (vc_values)
                         .iter()
-                        .map(|__pyv_39| __XlatePyVal::Str((__pyv_39).to_string()))
+                        .map(|__pyv_41| __XlatePyVal::Str((__pyv_41).to_string()))
                         .collect(),
                 )],
             ),
@@ -6210,7 +6236,7 @@ impl ShortcutRootsGenerationTest {
                     .unwrap()
                     .clone())
                 {
-                    Some(__pyv_42) => __xlate_py_from_json((__pyv_42)),
+                    Some(__pyv_44) => __xlate_py_from_json((__pyv_44)),
                     None => __XlatePyVal::Null,
                 },
             ),
@@ -6322,8 +6348,23 @@ impl ShortcutRootsGenerationTest {
                     )
                 })
                 .collect::<std::collections::HashSet<_>>();
-        let mut expected =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+        let mut expected = {
+            let mut __out: std::collections::HashSet<_> = std::collections::HashSet::new();
+            for items in GENERAL_ACTIONS
+                .iter()
+                .map(|(_, __v)| *__v)
+                .collect::<Vec<_>>()
+                .iter()
+            {
+                for __comp_item in (*items).iter().cloned() {
+                    let (_label, value) = __comp_item.clone();
+                    if value != "shortcut_manage" && !blocked_values.contains(value) {
+                        __out.insert(value.to_string());
+                    }
+                }
+            }
+            __out
+        };
         let mut values = {
             let __v = ((ShortcutRootsGenerationTest::__classvar_roots()
                 .lock()
@@ -6397,7 +6438,7 @@ impl ShortcutRootsGenerationTest {
                         .unwrap()
                         .clone())
                     {
-                        Some(__pyv_48) => __xlate_py_from_json((__pyv_48)),
+                        Some(__pyv_50) => __xlate_py_from_json((__pyv_50)),
                         None => __XlatePyVal::Null,
                     },
                     __XlatePyVal::Str(("help").to_string()),
@@ -6492,7 +6533,7 @@ impl AICandidatesTest {
                     .unwrap()
                     .clone())
                 {
-                    Some(__pyv_50) => __xlate_py_from_json((__pyv_50)),
+                    Some(__pyv_60) => __xlate_py_from_json((__pyv_60)),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -6523,7 +6564,7 @@ impl AICandidatesTest {
                     .unwrap()
                     .clone())
                 {
-                    Some(__pyv_52) => __xlate_py_from_json((__pyv_52)),
+                    Some(__pyv_62) => __xlate_py_from_json((__pyv_62)),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -6576,7 +6617,7 @@ impl AICandidatesTest {
                     .unwrap()
                     .clone())
                 {
-                    Some(__pyv_54) => __xlate_py_from_json((__pyv_54)),
+                    Some(__pyv_64) => __xlate_py_from_json((__pyv_64)),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -6592,7 +6633,7 @@ impl AICandidatesTest {
                 .unwrap()
                 .clone())
             {
-                Some(__pyv_56) => __xlate_py_from_json((__pyv_56)),
+                Some(__pyv_66) => __xlate_py_from_json((__pyv_66)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -6605,7 +6646,7 @@ impl AICandidatesTest {
                 .unwrap()
                 .clone())
             {
-                Some(__pyv_58) => __xlate_py_from_json((__pyv_58)),
+                Some(__pyv_68) => __xlate_py_from_json((__pyv_68)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -6625,7 +6666,7 @@ impl AICandidatesTest {
                     .unwrap()
                     .clone())
                 {
-                    Some(__pyv_60) => __xlate_py_from_json((__pyv_60)),
+                    Some(__pyv_70) => __xlate_py_from_json((__pyv_70)),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -6722,13 +6763,13 @@ impl ConfirmTierTest {
             __xlate_py_set_of(__XlatePyVal::Set(
                 (crate::core::general::action_registry::__data_AI_CONFIRM_IDS())
                     .iter()
-                    .map(|__pyv_63| __XlatePyVal::Str((__pyv_63).to_string()))
+                    .map(|__pyv_73| __XlatePyVal::Str((__pyv_73).to_string()))
                     .collect(),
             )),
             __XlatePyVal::Set(
                 (ConfirmTierTest::__classvar_CONFIRM_IDS())
                     .iter()
-                    .map(|__pyv_65| __XlatePyVal::Str((__pyv_65).to_string()))
+                    .map(|__pyv_75| __XlatePyVal::Str((__pyv_75).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6738,13 +6779,13 @@ impl ConfirmTierTest {
             __xlate_py_set_of(__XlatePyVal::Set(
                 (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
                     .iter()
-                    .map(|__pyv_68| __XlatePyVal::Str((__pyv_68).to_string()))
+                    .map(|__pyv_78| __XlatePyVal::Str((__pyv_78).to_string()))
                     .collect(),
             )),
             __XlatePyVal::Set(
                 (ConfirmTierTest::__classvar_BLOCKED_IDS())
                     .iter()
-                    .map(|__pyv_70| __XlatePyVal::Str((__pyv_70).to_string()))
+                    .map(|__pyv_80| __XlatePyVal::Str((__pyv_80).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6756,13 +6797,13 @@ impl ConfirmTierTest {
                 __XlatePyVal::Set(
                     (crate::core::general::action_registry::__data_AI_CONFIRM_IDS())
                         .iter()
-                        .map(|__pyv_74| __XlatePyVal::Str((__pyv_74).to_string()))
+                        .map(|__pyv_84| __XlatePyVal::Str((__pyv_84).to_string()))
                         .collect(),
                 ),
                 __XlatePyVal::Set(
                     (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
                         .iter()
-                        .map(|__pyv_76| __XlatePyVal::Str((__pyv_76).to_string()))
+                        .map(|__pyv_86| __XlatePyVal::Str((__pyv_86).to_string()))
                         .collect(),
                 ),
             ),
@@ -6813,7 +6854,7 @@ impl ConfirmTierTest {
                     .unwrap()
                     .clone())
                 {
-                    Some(__pyv_78) => __xlate_py_from_json((__pyv_78)),
+                    Some(__pyv_88) => __xlate_py_from_json((__pyv_88)),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -6827,7 +6868,7 @@ impl ConfirmTierTest {
                             .unwrap()
                             .clone())
                         {
-                            Some(__pyv_82) => __xlate_py_from_json((__pyv_82)),
+                            Some(__pyv_92) => __xlate_py_from_json((__pyv_92)),
                             None => __XlatePyVal::Null,
                         },
                         __XlatePyVal::Str((action_id).to_string()),
@@ -6847,7 +6888,7 @@ impl ConfirmTierTest {
                     .unwrap()
                     .clone())
                 {
-                    Some(__pyv_84) => __xlate_py_from_json((__pyv_84)),
+                    Some(__pyv_94) => __xlate_py_from_json((__pyv_94)),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -7003,11 +7044,11 @@ impl SpecValidationTest {
             HashMap::new(),
         );
         registry.register(spec);
-        let __ut_res_85 = __xlate_catch(|| {
+        let __ut_res_95 = __xlate_catch(|| {
             registry.register(spec);
         });
         let _ = __xlate_check_raises(
-            __ut_res_85,
+            __ut_res_95,
             "ValueError",
             "ValueError",
             None,
@@ -7016,7 +7057,7 @@ impl SpecValidationTest {
         );
     }
     pub fn test_action_id_must_match_root_and_value(&mut self) {
-        let __ut_res_86 = __xlate_catch(|| {
+        let __ut_res_96 = __xlate_catch(|| {
             ActionSpec::new(
                 "general:wrong".to_string(),
                 "general".to_string(),
@@ -7031,7 +7072,7 @@ impl SpecValidationTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_86,
+            __ut_res_96,
             "ValueError",
             "ValueError",
             None,
@@ -7070,22 +7111,22 @@ impl SpecValidationTest {
             .into_iter()
             .collect(),
         );
-        let __ut_res_87 = __xlate_catch(|| {
+        let __ut_res_97 = __xlate_catch(|| {
             todo!("UNIMPLEMENTED: keyword arguments are not supported");
         });
         let _ = __xlate_check_raises(
-            __ut_res_87,
+            __ut_res_97,
             "ValueError",
             "ValueError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_88 = __xlate_catch(|| {
+        let __ut_res_98 = __xlate_catch(|| {
             todo!("UNIMPLEMENTED: keyword arguments are not supported");
         });
         let _ = __xlate_check_raises(
-            __ut_res_88,
+            __ut_res_98,
             "ValueError",
             "ValueError",
             None,
@@ -7094,11 +7135,11 @@ impl SpecValidationTest {
         );
     }
     pub fn test_param_choice_default_must_be_a_choice(&mut self) {
-        let __ut_res_89 = __xlate_catch(|| {
+        let __ut_res_99 = __xlate_catch(|| {
             ParamSpec::new();
         });
         let _ = __xlate_check_raises(
-            __ut_res_89,
+            __ut_res_99,
             "ValueError",
             "ValueError",
             None,
@@ -7107,11 +7148,11 @@ impl SpecValidationTest {
         );
     }
     pub fn test_param_duplicate_choices_are_an_error(&mut self) {
-        let __ut_res_90 = __xlate_catch(|| {
+        let __ut_res_100 = __xlate_catch(|| {
             ParamSpec::new();
         });
         let _ = __xlate_check_raises(
-            __ut_res_90,
+            __ut_res_100,
             "ValueError",
             "ValueError",
             None,
@@ -7120,7 +7161,7 @@ impl SpecValidationTest {
         );
     }
     pub fn test_param_range_contradiction_is_an_error(&mut self) {
-        let __ut_res_91 = __xlate_catch(|| {
+        let __ut_res_101 = __xlate_catch(|| {
             ParamSpec::new(
                 "delay".to_string(),
                 "遅延".to_string(),
@@ -7136,14 +7177,14 @@ impl SpecValidationTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_91,
+            __ut_res_101,
             "ValueError",
             "ValueError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_92 = __xlate_catch(|| {
+        let __ut_res_102 = __xlate_catch(|| {
             ParamSpec::new(
                 "delay".to_string(),
                 "遅延".to_string(),
@@ -7156,7 +7197,7 @@ impl SpecValidationTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_92,
+            __ut_res_102,
             "ValueError",
             "ValueError",
             None,
@@ -7165,7 +7206,7 @@ impl SpecValidationTest {
         );
     }
     pub fn test_param_unknown_type_is_an_error(&mut self) {
-        let __ut_res_93 = __xlate_catch(|| {
+        let __ut_res_103 = __xlate_catch(|| {
             ParamSpec::new(
                 "x".to_string(),
                 "x".to_string(),
@@ -7181,7 +7222,7 @@ impl SpecValidationTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_93,
+            __ut_res_103,
             "ValueError",
             "ValueError",
             None,

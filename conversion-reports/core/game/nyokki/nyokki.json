@@ -2,8 +2,8 @@
  "source": "core/game/nyokki/nyokki.py",
  "from": "python",
  "to": "rust",
- "total": 536,
- "full": 502,
+ "total": 535,
+ "full": 501,
  "partial": 26,
  "unsupported": [
   {

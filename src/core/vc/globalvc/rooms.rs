@@ -1008,7 +1008,7 @@ pub fn _persist_rooms() {
                 let mut store = crate::core::vc::voice_restore::get_store();
                 store.set_section(
                     "gvc_rooms".to_string(),
-                    serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         __global_ROOMS()
                             .lock()
                             .unwrap()
@@ -1022,7 +1022,7 @@ pub fn _persist_rooms() {
                                 Some((name, (_room_to_dict(room)).clone()))
                             })
                             .collect::<serde_json::Map<_, _>>(),
-                    ),
+                    )),
                 );
                 store.flush();
                 None
@@ -1283,7 +1283,12 @@ pub fn _remove_vc_from_rooms(vc: VoiceRecvClient) -> Option<String> {
                 }
             };
             if !(!(clients).is_empty()) {
-                // UNIMPLEMENTED: statement Delete is not supported in v1 (core/vc/globalvc/rooms.py:243:16)
+                {
+                    let __k = room_name;
+                    if __data_GLOBAL_ROOMS().remove(&__k).is_none() {
+                        __xlate_raise("KeyError", format!("'{}'", __k));
+                    }
+                }
             }
             return Some(room_name);
         }

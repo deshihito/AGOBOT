@@ -46,7 +46,7 @@
    "src": "tests/test_board_ai.py:28:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (dest, game, promote, source, drop_type, move) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (game, promote, move, drop_type, source, dest) escape into enclosing scope"
   },
   {
    "src": "tests/test_board_ai.py:37:19",
@@ -352,7 +352,7 @@
    "src": "tests/test_board_ai.py:304:28",
    "node": "GeneratorExp",
    "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
+   "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
   },
   {
    "src": "tests/test_board_ai.py:307:8",

@@ -2,9 +2,9 @@
  "source": "tests/test_fine_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 1821,
- "full": 1640,
- "partial": 130,
+ "total": 1836,
+ "full": 1655,
+ "partial": 131,
  "unsupported": [
   {
    "src": "tests/test_fine_fixes.py:36:0",
@@ -179,12 +179,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_fine_fixes.py:317:23",
-   "node": "SetComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
   },
   {
    "src": "tests/test_fine_fixes.py:371:12",
@@ -667,6 +661,12 @@
    "node": "Call",
    "rule": "py-stdlib-tempfile",
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_fine_fixes.py:317:23",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_fine_fixes.py:322:25",

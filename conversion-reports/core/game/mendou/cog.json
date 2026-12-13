@@ -2,15 +2,15 @@
  "source": "core/game/mendou/cog.py",
  "from": "python",
  "to": "rust",
- "total": 349,
- "full": 307,
+ "total": 339,
+ "full": 299,
  "partial": 14,
  "unsupported": [
   {
    "src": "core/game/mendou/cog.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_mendou_rows"
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
   },
   {
    "src": "core/game/mendou/cog.py:59:0",
@@ -25,22 +25,10 @@
    "reason": "method `items` has no rule"
   },
   {
-   "src": "core/game/mendou/cog.py:128:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
    "src": "core/game/mendou/cog.py:134:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/mendou/cog.py:139:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
   },
   {
    "src": "core/game/mendou/cog.py:139:32",

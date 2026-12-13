@@ -148,7 +148,7 @@
    "src": "core/support/storage.py:229:12",
    "node": "Assign",
    "rule": "py-assign-chained",
-   "reason": "chained assignment (`a = b = ...`) is unsupported"
+   "reason": "chained assignment with an unproven value type is unsupported"
   },
   {
    "src": "core/support/storage.py:232:4",

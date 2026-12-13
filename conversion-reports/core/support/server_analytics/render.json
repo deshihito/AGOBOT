@@ -2,7 +2,7 @@
  "source": "core/support/server_analytics/render.py",
  "from": "python",
  "to": "rust",
- "total": 1125,
+ "total": 1124,
  "full": 1015,
  "partial": 41,
  "unsupported": [
@@ -185,12 +185,6 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:222:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_analytics/render.py:223:4",

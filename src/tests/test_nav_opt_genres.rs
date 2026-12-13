@@ -5884,12 +5884,22 @@ impl GenreAbsorptionTest {
             Some(value)
         })
         .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("translation_settings").to_string()),
+            __XlatePyVal::List(
+                (values)
+                    .iter()
+                    .map(|__pyv_6| __XlatePyVal::Str((__pyv_6).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut total = GENERAL_ACTIONS
             .iter()
             .map(|(_, __v)| *__v)
             .collect::<Vec<_>>()
-            .into_iter()
+            .iter()
             .map(|items| ((items).len() as i64))
             .sum::<i64>();
         __xlate_assert_eq(
@@ -5904,25 +5914,6 @@ impl GenreAbsorptionTest {
         // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_nav_opt_genres.py:18:8)
         __xlate_assert_not_in(
             __XlatePyVal::Str(("language").to_string()),
-            __XlatePyVal::Dict(
-                SUPPORT_GENRES
-                    .iter()
-                    .map(|__pyv_5| {
-                        (__XlatePyVal::Str((&__pyv_5.0).to_string()), {
-                            let __pyt_6 = (&__pyv_5.1);
-                            __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_6.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_6.1).to_string()),
-                            ])
-                        })
-                    })
-                    .collect(),
-            ),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_not_in(
-            __XlatePyVal::Str(("event").to_string()),
             __XlatePyVal::Dict(
                 SUPPORT_GENRES
                     .iter()
@@ -5941,7 +5932,7 @@ impl GenreAbsorptionTest {
             None,
         );
         __xlate_assert_not_in(
-            __XlatePyVal::Str(("assist").to_string()),
+            __XlatePyVal::Str(("event").to_string()),
             __XlatePyVal::Dict(
                 SUPPORT_GENRES
                     .iter()
@@ -5951,6 +5942,25 @@ impl GenreAbsorptionTest {
                             __XlatePyVal::Tuple(vec![
                                 __XlatePyVal::Str((&__pyt_10.0).to_string()),
                                 __XlatePyVal::Str((&__pyt_10.1).to_string()),
+                            ])
+                        })
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("assist").to_string()),
+            __XlatePyVal::Dict(
+                SUPPORT_GENRES
+                    .iter()
+                    .map(|__pyv_11| {
+                        (__XlatePyVal::Str((&__pyv_11.0).to_string()), {
+                            let __pyt_12 = (&__pyv_11.1);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Str((&__pyt_12.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_12.1).to_string()),
                             ])
                         })
                     })
@@ -5989,12 +5999,12 @@ impl GenreAbsorptionTest {
             __XlatePyVal::Dict(
                 SUPPORT_GENRES
                     .iter()
-                    .map(|__pyv_11| {
-                        (__XlatePyVal::Str((&__pyv_11.0).to_string()), {
-                            let __pyt_12 = (&__pyv_11.1);
+                    .map(|__pyv_13| {
+                        (__XlatePyVal::Str((&__pyv_13.0).to_string()), {
+                            let __pyt_14 = (&__pyv_13.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_12.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_12.1).to_string()),
+                                __XlatePyVal::Str((&__pyt_14.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_14.1).to_string()),
                             ])
                         })
                     })
@@ -6024,44 +6034,6 @@ impl GenreAbsorptionTest {
                 __XlatePyVal::Dict(
                     GENERAL_GENRE_ALIASES
                         .iter()
-                        .map(|__pyv_13| {
-                            (
-                                __XlatePyVal::Str((&__pyv_13.0).to_string()),
-                                __XlatePyVal::Str((&__pyv_13.1).to_string()),
-                            )
-                        })
-                        .collect(),
-                ),
-                __XlatePyVal::Str(("translation").to_string()),
-            ),
-            __XlatePyVal::Str(("custom").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __xlate_py_subscript(
-                __XlatePyVal::Dict(
-                    SUPPORT_GENRE_ALIASES
-                        .iter()
-                        .map(|__pyv_14| {
-                            (
-                                __XlatePyVal::Str((&__pyv_14.0).to_string()),
-                                __XlatePyVal::Str((&__pyv_14.1).to_string()),
-                            )
-                        })
-                        .collect(),
-                ),
-                __XlatePyVal::Str(("language").to_string()),
-            ),
-            __XlatePyVal::Str(("automation").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __xlate_py_subscript(
-                __XlatePyVal::Dict(
-                    SUPPORT_GENRE_ALIASES
-                        .iter()
                         .map(|__pyv_15| {
                             (
                                 __XlatePyVal::Str((&__pyv_15.0).to_string()),
@@ -6070,9 +6042,9 @@ impl GenreAbsorptionTest {
                         })
                         .collect(),
                 ),
-                __XlatePyVal::Str(("event").to_string()),
+                __XlatePyVal::Str(("translation").to_string()),
             ),
-            __XlatePyVal::Str(("moderation").to_string()),
+            __XlatePyVal::Str(("custom").to_string()),
             self.__base.long_message,
             None,
         );
@@ -6089,7 +6061,7 @@ impl GenreAbsorptionTest {
                         })
                         .collect(),
                 ),
-                __XlatePyVal::Str(("assist").to_string()),
+                __XlatePyVal::Str(("language").to_string()),
             ),
             __XlatePyVal::Str(("automation").to_string()),
             self.__base.long_message,
@@ -6108,9 +6080,9 @@ impl GenreAbsorptionTest {
                         })
                         .collect(),
                 ),
-                __XlatePyVal::Str(("rta").to_string()),
+                __XlatePyVal::Str(("event").to_string()),
             ),
-            __XlatePyVal::Str(("boardnotify").to_string()),
+            __XlatePyVal::Str(("moderation").to_string()),
             self.__base.long_message,
             None,
         );
@@ -6127,9 +6099,9 @@ impl GenreAbsorptionTest {
                         })
                         .collect(),
                 ),
-                __XlatePyVal::Str(("bumprta").to_string()),
+                __XlatePyVal::Str(("assist").to_string()),
             ),
-            __XlatePyVal::Str(("boardnotify").to_string()),
+            __XlatePyVal::Str(("automation").to_string()),
             self.__base.long_message,
             None,
         );
@@ -6142,6 +6114,44 @@ impl GenreAbsorptionTest {
                             (
                                 __XlatePyVal::Str((&__pyv_19.0).to_string()),
                                 __XlatePyVal::Str((&__pyv_19.1).to_string()),
+                            )
+                        })
+                        .collect(),
+                ),
+                __XlatePyVal::Str(("rta").to_string()),
+            ),
+            __XlatePyVal::Str(("boardnotify").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __XlatePyVal::Dict(
+                    SUPPORT_GENRE_ALIASES
+                        .iter()
+                        .map(|__pyv_20| {
+                            (
+                                __XlatePyVal::Str((&__pyv_20.0).to_string()),
+                                __XlatePyVal::Str((&__pyv_20.1).to_string()),
+                            )
+                        })
+                        .collect(),
+                ),
+                __XlatePyVal::Str(("bumprta").to_string()),
+            ),
+            __XlatePyVal::Str(("boardnotify").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_subscript(
+                __XlatePyVal::Dict(
+                    SUPPORT_GENRE_ALIASES
+                        .iter()
+                        .map(|__pyv_21| {
+                            (
+                                __XlatePyVal::Str((&__pyv_21.0).to_string()),
+                                __XlatePyVal::Str((&__pyv_21.1).to_string()),
                             )
                         })
                         .collect(),

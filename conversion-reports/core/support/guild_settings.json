@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 524,
- "full": 489,
- "partial": 26,
+ "full": 488,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/support/guild_settings.py:37:24",
@@ -46,7 +46,7 @@
    "src": "core/support/guild_settings.py:121:12",
    "node": "Assign",
    "rule": "py-assign-chained",
-   "reason": "chained assignment (`a = b = ...`) is unsupported"
+   "reason": "chained assignment with an unproven value type is unsupported"
   },
   {
    "src": "core/support/guild_settings.py:122:8",
@@ -109,6 +109,12 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "core/support/guild_settings.py:52:16",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/support/guild_settings.py:81:15",

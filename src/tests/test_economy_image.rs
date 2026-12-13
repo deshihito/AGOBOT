@@ -8665,8 +8665,16 @@ impl MoneyPanelImageTest {
                 { None },
                 "".to_string(),
             );
-        let mut rows =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+        let mut rows = {
+            let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
+            for __comp_item in sections.into_iter() {
+                let (_t, rs) = __comp_item.clone();
+                for row in rs.into_iter() {
+                    __out.insert(row.label, row);
+                }
+            }
+            __out
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -9181,8 +9189,16 @@ impl LotteryImageTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut rows =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+        let mut rows = {
+            let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
+            for __comp_item in sections.into_iter() {
+                let (_t, rs) = __comp_item.clone();
+                for r in rs.into_iter() {
+                    __out.insert(r.label, r);
+                }
+            }
+            __out
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

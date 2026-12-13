@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 72,
- "full": 51,
- "partial": 8,
+ "full": 50,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/vc/voicechanger/session.py:5:0",
@@ -132,7 +132,13 @@
    "src": "core/vc/voicechanger/session.py:60:4",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type of `_resolve_buffer` inferred as `(Option<f64>, Option<f64>, Option<String>)`"
+   "reason": "return type of `_resolve_buffer` inferred as `(Option<f64>, Option<Value>, Option<String>)`"
+  },
+  {
+   "src": "core/vc/voicechanger/session.py:65:57",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   }
  ],
  "llm_filled": 0,

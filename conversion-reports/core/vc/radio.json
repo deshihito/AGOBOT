@@ -70,7 +70,7 @@
    "src": "core/vc/radio.py:133:12",
    "node": "Assign",
    "rule": "py-assign-chained",
-   "reason": "chained assignment (`a = b = ...`) is unsupported"
+   "reason": "chained assignment with an unproven value type is unsupported"
   },
   {
    "src": "core/vc/radio.py:143:4",

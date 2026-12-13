@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 335,
- "full": 274,
- "partial": 23,
+ "full": 273,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/general/wallet/cog.py:10:0",
@@ -325,6 +325,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/wallet/cog.py:73:31",
+   "node": "UnaryOp",
+   "rule": "py-unary-value",
+   "reason": "dynamic Value unary operation (JSON value model)"
   },
   {
    "src": "core/general/wallet/cog.py:140:12",

@@ -2,9 +2,9 @@
  "source": "core/game/jinrou/lifecycle.py",
  "from": "python",
  "to": "rust",
- "total": 444,
- "full": 401,
- "partial": 23,
+ "total": 448,
+ "full": 406,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/game/jinrou/lifecycle.py:7:0",
@@ -89,18 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `sample` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/lifecycle.py:258:45",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `choice` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/lifecycle.py:261:8",
-   "node": "Assign",
-   "rule": "py-assign-chained",
-   "reason": "chained assignment (`a = b = ...`) is unsupported"
   },
   {
    "src": "core/game/jinrou/lifecycle.py:274:4",
@@ -253,6 +241,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:261:8",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment targets receive clones, not aliases"
   },
   {
    "src": "core/game/jinrou/lifecycle.py:262:8",

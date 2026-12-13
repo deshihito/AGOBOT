@@ -3223,8 +3223,17 @@ impl DiceNamingTest {
             Some((value.to_string(), label))
         })
         .collect::<std::collections::HashMap<_, _>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (labels
+                    .get("dice")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "dice")))
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("ダイスベット").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_gambling_titles(&mut self) {

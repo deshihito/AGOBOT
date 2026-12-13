@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 439,
- "full": 427,
- "partial": 11,
+ "full": 424,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/game/liardice/liardice.py:91:28",
@@ -51,6 +51,12 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "core/game/liardice/liardice.py:74:28",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
    "src": "core/game/liardice/liardice.py:82:19",
    "node": "Call",
    "rule": "py-dict-method",
@@ -73,6 +79,18 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:99:30",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:99:31",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/liardice/liardice.py:124:19",

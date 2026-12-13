@@ -2,27 +2,15 @@
  "source": "core/game/highlow/highlow.py",
  "from": "python",
  "to": "rust",
- "total": 151,
- "full": 144,
- "partial": 4,
+ "total": 156,
+ "full": 150,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/game/highlow/highlow.py:22:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `card_label` has unannotated parameter(s): card"
-  },
-  {
-   "src": "core/game/highlow/highlow.py:28:11",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "core/game/highlow/highlow.py:29:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `shuffle` has no rule"
   }
  ],
  "partial_notes": [
@@ -37,6 +25,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/highlow/highlow.py:28:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/game/highlow/highlow.py:33:0",

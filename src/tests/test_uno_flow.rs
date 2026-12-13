@@ -132,6 +132,98 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -7278,11 +7370,67 @@ impl UnoFlowTest {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_uno_flow.py:138:8)
     }
     pub async fn test_many_playable_cards_fit_in_selects(&mut self) {
-        let mut many =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
-        many += vec!["Wild".to_string(), "Wild+4".to_string()];
-        let mut game = self.new_game(vec![many + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), vec!["赤の3".to_string()], vec!["青の1".to_string()]], "赤の5".to_string());
-        let mut view = crate::core::game::uno::cog::GameControlView::new(game, many + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), self.cog, "".to_string(), ());
+        let mut many = {
+            let mut __out: Vec<_> = Vec::new();
+            for c in (crate::core::game::uno::cog::COLORS).iter().cloned() {
+                for v in ((0..10)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .map(|i| format!("{}", (*i)))
+                    .collect::<Vec<_>>())
+                .iter()
+                .cloned()
+                .chain(
+                    (vec!["Skip".to_string(), "Reverse".to_string(), "+2".to_string()])
+                        .iter()
+                        .cloned(),
+                )
+                .collect::<Vec<_>>()
+                .iter()
+                {
+                    __out.push(format!("{}の{}", c, (*v)));
+                }
+            }
+            __out
+        };
+        many.extend(vec!["Wild".to_string(), "Wild+4".to_string()]);
+        let mut game = self.new_game(
+            vec![
+                (many)
+                    .iter()
+                    .cloned()
+                    .chain(
+                        (__xlate_slice_vec(&many, None, Some(10 as i64), None))
+                            .iter()
+                            .cloned(),
+                    )
+                    .collect::<Vec<_>>(),
+                vec!["赤の3".to_string()],
+                vec!["青の1".to_string()],
+            ],
+            "赤の5".to_string(),
+        );
+        let mut view = crate::core::game::uno::cog::GameControlView::new(
+            game,
+            {
+                let __src: Vec<String> = ((many)
+                    .iter()
+                    .cloned()
+                    .chain(
+                        (__xlate_slice_vec(&many, None, Some(10 as i64), None))
+                            .iter()
+                            .cloned(),
+                    )
+                    .collect::<Vec<_>>());
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            },
+            self.cog,
+            "".to_string(),
+            (),
+        );
         let mut selects = view
             .walk_children()
             .into_iter()
@@ -7313,8 +7461,15 @@ impl UnoFlowTest {
             self.__base.long_message,
             None,
         );
-        let mut values =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+        let mut values = {
+            let mut __out: Vec<_> = Vec::new();
+            for s in selects.into_iter() {
+                for o in s.options.into_iter() {
+                    __out.push(o.value);
+                }
+            }
+            __out
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

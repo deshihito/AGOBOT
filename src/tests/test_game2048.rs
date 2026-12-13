@@ -6669,10 +6669,7 @@ impl MoveTest {
             self.__base.long_message,
             None,
         );
-        let mut tiles =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
-                .into_iter()
-                .sum::<i64>();
+        let mut tiles = todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().sum::<i64>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

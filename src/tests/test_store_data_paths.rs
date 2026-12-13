@@ -6326,18 +6326,21 @@ pub fn __data_REPO_ROOT() -> &'static PathBuf {
 }
 
 pub fn _clean_env() -> Value {
-    std::env::vars()
-        .collect::<Vec<(String, String)>>()
-        .iter()
-        .filter_map(|__comp_item| {
-            let (k, v) = __comp_item.clone();
-            if !ALL_ENV_NAMES.contains(&k) {
-                Some((k, v))
-            } else {
-                None
-            }
-        })
-        .collect::<std::collections::HashMap<_, _>>()
+    serde_json::to_value(
+        &(std::env::vars()
+            .collect::<Vec<(String, String)>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (k, v) = __comp_item.clone();
+                if !ALL_ENV_NAMES.contains(&k) {
+                    Some((k, v))
+                } else {
+                    None
+                }
+            })
+            .collect::<std::collections::HashMap<_, _>>()),
+    )
+    .unwrap()
 }
 
 pub struct DefaultPathRegressionTest {

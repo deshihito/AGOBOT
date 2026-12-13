@@ -2,23 +2,10 @@
  "source": "core/general/weather/areas.py",
  "from": "python",
  "to": "rust",
- "total": 332,
- "full": 324,
- "partial": 6,
- "unsupported": [
-  {
-   "src": "core/general/weather/areas.py:35:31",
-   "node": "DictComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "core/general/weather/areas.py:40:31",
-   "node": "DictComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  }
- ],
+ "total": 340,
+ "full": 332,
+ "partial": 8,
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "core/general/weather/areas.py:20:0",
@@ -49,6 +36,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/weather/areas.py:35:31",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/weather/areas.py:40:31",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "core/general/weather/areas.py:45:31",

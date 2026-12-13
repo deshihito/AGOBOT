@@ -2,8 +2,8 @@
  "source": "core/general/miq/miq_ui.py",
  "from": "python",
  "to": "rust",
- "total": 398,
- "full": 358,
+ "total": 395,
+ "full": 355,
  "partial": 8,
  "unsupported": [
   {

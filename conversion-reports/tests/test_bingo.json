@@ -2,8 +2,8 @@
  "source": "tests/test_bingo.py",
  "from": "python",
  "to": "rust",
- "total": 486,
- "full": 440,
+ "total": 492,
+ "full": 449,
  "partial": 17,
  "unsupported": [
   {
@@ -23,24 +23,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bingo.py:28:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_bingo.py:37:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_bingo.py:52:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_bingo.py:69:12",

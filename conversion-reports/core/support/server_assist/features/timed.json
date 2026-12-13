@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 959,
- "full": 880,
- "partial": 46,
+ "full": 879,
+ "partial": 47,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/timed.py:11:0",
@@ -295,6 +295,12 @@
    "node": "Call",
    "rule": "py-stdlib-uuid",
    "reason": "UUID modelled as its canonical string form"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:77:14",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/support/server_assist/features/timed.py:102:35",

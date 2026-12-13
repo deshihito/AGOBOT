@@ -2,22 +2,10 @@
  "source": "core/game/loveletter/loveletter.py",
  "from": "python",
  "to": "rust",
- "total": 484,
- "full": 446,
- "partial": 21,
+ "total": 488,
+ "full": 450,
+ "partial": 23,
  "unsupported": [
-  {
-   "src": "core/game/loveletter/loveletter.py:45:11",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "core/game/loveletter/loveletter.py:46:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `shuffle` has no rule"
-  },
   {
    "src": "core/game/loveletter/loveletter.py:72:27",
    "node": "MethodCall",
@@ -141,6 +129,12 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/game/loveletter/loveletter.py:45:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "core/game/loveletter/loveletter.py:50:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -187,6 +181,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:89:28",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/loveletter/loveletter.py:99:4",

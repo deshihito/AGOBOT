@@ -7066,7 +7066,36 @@ impl BingoCardRenderTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `make` cannot be determined uniquely from its return statements (tests/test_board_image.py:121:4)
+    pub fn make(&mut self) -> (Vec<Vec<i64>>, Vec<Vec<bool>>) {
+        let mut grid = (0..5)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|r| {
+                (0..5)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .map(|c| (*c) * 15 + (*r) + 1)
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>();
+        grid[2 as usize][2 as usize] = ();
+        let mut marked = (0..5)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|_| {
+                let __seq = (vec![false]);
+                let __n = (5).max(0) as usize;
+                __seq
+                    .iter()
+                    .cloned()
+                    .cycle()
+                    .take(__seq.len() * __n)
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>();
+        marked[2 as usize][2 as usize] = true;
+        (grid, marked)
+    }
     pub fn test_size_and_determinism(&mut self) {
         let (mut grid, mut marked) = self.make();
         let mut data = render_bingo_card(grid, marked, 56);
@@ -7083,7 +7112,7 @@ impl BingoCardRenderTest {
     pub fn test_marked_cell_changes_output(&mut self) {
         let (mut grid, mut marked) = self.make();
         let mut before = render_bingo_card(grid, marked, 56);
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_image.py:138:8)
+        marked[0 as usize][0 as usize] = true;
         __xlate_assert_ne(
             __XlatePyVal::Bytes((before).clone()),
             __XlatePyVal::Bytes((render_bingo_card(grid, marked, 56)).clone()),

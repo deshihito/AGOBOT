@@ -2,9 +2,9 @@
  "source": "core/game/hub/cog.py",
  "from": "python",
  "to": "rust",
- "total": 1009,
- "full": 936,
- "partial": 29,
+ "total": 1007,
+ "full": 933,
+ "partial": 30,
  "unsupported": [
   {
    "src": "core/game/hub/cog.py:29:0",
@@ -355,6 +355,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/hub/cog.py:334:68",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/hub/cog.py:460:8",

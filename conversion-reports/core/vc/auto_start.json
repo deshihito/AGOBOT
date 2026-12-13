@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 296,
- "full": 259,
- "partial": 21,
+ "full": 257,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/vc/auto_start.py:22:0",
@@ -135,6 +135,30 @@
    "reason": "module-level data `AUTO_START_FEATURES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/vc/auto_start.py:43:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FEATURE_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/auto_start.py:43:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/vc/auto_start.py:44:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SESSION_FEATURE_OF` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/auto_start.py:44:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
    "src": "core/vc/auto_start.py:67:0",
    "node": "AnnAssign",
    "rule": "py-global",
@@ -193,18 +217,6 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_STARTERS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/vc/auto_start.py:43:17",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/vc/auto_start.py:44:21",
-   "node": "DictComp",
-   "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 218,
- "full": 217,
- "partial": 1,
+ "full": 216,
+ "partial": 2,
  "unsupported": [],
  "partial_notes": [
   {
@@ -12,6 +12,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gauge.py:34:23",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   }
  ],
  "llm_filled": 0,

@@ -8214,7 +8214,42 @@ impl LocalizationTest {
                 self.__base.long_message,
                 None,
             );
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    (localization
+                        .FLAG_TO_LOCALE
+                        .get(
+                            &crate::core::support::localization::localization::LOCALE_FLAGS
+                                .iter()
+                                .find(|(__k, _)| *__k == locale)
+                                .map(|(_, __v)| *__v)
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("{:?}", locale))
+                                }),
+                        )
+                        .unwrap_or_else(|| {
+                            __xlate_raise(
+                                "KeyError",
+                                format!(
+                                    "{:?}",
+                                    crate::core::support::localization::localization::LOCALE_FLAGS
+                                        .iter()
+                                        .find(|(__k, _)| *__k == locale)
+                                        .map(|(_, __v)| *__v)
+                                        .unwrap_or_else(|| __xlate_raise(
+                                            "KeyError",
+                                            format!("{:?}", locale)
+                                        ))
+                                ),
+                            )
+                        })
+                        .clone())
+                    .to_string(),
+                ),
+                __XlatePyVal::Str((locale).to_string()),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_language_view_contains_every_supported_locale(&mut self) {

@@ -2,23 +2,10 @@
  "source": "tests/test_action_guides_export.py",
  "from": "python",
  "to": "rust",
- "total": 142,
- "full": 123,
- "partial": 17,
- "unsupported": [
-  {
-   "src": "tests/test_action_guides_export.py:40:19",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "tests/test_action_guides_export.py:47:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  }
- ],
+ "total": 167,
+ "full": 149,
+ "partial": 18,
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "tests/test_action_guides_export.py:10:0",
@@ -57,10 +44,16 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "tests/test_action_guides_export.py:46:44",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
+   "src": "tests/test_action_guides_export.py:40:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_action_guides_export.py:47:40",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_action_guides_export.py:48:8",

@@ -2,8 +2,8 @@
  "source": "tests/test_ruins.py",
  "from": "python",
  "to": "rust",
- "total": 374,
- "full": 358,
+ "total": 379,
+ "full": 364,
  "partial": 13,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `build_deck` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ruins.py:15:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

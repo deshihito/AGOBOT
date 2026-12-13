@@ -2,9 +2,9 @@
  "source": "core/game/sudoku/sudoku.py",
  "from": "python",
  "to": "rust",
- "total": 155,
- "full": 136,
- "partial": 9,
+ "total": 161,
+ "full": 143,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/sudoku/sudoku.py:24:0",
@@ -38,18 +38,6 @@
   },
   {
    "src": "core/game/sudoku/sudoku.py:96:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `shuffle` has no rule"
-  },
-  {
-   "src": "core/game/sudoku/sudoku.py:113:12",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "core/game/sudoku/sudoku.py:114:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `shuffle` has no rule"
@@ -106,6 +94,12 @@
   },
   {
    "src": "core/game/sudoku/sudoku.py:112:13",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/sudoku/sudoku.py:113:12",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

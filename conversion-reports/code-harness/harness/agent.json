@@ -2,8 +2,8 @@
  "source": "code-harness/harness/agent.py",
  "from": "python",
  "to": "rust",
- "total": 495,
- "full": 470,
+ "total": 491,
+ "full": 468,
  "partial": 20,
  "unsupported": [
   {
@@ -23,18 +23,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `client` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "code-harness/harness/agent.py:545:14",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "code-harness/harness/agent.py:545:14",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   }
  ],
  "partial_notes": [

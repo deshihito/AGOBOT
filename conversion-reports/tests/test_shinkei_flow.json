@@ -2,9 +2,9 @@
  "source": "tests/test_shinkei_flow.py",
  "from": "python",
  "to": "rust",
- "total": 426,
- "full": 384,
- "partial": 14,
+ "total": 433,
+ "full": 391,
+ "partial": 15,
  "unsupported": [
   {
    "src": "tests/test_shinkei_flow.py:11:0",
@@ -167,12 +167,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:15:10",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
   }
  ],
  "partial_notes": [
@@ -256,6 +250,12 @@
   },
   {
    "src": "tests/test_shinkei_flow.py:170:48",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_shinkei_flow.py:15:10",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

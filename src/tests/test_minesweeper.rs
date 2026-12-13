@@ -6964,11 +6964,7 @@ impl BoardTest {
     pub fn test_flag_toggle(&mut self) {
         let mut board = self.make("normal".to_string());
         board.open((0, 0));
-        let mut cell =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
-                .into_iter()
-                .next()
-                .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut cell = todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_true(
             __XlatePyVal::Bool((board.toggle_flag(cell))),
             self.__base.long_message,

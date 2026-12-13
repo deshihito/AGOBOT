@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 829,
- "full": 763,
- "partial": 35,
+ "full": 762,
+ "partial": 36,
  "unsupported": [
   {
    "src": "core/game/wordle/cog.py:24:0",
@@ -283,6 +283,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/wordle/cog.py:75:22",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/wordle/cog.py:76:4",

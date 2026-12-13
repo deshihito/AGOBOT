@@ -2,7 +2,7 @@
  "source": "tests/test_nonogram.py",
  "from": "python",
  "to": "rust",
- "total": 217,
+ "total": 216,
  "full": 201,
  "partial": 6,
  "unsupported": [
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `clues_for` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nonogram.py:26:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
   },
   {
    "src": "tests/test_nonogram.py:28:16",

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 877,
- "full": 824,
+ "full": 825,
  "partial": 23,
  "unsupported": [
   {
@@ -161,12 +161,6 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/garden/render.py:183:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `index` has no rule"
   },
   {
    "src": "core/general/garden/render.py:190:8",

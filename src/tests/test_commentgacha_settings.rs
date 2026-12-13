@@ -9143,7 +9143,25 @@ impl FakeKV {
     pub fn load_local(&self) -> Value {
         serde_json::Value::Object(vec![].into_iter().collect())
     }
-    // UNIMPLEMENTED: return type of `load_all` cannot be determined uniquely from its return statements (tests/test_commentgacha_settings.py:283:4)
+    pub async fn load_all(&self) -> Value {
+        serde_json::Value::Object(
+            self.remote
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (key, value) = __comp_item.clone();
+                    Some((
+                        key,
+                        (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone(),
+                    ))
+                })
+                .collect::<serde_json::Map<_, _>>(),
+        )
+    }
     // UNIMPLEMENTED: function `load_one` has unannotated parameter(s): key (tests/test_commentgacha_settings.py:286:4)
     // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value (tests/test_commentgacha_settings.py:289:4)
     // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key (tests/test_commentgacha_settings.py:292:4)

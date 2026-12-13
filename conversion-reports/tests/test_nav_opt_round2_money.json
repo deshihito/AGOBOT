@@ -2,16 +2,10 @@
  "source": "tests/test_nav_opt_round2_money.py",
  "from": "python",
  "to": "rust",
- "total": 92,
- "full": 74,
+ "total": 96,
+ "full": 79,
  "partial": 6,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_round2_money.py:15:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_nav_opt_round2_money.py:18:8",
    "node": "Import",

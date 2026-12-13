@@ -211,10 +211,28 @@ pub fn resolve_area(query: Option<String>) -> Option<String> {
 }
 
 pub fn main() {
-    let mut OFFICE_NAMES: HashMap<String, String> =
-        todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
-    let mut OFFICE_BLOCK: HashMap<String, String> =
-        todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+    let mut OFFICE_NAMES: HashMap<String, String> = {
+        let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
+        for __comp_item in __data_BLOCKS().iter() {
+            let (_block, _label, offices) = __comp_item.clone();
+            for __comp_item in offices.iter() {
+                let (code, name) = __comp_item.clone();
+                __out.insert(code, name);
+            }
+        }
+        __out
+    };
+    let mut OFFICE_BLOCK: HashMap<String, String> = {
+        let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
+        for __comp_item in __data_BLOCKS().iter() {
+            let (block, _label, offices) = __comp_item.clone();
+            for __comp_item in offices.iter() {
+                let (code, _name) = __comp_item.clone();
+                __out.insert(code, block);
+            }
+        }
+        __out
+    };
     let mut BLOCK_LABELS: HashMap<String, String> = __data_BLOCKS()
         .iter()
         .filter_map(|__comp_item| {

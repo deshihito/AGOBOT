@@ -1388,7 +1388,7 @@ impl Muted {
         }
     }
     pub async fn load_remote(&self) {
-        let mut local_guilds = (self.mute_tasks)
+        let mut local_guilds = ((self.mute_tasks)
             .keys()
             .cloned()
             .collect::<Vec<_>>()
@@ -1397,14 +1397,18 @@ impl Muted {
                 let (gid, _) = __comp_item.clone();
                 Some(gid)
             })
-            .collect::<std::collections::HashSet<_>>()
-            | (self.admin_roles)
+            .collect::<std::collections::HashSet<_>>())
+        .union(
+            &((self.admin_roles)
                 .keys()
                 .cloned()
                 .collect::<Vec<_>>()
                 .into_iter()
                 .copied()
-                .collect::<std::collections::HashSet<_>>();
+                .collect::<std::collections::HashSet<_>>()),
+        )
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
         let mut local_only_values = serde_json::Value::Object(vec![].into_iter().collect());
         let mut remote = (self.store.load_all()).await;
         let mut remote_guilds = std::collections::HashSet::new();
@@ -1472,7 +1476,13 @@ impl Muted {
                 }
             }
         }
-        for gid in local_guilds - remote_guilds {
+        for gid in (local_guilds)
+            .difference(&(remote_guilds))
+            .cloned()
+            .collect::<std::collections::HashSet<_>>()
+            .iter()
+            .cloned()
+        {
             local_only_values[gid] = serde_json::to_value(&(self.guild_value(gid))).unwrap();
         }
         self._apply(&(remote), true);
@@ -1689,7 +1699,12 @@ impl Muted {
                 }
             }
             if done.contains(&(key)) && self.mute_tasks.get(&key).cloned() == expire_time {
-                // UNIMPLEMENTED: statement Delete is not supported in v1 (core/support/muted/cog.py:155:16)
+                {
+                    let __k = key;
+                    if self.mute_tasks.remove(&__k).is_none() {
+                        __xlate_raise("KeyError", format!("{:?}", __k));
+                    }
+                }
             }
         }
         for guild_id in {
@@ -1700,7 +1715,9 @@ impl Muted {
                     Some(gid)
                 })
                 .collect::<std::collections::HashSet<_>>()
-                .clone();
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>();
             __v.sort();
             if false {
                 __v.reverse();

@@ -5982,7 +5982,21 @@ impl BoardAiTest {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (move) escape into enclosing scope (tests/test_board_ai.py:21:12)
         }
         __xlate_assert_eq(
-            __XlatePyVal::Int(((othello_moves(board, BLACK)).len() as i64) as i128),
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::List(
+                    (othello_moves(board, BLACK))
+                        .iter()
+                        .map(|__pyv_4| {
+                            let __pyt_5 = (__pyv_4);
+                            __XlatePyVal::Tuple(vec![
+                                __XlatePyVal::Int((*(&__pyt_5.0)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_5.1)) as i128),
+                            ])
+                        })
+                        .collect(),
+                )],
+            ),
             __XlatePyVal::Int((4) as i128),
             self.__base.long_message,
             None,
@@ -5990,7 +6004,7 @@ impl BoardAiTest {
     }
     pub fn test_shogi_difficulties_return_executable_moves(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (dest, game, promote, source, drop_type, move) escape into enclosing scope (tests/test_board_ai.py:28:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (game, promote, move, drop_type, source, dest) escape into enclosing scope (tests/test_board_ai.py:28:12)
         }
     }
     pub fn test_shogi_promoted_piece_images_are_not_transparent_placeholders(&mut self) {
@@ -6121,11 +6135,11 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (game.get_selectable_pieces())
                     .iter()
-                    .map(|__pyv_4| {
-                        let __pyt_5 = (__pyv_4);
+                    .map(|__pyv_10| {
+                        let __pyt_11 = (__pyv_10);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_5.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_5.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_11.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_11.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6137,11 +6151,11 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (game.legal_destinations(7, 4))
                     .iter()
-                    .map(|__pyv_8| {
-                        let __pyt_9 = (__pyv_8);
+                    .map(|__pyv_14| {
+                        let __pyt_15 = (__pyv_14);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_9.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_9.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_15.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_15.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6158,11 +6172,11 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (game.get_legal_selectable_pieces())
                     .iter()
-                    .map(|__pyv_12| {
-                        let __pyt_13 = (__pyv_12);
+                    .map(|__pyv_18| {
+                        let __pyt_19 = (__pyv_18);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_13.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_13.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_19.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_19.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6180,11 +6194,11 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (destinations)
                     .iter()
-                    .map(|__pyv_16| {
-                        let __pyt_17 = (__pyv_16);
+                    .map(|__pyv_22| {
+                        let __pyt_23 = (__pyv_22);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_17.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_17.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_23.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_23.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6200,11 +6214,11 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (destinations)
                     .iter()
-                    .map(|__pyv_20| {
-                        let __pyt_21 = (__pyv_20);
+                    .map(|__pyv_26| {
+                        let __pyt_27 = (__pyv_26);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Int((*(&__pyt_21.0)) as i128),
-                            __XlatePyVal::Int((*(&__pyt_21.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_27.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_27.1)) as i128),
                         ])
                     })
                     .collect(),
@@ -6235,7 +6249,7 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (candidates)
                     .iter()
-                    .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
+                    .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6257,7 +6271,7 @@ impl BoardAiTest {
             __XlatePyVal::List(
                 (candidates)
                     .iter()
-                    .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
+                    .map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6533,7 +6547,7 @@ impl ShogiMoveFlowTest {
                 __xlate_py_subscript(
                     __xlate_py_attr(
                         match &(session.game) {
-                            Some(__pyv_37) => __xlate_py_from_json((__pyv_37)),
+                            Some(__pyv_43) => __xlate_py_from_json((__pyv_43)),
                             None => __XlatePyVal::Null,
                         },
                         "board",
@@ -6562,7 +6576,7 @@ impl ShogiMoveFlowTest {
                     __xlate_py_subscript(
                         __xlate_py_attr(
                             match &(session.game) {
-                                Some(__pyv_43) => __xlate_py_from_json((__pyv_43)),
+                                Some(__pyv_49) => __xlate_py_from_json((__pyv_49)),
                                 None => __XlatePyVal::Null,
                             },
                             "board",
@@ -6616,7 +6630,7 @@ impl ShogiMoveFlowTest {
                     __xlate_py_subscript(
                         __xlate_py_attr(
                             match &(session.game) {
-                                Some(__pyv_52) => __xlate_py_from_json((__pyv_52)),
+                                Some(__pyv_58) => __xlate_py_from_json((__pyv_58)),
                                 None => __XlatePyVal::Null,
                             },
                             "board",
@@ -6821,11 +6835,11 @@ impl ShogiPaginationTest {
                 vec![__XlatePyVal::List(
                     (drops)
                         .iter()
-                        .map(|__pyv_63| {
-                            let __pyt_64 = (__pyv_63);
+                        .map(|__pyv_69| {
+                            let __pyt_70 = (__pyv_69);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Int((*(&__pyt_64.0)) as i128),
-                                __XlatePyVal::Int((*(&__pyt_64.1)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_70.0)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_70.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -6843,7 +6857,7 @@ impl ShogiPaginationTest {
                 vec![__XlatePyVal::List(
                     (labels)
                         .iter()
-                        .map(|__pyv_67| __XlatePyVal::Str((__pyv_67).to_string()))
+                        .map(|__pyv_73| __XlatePyVal::Str((__pyv_73).to_string()))
                         .collect(),
                 )],
             ),
@@ -6852,11 +6866,11 @@ impl ShogiPaginationTest {
                 vec![__XlatePyVal::List(
                     (drops)
                         .iter()
-                        .map(|__pyv_72| {
-                            let __pyt_73 = (__pyv_72);
+                        .map(|__pyv_78| {
+                            let __pyt_79 = (__pyv_78);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Int((*(&__pyt_73.0)) as i128),
-                                __XlatePyVal::Int((*(&__pyt_73.1)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_79.0)) as i128),
+                                __XlatePyVal::Int((*(&__pyt_79.1)) as i128),
                             ])
                         })
                         .collect(),
@@ -7080,15 +7094,7 @@ impl ShogiPageTurnTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __xlate_assert_true(
-            __XlatePyVal::Bool(
-                (todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
-                    .into_iter()
-                    .all(|__x| __x)),
-            ),
-            self.__base.long_message,
-            None,
-        );
+        __xlate_assert_true(__XlatePyVal::Bool((todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().all(|__x| __x))), self.__base.long_message, None);
         let (_, mut kwargs) = cog._update_board_msg.call_args;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

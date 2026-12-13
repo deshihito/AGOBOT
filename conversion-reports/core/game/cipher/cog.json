@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 214,
- "full": 193,
- "partial": 10,
+ "full": 192,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/cipher/cog.py:17:0",
@@ -127,6 +127,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/cipher/cog.py:54:39",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/cipher/cog.py:78:18",

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 531,
- "full": 489,
- "partial": 33,
+ "full": 488,
+ "partial": 34,
  "unsupported": [
   {
    "src": "core/support/guild_registry.py:31:11",
@@ -103,6 +103,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/guild_registry.py:88:33",
+   "node": "UnaryOp",
+   "rule": "py-unary-value",
+   "reason": "dynamic Value unary operation (JSON value model)"
   },
   {
    "src": "core/support/guild_registry.py:91:4",

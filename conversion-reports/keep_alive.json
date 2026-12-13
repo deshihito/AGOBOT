@@ -2,8 +2,8 @@
  "source": "keep_alive.py",
  "from": "python",
  "to": "rust",
- "total": 755,
- "full": 632,
+ "total": 757,
+ "full": 635,
  "partial": 62,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "Global",
    "rule": "py-global",
    "reason": "global variable has no statically known type/initial value"
-  },
-  {
-   "src": "keep_alive.py:165:20",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
   },
   {
    "src": "keep_alive.py:178:8",

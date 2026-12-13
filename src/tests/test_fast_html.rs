@@ -7830,7 +7830,17 @@ impl RegistryTest {
             Some(value)
         })
         .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("fast_html").to_string()),
+            __XlatePyVal::List(
+                (values)
+                    .iter()
+                    .map(|__pyv_90| __XlatePyVal::Str((__pyv_90).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_fast_html_blocked_for_ai(&mut self) {
         // project import `core.general` resolved via crate::
@@ -7838,54 +7848,54 @@ impl RegistryTest {
             .get("general:fast_html".to_string(), { None });
         {
             let __v = match &(spec) {
-                Some(__pyv_92) => {
-                    let __pyo_93 = (__pyv_92);
+                Some(__pyv_94) => {
+                    let __pyo_95 = (__pyv_94);
                     __XlatePyVal::Object(
-                        format!("{:?}", __pyo_93),
+                        format!("{:?}", __pyo_95),
                         "ActionSpec".to_string(),
                         vec![
                             (
                                 "id".to_string(),
-                                __XlatePyVal::Str((&__pyo_93.id).to_string()),
+                                __XlatePyVal::Str((&__pyo_95.id).to_string()),
                             ),
                             (
                                 "root".to_string(),
-                                __XlatePyVal::Str((&__pyo_93.root).to_string()),
+                                __XlatePyVal::Str((&__pyo_95.root).to_string()),
                             ),
                             (
                                 "value".to_string(),
-                                __XlatePyVal::Str((&__pyo_93.value).to_string()),
+                                __XlatePyVal::Str((&__pyo_95.value).to_string()),
                             ),
                             (
                                 "label".to_string(),
-                                __XlatePyVal::Str((&__pyo_93.label).to_string()),
+                                __XlatePyVal::Str((&__pyo_95.label).to_string()),
                             ),
                             (
                                 "genre".to_string(),
-                                __XlatePyVal::Str((&__pyo_93.genre).to_string()),
+                                __XlatePyVal::Str((&__pyo_95.genre).to_string()),
                             ),
                             (
                                 "genre_label".to_string(),
-                                __XlatePyVal::Str((&__pyo_93.genre_label).to_string()),
+                                __XlatePyVal::Str((&__pyo_95.genre_label).to_string()),
                             ),
                             (
                                 "description".to_string(),
-                                __XlatePyVal::Str((&__pyo_93.description).to_string()),
+                                __XlatePyVal::Str((&__pyo_95.description).to_string()),
                             ),
                             (
                                 "permission".to_string(),
-                                match (&__pyo_93.permission) {
-                                    Some(__pyv_94) => __XlatePyVal::Str((__pyv_94).to_string()),
+                                match (&__pyo_95.permission) {
+                                    Some(__pyv_96) => __XlatePyVal::Str((__pyv_96).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
                             ),
                             (
                                 "risk".to_string(),
-                                __XlatePyVal::Str((&__pyo_93.risk).to_string()),
+                                __XlatePyVal::Str((&__pyo_95.risk).to_string()),
                             ),
                             (
                                 "executor".to_string(),
-                                __XlatePyVal::Str((&__pyo_93.executor).to_string()),
+                                __XlatePyVal::Str((&__pyo_95.executor).to_string()),
                             ),
                         ],
                         vec!["ActionSpec".to_string()],
@@ -7909,7 +7919,7 @@ impl RegistryTest {
             __XlatePyVal::Set(
                 (_ai_candidate_ids())
                     .iter()
-                    .map(|__pyv_96| __XlatePyVal::Str((__pyv_96).to_string()))
+                    .map(|__pyv_98| __XlatePyVal::Str((__pyv_98).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -7920,7 +7930,7 @@ impl RegistryTest {
             __XlatePyVal::Set(
                 (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
                     .iter()
-                    .map(|__pyv_98| __XlatePyVal::Str((__pyv_98).to_string()))
+                    .map(|__pyv_100| __XlatePyVal::Str((__pyv_100).to_string()))
                     .collect(),
             ),
             self.__base.long_message,

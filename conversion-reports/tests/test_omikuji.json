@@ -2,9 +2,9 @@
  "source": "tests/test_omikuji.py",
  "from": "python",
  "to": "rust",
- "total": 1743,
- "full": 1623,
- "partial": 69,
+ "total": 1767,
+ "full": 1646,
+ "partial": 72,
  "unsupported": [
   {
    "src": "tests/test_omikuji.py:37:4",
@@ -16,13 +16,7 @@
    "src": "tests/test_omikuji.py:65:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (name, pools) escape into enclosing scope"
-  },
-  {
-   "src": "tests/test_omikuji.py:138:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "reason": "variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope"
   },
   {
    "src": "tests/test_omikuji.py:212:12",
@@ -55,16 +49,16 @@
    "reason": "function `is_ink` has unannotated parameter(s): px"
   },
   {
-   "src": "tests/test_omikuji.py:232:18",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
+   "src": "tests/test_omikuji.py:233:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `is_ink` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_omikuji.py:234:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_omikuji.py:233:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getpixel` has no rule"
   },
   {
    "src": "tests/test_omikuji.py:257:8",
@@ -179,12 +173,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_fortune` has unannotated parameter `fmt`"
-  },
-  {
-   "src": "tests/test_omikuji.py:501:8",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
   },
   {
    "src": "tests/test_omikuji.py:539:4",
@@ -447,6 +435,12 @@
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
+   "src": "tests/test_omikuji.py:138:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_omikuji.py:154:20",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -487,6 +481,12 @@
    "node": "Call",
    "rule": "py-builtin-tuple",
    "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "tests/test_omikuji.py:232:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_omikuji.py:237:0",
@@ -619,6 +619,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:501:8",
+   "node": "Delete",
+   "rule": "py-delete",
+   "reason": "deletion from a dynamic Value (object/array only)"
   },
   {
    "src": "tests/test_omikuji.py:512:20",

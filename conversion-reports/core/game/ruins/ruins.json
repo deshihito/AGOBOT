@@ -2,8 +2,8 @@
  "source": "core/game/ruins/ruins.py",
  "from": "python",
  "to": "rust",
- "total": 467,
- "full": 436,
+ "total": 470,
+ "full": 439,
  "partial": 27,
  "unsupported": [
   {
@@ -15,8 +15,8 @@
   {
    "src": "core/game/ruins/ruins.py:70:20",
    "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
+   "rule": "py-delete",
+   "reason": "deletion from a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/ruins/ruins.py:84:15",

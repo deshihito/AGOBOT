@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 3683,
- "full": 3462,
+ "full": 3464,
  "partial": 174,
  "unsupported": [
   {
@@ -71,12 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:823:26",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `+,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "tests/test_gambling.py:824:12",
@@ -272,12 +266,6 @@
   },
   {
    "src": "tests/test_gambling.py:999:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gambling.py:1013:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

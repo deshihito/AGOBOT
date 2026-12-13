@@ -8695,11 +8695,11 @@ impl CardTest {
                     .collect::<Vec<_>>()
             })
             .collect::<Vec<_>>();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_bingo.py:28:8)
-        let mut card = BingoCard::new(grid);
+        grid[2 as usize][2 as usize] = ();
+        let mut card = BingoCard::new(serde_json::to_value(&(grid)).unwrap());
         for c in 0..5 {
-            if grid[0 as usize][c as usize].is_some() {
-                card.mark(grid[0 as usize][c as usize]);
+            if __xlate_index(&__xlate_index(&grid, 0 as i64), c as i64).is_some() {
+                card.mark(__xlate_index(&__xlate_index(&grid, 0 as i64), c as i64));
             }
         }
         __xlate_assert_true(
@@ -8720,10 +8720,10 @@ impl CardTest {
                     .collect::<Vec<_>>()
             })
             .collect::<Vec<_>>();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_bingo.py:37:8)
-        let mut card = BingoCard::new(grid);
+        grid[2 as usize][2 as usize] = ();
+        let mut card = BingoCard::new(serde_json::to_value(&(grid)).unwrap());
         for c in 0..4 {
-            card.mark(grid[0 as usize][c as usize]);
+            card.mark(__xlate_index(&__xlate_index(&grid, 0 as i64), c as i64));
         }
         __xlate_assert_true(
             __XlatePyVal::Bool((card.is_reach())),
@@ -8772,8 +8772,8 @@ impl CardTest {
                     .collect::<Vec<_>>()
             })
             .collect::<Vec<_>>();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_bingo.py:52:8)
-        let mut card = BingoCard::new(grid);
+        grid[2 as usize][2 as usize] = ();
+        let mut card = BingoCard::new(serde_json::to_value(&(grid)).unwrap());
         __xlate_assert_eq(
             __XlatePyVal::Int((card.marks_needed()) as i128),
             __XlatePyVal::Int((4) as i128),
@@ -8781,7 +8781,7 @@ impl CardTest {
             None,
         );
         for c in 0..4 {
-            card.mark(grid[0 as usize][c as usize]);
+            card.mark(__xlate_index(&__xlate_index(&grid, 0 as i64), c as i64));
         }
         __xlate_assert_eq(
             __XlatePyVal::Int((card.marks_needed()) as i128),
@@ -8789,7 +8789,7 @@ impl CardTest {
             self.__base.long_message,
             None,
         );
-        card.mark(grid[0 as usize][4 as usize]);
+        card.mark(__xlate_index(&__xlate_index(&grid, 0 as i64), 4 as i64));
         __xlate_assert_eq(
             __XlatePyVal::Int((card.marks_needed()) as i128),
             __XlatePyVal::Int((0) as i128),

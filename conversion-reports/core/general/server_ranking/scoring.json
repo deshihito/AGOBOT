@@ -2,27 +2,15 @@
  "source": "core/general/server_ranking/scoring.py",
  "from": "python",
  "to": "rust",
- "total": 358,
- "full": 337,
- "partial": 12,
+ "total": 360,
+ "full": 339,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/general/server_ranking/scoring.py:21:0",
    "node": "Import",
    "rule": "py-import-typing",
    "reason": "import `typing` has runtime use (Mapping) and is not erased"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:83:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:83:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/server_ranking/scoring.py:88:4",
@@ -109,6 +97,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:139:29",
+   "node": "UnaryOp",
+   "rule": "py-unary-value",
+   "reason": "dynamic Value unary operation (JSON value model)"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:139:43",
+   "node": "UnaryOp",
+   "rule": "py-unary-value",
+   "reason": "dynamic Value unary operation (JSON value model)"
   },
   {
    "src": "core/general/server_ranking/scoring.py:140:4",

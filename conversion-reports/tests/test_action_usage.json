@@ -2,8 +2,8 @@
  "source": "tests/test_action_usage.py",
  "from": "python",
  "to": "rust",
- "total": 486,
- "full": 456,
+ "total": 496,
+ "full": 468,
  "partial": 11,
  "unsupported": [
   {
@@ -17,18 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `update` has unannotated parameter(s): guild_id, section"
-  },
-  {
-   "src": "tests/test_action_usage.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_usage.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_action_usage.py:82:8",

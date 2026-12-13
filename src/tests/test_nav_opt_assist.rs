@@ -4,6 +4,8 @@
 //! /support の既存ジャンルに配置される。ID とラベルは従来どおり
 //! （保存済みショートカット・利用履歴・統計の参照を壊さない）。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 #[derive(Debug, Clone)]
@@ -3248,8 +3250,17 @@ impl AssistRegistryTest {
     pub fn test_all_features_registered(&mut self) {
         // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_nav_opt_assist.py:31:8)
         use crate::core::support::server_assist::discover_features;
-        let mut genre_by_value =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+        let mut genre_by_value = {
+            let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new();
+            for __comp_item in SUPPORT_ACTIONS_BY_GENRE.items().into_iter() {
+                let (genre, items) = __comp_item.clone();
+                for __comp_item in items.into_iter() {
+                    let (_label, value) = __comp_item.clone();
+                    __out.insert(value, genre);
+                }
+            }
+            __out
+        };
         let mut features = discover_features(false);
         __xlate_assert_cmp(
             __XlatePyVal::Int(((features).len() as i64) as i128),

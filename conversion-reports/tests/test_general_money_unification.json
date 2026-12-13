@@ -2,9 +2,9 @@
  "source": "tests/test_general_money_unification.py",
  "from": "python",
  "to": "rust",
- "total": 412,
- "full": 348,
- "partial": 43,
+ "total": 419,
+ "full": 355,
+ "partial": 45,
  "unsupported": [
   {
    "src": "tests/test_general_money_unification.py:25:0",
@@ -44,18 +44,6 @@
   },
   {
    "src": "tests/test_general_money_unification.py:76:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_general_money_unification.py:84:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_general_money_unification.py:87:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -112,7 +100,7 @@
    "src": "tests/test_general_money_unification.py:170:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (calls, panel_cog, cog) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (cog, calls, panel_cog) escape into enclosing scope"
   },
   {
    "src": "tests/test_general_money_unification.py:184:4",
@@ -130,7 +118,7 @@
    "src": "tests/test_general_money_unification.py:226:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (interaction, labels, panel) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (interaction, panel, labels) escape into enclosing scope"
   }
  ],
  "partial_notes": [
@@ -219,7 +207,19 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_general_money_unification.py:85:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_general_money_unification.py:88:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_general_money_unification.py:90:12",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

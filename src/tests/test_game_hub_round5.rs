@@ -2,6 +2,8 @@ use std::collections::HashSet;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -5947,16 +5949,47 @@ impl Round5HubTest {
             self.__base.long_message,
             None,
         );
-        let mut flat =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+        let mut flat = {
+            let mut __out: Vec<_> = Vec::new();
+            for page in pages.iter() {
+                for item in {
+                    let __v = (*page);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                } {
+                    __out.push((item).clone());
+                }
+            }
+            __out
+        };
         __xlate_assert_eq(
-            __XlatePyVal::Int(((flat).len() as i64) as i128),
-            __XlatePyVal::Int(
-                ((flat
-                    .into_iter()
-                    .copied()
-                    .collect::<std::collections::HashSet<_>>())
-                .len() as i64) as i128,
+            __xlate_py_builtin(
+                "len",
+                vec![__XlatePyVal::List(
+                    (flat)
+                        .iter()
+                        .map(|__pyv_10| __xlate_py_from_json((__pyv_10)))
+                        .collect(),
+                )],
+            ),
+            __xlate_py_builtin(
+                "len",
+                vec![__xlate_py_set_of(__XlatePyVal::List(
+                    (flat)
+                        .iter()
+                        .map(|__pyv_14| __xlate_py_from_json((__pyv_14)))
+                        .collect(),
+                ))],
             ),
             self.__base.long_message,
             None,
@@ -5968,7 +6001,7 @@ impl Round5HubTest {
             __XlatePyVal::List(
                 (party_pages.iter().map(|p| __len(&(*p))).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_9| __XlatePyVal::Int((*(__pyv_9)) as i128))
+                    .map(|__pyv_16| __XlatePyVal::Int((*(__pyv_16)) as i128))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((15) as i128)]),
@@ -5980,15 +6013,42 @@ impl Round5HubTest {
             __XlatePyVal::List(
                 (word_pages.iter().map(|p| __len(&(*p))).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_11| __XlatePyVal::Int((*(__pyv_11)) as i128))
+                    .map(|__pyv_18| __XlatePyVal::Int((*(__pyv_18)) as i128))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((16) as i128)]),
             self.__base.long_message,
             None,
         );
-        let mut flat =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+        let mut flat = {
+            let mut __out: std::collections::HashSet<_> = std::collections::HashSet::new();
+            for page in (party_pages)
+                .iter()
+                .cloned()
+                .chain((word_pages).iter().cloned())
+                .collect::<Vec<_>>()
+                .iter()
+            {
+                for item in {
+                    let __v = (*page);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                } {
+                    __out.insert((item).clone());
+                }
+            }
+            __out
+        };
         for game_id in {
             let __t = (ROUND5_GAMES);
             vec![
@@ -6000,8 +6060,16 @@ impl Round5HubTest {
             ]
             .into_iter()
         } {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str((game_id).to_string()),
+                __XlatePyVal::Set(
+                    (flat)
+                        .iter()
+                        .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
             );
         }
     }
@@ -6013,41 +6081,41 @@ impl Round5HubTest {
             __xlate_assert_in(
                 __XlatePyVal::Str((game_id).to_string()),
                 {
-                    let __pyt_13 = (KNOWN_GAMES).clone();
+                    let __pyt_22 = (KNOWN_GAMES).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_13.0).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.1).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.2).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.3).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.4).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.5).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.6).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.7).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.8).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.9).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.10).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.11).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.12).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.13).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.14).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.15).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.16).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.17).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.18).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.19).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.20).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.21).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.22).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.23).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.24).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.25).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.26).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.27).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.28).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.29).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.30).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.31).to_string()),
-                        __XlatePyVal::Str((&__pyt_13.32).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.1).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.2).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.3).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.4).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.5).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.6).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.7).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.8).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.9).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.10).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.11).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.12).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.13).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.14).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.15).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.16).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.17).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.18).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.19).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.20).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.21).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.22).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.23).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.24).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.25).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.26).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.27).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.28).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.29).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.30).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.31).to_string()),
+                        __XlatePyVal::Str((&__pyt_22.32).to_string()),
                     ])
                 },
                 self.__base.long_message,
@@ -6058,41 +6126,41 @@ impl Round5HubTest {
             __xlate_py_builtin(
                 "len",
                 vec![{
-                    let __pyt_16 = (KNOWN_GAMES).clone();
+                    let __pyt_25 = (KNOWN_GAMES).clone();
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_16.0).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.1).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.2).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.3).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.4).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.5).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.6).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.7).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.8).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.9).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.10).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.11).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.12).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.13).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.14).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.15).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.16).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.17).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.18).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.19).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.20).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.21).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.22).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.23).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.24).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.25).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.26).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.27).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.28).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.29).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.30).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.31).to_string()),
-                        __XlatePyVal::Str((&__pyt_16.32).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.1).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.2).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.3).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.4).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.5).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.6).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.7).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.8).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.9).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.10).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.11).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.12).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.13).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.14).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.15).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.16).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.17).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.18).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.19).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.20).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.21).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.22).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.23).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.24).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.25).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.26).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.27).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.28).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.29).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.30).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.31).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.32).to_string()),
                     ])
                 }],
             ),

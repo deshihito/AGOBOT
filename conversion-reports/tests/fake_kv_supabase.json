@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 268,
- "full": 241,
- "partial": 11,
+ "full": 240,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/fake_kv_supabase.py:26:4",
@@ -145,6 +145,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:69:45",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "tests/fake_kv_supabase.py:78:27",

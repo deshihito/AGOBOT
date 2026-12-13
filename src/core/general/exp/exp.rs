@@ -650,7 +650,10 @@ pub fn _merge_exp(mut dst: &Value, src: &Value) {
         }
         let mut dusers = __get(&dst, gid);
         if !(dusers.is_object()) {
-            // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (core/general/exp/exp.py:207:12)
+            let __chain_17 = serde_json::Value::Object(vec![].into_iter().collect());
+            let __chain_18 = __chain_17.clone();
+            dusers = __chain_18;
+            dst[gid] = serde_json::to_value(&(__chain_17)).unwrap();
         }
         for (uid, u) in users.as_object().unwrap().iter() {
             if !(u.is_object()) {
@@ -687,11 +690,17 @@ pub fn _merge_exp(mut dst: &Value, src: &Value) {
 pub fn _exp_ensure(mut data: &Value, guild_id: i64, user_id: i64) -> Value {
     let mut g = __get(&data, &format!("{}", guild_id));
     if !(g.is_object()) {
-        // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (core/general/exp/exp.py:225:8)
+        let __chain_19 = serde_json::Value::Object(vec![].into_iter().collect());
+        let __chain_20 = __chain_19.clone();
+        g = __chain_20;
+        data[format!("{}", guild_id)] = serde_json::to_value(&(__chain_19)).unwrap();
     }
     let mut u = __get(&g, &format!("{}", user_id));
     if !(u.is_object()) {
-        // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (core/general/exp/exp.py:228:8)
+        let __chain_21 = serde_json::Value::Object(vec![].into_iter().collect());
+        let __chain_22 = __chain_21.clone();
+        u = __chain_22;
+        g[format!("{}", user_id)] = serde_json::to_value(&(__chain_21)).unwrap();
     }
     u.setdefault("chat_exp", 0);
     u.setdefault("vc_exp", 0);
@@ -704,8 +713,8 @@ pub fn _exp_ensure(mut data: &Value, guild_id: i64, user_id: i64) -> Value {
 pub fn _grant_chat_exp(mut user: &Value, now: f64) -> bool {
     let mut last = _as_float(__get(&user, "last_chat_grant"), 0.0);
     let mut has_history = {
-        let __cmp_17 = last;
-        (0.0 < __cmp_17) && (__cmp_17 <= now + (HISTORY_FUTURE_TOLERANCE as f64))
+        let __cmp_23 = last;
+        (0.0 < __cmp_23) && (__cmp_23 <= now + (HISTORY_FUTURE_TOLERANCE as f64))
     };
     if has_history && now - last < (crate::core::general::common::__data_CHAT_EXP_INTERVAL() as f64)
     {

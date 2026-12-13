@@ -2,9 +2,9 @@
  "source": "core/support/roles.py",
  "from": "python",
  "to": "rust",
- "total": 180,
- "full": 144,
- "partial": 12,
+ "total": 187,
+ "full": 151,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/support/roles.py:19:4",
@@ -115,12 +115,6 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/roles.py:760:8",
-   "node": "Assign",
-   "rule": "py-assign-chained",
-   "reason": "chained assignment (`a = b = ...`) is unsupported"
-  },
-  {
    "src": "core/support/roles.py:779:26",
    "node": "Call",
    "rule": null,
@@ -175,6 +169,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/roles.py:760:8",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment targets receive clones, not aliases"
   },
   {
    "src": "core/support/roles.py:765:8",

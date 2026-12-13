@@ -5872,10 +5872,38 @@ impl MendouGameTest {
         let mut total = Vec::<(String, i64)>::new();
         for hand in game.hands.values().cloned().collect::<Vec<_>>() {
             total.update(hand);
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __xlate_py_builtin(
+                    "sum",
+                    vec![__XlatePyVal::List(
+                        (hand.values())
+                            .iter()
+                            .map(|__pyv_2| __XlatePyVal::Int((*(__pyv_2)) as i128))
+                            .collect(),
+                    )],
+                ),
+                __XlatePyVal::Int((DEAL_PER_PLAYER) as i128),
+                self.__base.long_message,
+                None,
+            );
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_builtin(
+                "sum",
+                vec![__XlatePyVal::List(
+                    (total.values())
+                        .iter()
+                        .map(|__pyv_5| __XlatePyVal::Int((*(__pyv_5)) as i128))
+                        .collect(),
+                )],
+            ),
+            __xlate_py_binop(
+                "*",
+                __XlatePyVal::Int((DEAL_PER_PLAYER) as i128),
+                __XlatePyVal::Int((3) as i128),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((game.dealt_total) as i128),
@@ -5889,7 +5917,7 @@ impl MendouGameTest {
         );
         __xlate_assert_eq(
             match &(game.excluded_total) {
-                Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
                 None => __XlatePyVal::Null,
             },
             __xlate_py_binop(
@@ -5934,7 +5962,20 @@ impl MendouGameTest {
                 },
             );
             for hand in game.hands.values().cloned().collect::<Vec<_>>() {
-                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                __xlate_assert_eq(
+                    __xlate_py_builtin(
+                        "sum",
+                        vec![__XlatePyVal::List(
+                            (hand.values())
+                                .iter()
+                                .map(|__pyv_10| __XlatePyVal::Int((*(__pyv_10)) as i128))
+                                .collect(),
+                        )],
+                    ),
+                    __XlatePyVal::Int((DEAL_PER_PLAYER) as i128),
+                    self.__base.long_message,
+                    None,
+                );
             }
             __xlate_assert_eq(
                 __XlatePyVal::Int((game.dealt_total) as i128),
@@ -5955,7 +5996,7 @@ impl MendouGameTest {
         });
         {
             let __v = match &(game.last_result) {
-                Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
+                Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -5973,7 +6014,8 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
             .items()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (k, n) = __comp_item.clone();
                 if n > 0 {
@@ -5982,7 +6024,8 @@ impl MendouGameTest {
                     None
                 }
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -5999,11 +6042,11 @@ impl MendouGameTest {
         let mut result = game.accept(target, true);
         __xlate_assert_eq(
             match &(game.last_result) {
-                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                Some(__pyv_14) => __xlate_py_from_json((__pyv_14)),
                 None => __XlatePyVal::Null,
             },
             match &(result) {
-                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                Some(__pyv_16) => __xlate_py_from_json((__pyv_16)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -6022,7 +6065,8 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
             .items()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (k, n) = __comp_item.clone();
                 if n > 0 {
@@ -6031,7 +6075,8 @@ impl MendouGameTest {
                     None
                 }
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -6056,19 +6101,25 @@ impl MendouGameTest {
         );
         __xlate_assert_eq(
             match &(game.holder) {
-                Some(__pyv_9) => __XlatePyVal::Int((*(__pyv_9)) as i128),
+                Some(__pyv_18) => __XlatePyVal::Int((*(__pyv_18)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((target) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.peek(target)) {
+                Some(__pyv_20) => __XlatePyVal::Str((__pyv_20).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str((kind).to_string()),
+            self.__base.long_message,
+            None,
         );
         {
             let __v = match &(game.peek(starter)) {
-                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
+                Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6079,8 +6130,24 @@ impl MendouGameTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.hand_size(starter)) as i128),
+            __xlate_py_builtin(
+                "sum",
+                vec![__XlatePyVal::List(
+                    (game
+                        .hands
+                        .get(&starter)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
+                        .clone()
+                        .values())
+                    .iter()
+                    .map(|__pyv_25| __XlatePyVal::Int((*(__pyv_25)) as i128))
+                    .collect(),
+                )],
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_pass_on_excludes_visited(&mut self) {
@@ -6095,7 +6162,8 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
             .items()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (k, n) = __comp_item.clone();
                 if n > 0 {
@@ -6104,7 +6172,8 @@ impl MendouGameTest {
                     None
                 }
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -6123,7 +6192,7 @@ impl MendouGameTest {
             __XlatePyVal::List(
                 (game.pass_targets(target))
                     .iter()
-                    .map(|__pyv_15| __XlatePyVal::Int((*(__pyv_15)) as i128))
+                    .map(|__pyv_27| __XlatePyVal::Int((*(__pyv_27)) as i128))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6137,7 +6206,7 @@ impl MendouGameTest {
         );
         __xlate_assert_eq(
             match &(game.holder) {
-                Some(__pyv_17) => __XlatePyVal::Int((*(__pyv_17)) as i128),
+                Some(__pyv_29) => __XlatePyVal::Int((*(__pyv_29)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((third) as i128),
@@ -6162,7 +6231,8 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
             .items()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (k, n) = __comp_item.clone();
                 if n > 0 {
@@ -6171,7 +6241,8 @@ impl MendouGameTest {
                     None
                 }
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -6189,7 +6260,7 @@ impl MendouGameTest {
         __xlate_assert_true(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
+                    Some(__pyv_32) => __xlate_py_from_json((__pyv_32)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("truth").to_string()),
@@ -6200,7 +6271,7 @@ impl MendouGameTest {
         __xlate_assert_true(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
+                    Some(__pyv_35) => __xlate_py_from_json((__pyv_35)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("guessed_right").to_string()),
@@ -6211,7 +6282,7 @@ impl MendouGameTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_26) => __xlate_py_from_json((__pyv_26)),
+                    Some(__pyv_38) => __xlate_py_from_json((__pyv_38)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("taker").to_string()),
@@ -6255,7 +6326,8 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
             .items()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (k, n) = __comp_item.clone();
                 if n > 0 {
@@ -6264,13 +6336,14 @@ impl MendouGameTest {
                     None
                 }
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut other = (KINDS)
             .iter()
             .cloned()
-            .filter(|k| k != kind)
+            .filter(|k| k != kind.as_str())
             .map(|k| k)
             .iter()
             .cloned()
@@ -6291,7 +6364,7 @@ impl MendouGameTest {
         __xlate_assert_false(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_29) => __xlate_py_from_json((__pyv_29)),
+                    Some(__pyv_41) => __xlate_py_from_json((__pyv_41)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("truth").to_string()),
@@ -6302,7 +6375,7 @@ impl MendouGameTest {
         __xlate_assert_true(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_32) => __xlate_py_from_json((__pyv_32)),
+                    Some(__pyv_44) => __xlate_py_from_json((__pyv_44)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("guessed_right").to_string()),
@@ -6313,7 +6386,7 @@ impl MendouGameTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_35) => __xlate_py_from_json((__pyv_35)),
+                    Some(__pyv_47) => __xlate_py_from_json((__pyv_47)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("taker").to_string()),
@@ -6357,7 +6430,8 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
             .items()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (k, n) = __comp_item.clone();
                 if n > 0 {
@@ -6366,7 +6440,8 @@ impl MendouGameTest {
                     None
                 }
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -6384,7 +6459,7 @@ impl MendouGameTest {
         __xlate_assert_true(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_38) => __xlate_py_from_json((__pyv_38)),
+                    Some(__pyv_50) => __xlate_py_from_json((__pyv_50)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("truth").to_string()),
@@ -6395,7 +6470,7 @@ impl MendouGameTest {
         __xlate_assert_false(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_41) => __xlate_py_from_json((__pyv_41)),
+                    Some(__pyv_53) => __xlate_py_from_json((__pyv_53)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("guessed_right").to_string()),
@@ -6406,7 +6481,7 @@ impl MendouGameTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_44) => __xlate_py_from_json((__pyv_44)),
+                    Some(__pyv_56) => __xlate_py_from_json((__pyv_56)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("taker").to_string()),
@@ -6465,7 +6540,7 @@ impl MendouGameTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_47) => __xlate_py_from_json((__pyv_47)),
+                    Some(__pyv_59) => __xlate_py_from_json((__pyv_59)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("taker").to_string()),
@@ -6492,7 +6567,7 @@ impl MendouGameTest {
         );
         __xlate_assert_eq(
             match &(game.loser) {
-                Some(__pyv_49) => __XlatePyVal::Int((*(__pyv_49)) as i128),
+                Some(__pyv_61) => __XlatePyVal::Int((*(__pyv_61)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((1) as i128),
@@ -6508,7 +6583,7 @@ impl MendouGameTest {
             __XlatePyVal::List(
                 (game.winners())
                     .iter()
-                    .map(|__pyv_51| __XlatePyVal::Int((*(__pyv_51)) as i128))
+                    .map(|__pyv_63| __XlatePyVal::Int((*(__pyv_63)) as i128))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
@@ -6530,7 +6605,7 @@ impl MendouGameTest {
         );
         __xlate_assert_eq(
             match &(game.loser) {
-                Some(__pyv_53) => __XlatePyVal::Int((*(__pyv_53)) as i128),
+                Some(__pyv_65) => __XlatePyVal::Int((*(__pyv_65)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((1) as i128),
@@ -6652,7 +6727,8 @@ impl MendouPanelTest {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
             .items()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (k, n) = __comp_item.clone();
                 if n > 0 {
@@ -6661,7 +6737,8 @@ impl MendouPanelTest {
                     None
                 }
             })
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
@@ -6701,7 +6778,12 @@ impl MendouPanelTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str((kind).to_string()),
+            __XlatePyVal::Str((status_text(game)).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

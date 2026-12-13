@@ -226,7 +226,7 @@
    "src": "tests/test_safety_money.py:452:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (args, kwargs, interaction, modal, cog) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (modal, args, kwargs, cog, interaction) escape into enclosing scope"
   },
   {
    "src": "tests/test_safety_money.py:468:8",

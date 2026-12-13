@@ -2,8 +2,8 @@
  "source": "tests/test_shiritori_flow.py",
  "from": "python",
  "to": "rust",
- "total": 354,
- "full": 331,
+ "total": 355,
+ "full": 332,
  "partial": 11,
  "unsupported": [
   {

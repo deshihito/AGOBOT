@@ -2,7 +2,7 @@
  "source": "core/general/money_panel/cog.py",
  "from": "python",
  "to": "rust",
- "total": 560,
+ "total": 555,
  "full": 525,
  "partial": 20,
  "unsupported": [
@@ -49,40 +49,10 @@
    "reason": "function `_status_field_value` has unannotated parameter(s): row"
   },
   {
-   "src": "core/general/money_panel/cog.py:187:14",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/general/money_panel/cog.py:188:13",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
    "src": "core/general/money_panel/cog.py:194:36",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_fmt_tokens` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/money_panel/cog.py:195:16",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,.2f` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/general/money_panel/cog.py:222:25",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/general/money_panel/cog.py:233:33",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/money_panel/cog.py:264:0",

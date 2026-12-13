@@ -2,9 +2,9 @@
  "source": "tools/export_action_guides.py",
  "from": "python",
  "to": "rust",
- "total": 296,
- "full": 272,
- "partial": 20,
+ "total": 304,
+ "full": 278,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tools/export_action_guides.py:51:4",
@@ -13,10 +13,16 @@
    "reason": "project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE"
   },
   {
-   "src": "tools/export_action_guides.py:53:11",
-   "node": "DictComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
+   "src": "tools/export_action_guides.py:55:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "tools/export_action_guides.py:55:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
   },
   {
    "src": "tools/export_action_guides.py:136:4",
@@ -73,6 +79,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tools/export_action_guides.py:53:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "tools/export_action_guides.py:69:29",

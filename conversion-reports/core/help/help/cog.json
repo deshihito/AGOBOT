@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1060,
- "full": 999,
- "partial": 23,
+ "full": 998,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/help/help/cog.py:13:0",
@@ -319,6 +319,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/help/help/cog.py:156:16",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/help/help/cog.py:170:8",

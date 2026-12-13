@@ -2,7 +2,7 @@
  "source": "core/game/bingo/bingo.py",
  "from": "python",
  "to": "rust",
- "total": 212,
+ "total": 210,
  "full": 200,
  "partial": 8,
  "unsupported": [
@@ -17,18 +17,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `cards` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/game/bingo/bingo.py:107:29",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `2d` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/bingo/bingo.py:109:29",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `2d` on a value whose type is not statically known is unsupported"
   }
  ],
  "partial_notes": [

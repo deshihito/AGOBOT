@@ -2,9 +2,9 @@
  "source": "tools/economy_reset.py",
  "from": "python",
  "to": "rust",
- "total": 717,
- "full": 642,
- "partial": 46,
+ "total": 710,
+ "full": 641,
+ "partial": 47,
  "unsupported": [
   {
    "src": "tools/economy_reset.py:33:0",
@@ -121,36 +121,6 @@
    "reason": "method `mkdir` has no rule"
   },
   {
-   "src": "tools/economy_reset.py:252:4",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "tools/economy_reset.py:253:4",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "tools/economy_reset.py:253:4",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "tools/economy_reset.py:256:8",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "tools/economy_reset.py:290:8",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
    "src": "tools/economy_reset.py:299:8",
    "node": "MethodCall",
    "rule": null,
@@ -167,18 +137,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:308:8",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "tools/economy_reset.py:308:8",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   }
  ],
  "partial_notes": [
@@ -307,6 +265,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
    "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+  },
+  {
+   "src": "tools/economy_reset.py:306:15",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "tools/economy_reset.py:36:20",

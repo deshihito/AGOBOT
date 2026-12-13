@@ -2,16 +2,10 @@
  "source": "tests/test_nav_opt_genres.py",
  "from": "python",
  "to": "rust",
- "total": 185,
+ "total": 184,
  "full": 170,
  "partial": 5,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_genres.py:13:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_nav_opt_genres.py:18:8",
    "node": "Import",

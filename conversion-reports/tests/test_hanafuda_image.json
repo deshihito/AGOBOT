@@ -2,9 +2,9 @@
  "source": "tests/test_hanafuda_image.py",
  "from": "python",
  "to": "rust",
- "total": 641,
- "full": 570,
- "partial": 32,
+ "total": 651,
+ "full": 578,
+ "partial": 42,
  "unsupported": [
   {
    "src": "tests/test_hanafuda_image.py:12:0",
@@ -16,7 +16,7 @@
    "src": "tests/test_hanafuda_image.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_hanafuda, render_hanafuda_hand"
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_hanafuda_hand"
   },
   {
    "src": "tests/test_hanafuda_image.py:21:0",
@@ -37,12 +37,6 @@
    "reason": "return type of `card_pixel` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_hanafuda_image.py:36:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `by_tag` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_hanafuda_image.py:45:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -53,24 +47,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:64:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:64:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:70:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
   },
   {
    "src": "tests/test_hanafuda_image.py:76:8",
@@ -89,12 +65,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:80:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
   },
   {
    "src": "tests/test_hanafuda_image.py:83:8",
@@ -127,18 +97,6 @@
    "reason": "function `mean_saturation` has unannotated parameter(s): data"
   },
   {
-   "src": "tests/test_hanafuda_image.py:100:41",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:102:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
    "src": "tests/test_hanafuda_image.py:104:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -161,12 +119,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:145:16",
-   "node": "SetComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
   },
   {
    "src": "tests/test_hanafuda_image.py:147:8",
@@ -261,10 +213,40 @@
    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
+   "src": "tests/test_hanafuda_image.py:36:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `by_tag` inferred from same-module call sites/defaults: tag: String"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:36:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `by_tag` inferred as `i64`"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:37:11",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:37:30",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "tests/test_hanafuda_image.py:64:18",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:64:33",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "tests/test_hanafuda_image.py:65:21",
@@ -291,6 +273,12 @@
    "reason": "next() modelled on a cloned iterator snapshot"
   },
   {
+   "src": "tests/test_hanafuda_image.py:70:36",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "tests/test_hanafuda_image.py:72:29",
    "node": "SetComp",
    "rule": "py-setcomp",
@@ -301,6 +289,12 @@
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:80:35",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "tests/test_hanafuda_image.py:87:8",
@@ -315,10 +309,22 @@
    "reason": "next() modelled on a cloned iterator snapshot"
   },
   {
+   "src": "tests/test_hanafuda_image.py:100:41",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "tests/test_hanafuda_image.py:102:19",
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:102:38",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "core/game/hub/board_image.py:1376:35",
@@ -367,6 +373,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:145:16",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_hanafuda_image.py:146:17",

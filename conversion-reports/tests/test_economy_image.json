@@ -2,9 +2,9 @@
  "source": "tests/test_economy_image.py",
  "from": "python",
  "to": "rust",
- "total": 895,
- "full": 798,
- "partial": 51,
+ "total": 909,
+ "full": 812,
+ "partial": 53,
  "unsupported": [
   {
    "src": "tests/test_economy_image.py:23:0",
@@ -53,12 +53,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "tests/test_economy_image.py:118:15",
-   "node": "DictComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
   },
   {
    "src": "tests/test_economy_image.py:120:8",
@@ -223,12 +217,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_economy_image.py:245:19",
-   "node": "DictComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
    "src": "tests/test_economy_image.py:246:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -358,6 +346,12 @@
   },
   {
    "src": "tests/test_economy_image.py:116:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_economy_image.py:118:15",
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
@@ -499,6 +493,12 @@
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_economy_image.py:245:19",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "tests/test_economy_image.py:252:8",

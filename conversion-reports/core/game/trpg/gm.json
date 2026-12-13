@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 246,
- "full": 229,
- "partial": 14,
+ "full": 228,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/game/trpg/gm.py:113:0",
@@ -79,6 +79,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/trpg/gm.py:82:12",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/game/trpg/gm.py:82:12",

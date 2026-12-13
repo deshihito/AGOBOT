@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_textlink_persistence.py",
  "from": "python",
  "to": "rust",
- "total": 255,
- "full": 214,
- "partial": 36,
+ "total": 254,
+ "full": 212,
+ "partial": 37,
  "unsupported": [
   {
    "src": "tests/test_gvc_textlink_persistence.py:23:0",

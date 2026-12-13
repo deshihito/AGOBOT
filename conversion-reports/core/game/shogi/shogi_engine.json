@@ -34,7 +34,7 @@
    "src": "core/game/shogi/shogi_engine.py:297:12",
    "node": "GeneratorExp",
    "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
+   "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
   }
  ],
  "partial_notes": [

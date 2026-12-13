@@ -2,22 +2,10 @@
  "source": "core/game/trpg/system.py",
  "from": "python",
  "to": "rust",
- "total": 616,
- "full": 591,
+ "total": 620,
+ "full": 597,
  "partial": 22,
  "unsupported": [
-  {
-   "src": "core/game/trpg/system.py:130:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/game/trpg/system.py:133:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
   {
    "src": "core/game/trpg/system.py:150:38",
    "node": "MethodCall",

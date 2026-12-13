@@ -2,9 +2,9 @@
  "source": "core/general/action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 1454,
- "full": 1349,
- "partial": 84,
+ "total": 1460,
+ "full": 1353,
+ "partial": 87,
  "unsupported": [
   {
    "src": "core/general/action_registry.py:184:4",
@@ -101,12 +101,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/action_registry.py:603:21",
-   "node": "DictComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
   },
   {
    "src": "core/general/action_registry.py:612:16",
@@ -531,6 +525,12 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "core/general/action_registry.py:585:36",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
    "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
@@ -541,6 +541,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/action_registry.py:603:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "core/general/action_registry.py:610:4",

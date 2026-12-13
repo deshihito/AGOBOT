@@ -9405,8 +9405,16 @@ impl GvcPermCommandTest {
         use crate::core::general::action_registry::build_vc_actions;
         use crate::core::vc::common::GVC_ROOM_FORMS;
         // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE (tests/test_gvc_room_themes.py:342:8)
-        let mut genre_values =
-            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
+        let mut genre_values = {
+            let mut __out: Vec<_> = Vec::new();
+            for items in VOICE_ACTIONS_BY_GENRE.values().into_iter() {
+                for __comp_item in items.into_iter() {
+                    let (_l, v) = __comp_item.clone();
+                    __out.push(v);
+                }
+            }
+            __out
+        };
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );

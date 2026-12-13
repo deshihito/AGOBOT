@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 160,
- "full": 156,
- "partial": 2,
+ "full": 153,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/game/thirtyone/thirtyone.py:52:18",
@@ -31,6 +31,24 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/thirtyone/thirtyone.py:32:26",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/thirtyone/thirtyone.py:64:30",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/game/thirtyone/thirtyone.py:64:31",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   }
  ],
  "llm_filled": 0,

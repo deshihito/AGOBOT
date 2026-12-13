@@ -2,8 +2,8 @@
  "source": "core/support/localization/localization.py",
  "from": "python",
  "to": "rust",
- "total": 648,
- "full": 586,
+ "total": 646,
+ "full": 588,
  "partial": 35,
  "unsupported": [
   {
@@ -25,34 +25,10 @@
    "reason": "function `guild_locale` has unannotated parameter(s): store"
   },
   {
-   "src": "core/support/localization/localization.py:109:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/localization/localization.py:109:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/support/localization/localization.py:110:11",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/localization/localization.py:121:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/localization/localization.py:122:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/localization/localization.py:124:11",

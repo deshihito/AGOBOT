@@ -2,8 +2,8 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1775,
- "full": 1591,
+ "total": 1777,
+ "full": 1597,
  "partial": 93,
  "unsupported": [
   {
@@ -47,18 +47,6 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/miq/miq.py:242:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:243:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
   },
   {
    "src": "core/general/miq/miq.py:250:16",
@@ -461,18 +449,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `fsync` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:1079:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:1080:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "core/general/miq/miq.py:1085:4",

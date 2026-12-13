@@ -2,7 +2,7 @@
  "source": "core/general/role_shop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 436,
+ "total": 435,
  "full": 379,
  "partial": 16,
  "unsupported": [
@@ -23,12 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strftime` has no rule"
-  },
-  {
-   "src": "core/general/role_shop/cog.py:58:12",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/role_shop/cog.py:67:11",

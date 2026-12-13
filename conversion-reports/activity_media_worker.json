@@ -2,8 +2,8 @@
  "source": "activity_media_worker.py",
  "from": "python",
  "to": "rust",
- "total": 673,
- "full": 555,
+ "total": 675,
+ "full": 558,
  "partial": 76,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get_data` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:99:16",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
   },
   {
    "src": "activity_media_worker.py:108:4",

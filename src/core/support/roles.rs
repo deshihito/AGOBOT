@@ -2737,7 +2737,12 @@ impl RoleSupportMixin {
         {
             target_mode = "humans".to_string();
         }
-        // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (core/support/roles.py:760:8)
+        let __chain_6 = 0;
+        let __chain_7 = __chain_6.clone();
+        let mut affected = __chain_7;
+        let __chain_8 = __chain_6.clone();
+        let mut skipped = __chain_8;
+        let mut failed = __chain_6;
         use crate::core::member_access::list_all_members;
         for member in (list_all_members(guild)).await {
             let mut is_bot = member
@@ -2761,9 +2766,9 @@ impl RoleSupportMixin {
             }
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_7: Option<(i64, i64, Option<i64>)> = None;
-                let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_6 =
+                let mut __try_ret_10: Option<(i64, i64, Option<i64>)> = None;
+                let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_9 =
                     __xlate_catch_future((async || -> Option<(i64, i64, Option<i64>)> {
                         if adding {
                             (member.add_roles(role)).await;
@@ -2774,10 +2779,10 @@ impl RoleSupportMixin {
                         None
                     })())
                     .await;
-                match __try_res_6 {
+                match __try_res_9 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_7 = __r;
+                            __try_ret_10 = __r;
                         } else {
                         }
                     }
@@ -2788,7 +2793,7 @@ impl RoleSupportMixin {
                                 &__exc,
                                 "discord.Forbidden|discord.HTTPException",
                             ) {
-                                let __h_res_9 =
+                                let __h_res_12 =
                                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                         || -> Option<(i64, i64, Option<i64>)> {
                                             crate::core::support::common::__data_logger()
@@ -2800,16 +2805,16 @@ impl RoleSupportMixin {
                                             None
                                         },
                                     ));
-                                match __h_res_9 {
+                                match __h_res_12 {
                                     Ok(__hr) => {
-                                        __try_ret_7 = __hr;
+                                        __try_ret_10 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_8 = Some(__hp);
+                                        __try_pend_11 = Some(__hp);
                                     }
                                 }
                             } else if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_10 =
+                                let __h_res_13 =
                                     std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                         || -> Option<(i64, i64, Option<i64>)> {
                                             crate::core::support::common::__data_logger()
@@ -2821,31 +2826,31 @@ impl RoleSupportMixin {
                                             None
                                         },
                                     ));
-                                match __h_res_10 {
+                                match __h_res_13 {
                                     Ok(__hr) => {
-                                        __try_ret_7 = __hr;
+                                        __try_ret_10 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_8 = Some(__hp);
+                                        __try_pend_11 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_8 = Some(__payload);
+                                __try_pend_11 = Some(__payload);
                             }
                         } else {
-                            __try_pend_8 = Some(__payload);
+                            __try_pend_11 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_8 {
+                if let Some(__p) = __try_pend_11 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_7 {
+                if let Some(__v) = __try_ret_10 {
                     return __v;
                 }
             }
         }
-        (affected, skipped, failed)
+        (affected, skipped, Some(failed))
     }
     // UNIMPLEMENTED: function `_role_bulk` has unannotated parameter(s): role (core/support/roles.py:793:4)
 }

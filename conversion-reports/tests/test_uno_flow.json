@@ -2,9 +2,9 @@
  "source": "tests/test_uno_flow.py",
  "from": "python",
  "to": "rust",
- "total": 747,
- "full": 693,
- "partial": 8,
+ "total": 770,
+ "full": 717,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_uno_flow.py:8:0",
@@ -169,24 +169,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_uno_flow.py:161:15",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "tests/test_uno_flow.py:163:37",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "tests/test_uno_flow.py:164:48",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
    "src": "tests/test_uno_flow.py:165:30",
    "node": "MethodCall",
    "rule": null,
@@ -203,12 +185,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_uno_flow.py:168:17",
-   "node": "ListComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
   },
   {
    "src": "tests/test_uno_flow.py:169:8",
@@ -303,7 +279,25 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_uno_flow.py:161:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:161:58",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_uno_flow.py:165:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:168:17",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

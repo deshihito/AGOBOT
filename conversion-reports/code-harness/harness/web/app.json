@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/app.py",
  "from": "python",
  "to": "rust",
- "total": 1945,
- "full": 1807,
- "partial": 107,
+ "total": 1948,
+ "full": 1808,
+ "partial": 110,
  "unsupported": [
   {
    "src": "code-harness/harness/web/app.py:33:0",
@@ -125,12 +125,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `poll` has no rule"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:257:12",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
   },
   {
    "src": "code-harness/harness/web/app.py:284:12",
@@ -423,6 +417,12 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "code-harness/harness/web/app.py:179:42",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
    "src": "code-harness/harness/web/app.py:186:12",
    "node": "For",
    "rule": "py-for-iter",
@@ -543,6 +543,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "code-harness/harness/web/app.py:323:20",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
    "src": "code-harness/harness/web/app.py:345:15",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -571,6 +577,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:396:85",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "code-harness/harness/web/app.py:416:16",
