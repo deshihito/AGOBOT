@@ -9114,7 +9114,7 @@ impl CogSettingsGateTest {
             100,
             "general",
         );
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| 1000.0);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_commentgacha_settings.py:267:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((channel.webhook.send).await_count()) as i128),

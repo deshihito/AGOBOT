@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3760,
- "full": 3506,
+ "total": 3750,
+ "full": 3496,
  "partial": 126,
  "unsupported": [
   {
@@ -535,12 +535,6 @@
    "reason": "module function `re.match` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1347:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:1357:32",
    "node": "MethodCall",
    "rule": null,
@@ -551,6 +545,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `cancel` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1399:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1406:73",

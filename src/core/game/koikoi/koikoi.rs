@@ -2517,7 +2517,7 @@ impl KoikoiMatch {
                         }
                     })
                     .unwrap_or_else(|| {
-                        __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                        __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
                     }),
                 &serde_json::to_value(&(3)).unwrap(),
             ) {
@@ -2768,7 +2768,7 @@ pub fn cpu_choose_play(state: KoikoiMatch, player: Option<Value>) -> i64 {
                     }
                 })
                 .unwrap_or_else(|| {
-                    __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                    __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
                 });
             if gain > best_gain {
                 let (mut best_card, mut best_gain) = (card, gain);
@@ -2783,7 +2783,76 @@ pub fn cpu_choose_play(state: KoikoiMatch, player: Option<Value>) -> i64 {
 }
 
 pub fn cpu_choose_capture(state: KoikoiMatch, player: Option<Value>, candidates: &Value) -> i64 {
-    (max(candidates)).as_i64().unwrap()
+    ({
+        let __kf = |__xlate_elem: Value| {
+            let c = __xlate_elem;
+            (
+                KIND_VALUES
+                    .iter()
+                    .find(|(__k, _)| {
+                        *__k == (CARDS
+                            .get(&c)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
+                            .clone())
+                        .get("kind")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                        .clone()
+                    })
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "{:?}",
+                                (CARDS
+                                    .get(&c)
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("{:?}", c)
+                                    ))
+                                    .clone())
+                                .get("kind")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "kind")
+                                ))
+                                .clone()
+                            ),
+                        )
+                    }),
+                c,
+            )
+        };
+        {
+            let __v = (candidates);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|__x| (__kf(__x.clone()), __x))
+        .reduce(|__a, __b| {
+            if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) {
+                __b
+            } else {
+                __a
+            }
+        })
+        .map(|__p| __p.1)
+        .unwrap_or_else(|| {
+            __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
+        })
+    })
+    .as_i64()
+    .unwrap()
 }
 
 pub fn cpu_decide(state: KoikoiMatch, player: Option<Value>, points: i64) -> bool {

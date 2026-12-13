@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_provider_router.py",
  "from": "python",
  "to": "rust",
- "total": 727,
- "full": 662,
- "partial": 36,
+ "total": 741,
+ "full": 675,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/general/ai/ai_provider_router.py:6:0",
@@ -43,10 +43,10 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:116:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
+   "src": "core/general/ai/ai_provider_router.py:113:11",
+   "node": "Call",
+   "rule": "py-builtin-sorted",
+   "reason": "sorted() key function cannot be proven callable over the element type"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:127:4",
@@ -85,10 +85,10 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:138:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
+   "src": "core/general/ai/ai_provider_router.py:134:11",
+   "node": "Call",
+   "rule": "py-builtin-sorted",
+   "reason": "sorted() key function cannot be proven callable over the element type"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:161:8",
@@ -127,10 +127,10 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:191:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
+   "src": "core/general/ai/ai_provider_router.py:187:11",
+   "node": "Call",
+   "rule": "py-builtin-sorted",
+   "reason": "sorted() key function cannot be proven callable over the element type"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:250:8",
@@ -175,10 +175,10 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/ai/ai_provider_router.py:335:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (text) escape into enclosing scope"
+   "src": "core/general/ai/ai_provider_router.py:336:25",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
   }
  ],
  "partial_notes": [
@@ -289,6 +289,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_provider_router.py:339:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

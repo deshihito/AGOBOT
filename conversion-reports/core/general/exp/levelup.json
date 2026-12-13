@@ -2,9 +2,9 @@
  "source": "core/general/exp/levelup.py",
  "from": "python",
  "to": "rust",
- "total": 917,
- "full": 835,
- "partial": 20,
+ "total": 935,
+ "full": 851,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/general/exp/levelup.py:6:0",
@@ -52,43 +52,7 @@
    "src": "core/general/exp/levelup.py:178:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_levelup_draw_tracked` has unannotated parameter(s): xy, font, fill"
-  },
-  {
-   "src": "core/general/exp/levelup.py:258:10",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/general/exp/levelup.py:259:11",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/general/exp/levelup.py:260:12",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/general/exp/levelup.py:261:12",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/general/exp/levelup.py:262:14",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/general/exp/levelup.py:263:12",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
+   "reason": "function `_levelup_draw_tracked` has unannotated parameter(s): xy, font"
   },
   {
    "src": "core/general/exp/levelup.py:265:10",
@@ -447,6 +411,42 @@
    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
+   "src": "core/general/exp/levelup.py:258:9",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:259:10",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:260:11",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:261:11",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:262:13",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:263:11",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
    "src": "core/general/exp/levelup.py:288:12",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
@@ -457,6 +457,18 @@
    "node": "Call",
    "rule": "py-builtin-tuple",
    "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/general/exp/levelup.py:459:26",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/general/exp/levelup.py:459:41",
+   "node": "BinOp",
+   "rule": "py-binop-value",
+   "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
   },
   {
    "src": "core/general/exp/levelup.py:529:12",

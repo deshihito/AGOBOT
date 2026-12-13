@@ -2049,7 +2049,7 @@ pub fn main() {
             }
         }
         let mut _ENGLISH_PAIRS = {
-            let mut __v = _ENGLISH_CATALOG
+            let __v = _ENGLISH_CATALOG
                 .as_object()
                 .unwrap()
                 .iter()
@@ -2089,16 +2089,27 @@ pub fn main() {
                     }
                 })
                 .clone();
-            let __kf = |pair| ((pair[0 as usize]).len() as i64);
-            __v.sort_by(|__a, __b| {
-                __kf(__a)
-                    .partial_cmp(&__kf(__b))
-                    .unwrap_or(std::cmp::Ordering::Equal)
+            let __rev = true;
+            let __kf = |__xlate_elem: (String, Value)| {
+                let pair = __xlate_elem;
+                (((pair).0).chars().count() as i64)
+            };
+            let mut __d: Vec<_> = __v
+                .into_iter()
+                .map(|__x| (__kf(__x.clone()), __x))
+                .collect();
+            __d.sort_by(|__a, __b| {
+                let __o = __a
+                    .0
+                    .partial_cmp(&__b.0)
+                    .unwrap_or(std::cmp::Ordering::Equal);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
             });
-            if true {
-                __v.reverse();
-            }
-            __v
+            __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
         };
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

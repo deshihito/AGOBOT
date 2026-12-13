@@ -2,8 +2,8 @@
  "source": "core/vc/transcription/buffer.py",
  "from": "python",
  "to": "rust",
- "total": 418,
- "full": 378,
+ "total": 423,
+ "full": 390,
  "partial": 22,
  "unsupported": [
   {
@@ -55,18 +55,6 @@
    "reason": "unknown function `bytearray` (no rule; not defined in this module)"
   },
   {
-   "src": "core/vc/transcription/buffer.py:43:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/transcription/buffer.py:43:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `deque` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/vc/transcription/buffer.py:90:19",
    "node": "Call",
    "rule": null,
@@ -77,36 +65,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `np.frombuffer` has no rule"
-  },
-  {
-   "src": "core/vc/transcription/buffer.py:108:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/vc/transcription/buffer.py:117:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/vc/transcription/buffer.py:121:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bytes` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/transcription/buffer.py:131:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bytes` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/transcription/buffer.py:151:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bytes` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/transcription/buffer.py:26:4",

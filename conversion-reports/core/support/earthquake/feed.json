@@ -2,8 +2,8 @@
  "source": "core/support/earthquake/feed.py",
  "from": "python",
  "to": "rust",
- "total": 529,
- "full": 488,
+ "total": 528,
+ "full": 487,
  "partial": 28,
  "unsupported": [
   {

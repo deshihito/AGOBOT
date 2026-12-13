@@ -6991,13 +6991,53 @@ impl PokerTest {
         ];
         let mut ranked = hands
             .iter()
-            .map(|hand| evaluate((*hand))[0 as usize])
+            .map(|hand| (evaluate((*hand))).0)
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_cmp(
+            __xlate_py_subscript(
+                __XlatePyVal::List(
+                    (ranked)
+                        .iter()
+                        .map(|__pyv_46| __xlate_py_from_json((__pyv_46)))
+                        .collect(),
+                ),
+                __XlatePyVal::Int((1) as i128),
+            ),
+            __xlate_py_subscript(
+                __XlatePyVal::List(
+                    (ranked)
+                        .iter()
+                        .map(|__pyv_49| __xlate_py_from_json((__pyv_49)))
+                        .collect(),
+                ),
+                __XlatePyVal::Int((2) as i128),
+            ),
+            "greater",
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_cmp(
+            __xlate_py_subscript(
+                __XlatePyVal::List(
+                    (ranked)
+                        .iter()
+                        .map(|__pyv_52| __xlate_py_from_json((__pyv_52)))
+                        .collect(),
+                ),
+                __XlatePyVal::Int((2) as i128),
+            ),
+            __xlate_py_subscript(
+                __XlatePyVal::List(
+                    (ranked)
+                        .iter()
+                        .map(|__pyv_55| __xlate_py_from_json((__pyv_55)))
+                        .collect(),
+                ),
+                __XlatePyVal::Int((0) as i128),
+            ),
+            "greater",
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_wheel_straight_flush(&mut self) {
@@ -7008,11 +7048,20 @@ impl PokerTest {
             "4♠".to_string(),
             "5♠".to_string(),
         ]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((name).to_string()),
+            __XlatePyVal::Str(("ストレートフラッシュ").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(score)),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((8) as i128),
+                __XlatePyVal::Int((5) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }

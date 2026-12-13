@@ -2,9 +2,9 @@
  "source": "cogs/support.py",
  "from": "python",
  "to": "rust",
- "total": 113,
- "full": 86,
- "partial": 11,
+ "total": 131,
+ "full": 101,
+ "partial": 13,
  "unsupported": [
   {
    "src": "cogs/support.py:45:0",
@@ -85,10 +85,16 @@
    "reason": "project import `core.support.ticket.cog` has unresolved symbol(s): TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView"
   },
   {
-   "src": "cogs/support.py:358:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (_module) escape into enclosing scope"
+   "src": "cogs/support.py:359:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `importlib.import_module` has no rule"
+  },
+  {
+   "src": "cogs/support.py:360:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setup` has no rule"
   },
   {
    "src": "cogs/support.py:376:18",
@@ -145,6 +151,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "cogs/support.py:363:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "cogs/support.py:371:0",

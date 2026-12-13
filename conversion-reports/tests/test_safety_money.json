@@ -2,9 +2,9 @@
  "source": "tests/test_safety_money.py",
  "from": "python",
  "to": "rust",
- "total": 1129,
- "full": 1014,
- "partial": 67,
+ "total": 1181,
+ "full": 1063,
+ "partial": 69,
  "unsupported": [
   {
    "src": "tests/test_safety_money.py:33:0",
@@ -223,10 +223,16 @@
    "reason": "method `_modal` has unannotated parameter `side`"
   },
   {
-   "src": "tests/test_safety_money.py:452:16",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (modal, args, kwargs, cog, interaction) escape into enclosing scope"
+   "src": "tests/test_safety_money.py:461:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_called` has no rule"
+  },
+  {
+   "src": "tests/test_safety_money.py:462:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_called` has no rule"
   },
   {
    "src": "tests/test_safety_money.py:468:8",

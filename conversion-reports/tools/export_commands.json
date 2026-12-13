@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 198,
  "full": 153,
- "partial": 28,
+ "partial": 29,
  "unsupported": [
-  {
-   "src": "tools/export_commands.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `contextlib` has no Rust mapping"
-  },
   {
    "src": "tools/export_commands.py:16:0",
    "node": "Import",
@@ -121,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tools/export_commands.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
   },
   {
    "src": "tools/export_commands.py:17:0",

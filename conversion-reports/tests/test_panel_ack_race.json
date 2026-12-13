@@ -2,9 +2,9 @@
  "source": "tests/test_panel_ack_race.py",
  "from": "python",
  "to": "rust",
- "total": 397,
- "full": 323,
- "partial": 36,
+ "total": 445,
+ "full": 363,
+ "partial": 40,
  "unsupported": [
   {
    "src": "tests/test_panel_ack_race.py:56:29",
@@ -19,10 +19,22 @@
    "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "tests/test_panel_ack_race.py:69:12",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope"
+   "src": "tests/test_panel_ack_race.py:71:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.InteractionResponded` has no rule"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:73:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:74:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
   },
   {
    "src": "tests/test_panel_ack_race.py:78:46",
@@ -79,10 +91,22 @@
    "reason": "project import `core.support.common` has unresolved symbol(s): report_callback_error"
   },
   {
-   "src": "tests/test_panel_ack_race.py:98:12",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope"
+   "src": "tests/test_panel_ack_race.py:100:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.InteractionResponded` has no rule"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:102:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:103:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
   },
   {
    "src": "tests/test_panel_ack_race.py:106:8",

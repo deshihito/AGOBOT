@@ -4157,7 +4157,7 @@ impl Drop for __XlatePatchGuard {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `contextlib` has no Rust mapping (tools/export_commands.py:15:0)
+// import contextlib (mapped)
 
 // UNIMPLEMENTED: import `importlib.util` has no Rust mapping (tools/export_commands.py:16:0)
 
@@ -4295,10 +4295,15 @@ pub async fn load_offline_bot() -> (__XlateBot, Value) {
             .map(|__e| __e.file_name().to_string_lossy().into_owned())
             .collect::<Vec<String>>()
             .clone();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     } {
         if !(name.ends_with(&".py")) || name.starts_with(&"__") {

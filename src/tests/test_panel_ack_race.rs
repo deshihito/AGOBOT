@@ -8301,7 +8301,29 @@ impl PanelLayoutViewOnErrorTest {
             let __t = ((true, false));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope (tests/test_panel_ack_race.py:69:12)
+            let __ut_label_2 = vec![format!(
+                "done={}",
+                __xlate_py_repr(&__XlatePyVal::Bool((done)))
+            )]
+            .join(", ");
+            let __ut_res_1 = __xlate_catch_future(async {
+                let mut interaction = fake_interaction(done);
+                let mut error = discord.InteractionResponded(interaction);
+                (self.view.on_error(interaction, error, ())).await;
+                interaction.get_attr("followup").send.assert_not_awaited();
+                interaction
+                    .get_attr("response")
+                    .send_message
+                    .assert_not_awaited();
+            })
+            .await;
+            if let Err((__kind, __msg)) = __ut_res_1 {
+                if __kind == "AssertionError" {
+                    self.__base.sub_failures.push((__ut_label_2, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub async fn test_normal_error_is_shown_via_followup_when_done(&mut self) {
@@ -8410,7 +8432,29 @@ impl ReportCallbackErrorTest {
             let __t = ((true, false));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope (tests/test_panel_ack_race.py:98:12)
+            let __ut_label_4 = vec![format!(
+                "done={}",
+                __xlate_py_repr(&__XlatePyVal::Bool((done)))
+            )]
+            .join(", ");
+            let __ut_res_3 = __xlate_catch_future(async {
+                let mut interaction = fake_interaction(done);
+                let mut error = discord.InteractionResponded(interaction);
+                (report_callback_error(interaction, "テスト用", error)).await;
+                interaction.get_attr("followup").send.assert_not_awaited();
+                interaction
+                    .get_attr("response")
+                    .send_message
+                    .assert_not_awaited();
+            })
+            .await;
+            if let Err((__kind, __msg)) = __ut_res_3 {
+                if __kind == "AssertionError" {
+                    self.__base.sub_failures.push((__ut_label_4, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub async fn test_normal_error_still_notifies(&mut self) {
@@ -8523,7 +8567,7 @@ impl BackgroundRecordTest {
             __XlatePyVal::List(
                 (crate::core::general::action_usage::recent_for(store, 111, 222))
                     .iter()
-                    .map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string()))
+                    .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("general:status").to_string())]),
@@ -8991,17 +9035,17 @@ impl SlowCallbackRaceTest {
         async fn callback() {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_10: Option<()> = None;
-                let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_9 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_14: Option<()> = None;
+                let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_13 = __xlate_catch_future((async || -> Option<()> {
                     (cog.dispatch_general(interaction, "exp_ranking".to_string())).await;
                     None
                 })())
                 .await;
-                match __try_res_9 {
+                match __try_res_13 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_10 = __r;
+                            __try_ret_14 = __r;
                         } else {
                         }
                     }
@@ -9009,33 +9053,33 @@ impl SlowCallbackRaceTest {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_12 = __xlate_catch_future((async || -> Option<()> {
+                                let __h_res_16 = __xlate_catch_future((async || -> Option<()> {
                                     let error: String = __exc.msg.clone();
                                     (layout_view.on_error(interaction, error, ())).await;
                                     None
                                 })(
                                 ))
                                 .await;
-                                match __h_res_12 {
+                                match __h_res_16 {
                                     Ok(__hr) => {
-                                        __try_ret_10 = __hr;
+                                        __try_ret_14 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_11 = Some(__hp);
+                                        __try_pend_15 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_11 = Some(__payload);
+                                __try_pend_15 = Some(__payload);
                             }
                         } else {
-                            __try_pend_11 = Some(__payload);
+                            __try_pend_15 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_11 {
+                if let Some(__p) = __try_pend_15 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_10 {
+                if let Some(__v) = __try_ret_14 {
                     return;
                 }
             }

@@ -2,9 +2,9 @@
  "source": "cogs/general.py",
  "from": "python",
  "to": "rust",
- "total": 357,
- "full": 344,
- "partial": 8,
+ "total": 375,
+ "full": 359,
+ "partial": 10,
  "unsupported": [
   {
    "src": "cogs/general.py:57:0",
@@ -19,10 +19,16 @@
    "reason": "project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, COIN_PATH"
   },
   {
-   "src": "cogs/general.py:122:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (_module) escape into enclosing scope"
+   "src": "cogs/general.py:123:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `importlib.import_module` has no rule"
+  },
+  {
+   "src": "cogs/general.py:124:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setup` has no rule"
   },
   {
    "src": "cogs/general.py:277:18",
@@ -79,6 +85,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "cogs/general.py:127:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "cogs/general.py:274:0",

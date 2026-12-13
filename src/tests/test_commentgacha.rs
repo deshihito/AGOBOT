@@ -6316,7 +6316,7 @@ impl CommentGachaCogTest {
             "general",
         );
         let mut message = FakeMessage::new("コメントガチャ".to_string(), channel, false, true, ());
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(message)).await;
         (channel.create_webhook).assert_awaited_once_with(
             vec![],
@@ -6408,7 +6408,7 @@ impl CommentGachaCogTest {
             true,
             (),
         );
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(message)).await;
         (channel.webhook.send).assert_awaited_once();
     }
@@ -6428,7 +6428,7 @@ impl CommentGachaCogTest {
             100,
             "general",
         );
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| 1000.0);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_commentgacha.py:147:8)
         guard.assert_awaited_once();
         todo!(
@@ -6452,7 +6452,7 @@ impl CommentGachaCogTest {
             100,
             "general",
         );
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(FakeMessage::new(
             "関係ない言葉".to_string(),
             channel,
@@ -6479,7 +6479,7 @@ impl CommentGachaCogTest {
             100,
             "general",
         );
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(FakeMessage::new(
             "コメントガチャ".to_string(),
             channel,
@@ -6517,7 +6517,7 @@ impl CommentGachaCogTest {
             100,
             "general",
         );
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(FakeMessage::new(
             "コメントガチャ".to_string(),
             channel,
@@ -6608,7 +6608,7 @@ impl CommentGachaCogTest {
             100,
             "general",
         );
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(FakeMessage::new(
             "コメントガチャ".to_string(),
             channel,
@@ -6654,7 +6654,7 @@ impl CommentGachaCogTest {
             200,
             "雑談",
         );
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| 1000.0);
         let mut message = FakeMessage::new(
             ("コメントガチャ <#200>").to_string(),
             here,
@@ -6689,7 +6689,7 @@ impl CommentGachaCogTest {
             200,
             "雑談",
         );
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| 1000.0);
         let mut message = FakeMessage::new(
             "コメントガチャ#雑談".to_string(),
             here,
@@ -6722,7 +6722,7 @@ impl CommentGachaCogTest {
             100,
             "general",
         );
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| 1000.0);
         let mut message = FakeMessage::new(
             "コメントガチャ#存在しない".to_string(),
             here,
@@ -6750,7 +6750,7 @@ impl CommentGachaCogTest {
             100,
             "general",
         );
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(FakeMessage::new(
             "コメントガチャ".to_string(),
             channel,

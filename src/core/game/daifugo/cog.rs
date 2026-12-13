@@ -836,6 +836,9 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    __xlate_value_str(v)
+}
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -2617,17 +2620,28 @@ pub fn strength(r: String, revolution: bool) -> i64 {
 
 pub fn sort_hand(hand: Vec<Value>) -> Vec<Value> {
     {
-        let mut __v = hand.clone();
-        let __kf = |c| (strength(rank(c), false), c);
-        __v.sort_by(|__a, __b| {
-            __kf(__a)
-                .partial_cmp(&__kf(__b))
-                .unwrap_or(std::cmp::Ordering::Equal)
+        let __v = hand.clone();
+        let __rev = false;
+        let __kf = |__xlate_elem: Value| {
+            let c = __xlate_elem;
+            (strength(rank(__str_of(&(c))), false), c)
+        };
+        let mut __d: Vec<_> = __v
+            .into_iter()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .collect();
+        __d.sort_by(|__a, __b| {
+            let __o = __a
+                .0
+                .partial_cmp(&__b.0)
+                .unwrap_or(std::cmp::Ordering::Equal);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
         });
-        if false {
-            __v.reverse();
-        }
-        __v
+        __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
     }
 }
 
@@ -2887,8 +2901,10 @@ impl DaifugoGame {
         }
         .collect::<Vec<_>>();
         let mut rest = {
-            let mut __v = active.clone();
-            let __kf = |u| {
+            let __v = active.clone();
+            let __rev = false;
+            let __kf = |__xlate_elem: Value| {
+                let u = __xlate_elem;
                 (
                     __len(&__get_or(&self.hands, u, serde_json::Value::Array(vec![]))),
                     {
@@ -2900,15 +2916,22 @@ impl DaifugoGame {
                     },
                 )
             };
-            __v.sort_by(|__a, __b| {
-                __kf(__a)
-                    .partial_cmp(&__kf(__b))
-                    .unwrap_or(std::cmp::Ordering::Equal)
+            let mut __d: Vec<_> = __v
+                .into_iter()
+                .map(|__x| (__kf(__x.clone()), __x))
+                .collect();
+            __d.sort_by(|__a, __b| {
+                let __o = __a
+                    .0
+                    .partial_cmp(&__b.0)
+                    .unwrap_or(std::cmp::Ordering::Equal);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
             });
-            if false {
-                __v.reverse();
-            }
-            __v
+            __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
         };
         self.finished.extend(rest);
         self.auto_ended = true;
@@ -3188,10 +3211,15 @@ impl Daifugo {
                     serde_json::to_value(
                         &({
                             let mut __v = g.passed.iter().cloned().collect::<Vec<_>>();
-                            __v.sort();
-                            if false {
-                                __v.reverse();
-                            }
+                            let __rev = false;
+                            __v.sort_by(|__a, __b| {
+                                let __o = __a.cmp(__b);
+                                if __rev {
+                                    __o.reverse()
+                                } else {
+                                    __o
+                                }
+                            });
                             __v
                         }),
                     )

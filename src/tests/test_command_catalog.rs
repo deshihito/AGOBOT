@@ -10017,7 +10017,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `contextlib` has no Rust mapping (tests/test_command_catalog.py:11:0)
+// import contextlib (mapped)
 
 // import io (mapped)
 
@@ -10320,7 +10320,53 @@ impl CommandCatalogTest {
             for task in todo!("UNIMPLEMENTED: `asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported") {
                 task.cancel();
             }
-            // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_command_catalog.py:96:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_5: Option<()> = None;
+                let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<()> {
+                        CommandCatalogTest::__classvar_loop().lock().unwrap().clone().run_until_complete(todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"));
+                        None
+                    },
+                ));
+                match __try_res_4 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_5 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_7 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
+                                );
+                                match __h_res_7 {
+                                    Ok(__hr) => {
+                                        __try_ret_5 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_6 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_6 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_6 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_5 {
+                    return;
+                }
+            }
             CommandCatalogTest::__classvar_loop()
                 .lock()
                 .unwrap()
@@ -10379,13 +10425,18 @@ impl CommandCatalogTest {
             .iter()
             .cloned()
             .collect::<Vec<_>>();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         };
-        __xlate_assert_eq(__XlatePyVal::List((missing).iter().map(|__pyv_5| __xlate_py_from_json((__pyv_5))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "core/help/help/command_meta.py の COMMAND_META に、これらのコマンドの category（と必要なら summary・hidden など）を追加してください")));
+        __xlate_assert_eq(__XlatePyVal::List((missing).iter().map(|__pyv_9| __xlate_py_from_json((__pyv_9))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "core/help/help/command_meta.py の COMMAND_META に、これらのコマンドの category（と必要なら summary・hidden など）を追加してください")));
     }
     pub fn test_metadata_refers_to_existing_commands(&mut self) {
         let mut stale = {
@@ -10439,13 +10490,18 @@ impl CommandCatalogTest {
             .iter()
             .cloned()
             .collect::<Vec<_>>();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         };
-        __xlate_assert_eq(__XlatePyVal::List((stale).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "COMMAND_META に、もう存在しないコマンドが残っています（消すか OPTIONAL_COMMANDS へ）")));
+        __xlate_assert_eq(__XlatePyVal::List((stale).iter().map(|__pyv_11| __xlate_py_from_json((__pyv_11))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "COMMAND_META に、もう存在しないコマンドが残っています（消すか OPTIONAL_COMMANDS へ）")));
     }
     pub fn test_removed_legacy_voice_commands_are_gone(&mut self) {
         let mut removed = vec![
@@ -10525,18 +10581,18 @@ impl CommandCatalogTest {
         .cloned()
         .collect::<std::collections::HashSet<_>>();
         for key in removed {
-            let __ut_label_9 = vec![format!(
+            let __ut_label_13 = vec![format!(
                 "command={}",
                 __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
             )]
             .join(", ");
-            let __ut_res_8 = __xlate_catch(|| {
+            let __ut_res_12 = __xlate_catch(|| {
                 __xlate_assert_not_in(
                     __XlatePyVal::Str((key).to_string()),
                     __XlatePyVal::Set(
                         (registered)
                             .iter()
-                            .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                            .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
                             .collect(),
                     ),
                     self.__base.long_message,
@@ -10559,7 +10615,7 @@ impl CommandCatalogTest {
                         key,
                         true,
                     )) {
-                        Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
+                        Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
                         None => __XlatePyVal::Null,
                     };
                     if !matches!(__v, __XlatePyVal::Null) {
@@ -10571,9 +10627,11 @@ impl CommandCatalogTest {
                     }
                 };
             });
-            if let Err((__kind, __msg)) = __ut_res_8 {
+            if let Err((__kind, __msg)) = __ut_res_12 {
                 if __kind == "AssertionError" {
-                    self.__base.sub_failures.push((__ut_label_9, __kind, __msg));
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_13, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -10596,7 +10654,7 @@ impl CommandCatalogTest {
                     .map(|k| (*k).clone())
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_15| __xlate_py_from_json((__pyv_15)))
+                .map(|__pyv_19| __xlate_py_from_json((__pyv_19)))
                 .collect(),
             ),
             self.__base.long_message,
@@ -10610,29 +10668,29 @@ impl CommandCatalogTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            let __ut_label_17 = vec![format!(
+            let __ut_label_21 = vec![format!(
                 "kept={}",
                 __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
             )]
             .join(", ");
-            let __ut_res_16 = __xlate_catch(|| {
+            let __ut_res_20 = __xlate_catch(|| {
                 __xlate_assert_in(
                     __XlatePyVal::Str((key).to_string()),
                     __XlatePyVal::Set(
                         (registered)
                             .iter()
-                            .map(|__pyv_19| __xlate_py_from_json((__pyv_19)))
+                            .map(|__pyv_23| __xlate_py_from_json((__pyv_23)))
                             .collect(),
                     ),
                     self.__base.long_message,
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_16 {
+            if let Err((__kind, __msg)) = __ut_res_20 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_17, __kind, __msg));
+                        .push((__ut_label_21, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -10669,18 +10727,18 @@ impl CommandCatalogTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            let __ut_label_21 = vec![format!(
+            let __ut_label_25 = vec![format!(
                 "command={}",
                 __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
             )]
             .join(", ");
-            let __ut_res_20 = __xlate_catch(|| {
+            let __ut_res_24 = __xlate_catch(|| {
                 __xlate_assert_not_in(
                     __XlatePyVal::Str((key).to_string()),
                     __XlatePyVal::Set(
                         (registered)
                             .iter()
-                            .map(|__pyv_23| __xlate_py_from_json((__pyv_23)))
+                            .map(|__pyv_27| __xlate_py_from_json((__pyv_27)))
                             .collect(),
                     ),
                     self.__base.long_message,
@@ -10699,18 +10757,18 @@ impl CommandCatalogTest {
                     __XlatePyVal::Set(
                         (site)
                             .iter()
-                            .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
+                            .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
                             .collect(),
                     ),
                     self.__base.long_message,
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_20 {
+            if let Err((__kind, __msg)) = __ut_res_24 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_21, __kind, __msg));
+                        .push((__ut_label_25, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -10721,7 +10779,7 @@ impl CommandCatalogTest {
             __XlatePyVal::Set(
                 (registered)
                     .iter()
-                    .map(|__pyv_27| __xlate_py_from_json((__pyv_27)))
+                    .map(|__pyv_31| __xlate_py_from_json((__pyv_31)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -10811,17 +10869,22 @@ impl CommandCatalogTest {
             .iter()
             .cloned()
             .collect::<Vec<_>>();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         };
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (stale)
                     .iter()
-                    .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                    .map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -10871,18 +10934,18 @@ impl CommandCatalogTest {
         )
         .unwrap();
         for key in removed {
-            let __ut_label_31 = vec![format!(
+            let __ut_label_35 = vec![format!(
                 "command={}",
                 __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
             )]
             .join(", ");
-            let __ut_res_30 = __xlate_catch(|| {
+            let __ut_res_34 = __xlate_catch(|| {
                 __xlate_assert_not_in(
                     __XlatePyVal::Str((key).to_string()),
                     __XlatePyVal::Set(
                         (registered)
                             .iter()
-                            .map(|__pyv_33| __xlate_py_from_json((__pyv_33)))
+                            .map(|__pyv_37| __xlate_py_from_json((__pyv_37)))
                             .collect(),
                     ),
                     self.__base.long_message,
@@ -10905,7 +10968,7 @@ impl CommandCatalogTest {
                         key,
                         true,
                     )) {
-                        Some(__pyv_35) => __xlate_py_from_json((__pyv_35)),
+                        Some(__pyv_39) => __xlate_py_from_json((__pyv_39)),
                         None => __XlatePyVal::Null,
                     };
                     if !matches!(__v, __XlatePyVal::Null) {
@@ -10929,11 +10992,11 @@ impl CommandCatalogTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_30 {
+            if let Err((__kind, __msg)) = __ut_res_34 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_31, __kind, __msg));
+                        .push((__ut_label_35, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -10943,29 +11006,29 @@ impl CommandCatalogTest {
             let __t = (("/game".to_string(),));
             vec![__t.0.clone()].into_iter()
         } {
-            let __ut_label_37 = vec![format!(
+            let __ut_label_41 = vec![format!(
                 "kept={}",
                 __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
             )]
             .join(", ");
-            let __ut_res_36 = __xlate_catch(|| {
+            let __ut_res_40 = __xlate_catch(|| {
                 __xlate_assert_in(
                     __XlatePyVal::Str((key).to_string()),
                     __XlatePyVal::Set(
                         (registered)
                             .iter()
-                            .map(|__pyv_39| __xlate_py_from_json((__pyv_39)))
+                            .map(|__pyv_43| __xlate_py_from_json((__pyv_43)))
                             .collect(),
                     ),
                     self.__base.long_message,
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_36 {
+            if let Err((__kind, __msg)) = __ut_res_40 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_37, __kind, __msg));
+                        .push((__ut_label_41, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -10997,10 +11060,15 @@ impl CommandCatalogTest {
         ]);
         for file in {
             let mut __v = __xlate_glob(&data_dir, &"commands*.json", false).clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         } {
             let mut names = {
@@ -11039,7 +11107,7 @@ impl CommandCatalogTest {
                     .clone()
             })
             .collect::<std::collections::HashSet<_>>();
-            let __ut_label_41 = vec![format!(
+            let __ut_label_45 = vec![format!(
                 "file={}",
                 __xlate_py_repr(&__XlatePyVal::Str(
                     (file
@@ -11050,20 +11118,20 @@ impl CommandCatalogTest {
                 ))
             )]
             .join(", ");
-            let __ut_res_40 = __xlate_catch(|| {
+            let __ut_res_44 = __xlate_catch(|| {
                 __xlate_assert_false(
                     __xlate_py_binop(
                         "&",
                         __XlatePyVal::Set(
                             (names)
                                 .iter()
-                                .map(|__pyv_45| __xlate_py_from_json((__pyv_45)))
+                                .map(|__pyv_49| __xlate_py_from_json((__pyv_49)))
                                 .collect(),
                         ),
                         __XlatePyVal::Set(
                             (removed)
                                 .iter()
-                                .map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string()))
+                                .map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string()))
                                 .collect(),
                         ),
                     ),
@@ -11071,11 +11139,11 @@ impl CommandCatalogTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_40 {
+            if let Err((__kind, __msg)) = __ut_res_44 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_41, __kind, __msg));
+                        .push((__ut_label_45, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -11095,7 +11163,7 @@ impl CommandCatalogTest {
             __XlatePyVal::List(
                 (ids)
                     .iter()
-                    .map(|__pyv_49| __xlate_py_from_json((__pyv_49)))
+                    .map(|__pyv_53| __xlate_py_from_json((__pyv_53)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -11112,17 +11180,17 @@ impl CommandCatalogTest {
         for category in crate::core::help::help::command_meta::__data_CATEGORIES() {
             __xlate_assert_true(
                 {
-                    let __pyb_50 = __xlate_py_subscript(
+                    let __pyb_54 = __xlate_py_subscript(
                         __xlate_py_from_json(&(category)),
                         __XlatePyVal::Str(("label").to_string()),
                     );
-                    if __xlate_py_truthy(&__pyb_50) {
+                    if __xlate_py_truthy(&__pyb_54) {
                         __xlate_py_subscript(
                             __xlate_py_from_json(&(category)),
                             __XlatePyVal::Str(("description").to_string()),
                         )
                     } else {
-                        __pyb_50
+                        __pyb_54
                     }
                 },
                 self.__base.long_message,
@@ -11139,12 +11207,12 @@ impl CommandCatalogTest {
             .unwrap()
             .iter()
         {
-            let __ut_label_52 = vec![format!(
+            let __ut_label_56 = vec![format!(
                 "command={}",
                 __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
             )]
             .join(", ");
-            let __ut_res_51 = __xlate_catch(|| {
+            let __ut_res_55 = __xlate_catch(|| {
                 __xlate_assert_in(
                     __xlate_py_method(
                         __xlate_py_from_json((meta)),
@@ -11154,18 +11222,18 @@ impl CommandCatalogTest {
                     __XlatePyVal::List(
                         (ids)
                             .iter()
-                            .map(|__pyv_54| __xlate_py_from_json((__pyv_54)))
+                            .map(|__pyv_58| __xlate_py_from_json((__pyv_58)))
                             .collect(),
                     ),
                     self.__base.long_message,
                     Some(format!("{}", "category は CATEGORIES の id にしてください")),
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_51 {
+            if let Err((__kind, __msg)) = __ut_res_55 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_52, __kind, __msg));
+                        .push((__ut_label_56, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -11202,7 +11270,7 @@ impl CommandCatalogTest {
                 })
                 .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_56| __xlate_py_from_json((__pyv_56)))
+                .map(|__pyv_60| __xlate_py_from_json((__pyv_60)))
                 .collect(),
             ),
             self.__base.long_message,
@@ -11216,7 +11284,102 @@ impl CommandCatalogTest {
             "voice".to_string(),
         ]);
         for category in crate::core::help::help::command_meta::__data_CATEGORIES() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (entries) escape into enclosing scope (tests/test_command_catalog.py:205:12)
+            let __ut_label_62 = vec![format!(
+                "category={}",
+                __xlate_py_repr(&__xlate_py_subscript(
+                    __xlate_py_from_json(&(category)),
+                    __XlatePyVal::Str(("id").to_string())
+                ))
+            )]
+            .join(", ");
+            let __ut_res_61 = __xlate_catch(|| {
+                let mut entries = {
+                    let __v = ((CommandCatalogTest::__classvar_catalog()
+                        .lock()
+                        .unwrap()
+                        .clone())
+                    .get("commands")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands")))
+                    .clone());
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .filter(|c| {
+                    __xlate_value_compare(
+                        "==",
+                        &(c).get("category")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "category"))
+                            })
+                            .clone(),
+                        &(category)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone(),
+                    )
+                })
+                .map(|c| c)
+                .collect::<Vec<_>>();
+                __xlate_assert_true(
+                    __XlatePyVal::List(
+                        (entries)
+                            .iter()
+                            .map(|__pyv_64| __xlate_py_from_json((__pyv_64)))
+                            .collect(),
+                    ),
+                    self.__base.long_message,
+                    Some(format!("{}", "カテゴリに属するコマンドがありません")),
+                );
+                if visible_categories.contains(
+                    &(category)
+                        .get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone(),
+                ) {
+                    __xlate_assert_true(
+                        __XlatePyVal::List(
+                            (crate::core::help::help::command_catalog::visible_commands(
+                                &(CommandCatalogTest::__classvar_catalog()
+                                    .lock()
+                                    .unwrap()
+                                    .clone()),
+                                Some(__str_of(
+                                    &((category)
+                                        .get("id")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "id"))
+                                        })
+                                        .clone()),
+                                )),
+                            ))
+                            .iter()
+                            .map(|__pyv_66| __xlate_py_from_json((__pyv_66)))
+                            .collect(),
+                        ),
+                        self.__base.long_message,
+                        None,
+                    );
+                }
+            });
+            if let Err((__kind, __msg)) = __ut_res_61 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_62, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub fn test_visible_commands_have_summary_and_usage(&mut self) {
@@ -11227,7 +11390,7 @@ impl CommandCatalogTest {
                 .clone()),
             { None },
         ) {
-            let __ut_label_58 = vec![format!(
+            let __ut_label_68 = vec![format!(
                 "command={}",
                 __xlate_py_repr(&__XlatePyVal::Str(
                     (command_key(
@@ -11254,7 +11417,7 @@ impl CommandCatalogTest {
                 ))
             )]
             .join(", ");
-            let __ut_res_57 = __xlate_catch(|| {
+            let __ut_res_67 = __xlate_catch(|| {
                 __xlate_assert_true(
                     __xlate_py_method(
                         __xlate_py_subscript(
@@ -11279,12 +11442,12 @@ impl CommandCatalogTest {
                         "startswith",
                         vec![if __xlate_py_truthy(
                             &(__XlatePyVal::Bool({
-                                let __pyc_59 = __xlate_py_subscript(
+                                let __pyc_69 = __xlate_py_subscript(
                                     __xlate_py_from_json(&(entry)),
                                     __XlatePyVal::Str(("kind").to_string()),
                                 );
-                                let __pyc_60 = __XlatePyVal::Str(("slash").to_string());
-                                __xlate_py_compare("==", &__pyc_59, &__pyc_60)
+                                let __pyc_70 = __XlatePyVal::Str(("slash").to_string());
+                                __xlate_py_compare("==", &__pyc_69, &__pyc_70)
                             })),
                         ) {
                             __XlatePyVal::Str(("/").to_string())
@@ -11296,11 +11459,11 @@ impl CommandCatalogTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_57 {
+            if let Err((__kind, __msg)) = __ut_res_67 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_58, __kind, __msg));
+                        .push((__ut_label_68, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -11327,7 +11490,61 @@ impl CommandCatalogTest {
             ]
             .into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (entry) escape into enclosing scope (tests/test_command_catalog.py:219:12)
+            let __ut_label_72 = vec![format!(
+                "command={}",
+                __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_71 = __xlate_catch(|| {
+                let mut entry = crate::core::help::help::command_catalog::find_command(
+                    &(CommandCatalogTest::__classvar_catalog()
+                        .lock()
+                        .unwrap()
+                        .clone()),
+                    key,
+                    true,
+                );
+                __xlate_assert_true(
+                    __xlate_py_subscript(
+                        match &(entry) {
+                            Some(__pyv_75) => __xlate_py_from_json((__pyv_75)),
+                            None => __XlatePyVal::Null,
+                        },
+                        __XlatePyVal::Str(("hidden").to_string()),
+                    ),
+                    self.__base.long_message,
+                    None,
+                );
+                {
+                    let __v = match &(crate::core::help::help::command_catalog::find_command(
+                        &(CommandCatalogTest::__classvar_catalog()
+                            .lock()
+                            .unwrap()
+                            .clone()),
+                        key,
+                        false,
+                    )) {
+                        Some(__pyv_77) => __xlate_py_from_json((__pyv_77)),
+                        None => __XlatePyVal::Null,
+                    };
+                    if !matches!(__v, __XlatePyVal::Null) {
+                        __xlate_assert_fail(
+                            self.__base.long_message,
+                            format!("{} is not None", __xlate_py_repr(&__v)),
+                            None,
+                        );
+                    }
+                };
+            });
+            if let Err((__kind, __msg)) = __ut_res_71 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_72, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub fn test_all_prefix_commands_are_hidden_from_help(&mut self) {
@@ -11360,7 +11577,7 @@ impl CommandCatalogTest {
                     .clone(),
                 &serde_json::to_value(&("prefix")).unwrap(),
             ) {
-                let __ut_label_62 = vec![format!(
+                let __ut_label_79 = vec![format!(
                     "command={}",
                     __xlate_py_repr(&__XlatePyVal::Str(
                         (command_key(
@@ -11387,7 +11604,7 @@ impl CommandCatalogTest {
                     ))
                 )]
                 .join(", ");
-                let __ut_res_61 = __xlate_catch(|| {
+                let __ut_res_78 = __xlate_catch(|| {
                     __xlate_assert_true(
                         __xlate_py_subscript(
                             __xlate_py_from_json(&(entry)),
@@ -11422,7 +11639,7 @@ impl CommandCatalogTest {
                             ),
                             false,
                         )) {
-                            Some(__pyv_64) => __xlate_py_from_json((__pyv_64)),
+                            Some(__pyv_81) => __xlate_py_from_json((__pyv_81)),
                             None => __XlatePyVal::Null,
                         };
                         if !matches!(__v, __XlatePyVal::Null) {
@@ -11434,11 +11651,11 @@ impl CommandCatalogTest {
                         }
                     };
                 });
-                if let Err((__kind, __msg)) = __ut_res_61 {
+                if let Err((__kind, __msg)) = __ut_res_78 {
                     if __kind == "AssertionError" {
                         self.__base
                             .sub_failures
-                            .push((__ut_label_62, __kind, __msg));
+                            .push((__ut_label_79, __kind, __msg));
                     } else {
                         __xlate_raise(&__kind, __msg);
                     }
@@ -11489,7 +11706,7 @@ impl CommandCatalogTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(doubt) {
-                    Some(__pyv_67) => __xlate_py_from_json((__pyv_67)),
+                    Some(__pyv_84) => __xlate_py_from_json((__pyv_84)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("guide").to_string()),
@@ -11512,7 +11729,7 @@ impl CommandCatalogTest {
                     "!doubt".to_string(),
                     true,
                 )) {
-                    Some(__pyv_70) => __xlate_py_from_json((__pyv_70)),
+                    Some(__pyv_87) => __xlate_py_from_json((__pyv_87)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("guide").to_string()),
@@ -11540,12 +11757,12 @@ impl CommandCatalogTest {
             .iter()
         {
             if __truthy(&(__get(&meta, "guide_key"))) {
-                let __ut_label_72 = vec![format!(
+                let __ut_label_89 = vec![format!(
                     "command={}",
                     __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
                 )]
                 .join(", ");
-                let __ut_res_71 = __xlate_catch(|| {
+                let __ut_res_88 = __xlate_catch(|| {
                     __xlate_assert_in(
                         __xlate_py_subscript(
                             __xlate_py_from_json((meta)),
@@ -11556,11 +11773,11 @@ impl CommandCatalogTest {
                         None,
                     );
                 });
-                if let Err((__kind, __msg)) = __ut_res_71 {
+                if let Err((__kind, __msg)) = __ut_res_88 {
                     if __kind == "AssertionError" {
                         self.__base
                             .sub_failures
-                            .push((__ut_label_72, __kind, __msg));
+                            .push((__ut_label_89, __kind, __msg));
                     } else {
                         __xlate_raise(&__kind, __msg);
                     }
@@ -11578,7 +11795,7 @@ impl CommandCatalogTest {
                         .clone()),
                 ))
                 .iter()
-                .map(|__pyv_74| __XlatePyVal::Str((__pyv_74).to_string()))
+                .map(|__pyv_91| __XlatePyVal::Str((__pyv_91).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -11587,18 +11804,18 @@ impl CommandCatalogTest {
         );
     }
     pub fn test_export_writes_valid_json(&mut self) {
-        let __td_75 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_75.name();
+        let __td_92 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_92.name();
         let mut path = std::path::PathBuf::from(tmp).join("commands.json");
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_command_catalog.py:267:12)
         let mut text = std::fs::read_to_string(&path).unwrap();
-        __td_75.exit();
+        __td_92.exit();
         let mut catalog = serde_json::from_str::<serde_json::Value>(&text).unwrap();
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (validate_catalog(&(catalog)))
                     .iter()
-                    .map(|__pyv_77| __XlatePyVal::Str((__pyv_77).to_string()))
+                    .map(|__pyv_94| __XlatePyVal::Str((__pyv_94).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -11647,7 +11864,7 @@ impl CommandCatalogTest {
                     &(serde_json::from_str::<serde_json::Value>(&out.getvalue()).unwrap()),
                 ))
                 .iter()
-                .map(|__pyv_79| __XlatePyVal::Str((__pyv_79).to_string()))
+                .map(|__pyv_96| __XlatePyVal::Str((__pyv_96).to_string()))
                 .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -11925,7 +12142,7 @@ impl CommandCatalogTest {
             __xlate_py_builtin(
                 "len",
                 vec![match &(embed.description) {
-                    Some(__pyv_82) => __XlatePyVal::Str((__pyv_82).to_string()),
+                    Some(__pyv_99) => __XlatePyVal::Str((__pyv_99).to_string()),
                     None => __XlatePyVal::Null,
                 }],
             ),
@@ -11937,7 +12154,7 @@ impl CommandCatalogTest {
         __xlate_assert_true(
             __xlate_py_method(
                 match &(embed.description) {
-                    Some(__pyv_85) => __XlatePyVal::Str((__pyv_85).to_string()),
+                    Some(__pyv_102) => __XlatePyVal::Str((__pyv_102).to_string()),
                     None => __XlatePyVal::Null,
                 },
                 "startswith",
@@ -12007,7 +12224,7 @@ impl CommandCatalogTest {
                         { None },
                     ))
                     .iter()
-                    .map(|__pyv_88| __xlate_py_from_json((__pyv_88)))
+                    .map(|__pyv_105| __xlate_py_from_json((__pyv_105)))
                     .collect(),
                 )],
             ),
@@ -12100,12 +12317,12 @@ impl CommandCatalogTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            let __ut_label_90 = vec![format!(
+            let __ut_label_107 = vec![format!(
                 "unknown={}",
                 __xlate_py_repr(&__XlatePyVal::Str((unknown).to_string()))
             )]
             .join(", ");
-            let __ut_res_89 = __xlate_catch(|| {
+            let __ut_res_106 = __xlate_catch(|| {
                 self.run_async(callback(
                     CommandCatalogTest::__classvar_cog().lock().unwrap().clone(),
                     interaction,
@@ -12116,11 +12333,11 @@ impl CommandCatalogTest {
                 todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
             });
-            if let Err((__kind, __msg)) = __ut_res_89 {
+            if let Err((__kind, __msg)) = __ut_res_106 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_90, __kind, __msg));
+                        .push((__ut_label_107, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }

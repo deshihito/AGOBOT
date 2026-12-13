@@ -2,9 +2,9 @@
  "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total": 1319,
- "full": 1217,
- "partial": 34,
+ "total": 1412,
+ "full": 1293,
+ "partial": 36,
  "unsupported": [
   {
    "src": "core/support/quest.py:6:0",
@@ -25,10 +25,10 @@
    "reason": "method `removeprefix` has no rule"
   },
   {
-   "src": "core/support/quest.py:102:30",
+   "src": "core/support/quest.py:102:74",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `filter` (no rule; not defined in this module)"
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/quest.py:102:43",
@@ -49,6 +49,12 @@
    "reason": "unknown function `filter` (no rule; not defined in this module)"
   },
   {
+   "src": "core/support/quest.py:102:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
    "src": "core/support/quest.py:102:43",
    "node": "Call",
    "rule": null,
@@ -61,10 +67,52 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/quest.py:103:30",
+   "src": "core/support/quest.py:102:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:102:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `map` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:102:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:102:30",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `filter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:102:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:102:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `map` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:102:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:103:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/quest.py:103:43",
@@ -83,6 +131,54 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `filter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:103:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:103:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `map` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:103:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:103:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:103:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `map` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:103:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/quest.py:103:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `filter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:103:74",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/quest.py:103:43",
@@ -349,12 +445,6 @@
    "reason": "decorator `@tasks.loop(seconds=QUEST_POLL_SECONDS)` is unsupported by default"
   },
   {
-   "src": "core/support/quest.py:818:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (guild, settings, store, targets) escape into enclosing scope"
-  },
-  {
    "src": "core/support/quest.py:835:14",
    "node": "Call",
    "rule": "py-asyncio-runtime",
@@ -565,6 +655,18 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/quest.py:823:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/quest.py:830:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/support/quest.py:843:8",

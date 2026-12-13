@@ -2,8 +2,8 @@
  "source": "core/game/rta/worker.py",
  "from": "python",
  "to": "rust",
- "total": 365,
- "full": 299,
+ "total": 328,
+ "full": 266,
  "partial": 16,
  "unsupported": [
   {
@@ -184,7 +184,7 @@
    "src": "core/game/rta/worker.py:70:12",
    "node": "Try",
    "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (due, kind, rem) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `try`/`except` (rem) escape into enclosing scope"
   },
   {
    "src": "core/game/rta/worker.py:93:16",
@@ -235,34 +235,10 @@
    "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "core/game/rta/worker.py:115:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `run_in_executor` has no rule"
-  },
-  {
-   "src": "core/game/rta/worker.py:114:34",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/game/rta/worker.py:122:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_ntp` has no rule"
-  },
-  {
-   "src": "core/game/rta/worker.py:123:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `info` has no rule"
-  },
-  {
-   "src": "core/game/rta/worker.py:119:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `log` has no rule"
+   "src": "core/game/rta/worker.py:113:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (delay, offset) escape into enclosing scope"
   },
   {
    "src": "core/game/rta/worker.py:131:15",

@@ -2,9 +2,9 @@
  "source": "core/game/majority/majority.py",
  "from": "python",
  "to": "rust",
- "total": 280,
- "full": 267,
- "partial": 13,
+ "total": 277,
+ "full": 263,
+ "partial": 14,
  "unsupported": [],
  "partial_notes": [
   {
@@ -72,6 +72,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/majority/majority.py:106:43",
+   "node": "UnaryOp",
+   "rule": "py-unary-value",
+   "reason": "dynamic Value unary operation (JSON value model)"
   },
   {
    "src": "core/game/majority/majority.py:113:15",

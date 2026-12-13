@@ -11957,7 +11957,112 @@ impl TradeModalFiniteTest {
                 let __t = (("buy".to_string(), "sell".to_string()));
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
-                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (modal, args, kwargs, cog, interaction) escape into enclosing scope (tests/test_safety_money.py:452:16)
+                let __ut_label_264 = vec![
+                    format!(
+                        "raw={}",
+                        __xlate_py_repr(&__XlatePyVal::Str((raw).to_string()))
+                    ),
+                    format!(
+                        "side={}",
+                        __xlate_py_repr(&__XlatePyVal::Str((side).to_string()))
+                    ),
+                ]
+                .join(", ");
+                let __ut_res_263 = __xlate_catch(|| {
+                    let (mut modal, mut cog) = self._modal(side, raw);
+                    let mut interaction = _FakeInteraction::new(1);
+                    __xlate_block_on(modal.on_submit(interaction));
+                    __xlate_assert_eq(
+                        __xlate_py_builtin(
+                            "len",
+                            vec![__XlatePyVal::List(
+                                (interaction.response.sent)
+                                    .iter()
+                                    .map(|__pyv_275| {
+                                        let __pyt_276 = (__pyv_275);
+                                        __XlatePyVal::Tuple(vec![
+                                            __XlatePyVal::List(
+                                                (&__pyt_276.0)
+                                                    .iter()
+                                                    .map(|__pyv_277| {
+                                                        __xlate_py_from_json((__pyv_277))
+                                                    })
+                                                    .collect(),
+                                            ),
+                                            __XlatePyVal::Dict(
+                                                (&__pyt_276.1)
+                                                    .iter()
+                                                    .map(|(__pyk_278, __pyv_279)| {
+                                                        (
+                                                            __XlatePyVal::Str(
+                                                                (__pyk_278).to_string(),
+                                                            ),
+                                                            __xlate_py_from_json((__pyv_279)),
+                                                        )
+                                                    })
+                                                    .collect(),
+                                            ),
+                                        ])
+                                    })
+                                    .collect(),
+                            )],
+                        ),
+                        __XlatePyVal::Int((1) as i128),
+                        self.__base.long_message,
+                        None,
+                    );
+                    let (mut args, mut kwargs) =
+                        __xlate_index(&interaction.response.sent, 0 as i64);
+                    __xlate_assert_eq(
+                        __xlate_py_subscript(
+                            __XlatePyVal::List(
+                                (args)
+                                    .iter()
+                                    .map(|__pyv_282| __xlate_py_from_json((__pyv_282)))
+                                    .collect(),
+                            ),
+                            __XlatePyVal::Int((0) as i128),
+                        ),
+                        __XlatePyVal::Str((MARKET_INVALID_AMOUNT).to_string()),
+                        self.__base.long_message,
+                        None,
+                    );
+                    __xlate_assert_true(
+                        __xlate_py_method(
+                            __XlatePyVal::Dict(
+                                (kwargs)
+                                    .iter()
+                                    .map(|(__pyk_287, __pyv_288)| {
+                                        (
+                                            __XlatePyVal::Str((__pyk_287).to_string()),
+                                            __xlate_py_from_json((__pyv_288)),
+                                        )
+                                    })
+                                    .collect(),
+                            ),
+                            "get",
+                            vec![__XlatePyVal::Str(("ephemeral").to_string())],
+                        ),
+                        self.__base.long_message,
+                        None,
+                    );
+                    __xlate_assert_false(
+                        __XlatePyVal::Bool((interaction.response.deferred)),
+                        self.__base.long_message,
+                        None,
+                    );
+                    cog.get_attr("execute_buy").assert_not_called();
+                    cog.get_attr("execute_sell").assert_not_called();
+                });
+                if let Err((__kind, __msg)) = __ut_res_263 {
+                    if __kind == "AssertionError" {
+                        self.__base
+                            .sub_failures
+                            .push((__ut_label_264, __kind, __msg));
+                    } else {
+                        __xlate_raise(&__kind, __msg);
+                    }
+                }
             }
         }
     }
@@ -12012,8 +12117,8 @@ impl ItemBuyRefundFailureTest {
         __errs
     }
     pub fn test_refund_none_reports_critical_and_contact(&mut self) {
-        let __td_263 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_263.name();
+        let __td_289 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_289.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             { None },
@@ -12058,18 +12163,18 @@ impl ItemBuyRefundFailureTest {
                         .map(|line| line.contains(&"返金に失敗")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_266| __XlatePyVal::Bool(*(__pyv_266)))
+                    .map(|__pyv_292| __XlatePyVal::Bool(*(__pyv_292)))
                     .collect(),
                 )],
             ),
             self.__base.long_message,
             None,
         );
-        __td_263.exit();
+        __td_289.exit();
     }
     pub fn test_refund_success_keeps_original_error(&mut self) {
-        let __td_267 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_267.name();
+        let __td_293 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_293.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             { None },
@@ -12101,7 +12206,7 @@ impl ItemBuyRefundFailureTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        __td_267.exit();
+        __td_293.exit();
     }
 }
 

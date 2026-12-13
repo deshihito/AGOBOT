@@ -2,8 +2,8 @@
  "source": "core/general/ai/ai_deepai_code.py",
  "from": "python",
  "to": "rust",
- "total": 791,
- "full": 740,
+ "total": 790,
+ "full": 739,
  "partial": 38,
  "unsupported": [
   {

@@ -2747,21 +2747,32 @@ pub fn settings(guild_id: i64) -> Value {
                 ("role_rewards").to_string(),
                 serde_json::to_value(
                     &({
-                        let mut __v = rewards
+                        let __v = rewards
                             .iter()
                             .map(|(__k, __v)| (__k.clone(), __v.clone()))
                             .collect::<Vec<_>>()
                             .clone();
-                        let __kf = |item| (item[0 as usize] as i64);
-                        __v.sort_by(|__a, __b| {
-                            __kf(__a)
-                                .partial_cmp(&__kf(__b))
-                                .unwrap_or(std::cmp::Ordering::Equal)
+                        let __rev = false;
+                        let __kf = |__xlate_elem: (String, i64)| {
+                            let item = __xlate_elem;
+                            __xlate_parse_int(&(item).0)
+                        };
+                        let mut __d: Vec<_> = __v
+                            .into_iter()
+                            .map(|__x| (__kf(__x.clone()), __x))
+                            .collect();
+                        __d.sort_by(|__a, __b| {
+                            let __o = __a
+                                .0
+                                .partial_cmp(&__b.0)
+                                .unwrap_or(std::cmp::Ordering::Equal);
+                            if __rev {
+                                __o.reverse()
+                            } else {
+                                __o
+                            }
                         });
-                        if false {
-                            __v.reverse();
-                        }
-                        __v
+                        __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
                     }
                     .into_iter()
                     .collect::<std::collections::HashMap<_, _>>()),
@@ -3151,21 +3162,32 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
         );
     }
     {
-        let mut __v = rewards
+        let __v = rewards
             .iter()
             .map(|(__k, __v)| (__k.clone(), __v.clone()))
             .collect::<Vec<_>>()
             .clone();
-        let __kf = |item| (item[0 as usize] as i64);
-        __v.sort_by(|__a, __b| {
-            __kf(__a)
-                .partial_cmp(&__kf(__b))
-                .unwrap_or(std::cmp::Ordering::Equal)
+        let __rev = false;
+        let __kf = |__xlate_elem: (String, i64)| {
+            let item = __xlate_elem;
+            __xlate_parse_int(&(item).0)
+        };
+        let mut __d: Vec<_> = __v
+            .into_iter()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .collect();
+        __d.sort_by(|__a, __b| {
+            let __o = __a
+                .0
+                .partial_cmp(&__b.0)
+                .unwrap_or(std::cmp::Ordering::Equal);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
         });
-        if false {
-            __v.reverse();
-        }
-        __v
+        __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
     }
     .into_iter()
     .collect::<std::collections::HashMap<_, _>>()

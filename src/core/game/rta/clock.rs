@@ -297,7 +297,7 @@ pub fn _query_ntp_offset() {
         ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
     } {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (addr, best, last_error, sample) escape into enclosing scope (core/game/rta/clock.py:187:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (sample) escape into enclosing scope (core/game/rta/clock.py:187:8)
     }
     __xlate_raise(
         "OSError",

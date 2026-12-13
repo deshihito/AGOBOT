@@ -18566,18 +18566,7 @@ impl SarashinaTest {
     }
     pub async fn test_reply_429_fails_soft_and_removes_placeholder(&mut self) {
         let mut channel = FakeLoadingChannel::new(777);
-        let mut runtime = crate::core::support::server_assist::features::luna_ai::_Runtime::new(
-            555,
-            channel,
-            Vec::new(),
-            Vec::new(),
-            { None },
-            { None },
-            { None },
-            { None },
-            { None },
-            false,
-        );
+        let mut runtime = crate::core::support::server_assist::features::luna_ai::_Runtime::new();
         let mut batch = vec![__XlateNamespace::new(vec![
             (
                 "content".to_string(),
@@ -18611,18 +18600,7 @@ impl SarashinaTest {
         );
     }
     pub async fn test_integration_429_fails_soft_and_keeps_turns(&mut self) {
-        let mut runtime = crate::core::support::server_assist::features::luna_ai::_Runtime::new(
-            555,
-            FakeLoadingChannel::new(777),
-            Vec::new(),
-            Vec::new(),
-            { None },
-            { None },
-            { None },
-            { None },
-            { None },
-            false,
-        );
+        let mut runtime = crate::core::support::server_assist::features::luna_ai::_Runtime::new();
         let mut turns = vec![serde_json::Value::Object(
             vec![
                 (("id").to_string(), serde_json::to_value(&(1)).unwrap()),
@@ -19392,18 +19370,7 @@ impl DeepaiTest {
     }
     pub async fn test_reply_deepai_error_fails_soft_and_removes_placeholder(&mut self) {
         let mut channel = FakeLoadingChannel::new(777);
-        let mut runtime = crate::core::support::server_assist::features::luna_ai::_Runtime::new(
-            555,
-            channel,
-            Vec::new(),
-            Vec::new(),
-            { None },
-            { None },
-            { None },
-            { None },
-            { None },
-            false,
-        );
+        let mut runtime = crate::core::support::server_assist::features::luna_ai::_Runtime::new();
         let mut batch = vec![__XlateNamespace::new(vec![
             (
                 "content".to_string(),

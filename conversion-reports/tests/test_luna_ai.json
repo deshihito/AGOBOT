@@ -2,8 +2,8 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 4003,
- "full": 3720,
+ "total": 3975,
+ "full": 3689,
  "partial": 163,
  "unsupported": [
   {
@@ -577,6 +577,12 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
+   "src": "tests/test_luna_ai.py:1339:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
    "src": "tests/test_luna_ai.py:1342:8",
    "node": "Function",
    "rule": "py-fn-def",
@@ -593,6 +599,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1355:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_luna_ai.py:1358:8",
@@ -707,6 +719,12 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_luna_ai.py:1528:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_luna_ai.py:1531:8",

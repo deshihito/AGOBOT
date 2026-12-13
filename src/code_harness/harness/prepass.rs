@@ -1102,6 +1102,199 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
+}
+fn __xlate_bytes_hex(__b: &[u8]) -> String {
+    __b.iter().map(|__c| format!("{:02x}", __c)).collect()
+}
+fn __xlate_bytes_decode(__b: &[u8]) -> String {
+    match std::str::from_utf8(__b) {
+        Ok(__s) => __s.to_string(),
+        Err(__e) => __xlate_raise(
+            "UnicodeDecodeError",
+            format!("'utf-8' codec can't decode bytes: {}", __e),
+        ),
+    }
+}
+fn __xlate_bytes_decode_replace(__b: &[u8]) -> String {
+    String::from_utf8_lossy(__b).into_owned()
+}
+fn __xlate_bytes_decode_ignore(__b: &[u8]) -> String {
+    let mut __out = String::new();
+    let mut __rest = __b;
+    loop {
+        match std::str::from_utf8(__rest) {
+            Ok(__s) => {
+                __out.push_str(__s);
+                return __out;
+            }
+            Err(__e) => {
+                let __valid = __e.valid_up_to();
+                __out.push_str(unsafe { std::str::from_utf8_unchecked(&__rest[..__valid]) });
+                let __skip = __e.error_len().unwrap_or(__rest.len() - __valid);
+                __rest = &__rest[__valid + __skip..];
+            }
+        }
+    }
+}
+fn __xlate_bytes_pad(__b: &[u8], __width: i64, __fill: &[u8], __mode: &str) -> Vec<u8> {
+    let __fill_b = __fill.first().copied().unwrap_or(b' ');
+    if __width <= __b.len() as i64 {
+        return __b.to_vec();
+    }
+    let __pad = (__width - __b.len() as i64) as usize;
+    match __mode {
+        "ljust" => {
+            let mut __out = __b.to_vec();
+            __out.extend(std::iter::repeat(__fill_b).take(__pad));
+            __out
+        }
+        "rjust" => {
+            let mut __out: Vec<u8> = std::iter::repeat(__fill_b).take(__pad).collect();
+            __out.extend_from_slice(__b);
+            __out
+        }
+        "zfill" => {
+            let __sign_len = if __b.first().is_some_and(|__c| *__c == b'+' || *__c == b'-') {
+                1
+            } else {
+                0
+            };
+            let mut __out = __b[..__sign_len].to_vec();
+            __out.extend(std::iter::repeat(b'0').take(__pad));
+            __out.extend_from_slice(&__b[__sign_len..]);
+            __out
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let mut __out: Vec<u8> = std::iter::repeat(__fill_b).take(__left).collect();
+            __out.extend_from_slice(__b);
+            __out.extend(std::iter::repeat(__fill_b).take(__pad - __left));
+            __out
+        }
+    }
+}
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
     let __digits = if __neg { &__int_part[1..] } else { __int_part };
@@ -1403,10 +1596,15 @@ pub fn _walk_files(root: &PathBuf) -> Vec<String> {
         // UNIMPLEMENTED: assignment target is unsupported (code-harness/harness/prepass.py:40:8)
         for name in {
             let mut __v = filenames.clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         } {
             out.push(format!(
@@ -1437,10 +1635,15 @@ pub fn _child_repos(root: &PathBuf) -> Vec<PathBuf> {
                         .filter(|p| p.is_dir() && p.join(".git").exists())
                         .map(|p| p)
                         .clone();
-                    __v.sort();
-                    if false {
-                        __v.reverse();
-                    }
+                    let __rev = false;
+                    __v.sort_by(|__a, __b| {
+                        let __o = __a.cmp(__b);
+                        if __rev {
+                            __o.reverse()
+                        } else {
+                            __o
+                        }
+                    });
                     __v
                 });
                 None
@@ -1618,21 +1821,32 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
         out.push(("by directory (files / lines):").to_string());
         for (name, (fc, lc)) in __xlate_slice_vec(
             &{
-                let mut __v = dirs
+                let __v = dirs
                     .iter()
                     .map(|(__k, __v)| (__k.clone(), __v.clone()))
                     .collect::<Vec<_>>()
                     .clone();
-                let __kf = |kv| -kv[1 as usize][1 as usize];
-                __v.sort_by(|__a, __b| {
-                    __kf(__a)
-                        .partial_cmp(&__kf(__b))
-                        .unwrap_or(std::cmp::Ordering::Equal)
+                let __rev = false;
+                let __kf = |__xlate_elem: (String, Vec<i64>)| {
+                    let kv = __xlate_elem;
+                    -__xlate_index(&(kv).1, 1 as i64)
+                };
+                let mut __d: Vec<_> = __v
+                    .into_iter()
+                    .map(|__x| (__kf(__x.clone()), __x))
+                    .collect();
+                __d.sort_by(|__a, __b| {
+                    let __o = __a
+                        .0
+                        .partial_cmp(&__b.0)
+                        .unwrap_or(std::cmp::Ordering::Equal);
+                    if __rev {
+                        __o.reverse()
+                    } else {
+                        __o
+                    }
                 });
-                if false {
-                    __v.reverse();
-                }
-                __v
+                __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
             },
             None,
             Some(12 as i64),
@@ -1643,21 +1857,32 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
     }
     let mut largest = __xlate_slice_vec(
         &{
-            let mut __v = lines_by_file
+            let __v = lines_by_file
                 .iter()
                 .map(|(__k, __v)| (__k.clone(), __v.clone()))
                 .collect::<Vec<_>>()
                 .clone();
-            let __kf = |kv| -kv[1 as usize];
-            __v.sort_by(|__a, __b| {
-                __kf(__a)
-                    .partial_cmp(&__kf(__b))
-                    .unwrap_or(std::cmp::Ordering::Equal)
+            let __rev = false;
+            let __kf = |__xlate_elem: (String, i64)| {
+                let kv = __xlate_elem;
+                -(kv).1
+            };
+            let mut __d: Vec<_> = __v
+                .into_iter()
+                .map(|__x| (__kf(__x.clone()), __x))
+                .collect();
+            __d.sort_by(|__a, __b| {
+                let __o = __a
+                    .0
+                    .partial_cmp(&__b.0)
+                    .unwrap_or(std::cmp::Ordering::Equal);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
             });
-            if false {
-                __v.reverse();
-            }
-            __v
+            __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
         },
         None,
         Some(12 as i64),
@@ -1857,7 +2082,69 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     } {
         if files.contains(&readme) {
-            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (line) escape into enclosing scope (code-harness/harness/prepass.py:138:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_13: Option<Vec<String>> = None;
+                let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<Vec<String>> {
+                        for line in __xlate_splitlines(&__xlate_bytes_decode_replace(
+                            &std::fs::read(__truediv((root as f64), (readme as f64))).unwrap(),
+                        )) {
+                            if !(line.trim().to_string()).is_empty() {
+                                found.push(format!(
+                                    "README: {}",
+                                    __xlate_slice_str(
+                                        &line.trim().to_string(),
+                                        None,
+                                        Some(100 as i64),
+                                        None
+                                    )
+                                ));
+                                break;
+                            }
+                        }
+                        None
+                    },
+                ));
+                match __try_res_12 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_13 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "OSError") {
+                                let __h_res_15 =
+                                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                        || -> Option<Vec<String>> { None },
+                                    ));
+                                match __h_res_15 {
+                                    Ok(__hr) => {
+                                        __try_ret_13 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_14 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_14 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_14 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_14 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_13 {
+                    return __v;
+                }
+            }
             break;
         }
     }

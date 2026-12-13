@@ -2,8 +2,8 @@
  "source": "core/support/person_analysis/render.py",
  "from": "python",
  "to": "rust",
- "total": 722,
- "full": 661,
+ "total": 723,
+ "full": 662,
  "partial": 16,
  "unsupported": [
   {

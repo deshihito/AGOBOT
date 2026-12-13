@@ -4911,7 +4911,7 @@ impl Majority {
             let mut result = session.tally();
             let mut lines: Vec<String> = Vec::new();
             for (answer, uids) in {
-                let mut __v = (result)
+                let __v = (result)
                     .get("groups")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "groups")))
                     .clone()
@@ -4921,16 +4921,27 @@ impl Majority {
                     .map(|(__k, __v)| (__k.clone(), __v.clone()))
                     .collect::<Vec<(String, serde_json::Value)>>()
                     .clone();
-                let __kf = |kv| -((kv[1 as usize]).len() as i64);
-                __v.sort_by(|__a, __b| {
-                    __kf(__a)
-                        .partial_cmp(&__kf(__b))
-                        .unwrap_or(std::cmp::Ordering::Equal)
+                let __rev = false;
+                let __kf = |__xlate_elem: (String, Value)| {
+                    let kv = __xlate_elem;
+                    -__len(&(kv).1)
+                };
+                let mut __d: Vec<_> = __v
+                    .into_iter()
+                    .map(|__x| (__kf(__x.clone()), __x))
+                    .collect();
+                __d.sort_by(|__a, __b| {
+                    let __o = __a
+                        .0
+                        .partial_cmp(&__b.0)
+                        .unwrap_or(std::cmp::Ordering::Equal);
+                    if __rev {
+                        __o.reverse()
+                    } else {
+                        __o
+                    }
                 });
-                if false {
-                    __v.reverse();
-                }
-                __v
+                __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
             } {
                 let mut group_names = ({
                     let __v = (uids);
@@ -4969,7 +4980,7 @@ impl Majority {
                 lines.push("回答がありませんでした。".to_string());
             }
             let mut bar_rows = {
-                let mut __v = (result)
+                let __v = (result)
                     .get("groups")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "groups")))
                     .clone()
@@ -4979,16 +4990,27 @@ impl Majority {
                     .map(|(__k, __v)| (__k.clone(), __v.clone()))
                     .collect::<Vec<(String, serde_json::Value)>>()
                     .clone();
-                let __kf = |kv| -((kv[1 as usize]).len() as i64);
-                __v.sort_by(|__a, __b| {
-                    __kf(__a)
-                        .partial_cmp(&__kf(__b))
-                        .unwrap_or(std::cmp::Ordering::Equal)
+                let __rev = false;
+                let __kf = |__xlate_elem: (String, Value)| {
+                    let kv = __xlate_elem;
+                    -__len(&(kv).1)
+                };
+                let mut __d: Vec<_> = __v
+                    .into_iter()
+                    .map(|__x| (__kf(__x.clone()), __x))
+                    .collect();
+                __d.sort_by(|__a, __b| {
+                    let __o = __a
+                        .0
+                        .partial_cmp(&__b.0)
+                        .unwrap_or(std::cmp::Ordering::Equal);
+                    if __rev {
+                        __o.reverse()
+                    } else {
+                        __o
+                    }
                 });
-                if false {
-                    __v.reverse();
-                }
-                __v
+                __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
             }
             .iter()
             .filter_map(|__comp_item| {

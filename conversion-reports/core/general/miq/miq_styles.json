@@ -2,7 +2,7 @@
  "source": "core/general/miq/miq_styles.py",
  "from": "python",
  "to": "rust",
- "total": 2771,
+ "total": 2770,
  "full": 2524,
  "partial": 45,
  "unsupported": [
@@ -737,12 +737,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `Random` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:432:67",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
   },
   {
    "src": "core/general/miq/miq_styles.py:444:0",

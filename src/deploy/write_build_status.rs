@@ -5742,7 +5742,62 @@ pub fn __py_main() -> i64 {
         __XlateDatetime::now(Some(__XlateTimezone::utc())).isoformat_sep_timespec("T", "seconds");
     let mut started_at = now;
     let mut existing: Value = serde_json::Value::Object(vec![].into_iter().collect());
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (fh) escape into enclosing scope (deploy/write_build_status.py:107:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_14: Option<i64> = None;
+        let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<i64> {
+                let fh = args.clone().get_string("path").to_string();
+                existing = json.load(fh);
+                if existing.get("commit") == head
+                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                {
+                    started_at = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type");
+                }
+                None
+            },
+        ));
+        match __try_res_13 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_14 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<i64> {
+                                existing = serde_json::Value::Object(vec![].into_iter().collect());
+                                None
+                            },
+                        ));
+                        match __h_res_16 {
+                            Ok(__hr) => {
+                                __try_ret_14 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_15 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_15 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_15 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_15 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_14 {
+            return __v;
+        }
+    }
     let mut prs = if !(head).is_empty() {
         collect_prs(args.clone().get_string("repo"), head, base)
     } else {

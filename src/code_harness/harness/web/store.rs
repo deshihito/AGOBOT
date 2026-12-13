@@ -939,17 +939,21 @@ impl Store {
         .join(", ");
         self._exec(
             format!("UPDATE jobs SET {}, updated_at=? WHERE id=?", cols),
-            (
-                todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-                serde_json::to_value(
-                    &(std::time::SystemTime::now()
-                        .duration_since(std::time::UNIX_EPOCH)
-                        .unwrap()
-                        .as_secs_f64() as i64),
-                )
-                .unwrap(),
-                jid,
-            ),
+            {
+                let mut __star_4: Vec<serde_json::Value> = Vec::new();
+                __star_4.extend(fields.values().cloned().collect::<Vec<_>>().iter().cloned());
+                __star_4.push(
+                    serde_json::to_value(
+                        &(std::time::SystemTime::now()
+                            .duration_since(std::time::UNIX_EPOCH)
+                            .unwrap()
+                            .as_secs_f64() as i64),
+                    )
+                    .unwrap(),
+                );
+                __star_4.push(serde_json::to_value(&(jid)).unwrap());
+                __star_4
+            },
         );
     }
 }

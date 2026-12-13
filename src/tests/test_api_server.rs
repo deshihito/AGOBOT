@@ -5784,7 +5784,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `contextlib` has no Rust mapping (tests/test_api_server.py:2:0)
+// import contextlib (mapped)
 
 // from unittest.mock import patch (mapped)
 

@@ -478,10 +478,15 @@ pub fn test_backup_namespaces_cover_all_live_stores() {
     }
     if !(namespaces == {
         let mut __v = namespaces.clone();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     }) {
         __xlate_raise("AssertionError", String::new());
@@ -530,10 +535,15 @@ pub fn test_backup_namespaces_cover_all_live_stores() {
             .iter()
             .cloned()
             .collect::<Vec<_>>();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     };
     if !(!(!(missing).is_empty())) {

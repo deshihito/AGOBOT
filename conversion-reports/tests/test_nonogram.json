@@ -2,9 +2,9 @@
  "source": "tests/test_nonogram.py",
  "from": "python",
  "to": "rust",
- "total": 216,
- "full": 201,
- "partial": 6,
+ "total": 238,
+ "full": 223,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_nonogram.py:6:0",
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `clues_for` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nonogram.py:28:16",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (row) escape into enclosing scope"
   },
   {
    "src": "tests/test_nonogram.py:37:12",
@@ -82,6 +76,12 @@
   },
   {
    "src": "tests/test_nonogram.py:27:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nonogram.py:30:20",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

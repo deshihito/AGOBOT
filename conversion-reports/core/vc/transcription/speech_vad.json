@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 110,
- "full": 90,
+ "full": 91,
  "partial": 2,
  "unsupported": [
   {
@@ -101,12 +101,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `tobytes` has no rule"
-  },
-  {
-   "src": "core/vc/transcription/speech_vad.py:36:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bytes` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/transcription/speech_vad.py:38:23",

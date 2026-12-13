@@ -5976,19 +5976,7 @@ impl FakeQuery {
         }
         if (self.order_desc).as_ref().is_some_and(|__x| __truthy(__x)) {
             let (mut col, mut desc) = self.order_desc;
-            r#match = {
-                let mut __v = r#match.clone();
-                let __kf = |r| r[col];
-                __v.sort_by(|__a, __b| {
-                    __kf(__a)
-                        .partial_cmp(&__kf(__b))
-                        .unwrap_or(std::cmp::Ordering::Equal)
-                });
-                if desc {
-                    __v.reverse();
-                }
-                __v
-            };
+            r#match = todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type");
         }
         __XlateNamespace::new(vec![("data".to_string(), {
             let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|r| dict(r)).collect::<Vec<_>>());

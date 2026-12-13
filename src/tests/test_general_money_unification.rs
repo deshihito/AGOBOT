@@ -9269,7 +9269,29 @@ impl MoneyCategoryDispatchTest {
     }
     pub async fn test_each_category_value_opens_panel_at_category(&mut self) {
         for (value, category) in MONEY_PANEL_CATEGORY_VALUES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (cog, calls, panel_cog) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
+            let __ut_label_56 = vec![format!(
+                "value={}",
+                __xlate_py_repr(&__XlatePyVal::Str((value).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_55 = __xlate_catch_future(async {
+                let mut calls = vec![];
+                // UNIMPLEMENTED: function `show_panel` has unannotated parameter(s): interaction, category (tests/test_general_money_unification.py:173:16)
+                let mut panel_cog = __XlateNamespace::new(vec![("show_panel".to_string(), serde_json::to_value(&(show_panel)).unwrap())]);
+                let mut cog = self._cog(panel_cog);
+                (cog.dispatch_general(self._interaction(), value.to_string())).await;
+                (_drain_background_records()).await;
+                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            }).await;
+            if let Err((__kind, __msg)) = __ut_res_55 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_56, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
 }
@@ -9436,8 +9458,8 @@ impl ShowPanelCategoryTest {
         todo!("UNIMPLEMENTED: method `_sent_panel` has unannotated parameter `interaction`")
     }
     pub async fn test_show_panel_opens_at_given_category(&mut self) {
-        let __td_55 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_55.name();
+        let __td_59 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_59.name();
         let mut cog = self._panel_cog(tmp);
         for (category, label) in {
             let __t = ((
@@ -9447,13 +9469,34 @@ impl ShowPanelCategoryTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, panel, labels) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
+            let __ut_label_61 = vec![format!(
+                "category={}",
+                __xlate_py_repr(&__XlatePyVal::Str((category).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_60 = __xlate_catch_future(async {
+                let mut interaction = self._interaction();
+                (cog.show_panel(interaction, category)).await;
+                let mut panel = self._sent_panel(interaction);
+                __xlate_assert_eq(__xlate_py_attr(__xlate_py_from_json(&(panel)), "category"), __XlatePyVal::Str((category).to_string()), self.__base.long_message, None);
+                let mut labels = panel.children.into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c.label).collect::<Vec<_>>();
+                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+            }).await;
+            if let Err((__kind, __msg)) = __ut_res_60 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_61, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
-        __td_55.exit();
+        __td_59.exit();
     }
     pub async fn test_show_panel_defaults_to_home(&mut self) {
-        let __td_56 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_56.name();
+        let __td_62 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_62.name();
         let mut cog = self._panel_cog(tmp);
         let mut interaction = self._interaction();
         (cog.show_panel(interaction, "home".to_string())).await;
@@ -9477,7 +9520,7 @@ impl ShowPanelCategoryTest {
             self.__base.long_message,
             None,
         );
-        __td_56.exit();
+        __td_62.exit();
     }
 }
 

@@ -2156,10 +2156,15 @@ impl ActionSpec {
                         __xlate_repr_str(&self.id),
                         {
                             let mut __v = unknown.clone();
-                            __v.sort();
-                            if false {
-                                __v.reverse();
-                            }
+                            let __rev = false;
+                            __v.sort_by(|__a, __b| {
+                                let __o = __a.cmp(__b);
+                                if __rev {
+                                    __o.reverse()
+                                } else {
+                                    __o
+                                }
+                            });
                             __v
                         }
                     )
@@ -2236,13 +2241,18 @@ pub fn convert_param_input(param: ParamSpec, mut raw: String) -> Value {
     .trim()
     .to_string();
     if ptype == "int" {
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (core/general/action_registry.py:262:8)
+    }
+    if std::collections::HashSet::from(["number".to_string(), "duration".to_string()])
+        .contains(&ptype)
+    {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<Value> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    return Some(serde_json::to_value(&(__xlate_parse_int(&raw))).unwrap());
+                    return Some(serde_json::to_value(&(__xlate_parse_float(&raw))).unwrap());
                     None
                 }));
             match __try_res_0 {
@@ -2258,73 +2268,13 @@ pub fn convert_param_input(param: ParamSpec, mut raw: String) -> Value {
                         if __xlate_exc_matches(&__exc, "ValueError") {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Value> {
-                                    let mut value: f64 = 0.0f64;
-                                    {
-                                        __xlate_install_exc_hook();
-                                        let mut __try_ret_5: Option<Value> = None;
-                                        let mut __try_pend_6: Option<
-                                            Box<dyn std::any::Any + Send>,
-                                        > = None;
-                                        let __try_res_4 = std::panic::catch_unwind(
-                                            std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                                value = __xlate_parse_float(&raw);
-                                                None
-                                            }),
-                                        );
-                                        match __try_res_4 {
-                                            Ok(__r) => {
-                                                if __r.is_some() {
-                                                    __try_ret_5 = __r;
-                                                } else {
-                                                }
-                                            }
-                                            Err(__payload) => {
-                                                if let Some(__exc) =
-                                                    __payload.downcast_ref::<__XlateExc>()
-                                                {
-                                                    let __exc = __exc.clone();
-                                                    if __xlate_exc_matches(&__exc, "ValueError") {
-                                                        let __h_res_7 = std::panic::catch_unwind(
-                                                            std::panic::AssertUnwindSafe(
-                                                                || -> Option<Value> {
-                                                                    __xlate_raise("ValueError", format!("{}", format!("{}は整数で入力してください。", label)));
-                                                                    None
-                                                                },
-                                                            ),
-                                                        );
-                                                        match __h_res_7 {
-                                                            Ok(__hr) => {
-                                                                __try_ret_5 = __hr;
-                                                            }
-                                                            Err(__hp) => {
-                                                                __try_pend_6 = Some(__hp);
-                                                            }
-                                                        }
-                                                    } else {
-                                                        __try_pend_6 = Some(__payload);
-                                                    }
-                                                } else {
-                                                    __try_pend_6 = Some(__payload);
-                                                }
-                                            }
-                                        }
-                                        if let Some(__p) = __try_pend_6 {
-                                            std::panic::resume_unwind(__p);
-                                        }
-                                        if let Some(__v) = __try_ret_5 {
-                                            return Some(__v);
-                                        }
-                                    }
-                                    if !(value.is_integer()) {
-                                        __xlate_raise(
-                                            "ValueError",
-                                            format!(
-                                                "{}",
-                                                format!("{}は整数で入力してください。", label)
-                                            ),
-                                        );
-                                    }
-                                    return Some(serde_json::to_value(&(value as i64)).unwrap());
+                                    __xlate_raise(
+                                        "ValueError",
+                                        format!(
+                                            "{}",
+                                            format!("{}は数値で入力してください。", label)
+                                        ),
+                                    );
                                     None
                                 },
                             ));
@@ -2348,65 +2298,6 @@ pub fn convert_param_input(param: ParamSpec, mut raw: String) -> Value {
                 std::panic::resume_unwind(__p);
             }
             if let Some(__v) = __try_ret_1 {
-                return __v;
-            }
-        }
-    }
-    if std::collections::HashSet::from(["number".to_string(), "duration".to_string()])
-        .contains(&ptype)
-    {
-        {
-            __xlate_install_exc_hook();
-            let mut __try_ret_9: Option<Value> = None;
-            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_8 =
-                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    return Some(serde_json::to_value(&(__xlate_parse_float(&raw))).unwrap());
-                    None
-                }));
-            match __try_res_8 {
-                Ok(__r) => {
-                    if __r.is_some() {
-                        __try_ret_9 = __r;
-                    } else {
-                    }
-                }
-                Err(__payload) => {
-                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                        let __exc = __exc.clone();
-                        if __xlate_exc_matches(&__exc, "ValueError") {
-                            let __h_res_11 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                    __xlate_raise(
-                                        "ValueError",
-                                        format!(
-                                            "{}",
-                                            format!("{}は数値で入力してください。", label)
-                                        ),
-                                    );
-                                    None
-                                }),
-                            );
-                            match __h_res_11 {
-                                Ok(__hr) => {
-                                    __try_ret_9 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_10 = Some(__hp);
-                                }
-                            }
-                        } else {
-                            __try_pend_10 = Some(__payload);
-                        }
-                    } else {
-                        __try_pend_10 = Some(__payload);
-                    }
-                }
-            }
-            if let Some(__p) = __try_pend_10 {
-                std::panic::resume_unwind(__p);
-            }
-            if let Some(__v) = __try_ret_9 {
                 return __v;
             }
         }

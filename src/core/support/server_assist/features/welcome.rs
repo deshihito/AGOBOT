@@ -5941,30 +5941,144 @@ pub fn render_welcome_card(
     fn px(v: f64) -> i64 {
         (__xlate_round_f64(v * (S as f64), None) as i64 as i64)
     }
-    let mut bg = (
-        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        255,
-    );
-    let mut ink = (
-        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        255,
-    );
-    let mut mute = (
-        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        255,
-    );
-    let mut accent = (
-        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        255,
-    );
-    let mut ring = (
-        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        255,
-    );
-    let mut line = (
-        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        255,
-    );
+    let mut bg = {
+        let mut __star_14: Vec<serde_json::Value> = Vec::new();
+        __star_14.extend({
+            let __v = ((palette)
+                .get("bg")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bg")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        });
+        __star_14.push(serde_json::to_value(&(255)).unwrap());
+        __star_14
+    };
+    let mut ink = {
+        let mut __star_15: Vec<serde_json::Value> = Vec::new();
+        __star_15.extend({
+            let __v = ((palette)
+                .get("ink")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ink")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        });
+        __star_15.push(serde_json::to_value(&(255)).unwrap());
+        __star_15
+    };
+    let mut mute = {
+        let mut __star_16: Vec<serde_json::Value> = Vec::new();
+        __star_16.extend({
+            let __v = ((palette)
+                .get("mute")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mute")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        });
+        __star_16.push(serde_json::to_value(&(255)).unwrap());
+        __star_16
+    };
+    let mut accent = {
+        let mut __star_17: Vec<serde_json::Value> = Vec::new();
+        __star_17.extend({
+            let __v = ((palette)
+                .get("accent")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "accent")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        });
+        __star_17.push(serde_json::to_value(&(255)).unwrap());
+        __star_17
+    };
+    let mut ring = {
+        let mut __star_18: Vec<serde_json::Value> = Vec::new();
+        __star_18.extend({
+            let __v = ((palette)
+                .get("ring")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ring")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        });
+        __star_18.push(serde_json::to_value(&(255)).unwrap());
+        __star_18
+    };
+    let mut line = {
+        let mut __star_19: Vec<serde_json::Value> = Vec::new();
+        __star_19.extend({
+            let __v = ((palette)
+                .get("line")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "line")))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        });
+        __star_19.push(serde_json::to_value(&(255)).unwrap());
+        __star_19
+    };
     let mut img = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
     let mut d = __XlateImageDraw { img: (img).clone() };
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
@@ -5978,18 +6092,18 @@ pub fn render_welcome_card(
     if (avatar_bytes).as_ref().is_some_and(|__x| !__x.is_empty()) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_15: Option<Vec<u8>> = None;
-            let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_21: Option<Vec<u8>> = None;
+            let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<Vec<u8>> {
                     avatar = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA").resize((D, D), Image.LANCZOS);
                     None
                 },
             ));
-            match __try_res_14 {
+            match __try_res_20 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_15 = __r;
+                        __try_ret_21 = __r;
                     } else {
                     }
                 }
@@ -5997,7 +6111,7 @@ pub fn render_welcome_card(
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_17 = std::panic::catch_unwind(
+                            let __h_res_23 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
                                     __data_logger().debug(&format!(
                                         "{}",
@@ -6007,26 +6121,26 @@ pub fn render_welcome_card(
                                     None
                                 }),
                             );
-                            match __h_res_17 {
+                            match __h_res_23 {
                                 Ok(__hr) => {
-                                    __try_ret_15 = __hr;
+                                    __try_ret_21 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_16 = Some(__hp);
+                                    __try_pend_22 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_16 = Some(__payload);
+                            __try_pend_22 = Some(__payload);
                         }
                     } else {
-                        __try_pend_16 = Some(__payload);
+                        __try_pend_22 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_16 {
+            if let Some(__p) = __try_pend_22 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_15 {
+            if let Some(__v) = __try_ret_21 {
                 return __v;
             }
         }
@@ -6308,7 +6422,7 @@ impl WelcomeMessageButton {
         };
         __this.kind = kind.clone();
         __this.__base = {
-            let __ui_18 = Some(
+            let __ui_24 = Some(
                 if kind.as_str() == "welcome" {
                     "参加文を編集"
                 } else {
@@ -6316,10 +6430,10 @@ impl WelcomeMessageButton {
                 }
                 .to_string(),
             );
-            let __ui_19 = 1i64;
-            let __ui_20 = Some(2);
+            let __ui_25 = 1i64;
+            let __ui_26 = Some(2);
             __XlateButton::new(
-                __ui_19, __ui_18, false, None, None, None, __ui_20, None, None,
+                __ui_25, __ui_24, false, None, None, None, __ui_26, None, None,
             )
         };
         __this
@@ -6405,11 +6519,11 @@ impl WelcomeTestButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_21 = Some("テスト送信".to_string());
-            let __ui_22 = 3i64;
-            let __ui_23 = Some(2);
+            let __ui_27 = Some("テスト送信".to_string());
+            let __ui_28 = 3i64;
+            let __ui_29 = Some(2);
             __XlateButton::new(
-                __ui_22, __ui_21, false, None, None, None, __ui_23, None, None,
+                __ui_28, __ui_27, false, None, None, None, __ui_29, None, None,
             )
         };
         __this
@@ -6495,11 +6609,11 @@ impl WelcomeImageThemeButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_24 = Some("画像テーマ切替".to_string());
-            let __ui_25 = 2i64;
-            let __ui_26 = Some(3);
+            let __ui_30 = Some("画像テーマ切替".to_string());
+            let __ui_31 = 2i64;
+            let __ui_32 = Some(3);
             __XlateButton::new(
-                __ui_25, __ui_24, false, None, None, None, __ui_26, None, None,
+                __ui_31, __ui_30, false, None, None, None, __ui_32, None, None,
             )
         };
         __this
@@ -6587,18 +6701,18 @@ pub async fn _welcome_image_file(
     if avatar.is_some() {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_28: Option<Option<__XlateDiscordFile>> = None;
-            let mut __try_pend_29: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_27 =
+            let mut __try_ret_34: Option<Option<__XlateDiscordFile>> = None;
+            let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_33 =
                 __xlate_catch_future((async || -> Option<Option<__XlateDiscordFile>> {
                     avatar_bytes = (avatar.replace().read()).await;
                     None
                 })())
                 .await;
-            match __try_res_27 {
+            match __try_res_33 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_28 = __r;
+                        __try_ret_34 = __r;
                     } else {
                     }
                 }
@@ -6606,7 +6720,7 @@ pub async fn _welcome_image_file(
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_30 =
+                            let __h_res_36 =
                                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                     || -> Option<Option<__XlateDiscordFile>> {
                                         __data_logger().debug(&format!(
@@ -6616,26 +6730,26 @@ pub async fn _welcome_image_file(
                                         None
                                     },
                                 ));
-                            match __h_res_30 {
+                            match __h_res_36 {
                                 Ok(__hr) => {
-                                    __try_ret_28 = __hr;
+                                    __try_ret_34 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_29 = Some(__hp);
+                                    __try_pend_35 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_29 = Some(__payload);
+                            __try_pend_35 = Some(__payload);
                         }
                     } else {
-                        __try_pend_29 = Some(__payload);
+                        __try_pend_35 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_29 {
+            if let Some(__p) = __try_pend_35 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_28 {
+            if let Some(__v) = __try_ret_34 {
                 return __v;
             }
         }
@@ -6703,9 +6817,9 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
     if me.is_some() {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_32: Option<bool> = None;
-            let mut __try_pend_33: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_31 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_38: Option<bool> = None;
+            let mut __try_pend_39: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_37 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<bool> {
                     if !(channel.permissions_for(me).send_messages) {
                         __data_logger().warning(&format!("参加・退出メッセージの送信権限がありません: guild={} channel={} kind={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), channel_id, kind));
@@ -6714,10 +6828,10 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
                     None
                 },
             ));
-            match __try_res_31 {
+            match __try_res_37 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_32 = __r;
+                        __try_ret_38 = __r;
                     } else {
                     }
                 }
@@ -6725,29 +6839,29 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_34 = std::panic::catch_unwind(
+                            let __h_res_40 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<bool> { None }),
                             );
-                            match __h_res_34 {
+                            match __h_res_40 {
                                 Ok(__hr) => {
-                                    __try_ret_32 = __hr;
+                                    __try_ret_38 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_33 = Some(__hp);
+                                    __try_pend_39 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_33 = Some(__payload);
+                            __try_pend_39 = Some(__payload);
                         }
                     } else {
-                        __try_pend_33 = Some(__payload);
+                        __try_pend_39 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_33 {
+            if let Some(__p) = __try_pend_39 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_32 {
+            if let Some(__v) = __try_ret_38 {
                 return __v;
             }
         }
@@ -6804,17 +6918,17 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_36: Option<bool> = None;
-        let mut __try_pend_37: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_35 = __xlate_catch_future((async || -> Option<bool> {
+        let mut __try_ret_42: Option<bool> = None;
+        let mut __try_pend_43: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_41 = __xlate_catch_future((async || -> Option<bool> {
             (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
             None
         })())
         .await;
-        match __try_res_35 {
+        match __try_res_41 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_36 = __r;
+                    __try_ret_42 = __r;
                 } else {
                 }
             }
@@ -6822,7 +6936,7 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_38 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_44 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<bool> {
                                 __data_logger().exception(&format!(
                                     "参加・退出メッセージを送信できませんでした: guild={}",
@@ -6835,26 +6949,26 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
                                 None
                             },
                         ));
-                        match __h_res_38 {
+                        match __h_res_44 {
                             Ok(__hr) => {
-                                __try_ret_36 = __hr;
+                                __try_ret_42 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_37 = Some(__hp);
+                                __try_pend_43 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_37 = Some(__payload);
+                        __try_pend_43 = Some(__payload);
                     }
                 } else {
-                    __try_pend_37 = Some(__payload);
+                    __try_pend_43 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_37 {
+        if let Some(__p) = __try_pend_43 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_36 {
+        if let Some(__v) = __try_ret_42 {
             return __v;
         }
     }

@@ -2,8 +2,8 @@
  "source": "core/general/ai/ai_omnirush.py",
  "from": "python",
  "to": "rust",
- "total": 498,
- "full": 438,
+ "total": 499,
+ "full": 439,
  "partial": 29,
  "unsupported": [
   {

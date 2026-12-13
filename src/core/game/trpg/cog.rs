@@ -965,6 +965,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -5623,7 +5637,67 @@ impl TrpgCog {
                 }
             };
             let mut restored = false;
-            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (channel, session) escape into enclosing scope (core/game/trpg/cog.py:564:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_57: Option<()> = None;
+                let mut __try_pend_58: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_56 = __xlate_catch_future((async || -> Option<()> {
+                    if __xlate_value_compare("==", &(__get(&state, "phase")).clone(), &serde_json::to_value(&("playing")).unwrap()) {
+                        let mut channel = todo!("UNIMPLEMENTED: discord transport method .get_channel() is unsupported");
+                        if channel.is_none() {
+                            channel = (todo!("UNIMPLEMENTED: discord transport method .fetch_channel() is unsupported")).await;
+                        }
+                        let mut session = crate::core::game::trpg::session::TrpgSession::from_dict(&(state), &(get_pack(__get_str(&state, "pack_id", ""))));
+                        self.sessions.insert(key, session);
+                        (channel.send()).await;
+                        (channel.send()).await;
+                        restored = true;
+                    }
+                    None
+                })()).await;
+                match __try_res_56 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_57 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_59 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger().exception(&format!(
+                                            "TRPG: セッション（channel {}）の復旧に失敗しました",
+                                            key
+                                        ));
+                                        None
+                                    }),
+                                );
+                                match __h_res_59 {
+                                    Ok(__hr) => {
+                                        __try_ret_57 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_58 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_58 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_58 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_58 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_57 {
+                    return;
+                }
+            }
             if !(restored) {
                 crate::core::game::hub::game_restore::clear_session(GAME_ID.to_string(), key);
             }

@@ -353,7 +353,7 @@ pub fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
     } else {
         let mut audio_16k = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
     }
-    let mut audio_16k = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+    let mut audio_16k = _highpass(audio_16k, 80.0, 16000);
     let mut peak = if audio_16k.size {
         (np.max(np.abs(audio_16k)) as f64)
     } else {
@@ -421,7 +421,7 @@ pub fn main() {
             }
         }
         patch_voice_recv_client();
-        let mut _LPF_TAPS = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut _LPF_TAPS = _lowpass_taps(95, 7200.0, 48000.0);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

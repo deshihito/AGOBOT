@@ -1399,7 +1399,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `contextlib` has no Rust mapping (core/vc/auto_start.py:22:0)
+// import contextlib (mapped)
 
 // UNIMPLEMENTED: import `contextvars` has no Rust mapping (core/vc/auto_start.py:23:0)
 

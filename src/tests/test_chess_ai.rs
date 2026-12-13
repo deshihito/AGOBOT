@@ -6067,7 +6067,56 @@ impl ChessAiTest {
     }
     pub fn test_each_difficulty_returns_a_legal_move(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (board, move) escape into enclosing scope (tests/test_chess_ai.py:21:12)
+            let __ut_label_1 = vec![format!(
+                "difficulty={}",
+                __xlate_py_repr(&__XlatePyVal::Int((difficulty) as i128))
+            )]
+            .join(", ");
+            let __ut_res_0 = __xlate_catch(|| {
+                let mut board = START_BOARD
+                    .iter()
+                    .map(|row| __xlate_slice_vec(&(*row), None, None, None))
+                    .collect::<Vec<_>>();
+                let mut r#move = choose_ai_move(board, "black", difficulty, (), ());
+                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+                __xlate_assert_eq(
+                    __XlatePyVal::List(
+                        (board)
+                            .iter()
+                            .map(|__pyv_4| {
+                                __XlatePyVal::List(
+                                    (__pyv_4)
+                                        .iter()
+                                        .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                                        .collect(),
+                                )
+                            })
+                            .collect(),
+                    ),
+                    __XlatePyVal::List(
+                        (START_BOARD)
+                            .iter()
+                            .map(|__pyv_8| {
+                                __XlatePyVal::List(
+                                    (__pyv_8)
+                                        .iter()
+                                        .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
+                                        .collect(),
+                                )
+                            })
+                            .collect(),
+                    ),
+                    self.__base.long_message,
+                    None,
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_0 {
+                if __kind == "AssertionError" {
+                    self.__base.sub_failures.push((__ut_label_1, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub fn test_apply_move_does_not_mutate_original(&mut self) {
@@ -6079,11 +6128,11 @@ impl ChessAiTest {
                     __XlatePyVal::List(
                         (START_BOARD)
                             .iter()
-                            .map(|__pyv_6| {
+                            .map(|__pyv_16| {
                                 __XlatePyVal::List(
-                                    (__pyv_6)
+                                    (__pyv_16)
                                         .iter()
-                                        .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                                        .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
                                         .collect(),
                                 )
                             })
@@ -6114,13 +6163,13 @@ impl ChessAiTest {
                     .map(|option| (option.value as i64))
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_9| __XlatePyVal::Int((*(__pyv_9)) as i128))
+                .map(|__pyv_19| __XlatePyVal::Int((*(__pyv_19)) as i128))
                 .collect(),
             ),
             __xlate_py_list_of(__XlatePyVal::List(
                 ((1..11).collect::<Vec<i64>>())
                     .iter()
-                    .map(|__pyv_12| __XlatePyVal::Int((*(__pyv_12)) as i128))
+                    .map(|__pyv_22| __XlatePyVal::Int((*(__pyv_22)) as i128))
                     .collect(),
             )),
             self.__base.long_message,
@@ -6155,7 +6204,7 @@ impl ChessAiTest {
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_15| __XlatePyVal::Bool(*(__pyv_15)))
+                    .map(|__pyv_25| __XlatePyVal::Bool(*(__pyv_25)))
                     .collect(),
                 )],
             ),
@@ -6171,7 +6220,7 @@ impl ChessAiTest {
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_18| __XlatePyVal::Bool(*(__pyv_18)))
+                    .map(|__pyv_28| __XlatePyVal::Bool(*(__pyv_28)))
                     .collect(),
                 )],
             ),
@@ -6237,7 +6286,7 @@ impl ChessBoardSetupTest {
                         .map(|row| id((*row)))
                         .collect::<std::collections::HashSet<_>>())
                     .iter()
-                    .map(|__pyv_21| __XlatePyVal::Int((*(__pyv_21)) as i128))
+                    .map(|__pyv_31| __XlatePyVal::Int((*(__pyv_31)) as i128))
                     .collect(),
                 )],
             ),
@@ -6256,11 +6305,11 @@ impl ChessBoardSetupTest {
                     __XlatePyVal::List(
                         (board)
                             .iter()
-                            .map(|__pyv_28| {
+                            .map(|__pyv_38| {
                                 __XlatePyVal::List(
-                                    (__pyv_28)
+                                    (__pyv_38)
                                         .iter()
-                                        .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                                        .map(|__pyv_39| __XlatePyVal::Str((__pyv_39).to_string()))
                                         .collect(),
                                 )
                             })
@@ -6280,11 +6329,11 @@ impl ChessBoardSetupTest {
                     __XlatePyVal::List(
                         (START_BOARD)
                             .iter()
-                            .map(|__pyv_36| {
+                            .map(|__pyv_46| {
                                 __XlatePyVal::List(
-                                    (__pyv_36)
+                                    (__pyv_46)
                                         .iter()
-                                        .map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string()))
+                                        .map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string()))
                                         .collect(),
                                 )
                             })
@@ -6415,7 +6464,7 @@ impl ChessCastlingTest {
             __XlatePyVal::List(
                 (moves)
                     .iter()
-                    .map(|__pyv_39| __XlatePyVal::Str((__pyv_39).to_string()))
+                    .map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6435,7 +6484,7 @@ impl ChessCastlingTest {
             __XlatePyVal::List(
                 (moves)
                     .iter()
-                    .map(|__pyv_41| __XlatePyVal::Str((__pyv_41).to_string()))
+                    .map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6473,7 +6522,7 @@ impl ChessCastlingTest {
             __XlatePyVal::List(
                 (moves)
                     .iter()
-                    .map(|__pyv_43| __XlatePyVal::Str((__pyv_43).to_string()))
+                    .map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6493,7 +6542,7 @@ impl ChessCastlingTest {
             __XlatePyVal::List(
                 (moves)
                     .iter()
-                    .map(|__pyv_45| __XlatePyVal::Str((__pyv_45).to_string()))
+                    .map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6524,7 +6573,7 @@ impl ChessCastlingTest {
             __XlatePyVal::List(
                 (moves)
                     .iter()
-                    .map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string()))
+                    .map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6544,7 +6593,7 @@ impl ChessCastlingTest {
             __XlatePyVal::List(
                 (moves)
                     .iter()
-                    .map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string()))
+                    .map(|__pyv_59| __XlatePyVal::Str((__pyv_59).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6633,7 +6682,7 @@ impl ChessEnPassantTest {
             __XlatePyVal::List(
                 (legal_moves(board, "white", (), (2, 3)))
                     .iter()
-                    .map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string()))
+                    .map(|__pyv_61| __XlatePyVal::Str((__pyv_61).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6653,7 +6702,7 @@ impl ChessEnPassantTest {
             __XlatePyVal::List(
                 (legal_moves(board, "white", (), ()))
                     .iter()
-                    .map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string()))
+                    .map(|__pyv_63| __XlatePyVal::Str((__pyv_63).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -6765,7 +6814,7 @@ impl ChessEndgameTest {
             __XlatePyVal::List(
                 (legal_moves(board, "white", castling, ep))
                     .iter()
-                    .map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string()))
+                    .map(|__pyv_65| __XlatePyVal::Str((__pyv_65).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -6787,7 +6836,7 @@ impl ChessEndgameTest {
             __XlatePyVal::List(
                 (legal_moves(board, "black", (), ()))
                     .iter()
-                    .map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string()))
+                    .map(|__pyv_67| __XlatePyVal::Str((__pyv_67).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7108,7 +7157,7 @@ impl ChessPageTurnTest {
         );
         __xlate_assert_eq(
             match &(g.selected) {
-                Some(__pyv_63) => __xlate_py_from_json((__pyv_63)),
+                Some(__pyv_73) => __xlate_py_from_json((__pyv_73)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Tuple(vec![
@@ -7179,7 +7228,7 @@ impl ChessPageTurnTest {
             __xlate_py_subscript(
                 __xlate_py_subscript(
                     match &(g.board) {
-                        Some(__pyv_68) => __xlate_py_from_json((__pyv_68)),
+                        Some(__pyv_78) => __xlate_py_from_json((__pyv_78)),
                         None => __XlatePyVal::Null,
                     },
                     __XlatePyVal::Int((4) as i128),

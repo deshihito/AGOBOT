@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/store.py",
  "from": "python",
  "to": "rust",
- "total": 342,
- "full": 313,
- "partial": 9,
+ "total": 344,
+ "full": 314,
+ "partial": 11,
  "unsupported": [
   {
    "src": "code-harness/harness/web/store.py:11:0",
@@ -119,12 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `dumps` has no rule"
-  },
-  {
-   "src": "code-harness/harness/web/store.py:190:20",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
   }
  ],
  "partial_notes": [
@@ -175,6 +169,18 @@
    "node": "SetComp",
    "rule": "py-setcomp",
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:190:21",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:190:19",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
   }
  ],
  "llm_filled": 0,

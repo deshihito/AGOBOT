@@ -1101,6 +1101,12 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -4424,7 +4430,23 @@ pub fn sns_x_since_id(seen: Vec<String>) -> Option<String> {
         .map(|s| (*s).clone())
         .collect::<Vec<_>>();
     if !(ids).is_empty() {
-        Some(max(ids))
+        Some({
+            let __kf = |__xlate_elem: String| __xlate_parse_int(&__xlate_elem);
+            ids.iter()
+                .cloned()
+                .map(|__x| (__kf(__x.clone()), __x))
+                .reduce(|__a, __b| {
+                    if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) {
+                        __b
+                    } else {
+                        __a
+                    }
+                })
+                .map(|__p| __p.1)
+                .unwrap_or_else(|| {
+                    __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
+                })
+        })
     } else {
         {
             let _ = (());

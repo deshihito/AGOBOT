@@ -1556,17 +1556,35 @@ pub fn products(section: Option<Value>) -> Vec<Value> {
         }
     }
     {
-        let mut __v = result.clone();
-        let __kf = |p| (p["price"], p["role_id"]);
-        __v.sort_by(|__a, __b| {
-            __kf(__a)
-                .partial_cmp(&__kf(__b))
-                .unwrap_or(std::cmp::Ordering::Equal)
+        let __v = result.clone();
+        let __rev = false;
+        let __kf = |__xlate_elem: Value| {
+            let p = __xlate_elem;
+            (
+                (p).get("price")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price")))
+                    .clone(),
+                (p).get("role_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "role_id")))
+                    .clone(),
+            )
+        };
+        let mut __d: Vec<_> = __v
+            .into_iter()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .collect();
+        __d.sort_by(|__a, __b| {
+            let __o = __a
+                .0
+                .partial_cmp(&__b.0)
+                .unwrap_or(std::cmp::Ordering::Equal);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
         });
-        if false {
-            __v.reverse();
-        }
-        __v
+        __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
     }
 }
 

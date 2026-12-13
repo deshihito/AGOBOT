@@ -4232,7 +4232,204 @@ impl WebApp {
     }
     pub fn dispatcher(&mut self) {
         while !(self._stop) {
-            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (active, busy_projects, j, job, par_cache, user_counts) escape into enclosing scope (code-harness/harness/web/app.py:284:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_22: Option<()> = None;
+                let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_21 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        self._poll_jobs();
+                        let mut active = self.store.active_jobs();
+                        if ((active).len() as i64) < self.max_concurrent {
+                            let mut user_counts: HashMap<i64, i64> = HashMap::new();
+                            let mut busy_projects: HashSet<String> = {
+                                let __src: HashSet<Value> = (std::collections::HashSet::new());
+                                __src
+                                    .into_iter()
+                                    .map(|__x| __str_of(&(__x)))
+                                    .collect::<HashSet<String>>()
+                            };
+                            let mut par_cache: HashMap<String, bool> = HashMap::new();
+                            fn parallel_ok(pid: String) -> bool {
+                                if !par_cache.contains_key(&pid) {
+                                    par_cache.insert(pid, self._project_parallel_ok(pid));
+                                }
+                                par_cache
+                                    .get(&pid)
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("{:?}", pid))
+                                    })
+                                    .clone()
+                            }
+                            for j in active {
+                                user_counts.insert(
+                                    ((j).get("user_id")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "user_id"))
+                                        })
+                                        .clone())
+                                    .as_i64()
+                                    .unwrap(),
+                                    user_counts
+                                        .get(
+                                            &(j).get("user_id")
+                                                .unwrap_or_else(|| {
+                                                    __xlate_raise(
+                                                        "KeyError",
+                                                        format!("'{}'", "user_id"),
+                                                    )
+                                                })
+                                                .clone(),
+                                        )
+                                        .cloned()
+                                        .unwrap_or(0)
+                                        + 1,
+                                );
+                                if !(parallel_ok(__str_of(
+                                    &((j)
+                                        .get("project_id")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "project_id"))
+                                        })
+                                        .clone()),
+                                ))) {
+                                    {
+                                        busy_projects.insert(__str_of(
+                                            &((j)
+                                                .get("project_id")
+                                                .unwrap_or_else(|| {
+                                                    __xlate_raise(
+                                                        "KeyError",
+                                                        format!("'{}'", "project_id"),
+                                                    )
+                                                })
+                                                .clone()),
+                                        ));
+                                    };
+                                }
+                            }
+                            for job in self.store.queued_jobs() {
+                                if ((active).len() as i64) >= self.max_concurrent {
+                                    break;
+                                }
+                                if user_counts
+                                    .get(
+                                        &(job)
+                                            .get("user_id")
+                                            .unwrap_or_else(|| {
+                                                __xlate_raise(
+                                                    "KeyError",
+                                                    format!("'{}'", "user_id"),
+                                                )
+                                            })
+                                            .clone(),
+                                    )
+                                    .cloned()
+                                    .unwrap_or(0)
+                                    >= self.per_user
+                                {
+                                    continue;
+                                }
+                                if busy_projects.contains(
+                                    &(job)
+                                        .get("project_id")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "project_id"))
+                                        })
+                                        .clone(),
+                                ) {
+                                    continue;
+                                }
+                                self._start_job(&(job));
+                                active.push(job.clone());
+                                user_counts.insert(
+                                    ((job)
+                                        .get("user_id")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "user_id"))
+                                        })
+                                        .clone())
+                                    .as_i64()
+                                    .unwrap(),
+                                    user_counts
+                                        .get(
+                                            &(job)
+                                                .get("user_id")
+                                                .unwrap_or_else(|| {
+                                                    __xlate_raise(
+                                                        "KeyError",
+                                                        format!("'{}'", "user_id"),
+                                                    )
+                                                })
+                                                .clone(),
+                                        )
+                                        .cloned()
+                                        .unwrap_or(0)
+                                        + 1,
+                                );
+                                if !(parallel_ok(__str_of(
+                                    &((job)
+                                        .get("project_id")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "project_id"))
+                                        })
+                                        .clone()),
+                                ))) {
+                                    {
+                                        busy_projects.insert(__str_of(
+                                            &((job)
+                                                .get("project_id")
+                                                .unwrap_or_else(|| {
+                                                    __xlate_raise(
+                                                        "KeyError",
+                                                        format!("'{}'", "project_id"),
+                                                    )
+                                                })
+                                                .clone()),
+                                        ));
+                                    };
+                                }
+                            }
+                        }
+                        None
+                    }));
+                match __try_res_21 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_22 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_24 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
+                                );
+                                match __h_res_24 {
+                                    Ok(__hr) => {
+                                        __try_ret_22 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_23 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_23 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_23 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_23 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_22 {
+                    return;
+                }
+            }
             __xlate_time_sleep(1.0);
         }
     }
@@ -4901,9 +5098,9 @@ impl WebApp {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_22: Option<(i64, Value)> = None;
-            let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_26: Option<(i64, Value)> = None;
+            let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<(i64, Value)> {
                     let mut pushed: Vec<String> = Vec::<String>::new();
                     let mut pr_urls: Vec<String> = Vec::<String>::new();
@@ -5034,10 +5231,10 @@ impl WebApp {
                     None
                 },
             ));
-            match __try_res_21 {
+            match __try_res_25 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_22 = __r;
+                        __try_ret_26 = __r;
                     } else {
                     }
                 }
@@ -5045,7 +5242,7 @@ impl WebApp {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
-                            let __h_res_24 = std::panic::catch_unwind(
+                            let __h_res_28 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
                                     let exc: String = __exc.msg.clone();
                                     return Some((
@@ -5063,26 +5260,26 @@ impl WebApp {
                                     None
                                 }),
                             );
-                            match __h_res_24 {
+                            match __h_res_28 {
                                 Ok(__hr) => {
-                                    __try_ret_22 = __hr;
+                                    __try_ret_26 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_23 = Some(__hp);
+                                    __try_pend_27 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_23 = Some(__payload);
+                            __try_pend_27 = Some(__payload);
                         }
                     } else {
-                        __try_pend_23 = Some(__payload);
+                        __try_pend_27 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_23 {
+            if let Some(__p) = __try_pend_27 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_22 {
+            if let Some(__v) = __try_ret_26 {
                 return __v;
             }
         }
@@ -5132,17 +5329,17 @@ pub fn serve(port: i64) {
     );
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_26: Option<()> = None;
-        let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_25 =
+        let mut __try_ret_30: Option<()> = None;
+        let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_29 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 server.serve_forever();
                 None
             }));
-        match __try_res_25 {
+        match __try_res_29 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_26 = __r;
+                    __try_ret_30 = __r;
                 } else {
                 }
             }
@@ -5150,32 +5347,32 @@ pub fn serve(port: i64) {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "KeyboardInterrupt") {
-                        let __h_res_28 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 app._stop = true;
                                 None
                             },
                         ));
-                        match __h_res_28 {
+                        match __h_res_32 {
                             Ok(__hr) => {
-                                __try_ret_26 = __hr;
+                                __try_ret_30 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_27 = Some(__hp);
+                                __try_pend_31 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_27 = Some(__payload);
+                        __try_pend_31 = Some(__payload);
                     }
                 } else {
-                    __try_pend_27 = Some(__payload);
+                    __try_pend_31 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_27 {
+        if let Some(__p) = __try_pend_31 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_26 {
+        if let Some(__v) = __try_ret_30 {
             return;
         }
     }

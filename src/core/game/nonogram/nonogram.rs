@@ -2084,7 +2084,7 @@ impl NonogramBoard {
                 }
             })
             .unwrap_or_else(|| {
-                __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
             });
         let mut max_col = self
             .puzzle
@@ -2102,7 +2102,7 @@ impl NonogramBoard {
                 }
             })
             .unwrap_or_else(|| {
-                __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
             });
         let mut marks = HashMap::from([
             (0, ("·").to_string()),

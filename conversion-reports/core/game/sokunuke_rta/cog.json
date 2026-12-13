@@ -2,8 +2,8 @@
  "source": "core/game/sokunuke_rta/cog.py",
  "from": "python",
  "to": "rust",
- "total": 333,
- "full": 293,
+ "total": 331,
+ "full": 291,
  "partial": 18,
  "unsupported": [
   {

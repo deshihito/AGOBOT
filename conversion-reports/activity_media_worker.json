@@ -2,8 +2,8 @@
  "source": "activity_media_worker.py",
  "from": "python",
  "to": "rust",
- "total": 675,
- "full": 558,
+ "total": 678,
+ "full": 562,
  "partial": 76,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get_data` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:108:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `stderr_tail` has an unsupported type annotation"
   },
   {
    "src": "activity_media_worker.py:119:8",

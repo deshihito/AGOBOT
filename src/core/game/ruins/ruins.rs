@@ -1075,10 +1075,15 @@ impl RuinsGame {
         let mut leavers = vec![];
         for uid in {
             let mut __v = self.in_ruin.iter().cloned().collect::<Vec<_>>();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         } {
             if !(self.decisions.get(&uid).cloned().unwrap_or(default_go)) {
@@ -1204,7 +1209,7 @@ impl RuinsGame {
                 }
             })
             .unwrap_or_else(|| {
-                __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
             });
         self.banked
             .iter()

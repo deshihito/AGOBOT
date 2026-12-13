@@ -2,8 +2,8 @@
  "source": "tests/test_cog_loading.py",
  "from": "python",
  "to": "rust",
- "total": 160,
- "full": 122,
+ "total": 175,
+ "full": 135,
  "partial": 22,
  "unsupported": [
   {
@@ -37,10 +37,22 @@
    "reason": "assignment to undeclared class attribute `cls.slash_names` is unsupported"
   },
   {
-   "src": "tests/test_cog_loading.py:53:16",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (cause) escape into enclosing scope"
+   "src": "tests/test_cog_loading.py:54:26",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .load_extension() is unsupported"
+  },
+  {
+   "src": "tests/test_cog_loading.py:57:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_cog_loading.py:57:20",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_cog_loading.py:59:25",

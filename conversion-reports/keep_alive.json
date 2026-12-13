@@ -2,8 +2,8 @@
  "source": "keep_alive.py",
  "from": "python",
  "to": "rust",
- "total": 757,
- "full": 635,
+ "total": 764,
+ "full": 643,
  "partial": 62,
  "unsupported": [
   {
@@ -149,12 +149,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `activity_snapshot` has no rule"
-  },
-  {
-   "src": "keep_alive.py:253:4",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `stderr_tail` has an unsupported type annotation"
   },
   {
    "src": "keep_alive.py:265:8",
@@ -349,16 +343,16 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "keep_alive.py:32:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_recent_requests` has an unsupported type annotation"
+   "src": "keep_alive.py:32:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `defaultdict` (no rule; not defined in this module)"
   },
   {
-   "src": "keep_alive.py:33:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_activity_requests` has an unsupported type annotation"
+   "src": "keep_alive.py:33:63",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `defaultdict` (no rule; not defined in this module)"
   },
   {
    "src": "keep_alive.py:40:32",

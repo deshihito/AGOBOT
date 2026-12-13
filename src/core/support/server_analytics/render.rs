@@ -2140,10 +2140,15 @@ pub fn _overview_version(data: OverviewImage) -> String {
                         .map(|(__k, __v)| (__k.clone(), __v.clone()))
                         .collect::<Vec<_>>()
                         .clone();
-                    __v.sort();
-                    if false {
-                        __v.reverse();
-                    }
+                    let __rev = false;
+                    __v.sort_by(|__a, __b| {
+                        let __o = __a.cmp(__b);
+                        if __rev {
+                            __o.reverse()
+                        } else {
+                            __o
+                        }
+                    });
                     __v
                 }
                 .iter()
@@ -2156,10 +2161,15 @@ pub fn _overview_version(data: OverviewImage) -> String {
                         .map(|(__k, __v)| (__k.clone(), __v.clone()))
                         .collect::<Vec<_>>()
                         .clone();
-                    __v.sort();
-                    if false {
-                        __v.reverse();
-                    }
+                    let __rev = false;
+                    __v.sort_by(|__a, __b| {
+                        let __o = __a.cmp(__b);
+                        if __rev {
+                            __o.reverse()
+                        } else {
+                            __o
+                        }
+                    });
                     __v
                 }
                 .iter()
@@ -2172,10 +2182,15 @@ pub fn _overview_version(data: OverviewImage) -> String {
                         .map(|(__k, __v)| (__k.clone(), __v.clone()))
                         .collect::<Vec<_>>()
                         .clone();
-                    __v.sort();
-                    if false {
-                        __v.reverse();
-                    }
+                    let __rev = false;
+                    __v.sort_by(|__a, __b| {
+                        let __o = __a.cmp(__b);
+                        if __rev {
+                            __o.reverse()
+                        } else {
+                            __o
+                        }
+                    });
                     __v
                 }
                 .iter()
@@ -2310,7 +2325,7 @@ pub fn _draw_trend(
                 }
             })
             .unwrap_or_else(|| {
-                __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
             }))
         .clone();
         if (__v != 0) {
@@ -2603,7 +2618,7 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
                         .unwrap_or_else(|| {
                             __xlate_raise(
                                 "ValueError",
-                                "max() arg is an empty sequence".to_string(),
+                                "max() iterable argument is empty".to_string(),
                             )
                         })
                 } else {
@@ -2620,7 +2635,7 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
                 }
             })
             .unwrap_or_else(|| {
-                __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
             }))
         .clone();
         if (__v != 0) {

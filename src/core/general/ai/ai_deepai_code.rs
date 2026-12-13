@@ -3447,17 +3447,32 @@ pub fn _parse_models(payload: &Value) -> Vec<Value> {
         });
     }
     {
-        let mut __v = models.clone();
-        let __kf = |model| model["id"].lower();
-        __v.sort_by(|__a, __b| {
-            __kf(__a)
-                .partial_cmp(&__kf(__b))
-                .unwrap_or(std::cmp::Ordering::Equal)
+        let __v = models.clone();
+        let __rev = false;
+        let __kf = |__xlate_elem: Value| {
+            let model = __xlate_elem;
+            (model)
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                .clone()
+                .lower()
+        };
+        let mut __d: Vec<_> = __v
+            .into_iter()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .collect();
+        __d.sort_by(|__a, __b| {
+            let __o = __a
+                .0
+                .partial_cmp(&__b.0)
+                .unwrap_or(std::cmp::Ordering::Equal);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
         });
-        if false {
-            __v.reverse();
-        }
-        __v
+        __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
     }
 }
 

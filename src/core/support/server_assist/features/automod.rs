@@ -1,5 +1,7 @@
 //! Configurable AutoMod filters for invite links, links, mentions, caps, and spam.
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 use serde_json::Value;
@@ -824,14 +826,6 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
-fn __len(v: &serde_json::Value) -> i64 {
-    match v {
-        serde_json::Value::Array(a) => a.len() as i64,
-        serde_json::Value::Object(o) => o.len() as i64,
-        serde_json::Value::String(s) => s.chars().count() as i64,
-        _ => 0,
-    }
-}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1135,6 +1129,208 @@ fn __xlate_time_sleep(secs: f64) {
     }
     std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
+
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateDeque<T> {
+    items: std::collections::VecDeque<T>,
+    maxlen: Option<i64>,
+}
+impl<T> __XlateDeque<T> {
+    fn new(maxlen: Option<i64>) -> Self {
+        if let Some(__m) = maxlen {
+            if __m < 0 {
+                __xlate_raise("ValueError", "maxlen must be non-negative".to_string());
+            }
+        }
+        Self {
+            items: std::collections::VecDeque::new(),
+            maxlen,
+        }
+    }
+    fn from_vec(__v: Vec<T>, maxlen: Option<i64>) -> Self {
+        let mut __d = Self::new(maxlen);
+        for __x in __v {
+            __d.append(__x);
+        }
+        __d
+    }
+    fn append(&mut self, __x: T) {
+        if self.maxlen == Some(0) {
+            return;
+        }
+        self.items.push_back(__x);
+        if let Some(__m) = self.maxlen {
+            while self.items.len() as i64 > __m {
+                self.items.pop_front();
+            }
+        }
+    }
+    fn appendleft(&mut self, __x: T) {
+        if self.maxlen == Some(0) {
+            return;
+        }
+        self.items.push_front(__x);
+        if let Some(__m) = self.maxlen {
+            while self.items.len() as i64 > __m {
+                self.items.pop_back();
+            }
+        }
+    }
+    fn extend(&mut self, __v: Vec<T>) {
+        for __x in __v {
+            self.append(__x);
+        }
+    }
+    fn extendleft(&mut self, __v: Vec<T>) {
+        for __x in __v {
+            self.appendleft(__x);
+        }
+    }
+    fn pop(&mut self) -> T {
+        match self.items.pop_back() {
+            Some(__x) => __x,
+            None => __xlate_raise("IndexError", "pop from an empty deque".to_string()),
+        }
+    }
+    fn popleft(&mut self) -> T {
+        match self.items.pop_front() {
+            Some(__x) => __x,
+            None => __xlate_raise("IndexError", "pop from an empty deque".to_string()),
+        }
+    }
+    fn set(&mut self, __idx: i64, __x: T) {
+        let __len = self.items.len() as i64;
+        let __i = if __idx < 0 { __len + __idx } else { __idx };
+        if __i < 0 || __i >= __len {
+            __xlate_raise("IndexError", "deque index out of range".to_string());
+        }
+        self.items[__i as usize] = __x;
+    }
+    fn remove_at(&mut self, __idx: i64) {
+        let __len = self.items.len() as i64;
+        let __i = if __idx < 0 { __len + __idx } else { __idx };
+        if __i < 0 || __i >= __len {
+            __xlate_raise("IndexError", "deque index out of range".to_string());
+        }
+        self.items.remove(__i as usize);
+    }
+    fn clear(&mut self) {
+        self.items.clear();
+    }
+    fn reverse(&mut self) {
+        self.items.make_contiguous().reverse();
+    }
+    fn rotate(&mut self, __n: i64) {
+        let __len = self.items.len() as i64;
+        if __len <= 1 {
+            return;
+        }
+        let __k = __n.rem_euclid(__len) as usize;
+        self.items.rotate_right(__k);
+    }
+    fn len(&self) -> i64 {
+        self.items.len() as i64
+    }
+    fn is_empty(&self) -> bool {
+        self.items.is_empty()
+    }
+    fn maxlen(&self) -> Option<i64> {
+        self.maxlen
+    }
+}
+impl<T: Clone> __XlateDeque<T> {
+    fn to_vec(&self) -> Vec<T> {
+        self.items.iter().cloned().collect()
+    }
+    fn copy(&self) -> Self {
+        self.clone()
+    }
+    fn get(&self, __idx: i64) -> T {
+        let __len = self.items.len() as i64;
+        let __i = if __idx < 0 { __len + __idx } else { __idx };
+        if __i < 0 || __i >= __len {
+            __xlate_raise("IndexError", "deque index out of range".to_string());
+        }
+        self.items[__i as usize].clone()
+    }
+}
+impl<T: PartialEq> __XlateDeque<T> {
+    fn contains(&self, __x: &T) -> bool {
+        self.items.contains(__x)
+    }
+    fn count(&self, __x: &T) -> i64 {
+        self.items.iter().filter(|__y| *__y == __x).count() as i64
+    }
+    fn remove(&mut self, __x: &T, __msg: String) {
+        match self.items.iter().position(|__y| __y == __x) {
+            Some(__i) => {
+                self.items.remove(__i);
+            }
+            None => __xlate_raise("ValueError", __msg),
+        }
+    }
+    fn index_of(&self, __x: &T, __start: i64, __stop: Option<i64>, __msg: String) -> i64 {
+        let __len = self.items.len() as i64;
+        let mut __s = if __start < 0 {
+            __len + __start
+        } else {
+            __start
+        };
+        if __s < 0 {
+            __s = 0;
+        }
+        let mut __e = match __stop {
+            None => __len,
+            Some(__v) => {
+                if __v < 0 {
+                    __len + __v
+                } else {
+                    __v
+                }
+            }
+        };
+        if __e > __len {
+            __e = __len;
+        }
+        let mut __i = __s;
+        while __i < __e {
+            if &self.items[__i as usize] == __x {
+                return __i;
+            }
+            __i += 1;
+        }
+        __xlate_raise("ValueError", __msg)
+    }
+}
+impl<T: std::fmt::Debug> std::fmt::Display for __XlateDeque<T> {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // CPython repr: deque([1, 2]) / deque([1, 2], maxlen=3).
+        // Element Debug matches repr for the modelled scalar
+        // and container element types.
+        let __items: Vec<String> = self.items.iter().map(|__x| format!("{:?}", __x)).collect();
+        match self.maxlen {
+            Some(__m) => write!(__f, "deque([{}], maxlen={})", __items.join(", "), __m),
+            None => write!(__f, "deque([{}])", __items.join(", ")),
+        }
+    }
+}
+impl<T: PartialEq> PartialEq for __XlateDeque<T> {
+    fn eq(&self, __other: &Self) -> bool {
+        self.items == __other.items
+    }
+}
+impl<T: serde::Serialize> serde::Serialize for __XlateDeque<T> {
+    fn serialize<S: serde::Serializer>(&self, __serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeSeq;
+        let mut __seq = __serializer.serialize_seq(Some(self.items.len()))?;
+        for __x in &self.items {
+            __seq.serialize_element(__x)?;
+        }
+        __seq.end()
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -4403,6 +4599,13 @@ pub const SPAM_DUP_COUNT: i64 = 3;
 
 pub const SPAM_COUNT_CHOICES: (i64, i64, i64, i64) = (0, 3, 5, 8);
 
+pub fn __global__spam_events() -> &'static std::sync::Mutex<HashMap<(i64, i64), __XlateDeque<Value>>>
+{
+    static DATA: std::sync::OnceLock<std::sync::Mutex<HashMap<(i64, i64), __XlateDeque<Value>>>> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
+
 pub const CROSS_WINDOW_SECONDS: f64 = 60.0;
 
 pub const CROSS_MIN_TEXT_LENGTH: i64 = 5;
@@ -4410,6 +4613,14 @@ pub const CROSS_MIN_TEXT_LENGTH: i64 = 5;
 pub const CROSS_COUNT_CHOICES: (i64, i64, i64) = (0, 3, 5);
 
 pub const RAID_USER_CHOICES: (i64, i64, i64, i64) = (0, 3, 5, 10);
+
+pub fn __global__cross_events(
+) -> &'static std::sync::Mutex<HashMap<(i64, String), __XlateDeque<Value>>> {
+    static DATA: std::sync::OnceLock<
+        std::sync::Mutex<HashMap<(i64, String), __XlateDeque<Value>>>,
+    > = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
+}
 
 pub fn __data_INVITE_RE() -> &'static __XlatePattern {
     static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
@@ -4860,36 +5071,32 @@ pub fn detect_spam(
     } else {
         now.unwrap()
     };
-    if __len(&_spam_events) > 5000 {
-        for key in _spam_events
-            .as_object()
+    if ((__global__spam_events().lock().unwrap().clone()).len() as i64) > 5000 {
+        for key in __global__spam_events()
+            .lock()
             .unwrap()
+            .clone()
             .iter()
             .map(|(__k, __v)| (__k.clone(), __v.clone()))
-            .collect::<Vec<(String, serde_json::Value)>>()
+            .collect::<Vec<_>>()
             .iter()
             .filter_map(|__comp_item| {
                 let (k, events) = __comp_item.clone();
-                if !(__truthy(&(events)))
+                if !(!(events).is_empty())
                     || __xlate_value_compare(
                         ">",
                         &__xlate_value_binop(
                             "-",
                             &serde_json::to_value(&(now)).unwrap(),
-                            &((events)
-                                .get((-1) as usize)
+                            &((events).get(-1 as i64))
+                                .get((0) as usize)
                                 .unwrap_or_else(|| {
                                     __xlate_raise(
                                         "IndexError",
                                         "list index out of range".to_string(),
                                     )
                                 })
-                                .clone())
-                            .get((0) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
+                                .clone(),
                         ),
                         &serde_json::to_value(&(SPAM_DUP_WINDOW_SECONDS)).unwrap(),
                     )
@@ -4901,30 +5108,31 @@ pub fn detect_spam(
             })
             .collect::<Vec<_>>()
         {
-            (_spam_events)
-                .as_object_mut()
-                .unwrap()
-                .shift_remove(&key)
-                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            {
+                let __ga0 = key;
+                let __ga1 = ();
+                let mut __g = __global__spam_events().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
         }
     }
-    let mut events = (_spam_events)
-        .as_object_mut()
-        .unwrap()
-        .entry((guild_id, user_id))
-        .or_insert(serde_json::to_value(&(deque())).unwrap())
-        .clone();
+    let mut events = {
+        let __ga0 = (guild_id, user_id);
+        let __ga1 = __XlateDeque::<Value>::new(Some(32));
+        let mut __g = __global__spam_events().lock().unwrap();
+        __g.entry(__ga0).or_insert(__ga1).clone()
+    };
     while __truthy(
         &({
             let __v = (events).clone();
-            if __truthy(&(__v)) {
+            if !(__v).is_empty() {
                 serde_json::to_value(
                     &(__xlate_value_compare(
                         ">",
                         &__xlate_value_binop(
                             "-",
                             &serde_json::to_value(&(now)).unwrap(),
-                            &((events)
+                            &((events).get(0 as i64))
                                 .get((0) as usize)
                                 .unwrap_or_else(|| {
                                     __xlate_raise(
@@ -4932,23 +5140,18 @@ pub fn detect_spam(
                                         "list index out of range".to_string(),
                                     )
                                 })
-                                .clone())
-                            .get((0) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
+                                .clone(),
                         ),
                         &serde_json::to_value(&(SPAM_DUP_WINDOW_SECONDS)).unwrap(),
                     )),
                 )
                 .unwrap()
             } else {
-                __v
+                serde_json::to_value(&(__v)).unwrap()
             }
         }),
     ) {
-        events.popleft();
+        (events).popleft();
     }
     let mut normalized = {
         let __v = (content).clone();
@@ -4963,30 +5166,26 @@ pub fn detect_spam(
     .collect::<Vec<String>>()
     .join(" ")
     .to_lowercase();
-    events.push((now, normalized));
-    let mut recent = {
-        let __v = (events);
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    }
-    .filter(|(stamp, _)| {
-        __xlate_value_compare(
-            "<=",
-            &serde_json::to_value(&(now - stamp)).unwrap(),
-            &serde_json::to_value(&(SPAM_WINDOW_SECONDS)).unwrap(),
+    (events).append(
+        serde_json::to_value(
+            &((
+                serde_json::to_value(&((now).unwrap())).unwrap(),
+                serde_json::to_value(&(normalized)).unwrap(),
+            )),
         )
-    })
-    .count() as i64;
+        .unwrap(),
+    );
+    let mut recent = (events)
+        .to_vec()
+        .into_iter()
+        .filter(|(stamp, _)| {
+            __xlate_value_compare(
+                "<=",
+                &serde_json::to_value(&(now - stamp)).unwrap(),
+                &serde_json::to_value(&(SPAM_WINDOW_SECONDS)).unwrap(),
+            )
+        })
+        .count() as i64;
     if recent >= limit {
         return Some(format!(
             "連投スパム（{}秒間に{}件）",
@@ -4995,30 +5194,18 @@ pub fn detect_spam(
         ));
     }
     if !(normalized).is_empty() {
-        let mut duplicates = {
-            let __v = (events);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .filter(|(stamp, text)| {
-            text == normalized
-                && __xlate_value_compare(
-                    "<=",
-                    &serde_json::to_value(&(now - stamp)).unwrap(),
-                    &serde_json::to_value(&(SPAM_DUP_WINDOW_SECONDS)).unwrap(),
-                )
-        })
-        .count() as i64;
+        let mut duplicates = (events)
+            .to_vec()
+            .into_iter()
+            .filter(|(stamp, text)| {
+                text == normalized
+                    && __xlate_value_compare(
+                        "<=",
+                        &serde_json::to_value(&(now - stamp)).unwrap(),
+                        &serde_json::to_value(&(SPAM_DUP_WINDOW_SECONDS)).unwrap(),
+                    )
+            })
+            .count() as i64;
         if duplicates >= SPAM_DUP_COUNT {
             return Some(format!("重複メッセージ（同一内容{}回）", duplicates));
         }
@@ -5076,36 +5263,32 @@ pub fn detect_cross_spam(
     } else {
         now.unwrap()
     };
-    if __len(&_cross_events) > 5000 {
-        for key in _cross_events
-            .as_object()
+    if ((__global__cross_events().lock().unwrap().clone()).len() as i64) > 5000 {
+        for key in __global__cross_events()
+            .lock()
             .unwrap()
+            .clone()
             .iter()
             .map(|(__k, __v)| (__k.clone(), __v.clone()))
-            .collect::<Vec<(String, serde_json::Value)>>()
+            .collect::<Vec<_>>()
             .iter()
             .filter_map(|__comp_item| {
                 let (k, events) = __comp_item.clone();
-                if !(__truthy(&(events)))
+                if !(!(events).is_empty())
                     || __xlate_value_compare(
                         ">",
                         &__xlate_value_binop(
                             "-",
                             &serde_json::to_value(&(now)).unwrap(),
-                            &((events)
-                                .get((-1) as usize)
+                            &((events).get(-1 as i64))
+                                .get((0) as usize)
                                 .unwrap_or_else(|| {
                                     __xlate_raise(
                                         "IndexError",
                                         "list index out of range".to_string(),
                                     )
                                 })
-                                .clone())
-                            .get((0) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
+                                .clone(),
                         ),
                         &serde_json::to_value(&(CROSS_WINDOW_SECONDS)).unwrap(),
                     )
@@ -5117,30 +5300,31 @@ pub fn detect_cross_spam(
             })
             .collect::<Vec<_>>()
         {
-            (_cross_events)
-                .as_object_mut()
-                .unwrap()
-                .shift_remove(&key)
-                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            {
+                let __ga0 = key;
+                let __ga1 = ();
+                let mut __g = __global__cross_events().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
         }
     }
-    let mut events = (_cross_events)
-        .as_object_mut()
-        .unwrap()
-        .entry((guild_id, normalized))
-        .or_insert(serde_json::to_value(&(deque())).unwrap())
-        .clone();
+    let mut events = {
+        let __ga0 = (guild_id, normalized);
+        let __ga1 = __XlateDeque::<Value>::new(Some(64));
+        let mut __g = __global__cross_events().lock().unwrap();
+        __g.entry(__ga0).or_insert(__ga1).clone()
+    };
     while __truthy(
         &({
             let __v = (events).clone();
-            if __truthy(&(__v)) {
+            if !(__v).is_empty() {
                 serde_json::to_value(
                     &(__xlate_value_compare(
                         ">",
                         &__xlate_value_binop(
                             "-",
                             &serde_json::to_value(&(now)).unwrap(),
-                            &((events)
+                            &((events).get(0 as i64))
                                 .get((0) as usize)
                                 .unwrap_or_else(|| {
                                     __xlate_raise(
@@ -5148,50 +5332,42 @@ pub fn detect_cross_spam(
                                         "list index out of range".to_string(),
                                     )
                                 })
-                                .clone())
-                            .get((0) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
+                                .clone(),
                         ),
                         &serde_json::to_value(&(CROSS_WINDOW_SECONDS)).unwrap(),
                     )),
                 )
                 .unwrap()
             } else {
-                __v
+                serde_json::to_value(&(__v)).unwrap()
             }
         }),
     ) {
-        events.popleft();
+        (events).popleft();
     }
-    events.push((now, user_id, channel_id));
+    (events).append(
+        serde_json::to_value(
+            &((
+                serde_json::to_value(&((now).unwrap())).unwrap(),
+                serde_json::to_value(&(user_id)).unwrap(),
+                serde_json::to_value(&(channel_id)).unwrap(),
+            )),
+        )
+        .unwrap(),
+    );
     if (cross_limit != 0) {
-        let mut mine = {
-            let __v = (events);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .filter_map(|__comp_item| {
-            let (stamp, uid, ch) = __comp_item.clone();
-            if uid == user_id {
-                Some((stamp, ch))
-            } else {
-                None
-            }
-        })
-        .collect::<Vec<_>>();
+        let mut mine = (events)
+            .to_vec()
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (stamp, uid, ch) = __comp_item.clone();
+                if uid == user_id {
+                    Some((stamp, ch))
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>();
         let mut channels = mine
             .into_iter()
             .filter_map(|__comp_item| {
@@ -5200,11 +5376,12 @@ pub fn detect_cross_spam(
             })
             .collect::<std::collections::HashSet<_>>();
         if ((mine).len() as i64) >= cross_limit && ((channels).len() as i64) >= 2 {
-            (_cross_events)
-                .as_object_mut()
-                .unwrap()
-                .shift_remove(&(guild_id, normalized))
-                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            {
+                let __ga0 = (guild_id, normalized);
+                let __ga1 = ();
+                let mut __g = __global__cross_events().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
             return Some(format!(
                 "横断連投（{}チャンネルに同一内容{}件）",
                 ((channels).len() as i64),
@@ -5213,32 +5390,21 @@ pub fn detect_cross_spam(
         }
     }
     if (raid_limit != 0) {
-        let mut users = {
-            let __v = (events);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .filter_map(|__comp_item| {
-            let (_, uid, _) = __comp_item.clone();
-            Some(uid)
-        })
-        .collect::<std::collections::HashSet<_>>();
+        let mut users = (events)
+            .to_vec()
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (_, uid, _) = __comp_item.clone();
+                Some(uid)
+            })
+            .collect::<std::collections::HashSet<_>>();
         if ((users).len() as i64) >= raid_limit {
-            (_cross_events)
-                .as_object_mut()
-                .unwrap()
-                .shift_remove(&(guild_id, normalized))
-                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            {
+                let __ga0 = (guild_id, normalized);
+                let __ga1 = ();
+                let mut __g = __global__cross_events().lock().unwrap();
+                __g.remove(&__ga0).unwrap_or(__ga1)
+            };
             return Some(format!(
                 "コピペ荒らし（同一内容を{}人が投稿）",
                 ((users).len() as i64)
@@ -6302,20 +6468,4 @@ pub fn build_view(cog: &Value, guild_id: i64) -> AutoModSettingsView {
     AutoModSettingsView::new(cog, guild_id)
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        // UNIMPLEMENTED: annotated assignment `_spam_events` has an unsupported type annotation (core/support/server_assist/features/automod.py:36:0)
-        // UNIMPLEMENTED: annotated assignment `_cross_events` has an unsupported type annotation (core/support/server_assist/features/automod.py:46:0)
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

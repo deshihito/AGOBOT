@@ -3237,7 +3237,7 @@ pub fn public_board_rows(
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
             let mut group = {
-                let mut __v = {
+                let __v = {
                     let __v = (r#match.captured[pid]);
                     let mut __items: Vec<Value> = Vec::new();
                     if let Some(__o) = __v.as_object() {
@@ -3267,7 +3267,9 @@ pub fn public_board_rows(
                 })
                 .map(|c| c)
                 .clone();
-                let __kf = |c| {
+                let __rev = false;
+                let __kf = |__xlate_elem: Value| {
+                    let c = __xlate_elem;
                     (
                         (CARDS
                             .get(&c)
@@ -3279,15 +3281,22 @@ pub fn public_board_rows(
                         c,
                     )
                 };
-                __v.sort_by(|__a, __b| {
-                    __kf(__a)
-                        .partial_cmp(&__kf(__b))
-                        .unwrap_or(std::cmp::Ordering::Equal)
+                let mut __d: Vec<_> = __v
+                    .into_iter()
+                    .map(|__x| (__kf(__x.clone()), __x))
+                    .collect();
+                __d.sort_by(|__a, __b| {
+                    let __o = __a
+                        .0
+                        .partial_cmp(&__b.0)
+                        .unwrap_or(std::cmp::Ordering::Equal);
+                    if __rev {
+                        __o.reverse()
+                    } else {
+                        __o
+                    }
                 });
-                if false {
-                    __v.reverse();
-                }
-                __v
+                __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
             };
             if !(group).is_empty() {
                 rows.push((
@@ -3322,10 +3331,15 @@ pub fn public_board_file(
         r#match.field.into_iter().collect::<Vec<_>>(),
         {
             let mut __v = r#match.captured[r#match.players[0 as usize]].clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         }
         .iter()
@@ -3333,10 +3347,15 @@ pub fn public_board_file(
         .collect::<Vec<_>>(),
         {
             let mut __v = r#match.captured[r#match.players[1 as usize]].clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         }
         .iter()

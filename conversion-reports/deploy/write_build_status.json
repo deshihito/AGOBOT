@@ -2,15 +2,33 @@
  "source": "deploy/write_build_status.py",
  "from": "python",
  "to": "rust",
- "total": 299,
- "full": 270,
- "partial": 25,
+ "total": 320,
+ "full": 287,
+ "partial": 26,
  "unsupported": [
   {
-   "src": "deploy/write_build_status.py:107:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (fh) escape into enclosing scope"
+   "src": "deploy/write_build_status.py:109:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `json.load` has no rule"
+  },
+  {
+   "src": "deploy/write_build_status.py:110:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "deploy/write_build_status.py:110:46",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "deploy/write_build_status.py:111:25",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
    "src": "deploy/write_build_status.py:129:28",
@@ -127,6 +145,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
    "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "deploy/write_build_status.py:108:8",
+   "node": "With",
+   "rule": "py-with-open",
+   "reason": "with open(..., 'r') lowered to std::fs file handle"
   },
   {
    "src": "deploy/write_build_status.py:130:4",

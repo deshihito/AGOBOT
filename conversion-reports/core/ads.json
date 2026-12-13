@@ -2,9 +2,9 @@
  "source": "core/ads.py",
  "from": "python",
  "to": "rust",
- "total": 271,
- "full": 240,
- "partial": 24,
+ "total": 304,
+ "full": 265,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/ads.py:91:15",
@@ -25,10 +25,40 @@
    "reason": "function `set_kv_factory` has unannotated parameter(s): factory"
   },
   {
-   "src": "core/ads.py:155:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (_partner_loaded_at, creatives) escape into enclosing scope"
+   "src": "core/ads.py:156:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_all` has no rule"
+  },
+  {
+   "src": "core/ads.py:157:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_all` has no rule"
+  },
+  {
+   "src": "core/ads.py:159:23",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/ads.py:160:36",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/ads.py:160:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `keys` has no rule"
+  },
+  {
+   "src": "core/ads.py:160:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `keys` has no rule"
   },
   {
    "src": "core/ads.py:180:49",
@@ -157,6 +187,18 @@
    "node": "BinOp",
    "rule": "py-binop-value",
    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+  },
+  {
+   "src": "core/ads.py:160:12",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/ads.py:160:68",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/ads.py:177:12",

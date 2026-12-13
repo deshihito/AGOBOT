@@ -5195,7 +5195,7 @@ impl Drop for __XlatePatchGuard {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `contextlib` has no Rust mapping (tests/game_fakes.py:12:0)
+// import contextlib (mapped)
 
 // import itertools (mapped)
 

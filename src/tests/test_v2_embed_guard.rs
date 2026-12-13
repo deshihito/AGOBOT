@@ -6039,10 +6039,15 @@ impl V2EmbedGuardTest {
         for base in __data_TARGET_DIRS() {
             for path in {
                 let mut __v = __xlate_glob(&base, &"*.py", true).clone();
-                __v.sort();
-                if false {
-                    __v.reverse();
-                }
+                let __rev = false;
+                __v.sort_by(|__a, __b| {
+                    let __o = __a.cmp(__b);
+                    if __rev {
+                        __o.reverse()
+                    } else {
+                        __o
+                    }
+                });
                 __v
             } {
                 violations.extend(_violations(&(path)));

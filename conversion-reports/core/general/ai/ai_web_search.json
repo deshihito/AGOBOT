@@ -2,17 +2,10 @@
  "source": "core/general/ai/ai_web_search.py",
  "from": "python",
  "to": "rust",
- "total": 232,
- "full": 226,
- "partial": 5,
- "unsupported": [
-  {
-   "src": "core/general/ai/ai_web_search.py:110:16",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (arguments, documents, max_results, query) escape into enclosing scope"
-  }
- ],
+ "total": 306,
+ "full": 299,
+ "partial": 7,
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "core/general/ai/ai_web_search.py:9:0",
@@ -37,6 +30,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_web_search.py:119:35",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

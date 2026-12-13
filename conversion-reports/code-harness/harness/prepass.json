@@ -2,9 +2,9 @@
  "source": "code-harness/harness/prepass.py",
  "from": "python",
  "to": "rust",
- "total": 427,
- "full": 388,
- "partial": 29,
+ "total": 442,
+ "full": 402,
+ "partial": 31,
  "unsupported": [
   {
    "src": "code-harness/harness/prepass.py:27:4",
@@ -53,12 +53,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `stat` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:138:12",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (line) escape into enclosing scope"
   },
   {
    "src": "code-harness/harness/prepass.py:149:0",
@@ -202,6 +196,18 @@
   },
   {
    "src": "code-harness/harness/prepass.py:136:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/prepass.py:139:28",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "code-harness/harness/prepass.py:139:16",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

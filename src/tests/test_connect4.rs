@@ -3314,13 +3314,21 @@ impl WinTest {
         __errs
     }
     pub fn test_vertical_win(&mut self) {
-        let mut board = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut board = drop_many(
+            new_board(),
+            vec![0, 1, 0, 1, 0, 1, 0],
+            ("🔴".to_string(), "🟡".to_string()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_horizontal_win(&mut self) {
-        let mut board = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut board = drop_many(
+            new_board(),
+            vec![0, 0, 1, 1, 2, 2, 3],
+            ("🔴".to_string(), "🟡".to_string()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3332,7 +3340,11 @@ impl WinTest {
         );
     }
     pub fn test_no_winner_yet(&mut self) {
-        let mut board = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut board = drop_many(
+            new_board(),
+            vec![0, 1, 2],
+            ("🔴".to_string(), "🟡".to_string()),
+        );
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
@@ -3390,19 +3402,31 @@ impl AiTest {
         __errs
     }
     pub fn test_ai_takes_winning_column(&mut self) {
-        let mut board = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut board = drop_many(
+            new_board(),
+            vec![0, 1, 0, 1, 0, 1],
+            ("🔴".to_string(), "🟡".to_string()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_ai_blocks_opponent_win(&mut self) {
-        let mut board = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut board = drop_many(
+            new_board(),
+            vec![6, 0, 5, 0, 1, 0],
+            ("🔴".to_string(), "🟡".to_string()),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_ai_returns_legal_column(&mut self) {
-        let mut board = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut board = drop_many(
+            new_board(),
+            vec![3, 3, 2],
+            ("🔴".to_string(), "🟡".to_string()),
+        );
         let mut r#move = choose_ai_move(board, Y, 4);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

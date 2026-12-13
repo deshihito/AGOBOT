@@ -6085,8 +6085,92 @@ impl QuestSupportMixin {
         if self._quest.is_none() || !(!(_quest_feed_url()).is_empty()) {
             return;
         }
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (guild, settings, store, targets) escape into enclosing scope (core/support/quest.py:818:8)
-        if !(targets) {
+        let mut store: GuildSettings = GuildSettings::__xlate_placeholder();
+        let mut targets: Vec<String> = Vec::new();
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_28: Option<()> = None;
+            let mut __try_pend_29: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_27 = __xlate_catch_future((async || -> Option<()> {
+                store = crate::core::support::guild_settings::get_store();
+                (store.ensure_loaded()).await;
+                targets = vec![];
+                for guild in self.bot.guilds.into_iter().collect::<Vec<_>>() {
+                    let mut settings = get_quest_settings(store, guild.id);
+                    if __truthy(
+                        &({
+                            let __v = ((settings)
+                                .get("enabled")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "enabled"))
+                                })
+                                .clone())
+                            .clone();
+                            if __truthy(&(__v)) {
+                                (settings)
+                                    .get("channel_id")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "channel_id"))
+                                    })
+                                    .clone()
+                            } else {
+                                __v
+                            }
+                        }),
+                    ) {
+                        targets.push((guild, settings));
+                    }
+                }
+                None
+            })())
+            .await;
+            match __try_res_27 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_28 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_30 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    crate::core::support::common::__data_logger().exception(
+                                        &format!(
+                                            "{}",
+                                            "Quest通知の巡回に失敗しました（設定の読み込み）"
+                                        ),
+                                    );
+                                    return Some(());
+                                    None
+                                }),
+                            );
+                            match __h_res_30 {
+                                Ok(__hr) => {
+                                    __try_ret_28 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_29 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_29 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_29 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_29 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_28 {
+                return;
+            }
+        }
+        if !(!(targets).is_empty()) {
             return;
         }
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
@@ -6094,17 +6178,17 @@ impl QuestSupportMixin {
         for (guild, settings) in targets {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_28: Option<()> = None;
-                let mut __try_pend_29: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_27 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_32: Option<()> = None;
+                let mut __try_pend_33: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_31 = __xlate_catch_future((async || -> Option<()> {
                     (self._quest_poll_guild(guild, store, settings, items)).await;
                     None
                 })())
                 .await;
-                match __try_res_27 {
+                match __try_res_31 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_28 = __r;
+                            __try_ret_32 = __r;
                         } else {
                         }
                     }
@@ -6112,7 +6196,7 @@ impl QuestSupportMixin {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_30 = std::panic::catch_unwind(
+                                let __h_res_34 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         crate::core::support::common::__data_logger().exception(
                                             &format!(
@@ -6123,26 +6207,26 @@ impl QuestSupportMixin {
                                         None
                                     }),
                                 );
-                                match __h_res_30 {
+                                match __h_res_34 {
                                     Ok(__hr) => {
-                                        __try_ret_28 = __hr;
+                                        __try_ret_32 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_29 = Some(__hp);
+                                        __try_pend_33 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_29 = Some(__payload);
+                                __try_pend_33 = Some(__payload);
                             }
                         } else {
-                            __try_pend_29 = Some(__payload);
+                            __try_pend_33 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_29 {
+                if let Some(__p) = __try_pend_33 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_28 {
+                if let Some(__v) = __try_ret_32 {
                     return;
                 }
             }

@@ -8575,7 +8575,110 @@ impl PackTest {
             .unwrap()
             .values()
         {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (key, table, skills, skill, scenario) escape into enclosing scope (tests/test_trpg.py:91:12)
+            let __ut_label_17 = vec![format!(
+                "pack={}",
+                __xlate_py_repr(&__xlate_py_subscript(
+                    __xlate_py_from_json((pack)),
+                    __XlatePyVal::Str(("id").to_string())
+                ))
+            )]
+            .join(", ");
+            let __ut_res_16 = __xlate_catch(|| {
+                __xlate_assert_true(
+                    __xlate_py_subscript(
+                        __xlate_py_from_json((pack)),
+                        __XlatePyVal::Str(("occupations").to_string()),
+                    ),
+                    self.__base.long_message,
+                    None,
+                );
+                let mut scenario = (pack)
+                    .get("scenario")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "scenario")))
+                    .clone();
+                for key in {
+                    let __t = ((
+                        "title".to_string(),
+                        "premise".to_string(),
+                        "handout".to_string(),
+                        "locations".to_string(),
+                        "npcs".to_string(),
+                        "clues".to_string(),
+                        "endings".to_string(),
+                    ));
+                    vec![
+                        __t.0.clone(),
+                        __t.1.clone(),
+                        __t.2.clone(),
+                        __t.3.clone(),
+                        __t.4.clone(),
+                        __t.5.clone(),
+                        __t.6.clone(),
+                    ]
+                    .into_iter()
+                } {
+                    __xlate_assert_in(
+                        __XlatePyVal::Str((key).to_string()),
+                        __xlate_py_from_json(&(scenario)),
+                        self.__base.long_message,
+                        None,
+                    );
+                }
+                let mut table = crate::core::game::trpg::system::skill_table_for_pack(pack);
+                for skills in (pack)
+                    .get("occupations")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "occupations")))
+                    .clone()
+                    .as_object()
+                    .unwrap()
+                    .values()
+                {
+                    for skill in {
+                        let __v = (skills);
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    } {
+                        __xlate_assert_in(
+                            __xlate_py_from_json(&(skill)),
+                            __XlatePyVal::Dict(
+                                (table)
+                                    .iter()
+                                    .map(|(__pyk_21, __pyv_22)| {
+                                        (__XlatePyVal::Str((__pyk_21).to_string()), {
+                                            let __pyt_23 = (__pyv_22);
+                                            __XlatePyVal::Tuple(vec![
+                                                __XlatePyVal::Str((&__pyt_23.0).to_string()),
+                                                __XlatePyVal::Int((*(&__pyt_23.1)) as i128),
+                                            ])
+                                        })
+                                    })
+                                    .collect(),
+                            ),
+                            self.__base.long_message,
+                            None,
+                        );
+                    }
+                }
+            });
+            if let Err((__kind, __msg)) = __ut_res_16 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_17, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
 }
@@ -8735,7 +8838,7 @@ impl SessionTest {
                 vec![__XlatePyVal::List(
                     (session.declarations)
                         .iter()
-                        .map(|__pyv_18| __xlate_py_from_json((__pyv_18)))
+                        .map(|__pyv_26| __xlate_py_from_json((__pyv_26)))
                         .collect(),
                 )],
             ),
@@ -8804,7 +8907,7 @@ impl SessionTest {
                 vec![__XlatePyVal::List(
                     (accepted)
                         .iter()
-                        .map(|__pyv_21| __xlate_py_from_json((__pyv_21)))
+                        .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
                         .collect(),
                 )],
             ),
@@ -8814,7 +8917,7 @@ impl SessionTest {
         );
         {
             let __v = match &(session.roll_pending_check(222, Some(__XlateRandom::new_seeded(1)))) {
-                Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
+                Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -8828,7 +8931,7 @@ impl SessionTest {
         let mut result = session.roll_pending_check(111, Some(__XlateRandom::new_seeded(1)));
         {
             let __v = match &(result) {
-                Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
+                Some(__pyv_33) => __xlate_py_from_json((__pyv_33)),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -8842,7 +8945,7 @@ impl SessionTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_28) => __xlate_py_from_json((__pyv_28)),
+                    Some(__pyv_36) => __xlate_py_from_json((__pyv_36)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("base").to_string()),
@@ -8858,7 +8961,7 @@ impl SessionTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
+                    Some(__pyv_39) => __xlate_py_from_json((__pyv_39)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("effective").to_string()),
@@ -8867,7 +8970,7 @@ impl SessionTest {
                 "-",
                 __xlate_py_subscript(
                     match &(result) {
-                        Some(__pyv_35) => __xlate_py_from_json((__pyv_35)),
+                        Some(__pyv_43) => __xlate_py_from_json((__pyv_43)),
                         None => __XlatePyVal::Null,
                     },
                     __XlatePyVal::Str(("base").to_string()),
@@ -8880,7 +8983,7 @@ impl SessionTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(result) {
-                    Some(__pyv_38) => __xlate_py_from_json((__pyv_38)),
+                    Some(__pyv_46) => __xlate_py_from_json((__pyv_46)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("level").to_string()),
@@ -8902,7 +9005,7 @@ impl SessionTest {
                 vec![__XlatePyVal::List(
                     (session.check_results)
                         .iter()
-                        .map(|__pyv_41| __xlate_py_from_json((__pyv_41)))
+                        .map(|__pyv_49| __xlate_py_from_json((__pyv_49)))
                         .collect(),
                 )],
             ),
@@ -8914,7 +9017,7 @@ impl SessionTest {
             __XlatePyVal::List(
                 (session.pending_checks)
                     .iter()
-                    .map(|__pyv_43| __xlate_py_from_json((__pyv_43)))
+                    .map(|__pyv_51| __xlate_py_from_json((__pyv_51)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -9019,7 +9122,7 @@ impl SessionTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(character) {
-                    Some(__pyv_46) => __xlate_py_from_json((__pyv_46)),
+                    Some(__pyv_54) => __xlate_py_from_json((__pyv_54)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("hp").to_string()),
@@ -9032,7 +9135,7 @@ impl SessionTest {
             __XlatePyVal::Str(("鍵").to_string()),
             __xlate_py_subscript(
                 match &(character) {
-                    Some(__pyv_49) => __xlate_py_from_json((__pyv_49)),
+                    Some(__pyv_57) => __xlate_py_from_json((__pyv_57)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("items").to_string()),
@@ -9050,7 +9153,7 @@ impl SessionTest {
             __XlatePyVal::List(
                 (applied)
                     .iter()
-                    .map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string()))
+                    .map(|__pyv_59| __XlatePyVal::Str((__pyv_59).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -9065,7 +9168,7 @@ impl SessionTest {
                 vec![__XlatePyVal::List(
                     (session.reveal(vec!["envelope".to_string()]))
                         .iter()
-                        .map(|__pyv_54| __XlatePyVal::Str((__pyv_54).to_string()))
+                        .map(|__pyv_62| __XlatePyVal::Str((__pyv_62).to_string()))
                         .collect(),
                 )],
             ),
@@ -9077,7 +9180,7 @@ impl SessionTest {
             __XlatePyVal::List(
                 (session.reveal(vec!["envelope".to_string()]))
                     .iter()
-                    .map(|__pyv_56| __XlatePyVal::Str((__pyv_56).to_string()))
+                    .map(|__pyv_64| __XlatePyVal::Str((__pyv_64).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -9088,7 +9191,7 @@ impl SessionTest {
             __XlatePyVal::List(
                 (session.reveal(vec!["nope".to_string()]))
                     .iter()
-                    .map(|__pyv_58| __XlatePyVal::Str((__pyv_58).to_string()))
+                    .map(|__pyv_66| __XlatePyVal::Str((__pyv_66).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -9182,7 +9285,7 @@ impl GmParseTest {
             match &(crate::core::game::trpg::gm::parse_gm_json(Some(
                 ("{\"narration\": \"x\"}").to_string(),
             ))) {
-                Some(__pyv_60) => __xlate_py_from_json((__pyv_60)),
+                Some(__pyv_68) => __xlate_py_from_json((__pyv_68)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Dict(vec![(
@@ -9196,7 +9299,7 @@ impl GmParseTest {
             match &(crate::core::game::trpg::gm::parse_gm_json(Some(
                 ("前置き\n```json\n{\"a\": 1}\n```").to_string(),
             ))) {
-                Some(__pyv_62) => __xlate_py_from_json((__pyv_62)),
+                Some(__pyv_70) => __xlate_py_from_json((__pyv_70)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Dict(vec![(
@@ -9210,7 +9313,7 @@ impl GmParseTest {
             let __v = match &(crate::core::game::trpg::gm::parse_gm_json(Some(
                 ("json ではない").to_string(),
             ))) {
-                Some(__pyv_64) => __xlate_py_from_json((__pyv_64)),
+                Some(__pyv_72) => __xlate_py_from_json((__pyv_72)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -9223,7 +9326,7 @@ impl GmParseTest {
         };
         {
             let __v = match &(crate::core::game::trpg::gm::parse_gm_json({ None })) {
-                Some(__pyv_66) => __xlate_py_from_json((__pyv_66)),
+                Some(__pyv_74) => __xlate_py_from_json((__pyv_74)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -9372,8 +9475,8 @@ impl StoreTest {
     pub fn test_roundtrip(&mut self) {
         // import tempfile (mapped)
         // import pathlib (mapped)
-        let __td_67 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_67.name();
+        let __td_75 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_75.name();
         let mut store = CharacterStore::new(std::path::PathBuf::from(tmp).join("chars.json"));
         let mut pack = get_pack("modern_mystery".to_string());
         let mut character = crate::core::game::trpg::system::create_character(
@@ -9405,7 +9508,7 @@ impl StoreTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(reloaded.get(111, "modern_mystery".to_string())) {
-                    Some(__pyv_70) => __xlate_py_from_json((__pyv_70)),
+                    Some(__pyv_78) => __xlate_py_from_json((__pyv_78)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("name").to_string()),
@@ -9416,7 +9519,7 @@ impl StoreTest {
         );
         {
             let __v = match &(reloaded.get(111, "fantasy".to_string())) {
-                Some(__pyv_72) => __xlate_py_from_json((__pyv_72)),
+                Some(__pyv_80) => __xlate_py_from_json((__pyv_80)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -9427,13 +9530,13 @@ impl StoreTest {
                 );
             }
         };
-        __td_67.exit();
+        __td_75.exit();
     }
     pub fn test_delete_roundtrip(&mut self) {
         // import tempfile (mapped)
         // import pathlib (mapped)
-        let __td_73 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_73.name();
+        let __td_81 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_81.name();
         let mut path = std::path::PathBuf::from(tmp).join("chars.json");
         let mut store = CharacterStore::new(path);
         let mut pack = get_pack("modern_mystery".to_string());
@@ -9474,7 +9577,7 @@ impl StoreTest {
         );
         {
             let __v = match &(store.get(111, "modern_mystery".to_string())) {
-                Some(__pyv_75) => __xlate_py_from_json((__pyv_75)),
+                Some(__pyv_83) => __xlate_py_from_json((__pyv_83)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -9492,7 +9595,7 @@ impl StoreTest {
         );
         {
             let __v = match &(CharacterStore::new(path).get(111, "modern_mystery".to_string())) {
-                Some(__pyv_77) => __xlate_py_from_json((__pyv_77)),
+                Some(__pyv_85) => __xlate_py_from_json((__pyv_85)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -9503,7 +9606,7 @@ impl StoreTest {
                 );
             }
         };
-        __td_73.exit();
+        __td_81.exit();
     }
 }
 

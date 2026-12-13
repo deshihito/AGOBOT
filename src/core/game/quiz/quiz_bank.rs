@@ -751,10 +751,15 @@ pub fn main() {
                 .iter()
                 .cloned()
                 .collect::<Vec<_>>();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         };
     })) {

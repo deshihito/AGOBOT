@@ -296,12 +296,13 @@ impl SpeechDetector {
         self._pending.extend(mono_16k.tobytes());
         let mut detected = false;
         while ((self._pending).len() as i64) >= __data_FRAME_BYTES() {
-            let mut frame = bytes(__xlate_slice_vec(
+            let mut frame = (__xlate_slice_vec(
                 &self._pending,
                 None,
                 Some(__data_FRAME_BYTES() as i64),
                 None,
-            ));
+            ))
+            .clone();
             {
                 let __lo = 0usize;
                 let __hi = if (__data_FRAME_BYTES()) < 0 {

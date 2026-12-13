@@ -1091,6 +1091,208 @@ fn __xlate_time_sleep(secs: f64) {
     }
     std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
+
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateDeque<T> {
+    items: std::collections::VecDeque<T>,
+    maxlen: Option<i64>,
+}
+impl<T> __XlateDeque<T> {
+    fn new(maxlen: Option<i64>) -> Self {
+        if let Some(__m) = maxlen {
+            if __m < 0 {
+                __xlate_raise("ValueError", "maxlen must be non-negative".to_string());
+            }
+        }
+        Self {
+            items: std::collections::VecDeque::new(),
+            maxlen,
+        }
+    }
+    fn from_vec(__v: Vec<T>, maxlen: Option<i64>) -> Self {
+        let mut __d = Self::new(maxlen);
+        for __x in __v {
+            __d.append(__x);
+        }
+        __d
+    }
+    fn append(&mut self, __x: T) {
+        if self.maxlen == Some(0) {
+            return;
+        }
+        self.items.push_back(__x);
+        if let Some(__m) = self.maxlen {
+            while self.items.len() as i64 > __m {
+                self.items.pop_front();
+            }
+        }
+    }
+    fn appendleft(&mut self, __x: T) {
+        if self.maxlen == Some(0) {
+            return;
+        }
+        self.items.push_front(__x);
+        if let Some(__m) = self.maxlen {
+            while self.items.len() as i64 > __m {
+                self.items.pop_back();
+            }
+        }
+    }
+    fn extend(&mut self, __v: Vec<T>) {
+        for __x in __v {
+            self.append(__x);
+        }
+    }
+    fn extendleft(&mut self, __v: Vec<T>) {
+        for __x in __v {
+            self.appendleft(__x);
+        }
+    }
+    fn pop(&mut self) -> T {
+        match self.items.pop_back() {
+            Some(__x) => __x,
+            None => __xlate_raise("IndexError", "pop from an empty deque".to_string()),
+        }
+    }
+    fn popleft(&mut self) -> T {
+        match self.items.pop_front() {
+            Some(__x) => __x,
+            None => __xlate_raise("IndexError", "pop from an empty deque".to_string()),
+        }
+    }
+    fn set(&mut self, __idx: i64, __x: T) {
+        let __len = self.items.len() as i64;
+        let __i = if __idx < 0 { __len + __idx } else { __idx };
+        if __i < 0 || __i >= __len {
+            __xlate_raise("IndexError", "deque index out of range".to_string());
+        }
+        self.items[__i as usize] = __x;
+    }
+    fn remove_at(&mut self, __idx: i64) {
+        let __len = self.items.len() as i64;
+        let __i = if __idx < 0 { __len + __idx } else { __idx };
+        if __i < 0 || __i >= __len {
+            __xlate_raise("IndexError", "deque index out of range".to_string());
+        }
+        self.items.remove(__i as usize);
+    }
+    fn clear(&mut self) {
+        self.items.clear();
+    }
+    fn reverse(&mut self) {
+        self.items.make_contiguous().reverse();
+    }
+    fn rotate(&mut self, __n: i64) {
+        let __len = self.items.len() as i64;
+        if __len <= 1 {
+            return;
+        }
+        let __k = __n.rem_euclid(__len) as usize;
+        self.items.rotate_right(__k);
+    }
+    fn len(&self) -> i64 {
+        self.items.len() as i64
+    }
+    fn is_empty(&self) -> bool {
+        self.items.is_empty()
+    }
+    fn maxlen(&self) -> Option<i64> {
+        self.maxlen
+    }
+}
+impl<T: Clone> __XlateDeque<T> {
+    fn to_vec(&self) -> Vec<T> {
+        self.items.iter().cloned().collect()
+    }
+    fn copy(&self) -> Self {
+        self.clone()
+    }
+    fn get(&self, __idx: i64) -> T {
+        let __len = self.items.len() as i64;
+        let __i = if __idx < 0 { __len + __idx } else { __idx };
+        if __i < 0 || __i >= __len {
+            __xlate_raise("IndexError", "deque index out of range".to_string());
+        }
+        self.items[__i as usize].clone()
+    }
+}
+impl<T: PartialEq> __XlateDeque<T> {
+    fn contains(&self, __x: &T) -> bool {
+        self.items.contains(__x)
+    }
+    fn count(&self, __x: &T) -> i64 {
+        self.items.iter().filter(|__y| *__y == __x).count() as i64
+    }
+    fn remove(&mut self, __x: &T, __msg: String) {
+        match self.items.iter().position(|__y| __y == __x) {
+            Some(__i) => {
+                self.items.remove(__i);
+            }
+            None => __xlate_raise("ValueError", __msg),
+        }
+    }
+    fn index_of(&self, __x: &T, __start: i64, __stop: Option<i64>, __msg: String) -> i64 {
+        let __len = self.items.len() as i64;
+        let mut __s = if __start < 0 {
+            __len + __start
+        } else {
+            __start
+        };
+        if __s < 0 {
+            __s = 0;
+        }
+        let mut __e = match __stop {
+            None => __len,
+            Some(__v) => {
+                if __v < 0 {
+                    __len + __v
+                } else {
+                    __v
+                }
+            }
+        };
+        if __e > __len {
+            __e = __len;
+        }
+        let mut __i = __s;
+        while __i < __e {
+            if &self.items[__i as usize] == __x {
+                return __i;
+            }
+            __i += 1;
+        }
+        __xlate_raise("ValueError", __msg)
+    }
+}
+impl<T: std::fmt::Debug> std::fmt::Display for __XlateDeque<T> {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // CPython repr: deque([1, 2]) / deque([1, 2], maxlen=3).
+        // Element Debug matches repr for the modelled scalar
+        // and container element types.
+        let __items: Vec<String> = self.items.iter().map(|__x| format!("{:?}", __x)).collect();
+        match self.maxlen {
+            Some(__m) => write!(__f, "deque([{}], maxlen={})", __items.join(", "), __m),
+            None => write!(__f, "deque([{}])", __items.join(", ")),
+        }
+    }
+}
+impl<T: PartialEq> PartialEq for __XlateDeque<T> {
+    fn eq(&self, __other: &Self) -> bool {
+        self.items == __other.items
+    }
+}
+impl<T: serde::Serialize> serde::Serialize for __XlateDeque<T> {
+    fn serialize<S: serde::Serializer>(&self, __serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeSeq;
+        let mut __seq = __serializer.serialize_seq(Some(self.items.len()))?;
+        for __x in &self.items {
+            __seq.serialize_element(__x)?;
+        }
+        __seq.end()
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1546,13 +1748,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_transcription")))
 }
 
-#[derive(Clone, serde::Serialize)]
 pub struct UserAudioBuffer {
     pub user_id: i64,
     pub display_name: String,
     pub avatar_url: Option<String>,
     pub buffer: Vec<u8>,
-    pub pre_roll: Option<Value>,
+    pub pre_roll: __XlateDeque<Vec<u8>>,
     pub last_speech_time: Option<Value>,
     pub is_speaking: bool,
     pub loud_frames: i64,
@@ -1570,7 +1771,7 @@ impl UserAudioBuffer {
             display_name: String::new(),
             avatar_url: None,
             buffer: Vec::new(),
-            pre_roll: None,
+            pre_roll: __XlateDeque::new(None),
             last_speech_time: None,
             is_speaking: false,
             loud_frames: 0i64,
@@ -1588,7 +1789,7 @@ impl UserAudioBuffer {
             display_name: String::new(),
             avatar_url: None,
             buffer: Vec::new(),
-            pre_roll: None,
+            pre_roll: __XlateDeque::new(None),
             last_speech_time: None,
             is_speaking: false,
             loud_frames: 0i64,
@@ -1603,7 +1804,10 @@ impl UserAudioBuffer {
         __this.display_name = display_name;
         __this.avatar_url = avatar_url;
         __this.buffer = bytearray();
-        __this.pre_roll = Some(serde_json::to_value(&(deque())).unwrap());
+        __this.pre_roll = __XlateDeque::<Vec<u8>>::new(Some(std::cmp::max(
+            1,
+            (__truediv(PRE_ROLL_SEC, FRAME_SEC) as i64),
+        )));
         __this.last_speech_time = Some(serde_json::to_value(&(__xlate_monotonic())).unwrap());
         __this.is_speaking = false;
         __this.loud_frames = 0;
@@ -1727,23 +1931,27 @@ impl UserAudioBuffer {
         if !(self.is_speaking) {
             if self.voice_run < ONSET_FRAMES {
                 if (missing != 0) {
-                    self.pre_roll.clear();
+                    (self.pre_roll).clear();
                 }
-                self.pre_roll.push(pcm_data.clone());
+                (self.pre_roll).append(pcm_data);
                 return;
             }
             self.is_speaking = true;
             self.loud_frames = self.voice_run - 1;
             self.last_speech_time = Some(serde_json::to_value(&(now)).unwrap());
-            for chunk in self.pre_roll.into_iter() {
+            for chunk in (self.pre_roll).to_vec().into_iter() {
                 self.buffer.extend(chunk);
             }
-            self.pre_roll.clear();
+            (self.pre_roll).clear();
             self.voiced_end = ((self.buffer).len() as i64);
         } else if (missing != 0) {
-            self.buffer.extend(bytes(
-                missing * crate::core::vc::transcription::common::__data_FRAME_SIZE(),
-            ));
+            self.buffer.extend({
+                let __n = missing * crate::core::vc::transcription::common::__data_FRAME_SIZE();
+                if __n < 0 {
+                    __xlate_raise("ValueError", "negative count".to_string());
+                }
+                vec![0u8; __n as usize]
+            });
         }
         if is_voice && self.voice_run >= CONFIRM_FRAMES {
             self.last_speech_time = Some(serde_json::to_value(&(now)).unwrap());
@@ -1761,7 +1969,13 @@ impl UserAudioBuffer {
         {
             self.buffer.extend(pcm_data);
         } else {
-            self.buffer.extend(bytes(((pcm_data).len() as i64)));
+            self.buffer.extend({
+                let __n = ((pcm_data).len() as i64);
+                if __n < 0 {
+                    __xlate_raise("ValueError", "negative count".to_string());
+                }
+                vec![0u8; __n as usize]
+            });
         }
     }
     pub fn should_transcribe(&mut self) -> bool {
@@ -1794,12 +2008,7 @@ impl UserAudioBuffer {
                 + (__truediv(TAIL_PAD_SEC, FRAME_SEC) as i64)
                     * crate::core::vc::transcription::common::__data_BYTES_PER_FRAME(),
         );
-        let mut pcm = bytes(__xlate_slice_vec(
-            &self.buffer,
-            None,
-            Some(keep as i64),
-            None,
-        ));
+        let mut pcm = (__xlate_slice_vec(&self.buffer, None, Some(keep as i64), None)).clone();
         let mut loud_frames = self.loud_frames;
         self.buffer.clear();
         self.is_speaking = false;

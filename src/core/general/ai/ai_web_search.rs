@@ -957,6 +957,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1536,7 +1550,206 @@ pub async fn answer_with_web_search(
                     .collect(),
                 );
             } else {
-                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (arguments, documents, max_results, query) escape into enclosing scope (core/general/ai/ai_web_search.py:110:16)
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_1: Option<(String, Vec<HashMap<String, String>>)> = None;
+                    let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_0 = __xlate_catch_future(
+                        (async || -> Option<(String, Vec<HashMap<String, String>>)> {
+                            let mut arguments = serde_json::from_str::<serde_json::Value>(&{
+                                let __v = (__get(&function, "arguments")).clone();
+                                if __truthy(&(__v)) {
+                                    (__v).clone()
+                                } else {
+                                    serde_json::Value::String(("{}").to_string())
+                                }
+                            })
+                            .unwrap();
+                            let mut query = __str_of(&{
+                                let __v = (__get(&arguments, "query")).clone();
+                                if __truthy(&(__v)) {
+                                    (__v).clone()
+                                } else {
+                                    serde_json::Value::String(("").to_string())
+                                }
+                            })
+                            .trim()
+                            .to_string();
+                            let mut max_results = (__get_or(
+                                &arguments,
+                                "max_results",
+                                serde_json::to_value(&(3)).unwrap(),
+                            ) as i64);
+                            let mut documents =
+                                (crate::core::general::web_search::retrieve(query, max_results))
+                                    .await;
+                            sources.extend(documents);
+                            retrieved_contexts.push(
+                                crate::core::general::web_search::compact_documents(documents),
+                            );
+                            result = serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("query").to_string(),
+                                        serde_json::to_value(&(query)).unwrap(),
+                                    ),
+                                    (
+                                        ("sources").to_string(),
+                                        serde_json::to_value(
+                                            &(documents
+                                                .iter()
+                                                .map(|item| {
+                                                    serde_json::Value::Object(
+                                                        vec![
+                                                            (
+                                                                ("title").to_string(),
+                                                                serde_json::to_value(
+                                                                    &((*item)
+                                                                        .get("title")
+                                                                        .cloned()
+                                                                        .unwrap_or("".to_string())),
+                                                                )
+                                                                .unwrap(),
+                                                            ),
+                                                            (
+                                                                ("url").to_string(),
+                                                                serde_json::to_value(
+                                                                    &((*item)
+                                                                        .get("url")
+                                                                        .cloned()
+                                                                        .unwrap_or("".to_string())),
+                                                                )
+                                                                .unwrap(),
+                                                            ),
+                                                            (
+                                                                ("snippet").to_string(),
+                                                                serde_json::to_value(
+                                                                    &((*item)
+                                                                        .get("snippet")
+                                                                        .cloned()
+                                                                        .unwrap_or("".to_string())),
+                                                                )
+                                                                .unwrap(),
+                                                            ),
+                                                        ]
+                                                        .into_iter()
+                                                        .collect(),
+                                                    )
+                                                })
+                                                .collect::<Vec<_>>()),
+                                        )
+                                        .unwrap(),
+                                    ),
+                                    (
+                                        ("retrieved_context").to_string(),
+                                        serde_json::to_value(
+                                            &(crate::core::general::web_search::compact_documents(
+                                                documents,
+                                            )),
+                                        )
+                                        .unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            );
+                            None
+                        })(),
+                    )
+                    .await;
+                    match __try_res_0 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_1 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(
+                                    &__exc,
+                                    "ValueError|TypeError|json.JSONDecodeError",
+                                ) {
+                                    let __h_res_3 =
+                                        std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                            || -> Option<(String, Vec<HashMap<String, String>>)> {
+                                                let exc: String = __exc.msg.clone();
+                                                result = serde_json::Value::Object(
+                                                    vec![(
+                                                        ("error").to_string(),
+                                                        serde_json::to_value(
+                                                            &(format!(
+                                                                "検索引数が不正です: {}",
+                                                                exc
+                                                            )),
+                                                        )
+                                                        .unwrap(),
+                                                    )]
+                                                    .into_iter()
+                                                    .collect(),
+                                                );
+                                                None
+                                            },
+                                        ));
+                                    match __h_res_3 {
+                                        Ok(__hr) => {
+                                            __try_ret_1 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_2 = Some(__hp);
+                                        }
+                                    }
+                                } else if __xlate_exc_matches(&__exc, "Exception") {
+                                    let __h_res_4 =
+                                        std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                            || -> Option<(String, Vec<HashMap<String, String>>)> {
+                                                let exc: String = __exc.msg.clone();
+                                                result = serde_json::Value::Object(
+                                                    vec![(
+                                                        ("error").to_string(),
+                                                        serde_json::to_value(
+                                                            &(format!(
+                                                                "Web検索に失敗しました: {}",
+                                                                __xlate_slice_str(
+                                                                    &format!("{}", exc),
+                                                                    None,
+                                                                    Some(200 as i64),
+                                                                    None
+                                                                )
+                                                            )),
+                                                        )
+                                                        .unwrap(),
+                                                    )]
+                                                    .into_iter()
+                                                    .collect(),
+                                                );
+                                                None
+                                            },
+                                        ));
+                                    match __h_res_4 {
+                                        Ok(__hr) => {
+                                            __try_ret_1 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_2 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_2 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_2 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_2 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_1 {
+                        return __v;
+                    }
+                }
             }
             working_messages.push(serde_json::Value::Object(
                 vec![

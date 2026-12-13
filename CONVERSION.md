@@ -2,9 +2,9 @@
 
 変換元：deshihito/BOT main `efb87c4`（Python 922 本。
 前回変換元 `0b5528a` との差分は web の tsx 3 件のみで、Python は同一）
-エンジン：deshihito/code-xlate main `977d892`（PR #45 マージ済み）、
+エンジン：deshihito/code-xlate main `3556472`（PR #46 マージ済み）、
 Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
-変換時間：47.3 秒（922 本）
+変換時間：53.6 秒（922 本）
 
 ## 1. カバレッジ
 
@@ -12,29 +12,29 @@ Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 |---|---|---|
 | Python ファイル | 922 | 922 |
 | 変換成功 | 922（失敗 0） | 922（失敗 0） |
-| 総ノード数 | 337,104 | 76,737 |
-| 変換済みノード | 322,476（95.66%） | 57,646（75.12%） |
-| うち full | 304,685 | 51,489 |
-| うち partial | 17,791 | 6,157 |
-| 未対応ノード | 14,628（4.34%） | 19,091（24.88%） |
+| 総ノード数 | 338,338 | 76,737 |
+| 変換済みノード | 323,741（95.69%） | 57,646（75.12%） |
+| うち full | 305,863 | 51,489 |
+| うち partial | 17,878 | 6,157 |
+| 未対応ノード | 14,597（4.31%） | 19,091（24.88%） |
 | LLM が埋めた箇所 | 0 | 0 |
 
 総ノード数の減少はエンジン側の会計統一（code-xlate PR #11）によるもので、
-PR #45 でValue一般演算（helper経由、CPython意味論）・多重ジェネレータ内包表記・Delete/連鎖代入を追加。総ノード増（+1,007）は停止点解消で内側ノードが計上されるようになった分。
+PR #46 で精密escape liveness・dequeモデル・suppress・bytes/map/filter/key builtins・定数default解決を追加。総ノード増（+1,234）はescape停止の背後の本体がemit・計上されるようになった分。
 
 ### 未対応ノードの上位カテゴリ（ノード種別）
 
 | ノード | 件数 |
 |---|---|
-| Call | 5,603 |
+| Call | 5,659 |
 | Function | 2,776 |
-| Import | 1,633 |
-| MethodCall | 2,648 |
+| Import | 1,623 |
+| MethodCall | 2,639 |
 | Class | 565 |
-| Try | 162 |
-| With | 382 |
-| Assign | 398 |
-| Slice | 95 |
+| Try | 149 |
+| With | 350 |
+| Assign | 397 |
+| Slice | 94 |
 | JoinedStr | 54 |
 | Decorator | 74 |
 | AnnAssign | 54 |
@@ -43,17 +43,17 @@ PR #45 でValue一般演算（helper経由、CPython意味論）・多重ジェ�
 
 | 件数 | 理由 |
 |---|---|
-| 2,386 | argument type cannot be proven for assertion comparison |
-| 517 | keyword arguments are not supported |
-| 217 | method `get` has no rule |
-| 195 | isinstance target/class is not statically known |
+| 2,406 | argument type cannot be proven for assertion comparison |
+| 523 | keyword arguments are not supported |
+| 214 | isinstance target/class is not statically known |
+| 210 | method `get` has no rule |
 | 161 | unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) |
 | 156 | unknown function `getattr` (no rule; not defined in this module) |
 | 123 | PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical) |
 | 114 | method `assert_awaited_once` has no rule |
-| 109 | assignment target is unsupported |
+| 108 | assignment target is unsupported |
 | 99 | function `callback` has unannotated parameter(s): interaction |
-| 93 | slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported |
+| 92 | slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported |
 | 83 | import `numpy` has no Rust mapping |
 | 81 | assignment to discord UI .callback attribute is unsupported |
 | 77 | inheritance from discord.ui.View is not supported in v1 |
@@ -68,8 +68,8 @@ PR #45 でValue一般演算（helper経由、CPython意味論）・多重ジェ�
 
 ## 3. ビルド到達点（cargo check）
 
-- 結果：失敗。フル cargo check はVMで完走不可。シャード指数（K=16、batch13較正比1.169）21,950、較正推定 約18,800件、エラー密度6.81%。
-- エラーのあるファイルはシャード計測で 785 本（シャード起因の未解決参照を含む指数計測のため絶対数ではない）。
+- 結果：失敗。フル cargo check はVMで完走不可。シャード指数（K=16、batch13較正比1.169）21,912、較正推定 約18,700件、エラー密度6.77%。
+- エラーのあるファイルはシャード計測で 786 本（シャード起因の未解決参照を含む指数計測のため絶対数ではない）。
 - `cargo test` はビルドが通らないため実行段階に未到達。
 - 依存はエンジン生成の `Cargo.toml` 通り：regex / serde_json / zip。
 
@@ -77,14 +77,14 @@ PR #45 でValue一般演算（helper経由、CPython意味論）・多重ジェ�
 
 | コード | 件数 | 内容 |
 |---|---|---|
-| E0425 | 9,604 | 未解決の名前（未対応 import・未変換項目の参照、シャード起因含む） |
+| E0425 | 9,616 | 未解決の名前（未対応 import・未変換項目の参照、シャード起因含む） |
 | E0432 | 2,892 | 未解決の import（シャード起因含む） |
-| E0599 | 1,925 | メソッドなし |
-| E0308 | 2,061 | 型不一致 |
-| E0277 | 1,037 | トレイト未実装 |
-| E0609 | 1,232 | フィールドなし |
-| E0433 | 1,489 | 未解決のモジュール/クレート |
-| その他 | 710 | E0369 / E0606 / E0605 / E0061 / E0608 等 |
+| E0599 | 2,016 | メソッドなし |
+| E0308 | 1,969 | 型不一致 |
+| E0277 | 1,088 | トレイト未実装 |
+| E0609 | 1,246 | フィールドなし |
+| E0433 | 1,499 | 未解決のモジュール/クレート |
+| その他 | 786 | E0369 / E0606 / E0605 / E0061 / E0608 等 |
 
 ## 4. 前回からの構成差分
 

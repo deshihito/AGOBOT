@@ -2,8 +2,8 @@
  "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total": 1646,
- "full": 1483,
+ "total": 1648,
+ "full": 1486,
  "partial": 40,
  "unsupported": [
   {
@@ -461,12 +461,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `match` has no rule"
-  },
-  {
-   "src": "core/support/sns.py:356:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/sns.py:364:0",

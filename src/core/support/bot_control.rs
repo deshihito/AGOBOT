@@ -1715,23 +1715,18 @@ pub fn plan(
                 __data__counter()
             }
         });
-        let mut retry = counter.clone().unwrap().check_and_record(
+        let mut retry = counter.check_and_record(
             guild_id,
             bot_id,
-            "bot_control".to_string(),
-            ((rule)
+            "bot_control",
+            (rule)
                 .get("count")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
-                .clone())
-            .as_i64()
-            .unwrap(),
-            ((rule)
+                .clone(),
+            (rule)
                 .get("window_seconds")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "window_seconds")))
-                .clone())
-            .as_i64()
-            .unwrap(),
-            now,
+                .clone(),
         );
         if retry.is_some() {
             return Some("rate".to_string());

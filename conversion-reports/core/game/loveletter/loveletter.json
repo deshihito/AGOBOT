@@ -2,8 +2,8 @@
  "source": "core/game/loveletter/loveletter.py",
  "from": "python",
  "to": "rust",
- "total": 488,
- "full": 450,
+ "total": 489,
+ "full": 451,
  "partial": 23,
  "unsupported": [
   {

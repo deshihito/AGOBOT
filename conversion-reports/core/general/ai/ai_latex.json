@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_latex.py",
  "from": "python",
  "to": "rust",
- "total": 1202,
- "full": 1072,
- "partial": 86,
+ "total": 1158,
+ "full": 1029,
+ "partial": 85,
  "unsupported": [
   {
    "src": "core/general/ai/ai_latex.py:121:43",
@@ -181,10 +181,10 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/ai/ai_latex.py:328:25",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+   "src": "core/general/ai/ai_latex.py:327:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
   },
   {
    "src": "core/general/ai/ai_latex.py:345:4",
@@ -637,12 +637,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:330:12",
-   "node": "MethodCall",
-   "rule": "py-stdlib-logging",
-   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/general/ai/ai_latex.py:346:4",

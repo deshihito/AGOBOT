@@ -6594,7 +6594,10 @@ impl NightTest {
         __errs
     }
     pub fn test_wolf_partners(&mut self) {
-        let mut s = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut s = session_with(
+            vec![WOLF, VILLAGER, WOLF],
+            ("村人".to_string(), "村人".to_string()),
+        );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (s.wolf_partners(1))
@@ -6619,7 +6622,10 @@ impl NightTest {
         );
     }
     pub fn test_seer_views_initial_role(&mut self) {
-        let mut s = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut s = session_with(
+            vec![SEER, WOLF, VILLAGER],
+            ("村人".to_string(), "村人".to_string()),
+        );
         __xlate_assert_eq(
             __XlatePyVal::Str((s.seer_view_player(1, 2)).to_string()),
             __XlatePyVal::Str((WOLF).to_string()),
@@ -6642,7 +6648,10 @@ impl NightTest {
         );
     }
     pub fn test_robber_swap_changes_final_and_win_team(&mut self) {
-        let mut s = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut s = session_with(
+            vec![ROBBER, WOLF, VILLAGER, SEER],
+            ("村人".to_string(), "村人".to_string()),
+        );
         s.set_robber_target(1, 2);
         s.resolve_night();
         todo!(
@@ -6675,7 +6684,10 @@ impl NightTest {
         );
     }
     pub fn test_village_wins_by_executing_wolf(&mut self) {
-        let mut s = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut s = session_with(
+            vec![WOLF, VILLAGER, SEER],
+            ("村人".to_string(), "村人".to_string()),
+        );
         s.vote(1, 3);
         s.vote(2, 1);
         s.vote(3, 1);
@@ -6734,7 +6746,10 @@ impl NightTest {
         );
     }
     pub fn test_tie_votes_execute_all_tied(&mut self) {
-        let mut s = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut s = session_with(
+            vec![WOLF, VILLAGER, SEER, ROBBER],
+            ("村人".to_string(), "村人".to_string()),
+        );
         s.vote(1, 2);
         s.vote(2, 1);
         s.vote(3, 1);

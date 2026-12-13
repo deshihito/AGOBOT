@@ -2288,91 +2288,7 @@ pub async fn _resolve(formula: _Formula, mut images: Vec<MathImage>) -> String {
         }
     }
     if ((images).len() as i64) < MAX_IMAGES {
-        {
-            __xlate_install_exc_hook();
-            let mut __try_ret_14: Option<String> = None;
-            let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_13 = __xlate_catch_future((async || -> Option<String> {
-                let mut data = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-                None
-            })()).await;
-            match __try_res_13 {
-                Ok(__r) => {
-                    if __r.is_some() {
-                        __try_ret_14 = __r;
-                    } else {
-                        let __else_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<String> {
-                                let mut n = ((images).len() as i64) + 1;
-                                let mut marker = format!("【数式 {}】", n);
-                                images.push(MathImage::new(
-                                    n,
-                                    marker,
-                                    format!("math-{}.png", n),
-                                    data,
-                                    __xlate_slice_str(&formula.src, None, Some(1000 as i64), None),
-                                ));
-                                return Some(if formula.display {
-                                    format!("\n**{}**\n", marker)
-                                } else {
-                                    format!("**{}**", marker)
-                                });
-                                None
-                            },
-                        ));
-                        match __else_res_16 {
-                            Ok(__er) => {
-                                __try_ret_14 = __er;
-                            }
-                            Err(__ep) => {
-                                __try_pend_15 = Some(__ep);
-                            }
-                        }
-                    }
-                }
-                Err(__payload) => {
-                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                        let __exc = __exc.clone();
-                        if __xlate_exc_matches(&__exc, "LatexRenderError") {
-                            let __h_res_17 = std::panic::catch_unwind(
-                                std::panic::AssertUnwindSafe(|| -> Option<String> {
-                                    let exc: String = __exc.msg.clone();
-                                    __data_logger().info(&format!(
-                                        "数式を画像化できませんでした ({}): {}",
-                                        exc,
-                                        __xlate_slice_str(
-                                            &formula.src,
-                                            None,
-                                            Some(80 as i64),
-                                            None
-                                        )
-                                    ));
-                                    None
-                                }),
-                            );
-                            match __h_res_17 {
-                                Ok(__hr) => {
-                                    __try_ret_14 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_15 = Some(__hp);
-                                }
-                            }
-                        } else {
-                            __try_pend_15 = Some(__payload);
-                        }
-                    } else {
-                        __try_pend_15 = Some(__payload);
-                    }
-                }
-            }
-            if let Some(__p) = __try_pend_15 {
-                std::panic::resume_unwind(__p);
-            }
-            if let Some(__v) = __try_ret_14 {
-                return __v;
-            }
-        }
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (core/general/ai/ai_latex.py:327:8)
     }
     if formula.display {
         return format!("\n```latex\n{}\n```\n", formula.src);
@@ -2444,16 +2360,16 @@ pub async fn compose(images: Vec<MathImage>) -> Option<(Vec<u8>, String)> {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_19: Option<Option<(Vec<u8>, String)>> = None;
-        let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_18 = __xlate_catch_future((async || -> Option<Option<(Vec<u8>, String)>> {
+        let mut __try_ret_14: Option<Option<(Vec<u8>, String)>> = None;
+        let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_13 = __xlate_catch_future((async || -> Option<Option<(Vec<u8>, String)>> {
             return Some((todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await);
             None
         })()).await;
-        match __try_res_18 {
+        match __try_res_13 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_19 = __r;
+                    __try_ret_14 = __r;
                 } else {
                 }
             }
@@ -2461,7 +2377,7 @@ pub async fn compose(images: Vec<MathImage>) -> Option<(Vec<u8>, String)> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<(Vec<u8>, String)>> {
                                 __data_logger()
                                     .exception(&format!("{}", "数式画像の結合に失敗しました"));
@@ -2469,26 +2385,26 @@ pub async fn compose(images: Vec<MathImage>) -> Option<(Vec<u8>, String)> {
                                 None
                             },
                         ));
-                        match __h_res_21 {
+                        match __h_res_16 {
                             Ok(__hr) => {
-                                __try_ret_19 = __hr;
+                                __try_ret_14 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_20 = Some(__hp);
+                                __try_pend_15 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_20 = Some(__payload);
+                        __try_pend_15 = Some(__payload);
                     }
                 } else {
-                    __try_pend_20 = Some(__payload);
+                    __try_pend_15 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_20 {
+        if let Some(__p) = __try_pend_15 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_19 {
+        if let Some(__v) = __try_ret_14 {
             return __v;
         }
     }

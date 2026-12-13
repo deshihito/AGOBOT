@@ -2,9 +2,9 @@
  "source": "tests/test_general_money_unification.py",
  "from": "python",
  "to": "rust",
- "total": 419,
- "full": 355,
- "partial": 45,
+ "total": 473,
+ "full": 405,
+ "partial": 47,
  "unsupported": [
   {
    "src": "tests/test_general_money_unification.py:25:0",
@@ -97,10 +97,16 @@
    "reason": "method `_cog` has unannotated parameter `panel_cog`"
   },
   {
-   "src": "tests/test_general_money_unification.py:170:12",
-   "node": "With",
+   "src": "tests/test_general_money_unification.py:173:16",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_panel` has unannotated parameter(s): interaction, category"
+  },
+  {
+   "src": "tests/test_general_money_unification.py:180:16",
+   "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (cog, calls, panel_cog) escape into enclosing scope"
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_general_money_unification.py:184:4",
@@ -115,10 +121,16 @@
    "reason": "method `_sent_panel` has unannotated parameter `interaction`"
   },
   {
-   "src": "tests/test_general_money_unification.py:226:16",
-   "node": "With",
+   "src": "tests/test_general_money_unification.py:233:27",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_general_money_unification.py:234:20",
+   "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (interaction, panel, labels) escape into enclosing scope"
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -279,6 +291,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tests/test_general_money_unification.py:176:28",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_general_money_unification.py:197:4",
    "node": "Function",
    "rule": "return-type-inference",
@@ -343,6 +361,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_general_money_unification.py:231:29",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_general_money_unification.py:237:8",

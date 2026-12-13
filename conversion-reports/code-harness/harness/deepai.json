@@ -2,9 +2,9 @@
  "source": "code-harness/harness/deepai.py",
  "from": "python",
  "to": "rust",
- "total": 832,
- "full": 779,
- "partial": 26,
+ "total": 802,
+ "full": 756,
+ "partial": 25,
  "unsupported": [
   {
    "src": "code-harness/harness/deepai.py:27:0",
@@ -67,46 +67,10 @@
    "reason": "method `Request` has no rule"
   },
   {
-   "src": "code-harness/harness/deepai.py:128:12",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:137:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read` has no rule"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:137:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:137:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decode` has no rule"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:137:23",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:142:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:142:40",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
+   "src": "code-harness/harness/deepai.py:127:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (body) escape into enclosing scope"
   },
   {
    "src": "code-harness/harness/deepai.py:299:14",

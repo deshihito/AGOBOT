@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 3145,
- "full": 2924,
+ "full": 2926,
  "partial": 100,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `tobytes` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:99:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bytes` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_miq_formats.py:101:28",
@@ -77,12 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `tobytes` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:258:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bytes` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_miq_formats.py:259:28",

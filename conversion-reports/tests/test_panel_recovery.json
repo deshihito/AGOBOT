@@ -2,8 +2,8 @@
  "source": "tests/test_panel_recovery.py",
  "from": "python",
  "to": "rust",
- "total": 819,
- "full": 660,
+ "total": 868,
+ "full": 702,
  "partial": 87,
  "unsupported": [
   {
@@ -151,10 +151,28 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:123:12",
-   "node": "With",
+   "src": "tests/test_panel_recovery.py:126:16",
+   "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (view) escape into enclosing scope"
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:127:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:128:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:129:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_panel_recovery.py:130:8",
@@ -217,10 +235,28 @@
    "reason": "method `reopened_panel` has unannotated parameter `calls`"
   },
   {
-   "src": "tests/test_panel_recovery.py:233:12",
-   "node": "With",
+   "src": "tests/test_panel_recovery.py:234:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:234:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `importlib.import_module` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:235:44",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:236:16",
+   "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (panel_type, calls) escape into enclosing scope"
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_panel_recovery.py:239:36",
@@ -235,10 +271,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:245:12",
-   "node": "With",
+   "src": "tests/test_panel_recovery.py:246:44",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:247:16",
+   "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (calls) escape into enclosing scope"
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_panel_recovery.py:253:8",

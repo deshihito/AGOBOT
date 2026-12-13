@@ -959,6 +959,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
     let i = if idx < 0 { len + idx } else { idx };
@@ -9187,7 +9201,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `contextlib` has no Rust mapping (tests/test_all_commands.py:16:0)
+// import contextlib (mapped)
 
 // import os (mapped)
 
@@ -9510,19 +9524,7 @@ impl FakeQuery {
         }
         if (self._order).as_ref().is_some_and(|__x| __truthy(__x)) {
             let (mut column, mut desc) = self._order;
-            matched = {
-                let mut __v = matched.clone();
-                let __kf = |r| (r.get(column).is_none(), r.get(column) || (0 != 0));
-                __v.sort_by(|__a, __b| {
-                    __kf(__a)
-                        .partial_cmp(&__kf(__b))
-                        .unwrap_or(std::cmp::Ordering::Equal)
-                });
-                if desc {
-                    __v.reverse();
-                }
-                __v
-            };
+            matched = todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type");
         }
         if self._limit.is_some() {
             matched = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
@@ -10369,7 +10371,53 @@ impl AllCommandsTest {
             for task in todo!("UNIMPLEMENTED: `asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported") {
                 task.cancel();
             }
-            // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_all_commands.py:450:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_17: Option<()> = None;
+                let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<()> {
+                        AllCommandsTest::__classvar_loop().lock().unwrap().clone().run_until_complete(todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"));
+                        None
+                    },
+                ));
+                match __try_res_16 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_17 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_19 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
+                                );
+                                match __h_res_19 {
+                                    Ok(__hr) => {
+                                        __try_ret_17 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_18 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_18 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_18 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_18 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_17 {
+                    return;
+                }
+            }
             AllCommandsTest::__classvar_loop()
                 .lock()
                 .unwrap()
@@ -10381,7 +10429,52 @@ impl AllCommandsTest {
             __v.reverse();
             __v
         } {
-            // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_all_commands.py:454:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_21: Option<()> = None;
+                let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_20 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        item.stop();
+                        None
+                    }));
+                match __try_res_20 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_21 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "RuntimeError") {
+                                let __h_res_23 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
+                                );
+                                match __h_res_23 {
+                                    Ok(__hr) => {
+                                        __try_ret_21 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_22 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_22 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_22 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_22 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_21 {
+                    return;
+                }
+            }
         }
         *AllCommandsTest::__classvar_patches().lock().unwrap() = Vec::<__XlateMockPatcher>::new();
         os.chdir(AllCommandsTest::__classvar__cwd().lock().unwrap().clone());
@@ -10418,17 +10511,115 @@ impl AllCommandsTest {
                 .map(|__e| __e.file_name().to_string_lossy().into_owned())
                 .collect::<Vec<String>>()
                 .clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         } {
             if !(name.ends_with(&".py")) || name.starts_with(&"__") {
                 continue;
             }
             let mut module = __xlate_slice_str(&name, None, Some(-3 as i64), None);
-            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (optional) escape into enclosing scope (tests/test_all_commands.py:471:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_26: Option<()> = None;
+                let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_24: u8 = 0;
+                let __try_res_25 = __xlate_catch_future((async || -> Option<()> {
+                    (todo!(
+                        "UNIMPLEMENTED: discord transport method .load_extension() is unsupported"
+                    ))
+                    .await;
+                    None
+                })())
+                .await;
+                match __try_res_25 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_26 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "commands.ExtensionFailed") {
+                                let __h_res_28 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        let error: String = __exc.msg.clone();
+                                        let mut optional = OPTIONAL_COGS
+                                            .iter()
+                                            .find(|(__k, _)| *__k == module)
+                                            .map(|(_, __v)| *__v);
+                                        if __truthy(
+                                            &({
+                                                let __v = (optional).clone();
+                                                if !(__v).is_empty() {
+                                                    {
+                                                        let __v = (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).clone();
+                                                        if __v {
+                                                            serde_json::to_value(
+                                                                &(format!("{}", error.original)
+                                                                    .contains(optional)),
+                                                            )
+                                                            .unwrap()
+                                                        } else {
+                                                            serde_json::to_value(&(__v)).unwrap()
+                                                        }
+                                                    }
+                                                } else {
+                                                    serde_json::Value::String((__v).to_string())
+                                                }
+                                            }),
+                                        ) {
+                                            AllCommandsTest::__classvar_skipped()
+                                                .lock()
+                                                .unwrap()
+                                                .clone()[module] =
+                                                serde_json::to_value(&(optional)).unwrap();
+                                            {
+                                                __try_jump_24 = 2;
+                                                return None;
+                                            }
+                                        }
+                                        __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                        None
+                                    }),
+                                );
+                                match __h_res_28 {
+                                    Ok(__hr) => {
+                                        __try_ret_26 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_27 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_27 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_27 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_27 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_26 {
+                    return;
+                }
+                if __try_jump_24 == 1 {
+                    break;
+                } else if __try_jump_24 == 2 {
+                    continue;
+                }
+            }
         }
         *AllCommandsTest::__classvar_slash().lock().unwrap() = Some({
             let _ =
@@ -10457,10 +10648,15 @@ impl AllCommandsTest {
                 .clone()
                 .items()
                 .clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         } {
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_all_commands.py:484:12)
@@ -10472,10 +10668,15 @@ impl AllCommandsTest {
                 .clone()
                 .items()
                 .clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         } {
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_all_commands.py:486:12)
@@ -10496,20 +10697,30 @@ impl AllCommandsTest {
     pub fn runs(&mut self) {
         for (name, result) in {
             let mut __v = self.slash_results.items().clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         } {
             // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_all_commands.py:529:12)
         }
         for (name, result) in {
             let mut __v = self.prefix_results.items().clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         } {
             // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_all_commands.py:531:12)
@@ -10540,14 +10751,14 @@ impl AllCommandsTest {
                 "-",
                 __xlate_py_set_of(
                     match &(AllCommandsTest::__classvar_slash().lock().unwrap().clone()) {
-                        Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
+                        Some(__pyv_35) => __xlate_py_from_json((__pyv_35)),
                         None => __XlatePyVal::Null,
                     },
                 ),
                 __XlatePyVal::Set(
                     (known_slash)
                         .iter()
-                        .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
+                        .map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string()))
                         .collect(),
                 ),
             )),
@@ -10560,7 +10771,7 @@ impl AllCommandsTest {
                 "-",
                 __xlate_py_set_of(
                     match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) {
-                        Some(__pyv_30) => __xlate_py_from_json((__pyv_30)),
+                        Some(__pyv_42) => __xlate_py_from_json((__pyv_42)),
                         None => __XlatePyVal::Null,
                     },
                 ),
@@ -10617,7 +10828,7 @@ impl AllCommandsTest {
                 .collect::<std::collections::HashSet<_>>()
                     - loaded_or_optional)
                     .iter()
-                    .map(|__pyv_33| __xlate_py_from_json((__pyv_33)))
+                    .map(|__pyv_45| __xlate_py_from_json((__pyv_45)))
                     .collect(),
             )),
             __XlatePyVal::List(vec![]),
@@ -10630,7 +10841,7 @@ impl AllCommandsTest {
                 __xlate_py_set_of(__xlate_py_from_json(&(PREFIX_ARGUMENTS))),
                 __xlate_py_set_of(
                     match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) {
-                        Some(__pyv_38) => __xlate_py_from_json((__pyv_38)),
+                        Some(__pyv_50) => __xlate_py_from_json((__pyv_50)),
                         None => __XlatePyVal::Null,
                     },
                 ),
@@ -10676,13 +10887,41 @@ impl AllCommandsTest {
                 .map(|(__k, __v)| (__k.clone(), __v.clone()))
                 .collect::<Vec<_>>()
                 .clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (result) escape into enclosing scope (tests/test_all_commands.py:558:12)
+            let __ut_label_54 = vec![
+                format!(
+                    "command={}",
+                    __xlate_py_repr(&__XlatePyVal::Str((label).to_string()))
+                ),
+                format!(
+                    "reason={}",
+                    __xlate_py_repr(&__XlatePyVal::Str((reason).to_string()))
+                ),
+            ]
+            .join(", ");
+            let __ut_res_53 = __xlate_catch(|| {
+                let mut result = results[label];
+                todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            });
+            if let Err((__kind, __msg)) = __ut_res_53 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_54, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub fn test_nothing_is_written_into_the_repository(&mut self) {
@@ -10720,10 +10959,15 @@ impl AllCommandsTest {
                         .unwrap_or_default()
                 })
                 .clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         };
         todo!(

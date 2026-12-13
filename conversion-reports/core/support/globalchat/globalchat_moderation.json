@@ -2,9 +2,9 @@
  "source": "core/support/globalchat/globalchat_moderation.py",
  "from": "python",
  "to": "rust",
- "total": 386,
- "full": 365,
- "partial": 17,
+ "total": 387,
+ "full": 368,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/support/globalchat/globalchat_moderation.py:107:39",
@@ -23,12 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clock` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:121:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `popleft` has no rule"
   }
  ],
  "partial_notes": [
@@ -127,12 +121,6 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:126:12",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
   }
  ],
  "llm_filled": 0,

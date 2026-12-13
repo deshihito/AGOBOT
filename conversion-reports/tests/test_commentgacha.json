@@ -2,8 +2,8 @@
  "source": "tests/test_commentgacha.py",
  "from": "python",
  "to": "rust",
- "total": 882,
- "full": 839,
+ "total": 893,
+ "full": 850,
  "partial": 15,
  "unsupported": [
   {

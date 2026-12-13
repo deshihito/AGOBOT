@@ -832,6 +832,9 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    __xlate_value_str(v)
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -2874,17 +2877,25 @@ pub fn _version_of(card: PersonCard, avatars: &Value) -> String {
         .encode("utf-8", "ignore"),
     );
     for user_id in {
-        let mut __v = avatars.clone();
-        let __kf = str;
-        __v.sort_by(|__a, __b| {
-            __kf(__a)
-                .partial_cmp(&__kf(__b))
-                .unwrap_or(std::cmp::Ordering::Equal)
+        let __v = avatars.clone();
+        let __rev = false;
+        let __kf = |__xlate_elem: Value| __str_of(&__xlate_elem);
+        let mut __d: Vec<_> = __v
+            .into_iter()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .collect();
+        __d.sort_by(|__a, __b| {
+            let __o = __a
+                .0
+                .partial_cmp(&__b.0)
+                .unwrap_or(std::cmp::Ordering::Equal);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
         });
-        if false {
-            __v.reverse();
-        }
-        __v
+        __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
     } {
         let mut data = __get(&avatars, user_id);
         if __truthy(&(data)) {
@@ -3075,7 +3086,7 @@ pub fn _draw_hours(draw: __XlateImageDraw, card: PersonCard, mut y: i64) -> i64 
                 }
             })
             .unwrap_or_else(|| {
-                __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
             })
     } else {
         0

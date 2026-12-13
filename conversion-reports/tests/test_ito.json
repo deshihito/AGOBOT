@@ -2,8 +2,8 @@
  "source": "tests/test_ito.py",
  "from": "python",
  "to": "rust",
- "total": 155,
- "full": 151,
+ "total": 153,
+ "full": 149,
  "partial": 4,
  "unsupported": [],
  "partial_notes": [

@@ -930,7 +930,7 @@ impl WorkerMixin {
             if self._done.contains(&mid) {
                 continue;
             }
-            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (due, kind, rem) escape into enclosing scope (core/game/rta/worker.py:70:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (rem) escape into enclosing scope (core/game/rta/worker.py:70:12)
             if now_ts - rem.due_ts > crate::core::game::rta::common::__data_STALE_SECONDS() {
                 expire.push(mid.clone());
                 continue;
@@ -985,81 +985,7 @@ impl WorkerMixin {
     }
     pub async fn _refresh_ntp(&self) {
         let mut r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");
-        {
-            __xlate_install_exc_hook();
-            let mut __try_ret_6: Option<()> = None;
-            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
-                let (mut offset, mut delay) = (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-                None
-            })()).await;
-            match __try_res_5 {
-                Ok(__r) => {
-                    if __r.is_some() {
-                        __try_ret_6 = __r;
-                    } else {
-                        let __else_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<()> {
-                                self._ntp_failed_logged = false;
-                                self.clock.set_ntp(offset);
-                                __data_logger().info(
-                                    "NTP offset (true - local): %+.3fs, round trip %.3fs",
-                                    offset,
-                                    delay,
-                                );
-                                None
-                            },
-                        ));
-                        match __else_res_8 {
-                            Ok(__er) => {
-                                __try_ret_6 = __er;
-                            }
-                            Err(__ep) => {
-                                __try_pend_7 = Some(__ep);
-                            }
-                        }
-                    }
-                }
-                Err(__payload) => {
-                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                        let __exc = __exc.clone();
-                        if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> {
-                                    let exc: String = __exc.msg.clone();
-                                    let mut level = if self._ntp_failed_logged {
-                                        10i64
-                                    } else {
-                                        30i64
-                                    };
-                                    self._ntp_failed_logged = true;
-                                    __data_logger().log(level, "NTP unavailable (Discord gateway timestamps are used instead): %r", exc);
-                                    None
-                                },
-                            ));
-                            match __h_res_9 {
-                                Ok(__hr) => {
-                                    __try_ret_6 = __hr;
-                                }
-                                Err(__hp) => {
-                                    __try_pend_7 = Some(__hp);
-                                }
-                            }
-                        } else {
-                            __try_pend_7 = Some(__payload);
-                        }
-                    } else {
-                        __try_pend_7 = Some(__payload);
-                    }
-                }
-            }
-            if let Some(__p) = __try_pend_7 {
-                std::panic::resume_unwind(__p);
-            }
-            if let Some(__v) = __try_ret_6 {
-                return;
-            }
-        }
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (delay, offset) escape into enclosing scope (core/game/rta/worker.py:113:8)
     }
     pub fn _log_clock_if_due(&self) {
         let mut m = __xlate_monotonic();

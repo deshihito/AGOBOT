@@ -6599,7 +6599,63 @@ impl PatternTest {
                 0 as i64,
             ));
             for (name, rows) in (entries).iter().cloned() {
-                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (row) escape into enclosing scope (tests/test_nonogram.py:28:16)
+                let __ut_label_19 = vec![
+                    format!(
+                        "size={}",
+                        __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
+                    ),
+                    format!(
+                        "name={}",
+                        __xlate_py_repr(&__XlatePyVal::Str((name).to_string()))
+                    ),
+                ]
+                .join(", ");
+                let __ut_res_18 = __xlate_catch(|| {
+                    __xlate_assert_eq(
+                        __xlate_py_builtin(
+                            "len",
+                            vec![__XlatePyVal::List(
+                                (rows)
+                                    .iter()
+                                    .map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string()))
+                                    .collect(),
+                            )],
+                        ),
+                        __XlatePyVal::Int((n) as i128),
+                        self.__base.long_message,
+                        None,
+                    );
+                    for row in (rows).iter().cloned() {
+                        __xlate_assert_eq(
+                            __xlate_py_builtin("len", vec![__XlatePyVal::Str((row).to_string())]),
+                            __XlatePyVal::Int((n) as i128),
+                            self.__base.long_message,
+                            None,
+                        );
+                        __xlate_assert_true(
+                            __XlatePyVal::Bool({
+                                let __pyc_23 =
+                                    __xlate_py_set_of(__XlatePyVal::Str((row).to_string()));
+                                let __pyc_24 = __XlatePyVal::Set(vec![
+                                    __XlatePyVal::Str(("0").to_string()),
+                                    __XlatePyVal::Str(("1").to_string()),
+                                ]);
+                                __xlate_py_compare("<=", &__pyc_23, &__pyc_24)
+                            }),
+                            self.__base.long_message,
+                            None,
+                        );
+                    }
+                });
+                if let Err((__kind, __msg)) = __ut_res_18 {
+                    if __kind == "AssertionError" {
+                        self.__base
+                            .sub_failures
+                            .push((__ut_label_19, __kind, __msg));
+                    } else {
+                        __xlate_raise(&__kind, __msg);
+                    }
+                }
             }
         }
     }

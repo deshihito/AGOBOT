@@ -6925,7 +6925,50 @@ impl PayTest {
             (user(RECEIVER, true), 10, ("Bot には").to_string()),
         ];
         for (receiver, amount, message) in cases {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (sent) escape into enclosing scope (tests/test_pay_gvc.py:158:12)
+            let __ut_label_8 = vec![
+                format!(
+                    "amount={}",
+                    __xlate_py_repr(&__XlatePyVal::Int((amount) as i128))
+                ),
+                format!(
+                    "message={}",
+                    __xlate_py_repr(&__XlatePyVal::Str((message).to_string()))
+                ),
+            ]
+            .join(", ");
+            let __ut_res_7 = __xlate_catch(|| {
+                let mut sent = __xlate_block_on(self.pay(receiver, amount));
+                __xlate_assert_in(
+                    __XlatePyVal::Str((message).to_string()),
+                    __xlate_py_subscript(
+                        __xlate_py_subscript(
+                            __xlate_py_from_json(&(sent)),
+                            __XlatePyVal::Int((0) as i128),
+                        ),
+                        __XlatePyVal::Str(("content").to_string()),
+                    ),
+                    self.__base.long_message,
+                    None,
+                );
+                __xlate_assert_true(
+                    __xlate_py_subscript(
+                        __xlate_py_subscript(
+                            __xlate_py_from_json(&(sent)),
+                            __XlatePyVal::Int((0) as i128),
+                        ),
+                        __XlatePyVal::Str(("ephemeral").to_string()),
+                    ),
+                    self.__base.long_message,
+                    None,
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_7 {
+                if __kind == "AssertionError" {
+                    self.__base.sub_failures.push((__ut_label_8, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6938,13 +6981,13 @@ impl PayTest {
             __XlatePyVal::Dict(
                 (self.db.__base.tables)
                     .iter()
-                    .map(|(__pyk_10, __pyv_11)| {
+                    .map(|(__pyk_12, __pyv_13)| {
                         (
-                            __XlatePyVal::Str((__pyk_10).to_string()),
+                            __XlatePyVal::Str((__pyk_12).to_string()),
                             __XlatePyVal::List(
-                                (__pyv_11)
+                                (__pyv_13)
                                     .iter()
-                                    .map(|__pyv_12| __xlate_py_from_json((__pyv_12)))
+                                    .map(|__pyv_14| __xlate_py_from_json((__pyv_14)))
                                     .collect(),
                             ),
                         )
@@ -7005,13 +7048,13 @@ impl PayTest {
             __XlatePyVal::Dict(
                 (self.db.__base.tables)
                     .iter()
-                    .map(|(__pyk_16, __pyv_17)| {
+                    .map(|(__pyk_18, __pyv_19)| {
                         (
-                            __XlatePyVal::Str((__pyk_16).to_string()),
+                            __XlatePyVal::Str((__pyk_18).to_string()),
                             __XlatePyVal::List(
-                                (__pyv_17)
+                                (__pyv_19)
                                     .iter()
-                                    .map(|__pyv_18| __xlate_py_from_json((__pyv_18)))
+                                    .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
                                     .collect(),
                             ),
                         )
@@ -7039,13 +7082,13 @@ impl PayTest {
             __XlatePyVal::Dict(
                 (self.db.__base.tables)
                     .iter()
-                    .map(|(__pyk_22, __pyv_23)| {
+                    .map(|(__pyk_24, __pyv_25)| {
                         (
-                            __XlatePyVal::Str((__pyk_22).to_string()),
+                            __XlatePyVal::Str((__pyk_24).to_string()),
                             __XlatePyVal::List(
-                                (__pyv_23)
+                                (__pyv_25)
                                     .iter()
-                                    .map(|__pyv_24| __xlate_py_from_json((__pyv_24)))
+                                    .map(|__pyv_26| __xlate_py_from_json((__pyv_26)))
                                     .collect(),
                             ),
                         )
@@ -7124,7 +7167,7 @@ impl PayTest {
                         })
                         .clone())
                     .iter()
-                    .map(|__pyv_28| __xlate_py_from_json((__pyv_28)))
+                    .map(|__pyv_30| __xlate_py_from_json((__pyv_30)))
                     .collect(),
                 )],
             ),

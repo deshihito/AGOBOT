@@ -2,9 +2,9 @@
  "source": "core/game/janken/cog.py",
  "from": "python",
  "to": "rust",
- "total": 544,
- "full": 476,
- "partial": 41,
+ "total": 589,
+ "full": 518,
+ "partial": 44,
  "unsupported": [
   {
    "src": "core/game/janken/cog.py:28:0",
@@ -157,10 +157,10 @@
    "reason": "function `_pay_winners` has unannotated parameter(s): g, winners"
   },
   {
-   "src": "core/game/janken/cog.py:407:16",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (result) escape into enclosing scope"
+   "src": "core/game/janken/cog.py:408:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_change_balance` has no rule"
   },
   {
    "src": "core/game/janken/cog.py:421:4",
@@ -373,6 +373,24 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/janken/cog.py:410:24",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/game/janken/cog.py:413:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/game/janken/cog.py:415:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

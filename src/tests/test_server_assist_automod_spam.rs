@@ -6610,7 +6610,11 @@ impl DetectSpamTest {
     }
     pub fn setUp(&mut self) {
         {
-            (automod._spam_events).as_object_mut().unwrap().clear();
+            let mut __g =
+                crate::core::support::server_assist::features::automod::__global__spam_events()
+                    .lock()
+                    .unwrap();
+            __g.clear()
         };
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         self.current = serde_json::Value::Object(

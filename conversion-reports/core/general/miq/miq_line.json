@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq_line.py",
  "from": "python",
  "to": "rust",
- "total": 847,
- "full": 763,
- "partial": 35,
+ "total": 852,
+ "full": 767,
+ "partial": 36,
  "unsupported": [
   {
    "src": "core/general/miq/miq_line.py:6:0",
@@ -19,10 +19,10 @@
    "reason": "variable(s) assigned inside `try`/`except` (paths) escape into enclosing scope"
   },
   {
-   "src": "core/general/miq/miq_line.py:79:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (im) escape into enclosing scope"
+   "src": "core/general/miq/miq_line.py:80:12",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "core/general/miq/miq_line.py:88:0",
@@ -355,6 +355,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:83:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/general/miq/miq_line.py:130:0",

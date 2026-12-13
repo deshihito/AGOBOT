@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 205,
  "full": 172,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_api_fast_html.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `contextlib` has no Rust mapping"
-  },
   {
    "src": "tests/test_api_fast_html.py:15:0",
    "node": "Import",
@@ -157,6 +151,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
   },
   {
    "src": "tests/test_api_fast_html.py:21:0",

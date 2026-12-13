@@ -2647,10 +2647,15 @@ pub fn test_handle_message_concurrent_posts_do_not_lose_entries() {
                 .clone()
         })
         .clone();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     } == vec![
         "1通目".to_string(),

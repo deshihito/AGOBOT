@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/customreplies.py",
  "from": "python",
  "to": "rust",
- "total": 991,
- "full": 926,
+ "total": 996,
+ "full": 932,
  "partial": 40,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/customreplies.py:128:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:163:11",

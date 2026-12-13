@@ -1980,10 +1980,15 @@ pub fn child_repos(root: &PathBuf) -> Vec<PathBuf> {
             .filter(|p| p.is_dir() && p.join(".git").exists())
             .map(|p| p)
             .clone();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     }
 }

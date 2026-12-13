@@ -2,8 +2,8 @@
  "source": "tests/test_person_analysis.py",
  "from": "python",
  "to": "rust",
- "total": 922,
- "full": 821,
+ "total": 925,
+ "full": 825,
  "partial": 61,
  "unsupported": [
   {
@@ -149,12 +149,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:177:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_person_analysis.py:183:8",

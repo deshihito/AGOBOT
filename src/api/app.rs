@@ -1481,7 +1481,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `contextlib` has no Rust mapping (api/app.py:9:0)
+// import contextlib (mapped)
 
 // typing import (Any, Literal) (erased)
 

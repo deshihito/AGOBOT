@@ -1118,6 +1118,208 @@ fn __xlate_time_sleep(secs: f64) {
     }
     std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
+
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateDeque<T> {
+    items: std::collections::VecDeque<T>,
+    maxlen: Option<i64>,
+}
+impl<T> __XlateDeque<T> {
+    fn new(maxlen: Option<i64>) -> Self {
+        if let Some(__m) = maxlen {
+            if __m < 0 {
+                __xlate_raise("ValueError", "maxlen must be non-negative".to_string());
+            }
+        }
+        Self {
+            items: std::collections::VecDeque::new(),
+            maxlen,
+        }
+    }
+    fn from_vec(__v: Vec<T>, maxlen: Option<i64>) -> Self {
+        let mut __d = Self::new(maxlen);
+        for __x in __v {
+            __d.append(__x);
+        }
+        __d
+    }
+    fn append(&mut self, __x: T) {
+        if self.maxlen == Some(0) {
+            return;
+        }
+        self.items.push_back(__x);
+        if let Some(__m) = self.maxlen {
+            while self.items.len() as i64 > __m {
+                self.items.pop_front();
+            }
+        }
+    }
+    fn appendleft(&mut self, __x: T) {
+        if self.maxlen == Some(0) {
+            return;
+        }
+        self.items.push_front(__x);
+        if let Some(__m) = self.maxlen {
+            while self.items.len() as i64 > __m {
+                self.items.pop_back();
+            }
+        }
+    }
+    fn extend(&mut self, __v: Vec<T>) {
+        for __x in __v {
+            self.append(__x);
+        }
+    }
+    fn extendleft(&mut self, __v: Vec<T>) {
+        for __x in __v {
+            self.appendleft(__x);
+        }
+    }
+    fn pop(&mut self) -> T {
+        match self.items.pop_back() {
+            Some(__x) => __x,
+            None => __xlate_raise("IndexError", "pop from an empty deque".to_string()),
+        }
+    }
+    fn popleft(&mut self) -> T {
+        match self.items.pop_front() {
+            Some(__x) => __x,
+            None => __xlate_raise("IndexError", "pop from an empty deque".to_string()),
+        }
+    }
+    fn set(&mut self, __idx: i64, __x: T) {
+        let __len = self.items.len() as i64;
+        let __i = if __idx < 0 { __len + __idx } else { __idx };
+        if __i < 0 || __i >= __len {
+            __xlate_raise("IndexError", "deque index out of range".to_string());
+        }
+        self.items[__i as usize] = __x;
+    }
+    fn remove_at(&mut self, __idx: i64) {
+        let __len = self.items.len() as i64;
+        let __i = if __idx < 0 { __len + __idx } else { __idx };
+        if __i < 0 || __i >= __len {
+            __xlate_raise("IndexError", "deque index out of range".to_string());
+        }
+        self.items.remove(__i as usize);
+    }
+    fn clear(&mut self) {
+        self.items.clear();
+    }
+    fn reverse(&mut self) {
+        self.items.make_contiguous().reverse();
+    }
+    fn rotate(&mut self, __n: i64) {
+        let __len = self.items.len() as i64;
+        if __len <= 1 {
+            return;
+        }
+        let __k = __n.rem_euclid(__len) as usize;
+        self.items.rotate_right(__k);
+    }
+    fn len(&self) -> i64 {
+        self.items.len() as i64
+    }
+    fn is_empty(&self) -> bool {
+        self.items.is_empty()
+    }
+    fn maxlen(&self) -> Option<i64> {
+        self.maxlen
+    }
+}
+impl<T: Clone> __XlateDeque<T> {
+    fn to_vec(&self) -> Vec<T> {
+        self.items.iter().cloned().collect()
+    }
+    fn copy(&self) -> Self {
+        self.clone()
+    }
+    fn get(&self, __idx: i64) -> T {
+        let __len = self.items.len() as i64;
+        let __i = if __idx < 0 { __len + __idx } else { __idx };
+        if __i < 0 || __i >= __len {
+            __xlate_raise("IndexError", "deque index out of range".to_string());
+        }
+        self.items[__i as usize].clone()
+    }
+}
+impl<T: PartialEq> __XlateDeque<T> {
+    fn contains(&self, __x: &T) -> bool {
+        self.items.contains(__x)
+    }
+    fn count(&self, __x: &T) -> i64 {
+        self.items.iter().filter(|__y| *__y == __x).count() as i64
+    }
+    fn remove(&mut self, __x: &T, __msg: String) {
+        match self.items.iter().position(|__y| __y == __x) {
+            Some(__i) => {
+                self.items.remove(__i);
+            }
+            None => __xlate_raise("ValueError", __msg),
+        }
+    }
+    fn index_of(&self, __x: &T, __start: i64, __stop: Option<i64>, __msg: String) -> i64 {
+        let __len = self.items.len() as i64;
+        let mut __s = if __start < 0 {
+            __len + __start
+        } else {
+            __start
+        };
+        if __s < 0 {
+            __s = 0;
+        }
+        let mut __e = match __stop {
+            None => __len,
+            Some(__v) => {
+                if __v < 0 {
+                    __len + __v
+                } else {
+                    __v
+                }
+            }
+        };
+        if __e > __len {
+            __e = __len;
+        }
+        let mut __i = __s;
+        while __i < __e {
+            if &self.items[__i as usize] == __x {
+                return __i;
+            }
+            __i += 1;
+        }
+        __xlate_raise("ValueError", __msg)
+    }
+}
+impl<T: std::fmt::Debug> std::fmt::Display for __XlateDeque<T> {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // CPython repr: deque([1, 2]) / deque([1, 2], maxlen=3).
+        // Element Debug matches repr for the modelled scalar
+        // and container element types.
+        let __items: Vec<String> = self.items.iter().map(|__x| format!("{:?}", __x)).collect();
+        match self.maxlen {
+            Some(__m) => write!(__f, "deque([{}], maxlen={})", __items.join(", "), __m),
+            None => write!(__f, "deque([{}])", __items.join(", ")),
+        }
+    }
+}
+impl<T: PartialEq> PartialEq for __XlateDeque<T> {
+    fn eq(&self, __other: &Self) -> bool {
+        self.items == __other.items
+    }
+}
+impl<T: serde::Serialize> serde::Serialize for __XlateDeque<T> {
+    fn serialize<S: serde::Serializer>(&self, __serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeSeq;
+        let mut __seq = __serializer.serialize_seq(Some(self.items.len()))?;
+        for __x in &self.items {
+            __seq.serialize_element(__x)?;
+        }
+        __seq.end()
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -3038,7 +3240,7 @@ pub fn _authorized() -> bool {
 
 pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
     let mut process: Option<Popen> = { None };
-    // UNIMPLEMENTED: annotated assignment `stderr_tail` has an unsupported type annotation (activity_media_worker.py:108:4)
+    let mut stderr_tail: __XlateDeque<String> = __XlateDeque::<String>::new(Some(8));
     {
         __xlate_install_exc_hook();
         let mut __try_ret_7: Option<()> = None;
@@ -3181,7 +3383,7 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                     }
                     __xlate_time_sleep(0.2);
                     let mut reason = {
-                        let __v = (stderr_tail.join(" / ")).clone();
+                        let __v = ((stderr_tail).to_vec().join(" / ")).clone();
                         if !(__v).is_empty() {
                             __v
                         } else {

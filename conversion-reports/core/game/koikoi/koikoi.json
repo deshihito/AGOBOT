@@ -2,8 +2,8 @@
  "source": "core/game/koikoi/koikoi.py",
  "from": "python",
  "to": "rust",
- "total": 718,
- "full": 685,
+ "total": 728,
+ "full": 696,
  "partial": 20,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `min` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/koikoi/koikoi.py:335:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

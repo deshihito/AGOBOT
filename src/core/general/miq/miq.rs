@@ -2983,21 +2983,35 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
     }
     let mut discovered: Vec<(String, String, String)> = Vec::<(String, String, String)>::new();
     for entry in {
-        let mut __v = std::fs::read_dir(&__data__MIQ_ASSET_FONTS())
+        let __v = std::fs::read_dir(&__data__MIQ_ASSET_FONTS())
             .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
             .filter_map(|__e| __e.ok().map(|__e| __e.path()))
             .collect::<Vec<std::path::PathBuf>>()
             .clone();
-        let __kf = |p| p.name.lower();
-        __v.sort_by(|__a, __b| {
-            __kf(__a)
-                .partial_cmp(&__kf(__b))
-                .unwrap_or(std::cmp::Ordering::Equal)
+        let __rev = false;
+        let __kf = |__xlate_elem: PathBuf| {
+            let p = __xlate_elem;
+            p.file_name()
+                .map(|__s| __s.to_string_lossy().into_owned())
+                .unwrap_or_default()
+                .to_lowercase()
+        };
+        let mut __d: Vec<_> = __v
+            .into_iter()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .collect();
+        __d.sort_by(|__a, __b| {
+            let __o = __a
+                .0
+                .partial_cmp(&__b.0)
+                .unwrap_or(std::cmp::Ordering::Equal);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
         });
-        if false {
-            __v.reverse();
-        }
-        __v
+        __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
     } {
         if !(entry.is_file())
             || !(".ttf".to_string(), ".otf".to_string(), ".ttc".to_string()).contains(

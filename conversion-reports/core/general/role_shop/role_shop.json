@@ -2,8 +2,8 @@
  "source": "core/general/role_shop/role_shop.py",
  "from": "python",
  "to": "rust",
- "total": 269,
- "full": 245,
+ "total": 268,
+ "full": 244,
  "partial": 23,
  "unsupported": [
   {

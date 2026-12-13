@@ -1679,17 +1679,28 @@ impl MajoritySession {
             .collect::<Vec<_>>();
         {
             let __src: Vec<(String, Value)> = ({
-                let mut __v = rows.clone();
-                let __kf = |r| (-r[1 as usize], r[0 as usize]);
-                __v.sort_by(|__a, __b| {
-                    __kf(__a)
-                        .partial_cmp(&__kf(__b))
-                        .unwrap_or(std::cmp::Ordering::Equal)
+                let __v = rows.clone();
+                let __rev = false;
+                let __kf = |__xlate_elem: (String, Value)| {
+                    let r = __xlate_elem;
+                    (__xlate_value_unary("-", &(r).1), (r).0)
+                };
+                let mut __d: Vec<_> = __v
+                    .into_iter()
+                    .map(|__x| (__kf(__x.clone()), __x))
+                    .collect();
+                __d.sort_by(|__a, __b| {
+                    let __o = __a
+                        .0
+                        .partial_cmp(&__b.0)
+                        .unwrap_or(std::cmp::Ordering::Equal);
+                    if __rev {
+                        __o.reverse()
+                    } else {
+                        __o
+                    }
                 });
-                if false {
-                    __v.reverse();
-                }
-                __v
+                __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
             });
             __src
                 .into_iter()

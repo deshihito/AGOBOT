@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 773,
  "full": 626,
- "partial": 67,
+ "partial": 68,
  "unsupported": [
-  {
-   "src": "api/app.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `contextlib` has no Rust mapping"
-  },
   {
    "src": "api/app.py:12:0",
    "node": "Import",
@@ -517,6 +511,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "api/app.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
   },
   {
    "src": "api/app.py:20:0",

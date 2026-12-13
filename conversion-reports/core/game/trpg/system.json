@@ -2,9 +2,9 @@
  "source": "core/game/trpg/system.py",
  "from": "python",
  "to": "rust",
- "total": 620,
- "full": 597,
- "partial": 22,
+ "total": 618,
+ "full": 594,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/game/trpg/system.py:150:38",
@@ -133,6 +133,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/trpg/system.py:193:64",
+   "node": "UnaryOp",
+   "rule": "py-unary-value",
+   "reason": "dynamic Value unary operation (JSON value model)"
   }
  ],
  "llm_filled": 0,

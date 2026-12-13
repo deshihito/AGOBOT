@@ -5261,7 +5261,34 @@ pub fn match_reply(replies: Vec<Value>, content: String) -> Option<Value> {
     if !(!(contains).is_empty()) {
         return { None };
     }
-    Some(max(contains))
+    Some({
+        let __kf = |__xlate_elem: Value| {
+            let reply = __xlate_elem;
+            ((_trigger_key(__str_of(
+                &((reply)
+                    .get("trigger")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "trigger")))
+                    .clone()),
+            )))
+            .chars()
+            .count() as i64)
+        };
+        contains
+            .iter()
+            .cloned()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .reduce(|__a, __b| {
+                if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+            .map(|__p| __p.1)
+            .unwrap_or_else(|| {
+                __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
+            })
+    })
 }
 
 pub fn choose_response(response: String) -> String {

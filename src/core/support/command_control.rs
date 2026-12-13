@@ -1018,6 +1018,208 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateDeque<T> {
+    items: std::collections::VecDeque<T>,
+    maxlen: Option<i64>,
+}
+impl<T> __XlateDeque<T> {
+    fn new(maxlen: Option<i64>) -> Self {
+        if let Some(__m) = maxlen {
+            if __m < 0 {
+                __xlate_raise("ValueError", "maxlen must be non-negative".to_string());
+            }
+        }
+        Self {
+            items: std::collections::VecDeque::new(),
+            maxlen,
+        }
+    }
+    fn from_vec(__v: Vec<T>, maxlen: Option<i64>) -> Self {
+        let mut __d = Self::new(maxlen);
+        for __x in __v {
+            __d.append(__x);
+        }
+        __d
+    }
+    fn append(&mut self, __x: T) {
+        if self.maxlen == Some(0) {
+            return;
+        }
+        self.items.push_back(__x);
+        if let Some(__m) = self.maxlen {
+            while self.items.len() as i64 > __m {
+                self.items.pop_front();
+            }
+        }
+    }
+    fn appendleft(&mut self, __x: T) {
+        if self.maxlen == Some(0) {
+            return;
+        }
+        self.items.push_front(__x);
+        if let Some(__m) = self.maxlen {
+            while self.items.len() as i64 > __m {
+                self.items.pop_back();
+            }
+        }
+    }
+    fn extend(&mut self, __v: Vec<T>) {
+        for __x in __v {
+            self.append(__x);
+        }
+    }
+    fn extendleft(&mut self, __v: Vec<T>) {
+        for __x in __v {
+            self.appendleft(__x);
+        }
+    }
+    fn pop(&mut self) -> T {
+        match self.items.pop_back() {
+            Some(__x) => __x,
+            None => __xlate_raise("IndexError", "pop from an empty deque".to_string()),
+        }
+    }
+    fn popleft(&mut self) -> T {
+        match self.items.pop_front() {
+            Some(__x) => __x,
+            None => __xlate_raise("IndexError", "pop from an empty deque".to_string()),
+        }
+    }
+    fn set(&mut self, __idx: i64, __x: T) {
+        let __len = self.items.len() as i64;
+        let __i = if __idx < 0 { __len + __idx } else { __idx };
+        if __i < 0 || __i >= __len {
+            __xlate_raise("IndexError", "deque index out of range".to_string());
+        }
+        self.items[__i as usize] = __x;
+    }
+    fn remove_at(&mut self, __idx: i64) {
+        let __len = self.items.len() as i64;
+        let __i = if __idx < 0 { __len + __idx } else { __idx };
+        if __i < 0 || __i >= __len {
+            __xlate_raise("IndexError", "deque index out of range".to_string());
+        }
+        self.items.remove(__i as usize);
+    }
+    fn clear(&mut self) {
+        self.items.clear();
+    }
+    fn reverse(&mut self) {
+        self.items.make_contiguous().reverse();
+    }
+    fn rotate(&mut self, __n: i64) {
+        let __len = self.items.len() as i64;
+        if __len <= 1 {
+            return;
+        }
+        let __k = __n.rem_euclid(__len) as usize;
+        self.items.rotate_right(__k);
+    }
+    fn len(&self) -> i64 {
+        self.items.len() as i64
+    }
+    fn is_empty(&self) -> bool {
+        self.items.is_empty()
+    }
+    fn maxlen(&self) -> Option<i64> {
+        self.maxlen
+    }
+}
+impl<T: Clone> __XlateDeque<T> {
+    fn to_vec(&self) -> Vec<T> {
+        self.items.iter().cloned().collect()
+    }
+    fn copy(&self) -> Self {
+        self.clone()
+    }
+    fn get(&self, __idx: i64) -> T {
+        let __len = self.items.len() as i64;
+        let __i = if __idx < 0 { __len + __idx } else { __idx };
+        if __i < 0 || __i >= __len {
+            __xlate_raise("IndexError", "deque index out of range".to_string());
+        }
+        self.items[__i as usize].clone()
+    }
+}
+impl<T: PartialEq> __XlateDeque<T> {
+    fn contains(&self, __x: &T) -> bool {
+        self.items.contains(__x)
+    }
+    fn count(&self, __x: &T) -> i64 {
+        self.items.iter().filter(|__y| *__y == __x).count() as i64
+    }
+    fn remove(&mut self, __x: &T, __msg: String) {
+        match self.items.iter().position(|__y| __y == __x) {
+            Some(__i) => {
+                self.items.remove(__i);
+            }
+            None => __xlate_raise("ValueError", __msg),
+        }
+    }
+    fn index_of(&self, __x: &T, __start: i64, __stop: Option<i64>, __msg: String) -> i64 {
+        let __len = self.items.len() as i64;
+        let mut __s = if __start < 0 {
+            __len + __start
+        } else {
+            __start
+        };
+        if __s < 0 {
+            __s = 0;
+        }
+        let mut __e = match __stop {
+            None => __len,
+            Some(__v) => {
+                if __v < 0 {
+                    __len + __v
+                } else {
+                    __v
+                }
+            }
+        };
+        if __e > __len {
+            __e = __len;
+        }
+        let mut __i = __s;
+        while __i < __e {
+            if &self.items[__i as usize] == __x {
+                return __i;
+            }
+            __i += 1;
+        }
+        __xlate_raise("ValueError", __msg)
+    }
+}
+impl<T: std::fmt::Debug> std::fmt::Display for __XlateDeque<T> {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // CPython repr: deque([1, 2]) / deque([1, 2], maxlen=3).
+        // Element Debug matches repr for the modelled scalar
+        // and container element types.
+        let __items: Vec<String> = self.items.iter().map(|__x| format!("{:?}", __x)).collect();
+        match self.maxlen {
+            Some(__m) => write!(__f, "deque([{}], maxlen={})", __items.join(", "), __m),
+            None => write!(__f, "deque([{}])", __items.join(", ")),
+        }
+    }
+}
+impl<T: PartialEq> PartialEq for __XlateDeque<T> {
+    fn eq(&self, __other: &Self) -> bool {
+        self.items == __other.items
+    }
+}
+impl<T: serde::Serialize> serde::Serialize for __XlateDeque<T> {
+    fn serialize<S: serde::Serializer>(&self, __serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeSeq;
+        let mut __seq = __serializer.serialize_seq(Some(self.items.len()))?;
+        for __x in &self.items {
+            __seq.serialize_element(__x)?;
+        }
+        __seq.end()
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1753,28 +1955,32 @@ pub fn mode_blocks(settings: &Value, action_id: String) -> bool {
     false
 }
 
-#[derive(Clone, Debug, serde::Serialize)]
 pub struct RateCounter {
     pub _clock: Option<Value>,
-    pub _hits: Value,
+    pub _hits: HashMap<(i64, i64, String), __XlateDeque<Value>>,
 }
 impl RateCounter {
     pub fn __xlate_placeholder() -> Self {
         Self {
             _clock: None,
-            _hits: serde_json::Value::Null,
+            _hits: std::collections::HashMap::new(),
         }
     }
     pub fn new(clock: Value) -> Self {
         let mut __this = Self {
             _clock: None,
-            _hits: serde_json::Value::Null,
+            _hits: std::collections::HashMap::new(),
         };
         __this._clock = Some(clock);
-        __this._hits = serde_json::Value::Object(vec![].into_iter().collect());
+        __this._hits = HashMap::new();
         __this
     }
-    pub fn _prune<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn _prune<__T0, __T1, __T2>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+    ) -> __XlateDeque<Value> {
         todo!("UNIMPLEMENTED: method `_prune` has unannotated parameter `key`")
     }
     pub fn check_and_record(
@@ -1794,18 +2000,16 @@ impl RateCounter {
         let mut key = (guild_id, user_id, action_id);
         let mut hits = self._prune(key, (window_seconds as f64), now);
         if ((hits).len() as i64) >= count {
-            return (0.0).max(window_seconds - (now - hits[0 as usize]));
+            return (0.0).max(window_seconds - (now - (hits).get(0 as i64)));
         }
         hits.push(now);
-        self._hits[key] = serde_json::to_value(&(hits)).unwrap();
+        self._hits.insert(key, hits);
         {
             None
         }
     }
     pub fn reset(&mut self) {
-        {
-            (self._hits).as_object_mut().unwrap().clear();
-        };
+        self._hits.clear();
     }
 }
 
@@ -1887,26 +2091,21 @@ pub fn check(
                 __data__DEFAULT_COUNTER()
             }
         });
-        let mut retry = counter.clone().unwrap().check_and_record(
+        let mut retry = counter.check_and_record(
             guild_id,
             user_id,
             action_id,
-            ((rule)
+            (rule)
                 .get("count")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
-                .clone())
-            .as_i64()
-            .unwrap(),
-            ((rule)
+                .clone(),
+            (rule)
                 .get("window_seconds")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "window_seconds")))
-                .clone())
-            .as_i64()
-            .unwrap(),
-            now,
+                .clone(),
         );
         if retry.is_some() {
-            return Verdict::new(false, Some("rate".to_string()), Some(retry.unwrap()));
+            return Verdict::new(false, Some("rate".to_string()), retry);
         }
     }
     Verdict::new(true, { None }, { None })

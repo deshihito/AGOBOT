@@ -10519,7 +10519,31 @@ impl MetricsTest {
         let mut ranks =
             crate::core::support::person_analysis::metrics::pagerank(edges, 0.85, 0.000001, 100);
         __xlate_assert_eq(
-            __XlatePyVal::Int((max(ranks)) as i128),
+            __XlatePyVal::Int(
+                ({
+                    let __kf = |__xlate_elem: i64| ranks.get(&__xlate_elem).cloned();
+                    (ranks)
+                        .keys()
+                        .cloned()
+                        .collect::<Vec<_>>()
+                        .into_iter()
+                        .map(|__x| (__kf(__x.clone()), __x))
+                        .reduce(|__a, __b| {
+                            if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) {
+                                __b
+                            } else {
+                                __a
+                            }
+                        })
+                        .map(|__p| __p.1)
+                        .unwrap_or_else(|| {
+                            __xlate_raise(
+                                "ValueError",
+                                "max() iterable argument is empty".to_string(),
+                            )
+                        })
+                }) as i128,
+            ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,

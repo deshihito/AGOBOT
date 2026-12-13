@@ -4710,10 +4710,15 @@ pub fn bgcut_result_post_plan(records: &Value, now: f64) -> (Vec<(String, Value)
     let mut discards: Vec<String> = Vec::<String>::new();
     for key in {
         let mut __v = records.clone();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     } {
         let mut record = (records)

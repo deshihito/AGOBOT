@@ -8904,7 +8904,26 @@ impl GamePanelViewOnErrorTest {
             let __t = ((true, false));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope (tests/test_auto_defer.py:255:12)
+            let __ut_label_4 = vec![format!(
+                "done={}",
+                __xlate_py_repr(&__XlatePyVal::Bool((done)))
+            )]
+            .join(", ");
+            let __ut_res_3 = __xlate_catch_future(async {
+                let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+                interaction.get_attr("response").done = done;
+                let mut error = discord.InteractionResponded(interaction);
+                (view.on_error(interaction, error, ())).await;
+                __xlate_assert_eq(__xlate_py_attr(__xlate_py_from_json(&(interaction.get_attr("followup"))), "sent"), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+                __xlate_assert_eq(__xlate_py_attr(__xlate_py_from_json(&(interaction.get_attr("response"))), "sent"), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+            }).await;
+            if let Err((__kind, __msg)) = __ut_res_3 {
+                if __kind == "AssertionError" {
+                    self.__base.sub_failures.push((__ut_label_4, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub async fn test_normal_error_is_shown_via_followup_when_done(&mut self) {

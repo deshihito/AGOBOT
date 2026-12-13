@@ -963,6 +963,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -3042,7 +3056,70 @@ impl Poker {
                 continue;
             }
             for (uid, amount) in users.iter() {
-                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (result) escape into enclosing scope (core/game/poker/cog.py:654:16)
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_11: Option<()> = None;
+                    let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+                    let mut __try_jump_9: u8 = 0;
+                    let __try_res_10 = __xlate_catch_future((async || -> Option<()> {
+                        let mut result = (wallet._change_balance(format!("{}", uid), amount)).await;
+                        if result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+                            __data_logger().critical(&format!("poker: 未精算チップの返金に失敗しました。手動対応が必要です user={} amount={}", uid, amount));
+                            { __try_jump_9 = 2; return None; }
+                        }
+                        (self._record_history(POKER_HOUSE_ID, format!("{}", uid), amount, "poker_chips_refund")).await;
+                        self.custody.set(channel_id, uid, 0);
+                        __data_logger().info(&format!("poker: 未精算チップを返金しました user={} amount={}", uid, amount));
+                        None
+                    })()).await;
+                    match __try_res_10 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_11 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "Exception") {
+                                    let __h_res_13 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                            __data_logger().exception(&format!(
+                                                "poker: 未精算チップの返金で例外 user={}",
+                                                uid
+                                            ));
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_13 {
+                                        Ok(__hr) => {
+                                            __try_ret_11 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_12 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_12 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_12 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_12 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_11 {
+                        return;
+                    }
+                    if __try_jump_9 == 1 {
+                        break;
+                    } else if __try_jump_9 == 2 {
+                        continue;
+                    }
+                }
             }
         }
     }

@@ -8578,7 +8578,30 @@ impl CustomIdTest {
             .collect(),
         );
         for (game_id, ids) in expected.as_object().unwrap().iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (view) escape into enclosing scope (tests/test_panel_recovery.py:123:12)
+            let __ut_label_1 = vec![format!(
+                "game_id={}",
+                __xlate_py_repr(&__XlatePyVal::Str((game_id).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_0 = __xlate_catch(|| {
+                let mut view = GameDetailView::new((), game_id, false, (), ());
+                __xlate_assert_true(
+                    __XlatePyVal::Bool((ids <= child_ids(view))),
+                    self.__base.long_message,
+                    Some(format!("{}", child_ids(view))),
+                );
+                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+            });
+            if let Err((__kind, __msg)) = __ut_res_0 {
+                if __kind == "AssertionError" {
+                    self.__base.sub_failures.push((__ut_label_1, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
@@ -8630,7 +8653,7 @@ impl CustomIdTest {
     pub fn test_commit_button_root(&mut self) {
         __xlate_assert_eq(
             match &(ShortcutCommitButton::new("general".to_string()).get_custom_id()) {
-                Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
+                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("panel:general:commit").to_string()),
@@ -8639,7 +8662,7 @@ impl CustomIdTest {
         );
         __xlate_assert_eq(
             match &(ShortcutCommitButton::new("vc".to_string()).get_custom_id()) {
-                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("panel:vc:commit").to_string()),
@@ -8648,7 +8671,7 @@ impl CustomIdTest {
         );
         __xlate_assert_eq(
             match &(ShortcutCommitButton::new("support".to_string()).get_custom_id()) {
-                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("panel:support:commit").to_string()),
@@ -8657,7 +8680,7 @@ impl CustomIdTest {
         );
         __xlate_assert_eq(
             match &(ShortcutCommitButton::new("game".to_string()).get_custom_id()) {
-                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("panel:game:commit").to_string()),
@@ -8666,7 +8689,7 @@ impl CustomIdTest {
         );
         __xlate_assert_eq(
             match &(ShortcutCommitButton::new("help".to_string()).get_custom_id()) {
-                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("panel:help:commit").to_string()),
@@ -8980,7 +9003,25 @@ impl FallbackTest {
             ),
         ];
         for (custom_id, module_name, class_name) in cases {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (panel_type, calls) escape into enclosing scope (tests/test_panel_recovery.py:233:12)
+            let __ut_label_13 = vec![format!(
+                "custom_id={}",
+                __xlate_py_repr(&__XlatePyVal::Str((custom_id).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_12 = __xlate_catch_future(async {
+                let mut panel_type = getattr(importlib.import_module(module_name), class_name);
+                let mut calls = (self.dispatch(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))).await;
+                todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
+            }).await;
+            if let Err((__kind, __msg)) = __ut_res_12 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_13, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub async fn test_responded_interaction_is_left_alone(&mut self) {
@@ -9009,7 +9050,24 @@ impl FallbackTest {
             ]
             .into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (calls) escape into enclosing scope (tests/test_panel_recovery.py:245:12)
+            let __ut_label_15 = vec![format!(
+                "custom_id={}",
+                __xlate_py_repr(&__XlatePyVal::Str((custom_id).to_string()))
+            )]
+            .join(", ");
+            let __ut_res_14 = __xlate_catch_future(async {
+                let mut calls = (self.dispatch(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))).await;
+                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            }).await;
+            if let Err((__kind, __msg)) = __ut_res_14 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_15, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
     }
     pub async fn test_non_component_is_ignored(&mut self) {

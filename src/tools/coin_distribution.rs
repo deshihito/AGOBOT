@@ -4700,10 +4700,15 @@ pub fn _percentile(sorted_values: Vec<i64>, pct: f64) -> i64 {
 pub fn compute_distribution(values: Vec<i64>) -> Value {
     let mut ordered = {
         let mut __v = values.iter().cloned().map(|v| (v as i64)).clone();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     };
     let mut count = ((ordered).len() as i64);

@@ -983,6 +983,20 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     let len = xs.len() as i64;
     let i = if idx < 0 { len + idx } else { idx };
@@ -1653,10 +1667,15 @@ pub fn partner_creatives_from_records(
     let mut result: Vec<Creative> = Vec::<Creative>::new();
     for key in {
         let mut __v = records.clone();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     } {
         let mut record = (records)
@@ -1744,10 +1763,86 @@ pub async fn refresh_partner_ads(force: bool) -> Vec<Creative> {
             .cloned()
             .collect::<Vec<_>>();
     }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_partner_loaded_at, creatives) escape into enclosing scope (core/ads.py:155:4)
+    let mut creatives: Vec<Creative> = Vec::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Vec<Creative>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = __xlate_catch_future((async || -> Option<Vec<Creative>> {
+            let mut records = (_get_kv(PARTNER_NAMESPACE.to_string()).load_all()).await;
+            let mut registry = (_get_kv(REGISTRY_NAMESPACE.to_string()).load_all()).await;
+            creatives = partner_creatives_from_records(
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                    records
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                },
+                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                    registry
+                        .keys()
+                        .into_iter()
+                        .copied()
+                        .collect::<std::collections::HashSet<_>>()
+                } else {
+                    std::collections::HashSet::new()
+                },
+            );
+            None
+        })())
+        .await;
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<Creative>> {
+                                __data_logger().warning(&format!("{}", "承認広告の読み込みに失敗しました（手元のキャッシュで配信を続けます）"));
+                                *__global__partner_loaded_at().lock().unwrap() = Some(now_mono);
+                                return Some(
+                                    __global__partner_creatives()
+                                        .lock()
+                                        .unwrap()
+                                        .clone()
+                                        .iter()
+                                        .cloned()
+                                        .collect::<Vec<_>>(),
+                                );
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
     *__global__partner_creatives().lock().unwrap() = creatives;
     *__global__partner_loaded_at().lock().unwrap() = Some(now_mono);
-    creatives.into_iter().collect::<Vec<_>>()
+    creatives.iter().cloned().collect::<Vec<_>>()
 }
 
 pub fn _schedule_refresh() {

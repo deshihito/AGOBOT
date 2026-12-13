@@ -3805,10 +3805,15 @@ pub fn _cog_modules() -> Vec<String> {
             )
         })
         .clone();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     }
 }
@@ -3874,7 +3879,66 @@ impl CogLoadingTest {
         async fn run() {
             let mut bot = __XlateBot::new(serde_json::Value::String("!".to_string()), true);
             for ext in _cog_modules() {
-                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (cause) escape into enclosing scope (tests/test_cog_loading.py:53:16)
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_2: Option<()> = None;
+                    let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+                    let mut __try_jump_0: u8 = 0;
+                    let __try_res_1 = __xlate_catch_future((async || -> Option<()> {
+                        (todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported")).await;
+                        None
+                    })()).await;
+                    match __try_res_1 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_2 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "Exception") {
+                                    let __h_res_4 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                            let exc: String = __exc.msg.clone();
+                                            let mut cause = exc.__cause__ || !(exc).is_empty();
+                                            // UNIMPLEMENTED: assignment target is unsupported (tests/test_cog_loading.py:57:20)
+                                            {
+                                                __try_jump_0 = 2;
+                                                return None;
+                                            }
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_4 {
+                                        Ok(__hr) => {
+                                            __try_ret_2 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_3 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_3 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_3 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_3 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_2 {
+                        return;
+                    }
+                    if __try_jump_0 == 1 {
+                        break;
+                    } else if __try_jump_0 == 2 {
+                        continue;
+                    }
+                }
                 let mut module = sys.modules.get(ext);
                 for (label, error) in getattr(
                     module,
@@ -3897,16 +3961,16 @@ impl CogLoadingTest {
             for ext in bot.extensions.into_iter().collect::<Vec<_>>() {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_2: Option<()> = None;
-                    let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_1 = __xlate_catch_future((async || -> Option<()> {
+                    let mut __try_ret_6: Option<()> = None;
+                    let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
                         (todo!("UNIMPLEMENTED: discord transport method .unload_extension() is unsupported")).await;
                         None
                     })()).await;
-                    match __try_res_1 {
+                    match __try_res_5 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_2 = __r;
+                                __try_ret_6 = __r;
                             } else {
                             }
                         }
@@ -3914,29 +3978,29 @@ impl CogLoadingTest {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_4 = std::panic::catch_unwind(
+                                    let __h_res_8 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
                                     );
-                                    match __h_res_4 {
+                                    match __h_res_8 {
                                         Ok(__hr) => {
-                                            __try_ret_2 = __hr;
+                                            __try_ret_6 = __hr;
                                         }
                                         Err(__hp) => {
-                                            __try_pend_3 = Some(__hp);
+                                            __try_pend_7 = Some(__hp);
                                         }
                                     }
                                 } else {
-                                    __try_pend_3 = Some(__payload);
+                                    __try_pend_7 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_3 = Some(__payload);
+                                __try_pend_7 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_3 {
+                    if let Some(__p) = __try_pend_7 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_2 {
+                    if let Some(__v) = __try_ret_6 {
                         return;
                     }
                 }
@@ -3968,10 +4032,15 @@ impl CogLoadingTest {
                 .map(|n| n)
                 .collect::<std::collections::HashSet<_>>()
                 .clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         };
         todo!(

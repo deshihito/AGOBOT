@@ -2,8 +2,8 @@
  "source": "tests/test_connect4.py",
  "from": "python",
  "to": "rust",
- "total": 122,
- "full": 96,
+ "total": 184,
+ "full": 158,
  "partial": 0,
  "unsupported": [
   {
@@ -73,10 +73,10 @@
    "reason": "unknown function `legal_moves` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_connect4.py:36:16",
+   "src": "tests/test_connect4.py:36:26",
    "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_connect4.py:37:8",
@@ -85,10 +85,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_connect4.py:40:16",
+   "src": "tests/test_connect4.py:40:26",
    "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_connect4.py:41:8",
@@ -109,10 +109,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_connect4.py:50:16",
+   "src": "tests/test_connect4.py:50:26",
    "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_connect4.py:51:8",
@@ -127,10 +127,10 @@
    "reason": "unknown function `is_full` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_connect4.py:57:16",
+   "src": "tests/test_connect4.py:57:26",
    "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_connect4.py:58:8",
@@ -139,10 +139,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_connect4.py:61:16",
+   "src": "tests/test_connect4.py:61:26",
    "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_connect4.py:62:8",
@@ -151,10 +151,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_connect4.py:65:16",
+   "src": "tests/test_connect4.py:65:26",
    "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_connect4.py:67:8",

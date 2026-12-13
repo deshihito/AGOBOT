@@ -4710,17 +4710,28 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
             .join("sessions");
         let mut files = if sdir.exists() {
             {
-                let mut __v = __xlate_glob(&sdir, &"*.json", false).clone();
-                let __kf = |p| p.stat().st_mtime;
-                __v.sort_by(|__a, __b| {
-                    __kf(__a)
-                        .partial_cmp(&__kf(__b))
-                        .unwrap_or(std::cmp::Ordering::Equal)
+                let __v = __xlate_glob(&sdir, &"*.json", false).clone();
+                let __rev = false;
+                let __kf = |__xlate_elem: PathBuf| {
+                    let p = __xlate_elem;
+                    p.stat().st_mtime
+                };
+                let mut __d: Vec<_> = __v
+                    .into_iter()
+                    .map(|__x| (__kf(__x.clone()), __x))
+                    .collect();
+                __d.sort_by(|__a, __b| {
+                    let __o = __a
+                        .0
+                        .partial_cmp(&__b.0)
+                        .unwrap_or(std::cmp::Ordering::Equal);
+                    if __rev {
+                        __o.reverse()
+                    } else {
+                        __o
+                    }
                 });
-                if false {
-                    __v.reverse();
-                }
-                __v
+                __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
             }
         } else {
             vec![]
@@ -4773,17 +4784,28 @@ pub fn _cmd_sessions(args: __XlateArgs) -> i64 {
         return 0;
     }
     for f in {
-        let mut __v = __xlate_glob(&sdir, &"*.json", false).clone();
-        let __kf = |p| p.stat().st_mtime;
-        __v.sort_by(|__a, __b| {
-            __kf(__a)
-                .partial_cmp(&__kf(__b))
-                .unwrap_or(std::cmp::Ordering::Equal)
+        let __v = __xlate_glob(&sdir, &"*.json", false).clone();
+        let __rev = true;
+        let __kf = |__xlate_elem: PathBuf| {
+            let p = __xlate_elem;
+            p.stat().st_mtime
+        };
+        let mut __d: Vec<_> = __v
+            .into_iter()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .collect();
+        __d.sort_by(|__a, __b| {
+            let __o = __a
+                .0
+                .partial_cmp(&__b.0)
+                .unwrap_or(std::cmp::Ordering::Equal);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
         });
-        if true {
-            __v.reverse();
-        }
-        __v
+        __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
     } {
         let mut d: Value = serde_json::Value::Null;
         {

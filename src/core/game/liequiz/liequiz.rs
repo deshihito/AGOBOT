@@ -2302,22 +2302,33 @@ impl LieQuizSession {
     }
     pub fn standings(&mut self) -> Vec<(i64, i64)> {
         {
-            let mut __v = self
+            let __v = self
                 .scores
                 .iter()
                 .map(|(__k, __v)| (__k.clone(), __v.clone()))
                 .collect::<Vec<_>>()
                 .clone();
-            let __kf = |kv| (-kv[1 as usize], kv[0 as usize]);
-            __v.sort_by(|__a, __b| {
-                __kf(__a)
-                    .partial_cmp(&__kf(__b))
-                    .unwrap_or(std::cmp::Ordering::Equal)
+            let __rev = false;
+            let __kf = |__xlate_elem: (i64, i64)| {
+                let kv = __xlate_elem;
+                (-(kv).1, (kv).0)
+            };
+            let mut __d: Vec<_> = __v
+                .into_iter()
+                .map(|__x| (__kf(__x.clone()), __x))
+                .collect();
+            __d.sort_by(|__a, __b| {
+                let __o = __a
+                    .0
+                    .partial_cmp(&__b.0)
+                    .unwrap_or(std::cmp::Ordering::Equal);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
             });
-            if false {
-                __v.reverse();
-            }
-            __v
+            __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
         }
     }
     pub fn winners(&mut self) -> Vec<i64> {

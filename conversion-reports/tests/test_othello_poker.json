@@ -2,8 +2,8 @@
  "source": "tests/test_othello_poker.py",
  "from": "python",
  "to": "rust",
- "total": 354,
- "full": 294,
+ "total": 371,
+ "full": 315,
  "partial": 17,
  "unsupported": [
   {
@@ -235,34 +235,10 @@
    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_othello_poker.py:134:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_othello_poker.py:135:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_othello_poker.py:138:22",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_othello_poker.py:139:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_othello_poker.py:140:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

@@ -3676,10 +3676,15 @@ pub fn board_png(session: crate::core::game::bingo::bingo::BingoSession) -> Vec<
         "bingo-board".to_string(),
         {
             let mut __v = session.drawn.clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         }
         .iter()

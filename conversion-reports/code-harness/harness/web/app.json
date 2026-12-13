@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/app.py",
  "from": "python",
  "to": "rust",
- "total": 1948,
- "full": 1808,
- "partial": 110,
+ "total": 2072,
+ "full": 1928,
+ "partial": 115,
  "unsupported": [
   {
    "src": "code-harness/harness/web/app.py:33:0",
@@ -125,12 +125,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `poll` has no rule"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:284:12",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (active, busy_projects, j, job, par_cache, user_counts) escape into enclosing scope"
   },
   {
    "src": "code-harness/harness/web/app.py:323:19",
@@ -541,6 +535,36 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:288:50",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:289:46",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:290:49",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:297:20",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:301:20",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "code-harness/harness/web/app.py:323:20",

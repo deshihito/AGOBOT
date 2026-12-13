@@ -2173,29 +2173,9 @@ impl NyokkiSession {
         todo!("UNIMPLEMENTED: method `is_cpu` has unannotated parameter `user_id`")
     }
     pub fn result_rows(&mut self) -> Vec<Value> {
-        {
-            let mut __v = self
-                .players
-                .into_iter()
-                .map(|uid| (uid, self.outs[uid], self.eliminated.contains(&uid)))
-                .clone();
-            let __kf = |row| {
-                (
-                    row[2 as usize],
-                    row[1 as usize],
-                    self.players.index(row[0 as usize]),
-                )
-            };
-            __v.sort_by(|__a, __b| {
-                __kf(__a)
-                    .partial_cmp(&__kf(__b))
-                    .unwrap_or(std::cmp::Ordering::Equal)
-            });
-            if false {
-                __v.reverse();
-            }
-            __v
-        }
+        todo!(
+            "UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type"
+        )
     }
     pub fn start_round(&mut self, now: f64) {
         if self.finished {
@@ -2448,7 +2428,7 @@ impl NyokkiSession {
                     }
                 })
                 .unwrap_or_else(|| {
-                    __xlate_raise("ValueError", "min() arg is an empty sequence".to_string())
+                    __xlate_raise("ValueError", "min() iterable argument is empty".to_string())
                 });
             self.champions = alive
                 .into_iter()

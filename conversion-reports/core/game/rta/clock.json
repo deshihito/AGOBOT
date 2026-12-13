@@ -76,7 +76,7 @@
    "src": "core/game/rta/clock.py:187:8",
    "node": "Try",
    "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (addr, best, last_error, sample) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `try`/`except` (sample) escape into enclosing scope"
   }
  ],
  "partial_notes": [

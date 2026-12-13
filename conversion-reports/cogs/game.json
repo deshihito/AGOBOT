@@ -2,9 +2,9 @@
  "source": "cogs/game.py",
  "from": "python",
  "to": "rust",
- "total": 1455,
- "full": 1444,
- "partial": 7,
+ "total": 1473,
+ "full": 1459,
+ "partial": 9,
  "unsupported": [
   {
    "src": "cogs/game.py:81:0",
@@ -13,10 +13,16 @@
    "reason": "import `importlib` has no Rust mapping"
   },
   {
-   "src": "cogs/game.py:158:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (_module) escape into enclosing scope"
+   "src": "cogs/game.py:159:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `importlib.import_module` has no rule"
+  },
+  {
+   "src": "cogs/game.py:160:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setup` has no rule"
   },
   {
    "src": "cogs/game.py:828:18",
@@ -67,6 +73,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "cogs/game.py:163:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "cogs/game.py:825:0",

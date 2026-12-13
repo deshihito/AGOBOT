@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_automod_spam.py",
  "from": "python",
  "to": "rust",
- "total": 260,
- "full": 246,
+ "total": 258,
+ "full": 244,
  "partial": 13,
  "unsupported": [
   {
@@ -49,12 +49,6 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_assist_automod_spam.py:41:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_server_assist_automod_spam.py:10:15",

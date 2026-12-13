@@ -1511,10 +1511,15 @@ pub fn test_poll_cleans_broken_and_expired() {
     }
     if !({
         let mut __v = kv.deleted.clone();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     } == vec!["broken".to_string(), "expired".to_string()])
     {
@@ -1947,10 +1952,15 @@ pub fn test_event_entry_length_and_event_sender_dispatch() {
     }
     if !({
         let mut __v = kv.deleted.clone();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     } == vec!["c1".to_string(), "e1".to_string()])
     {

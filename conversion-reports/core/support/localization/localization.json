@@ -2,8 +2,8 @@
  "source": "core/support/localization/localization.py",
  "from": "python",
  "to": "rust",
- "total": 646,
- "full": 588,
+ "total": 644,
+ "full": 586,
  "partial": 35,
  "unsupported": [
   {

@@ -7375,7 +7375,25 @@ impl GuessTest {
             let __t = ((0, -5));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (played, sent) escape into enclosing scope (tests/test_guess_clear.py:135:12)
+            let __ut_label_15 = vec![format!(
+                "bet={}",
+                __xlate_py_repr(&__XlatePyVal::Int((bet) as i128))
+            )]
+            .join(", ");
+            let __ut_res_14 = __xlate_catch(|| {
+                let (mut sent, mut played) = self.play(bet, 1, 1);
+                todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
+                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+            });
+            if let Err((__kind, __msg)) = __ut_res_14 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_15, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -7600,7 +7618,41 @@ impl ClearTest {
             let __t = ((0, -1, MAX_CLEAR + 1, 10000));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction) escape into enclosing scope (tests/test_guess_clear.py:201:12)
+            let __ut_label_17 = vec![format!(
+                "amount={}",
+                __xlate_py_repr(&__XlatePyVal::Int((amount) as i128))
+            )]
+            .join(", ");
+            let __ut_res_16 = __xlate_catch(|| {
+                let mut interaction = self.invoke(
+                    amount,
+                    __XlatePermissions::new(0i64).with_flags(vec![("manage_messages", true)]),
+                    (),
+                    (),
+                );
+                interaction.get_attr("channel").purge.assert_not_awaited();
+                __xlate_assert_in(
+                    __XlatePyVal::Str((format!("1〜{}", MAX_CLEAR)).to_string()),
+                    __xlate_py_subscript(
+                        __xlate_py_subscript(
+                            __xlate_py_from_json(&(interaction.get_attr("_sent"))),
+                            __XlatePyVal::Int((0) as i128),
+                        ),
+                        __XlatePyVal::Str(("content").to_string()),
+                    ),
+                    self.__base.long_message,
+                    None,
+                );
+            });
+            if let Err((__kind, __msg)) = __ut_res_16 {
+                if __kind == "AssertionError" {
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_17, __kind, __msg));
+                } else {
+                    __xlate_raise(&__kind, __msg);
+                }
+            }
         }
         let mut interaction = self.invoke(
             MAX_CLEAR,

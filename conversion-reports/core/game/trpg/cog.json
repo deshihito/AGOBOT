@@ -2,9 +2,9 @@
  "source": "core/game/trpg/cog.py",
  "from": "python",
  "to": "rust",
- "total": 502,
- "full": 449,
- "partial": 9,
+ "total": 547,
+ "full": 488,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/trpg/cog.py:25:0",
@@ -265,10 +265,40 @@
    "reason": "function `_on_end` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/game/trpg/cog.py:564:12",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (channel, session) escape into enclosing scope"
+   "src": "core/game/trpg/cog.py:566:30",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .get_channel() is unsupported"
+  },
+  {
+   "src": "core/game/trpg/cog.py:568:40",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .fetch_channel() is unsupported"
+  },
+  {
+   "src": "core/game/trpg/cog.py:571:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/trpg/cog.py:571:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/game/trpg/cog.py:572:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/trpg/cog.py:572:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   }
  ],
  "partial_notes": [
@@ -325,6 +355,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/trpg/cog.py:575:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

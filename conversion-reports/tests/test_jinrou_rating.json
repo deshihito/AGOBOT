@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_rating.py",
  "from": "python",
  "to": "rust",
- "total": 453,
- "full": 369,
+ "total": 450,
+ "full": 365,
  "partial": 37,
  "unsupported": [
   {
@@ -65,6 +65,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_rating.py:52:20",
+   "node": "Call",
+   "rule": "py-builtin-sorted",
+   "reason": "sorted() key function cannot be proven callable over the element type"
   },
   {
    "src": "tests/test_jinrou_rating.py:53:60",

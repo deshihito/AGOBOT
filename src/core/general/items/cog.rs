@@ -5446,10 +5446,15 @@ pub fn _inventory_rows(
             .map(|(__k, __v)| (__k.clone(), __v.clone()))
             .collect::<Vec<_>>()
             .clone();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     }
     .iter()
@@ -6019,10 +6024,15 @@ pub fn _item_pick_options(cog: ItemsCog, user_id: i64, action: String) -> Vec<__
         let mut inventory = cog.store.inventory(format!("{}", user_id));
         for (item_id, count) in {
             let mut __v = inventory.items().clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         } {
             let mut definition = {

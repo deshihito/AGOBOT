@@ -8965,10 +8965,15 @@ impl RotationCoherenceTest {
                 .collect::<Vec<_>>();
             let mut pts = {
                 let mut __v = angles.clone();
-                __v.sort();
-                if false {
-                    __v.reverse();
-                }
+                let __rev = false;
+                __v.sort_by(|__a, __b| {
+                    let __o = __a.cmp(__b);
+                    if __rev {
+                        __o.reverse()
+                    } else {
+                        __o
+                    }
+                });
                 __v
             };
             let mut gaps = (0..((pts).len() as i64) - 1)
@@ -8991,7 +8996,7 @@ impl RotationCoherenceTest {
                         }
                     })
                     .unwrap_or_else(|| {
-                        __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                        __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
                     });
             max_spread = (max_spread).max(spread);
             seen.push(__xlate_index(&angles, 1 as i64));

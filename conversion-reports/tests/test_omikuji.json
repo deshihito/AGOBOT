@@ -2,9 +2,9 @@
  "source": "tests/test_omikuji.py",
  "from": "python",
  "to": "rust",
- "total": 1767,
- "full": 1646,
- "partial": 72,
+ "total": 1828,
+ "full": 1703,
+ "partial": 73,
  "unsupported": [
   {
    "src": "tests/test_omikuji.py:37:4",
@@ -13,22 +13,22 @@
    "reason": "method `randint` has unannotated parameter `a`"
   },
   {
-   "src": "tests/test_omikuji.py:65:12",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope"
-  },
-  {
-   "src": "tests/test_omikuji.py:212:12",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (img) escape into enclosing scope"
-  },
-  {
-   "src": "tests/test_omikuji.py:225:31",
+   "src": "tests/test_omikuji.py:214:22",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
+  },
+  {
+   "src": "tests/test_omikuji.py:215:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:216:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_omikuji.py:227:14",
@@ -181,10 +181,28 @@
    "reason": "method `_fortune` has unannotated parameter `fmt`"
   },
   {
-   "src": "tests/test_omikuji.py:559:16",
-   "node": "With",
+   "src": "tests/test_omikuji.py:561:26",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
+  },
+  {
+   "src": "tests/test_omikuji.py:561:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:562:20",
+   "node": "Call",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (img) escape into enclosing scope"
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:563:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_omikuji.py:575:4",
@@ -352,6 +370,12 @@
   },
   {
    "src": "tests/test_omikuji.py:64:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:70:16",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

@@ -9695,7 +9695,18 @@ impl MiqRendererTest {
             (self.font_path).map(|__x| __str_of(&(__x))),
         ));
         let mut raw = img.convert("RGB").tobytes();
-        let mut green = bytes((131, 226, 79));
+        let mut green = {
+            let __t = ((131, 226, 79));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .map(|__x| {
+            let __v = __x as i64;
+            if !(0..256).contains(&__v) {
+                __xlate_raise("ValueError", "bytes must be in range(0, 256)".to_string());
+            }
+            __v as u8
+        })
+        .collect::<Vec<u8>>();
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __start = 0; let __stop = ((raw).len() as i64); let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().cloned().map(|i| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") == green)).collect::<Vec<_>>()).iter().map(|__pyv_2| __XlatePyVal::Bool(*(__pyv_2))).collect())]), self.__base.long_message, None);
     }
     pub fn test_line_renderer_four_entries(&mut self) {
@@ -10699,7 +10710,18 @@ impl MiqNewRendererTest {
         );
         let mut img = self._check_png(data);
         let mut raw = img.convert("RGB").tobytes();
-        let mut red = bytes((208, 28, 38));
+        let mut red = {
+            let __t = ((208, 28, 38));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        }
+        .map(|__x| {
+            let __v = __x as i64;
+            if !(0..256).contains(&__v) {
+                __xlate_raise("ValueError", "bytes must be in range(0, 256)".to_string());
+            }
+            __v as u8
+        })
+        .collect::<Vec<u8>>();
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __start = 0; let __stop = ((raw).len() as i64); let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().cloned().map(|i| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") == red)).collect::<Vec<_>>()).iter().map(|__pyv_40| __XlatePyVal::Bool(*(__pyv_40))).collect())]), self.__base.long_message, None);
     }
     pub fn test_news_renderer_without_avatar(&mut self) {
@@ -11895,10 +11917,15 @@ impl MiqHiddenVariationTest {
             __XlatePyVal::List(
                 ({
                     let mut __v = weights.clone();
-                    __v.sort();
-                    if true {
-                        __v.reverse();
-                    }
+                    let __rev = true;
+                    __v.sort_by(|__a, __b| {
+                        let __o = __a.cmp(__b);
+                        if __rev {
+                            __o.reverse()
+                        } else {
+                            __o
+                        }
+                    });
                     __v
                 })
                 .iter()

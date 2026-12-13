@@ -6244,7 +6244,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
     }
 }
 
-// UNIMPLEMENTED: import `contextlib` has no Rust mapping (tests/test_import_bot_kv_json.py:1:0)
+// import contextlib (mapped)
 
 // import json (mapped)
 

@@ -2,8 +2,8 @@
  "source": "core/vc/rec/pitch.py",
  "from": "python",
  "to": "rust",
- "total": 202,
- "full": 162,
+ "total": 199,
+ "full": 158,
  "partial": 17,
  "unsupported": [
   {
@@ -131,6 +131,12 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `find_peaks` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/rec/pitch.py:65:19",
+   "node": "Call",
+   "rule": "py-builtin-sorted",
+   "reason": "sorted() key function cannot be proven callable over the element type"
   },
   {
    "src": "core/vc/rec/pitch.py:65:19",

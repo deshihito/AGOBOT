@@ -2684,28 +2684,7 @@ pub async fn fetch_kiosapi_models() -> Vec<Value> {
             .to_string()
     };
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_provider_router.py:106:4)
-    {
-        let mut __v = payload
-            .get("data", vec![])
-            .into_iter()
-            .filter(|model| {
-                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && model["id"].strip()
-            })
-            .map(|model| model)
-            .clone();
-        let __kf = |model| model["id"].lower();
-        __v.sort_by(|__a, __b| {
-            __kf(__a)
-                .partial_cmp(&__kf(__b))
-                .unwrap_or(std::cmp::Ordering::Equal)
-        });
-        if false {
-            __v.reverse();
-        }
-        __v
-    }
+    todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type")
 }
 
 pub async fn fetch_apinex_free_models() -> Vec<Value> {
@@ -2737,29 +2716,7 @@ pub async fn fetch_apinex_free_models() -> Vec<Value> {
             .to_string()
     };
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_provider_router.py:127:4)
-    {
-        let mut __v = payload
-            .get("data", vec![])
-            .into_iter()
-            .filter(|model| {
-                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && model["id"].startswith("free/")
-                    && model["id"].strip()
-            })
-            .map(|model| model)
-            .clone();
-        let __kf = |model| model["id"].lower();
-        __v.sort_by(|__a, __b| {
-            __kf(__a)
-                .partial_cmp(&__kf(__b))
-                .unwrap_or(std::cmp::Ordering::Equal)
-        });
-        if false {
-            __v.reverse();
-        }
-        __v
-    }
+    todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type")
 }
 
 pub const _NUMES_PRICE_FIELDS: (&str, &str, &str, &str, &str, &str, &str) = (
@@ -2842,29 +2799,7 @@ pub async fn fetch_numes_models() -> Vec<Value> {
             .to_string()
     };
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_provider_router.py:180:4)
-    {
-        let mut __v = payload
-            .get("data", vec![])
-            .into_iter()
-            .filter(|model| {
-                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && model["id"].strip()
-                    && _numes_is_free(model)
-            })
-            .map(|model| model)
-            .clone();
-        let __kf = |model| model["id"].lower();
-        __v.sort_by(|__a, __b| {
-            __kf(__a)
-                .partial_cmp(&__kf(__b))
-                .unwrap_or(std::cmp::Ordering::Equal)
-        });
-        if false {
-            __v.reverse();
-        }
-        __v
-    }
+    todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type")
 }
 
 pub async fn _ensure_numes_free_model(model: String) {
@@ -3323,7 +3258,67 @@ pub async fn chat(messages: Vec<Value>, max_tokens: i64) -> Answer {
         if remaining <= 0.0 {
             break;
         }
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (text) escape into enclosing scope (core/general/ai/ai_provider_router.py:335:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_9: Option<Answer> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 = __xlate_catch_future((async || -> Option<Answer> {
+                let mut text = (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                return Some(Answer::new(text, route.name, route.model));
+                None
+            })()).await;
+            match __try_res_8 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_9 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(
+                            &__exc,
+                            "aiohttp.ClientError|asyncio.TimeoutError|RuntimeError|ValueError",
+                        ) {
+                            let __h_res_11 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Answer> {
+                                    let exc: String = __exc.msg.clone();
+                                    __data_logger().warning(&format!(
+                                        "!ai provider failed: provider={} status={} error={}",
+                                        route.name,
+                                        {
+                                            let _ = &exc;
+                                            "-"
+                                        },
+                                        "str".to_string()
+                                    ));
+                                    None
+                                }),
+                            );
+                            match __h_res_11 {
+                                Ok(__hr) => {
+                                    __try_ret_9 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_10 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_10 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_9 {
+                return __v;
+            }
+        }
     }
     __xlate_raise(
         "RuntimeError",

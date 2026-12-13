@@ -958,7 +958,61 @@ impl ServerAssistCog {
             }) {
                 continue;
             }
-            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (result) escape into enclosing scope (core/support/server_assist/cog.py:56:12)
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_13: Option<()> = None;
+                let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_12 = __xlate_catch_future((async || -> Option<()> {
+                    let mut result = hook(self);
+                    if inspect.isawaitable(result) {
+                        (result).await;
+                    }
+                    None
+                })())
+                .await;
+                match __try_res_12 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_13 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_15 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger().exception(&format!(
+                                            "サーバーアシストの shutdown に失敗しました: {}",
+                                            key
+                                        ));
+                                        None
+                                    }),
+                                );
+                                match __h_res_15 {
+                                    Ok(__hr) => {
+                                        __try_ret_13 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_14 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_14 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_14 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_14 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_13 {
+                    return;
+                }
+            }
         }
     }
     // UNIMPLEMENTED: return type of `show_panel_edit` cannot be determined uniquely from its return statements (core/support/server_assist/cog.py:63:4)
@@ -982,17 +1036,17 @@ impl ServerAssistCog {
     pub async fn _dispatch(&self, hook: String, args: Vec<Value>) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_13: Option<()> = None;
-            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_12 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_17: Option<()> = None;
+            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
                 (crate::core::support::guild_settings::get_store().ensure_loaded()).await;
                 None
             })())
             .await;
-            match __try_res_12 {
+            match __try_res_16 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_13 = __r;
+                        __try_ret_17 = __r;
                     } else {
                     }
                 }
@@ -1000,7 +1054,7 @@ impl ServerAssistCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_15 = std::panic::catch_unwind(
+                            let __h_res_19 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
@@ -1009,26 +1063,26 @@ impl ServerAssistCog {
                                     None
                                 }),
                             );
-                            match __h_res_15 {
+                            match __h_res_19 {
                                 Ok(__hr) => {
-                                    __try_ret_13 = __hr;
+                                    __try_ret_17 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_14 = Some(__hp);
+                                    __try_pend_18 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_14 = Some(__payload);
+                            __try_pend_18 = Some(__payload);
                         }
                     } else {
-                        __try_pend_14 = Some(__payload);
+                        __try_pend_18 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_14 {
+            if let Some(__p) = __try_pend_18 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_13 {
+            if let Some(__v) = __try_ret_17 {
                 return;
             }
         }
@@ -1039,9 +1093,9 @@ impl ServerAssistCog {
             }
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_17: Option<()> = None;
-                let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_21: Option<()> = None;
+                let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_20 = __xlate_catch_future((async || -> Option<()> {
                     (callback(
                         self,
                         todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
@@ -1050,10 +1104,10 @@ impl ServerAssistCog {
                     None
                 })())
                 .await;
-                match __try_res_16 {
+                match __try_res_20 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_17 = __r;
+                            __try_ret_21 = __r;
                         } else {
                         }
                     }
@@ -1061,7 +1115,7 @@ impl ServerAssistCog {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_19 = std::panic::catch_unwind(
+                                let __h_res_23 = std::panic::catch_unwind(
                                     std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         __data_logger().exception(&format!(
                                             "サーバーアシストの {} 処理に失敗しました: {}",
@@ -1070,26 +1124,26 @@ impl ServerAssistCog {
                                         None
                                     }),
                                 );
-                                match __h_res_19 {
+                                match __h_res_23 {
                                     Ok(__hr) => {
-                                        __try_ret_17 = __hr;
+                                        __try_ret_21 = __hr;
                                     }
                                     Err(__hp) => {
-                                        __try_pend_18 = Some(__hp);
+                                        __try_pend_22 = Some(__hp);
                                     }
                                 }
                             } else {
-                                __try_pend_18 = Some(__payload);
+                                __try_pend_22 = Some(__payload);
                             }
                         } else {
-                            __try_pend_18 = Some(__payload);
+                            __try_pend_22 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_18 {
+                if let Some(__p) = __try_pend_22 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_17 {
+                if let Some(__v) = __try_ret_21 {
                     return;
                 }
             }

@@ -6461,7 +6461,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `contextlib` has no Rust mapping (tests/test_wordle_flow.py:4:0)
+// import contextlib (mapped)
 
 // import random (mapped)
 
@@ -7475,7 +7475,7 @@ impl WordleRealMessageTest {
         let mut captured = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_wordle_flow.py:233:8)
         task.cancel();
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_wordle_flow.py:237:8)
+        // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_wordle_flow.py:237:8)
         let mut guild2 = FakeGuild::new(88);
         let mut member1 = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild2, {
             let _ = (());

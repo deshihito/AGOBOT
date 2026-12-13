@@ -1565,17 +1565,31 @@ pub fn _as_int(value: &Value) -> i64 {
 pub fn _rta_entries(rows: Vec<Value>, names: HashMap<i64, String>) -> Vec<Value> {
     let mut ordered = __xlate_slice_vec(
         &{
-            let mut __v = rows.clone();
-            let __kf = |r| (_as_int(r.get("elapsed_ms")), _as_int(r.get("user_id")));
-            __v.sort_by(|__a, __b| {
-                __kf(__a)
-                    .partial_cmp(&__kf(__b))
-                    .unwrap_or(std::cmp::Ordering::Equal)
+            let __v = rows.clone();
+            let __rev = false;
+            let __kf = |__xlate_elem: Value| {
+                let r = __xlate_elem;
+                (
+                    _as_int(__get(&r, "elapsed_ms")),
+                    _as_int(__get(&r, "user_id")),
+                )
+            };
+            let mut __d: Vec<_> = __v
+                .into_iter()
+                .map(|__x| (__kf(__x.clone()), __x))
+                .collect();
+            __d.sort_by(|__a, __b| {
+                let __o = __a
+                    .0
+                    .partial_cmp(&__b.0)
+                    .unwrap_or(std::cmp::Ordering::Equal);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
             });
-            if false {
-                __v.reverse();
-            }
-            __v
+            __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
         },
         None,
         Some(TOP_N as i64),
@@ -1731,17 +1745,25 @@ pub fn pool_rta_boards(
     }
     __xlate_slice_vec(
         &{
-            let mut __v = pooled.clone();
-            let __kf = sort_key;
-            __v.sort_by(|__a, __b| {
-                __kf(__a)
-                    .partial_cmp(&__kf(__b))
-                    .unwrap_or(std::cmp::Ordering::Equal)
+            let __v = pooled.clone();
+            let __rev = false;
+            let __kf = |__xlate_elem: Value| sort_key(&(__xlate_elem));
+            let mut __d: Vec<_> = __v
+                .into_iter()
+                .map(|__x| (__kf(__x.clone()), __x))
+                .collect();
+            __d.sort_by(|__a, __b| {
+                let __o = __a
+                    .0
+                    .partial_cmp(&__b.0)
+                    .unwrap_or(std::cmp::Ordering::Equal);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
             });
-            if false {
-                __v.reverse();
-            }
-            __v
+            __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
         },
         None,
         Some(limit as i64),
@@ -1947,17 +1969,31 @@ pub fn build_snapshot(
     }
     let mut coins = __xlate_slice_vec(
         &{
-            let mut __v = coin_rows.clone();
-            let __kf = |r| (-_as_int(r.get("balance")), _as_int(r.get("user_id")));
-            __v.sort_by(|__a, __b| {
-                __kf(__a)
-                    .partial_cmp(&__kf(__b))
-                    .unwrap_or(std::cmp::Ordering::Equal)
+            let __v = coin_rows.clone();
+            let __rev = false;
+            let __kf = |__xlate_elem: Value| {
+                let r = __xlate_elem;
+                (
+                    -_as_int(__get(&r, "balance")),
+                    _as_int(__get(&r, "user_id")),
+                )
+            };
+            let mut __d: Vec<_> = __v
+                .into_iter()
+                .map(|__x| (__kf(__x.clone()), __x))
+                .collect();
+            __d.sort_by(|__a, __b| {
+                let __o = __a
+                    .0
+                    .partial_cmp(&__b.0)
+                    .unwrap_or(std::cmp::Ordering::Equal);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
             });
-            if false {
-                __v.reverse();
-            }
-            __v
+            __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
         },
         None,
         Some(TOP_N as i64),

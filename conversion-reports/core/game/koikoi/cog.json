@@ -2,8 +2,8 @@
  "source": "core/game/koikoi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 291,
- "full": 260,
+ "total": 290,
+ "full": 259,
  "partial": 15,
  "unsupported": [
   {

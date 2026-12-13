@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 296,
  "full": 257,
- "partial": 23,
+ "partial": 24,
  "unsupported": [
-  {
-   "src": "core/vc/auto_start.py:22:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `contextlib` has no Rust mapping"
-  },
   {
    "src": "core/vc/auto_start.py:23:0",
    "node": "Import",
@@ -109,6 +103,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/auto_start.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/vc/auto_start.py:24:0",

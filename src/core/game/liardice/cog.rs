@@ -2869,10 +2869,15 @@ pub const FACE_EMOJI: &[(i64, &str)] =
 pub fn dice_text(dice: Vec<i64>) -> String {
     ({
         let mut __v = dice.clone();
-        __v.sort();
-        if false {
-            __v.reverse();
-        }
+        let __rev = false;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     }
     .iter()

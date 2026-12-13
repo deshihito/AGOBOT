@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/welcome.py",
  "from": "python",
  "to": "rust",
- "total": 1060,
- "full": 978,
- "partial": 34,
+ "total": 1078,
+ "full": 996,
+ "partial": 40,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/welcome.py:11:0",
@@ -47,42 +47,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `_card_font` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:180:10",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:181:11",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:182:12",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:183:14",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:184:12",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:185:12",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:187:10",
@@ -373,6 +337,42 @@
    "node": "Import",
    "rule": "py-pil",
    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/support/server_assist/features/welcome.py:180:9",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/support/server_assist/features/welcome.py:181:10",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/support/server_assist/features/welcome.py:182:11",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/support/server_assist/features/welcome.py:183:13",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/support/server_assist/features/welcome.py:184:11",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
+  },
+  {
+   "src": "core/support/server_assist/features/welcome.py:185:11",
+   "node": "TupleLit",
+   "rule": "py-tuple",
+   "reason": "starred tuple display lowered to Vec"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:203:12",

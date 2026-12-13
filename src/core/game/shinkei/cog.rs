@@ -4926,7 +4926,7 @@ impl ShinkeiGame {
                 }
             })
             .unwrap_or_else(|| {
-                __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
             });
         self.order()
             .iter()

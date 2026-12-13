@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/leveling.py",
  "from": "python",
  "to": "rust",
- "total": 300,
- "full": 273,
+ "total": 296,
+ "full": 269,
  "partial": 18,
  "unsupported": [
   {

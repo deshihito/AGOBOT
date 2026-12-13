@@ -2,7 +2,7 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1777,
+ "total": 1776,
  "full": 1597,
  "partial": 93,
  "unsupported": [
@@ -29,12 +29,6 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (cmap) escape into enclosing scope"
-  },
-  {
-   "src": "core/general/miq/miq.py:191:66",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
   },
   {
    "src": "core/general/miq/miq.py:196:12",

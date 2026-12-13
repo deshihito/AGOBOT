@@ -2220,17 +2220,28 @@ pub fn plan_posts(
     );
     let mut posts: Vec<QuakeEvent> = Vec::<QuakeEvent>::new();
     let mut ordered = {
-        let mut __v = best.values().cloned().collect::<Vec<_>>().clone();
-        let __kf = |e| e.occurred_at || datetime.min.replace();
-        __v.sort_by(|__a, __b| {
-            __kf(__a)
-                .partial_cmp(&__kf(__b))
-                .unwrap_or(std::cmp::Ordering::Equal)
+        let __v = best.values().cloned().collect::<Vec<_>>().clone();
+        let __rev = false;
+        let __kf = |__xlate_elem: QuakeEvent| {
+            let e = __xlate_elem;
+            (e.occurred_at).as_ref().is_some_and(|__x| true) || datetime.min.replace()
+        };
+        let mut __d: Vec<_> = __v
+            .into_iter()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .collect();
+        __d.sort_by(|__a, __b| {
+            let __o = __a
+                .0
+                .partial_cmp(&__b.0)
+                .unwrap_or(std::cmp::Ordering::Equal);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
         });
-        if false {
-            __v.reverse();
-        }
-        __v
+        __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
     };
     for event in ordered {
         let mut prev = {
@@ -2398,15 +2409,20 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
             }
         })
         .unwrap_or_else(|| {
-            __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+            __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
         });
     let mut groups: Vec<(i64, Vec<String>, i64)> = Vec::<(i64, Vec<String>, i64)>::new();
     for scale in {
         let mut __v = by_scale.clone();
-        __v.sort();
-        if true {
-            __v.reverse();
-        }
+        let __rev = true;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
         __v
     } {
         let mut members = by_scale

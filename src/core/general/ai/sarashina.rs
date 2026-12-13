@@ -2487,7 +2487,33 @@ pub fn _key_attempt_order() -> Vec<(i64, String)> {
     if !(available).is_empty() {
         return available;
     }
-    vec![min(indexed)]
+    vec![{
+        let __kf = |__xlate_elem: (i64, String)| {
+            let item = __xlate_elem;
+            __global__key_cooldown_until()
+                .lock()
+                .unwrap()
+                .clone()
+                .get(&(item).1)
+                .cloned()
+                .unwrap_or(0.0)
+        };
+        indexed
+            .iter()
+            .cloned()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .reduce(|__a, __b| {
+                if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Less) {
+                    __b
+                } else {
+                    __a
+                }
+            })
+            .map(|__p| __p.1)
+            .unwrap_or_else(|| {
+                __xlate_raise("ValueError", "min() iterable argument is empty".to_string())
+            })
+    }]
 }
 
 pub fn _note_key_429(

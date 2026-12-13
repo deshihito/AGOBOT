@@ -4018,10 +4018,15 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
             ]),
         format!("最上位のキーが違います: {}", {
             let mut __v = catalog.clone();
-            __v.sort();
-            if false {
-                __v.reverse();
-            }
+            let __rev = false;
+            __v.sort_by(|__a, __b| {
+                let __o = __a.cmp(__b);
+                if __rev {
+                    __o.reverse()
+                } else {
+                    __o
+                }
+            });
             __v
         }),
     );
@@ -4238,10 +4243,15 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
                 .collect::<std::collections::HashSet<_>>(),
             format!("{}: キーが違います: {}", label, {
                 let mut __v = command.clone();
-                __v.sort();
-                if false {
-                    __v.reverse();
-                }
+                let __rev = false;
+                __v.sort_by(|__a, __b| {
+                    let __o = __a.cmp(__b);
+                    if __rev {
+                        __o.reverse()
+                    } else {
+                        __o
+                    }
+                });
                 __v
             }),
         );

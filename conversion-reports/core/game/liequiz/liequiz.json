@@ -2,8 +2,8 @@
  "source": "core/game/liequiz/liequiz.py",
  "from": "python",
  "to": "rust",
- "total": 448,
- "full": 429,
+ "total": 445,
+ "full": 426,
  "partial": 19,
  "unsupported": [],
  "partial_notes": [

@@ -3203,7 +3203,58 @@ pub fn _miq_ago_images() -> Vec<Value> {
     let mut found = vec![];
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (paths) escape into enclosing scope (core/general/miq/miq_line.py:73:4)
     for path in paths {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (im) escape into enclosing scope (core/general/miq/miq_line.py:79:8)
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<Vec<Value>> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                    // UNIMPLEMENTED: `with` context manager is unsupported (core/general/miq/miq_line.py:80:12)
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Vec<Value>> {
+                                    crate::core::general::common::__data_logger().debug(&format!(
+                                        "{}",
+                                        "MIQ: アゴアセットの読み込みに失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
     }
     *__global__MIQ_AGO_CACHE().lock().unwrap() = Some(found);
     found
@@ -3527,9 +3578,9 @@ impl MiqLineMixin {
         let mut opts = miq_render_options(prefs, self.bot.user);
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<Option<__XlateDiscordFile>> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_5: Option<Option<__XlateDiscordFile>> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<Option<__XlateDiscordFile>> {
                     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq_line.py:878:12)
                     return Some(Some(__XlateDiscordFile::from_bytesio(
@@ -3541,10 +3592,10 @@ impl MiqLineMixin {
                     None
                 },
             ));
-            match __try_res_0 {
+            match __try_res_4 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_5 = __r;
                     } else {
                     }
                 }
@@ -3552,22 +3603,22 @@ impl MiqLineMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ImportError") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Option<__XlateDiscordFile>> {
                                     self._miq_pillow_missing();
                                     None
                                 },
                             ));
-                            match __h_res_3 {
+                            match __h_res_7 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_5 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_6 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Option<__XlateDiscordFile>> {
                                     crate::core::general::common::__data_logger().exception(
                                         &format!("{}", "MIQ: LINE風引用画像の生成に失敗しました"),
@@ -3575,26 +3626,26 @@ impl MiqLineMixin {
                                     None
                                 },
                             ));
-                            match __h_res_4 {
+                            match __h_res_8 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_5 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_6 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_6 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_6 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_6 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_5 {
                 return __v;
             }
         }
@@ -3610,9 +3661,9 @@ impl MiqLineMixin {
         let mut opts = miq_render_options(prefs, self.bot.user);
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_6: Option<Option<__XlateDiscordFile>> = None;
-            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_10: Option<Option<__XlateDiscordFile>> = None;
+            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<Option<__XlateDiscordFile>> {
                     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq_line.py:893:12)
                     return Some(Some(__XlateDiscordFile::from_bytesio(
@@ -3624,10 +3675,10 @@ impl MiqLineMixin {
                     None
                 },
             ));
-            match __try_res_5 {
+            match __try_res_9 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_6 = __r;
+                        __try_ret_10 = __r;
                     } else {
                     }
                 }
@@ -3635,52 +3686,54 @@ impl MiqLineMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ImportError") {
-                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<Option<__XlateDiscordFile>> {
-                                    self._miq_pillow_missing();
-                                    None
-                                },
-                            ));
-                            match __h_res_8 {
+                            let __h_res_12 =
+                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                    || -> Option<Option<__XlateDiscordFile>> {
+                                        self._miq_pillow_missing();
+                                        None
+                                    },
+                                ));
+                            match __h_res_12 {
                                 Ok(__hr) => {
-                                    __try_ret_6 = __hr;
+                                    __try_ret_10 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_7 = Some(__hp);
+                                    __try_pend_11 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<Option<__XlateDiscordFile>> {
-                                    crate::core::general::common::__data_logger().exception(
-                                        &format!(
-                                            "{}",
-                                            "MIQ: ペアハート風引用画像の生成に失敗しました"
-                                        ),
-                                    );
-                                    None
-                                },
-                            ));
-                            match __h_res_9 {
+                            let __h_res_13 =
+                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                    || -> Option<Option<__XlateDiscordFile>> {
+                                        crate::core::general::common::__data_logger().exception(
+                                            &format!(
+                                                "{}",
+                                                "MIQ: ペアハート風引用画像の生成に失敗しました"
+                                            ),
+                                        );
+                                        None
+                                    },
+                                ));
+                            match __h_res_13 {
                                 Ok(__hr) => {
-                                    __try_ret_6 = __hr;
+                                    __try_ret_10 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_7 = Some(__hp);
+                                    __try_pend_11 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_7 = Some(__payload);
+                            __try_pend_11 = Some(__payload);
                         }
                     } else {
-                        __try_pend_7 = Some(__payload);
+                        __try_pend_11 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_7 {
+            if let Some(__p) = __try_pend_11 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_6 {
+            if let Some(__v) = __try_ret_10 {
                 return __v;
             }
         }
@@ -3696,9 +3749,9 @@ impl MiqLineMixin {
         let mut opts = miq_render_options(prefs, self.bot.user);
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_11: Option<Option<__XlateDiscordFile>> = None;
-            let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_15: Option<Option<__XlateDiscordFile>> = None;
+            let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<Option<__XlateDiscordFile>> {
                     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/miq/miq_line.py:908:12)
                     return Some(Some(__XlateDiscordFile::from_bytesio(
@@ -3710,10 +3763,10 @@ impl MiqLineMixin {
                     None
                 },
             ));
-            match __try_res_10 {
+            match __try_res_14 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_11 = __r;
+                        __try_ret_15 = __r;
                     } else {
                     }
                 }
@@ -3721,23 +3774,23 @@ impl MiqLineMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ImportError") {
-                            let __h_res_13 =
+                            let __h_res_17 =
                                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                     || -> Option<Option<__XlateDiscordFile>> {
                                         self._miq_pillow_missing();
                                         None
                                     },
                                 ));
-                            match __h_res_13 {
+                            match __h_res_17 {
                                 Ok(__hr) => {
-                                    __try_ret_11 = __hr;
+                                    __try_ret_15 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_12 = Some(__hp);
+                                    __try_pend_16 = Some(__hp);
                                 }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_14 =
+                            let __h_res_18 =
                                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                     || -> Option<Option<__XlateDiscordFile>> {
                                         crate::core::general::common::__data_logger().exception(
@@ -3749,26 +3802,26 @@ impl MiqLineMixin {
                                         None
                                     },
                                 ));
-                            match __h_res_14 {
+                            match __h_res_18 {
                                 Ok(__hr) => {
-                                    __try_ret_11 = __hr;
+                                    __try_ret_15 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_12 = Some(__hp);
+                                    __try_pend_16 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_12 = Some(__payload);
+                            __try_pend_16 = Some(__payload);
                         }
                     } else {
-                        __try_pend_12 = Some(__payload);
+                        __try_pend_16 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_12 {
+            if let Some(__p) = __try_pend_16 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_11 {
+            if let Some(__v) = __try_ret_15 {
                 return __v;
             }
         }

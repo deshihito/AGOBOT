@@ -4712,10 +4712,15 @@ pub fn save_json(path: &PathBuf, data: HashMap<String, String>) {
                         .map(|(__k, __v)| (__k.clone(), __v.clone()))
                         .collect::<Vec<_>>()
                         .clone();
-                    __v.sort();
-                    if false {
-                        __v.reverse();
-                    }
+                    let __rev = false;
+                    __v.sort_by(|__a, __b| {
+                        let __o = __a.cmp(__b);
+                        if __rev {
+                            __o.reverse()
+                        } else {
+                            __o
+                        }
+                    });
                     __v
                 }
                 .into_iter()

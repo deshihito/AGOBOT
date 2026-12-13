@@ -2,8 +2,8 @@
  "source": "core/game/majority/cog.py",
  "from": "python",
  "to": "rust",
- "total": 306,
- "full": 275,
+ "total": 302,
+ "full": 271,
  "partial": 19,
  "unsupported": [
   {

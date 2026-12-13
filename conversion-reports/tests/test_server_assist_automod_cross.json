@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_automod_cross.py",
  "from": "python",
  "to": "rust",
- "total": 456,
- "full": 436,
+ "total": 452,
+ "full": 432,
  "partial": 17,
  "unsupported": [
   {
@@ -63,12 +63,6 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_server_assist_automod_cross.py:49:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
-  },
-  {
    "src": "tests/test_server_assist_automod_cross.py:71:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -85,12 +79,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_server_assist_automod_cross.py:102:8",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_server_assist_automod_cross.py:10:15",

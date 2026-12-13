@@ -2,16 +2,10 @@
  "source": "tests/test_command_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 1437,
- "full": 1257,
- "partial": 84,
+ "total": 1497,
+ "full": 1317,
+ "partial": 86,
  "unsupported": [
-  {
-   "src": "tests/test_command_catalog.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `contextlib` has no Rust mapping"
-  },
   {
    "src": "tests/test_command_catalog.py:37:0",
    "node": "Function",
@@ -85,10 +79,16 @@
    "reason": "method `cancel` has no rule"
   },
   {
-   "src": "tests/test_command_catalog.py:96:12",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_command_catalog.py:97:44",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_command_catalog.py:97:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `run_until_complete` has no rule"
   },
   {
    "src": "tests/test_command_catalog.py:98:12",
@@ -113,18 +113,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
-  },
-  {
-   "src": "tests/test_command_catalog.py:205:12",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (entries) escape into enclosing scope"
-  },
-  {
-   "src": "tests/test_command_catalog.py:219:12",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (entry) escape into enclosing scope"
   },
   {
    "src": "tests/test_command_catalog.py:232:8",
@@ -591,6 +579,12 @@
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_command_catalog.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `contextlib` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "tests/test_command_catalog.py:12:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -859,6 +853,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_command_catalog.py:206:26",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_command_catalog.py:212:8",
